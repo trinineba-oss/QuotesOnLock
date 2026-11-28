@@ -8,6 +8,7 @@ import android.content.Context
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.rotate
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.layout.WindowInsets
@@ -148,13 +149,25 @@ internal fun QuoteAction(
     label: String,
     enabled: Boolean = true,
     tint: Color? = null,
+    /** Each time this goes up, the button blooms: the icon swells and settles, with a soft glow behind it. */
+    pulse: Int = 0,
     onClick: () -> Unit,
 ) {
     val color = (tint ?: MaterialTheme.colorScheme.primary).copy(alpha = if (enabled) 1f else 0.38f)
+    val bloom = remember { androidx.compose.animation.core.Animatable(0f) }
+    LaunchedEffect(pulse) {
+        if (pulse > 0) {
+            bloom.snapTo(0f)
+            bloom.animateTo(1f, androidx.compose.animation.core.tween(160))
+            bloom.animateTo(0f, androidx.compose.animation.core.spring(dampingRatio = 0.4f, stiffness = 300f))
+        }
+    }
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Box(
             modifier = Modifier
                 .size(48.dp)
+                .graphicsLayer { scaleX = 1f + 0.22f * bloom.value; scaleY = 1f + 0.22f * bloom.value }
+                .drawBehind { if (bloom.value > 0f) drawCircle(color.copy(alpha = 0.35f * bloom.value), radius = size.minDimension * (0.5f + 0.35f * bloom.value)) }
                 .clip(CircleShape)
                 .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.07f))
                 .border(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f), CircleShape)

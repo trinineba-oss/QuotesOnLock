@@ -87,6 +87,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.draw.blur
+import androidx.compose.ui.draw.rotate
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -162,6 +163,7 @@ class MainActivity : ComponentActivity() {
         if (savedInstanceState == null && intent.getBooleanExtra(EXTRA_OPEN_WORRY, false)) worryRequests.intValue++
         if (savedInstanceState == null && intent.getBooleanExtra(EXTRA_OPEN_AFFIRM, false)) affirmRequests.intValue++
         CalmScene.load(this)
+        TimeOfDay.load(prefs)
         QuoteTypefaces.init(this)
         setContent {
             var theme by remember { mutableStateOf(prefs.theme) }
@@ -170,7 +172,16 @@ class MainActivity : ComponentActivity() {
             var cardSoftness by remember { mutableStateOf(prefs.cardSoftness) }
             var motionSpeed by remember { mutableStateOf(prefs.motionSpeed) }
             var auroraIntensity by remember { mutableStateOf(prefs.auroraIntensity) }
-            QuotesTheme(theme, animate, cardOpacity, auroraIntensity, cardSoftness, motionSpeed) {
+            // With "Follow the time of day" on, the app's background follows the hour (checked each minute).
+            val byTime by TimeOfDay.on
+            var hour by remember { mutableStateOf(java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)) }
+            LaunchedEffect(byTime) {
+                while (byTime) {
+                    hour = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)
+                    kotlinx.coroutines.delay(60_000)
+                }
+            }
+            QuotesTheme(if (byTime) TimeOfDay.theme(hour) else theme, animate, cardOpacity, auroraIntensity, cardSoftness, motionSpeed) {
                 QuotesScreen(
                     prefs = prefs,
                     repo = QuoteRepository(this, prefs),
@@ -217,7 +228,18 @@ private fun QuotesTheme(
         dark -> darkColorScheme()
         else -> lightColorScheme()
     }
-    MaterialTheme(colorScheme = colors, typography = shownTheme.typography(appTypography())) {
+    val folk by Folk.shown
+    // Over a folktale's colours the card turns a deep shade of them, with their accent, and light text.
+    val shownColors = folk?.let { f ->
+        colors.copy(
+            primary = f.accent,
+            onPrimary = Color(0xFF14100C),
+            surfaceContainerHighest = f.card.copy(alpha = colors.surfaceContainerHighest.alpha.coerceIn(0.78f, 0.95f)),
+            onSurface = Color(0xFFF4F1EA),
+            onSurfaceVariant = Color(0xFFD6D0D8),
+        )
+    } ?: colors
+    MaterialTheme(colorScheme = shownColors, typography = shownTheme.typography(appTypography())) {
         CompositionLocalProvider(LocalMotionSpeed provides motionSpeed, LocalCardSoftness provides cardSoftness) {
             Box(Modifier.fillMaxSize()) {
                 // Off Today, the picture steps back (dimmed and softened) so whatever is on top of it reads easily.
@@ -232,6 +254,14 @@ private fun QuotesTheme(
                     label = "background",
                     modifier = if (amount > 0f) Modifier.blur((8 * amount).dp, androidx.compose.ui.draw.BlurredEdgeTreatment.Rectangle) else Modifier,
                 ) { (t, a) -> ThemedBackground(t, a, auroraIntensity) }
+                // A folktale on Today brings its country's colours; the wallpaper returns with the next quote.
+                var lastFolk by remember { mutableStateOf<FolkPalette?>(null) }
+                folk?.let { lastFolk = it }
+                androidx.compose.animation.AnimatedVisibility(
+                    visible = folk != null,
+                    enter = androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(700)),
+                    exit = androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(700)),
+                ) { lastFolk?.let { FolkBackdrop(it, shownAnimate) } }
                 if (amount > 0f) {
                     val light = ThemeGroups.light(shownTheme)
                     Box(Modifier.fillMaxSize().background((if (light) Color.White else Color.Black).copy(alpha = (if (light) 0.5f else 0.5f) * amount)))
@@ -637,7 +667,10 @@ private fun QuotesScreen(
     }
     // Today keeps the picture full and bright; everywhere else it steps back.
     val onToday = quotePage == null && !welcome && tool == null && browse.isEmpty() && page == Page.HOME
-    SideEffect { Backdrop.recede.value = !onToday }
+    SideEffect {
+        Backdrop.recede.value = !onToday
+        Folk.shown.value = if (onToday) Folk.paletteFor(current) else null
+    }
 
     quotePage?.let { (q, startTab) ->
         QuotePageSheet(
@@ -1153,10 +1186,17 @@ private fun QuotesScreen(
 
     fun LazyListScope.homePage() {
         tabHeader("Today")
+        // On a tall phone the quote sits lower, in the painting, rather than pressed against the top.
+        item(key = "home-space") {
+            val cfg = androidx.compose.ui.platform.LocalConfiguration.current
+            if (cfg.screenHeightDp > cfg.screenWidthDp && cfg.screenHeightDp >= 640) Spacer(Modifier.height((cfg.screenHeightDp * 0.16f).dp))
+        }
         item(key = "home-quote") {
             // Swiping the card: it follows the finger, and past the threshold flies off and the next
             // (left) or previous (right) quote slides in from the other side.
             val swipe = remember { Animatable(0f) }
+            var savePulse by remember { mutableIntStateOf(0) }
+            val cardView = androidx.compose.ui.platform.LocalView.current
             // A short drag (about a fingertip) or a quick flick of any length changes the quote.
             val threshold = with(LocalDensity.current) { 36.dp.toPx() }
             val flick = with(LocalDensity.current) { 350.dp.toPx() } // per second
@@ -1180,12 +1220,14 @@ private fun QuotesScreen(
                             val right = offset > threshold || (velocity > flick && offset > 0f)
                             when {
                                 left -> {
+                                    cardView.performHapticFeedback(android.view.HapticFeedbackConstants.CLOCK_TICK)
                                     swipe.animateTo(-width, tween(150))
                                     nextQuote()
                                     swipe.snapTo(width * 0.5f)
                                     swipe.animateTo(0f, tween(220))
                                 }
                                 right && canGoBack -> {
+                                    cardView.performHapticFeedback(android.view.HapticFeedbackConstants.CLOCK_TICK)
                                     swipe.animateTo(width, tween(150))
                                     previousQuote()
                                     swipe.snapTo(-width * 0.5f)
@@ -1240,10 +1282,21 @@ private fun QuotesScreen(
                                 Text(title, fontFamily = family, fontWeight = FontWeight.SemiBold, fontSize = (quoteSize.sizeSp + 5).sp, color = textColor)
                             }
                         }
+                        // Short lines are set larger, long ones a little smaller, so each looks deliberately set.
+                        val len = quote.text.length
+                        val lift = when {
+                            quote.explained -> 0
+                            len <= 50 -> 8
+                            len <= 100 -> 5
+                            len <= 220 -> 2
+                            len <= 400 -> 1
+                            else -> 0
+                        }
                         Text(
                             readingText(quote),
                             fontFamily = if (quote.explained) null else family,
-                            fontSize = (quoteSize.sizeSp + if (quote.explained) 0 else 2).sp,
+                            fontSize = (quoteSize.sizeSp + lift).sp,
+                            lineHeight = ((quoteSize.sizeSp + lift) * 1.32f).sp,
                             color = textColor,
                             modifier = Modifier.opensQuote { quotePage = quote to null },
                         )
@@ -1266,6 +1319,7 @@ private fun QuotesScreen(
                             }
                             ReadAloudButton(quote)
                         }
+                        Folk.paletteFor(quote)?.let { FolkChip(it) }
                         quote.brief?.let { brief ->
                             HorizontalDivider(color = MaterialTheme.colorScheme.primary.copy(alpha = 0.3f))
                             Text("IN BRIEF", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary, letterSpacing = 1.2.sp)
@@ -1293,7 +1347,20 @@ private fun QuotesScreen(
                             if (favorite) "Saved" else "Save",
                             enabled = quote != null,
                             tint = if (favorite) Color(0xFFE0566B) else null,
-                        ) { quote?.let { toggleFavorite(it) } }
+                            pulse = savePulse,
+                        ) {
+                            quote?.let {
+                                val saving = !favorite
+                                toggleFavorite(it)
+                                if (saving) {
+                                    savePulse++
+                                    cardView.performHapticFeedback(
+                                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) android.view.HapticFeedbackConstants.CONFIRM
+                                        else android.view.HapticFeedbackConstants.KEYBOARD_TAP,
+                                    )
+                                }
+                            }
+                        }
                         MoreLikeThisAction(quote) { refreshFavorites() }
                         Box {
                             QuoteAction(R.drawable.ic_more_horiz, "More", enabled = quote != null) { cardMenu = true }
@@ -1386,9 +1453,33 @@ private fun QuotesScreen(
                     if (!Learn.todayDone(prefs)) runCatching { Learn.todays(prefs, context) }.getOrNull()?.let { add(Triple("Today's lesson: ${it.ref}", "Learn · 2 min", "learn")) }
                 }
             }
+            // Continue folds to one line (the first place and how many more); the choice is remembered.
+            var folded by remember { mutableStateOf(prefs.raw.getBoolean("fold_continue", false)) }
             if (resume.isNotEmpty()) Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                DiscoverLabel("Continue")
-                resume.forEach { (t, m, route) -> ResumeRow(t, m) { browse = listOf(route) } }
+                Row(
+                    Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp))
+                        .then(if (folded) Modifier.background(MaterialTheme.colorScheme.surfaceContainerHighest) else Modifier)
+                        .clickable(onClickLabel = if (folded) "Show Continue" else "Minimise Continue") {
+                            folded = !folded; prefs.raw.edit().putBoolean("fold_continue", folded).apply()
+                        }
+                        .padding(start = if (folded) 12.dp else 0.dp, top = 2.dp, bottom = 2.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    DiscoverLabel("Continue")
+                    if (folded) Text(
+                        "  ·  " + resume.first().first + if (resume.size > 1) " · ${resume.size - 1} more" else "",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f),
+                    ) else Spacer(Modifier.weight(1f))
+                    Icon(
+                        painterResource(R.drawable.ic_arrow_forward), contentDescription = null, tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.padding(10.dp).size(16.dp).rotate(if (folded) 90f else -90f),
+                    )
+                }
+                if (!folded) resume.forEach { (t, m, route) -> ResumeRow(t, m) { browse = listOf(route) } }
             }
         }
         item(key = "d-read") {
@@ -1426,6 +1517,25 @@ private fun QuotesScreen(
     }
     fun LazyListScope.yoursPage() {
         tabHeader("Yours")
+        // A kind welcome while it's empty, instead of bare rows.
+        val emptyYet = favorites.isEmpty() && custom.isEmpty() && noteCount(context) == 0
+        if (emptyYet) item(key = "y-welcome") {
+            Box(Modifier.fillMaxWidth().height(170.dp).clip(RoundedCornerShape(20.dp))) {
+                Image(
+                    painterResource(R.drawable.paint_lakedusk_frame), contentDescription = null,
+                    contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize(),
+                )
+                Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.2f to Color.Transparent, 1f to Color.Black.copy(alpha = 0.78f))))
+                Column(Modifier.align(Alignment.BottomStart).padding(16.dp)) {
+                    Text("Your own corner", color = Color.White, fontFamily = BookSerif, fontSize = 24.sp)
+                    Text(
+                        "Tap ♡ on any line to keep it here. Notes, bookmarks and lines of your own gather here too, and stay on this phone.",
+                        color = Color.White.copy(alpha = 0.88f),
+                        style = MaterialTheme.typography.bodySmall.copy(shadow = null),
+                    )
+                }
+            }
+        }
         item(key = "y-fav") {
             ToolRow(
                 R.drawable.ic_favorite_border,
@@ -1696,6 +1806,8 @@ private fun QuotesScreen(
                 val recentThemes = remember(theme) { ThemeGroups.recent(prefs) }
                 ThemePicker(selected = theme, appTheme = theme, recent = recentThemes, allowSame = false) { picked ->
                     val option = picked ?: return@ThemePicker
+                    // Choosing a painting by hand stops the time-of-day changes.
+                    if (TimeOfDay.on.value) TimeOfDay.set(prefs, false)
                     ThemeGroups.remember(prefs, theme)
                     ThemeGroups.remember(prefs, option)
                     prefs.theme = option
@@ -1760,6 +1872,22 @@ private fun QuotesScreen(
                     LabeledSlider("Lights", "${(auroraIntensity * 100).toInt()}%", auroraIntensity, 0.5f..2f, onAuroraIntensity) {
                         prefs.auroraIntensity = auroraIntensity
                     }
+                }
+            }
+        }
+        item(key = "ap-by-time") {
+            val byTime by TimeOfDay.on
+            SoftCard(Modifier.fillMaxWidth()) {
+                Row(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text("Follow the time of day", style = MaterialTheme.typography.titleSmall)
+                        Text(
+                            "The painting changes with the light. " + TimeOfDay.SUMMARY + ". In the app only; the lock screen keeps your theme.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    Switch(checked = byTime, onCheckedChange = { TimeOfDay.set(prefs, it) }, modifier = Modifier.padding(start = 12.dp))
                 }
             }
         }
