@@ -674,9 +674,11 @@ private fun QuotesScreen(
     }
     // Today keeps the picture full and bright; everywhere else it steps back.
     val onToday = quotePage == null && !welcome && tool == null && browse.isEmpty() && page == Page.HOME
+    // Read here, in composition, so a new quote (a swipe redraws only the card) brings or removes its colours.
+    val folkNow = if (onToday) Folk.paletteFor(current) else null
     SideEffect {
         Backdrop.recede.value = !onToday
-        Folk.shown.value = if (onToday) Folk.paletteFor(current) else null
+        Folk.shown.value = folkNow
     }
 
     quotePage?.let { (q, startTab) ->
