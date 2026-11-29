@@ -121,3 +121,65 @@ S|Amor Fati|Better still than running willingly is loving the road: wanting what
 S|Hierocles' Circles|Stoicism was never only about enduring. Its widest idea is love, drawn outward in circles to every human being.
 S|The View from Above|Marcus Aurelius would picture the whole earth from high above, and see his troubles, and his enemies, at their true size.
 S|The Stoic Roots of Therapy|Two thousand years later, therapists found the same method in Epictetus, and it is helping people still.
+R|dark|Why is the night sky dark?|Bruno's suns, Olbers' puzzle, old light, the expanding universe, the first glow|1E2A55
+S|Every Star a Sun|Start with a dangerous idea from 1600: that every star is a sun like ours, scattered through endless space.
+S|Why the Night Is Dark|But if stars fill an endless universe, every line of sight should end on one, and the night should blaze. Why doesn't it?
+S|Looking Back in Time|Part of the answer is that light takes time to travel, so the farther we look, the further into the past we see.
+S|The Expanding Universe|Look far enough back and the galaxies are all rushing apart: the universe is growing, and it had a beginning.
+S|The Echo of the Big Bang|If it had a beginning, its first light should still be here. In 1965 two radio astronomers found it, a faint glow from every direction.
+S|Cosmic Dawn|After that glow came a long darkness with no stars at all, until the first ones lit up. The night is dark because the universe is young enough to remember it.
+R|quantum|The strangest thing in physics|Planck's packets, Einstein's photons, two slits, a cat in a box, spooky links|5A3A8C
+S|The Quantum|It begins with a reluctant guess in 1900: that energy comes in tiny packets rather than a smooth flow.
+S|Light Comes in Particles|Five years later Einstein took the guess seriously and said light itself arrives in packets, the particles we now call photons.
+S|Wave–Particle Duality|But light had long been proved to be a wave. Then matter turned out to be wavelike too. Which is it? The answer seems to be: both, and neither.
+S|The Double-Slit Experiment|The clearest place to see the puzzle is a wall with two slits, where single particles behave as if they went through both.
+S|Superposition|Quantum theory's explanation is that until it is measured, a particle really is in a blend of possibilities at once.
+S|Schrödinger's Cat|Schrödinger thought that was absurd, and invented a cat, both alive and dead in a sealed box, to show how absurd.
+S|Quantum Entanglement|Einstein had his own objection: two linked particles seem to affect each other instantly, however far apart. He called it spooky.
+S|Bell's Theorem|For decades it looked like a matter of taste. Then John Bell found a way to test it, and experiments came down on the side of the spookiness.
+R|fleeting|Why do fleeting things move us?|Falling blossom, a cracked bowl, one meeting, a skull on the table, the leaves of Homer, saudade|B0607A
+S|The Pity of Things|Start in medieval Japan, with a monk who wrote that life is beautiful precisely because it does not last.
+S|Wabi-Sabi|Japanese taste followed him there: the weathered, the cracked and the incomplete came to seem more beautiful than the new.
+S|Ichi-go Ichi-e|The tea masters made it a practice: this gathering will never happen again, so give it everything.
+S|Vanitas|In seventeenth-century Holland, painters reached the same truth by another road, setting skulls and guttering candles among the fine things on the table.
+S|Like the Leaves|Much earlier, on a battlefield in the Iliad, a warrior had compared the generations of people to leaves that fall and return.
+S|Ubi Sunt|Medieval poets turned the thought into a refrain: where are they now, all who went before us?
+S|Saudade|And the Portuguese gave the feeling that remains a name of its own, a longing for what is gone that is sweet and sad at once.
+R|machines|Can a machine think?|Turing's question, a test, a Chinese room, a colour-blind scientist, a bat|2E6B6B
+S|Can Machines Think?|In 1950 Alan Turing asked the question directly, and proposed a way to stop arguing about words.
+S|The Turing Test|If a machine can converse so well that we cannot tell it from a person, he said, we should grant it the same benefit of the doubt we give each other.
+S|The Chinese Room|Thirty years later John Searle replied with a room: a man following rules to answer questions in a language he does not understand. Does he think in Chinese?
+S|What Mary Didn't Know|Searle's room asks whether rules are enough for understanding. Frank Jackson asked whether facts are enough for experience, with a scientist who has never seen red.
+S|What Is It Like to Be a Bat?|Thomas Nagel had sharpened the puzzle with a bat: we can describe its sonar perfectly and still not know what it is like to be one.
+S|The Hard Problem of Consciousness|David Chalmers gave the puzzle its name. Explaining what a brain or a machine does is one problem; explaining why it feels like anything at all is the hard one.
+R|life|From chemistry to every living thing|A spark in a flask, one genetic code, natural selection, the eye, the Red Queen|3A7A3A
+S|The Origins of Life|Begin with a flask of gases and an electric spark, and the building blocks of life appearing on their own.
+S|The Genetic Code|Somehow those chemicals came to carry instructions, written in one code that every living thing still shares.
+S|Natural Selection|Once there are instructions that copy themselves with small mistakes, Darwin's process can begin: the useful mistakes are kept.
+S|Evolution of the Eye|Darwin's critics pointed to the eye as too perfect for small steps. He showed how a light-sensitive spot could get there, one useful step at a time.
+S|Convergent Evolution|In fact eyes have evolved many times over. Unrelated creatures facing the same problem keep finding the same answer.
+S|The Red Queen|But no answer is final, because everything else is evolving too. Like the Red Queen in Through the Looking-Glass, life must keep running just to stay in place.
+S|Endless Forms Most Beautiful|Darwin's own conclusion was not bleak but full of wonder: from so simple a beginning, endless forms most beautiful.
+R|backfire|When good plans backfire|Smith's invisible hand, shared fields, hidden costs, cobras for cash, a fence in a field|8C5A2A
+S|The Invisible Hand|Start with Adam Smith's hopeful idea: people pursuing their own gain can, without meaning to, serve everyone.
+S|The Tragedy of the Commons|But the same self-interest can wreck what is shared. Aristotle noticed that what belongs to everyone is looked after by no one.
+S|Externalities|Economists later found a name for the costs that land on people outside a deal, like smoke from a neighbour's chimney.
+S|Unintended Consequences|Rules meant to fix such problems bring surprises of their own. Robert Merton studied how actions so often produce results no one planned.
+S|The Cobra Effect|The famous cautionary tale: a reward for dead cobras that ended with people breeding cobras.
+S|Goodhart's Law|Behind it is a general rule: once a number becomes a target, people learn to move the number rather than the thing it measured.
+S|Chesterton's Fence|So, before tearing down an old rule that seems pointless, Chesterton advised, first find out why it was put up.
+R|numbers|How we learned to count past nothing|Ten digits, debts below zero, al-jabr, a diagonal that never ends, the square root of minus one|7A5A2A
+S|Hindu–Arabic Numerals|Start with the ten digits on any keyboard, invented in India, where a digit's place gives its value.
+S|Negative Numbers|The same Indian mathematicians took the next bold step: numbers less than nothing, which made sense once they were treated as debts.
+S|Al-Jabr: Restoring the Balance|Meanwhile in Baghdad, al-Khwarizmi showed how to solve equations step by step, restoring and balancing both sides, and gave us the words algebra and algorithm.
+S|Irrational Numbers|Long before, the Greeks had found numbers that could never be written as fractions, like the diagonal of a square, whose digits never end.
+S|Imaginary Numbers|Then Renaissance Italians invented a number whose square is minus one. It seemed absurd, and turned out to describe electricity and waves.
+S|Euler's Identity|In one short equation Euler tied the imaginary number to the most important numbers there are, a result many call the most beautiful in mathematics.
+R|crowds|When are crowds mad, and when are they wise?|Wrong lines, silent rooms, bubbles, bystanders, a guessed ox, a spiral of silence|4A5A7A
+S|Conformity|Begin with a simple experiment about the length of lines, in which many people gave an obviously wrong answer because everyone else did.
+S|Pluralistic Ignorance|Often the group itself is mistaken about what it thinks: each person doubts, but assumes everyone else believes.
+S|The Spiral of Silence|And the less people speak, the rarer their view seems, so even fewer speak. Silence can make an opinion look smaller than it is.
+S|Groupthink|In a close team the same pressure can be disastrous: clever people stop testing their ideas and agree their way into error.
+S|Madness in Herds|Whole societies can do it too. Charles Mackay chronicled tulip manias and financial bubbles, and noticed that people recover their senses one by one.
+S|The Bystander Effect|Crowds can also freeze. The more people who see an emergency, the less likely any one of them is to help.
+S|The Wisdom of Crowds|And yet a crowd can be wiser than any expert, as when hundreds of fairgoers guessed the weight of an ox. The difference is whether people think for themselves.
