@@ -18,6 +18,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.asComposeRenderEffect
@@ -92,8 +93,9 @@ object Folk {
             "russian" in by -> russia
             "norweg" in by -> norway
             "andersen" in by -> denmark
-            "grimm" in by || "german" in by -> germany
+            // "Charles Perrault and the Brothers Grimm": the first teller named, Perrault, leads
             "perrault" in by || "beaumont" in by || "french" in by -> france
+            "grimm" in by || "german" in by -> germany
             "scottish" in by -> scotland
             "english" in by || "southey" in by -> england
             "swiss" in by -> switzerland
@@ -133,7 +135,9 @@ fun FolkBackdrop(p: FolkPalette, animate: Boolean) {
                 ),
             )
             // the shade that keeps text readable
-            drawRect(Brush.verticalGradient(0f to Color.Black.copy(alpha = 0.42f), 0.25f to Color.Black.copy(alpha = 0.12f), 0.55f to Color.Black.copy(alpha = 0.18f), 1f to Color.Black.copy(alpha = 0.62f)))
+            // a pale field (Japan's white) needs a deeper shade under the light header
+            val top = if (p.colours[0].luminance() > 0.6f) 0.6f else 0.42f
+            drawRect(Brush.verticalGradient(0f to Color.Black.copy(alpha = top), 0.25f to Color.Black.copy(alpha = 0.12f), 0.55f to Color.Black.copy(alpha = 0.18f), 1f to Color.Black.copy(alpha = 0.62f)))
         }
     }
 }
@@ -173,7 +177,8 @@ internal fun DrawScope.drawFolk(p: FolkPalette) {
         }
         FolkLayout.SUN -> {
             drawRect(k[0])
-            drawCircle(k[1], radius = w * 0.3f, center = Offset(w / 2, h * 0.66f))
+            // high, between the header and the card, so it shows on Today
+            drawCircle(k[1], radius = minOf(w * 0.3f, h * 0.14f), center = Offset(w / 2, h * 0.19f))
         }
         FolkLayout.GLOW -> {
             drawRect(k[0])

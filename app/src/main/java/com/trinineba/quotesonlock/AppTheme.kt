@@ -700,7 +700,8 @@ private fun CalmBackground(theme: AppTheme, animate: Boolean) {
     // A loop of 2π·1000 ms makes the value plain seconds.
     val time: State<Float> = if (animate) rememberLoopAngle(2000f * PI.toFloat()) else remember(theme) { mutableFloatStateOf(CalmArt.stillTime(theme)) }
     val context = androidx.compose.ui.platform.LocalContext.current
-    remember { CalmArt.attach(context) }
+    // before the first frame is drawn (cheap, and only the first call stores anything)
+    CalmArt.attach(context)
     Canvas(Modifier.fillMaxSize()) {
         val t = time.value
         // CalmArt never leaves the frame blank: a failed frame is retried, then shown as a plain sky.

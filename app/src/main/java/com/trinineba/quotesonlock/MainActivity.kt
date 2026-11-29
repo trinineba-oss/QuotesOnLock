@@ -235,8 +235,15 @@ private fun QuotesTheme(
             primary = f.accent,
             onPrimary = Color(0xFF14100C),
             surfaceContainerHighest = f.card.copy(alpha = colors.surfaceContainerHighest.alpha.coerceIn(0.78f, 0.95f)),
+            // the tab bar and menus too, so their light text has a dark ground on every theme
+            surface = f.card,
+            surfaceContainerLow = f.card,
+            surfaceContainer = f.card,
+            surfaceContainerHigh = f.card,
             onSurface = Color(0xFFF4F1EA),
             onSurfaceVariant = Color(0xFFD6D0D8),
+            // the header and hints sit on the shaded colours, so they are light whatever the theme
+            onBackground = Color(0xFFF4F1EA),
         )
     } ?: colors
     MaterialTheme(colorScheme = shownColors, typography = shownTheme.typography(appTypography())) {
@@ -1265,7 +1272,8 @@ private fun QuotesScreen(
                         )
                     } else {
                         val family = fontFamilyOf(quoteFont)
-                        val textColor = quoteColor?.let { Color(it) } ?: Color.Unspecified
+                        // a custom quote colour is set for the wallpaper; over a folktale's colours the card's own reads best
+                        val textColor = quoteColor?.takeIf { Folk.shown.value == null }?.let { Color(it) } ?: Color.Unspecified
                         quote.title?.let { title ->
                             Column {
                                 // Tap the label to see every idea or myth of this type.
@@ -1367,7 +1375,7 @@ private fun QuotesScreen(
                             if (quote != null) androidx.compose.material3.DropdownMenu(expanded = cardMenu, onDismissRequest = { cardMenu = false }) {
                                 androidx.compose.material3.DropdownMenuItem(text = { Text("Open the quote page") }, onClick = { cardMenu = false; quotePage = quote to null })
                                 if (QuoteContext.has(context, quote)) androidx.compose.material3.DropdownMenuItem(text = { Text("Read it in context") }, onClick = { cardMenu = false; quotePage = quote to "Context" })
-                                androidx.compose.material3.DropdownMenuItem(text = { Text(if (QuoteVoice.speaking.value == quote.text) "Stop reading" else "Read aloud") }, onClick = { cardMenu = false; QuoteVoice.toggle(context, quote) })
+                                androidx.compose.material3.DropdownMenuItem(text = { val reading by QuoteVoice.speaking.collectAsState(); Text(if (reading == quote.text) "Stop reading" else "Read aloud") }, onClick = { cardMenu = false; QuoteVoice.toggle(context, quote) })
                                 if (swipeCard && canGoBack) androidx.compose.material3.DropdownMenuItem(text = { Text("Previous quote") }, onClick = { cardMenu = false; previousQuote() })
                                 androidx.compose.material3.DropdownMenuItem(text = { Text("Copy text") }, onClick = { cardMenu = false; QuoteClipboard.copy(context, quote) })
                                 androidx.compose.material3.DropdownMenuItem(text = { Text("Share as a picture") }, onClick = { cardMenu = false; QuoteShare.share(context, quote) })

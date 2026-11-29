@@ -45,8 +45,8 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            // Same shared key as earlier builds, so a release build installs over the app already on phones.
-            signingConfig = signingConfigs.getByName("debug")
+            // The signing key is chosen by the store flavor below. (A build type's key would win over a flavor's,
+            // so release sets none here.)
         }
     }
 
@@ -59,11 +59,14 @@ android {
         create("github") {
             dimension = "store"
             buildConfigField("boolean", "UPDATES", "true")
+            // Same shared key as earlier builds, so a release build installs over the app already on phones.
+            signingConfig = signingConfigs.getByName("debug")
         }
         create("play") {
             dimension = "store"
             buildConfigField("boolean", "UPDATES", "false")
-            signingConfigs.findByName("upload")?.let { signingConfig = it }
+            // The Play upload key when CI has it; otherwise the debug key, so the bundle still builds for checking.
+            signingConfig = signingConfigs.findByName("upload") ?: signingConfigs.getByName("debug")
         }
         create("full") {
             dimension = "edition"

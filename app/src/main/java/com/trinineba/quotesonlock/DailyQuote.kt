@@ -85,7 +85,7 @@ object DailyQuote {
             .setAutoCancel(true)
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
             .build()
-        runCatching { NotificationManagerCompat.from(app).notify(NOTIFICATION_ID, notification) }
+        postNotification(app, NOTIFICATION_ID, notification)
     }
 
     private fun ensureChannel(context: Context) {
@@ -103,4 +103,12 @@ class DailyQuoteWorker(context: Context, params: WorkerParameters) : Worker(cont
         DailyQuote.schedule(applicationContext)
         return Result.success()
     }
+}
+
+/** Posts [notification] if the app may (Android 13 and later ask the user first); otherwise quietly does nothing. */
+internal fun postNotification(context: Context, id: Int, notification: android.app.Notification) {
+    if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU &&
+        androidx.core.content.ContextCompat.checkSelfPermission(context, android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED
+    ) return
+    runCatching { NotificationManagerCompat.from(context).notify(id, notification) }
 }
