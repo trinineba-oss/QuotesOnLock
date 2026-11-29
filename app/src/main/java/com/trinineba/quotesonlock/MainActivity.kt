@@ -39,6 +39,10 @@ import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.material3.IconButton
+import androidx.compose.ui.layout.layout
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -1779,42 +1783,86 @@ private fun QuotesScreen(
         }
     }
 
-    /** Appearance: a live preview, then theme, card, text, lock screen and wallpaper. */
-    fun LazyListScope.themesPage() {
-        item(key = "ap-preview") {
-            // Every card in the app follows these settings; this one shows the effect right away.
-            SoftCard(Modifier.fillMaxWidth()) {
-                Column(
-                    Modifier.fillMaxWidth().padding(20.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(6.dp),
-                ) {
-                    val family = fontFamilyOf(quoteFont)
-                    val textColor = quoteColor?.let { Color(it) } ?: Color.Unspecified
-                    Text("Preview · ${theme.label}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    // Appearance: which tab is open and whether the pinned preview shows (both remembered).
+    var apTab by remember { mutableIntStateOf(prefs.raw.getInt("ap_tab", 0).coerceIn(0, 3)) }
+    var apPreview by remember { mutableStateOf(prefs.raw.getBoolean("ap_preview", true)) }
+
+    /** The pinned preview: the theme's picture with the card and quote as they'll look; the lock screen on that tab. */
+    @Composable
+    fun AppearancePreview(onHide: () -> Unit) {
+        val lock = apTab == 2
+        val byTime by TimeOfDay.on
+        val shown = when {
+            lock -> lockTheme ?: theme
+            byTime -> TimeOfDay.theme(java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY))
+            else -> theme
+        }
+        val shape = RoundedCornerShape(18.dp)
+        Box(Modifier.fillMaxWidth().clip(shape).border(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f), shape)) {
+            val pic = themePicture(shown)
+            if (pic != null) {
+                Image(painterResource(pic), contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.matchParentSize())
+            } else {
+                Box(Modifier.matchParentSize().background(Brush.verticalGradient(listOf(Color(0xFFE8E4F4), Color(0xFFCFD6EE)))))
+            }
+            val label = Color.White
+            val shade = androidx.compose.ui.graphics.Shadow(Color.Black.copy(alpha = 0.8f), blurRadius = 6f)
+            Column(Modifier.fillMaxWidth().padding(start = 12.dp, end = 4.dp, bottom = 12.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        "“${current?.text ?: "The unexamined life is not worth living."}”",
-                        fontFamily = family,
-                        fontSize = quoteSize.sizeSp.sp,
-                        color = textColor,
-                        textAlign = TextAlign.Center,
-                        maxLines = 5,
-                        overflow = TextOverflow.Ellipsis,
+                        ("Preview · " + (if (lock) "Lock screen · " else "") + shown.label).uppercase(),
+                        style = MaterialTheme.typography.labelSmall.copy(shadow = shade), color = label, letterSpacing = 1.2.sp,
+                        maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f),
                     )
-                    Text(
-                        "— ${current?.author ?: "Socrates"}",
-                        fontFamily = family,
-                        fontSize = (quoteSize.sizeSp * 0.85f).sp,
-                        color = if (quoteColor == null && theme != AppTheme.CLASSIC) MaterialTheme.colorScheme.primary else textColor,
-                        textAlign = TextAlign.Center,
-                    )
+                    IconButton(onClick = onHide, modifier = Modifier.size(36.dp)) {
+                        Icon(
+                            painterResource(R.drawable.ic_arrow_forward), contentDescription = "Hide the preview", tint = label,
+                            modifier = Modifier.size(16.dp).rotate(-90f),
+                        )
+                    }
+                }
+                if (lock) Text(
+                    java.text.SimpleDateFormat("H:mm", java.util.Locale.getDefault()).format(java.util.Date()),
+                    style = MaterialTheme.typography.headlineMedium.copy(shadow = shade), color = label,
+                    modifier = Modifier.fillMaxWidth().padding(bottom = 6.dp), textAlign = TextAlign.Center,
+                )
+                SoftCard(Modifier.fillMaxWidth().padding(end = 8.dp, start = if (lock) 20.dp else 0.dp).padding(end = if (lock) 20.dp else 0.dp)) {
+                    Column(
+                        Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        val family = fontFamilyOf(quoteFont)
+                        val textColor = quoteColor?.let { Color(it) } ?: Color.Unspecified
+                        Text(
+                            "“${current?.text ?: "The unexamined life is not worth living."}”",
+                            fontFamily = family,
+                            fontSize = (quoteSize.sizeSp * 0.85f).sp,
+                            lineHeight = (quoteSize.sizeSp * 0.85f * 1.25f).sp,
+                            color = textColor,
+                            textAlign = TextAlign.Center,
+                            maxLines = if (lock) 1 else 2,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                        Text(
+                            "— ${current?.author ?: "Socrates"}",
+                            fontFamily = family,
+                            fontSize = (quoteSize.sizeSp * 0.7f).sp,
+                            color = if (quoteColor == null && theme != AppTheme.CLASSIC) MaterialTheme.colorScheme.primary else textColor,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
                 }
             }
         }
+    }
+
+    @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+    fun LazyListScope.appearanceThemeTab() {
         item(key = "ap-theme") {
             SettingsCard("Theme") {
                 val recentThemes = remember(theme) { ThemeGroups.recent(prefs) }
-                ThemePicker(selected = theme, appTheme = theme, recent = recentThemes, allowSame = false) { picked ->
+                ThemePicker(selected = theme, appTheme = theme, recent = recentThemes, allowSame = false, rows = true) { picked ->
                     val option = picked ?: return@ThemePicker
                     // Choosing a painting by hand stops the time-of-day changes.
                     if (TimeOfDay.on.value) TimeOfDay.set(prefs, false)
@@ -1824,29 +1872,10 @@ private fun QuotesScreen(
                     onTheme(option)
                     refreshNotification()
                 }
-                var randomTheme by remember { mutableStateOf(prefs.randomTheme) }
-                Text("Random theme", style = MaterialTheme.typography.labelLarge)
-                Row(
-                    modifier = Modifier.horizontalScroll(rememberScrollState()),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    listOf("off" to "Off", "daily" to "Each day", "open" to "Each time I open the app").forEach { (key, label) ->
-                        FilterChip(
-                            selected = randomTheme == key,
-                            onClick = {
-                                randomTheme = key
-                                prefs.randomTheme = key
-                                if (key == "daily") prefs.randomThemeDay = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(java.util.Date())
-                            },
-                            label = { Text(label) },
-                        )
-                    }
-                    TextButton(onClick = {
-                        onTheme(prefs.shuffleTheme())
-                        refreshNotification()
-                    }) { Text("Surprise me") }
-                }
+            }
+        }
+        if (theme.motionLabel != null || theme == AppTheme.AURORA || lockTheme == AppTheme.AURORA) item(key = "ap-this") {
+            SettingsCard("This theme") {
                 theme.motionLabel?.let { label ->
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
@@ -1860,6 +1889,7 @@ private fun QuotesScreen(
                                     "Only moves while it's on screen."
                                 },
                                 style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }
                         Switch(
@@ -1873,7 +1903,7 @@ private fun QuotesScreen(
                     if (animate) {
                         LabeledSlider(
                             "Speed",
-                            String.format(java.util.Locale.US, "%.2f", motionSpeed).trimEnd('0').trimEnd('.') + "\u00D7",
+                            String.format(java.util.Locale.US, "%.2f", motionSpeed).trimEnd('0').trimEnd('.') + "×",
                             motionSpeed, 0.25f..2f, onMotionSpeed,
                         ) { prefs.motionSpeed = motionSpeed }
                     }
@@ -1885,22 +1915,45 @@ private fun QuotesScreen(
                 }
             }
         }
-        item(key = "ap-by-time") {
-            val byTime by TimeOfDay.on
-            SoftCard(Modifier.fillMaxWidth()) {
-                Row(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+        item(key = "ap-auto") {
+            SettingsCard("Changing on its own") {
+                val byTime by TimeOfDay.on
+                Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
-                        Text("Follow the time of day", style = MaterialTheme.typography.titleSmall)
+                        Text("Follow the time of day")
                         Text(
-                            "The painting changes with the light. " + TimeOfDay.SUMMARY + ". In the app only; the lock screen keeps your theme.",
+                            "Dawn, day, golden hour, dusk and night paintings. In the app only.",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
                     Switch(checked = byTime, onCheckedChange = { TimeOfDay.set(prefs, it) }, modifier = Modifier.padding(start = 12.dp))
                 }
+                var randomTheme by remember { mutableStateOf(prefs.randomTheme) }
+                Text("Random theme")
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    listOf("off" to "Off", "daily" to "Each day", "open" to "Each time I open").forEach { (key, label) ->
+                        FilterChip(
+                            selected = randomTheme == key,
+                            onClick = {
+                                randomTheme = key
+                                prefs.randomTheme = key
+                                if (key == "daily") prefs.randomThemeDay = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(java.util.Date())
+                            },
+                            label = { Text(label) },
+                        )
+                    }
+                    OutlinedButton(onClick = {
+                        if (TimeOfDay.on.value) TimeOfDay.set(prefs, false)
+                        onTheme(prefs.shuffleTheme())
+                        refreshNotification()
+                    }) { Text("Surprise me") }
+                }
             }
         }
+    }
+
+    fun LazyListScope.appearanceCardTab() {
         item(key = "ap-card") {
             SettingsCard("Card") {
                 LabeledSlider("Opacity", "${(cardOpacity * 100).toInt()}%", cardOpacity, 0f..1f, onCardOpacity) {
@@ -1914,27 +1967,13 @@ private fun QuotesScreen(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         Text("Swipe the card to change quotes")
-                        Text(
-                            "On the home screen of the app: swipe left for the next quote, right for the previous one. The buttons stay.",
-                            style = MaterialTheme.typography.bodySmall,
-                        )
+                        Text("Left for the next quote, right for the one before.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     Switch(checked = swipeCard, onCheckedChange = {
                         swipeCard = it
                         prefs.swipeCard = it
                     })
                 }
-                Text(
-                    "Opacity is how strong the card behind the text is; soft edge fades its edges into the artwork. " +
-                        "They apply in the app, on the lock-screen card (soft edge on Android 12+, in three steps), " +
-                        "the live wallpaper and shared pictures.",
-                    style = MaterialTheme.typography.bodySmall,
-                )
-            }
-        }
-        item(key = "ap-voice") {
-            SettingsCard("Read aloud") {
-                ReadAloudSettings(prefs) { refreshNotification() }
             }
         }
         item(key = "ap-text") {
@@ -1976,80 +2015,73 @@ private fun QuotesScreen(
                         }
                     }
                 }
-                OutlinedTextField(
-                    value = hex,
-                    onValueChange = { input ->
-                        hex = input.trim().removePrefix("#").take(6)
-                        if (HEX_COLOR.matches(hex)) chooseColor(0xFF000000.toInt() or hex.toInt(16))
-                    },
-                    label = { Text("Custom colour (hex, e.g. FFC107)") },
-                    isError = hex.isNotEmpty() && !HEX_COLOR.matches(hex),
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
-                )
+                var customOpen by rememberSaveable { mutableStateOf(hex.isNotEmpty()) }
+                if (customOpen) {
+                    OutlinedTextField(
+                        value = hex,
+                        onValueChange = { input ->
+                            hex = input.trim().removePrefix("#").take(6)
+                            if (HEX_COLOR.matches(hex)) chooseColor(0xFF000000.toInt() or hex.toInt(16))
+                        },
+                        label = { Text("Custom colour (hex, e.g. FFC107)") },
+                        isError = hex.isNotEmpty() && !HEX_COLOR.matches(hex),
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                } else {
+                    TextButton(onClick = { customOpen = true }, contentPadding = PaddingValues(0.dp)) { Text("Custom colour…") }
+                }
                 Text(
-                    "With the Classic lock-screen theme Android draws the notification background itself, so pick a " +
-                        "colour that stands out against it; \"System default\" always stays readable.",
+                    "On the Classic lock-screen theme, \"System default\" always stays readable.",
                     style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
         }
-        item(key = "ap-lock") {
-            SettingsCard("Lock screen") {
-                Text(
-                    "The theme for the lock-screen card (its frame shows when the notification is expanded) and the live wallpaper.",
-                    style = MaterialTheme.typography.bodySmall,
-                )
+        item(key = "ap-card-note") {
+            Text(
+                "These follow you everywhere: the app, the lock-screen card, the live wallpaper and pictures you share.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(horizontal = 4.dp),
+            )
+        }
+    }
+
+    fun LazyListScope.appearanceElsewhereTab() {
+        item(key = "ap-where") {
+            SettingsCard("Where it shows") {
                 var lockOpen by rememberSaveable { mutableStateOf(false) }
                 ThemePlaceRow("Lock screen & live wallpaper", lockTheme, theme, lockOpen) { lockOpen = !lockOpen }
-                if (lockOpen) ThemePicker(selected = lockTheme, appTheme = theme, recent = emptyList(), allowSame = true) { option ->
+                if (lockOpen) ThemePicker(selected = lockTheme, appTheme = theme, recent = emptyList(), allowSame = true, rows = true) { option ->
                     prefs.lockTheme = option
                     lockTheme = option
                     refreshNotification()
                 }
-            }
-        }
-        item(key = "ap-widget") {
-            SettingsCard("Home-screen widget") {
-                Text(
-                    "Today's quote on your home screen: large (with a heart and next) or small (one or two lines). " +
-                        "Tap a widget's quote to open the app.",
-                    style = MaterialTheme.typography.bodySmall,
-                )
                 var widgetOpen by rememberSaveable { mutableStateOf(false) }
-                ThemePlaceRow("Widget", widgetTheme, theme, widgetOpen) { widgetOpen = !widgetOpen }
+                ThemePlaceRow("Home-screen widget", widgetTheme, theme, widgetOpen) { widgetOpen = !widgetOpen }
                 if (widgetOpen) {
-                    ThemePicker(selected = widgetTheme, appTheme = theme, recent = emptyList(), allowSame = true) { option ->
+                    ThemePicker(selected = widgetTheme, appTheme = theme, recent = emptyList(), allowSame = true, rows = true) { option ->
                         prefs.widgetTheme = option
                         widgetTheme = option
                         QuoteWidgets.refresh(context)
                     }
                     Text("Moving themes show a still picture on the widget.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    listOf(false to "Add large", true to "Add small").forEach { (small, label) ->
-                        OutlinedButton(onClick = {
-                            if (!QuoteWidgets.requestPin(context, small)) {
-                                Toast.makeText(
-                                    context,
-                                    "Long-press an empty spot on your home screen, tap Widgets, and find Quotes on Lock.",
-                                    Toast.LENGTH_LONG,
-                                ).show()
-                            }
-                        }) { Text(label) }
+                var solaceOpen by rememberSaveable { mutableStateOf(false) }
+                Row(
+                    Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                        .clickable(onClickLabel = if (solaceOpen) "Close" else "Choose Solace's scene") { solaceOpen = !solaceOpen }
+                        .padding(horizontal = 14.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Column(Modifier.weight(1f)) {
+                        Text("Solace", style = MaterialTheme.typography.titleSmall)
+                        Text("A slow, calm scene behind the Solace tab", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
+                    Text(if (solaceOpen) "⌃" else "›", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
                 }
-            }
-        }
-        item(key = "ap-calm-wallpaper") {
-            var open by rememberSaveable { mutableStateOf(false) }
-            SettingsCard("Solace wallpaper") {
-                Text(
-                    "The Solace tab shows a slow, calm scene behind it, matching the sound you play.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                if (open) CalmWallpaperSettings() else TextButton(onClick = { open = true }) { Text("Change") }
+                if (solaceOpen) CalmWallpaperSettings()
             }
         }
         item(key = "t-wallpaper") {
@@ -2058,9 +2090,9 @@ private fun QuotesScreen(
                     Column(Modifier.weight(1f)) {
                         Text("Set as wallpaper")
                         Text(
-                            "The lock-screen theme's artwork with today's quote, on your lock and home screen. " +
-                                "Classic uses Starry Night. Moving follows the switch above.",
+                            "The lock-screen theme with today's quote, on your lock and home screen.",
                             style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
                     Button(onClick = { openWallpaperPicker(context) }, modifier = Modifier.padding(start = 12.dp)) { Text("Set") }
@@ -2076,7 +2108,6 @@ private fun QuotesScreen(
                     )
                 }
                 if (wallpaperQuote) {
-                    Text("Quote position", style = MaterialTheme.typography.labelLarge)
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         listOf(0.4f to "Higher", 0.55f to "Middle", 0.72f to "Lower").forEach { (pos, label) ->
                             FilterChip(
@@ -2089,10 +2120,93 @@ private fun QuotesScreen(
                             )
                         }
                     }
-                    Text(
-                        "Move it if it overlaps your lock-screen clock or notifications.",
-                        style = MaterialTheme.typography.bodySmall,
+                    Text("Move it if it overlaps your clock or notifications.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+        }
+        item(key = "ap-widget") {
+            SettingsCard("Widget") {
+                Text(
+                    "Today's quote on your home screen, large (with a heart and next) or small.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    listOf(false to "Add large", true to "Add small").forEach { (small, label) ->
+                        OutlinedButton(onClick = {
+                            if (!QuoteWidgets.requestPin(context, small)) {
+                                Toast.makeText(
+                                    context,
+                                    "Long-press an empty spot on your home screen, tap Widgets, and find Quotes on Lock.",
+                                    Toast.LENGTH_LONG,
+                                ).show()
+                            }
+                        }) { Text(label) }
+                    }
+                }
+            }
+        }
+    }
+
+    /**
+     * Appearance: a small preview pinned at the top while you scroll, four short tabs (Theme, Card & text,
+     * Lock screen & more, Voice) instead of one long page, and the themes in rows you swipe sideways.
+     */
+    @OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
+    fun LazyListScope.themesPage() {
+        stickyHeader(key = "ap-top") {
+            // Full width under the page's side margins, on a backing that hides what scrolls beneath it.
+            val edge = 16.dp
+            Column(
+                Modifier
+                    .layout { measurable, constraints ->
+                        val extra = edge.roundToPx()
+                        val placeable = measurable.measure(constraints.copy(minWidth = constraints.maxWidth + 2 * extra, maxWidth = constraints.maxWidth + 2 * extra))
+                        layout(constraints.maxWidth, placeable.height) { placeable.place(-extra, 0) }
+                    }
+                    .background(
+                        // solid behind the preview and tabs, fading out just below them
+                        (if (ThemeGroups.light(theme)) Color(0xFFF4F2EE) else Color(0xFF12151A)).let { band ->
+                            Brush.verticalGradient(0f to band, 0.88f to band, 1f to band.copy(alpha = 0f))
+                        },
                     )
+                    .padding(start = edge, end = edge, top = 4.dp, bottom = 10.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                if (apPreview) AppearancePreview(onHide = { apPreview = false; prefs.raw.edit().putBoolean("ap_preview", false).apply() })
+                // Four tabs that always fit, so none hides off the edge.
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+                    listOf("Theme", "Card & text", "Lock screen", "Voice").forEachIndexed { i, label ->
+                        val on = apTab == i
+                        val pill = RoundedCornerShape(18.dp)
+                        Box(
+                            Modifier.weight(if (i == 1 || i == 2) 1.3f else 1f).clip(pill)
+                                .background(if (on) MaterialTheme.colorScheme.primary else Color.Transparent)
+                                .border(1.dp, if (on) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.25f), pill)
+                                .selectable(selected = on, role = androidx.compose.ui.semantics.Role.Tab) { apTab = i; prefs.raw.edit().putInt("ap_tab", i).apply() }
+                                .padding(vertical = 9.dp),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Text(
+                                label, maxLines = 1, style = MaterialTheme.typography.labelLarge,
+                                color = if (on) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,
+                            )
+                        }
+                    }
+                }
+                if (!apPreview) TextButton(
+                    onClick = { apPreview = true; prefs.raw.edit().putBoolean("ap_preview", true).apply() },
+                    contentPadding = PaddingValues(horizontal = 4.dp),
+                ) { Text("Show the preview") }
+            }
+        }
+        when (apTab) {
+            0 -> appearanceThemeTab()
+            1 -> appearanceCardTab()
+            2 -> appearanceElsewhereTab()
+            else -> item(key = "ap-voice") {
+                SettingsCard("Read aloud") {
+                    ReadAloudSettings(prefs) { refreshNotification() }
                 }
             }
         }
@@ -2577,6 +2691,8 @@ private fun QuotesScreen(
     // Each page opens at its top (About starts at the update card, not wherever the home screen was scrolled to).
     val listState = androidx.compose.foundation.lazy.rememberLazyListState()
     LaunchedEffect(page) { listState.scrollToItem(0) }
+    // A new Appearance tab opens at its top, with the preview in view.
+    LaunchedEffect(apTab) { if (page == Page.THEMES) listState.scrollToItem(0) }
     Scaffold(
         bottomBar = {
             if (page in TABS) {

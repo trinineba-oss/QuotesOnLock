@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -74,12 +75,12 @@ object ThemeGroups {
 
 /** One theme as a tile: its picture, a sample quote in its own colours, and its name. [option] null means "same as the app". */
 @Composable
-private fun ThemeTile(option: AppTheme?, selected: Boolean, sameAs: AppTheme?, modifier: Modifier, onClick: () -> Unit) {
+private fun ThemeTile(option: AppTheme?, selected: Boolean, sameAs: AppTheme?, modifier: Modifier, height: androidx.compose.ui.unit.Dp = 96.dp, onClick: () -> Unit) {
     val shape = RoundedCornerShape(12.dp)
     val shown = option ?: sameAs
     val light = shown?.let { ThemeGroups.light(it) } ?: false
     Box(
-        modifier.height(96.dp).clip(shape)
+        modifier.height(height).clip(shape)
             .border(if (selected) 3.dp else 1.dp, if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant, shape)
             .clickable(onClickLabel = "Use ${option?.label ?: "the same theme as the app"}", onClick = onClick),
     ) {
@@ -118,6 +119,28 @@ private fun TileRows(items: List<AppTheme?>, selected: AppTheme?, sameAs: AppThe
     }
 }
 
+/** One group as a row swiped sideways, opening scrolled to the chosen theme if it is in the row. */
+@Composable
+private fun TileStrip(items: List<AppTheme?>, selected: AppTheme?, sameAs: AppTheme?, onPick: (AppTheme?) -> Unit) {
+    val at = items.indexOf(selected).coerceAtLeast(0)
+    val state = androidx.compose.foundation.lazy.rememberLazyListState(initialFirstVisibleItemIndex = (at - 1).coerceAtLeast(0))
+    androidx.compose.foundation.lazy.LazyRow(state = state, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        items(items.size) { i ->
+            val t = items[i]
+            ThemeTile(t, selected == t, sameAs, Modifier.width(112.dp), height = 80.dp) { onPick(t) }
+        }
+    }
+}
+
+/** A group's name, with how many themes it holds when they run off the side. */
+@Composable
+private fun GroupLabel(name: String, count: Int, rows: Boolean) {
+    Row(Modifier.fillMaxWidth().padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text(name.uppercase(), style = MaterialTheme.typography.labelSmall, letterSpacing = 1.2.sp, color = MaterialTheme.colorScheme.primary, modifier = Modifier.weight(1f))
+        if (rows && count > 3) Text("$count ›", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
+
 /**
  * The theme picker: filters (all, light, dark, moving, still), the themes grouped by mood with a sample quote on each,
  * recently used ones first, and an undo after each change. With [allowSame] (lock screen, widget) the first choice is
@@ -129,6 +152,8 @@ fun ThemePicker(
     appTheme: AppTheme,
     recent: List<AppTheme>,
     allowSame: Boolean,
+    /** Each group as one row swiped sideways (Appearance), instead of a grid. */
+    rows: Boolean = false,
     onPick: (AppTheme?) -> Unit,
 ) {
     var filter by rememberSaveable { mutableStateOf("all") }
@@ -158,11 +183,12 @@ fun ThemePicker(
                 TextButton(onClick = { onPick(before); undo = null }) { Text("Undo", color = MaterialTheme.colorScheme.inversePrimary) }
             }
         }
+        val tiles: @Composable (List<AppTheme?>) -> Unit = { list -> if (rows) TileStrip(list, selected, appTheme, ::pick) else TileRows(list, selected, appTheme, ::pick) }
         if (allowSame) TileRows(listOf(null), selected, appTheme, ::pick)
         val recentShown = recent.filter(keep).take(3)
         if (!allowSame && recentShown.isNotEmpty() && filter == "all") {
-            Text("RECENTLY USED", style = MaterialTheme.typography.labelSmall, letterSpacing = 1.2.sp, color = MaterialTheme.colorScheme.primary)
-            TileRows(recentShown, selected, appTheme, ::pick)
+            GroupLabel("Recently used", recentShown.size, rows)
+            tiles(recentShown)
         }
         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             listOf("all" to "All", "light" to "Light", "dark" to "Dark", "moving" to "Moving", "still" to "Still").forEach { (k, label) ->
@@ -172,8 +198,8 @@ fun ThemePicker(
         ThemeGroups.groups.forEach { (name, themes) ->
             val shown = themes.filter(keep)
             if (shown.isNotEmpty()) {
-                Text(name.uppercase(), style = MaterialTheme.typography.labelSmall, letterSpacing = 1.2.sp, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 4.dp))
-                TileRows(shown, selected, appTheme, ::pick)
+                GroupLabel(name, shown.size, rows)
+                tiles(shown)
             }
         }
     }
