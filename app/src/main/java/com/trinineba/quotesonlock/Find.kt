@@ -586,7 +586,7 @@ fun StartHereScreen(
     var view by rememberSaveable { mutableStateOf("") }
     when (view) {
         "read" -> { SomethingToRead(onBack = { view = "" }, onGo = onGo, onOpenAuthor = onOpenAuthor); return }
-        "tour" -> { AppTour(onBack = { view = "" }); return }
+        "tour" -> { HowToUseScreen(onBack = { view = "" }); return }
     }
     ToolScreen("Start here", onBack) {
         item {
@@ -607,7 +607,7 @@ fun StartHereScreen(
         item { FindLabel("OR JUST SEE WHAT'S HERE") }
         item {
             Text(
-                "Today · Discover · Yours · Solace: a one-minute look at the four places along the bottom ›",
+                "How to use the app: a short guide to every part, from the four tabs to the lock screen ›",
                 style = MaterialTheme.typography.bodyMedium,
                 modifier = Modifier.clickable { view = "tour" }.padding(vertical = 4.dp),
             )
@@ -686,31 +686,6 @@ private fun SomethingToRead(onBack: () -> Unit, onGo: (String) -> Unit, onOpenAu
 }
 
 /** The four places along the bottom, in a minute. */
-@Composable
-private fun AppTour(onBack: () -> Unit) {
-    ToolScreen("A quick look around", onBack) {
-        listOf(
-            Triple("Today", "Your quote for now", "Swipe for the next one; tap it to open its page with its context, more like it and your note. Save, share or put it on the lock screen."),
-            Triple("Discover", "Everything to explore", "Search everything at the top. Then Learn, reading paths, essays, Van Gogh's letters, how things work, great ideas, myths and folklore."),
-            Triple("Yours", "What you keep", "Favourites and your collections, Notes & journal (with a reading pane beside your writing), and quotes of your own."),
-            Triple("Solace", "For when it's too much", "A check-in, breathing, guided sessions read aloud, calming sounds, and gentle words for a feeling."),
-        ).forEach { (name, line, text) ->
-            item {
-                Column(
-                    Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh).padding(14.dp),
-                    verticalArrangement = Arrangement.spacedBy(3.dp),
-                ) {
-                    Text(name, fontFamily = BookSerif, fontSize = 19.sp)
-                    Text(line, style = MaterialTheme.typography.labelLarge, color = Gold)
-                    Text(text, style = MaterialTheme.typography.bodyMedium)
-                }
-            }
-        }
-        item { Spacer(Modifier.height(4.dp)) }
-        item { TextButton(onClick = onBack) { Text("Got it") } }
-    }
-}
-
 /** A compact journey tile for Discover's grid. */
 @Composable
 internal fun JourneyTile(title: String, subtitle: String, tint: Color, modifier: Modifier = Modifier, onClick: () -> Unit) {

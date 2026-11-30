@@ -891,6 +891,15 @@ private fun QuotesScreen(
                         },
                         modifier = Modifier.fillMaxWidth().height(52.dp),
                     ) { Text("Start reading") }
+                    TextButton(
+                        onClick = {
+                            prefs.welcomeDone = true
+                            welcome = false
+                            if (current == null) nextQuote()
+                            tool = "guide"
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                    ) { Text("Take the two-minute guide first") }
                 }
             }
         }
@@ -901,6 +910,11 @@ private fun QuotesScreen(
     val askWorryNotify = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
     tool?.let { t ->
         when (t) {
+            "guide" -> HowToUseScreen(
+                onBack = { tool = null },
+                onOpenLockSettings = { tool = null; page = Page.SCHEDULE },
+                onOpenAppearance = { tool = null; page = Page.THEMES },
+            )
             "sos" -> SosScreen(onBack = { tool = null }, onTool = { tool = it })
             "worry" -> WorryScreen(
                 prefs, onBack = { tool = null }, onStart = { tool = "worrytime" },
@@ -1216,6 +1230,8 @@ private fun QuotesScreen(
 
     fun LazyListScope.homePage() {
         tabHeader("Today")
+        // The first days: one small tip at a time.
+        if (TodayTips.current(prefs) >= 0) item(key = "home-tip") { TodayTipCard(prefs) { tool = "guide" } }
         // On a tall phone the quote sits lower, in the painting, rather than pressed against the top.
         item(key = "home-space") {
             val cfg = androidx.compose.ui.platform.LocalConfiguration.current
@@ -1605,6 +1621,9 @@ private fun QuotesScreen(
     }
 
     fun LazyListScope.settingsPage() {
+        item(key = "s-guide") {
+            ToolRow(R.drawable.ic_info, "How to use the app", "A short guide to every part, with the lock screen step by step") { tool = "guide" }
+        }
         item(key = "s-lock") {
             SoftCard(Modifier.fillMaxWidth(), onClick = { page = Page.SCHEDULE }) {
                 Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
