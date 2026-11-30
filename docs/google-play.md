@@ -32,12 +32,12 @@ keytool -genkeypair -v -keystore upload.jks -alias upload -keyalg RSA -keysize 4
 
 On GitHub: the repository › Settings › Secrets and variables › Actions › New repository secret. Add four:
 
-- `UPLOAD_KEYSTORE_B64`: the keystore file as base64 (`base64 -w0 upload.jks` on Linux, `base64 -i upload.jks` on a Mac)
+- `UPLOAD_KEYSTORE_B64`: the keystore file as base64. On Windows, in PowerShell: `[Convert]::ToBase64String([IO.File]::ReadAllBytes("upload.jks")) | Set-Clipboard`, then paste. On a Mac: `base64 -i upload.jks | pbcopy`. On Linux: `base64 -w0 upload.jks`. Paste the whole text, with nothing added.
 - `UPLOAD_KEYSTORE_PASSWORD`: the keystore password
 - `UPLOAD_KEY_ALIAS`: `upload` (or the alias you chose)
 - `UPLOAD_KEY_PASSWORD`: the key password
 
-From the next push, the Play bundle is signed with this key. Until then it is signed with the debug key, which Play refuses.
+From the next push, the Play bundle is signed with this key. The build checks the key first and names any mistake (text that isn't base64, a wrong password, a key name that isn't in the keystore), and prints the upload certificate's SHA-256 fingerprint, which you can compare with Play Console › Test and release › App integrity. Until then it is signed with the debug key, which Play refuses.
 
 ## 3. Create the app in Play Console
 

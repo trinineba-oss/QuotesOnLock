@@ -37,8 +37,27 @@ jobs:
           UPLOAD_KEY_PASSWORD: ${{ secrets.UPLOAD_KEY_PASSWORD }}
         run: |
           if [ -n "$UPLOAD_KEYSTORE_B64" ]; then
-            echo "$UPLOAD_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/upload.jks"
-            export UPLOAD_KEYSTORE_FILE="$RUNNER_TEMP/upload.jks"
+            KS="$RUNNER_TEMP/upload.jks"
+            # Accept the base64 text however it was made: wrapped lines, Windows line endings, spaces, and the
+            # BEGIN/END lines that Windows certutil adds.
+            if ! printf '%s' "$UPLOAD_KEYSTORE_B64" | tr -d ' \t\r\n' | sed -E 's/-----(BEGIN|END)[A-Z]*-----//g' | base64 -d > "$KS" 2>/dev/null; then
+              echo "::error::UPLOAD_KEYSTORE_B64 is not valid base64. Make it again from the keystore file (see docs/google-play.md, step 2) and paste the whole text into the secret."
+              exit 1
+            fi
+            # Check the key before building, so a mistake is named plainly.
+            if ! keytool -list -keystore "$KS" -storepass "$UPLOAD_KEYSTORE_PASSWORD" > /dev/null 2>&1; then
+              echo "::error::The keystore could not be opened: UPLOAD_KEYSTORE_PASSWORD is wrong, or UPLOAD_KEYSTORE_B64 is not the keystore file."
+              exit 1
+            fi
+            if ! keytool -list -keystore "$KS" -storepass "$UPLOAD_KEYSTORE_PASSWORD" -alias "$UPLOAD_KEY_ALIAS" > /dev/null 2>&1; then
+              echo "::error::The keystore has no key with the name in UPLOAD_KEY_ALIAS. The names it has:"
+              keytool -list -keystore "$KS" -storepass "$UPLOAD_KEYSTORE_PASSWORD" | grep -i "entry" || true
+              exit 1
+            fi
+            # The certificate's fingerprint is public: it can be compared with Play Console's "Upload key certificate".
+            echo "Upload key certificate SHA-256:"
+            keytool -list -v -keystore "$KS" -storepass "$UPLOAD_KEYSTORE_PASSWORD" -alias "$UPLOAD_KEY_ALIAS" | grep -E "SHA256:" || true
+            export UPLOAD_KEYSTORE_FILE="$KS"
             echo "Signing the bundle with the Play upload key."
           else
             echo "No upload key in the repository secrets: the bundle is signed with the debug key (not for Play)."
