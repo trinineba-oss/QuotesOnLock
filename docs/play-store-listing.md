@@ -58,3 +58,13 @@ PRIVATE BY DESIGN
 No account. No ads. No tracking. Quotes on Lock collects no data and has no internet access: everything you save stays on your phone.
 
 Take a breath. Find a line. Carry it with you.
+
+## Graphics (in `play-assets/`)
+
+| File | Play Console field | Size |
+|---|---|---|
+| `play_icon_512.png` | App icon | 512 × 512 PNG, matches the launcher icon |
+| `feature_graphic_1024x500.png` | Feature graphic | 1024 × 500, no transparency |
+| `screenshot_1.png` … `screenshot_8.png` | Phone screenshots, in this order | 1080 × 1920 (9:16) |
+
+Screenshot captions: 1 A quiet line on your lock screen · 2 Van Gogh's sky, gently swirling · 3 Tales from around the world, in their country's colours · 4 Great ideas, essays and curiosity trails · 5 A gentle place for harder days · 6 Northern lights, living paintings and more · 7 Search the way you think, typos and all · 8 Themes, fonts and colours, with a live preview. The phone screens are rendered from the app itself; no quotes from authors still in copyright appear in them.
