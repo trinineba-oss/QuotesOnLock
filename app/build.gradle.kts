@@ -59,12 +59,16 @@ android {
         create("github") {
             dimension = "store"
             buildConfigField("boolean", "UPDATES", "true")
+            buildConfigField("boolean", "TESTING", "false")
             // Same shared key as earlier builds, so a release build installs over the app already on phones.
             signingConfig = signingConfigs.getByName("debug")
         }
         create("play") {
             dimension = "store"
             buildConfigField("boolean", "UPDATES", "false")
+            // The closed test on Google Play: the welcome thanks testers and links to their group.
+            // Set to "false" before the release to everyone.
+            buildConfigField("boolean", "TESTING", "true")
             // The Play upload key when CI has it; otherwise the debug key, so the bundle still builds for checking.
             signingConfig = signingConfigs.findByName("upload") ?: signingConfigs.getByName("debug")
         }

@@ -798,6 +798,22 @@ private fun QuotesScreen(
                 item(key = "w-title") {
                     Text("Welcome to Quotes on Lock", style = MaterialTheme.typography.headlineMedium, modifier = Modifier.padding(top = 8.dp))
                 }
+                // The closed test: a thank-you to the first people trying the app, and a way to say what they think.
+                if (BuildConfig.TESTING) item(key = "w-thanks") {
+                    SoftCard(Modifier.fillMaxWidth()) {
+                        Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Text("THANK YOU FOR TESTING", style = MaterialTheme.typography.labelSmall, letterSpacing = 1.4.sp, color = MaterialTheme.colorScheme.primary)
+                            Text("You're one of the very first", fontFamily = BookSerif, fontSize = 22.sp)
+                            Text(
+                                "Thank you for giving Quotes on Lock your time before anyone else. Explore as you like, keep it for " +
+                                    "the 14 days of the test, and tell me anything that feels confusing, broken or lovely. " +
+                                    "Every note helps it find its way to Google Play.",
+                                style = MaterialTheme.typography.bodyMedium,
+                            )
+                            OutlinedButton(onClick = { Helplines.browse(context, TESTERS_GROUP) }) { Text("Send feedback") }
+                        }
+                    }
+                }
                 item(key = "w-quote") {
                     SoftCard(Modifier.fillMaxWidth()) {
                         Column(Modifier.padding(18.dp)) {
@@ -855,7 +871,8 @@ private fun QuotesScreen(
                         Text(theme.label, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
                     }
                 }
-                item(key = "w-updates") {
+                // Only the GitHub build updates itself; Play updates the Play build.
+                if (BuildConfig.UPDATES) item(key = "w-updates") {
                     WelcomeStep(
                         R.drawable.ic_info,
                         "Updates come from GitHub",
@@ -2764,3 +2781,6 @@ private fun parentOf(page: Page, lastTab: Page): Page = when (page) {
 private fun DiscoverLabel(text: String) {
     Text(text.uppercase(), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary, letterSpacing = 1.2.sp)
 }
+
+/** Where closed-test testers meet and leave feedback. */
+internal const val TESTERS_GROUP = "https://groups.google.com/g/quotes-on-lock-testers"
