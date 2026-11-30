@@ -26,6 +26,22 @@ jobs:
         with:
           name: quotes-on-lock
           path: app/build/outputs/apk/githubFull/release/app-github-full-release.apk
+      - name: Publish APK to the "latest" release
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/outputs/apk/githubFull/release/app-github-full-release.apk quotes-on-lock.apk
+          # version.json is what the in-app updater reads (build number, change summary, APK size).
+          python3 -c 'import json,os,subprocess; print(json.dumps({"build": int(os.environ["GITHUB_RUN_NUMBER"]), "notes": subprocess.check_output(["git","log","-1","--format=%s"], text=True).strip(), "size": os.path.getsize("quotes-on-lock.apk")}))' > version.json
+          cat version.json
+          gh release delete latest --cleanup-tag --yes || true
+          gh release create latest quotes-on-lock.apk version.json \
+            --target "$GITHUB_SHA" \
+            --prerelease \
+            --title "Latest build" \
+            --notes "Build ${GITHUB_RUN_NUMBER} ($(git log -1 --format=%h))
+          $(git log -1 --format=%s)"
       # The Google Play build: an App Bundle with no updater and no internet access. It is signed with the
       # Play upload key when the repository has the UPLOAD_* secrets; without them it is signed with the shared
       # debug key, which Play will not accept, so the bundle is for checking only.
@@ -41,6 +57,12 @@ jobs:
             # Accept the base64 text however it was made: wrapped lines, Windows line endings, spaces, and the
             # BEGIN/END lines that Windows certutil adds.
             if ! printf '%s' "$UPLOAD_KEYSTORE_B64" | tr -d ' \t\r\n' | sed -E 's/-----(BEGIN|END)[A-Z]*-----//g' | base64 -d > "$KS" 2>/dev/null; then
+              # Clues only, never the value: how long it is, whether it has characters base64 never uses, and
+              # whether it starts the way an encoded keystore does (JKS: "/u3+7", PKCS12: "MII").
+              CLEAN="$(printf '%s' "$UPLOAD_KEYSTORE_B64" | tr -d ' \t\r\n')"
+              echo "The secret is ${#CLEAN} characters long (an encoded keystore is usually 2,000 to 4,000)."
+              if printf '%s' "$CLEAN" | grep -q '[^A-Za-z0-9+/=-]'; then echo "It contains characters that never appear in base64."; fi
+              case "$CLEAN" in /u3+7*|MII*) echo "It starts like an encoded keystore, so part of it may be missing or changed." ;; *) echo "It does not start like an encoded keystore: it may be something else pasted by mistake." ;; esac
               echo "::error::UPLOAD_KEYSTORE_B64 is not valid base64. Make it again from the keystore file (see docs/google-play.md, step 2) and paste the whole text into the secret."
               exit 1
             fi
@@ -67,19 +89,3 @@ jobs:
         with:
           name: quotes-on-lock-play-bundle
           path: app/build/outputs/bundle/playFullRelease/app-play-full-release.aab
-      - name: Publish APK to the "latest" release
-        if: github.event_name == 'push'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          cp app/build/outputs/apk/githubFull/release/app-github-full-release.apk quotes-on-lock.apk
-          # version.json is what the in-app updater reads (build number, change summary, APK size).
-          python3 -c 'import json,os,subprocess; print(json.dumps({"build": int(os.environ["GITHUB_RUN_NUMBER"]), "notes": subprocess.check_output(["git","log","-1","--format=%s"], text=True).strip(), "size": os.path.getsize("quotes-on-lock.apk")}))' > version.json
-          cat version.json
-          gh release delete latest --cleanup-tag --yes || true
-          gh release create latest quotes-on-lock.apk version.json \
-            --target "$GITHUB_SHA" \
-            --prerelease \
-            --title "Latest build" \
-            --notes "Build ${GITHUB_RUN_NUMBER} ($(git log -1 --format=%h))
-          $(git log -1 --format=%s)"
