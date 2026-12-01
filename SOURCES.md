@@ -548,6 +548,7 @@ Seven of the living themes are painted the same way (Mystic Mountain is the phot
 - Mystic Mountain: "Hubble Captures Spectacular 'Landscape' in the Carina Nebula" (2010), NASA, ESA, M. Livio and the Hubble 20th Anniversary Team (STScI), released by NASA; shown as the photograph, not painted.
 
 - Candle on the table: a scene painted for the app (a pillar candle on a wooden table against a warm wall), finished with the same light brushwork; its flame is drawn live.
+- The bar at night: a bartender's dream bar, artwork shared by the developer's family and used with permission. The right-hand part of the picture is shown, panning slowly along the bar; the lamplight, the glints on the glass and the dust in the light are drawn live.
 
 The earlier drawn versions of Falling blossoms, Floating lanterns, Butterflies, Space and Candlelight are kept alongside these.
 

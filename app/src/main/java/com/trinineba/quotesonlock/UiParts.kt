@@ -333,6 +333,7 @@ internal fun themePicture(option: AppTheme): Int? = when (option) {
     AppTheme.L_MEADOW -> R.drawable.living_meadow_frame
     AppTheme.L_CANDLE -> R.drawable.living_candle_frame
     AppTheme.L_SPACE -> R.drawable.living_space_frame
+    AppTheme.L_BAR -> R.drawable.living_bar_frame
     AppTheme.SEA -> R.drawable.sea_frame
     AppTheme.VITRUVIAN -> R.drawable.vitruvian_frame
     AppTheme.BLACK -> R.drawable.black_frame
