@@ -44,6 +44,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.material3.IconButton
 import androidx.compose.ui.layout.layout
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -121,6 +122,7 @@ class MainActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         Motion.refresh(this)
+        Pause.refresh(this)
     }
 
     companion object {
@@ -185,6 +187,7 @@ class MainActivity : ComponentActivity() {
         CalmScene.load(this)
         TimeOfDay.load(prefs)
         Motion.refresh(this)
+        Pause.refresh(this)
         Rating.noteFirstOpen(this)
         QuoteTypefaces.init(this)
         setContent {
@@ -394,6 +397,9 @@ private fun QuotesScreen(
     // The quote page (a tap on a quote), with the tab it opens on.
     var quotePage by remember { mutableStateOf<Pair<Quote, String?>?>(null) }
     var cardMenu by remember { mutableStateOf(false) }
+    // "More like this", opened from the card's More menu.
+    var likeOpen by remember { mutableStateOf<Quote?>(null) }
+    val pausedUntil by Pause.until.collectAsState()
     // The tab Settings was opened from, so Back returns there.
     var lastTab by rememberSaveable { mutableStateOf(Page.HOME) }
     // Appearance opened straight from a tab's palette button goes back to that tab, not to Settings.
@@ -694,6 +700,7 @@ private fun QuotesScreen(
         collections = repo.collections()
         if (favFilter != null && favFilter !in collections) favFilter = null
     }
+    likeOpen?.let { q -> MoreLikeThisSheet(q, { likeOpen = null }, { refreshFavorites() }) }
 
     fun toggleFavorite(quote: Quote) {
         val saving = favorites.none { it.text == quote.text }
@@ -950,6 +957,15 @@ private fun QuotesScreen(
                         },
                         modifier = Modifier.fillMaxWidth(),
                     ) { Text("Take the two-minute guide first") }
+                    TextButton(
+                        onClick = {
+                            prefs.welcomeDone = true
+                            welcome = false
+                            if (current == null) nextQuote()
+                            page = Page.HOME
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                    ) { Text("Skip, straight to quotes", color = MaterialTheme.colorScheme.onSurfaceVariant) }
                 }
             }
         }
@@ -1240,12 +1256,13 @@ private fun QuotesScreen(
     }
 
     /** The title of a tab, with the settings gear. */
+    @OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
     fun LazyListScope.tabHeader(title: String) {
         item(key = "tab-header-$title") {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(title, style = MaterialTheme.typography.headlineMedium, modifier = Modifier.weight(1f))
-                // Search everything, from any tab.
-                Box(
+                // Search everything, from any tab (Discover has its own search bar, so not twice there).
+                if (page != Page.DISCOVER) Box(
                     modifier = Modifier
                         .size(44.dp)
                         .clip(CircleShape)
@@ -1253,26 +1270,18 @@ private fun QuotesScreen(
                         .clickable(onClickLabel = "Search everything") { browse = listOf("find") },
                     contentAlignment = Alignment.Center,
                 ) { Icon(painterResource(R.drawable.ic_search), contentDescription = "Search", tint = MaterialTheme.colorScheme.primary) }
-                Spacer(Modifier.width(8.dp))
-                // Appearance, one tap away. On Solace it chooses Solace's own scene.
-                val solace = page == Page.TOOLBOX
+                if (page != Page.DISCOVER) Spacer(Modifier.width(8.dp))
+                // Settings; a long press goes straight to Appearance (also in Settings and in the quote's More).
                 Box(
                     modifier = Modifier
                         .size(44.dp)
                         .clip(CircleShape)
                         .background(MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.7f))
-                        .clickable(onClickLabel = if (solace) "Solace's scene" else "Appearance") {
-                            if (solace) solaceScene = true else { lastTab = page; appearanceFromTab = true; page = Page.THEMES }
-                        },
-                    contentAlignment = Alignment.Center,
-                ) { Icon(painterResource(R.drawable.ic_palette), contentDescription = if (solace) "Solace's scene" else "Appearance", tint = MaterialTheme.colorScheme.primary) }
-                Spacer(Modifier.width(8.dp))
-                Box(
-                    modifier = Modifier
-                        .size(44.dp)
-                        .clip(CircleShape)
-                        .background(MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.7f))
-                        .clickable(onClickLabel = "Settings") { lastTab = page; appearanceFromTab = false; page = Page.SETTINGS },
+                        .combinedClickable(
+                            onClickLabel = "Settings",
+                            onLongClickLabel = "Appearance",
+                            onLongClick = { lastTab = page; appearanceFromTab = true; page = Page.THEMES },
+                        ) { lastTab = page; appearanceFromTab = false; page = Page.SETTINGS },
                     contentAlignment = Alignment.Center,
                 ) { Icon(painterResource(R.drawable.ic_settings), contentDescription = "Settings", tint = MaterialTheme.colorScheme.primary) }
             }
@@ -1281,8 +1290,12 @@ private fun QuotesScreen(
 
     fun LazyListScope.homePage() {
         tabHeader("Today")
-        // The first days: one small tip at a time.
-        if (TodayTips.current(prefs) >= 0) item(key = "home-tip") { TodayTipCard(prefs) { tool = "guide" } }
+        // One notice at a time: while paused, the small paused line; otherwise, in the first week, the day's tip.
+        if (pausedUntil != 0L) {
+            item(key = "home-paused") { TodayPauseLine(pausedUntil) }
+        } else if (TodayTips.current(prefs) >= 0) {
+            item(key = "home-tip") { TodayTipCard(prefs) { tool = "guide" } }
+        }
         // On a tall phone the quote sits lower, in the painting, rather than pressed against the top.
         item(key = "home-space") {
             val cfg = androidx.compose.ui.platform.LocalConfiguration.current
@@ -1417,7 +1430,6 @@ private fun QuotesScreen(
                                     )
                                 }
                             }
-                            ReadAloudButton(quote)
                         }
                         Folk.paletteFor(quote)?.let { FolkChip(it) }
                         quote.brief?.let { brief ->
@@ -1461,33 +1473,26 @@ private fun QuotesScreen(
                                 }
                             }
                         }
-                        MoreLikeThisAction(quote) { refreshFavorites() }
                         Box {
                             QuoteAction(R.drawable.ic_more_horiz, "More", enabled = quote != null) { cardMenu = true }
                             if (quote != null) androidx.compose.material3.DropdownMenu(expanded = cardMenu, onDismissRequest = { cardMenu = false }) {
+                                val likeAvailable = remember(quote.text) { MoreLikeThis.has(context, quote) }
+                                // Reflect, Read aloud and More like this live here, so the card itself stays calm.
+                                if (reflectOn) androidx.compose.material3.DropdownMenuItem(
+                                    text = { Column { Text("Reflect"); Text(Journal.promptFor(quote), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2) } },
+                                    onClick = { cardMenu = false; writingAbout = quote },
+                                )
+                                androidx.compose.material3.DropdownMenuItem(text = { val reading by QuoteVoice.speaking.collectAsState(); Text(if (reading == quote.text) "Stop reading" else "Read aloud") }, onClick = { cardMenu = false; QuoteVoice.toggle(context, quote) })
+                                if (likeAvailable) androidx.compose.material3.DropdownMenuItem(text = { Text("More like this") }, onClick = { cardMenu = false; likeOpen = quote })
                                 androidx.compose.material3.DropdownMenuItem(text = { Text("Open the quote page") }, onClick = { cardMenu = false; quotePage = quote to null })
                                 if (QuoteContext.has(context, quote)) androidx.compose.material3.DropdownMenuItem(text = { Text("Read it in context") }, onClick = { cardMenu = false; quotePage = quote to "Context" })
-                                androidx.compose.material3.DropdownMenuItem(text = { val reading by QuoteVoice.speaking.collectAsState(); Text(if (reading == quote.text) "Stop reading" else "Read aloud") }, onClick = { cardMenu = false; QuoteVoice.toggle(context, quote) })
                                 if (swipeCard && canGoBack) androidx.compose.material3.DropdownMenuItem(text = { Text("Previous quote") }, onClick = { cardMenu = false; previousQuote() })
                                 androidx.compose.material3.DropdownMenuItem(text = { Text("Copy text") }, onClick = { cardMenu = false; QuoteClipboard.copy(context, quote) })
                                 androidx.compose.material3.DropdownMenuItem(text = { Text("Share as a picture") }, onClick = { cardMenu = false; QuoteShare.share(context, quote) })
                                 androidx.compose.material3.DropdownMenuItem(text = { Text("Share as a story (tall)") }, onClick = { cardMenu = false; QuoteShare.share(context, quote, story = true) })
                                 androidx.compose.material3.DropdownMenuItem(text = { Text("Share as text") }, onClick = { cardMenu = false; shareText(context, quote) })
+                                androidx.compose.material3.DropdownMenuItem(text = { Text("Appearance") }, onClick = { cardMenu = false; lastTab = page; appearanceFromTab = true; page = Page.THEMES })
                             }
-                        }
-                    }
-                    // A quiet question to think with, inside the card where it reads easily; writing stays on the phone.
-                    if (reflectOn) quote?.let { q ->
-                        HorizontalDivider(color = MaterialTheme.colorScheme.primary.copy(alpha = 0.2f))
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text(
-                                Journal.promptFor(q),
-                                style = MaterialTheme.typography.bodyMedium,
-                                fontStyle = androidx.compose.ui.text.font.FontStyle.Italic,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.weight(1f),
-                            )
-                            TextButton(onClick = { writingAbout = q }) { Text("Reflect") }
                         }
                     }
                 }
@@ -1495,8 +1500,8 @@ private fun QuotesScreen(
         }
         // The hint is for newcomers: shown for the first three days, then the card speaks for itself.
         val hintSince = prefs.homeHintSince.let { if (it == 0L) System.currentTimeMillis().also { now -> prefs.homeHintSince = now } else it }
-        // ...or until they've swiped five times, whichever comes first.
-        val showHint = System.currentTimeMillis() - hintSince < 3L * 24 * 60 * 60 * 1000 && prefs.raw.getInt("swipes", 0) < 5
+        // ...or until they've swiped once, whichever comes first.
+        val showHint = System.currentTimeMillis() - hintSince < 3L * 24 * 60 * 60 * 1000 && prefs.raw.getInt("swipes", 0) < 1
         if (current != null && showHint) item(key = "home-hint") {
             Text(
                 if (swipeCard) "Swipe for the next quote · tap it to open" else "Tap the quote to open it",
@@ -1508,8 +1513,14 @@ private fun QuotesScreen(
                 textAlign = androidx.compose.ui.text.style.TextAlign.Center,
             )
         }
-        item(key = "home-otd") { OnThisDayCard { LibraryLinks.open.value = "onthisday" } }
-        if (prefs.raw.getBoolean("affirm_today", false)) item(key = "home-affirm") { AffirmTodayCard { page = Page.TOOLBOX; tool = "affirm:today" } }
+        // On this day and the day's affirmation, folded into one quiet row until asked for.
+        item(key = "home-more") {
+            MoreFromToday(
+                affirm = prefs.raw.getBoolean("affirm_today", false),
+                onOnThisDay = { LibraryLinks.open.value = "onthisday" },
+                onAffirm = { page = Page.TOOLBOX; tool = "affirm:today" },
+            )
+        }
         // Room at the end, so the last card scrolls clear of the floating tab bar.
         item(key = "home-end") { Spacer(Modifier.height(28.dp)) }
     }
@@ -1530,7 +1541,7 @@ private fun QuotesScreen(
             }
         }
         // New here? A card until "Start here" has been opened once; after that, a small link at the end of the page.
-        if (!prefs.raw.getBoolean("start_seen", false)) item(key = "d-start") { StartHereCard { browse = listOf("start") } }
+        if (Notices.startHere(prefs)) item(key = "d-start") { StartHereCard { browse = listOf("start") } }
         item(key = "d-resume") {
             // Continue: the latest place in each Library room, a reading path in progress, and today's lesson if not yet done.
             val resume = remember(page, browse) {
@@ -1606,16 +1617,29 @@ private fun QuotesScreen(
                 Triple("Connections", "Who read whom", "connections"),
                 Triple("Authors", "%,d voices".format(authorCount), BrowsePage.SEARCH),
             )
+            // One row to begin with; See all opens the rest, and the choice is remembered.
+            var all by remember { mutableStateOf(prefs.raw.getBoolean("explore_all", false)) }
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                DiscoverLabel("Explore")
-                tiles.chunked(3).forEach { row ->
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    DiscoverLabel("Explore")
+                    Spacer(Modifier.weight(1f))
+                    Text(
+                        if (all) "Show fewer" else "See all ${tiles.size} ›",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.clip(RoundedCornerShape(10.dp))
+                            .clickable { all = !all; prefs.raw.edit().putBoolean("explore_all", all).apply() }
+                            .padding(horizontal = 8.dp, vertical = 6.dp),
+                    )
+                }
+                (if (all) tiles else tiles.take(3)).chunked(3).forEach { row ->
                     Row(Modifier.height(androidx.compose.foundation.layout.IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         row.forEach { (title, sub, route) -> MiniTile(title, sub, Modifier.weight(1f).fillMaxHeight()) { browse = listOf(route) } }
                     }
                 }
             }
         }
-        if (prefs.raw.getBoolean("start_seen", false)) item(key = "d-start-link") {
+        if (!Notices.startHere(prefs)) item(key = "d-start-link") {
             Text(
                 "Not sure where to begin? Start here ›",
                 style = MaterialTheme.typography.bodyMedium,
@@ -1695,6 +1719,7 @@ private fun QuotesScreen(
     }
 
     fun LazyListScope.settingsPage() {
+        item(key = "s-pause") { PauseRow() }
         item(key = "s-guide") {
             ToolRow(R.drawable.ic_info, "How to use the app", "A short guide to every part, with the lock screen step by step") { tool = "guide" }
         }
@@ -2614,7 +2639,11 @@ private fun QuotesScreen(
     fun LazyListScope.toolboxPage() {
         tabHeader("Solace")
         item(key = "tb-ask") {
-            Text("What would help right now?", style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text("What would help right now?", style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
+                // Solace's own scene (the palette button used to be in the header).
+                TextButton(onClick = { solaceScene = true }) { Text("Scene") }
+            }
         }
         item(key = "tb-sos") { SosButton { tool = "sos" } }
         // How are you right now? comes first: one tap leads to what fits the feeling.

@@ -53,6 +53,7 @@ object DailyQuote {
 
     fun show(context: Context) {
         val app = context.applicationContext
+        if (Pause.active(app)) return
         val prefs = QuotePrefs(app)
         val repo = QuoteRepository(app, prefs)
         val currentText = prefs.currentText

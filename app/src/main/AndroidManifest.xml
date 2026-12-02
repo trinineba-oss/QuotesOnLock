@@ -58,6 +58,10 @@
             android:name=".NextPartReceiver"
             android:exported="false" />
 
+        <receiver
+            android:name=".PauseQuoteReceiver"
+            android:exported="false" />
+
         <service
             android:name=".QuoteWallpaperService"
             android:exported="true"

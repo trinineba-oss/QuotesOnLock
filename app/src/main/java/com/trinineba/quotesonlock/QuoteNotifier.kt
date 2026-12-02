@@ -21,6 +21,8 @@ object QuoteNotifier {
     @SuppressLint("MissingPermission") // guarded by areNotificationsEnabled()
     fun show(context: Context, quote: Quote) {
         val appContext = context.applicationContext
+        // While paused the lock-screen quote steps aside; Resume (or the pause running out) brings it back.
+        if (Pause.active(appContext)) { cancel(appContext); return }
         ensureChannel(appContext)
         val manager = NotificationManagerCompat.from(appContext)
         if (!manager.areNotificationsEnabled()) return
@@ -45,10 +47,10 @@ object QuoteNotifier {
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
 
-        val copy = PendingIntent.getBroadcast(
+        val pause = PendingIntent.getBroadcast(
             appContext,
             3,
-            Intent(appContext, CopyQuoteReceiver::class.java),
+            Intent(appContext, PauseQuoteReceiver::class.java),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
 
@@ -84,7 +86,9 @@ object QuoteNotifier {
             .setShowWhen(false)
             .setPriority(NotificationCompat.PRIORITY_LOW)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
-        if (QuoteRepository(appContext, prefs).hasPrevious()) {
+        // Android shows three buttons at most: Previous, then Pause (or Read aloud, if chosen), then Next quote.
+        val hasPrevious = QuoteRepository(appContext, prefs).hasPrevious()
+        if (hasPrevious) {
             builder.addAction(0, appContext.getString(R.string.action_previous), previous)
         }
         if (prefs.notifRead) {
@@ -95,8 +99,9 @@ object QuoteNotifier {
                 PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
             )
             builder.addAction(0, appContext.getString(R.string.action_read), read)
-        } else {
-            builder.addAction(0, appContext.getString(R.string.action_copy), copy)
+        }
+        if (!prefs.notifRead || !hasPrevious) {
+            builder.addAction(0, appContext.getString(R.string.action_pause), pause)
         }
         builder.addAction(0, appContext.getString(R.string.action_next), next)
         manager.notify(NOTIFICATION_ID, builder.build())

@@ -116,7 +116,7 @@ fun ReadAloudSettings(prefs: QuotePrefs, onLockScreenChanged: () -> Unit) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text("Read aloud on the lock-screen card")
-                Text("Puts a \"Read aloud\" button on the card in place of Copy.", style = MaterialTheme.typography.bodySmall)
+                Text("Puts a \"Read aloud\" button on the card in place of Pause.", style = MaterialTheme.typography.bodySmall)
             }
             Switch(checked = notifRead, onCheckedChange = {
                 notifRead = it

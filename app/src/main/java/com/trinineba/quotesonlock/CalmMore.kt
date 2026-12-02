@@ -441,6 +441,7 @@ object Worries {
     /** The gentle reminder, only when something is waiting. */
     fun remind(context: Context) {
         val app = context.applicationContext
+        if (Pause.active(app)) return
         val n = all(QuotePrefs(app)).size
         if (n == 0) return
         val channel = NotificationChannel(CHANNEL_ID, "Worry time", NotificationManager.IMPORTANCE_DEFAULT).apply {

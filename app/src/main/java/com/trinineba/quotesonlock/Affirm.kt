@@ -179,6 +179,7 @@ object Affirm {
 
     fun notifyToday(context: Context) {
         val app = context.applicationContext
+        if (Pause.active(app)) return
         val line = today(app) ?: return
         val channel = NotificationChannel(CHANNEL_ID, "Morning affirmation", NotificationManager.IMPORTANCE_DEFAULT).apply {
             description = "A quiet line to start the day, at the time you chose"

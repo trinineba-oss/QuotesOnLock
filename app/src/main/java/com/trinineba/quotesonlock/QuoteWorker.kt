@@ -13,6 +13,8 @@ class QuoteWorker(context: Context, params: WorkerParameters) : Worker(context, 
         val prefs = QuotePrefs(applicationContext)
         // Rotation runs for the lock-screen card and for home-screen widgets.
         if (!prefs.enabled && !QuoteWidgets.hasAny(applicationContext)) return Result.success()
+        // Paused: nothing changes until the pause is over.
+        if (Pause.active(applicationContext)) return Result.success()
         QuoteRepository(applicationContext, prefs).advance()?.let {
             if (prefs.enabled) QuoteNotifier.show(applicationContext, it)
         }
