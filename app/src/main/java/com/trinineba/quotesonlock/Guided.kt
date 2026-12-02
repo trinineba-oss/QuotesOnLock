@@ -606,7 +606,7 @@ fun FeelNowDialog(tool: String, onDone: () -> Unit) {
                 Text("After ${CalmLog.name(context, tool)}. Optional; it helps Calm suggest what works for you.", style = MaterialTheme.typography.bodyMedium)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     listOf(1 to "Better", 0 to "The same", -1 to "Worse").forEach { (r, label) ->
-                        OutlinedButton(onClick = { CalmLog.record(context, tool, r); onDone() }) { Text(label) }
+                        OutlinedButton(onClick = { CalmLog.record(context, tool, r); if (r == 1) Rating.goodMoment(context); onDone() }) { Text(label) }
                     }
                 }
             }

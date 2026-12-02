@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- An app-icon shortcut: the gold symbol on a night-blue circle, like the app icon. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path android:fillColor="#FF1B2546" android:pathData="M12,0A12,12 0,1 1,11.99,0Z" />
+    <group android:scaleX="0.55" android:scaleY="0.55" android:pivotX="12" android:pivotY="12">
+        <path android:fillColor="#FFF2D49A" android:pathData="M7 18h2V6H7v12zm4 4h2V2h-2v20zm-8-8h2v-4H3v4zm12 4h2V6h-2v12zm4-8v4h2v-4h-2z" />
+    </group>
+</vector>

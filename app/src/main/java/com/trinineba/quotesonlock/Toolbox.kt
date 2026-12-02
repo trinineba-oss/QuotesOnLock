@@ -137,7 +137,7 @@ internal fun ToolScreen(title: String, onBack: () -> Unit, content: androidx.com
                             .background(MaterialTheme.colorScheme.surfaceContainerHighest)
                             .clickable(onClickLabel = "Back", onClick = onBack),
                         contentAlignment = Alignment.Center,
-                    ) { Icon(painterResource(R.drawable.ic_arrow_back), contentDescription = null) }
+                    ) { Icon(painterResource(R.drawable.ic_arrow_back), contentDescription = "Back") }
                     Text(title, style = MaterialTheme.typography.headlineMedium, modifier = Modifier.padding(start = 14.dp))
                 }
             }

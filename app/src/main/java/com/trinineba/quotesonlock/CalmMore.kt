@@ -1,5 +1,9 @@
 package com.trinineba.quotesonlock
 
+import androidx.compose.ui.semantics.contentDescription
+
+import androidx.compose.ui.semantics.semantics
+
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
@@ -383,7 +387,12 @@ fun LookScreen(scene: LookScene, onBack: () -> Unit, onFinished: () -> Unit) {
             Modifier.statusBarsPadding().padding(12.dp).size(44.dp).clip(CircleShape)
                 .background(Color.White.copy(alpha = 0.08f)).clickable(onClickLabel = "Back", onClick = onBack),
             contentAlignment = Alignment.Center,
-        ) { Text("←", color = Color.White, fontSize = 22.sp) }
+        ) {
+            Text(
+                "←", color = Color.White, fontSize = 22.sp,
+                modifier = Modifier.semantics { contentDescription = "Back" },
+            )
+        }
     }
 }
 

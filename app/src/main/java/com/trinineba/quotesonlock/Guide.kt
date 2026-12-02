@@ -57,7 +57,7 @@ import kotlinx.coroutines.launch
 private val GuideGold = Color(0xFFF2D49A)
 
 /** The guide's parts, in order, with the label of each quick link. */
-private val GUIDE_PARTS = listOf("Getting around", "A quote", "Lock screen", "Your look", "Solace", "Tips")
+private val GUIDE_PARTS = listOf("Getting around", "A quote", "Lock screen", "Not showing?", "Your look", "Solace", "Tips")
 
 /**
  * The guide. [onOpenLockSettings] (optional) opens Settings › Lock screen & daily quote from the lock-screen part;
@@ -87,7 +87,7 @@ fun HowToUseScreen(onBack: () -> Unit, onOpenLockSettings: (() -> Unit)? = null,
                         Modifier.size(48.dp).clip(CircleShape).background(MaterialTheme.colorScheme.surfaceContainerHighest)
                             .clickable(onClickLabel = "Back", onClick = onBack),
                         contentAlignment = Alignment.Center,
-                    ) { Icon(painterResource(R.drawable.ic_arrow_back), contentDescription = null) }
+                    ) { Icon(painterResource(R.drawable.ic_arrow_back), contentDescription = "Back") }
                     Text("How to use the app", style = MaterialTheme.typography.headlineMedium, modifier = Modifier.padding(start = 14.dp))
                 }
             }
@@ -143,13 +143,30 @@ fun HowToUseScreen(onBack: () -> Unit, onOpenLockSettings: (() -> Unit)? = null,
                     "2" to "Turn on the switch beside Lock screen & daily quote, and allow notifications when Android asks",
                     "3" to "Tap that row to choose how often the quote changes",
                 )
-                onOpenLockSettings?.let { open -> LinkRow("Open it straight away ›", open) }
+                onOpenLockSettings?.let { open -> LinkRow("Open it straight away ›", onClick = open) }
                 Text("Also", style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 6.dp))
                 Steps(
                     "Widget" to "Look › Lock screen › Add large or Add small",
                     "Live wallpaper" to "Look › Lock screen › Live wallpaper › Set",
                     "A morning word" to "Solace › Words to stand on › A morning affirmation",
                 )
+            }
+            guidePart("g-lockhelp", "IF IT DOESN'T SHOW", "Not seeing quotes on your lock screen?") {
+                Text(
+                    "The lock-screen quote is a quiet notification, so it never buzzes. Some phones hide quiet notifications on the lock screen, or stop apps in the background to save battery. Find your phone below:",
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+                Defs(
+                    "Most phones" to "Settings › Notifications › Notifications on lock screen › choose \"Show conversations, default, and silent\"",
+                    "Samsung" to "Settings › Notifications › Lock screen notifications › turn it on and choose to show content. Then Settings › Battery › Background usage limits: make sure Quotes on Lock isn't a sleeping app",
+                    "Xiaomi, Redmi, POCO" to "Settings › Apps › Quotes on Lock: turn on Autostart, set Battery saver to No restrictions, and allow lock screen notifications",
+                    "Others" to "In the app's settings, allow notifications on the lock screen and set its battery use to Unrestricted",
+                )
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    val context = androidx.compose.ui.platform.LocalContext.current
+                    LinkRow("Notifications ›", Modifier.weight(1f)) { PhoneSettings.notifications(context) }
+                    LinkRow("App & battery ›", Modifier.weight(1f)) { PhoneSettings.app(context) }
+                }
             }
             guidePart("g-look", "YOUR LOOK", "Make it yours") {
                 Text(
@@ -162,7 +179,7 @@ fun HowToUseScreen(onBack: () -> Unit, onOpenLockSettings: (() -> Unit)? = null,
                     "Lock screen" to "Separate themes for the lock screen, the widget and Solace, and the live wallpaper",
                     "Voice" to "How quotes are read aloud",
                 )
-                onOpenAppearance?.let { open -> LinkRow("Open Look ›", open) }
+                onOpenAppearance?.let { open -> LinkRow("Open Look ›", onClick = open) }
             }
             guidePart("g-solace", "FOR HARDER DAYS", "Solace") {
                 Text(
@@ -263,12 +280,12 @@ private fun RoundIcon(icon: Int) {
 }
 
 @Composable
-private fun LinkRow(text: String, onClick: () -> Unit) {
+private fun LinkRow(text: String, modifier: Modifier = Modifier.fillMaxWidth(), onClick: () -> Unit) {
     Text(
         text,
         style = MaterialTheme.typography.bodyMedium,
         color = MaterialTheme.colorScheme.primary,
-        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh)
+        modifier = modifier.clip(RoundedCornerShape(10.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh)
             .clickable(onClick = onClick).padding(horizontal = 12.dp, vertical = 9.dp),
     )
 }
@@ -293,6 +310,7 @@ object TodayTips {
 }
 
 /** The tip card on Today. ✕ hides it until the app next opens (then the next tip shows). */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun TodayTipCard(prefs: QuotePrefs, onOpenGuide: () -> Unit) {
     var index by remember { mutableIntStateOf(TodayTips.current(prefs)) }
@@ -318,11 +336,29 @@ fun TodayTipCard(prefs: QuotePrefs, onOpenGuide: () -> Unit) {
                 modifier = Modifier.clip(CircleShape).clickable(onClickLabel = "Dismiss this tip") { TodayTips.advance(prefs); hidden = true }.padding(horizontal = 10.dp, vertical = 2.dp),
             )
         }
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        // The buttons wrap onto a second line at large text sizes, so none is pushed off the card.
+        FlowRow(verticalArrangement = Arrangement.Center) {
             if (index < TodayTips.all.size - 1) TextButton(onClick = { TodayTips.advance(prefs); index = TodayTips.current(prefs) }) { Text("Next tip", color = GuideGold) }
             TextButton(onClick = onOpenGuide) { Text("See the whole guide ›", color = GuideGold) }
-            androidx.compose.foundation.layout.Spacer(Modifier.weight(1f))
             TextButton(onClick = { TodayTips.turnOff(prefs); hidden = true }) { Text("Turn off tips", color = Color.White.copy(alpha = 0.7f), fontSize = 12.sp) }
         }
+    }
+}
+
+/** Opens this app's pages in the phone's own settings. */
+object PhoneSettings {
+    fun notifications(context: android.content.Context) {
+        val i = android.content.Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+            .putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, context.packageName)
+        open(context, i)
+    }
+
+    fun app(context: android.content.Context) {
+        open(context, android.content.Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, android.net.Uri.parse("package:" + context.packageName)))
+    }
+
+    private fun open(context: android.content.Context, intent: android.content.Intent) {
+        runCatching { context.startActivity(intent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) }
+            .onFailure { runCatching { context.startActivity(android.content.Intent(android.provider.Settings.ACTION_SETTINGS).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) } }
     }
 }

@@ -195,6 +195,7 @@ internal fun ShareMenu(quote: Quote, expanded: Boolean, onDismiss: () -> Unit) {
     DropdownMenu(expanded = expanded, onDismissRequest = onDismiss) {
         DropdownMenuItem(text = { Text("Copy text") }, onClick = { onDismiss(); QuoteClipboard.copy(context, quote) })
         DropdownMenuItem(text = { Text("Share as a picture") }, onClick = { onDismiss(); QuoteShare.share(context, quote) })
+        DropdownMenuItem(text = { Text("Share as a story (tall)") }, onClick = { onDismiss(); QuoteShare.share(context, quote, story = true) })
         DropdownMenuItem(text = { Text("Share as text") }, onClick = { onDismiss(); shareText(context, quote) })
     }
 }

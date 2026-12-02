@@ -13,4 +13,12 @@
     <string name="widget_small_name">Quote (small)</string>
     <string name="widget_large_description">Today\'s quote on your theme\'s picture, with a heart and next.</string>
     <string name="widget_small_description">Today\'s quote in one or two lines.</string>
+    <string name="shortcut_sos_short">Too much</string>
+    <string name="shortcut_sos_long">It\'s too much right now</string>
+    <string name="shortcut_breathe">Breathe</string>
+    <string name="shortcut_sounds">Sounds</string>
+    <string name="shortcut_sounds_long">Calm sounds</string>
+    <string name="shortcut_today">Today</string>
+    <string name="shortcut_today_long">Today\'s quote</string>
+    <string name="tile_breathe">Breathe</string>
 </resources>

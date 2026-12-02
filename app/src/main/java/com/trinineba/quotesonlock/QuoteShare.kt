@@ -18,10 +18,13 @@ import kotlin.math.max
 object QuoteShare {
     private const val WIDTH = 1080
     private const val HEIGHT = 1350
+    /** A story picture: the 9:16 size of Instagram Stories and WhatsApp Status. */
+    private const val STORY_HEIGHT = 1920
 
-    fun share(context: Context, quote: Quote) {
+    /** Shares the quote as a 4:5 picture, or as a tall 9:16 story picture when [story]. */
+    fun share(context: Context, quote: Quote, story: Boolean = false) {
         val appContext = context.applicationContext
-        val bitmap = render(appContext, quote, QuotePrefs(appContext))
+        val bitmap = render(appContext, quote, QuotePrefs(appContext), story)
         val dir = File(appContext.cacheDir, "shared").apply { mkdirs() }
         dir.listFiles()?.forEach { it.delete() }
         val file = File(dir, "quote-${System.currentTimeMillis()}.png")
@@ -38,27 +41,28 @@ object QuoteShare {
         context.startActivity(Intent.createChooser(send, "Share quote").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     }
 
-    /** A 4:5 picture: the app theme's artwork, the quote card at the chosen opacity, and a small credit. */
-    fun render(context: Context, quote: Quote, prefs: QuotePrefs): Bitmap {
+    /** A 4:5 picture (or 9:16 with [story]): the app theme's artwork, the quote card at the chosen opacity, and a small credit. */
+    fun render(context: Context, quote: Quote, prefs: QuotePrefs, story: Boolean = false): Bitmap {
         QuoteTypefaces.init(context)
-        val bitmap = Bitmap.createBitmap(WIDTH, HEIGHT, Bitmap.Config.ARGB_8888)
+        val height = if (story) STORY_HEIGHT else HEIGHT
+        val bitmap = Bitmap.createBitmap(WIDTH, height, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
         val theme = prefs.theme
         val w = WIDTH.toFloat()
-        val h = HEIGHT.toFloat()
+        val h = height.toFloat()
         val density = WIDTH / 360f
         when (theme) {
             AppTheme.BLACK -> canvas.drawColor(android.graphics.Color.BLACK)
-            AppTheme.STARRY -> cover(canvas, BitmapFactory.decodeResource(context.resources, R.drawable.starry_night))
-            AppTheme.VITRUVIAN -> cover(canvas, BitmapFactory.decodeResource(context.resources, R.drawable.vitruvian))
+            AppTheme.STARRY -> cover(canvas, w, h, BitmapFactory.decodeResource(context.resources, R.drawable.starry_night))
+            AppTheme.VITRUVIAN -> cover(canvas, w, h, BitmapFactory.decodeResource(context.resources, R.drawable.vitruvian))
             AppTheme.AURORA -> QuoteArt.drawAurora(canvas, w, h, 1.2f, false, prefs.auroraIntensity, density)
-            AppTheme.BOOK -> cover(canvas, BitmapFactory.decodeResource(context.resources, R.drawable.paper))
+            AppTheme.BOOK -> cover(canvas, w, h, BitmapFactory.decodeResource(context.resources, R.drawable.paper))
             AppTheme.BUTTERFLY -> ButterflyArt.draw(canvas, w, h, 3f, density)
-            AppTheme.DROP -> cover(canvas, BitmapFactory.decodeResource(context.resources, R.drawable.drop_still))
-            AppTheme.JELLY -> cover(canvas, BitmapFactory.decodeResource(context.resources, R.drawable.jelly_still))
-            AppTheme.WATER -> cover(canvas, BitmapFactory.decodeResource(context.resources, R.drawable.water))
-            AppTheme.RAIN -> cover(canvas, BitmapFactory.decodeResource(context.resources, R.drawable.rain_still))
-            AppTheme.RAIN_NIGHT -> cover(canvas, BitmapFactory.decodeResource(context.resources, R.drawable.rain_night_still))
+            AppTheme.DROP -> cover(canvas, w, h, BitmapFactory.decodeResource(context.resources, R.drawable.drop_still))
+            AppTheme.JELLY -> cover(canvas, w, h, BitmapFactory.decodeResource(context.resources, R.drawable.jelly_still))
+            AppTheme.WATER -> cover(canvas, w, h, BitmapFactory.decodeResource(context.resources, R.drawable.water))
+            AppTheme.RAIN -> cover(canvas, w, h, BitmapFactory.decodeResource(context.resources, R.drawable.rain_still))
+            AppTheme.RAIN_NIGHT -> cover(canvas, w, h, BitmapFactory.decodeResource(context.resources, R.drawable.rain_night_still))
             AppTheme.SNOW, AppTheme.CANDLE, AppTheme.FIREFLIES, AppTheme.LAVENDER, AppTheme.CLOUDS, AppTheme.WAVES, AppTheme.BAMBOO, AppTheme.ZEN, AppTheme.BLOSSOM, AppTheme.MOUNTAINS, AppTheme.LANTERNS, AppTheme.LEAVES, AppTheme.SEA, AppTheme.P_TETONS, AppTheme.P_MAROON, AppTheme.P_BIGSUR, AppTheme.P_MONUMENT, AppTheme.P_LAKEDUSK, AppTheme.P_AUTUMN, AppTheme.P_SNOW, AppTheme.P_SUNFLOWERS, AppTheme.P_PLAINS, AppTheme.L_BLOSSOM, AppTheme.L_LANTERNS, AppTheme.L_MEADOW, AppTheme.L_CANDLE, AppTheme.L_SPACE, AppTheme.L_BAR -> {
                 CalmArt.attach(context)
                 CalmArt.draw(theme, canvas, w, h, CalmArt.stillTime(theme), density)
@@ -74,7 +78,7 @@ object QuoteShare {
             )
         }
         QuoteArt.drawQuoteCard(
-            canvas, WIDTH, HEIGHT, density, density, theme, prefs.style,
+            canvas, WIDTH, height, density, density, theme, prefs.style,
             quote.text, quote.byline, prefs.cardOpacity.coerceAtLeast(0.55f), 0.5f, prefs.cardSoftness,
             body = if (quote.isIdea) quote.fullText(withByline = false) else null,
         )
@@ -89,10 +93,10 @@ object QuoteShare {
     }
 
     /** Scale to cover the picture, centred. */
-    private fun cover(canvas: Canvas, b: Bitmap) {
-        val s = max(WIDTH / b.width.toFloat(), HEIGHT / b.height.toFloat())
-        val dx = (WIDTH - b.width * s) / 2f
-        val dy = (HEIGHT - b.height * s) / 2f
+    private fun cover(canvas: Canvas, w: Float, h: Float, b: Bitmap) {
+        val s = max(w / b.width, h / b.height)
+        val dx = (w - b.width * s) / 2f
+        val dy = (h - b.height * s) / 2f
         canvas.save()
         canvas.translate(dx, dy)
         canvas.scale(s, s)

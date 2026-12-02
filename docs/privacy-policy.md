@@ -1,6 +1,6 @@
 # Quotes on Lock: privacy policy
 
-*Last updated: 27 November 2026*
+*Last updated: 2 December 2026*
 
 Quotes on Lock is a reading and quiet-moments app: quotes on your lock screen, books and essays to read, and calm tools such as breathing, sounds and guided sessions. It is built to keep everything on your phone.
 
@@ -25,6 +25,7 @@ None of this leaves the phone unless you choose to:
 
 - **Backup:** "Save backup file" writes one file to a place you pick (for example your Downloads folder or a cloud drive you use). Only you decide where it goes.
 - **Sharing:** when you share a quote as text or as a picture, it goes to the app you choose.
+- **Your phone's own backup:** if you have turned on Android's backup (for example "Backup by Google One"), Android includes the app's settings and what you've saved in the backup it keeps for you in your Google account, and moves them to a new phone when you transfer. This is Android's feature, under your control in your phone's settings and Google's privacy terms; the developer never receives or sees it.
 
 Uninstalling the app deletes everything it kept.
 

@@ -117,6 +117,12 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 
 class MainActivity : ComponentActivity() {
+    // "Remove animations" has no broadcast, so look again each time the app comes back to the front.
+    override fun onResume() {
+        super.onResume()
+        Motion.refresh(this)
+    }
+
     companion object {
         /** Opens About & sources, where the update card is (from the "update available" notification). */
         const val EXTRA_OPEN_UPDATES = "open_updates"
@@ -125,18 +131,27 @@ class MainActivity : ComponentActivity() {
         const val EXTRA_OPEN_WORRY = "open_worry"
         /** Opens Words to stand on with today's line (from the morning affirmation). */
         const val EXTRA_OPEN_AFFIRM = "open_affirm"
+        /** Opens a tool straight away: "sos", "breathe", "sounds", or "today" (from the icon shortcuts and the quick settings tile). */
+        const val EXTRA_OPEN_TOOL = "open_tool"
     }
 
     /** Counts taps on the daily notification's "Today's lesson", so the screen opens Learn each time. */
     private val learnRequests = androidx.compose.runtime.mutableIntStateOf(0)
     private val worryRequests = androidx.compose.runtime.mutableIntStateOf(0)
     private val affirmRequests = androidx.compose.runtime.mutableIntStateOf(0)
+    /** The tool a shortcut or the quick settings tile asked for, with a count so the same one can be asked again. */
+    private val toolRequests = androidx.compose.runtime.mutableStateOf<Pair<String, Int>?>(null)
+    private fun askTool(intent: Intent?) {
+        val t = intent?.getStringExtra(EXTRA_OPEN_TOOL) ?: return
+        toolRequests.value = t to ((toolRequests.value?.second ?: 0) + 1)
+    }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         if (intent.getBooleanExtra(EXTRA_OPEN_LEARN, false)) learnRequests.intValue++
         if (intent.getBooleanExtra(EXTRA_OPEN_WORRY, false)) worryRequests.intValue++
         if (intent.getBooleanExtra(EXTRA_OPEN_AFFIRM, false)) affirmRequests.intValue++
+        askTool(intent)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -166,8 +181,11 @@ class MainActivity : ComponentActivity() {
         if (savedInstanceState == null && intent.getBooleanExtra(EXTRA_OPEN_LEARN, false)) learnRequests.intValue++
         if (savedInstanceState == null && intent.getBooleanExtra(EXTRA_OPEN_WORRY, false)) worryRequests.intValue++
         if (savedInstanceState == null && intent.getBooleanExtra(EXTRA_OPEN_AFFIRM, false)) affirmRequests.intValue++
+        if (savedInstanceState == null) askTool(intent)
         CalmScene.load(this)
         TimeOfDay.load(prefs)
+        Motion.refresh(this)
+        Rating.noteFirstOpen(this)
         QuoteTypefaces.init(this)
         setContent {
             var theme by remember { mutableStateOf(prefs.theme) }
@@ -204,6 +222,7 @@ class MainActivity : ComponentActivity() {
                     openUpdates = openUpdates,
                     learnRequest = learnRequests.intValue,
                     worryRequest = worryRequests.intValue,
+                    toolRequest = toolRequests.value,
                     affirmRequest = affirmRequests.intValue,
                 )
                 WordSheetHost()
@@ -225,7 +244,10 @@ private fun QuotesTheme(
     val dark = isSystemInDarkTheme()
     val context = LocalContext.current
     // In Calm, the background (and the colours that go with it) becomes the calm scene.
-    val (shownTheme, shownAnimate) = CalmScene.shown(theme, animate)
+    val (shownTheme, wantsMotion) = CalmScene.shown(theme, animate)
+    // Battery saver, or animations turned off on the phone, hold every moving theme still.
+    val hold by Motion.hold.collectAsState()
+    val shownAnimate = wantsMotion && hold == Motion.Hold.NONE
     val colors = shownTheme.colorScheme(cardOpacity) ?: when {
         Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ->
             if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
@@ -318,6 +340,7 @@ private fun QuotesScreen(
     /** Goes up each time the daily notification's "Today's lesson" is tapped: open Discover › Learn. */
     learnRequest: Int = 0,
     worryRequest: Int = 0,
+    toolRequest: Pair<String, Int>? = null,
     affirmRequest: Int = 0,
 ) {
     val context = LocalContext.current
@@ -434,6 +457,12 @@ private fun QuotesScreen(
             browse = emptyList()
             tool = "affirm:today"
         }
+    }
+    LaunchedEffect(toolRequest) {
+        val (name, _) = toolRequest ?: return@LaunchedEffect
+        quotePage = null
+        browse = emptyList()
+        if (name == "today") { tool = null; page = Page.HOME } else { page = Page.TOOLBOX; tool = name }
     }
     LaunchedEffect(worryRequest) {
         if (worryRequest > 0) {
@@ -650,8 +679,11 @@ private fun QuotesScreen(
     }
 
     fun toggleFavorite(quote: Quote) {
+        val saving = favorites.none { it.text == quote.text }
         repo.toggleFavorite(quote)
         refreshFavorites()
+        // The fifth saved line is a good moment to ask, once, for a rating.
+        if (saving && favorites.size >= 5) Rating.goodMoment(context)
     }
 
     writingPair?.let { (a, b) ->
@@ -788,7 +820,8 @@ private fun QuotesScreen(
         )
     }
 
-    if (welcome) {
+    // A tool asked for by a shortcut (for example "It's too much right now") opens even before the welcome is done.
+    if (welcome && tool == null) {
         Scaffold { innerPadding ->
             LazyColumn(
                 modifier = Modifier.fillMaxSize().padding(innerPadding),
@@ -1178,7 +1211,7 @@ private fun QuotesScreen(
                         .background(MaterialTheme.colorScheme.surfaceContainerHighest)
                         .clickable(onClickLabel = "Back") { page = up() },
                     contentAlignment = Alignment.Center,
-                ) { Icon(painterResource(R.drawable.ic_arrow_back), contentDescription = null) }
+                ) { Icon(painterResource(R.drawable.ic_arrow_back), contentDescription = "Back") }
                 Text(
                     page.title,
                     style = MaterialTheme.typography.headlineMedium,
@@ -1418,6 +1451,7 @@ private fun QuotesScreen(
                                 if (swipeCard && canGoBack) androidx.compose.material3.DropdownMenuItem(text = { Text("Previous quote") }, onClick = { cardMenu = false; previousQuote() })
                                 androidx.compose.material3.DropdownMenuItem(text = { Text("Copy text") }, onClick = { cardMenu = false; QuoteClipboard.copy(context, quote) })
                                 androidx.compose.material3.DropdownMenuItem(text = { Text("Share as a picture") }, onClick = { cardMenu = false; QuoteShare.share(context, quote) })
+                                androidx.compose.material3.DropdownMenuItem(text = { Text("Share as a story (tall)") }, onClick = { cardMenu = false; QuoteShare.share(context, quote, story = true) })
                                 androidx.compose.material3.DropdownMenuItem(text = { Text("Share as text") }, onClick = { cardMenu = false; shareText(context, quote) })
                             }
                         }
@@ -1936,6 +1970,8 @@ private fun QuotesScreen(
                             },
                         )
                     }
+                    val hold by Motion.hold.collectAsState()
+                    Motion.note(hold)?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary) }
                     if (animate) {
                         LabeledSlider(
                             "Speed",

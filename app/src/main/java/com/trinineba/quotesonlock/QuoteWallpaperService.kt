@@ -93,7 +93,19 @@ class QuoteWallpaperService : WallpaperService() {
             }
         }
 
-        private fun moving() = !stillOnly && prefs.animateBackground && theme.motionLabel != null
+        // Battery saver or "remove animations" holds it still; checked every few seconds, not every frame.
+        private var motionAllowed = true
+        private var motionCheckedAt = 0L
+        private fun motionAllowed(): Boolean {
+            val now = android.os.SystemClock.uptimeMillis()
+            if (now - motionCheckedAt > 5_000) {
+                motionAllowed = Motion.allowed(this@QuoteWallpaperService)
+                motionCheckedAt = now
+            }
+            return motionAllowed
+        }
+
+        private fun moving() = !stillOnly && prefs.animateBackground && theme.motionLabel != null && motionAllowed()
 
         private fun draw() {
             if (width == 0 || height == 0) return
