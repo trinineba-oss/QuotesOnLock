@@ -48,6 +48,15 @@ android {
             // The signing key is chosen by the store flavor below. (A build type's key would win over a flavor's,
             // so release sets none here.)
         }
+        // A test build that installs beside the Play version: its own app ID and name ("Quotes test"), its own
+        // data, and the shared key. Built from the Play flavor: assemblePlayFullPreview.
+        create("preview") {
+            initWith(getByName("release"))
+            applicationIdSuffix = ".preview"
+            versionNameSuffix = "-preview"
+            signingConfig = signingConfigs.getByName("debug")
+            matchingFallbacks += listOf("release")
+        }
     }
 
     // Where the app comes from (store) and how much of it there is (edition).

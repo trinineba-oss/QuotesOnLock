@@ -26,6 +26,13 @@ jobs:
         with:
           name: quotes-on-lock
           path: app/build/outputs/apk/githubFull/release/app-github-full-release.apk
+      # A test APK that installs beside the Play version ("Quotes test", its own app ID and data).
+      - name: Build test APK (beside the Play version)
+        run: ./gradlew assemblePlayFullPreview
+      - uses: actions/upload-artifact@v4
+        with:
+          name: quotes-on-lock-test-apk
+          path: app/build/outputs/apk/playFull/preview/app-play-full-preview.apk
       - name: Publish APK to the "latest" release
         if: github.event_name == 'push'
         env:

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The preview build installs beside the Play version, so its names say "test" to tell them apart. -->
+<resources>
+    <string name="app_name">Quotes test</string>
+    <string name="wallpaper_name">Quotes on Lock (test)</string>
+    <string name="widget_large_name">Quote (test)</string>
+    <string name="widget_small_name">Quote, small (test)</string>
+</resources>
