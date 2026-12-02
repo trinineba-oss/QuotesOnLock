@@ -37,7 +37,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -113,13 +112,14 @@ fun HowToUseScreen(onBack: () -> Unit, onOpenLockSettings: (() -> Unit)? = null,
                     "Yours" to "What you keep: favourites, collections, notes and quotes of your own",
                     "Solace" to "For when it's too much: breathing, calm sounds and gentle words",
                 )
-                Text("At the top of every page, two round buttons:", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 6.dp))
+                Text("At the top of every page, three round buttons:", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 6.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    RoundIcon(R.drawable.ic_search); RoundIcon(R.drawable.ic_settings)
+                    RoundIcon(R.drawable.ic_search); RoundIcon(R.drawable.ic_palette); RoundIcon(R.drawable.ic_settings)
                 }
                 Defs(
-                    "Search" to "Anything: a word, a feeling (\"can't sleep\"), an author, a title. On Discover it's the bar at the top",
-                    "Settings" to "Pause, the lock screen, which quotes you see, Appearance, backup. Hold it to go straight to Appearance",
+                    "Search" to "Anything: a word, a feeling (\"can't sleep\"), an author, a title",
+                    "Look" to "Themes, the card and the text. In Solace it changes Solace's own scene",
+                    "Settings" to "The lock screen, which quotes you see, backup",
                 )
             }
             guidePart("g-quote", "ON TODAY", "Everything a quote can do") {
@@ -127,11 +127,13 @@ fun HowToUseScreen(onBack: () -> Unit, onOpenLockSettings: (() -> Unit)? = null,
                     "Swipe" to "left for the next quote, right to go back",
                     "Tap the words" to "to open the quote's page: where it comes from, what it means, and your note",
                     "Tap the name" to "to meet the author",
+                    "Tap the speaker" to "to hear it read aloud",
                     "♡ Save" to "to keep it in Yours",
-                    "⋯ More" to "for Reflect (a small question, answered in your notes), Read aloud, More like this, sharing, copying and the quote in context",
+                    "✳ More like this" to "for lines that echo it",
+                    "⋯ More" to "to share it as a picture or as text, copy it, or read it in context",
                 )
                 Text(
-                    "Under the quote, More from today opens On this day and your affirmation.",
+                    "Under the quote, Reflect asks a small question about it; your answer is kept with your notes.",
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
@@ -144,8 +146,8 @@ fun HowToUseScreen(onBack: () -> Unit, onOpenLockSettings: (() -> Unit)? = null,
                 onOpenLockSettings?.let { open -> LinkRow("Open it straight away ›", onClick = open) }
                 Text("Also", style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 6.dp))
                 Steps(
-                    "Widget" to "Appearance › Lock screen › Add large or Add small",
-                    "Live wallpaper" to "Appearance › Lock screen › Live wallpaper › Set",
+                    "Widget" to "Look › Lock screen › Add large or Add small",
+                    "Live wallpaper" to "Look › Lock screen › Live wallpaper › Set",
                     "A quiet spell" to "Settings › Pause rests the lock-screen quote and reminders for an hour, until tomorrow or until you say. Pause on the lock-screen quote rests it until morning",
                     "A morning word" to "Solace › Words to stand on › A morning affirmation",
                 )
@@ -169,7 +171,7 @@ fun HowToUseScreen(onBack: () -> Unit, onOpenLockSettings: (() -> Unit)? = null,
             }
             guidePart("g-look", "YOUR LOOK", "Make it yours") {
                 Text(
-                    "Open Settings › Appearance (or hold the ⚙ button). A small preview stays at the top while you change things, and four tabs keep it short:",
+                    "Tap Look (the palette button). A small preview stays at the top while you change things, and four tabs keep it short:",
                     style = MaterialTheme.typography.bodyMedium,
                 )
                 Defs(
@@ -178,13 +180,12 @@ fun HowToUseScreen(onBack: () -> Unit, onOpenLockSettings: (() -> Unit)? = null,
                     "Lock screen" to "Separate themes for the lock screen, the widget and Solace, and the live wallpaper",
                     "Voice" to "How quotes are read aloud",
                 )
-                onOpenAppearance?.let { open -> LinkRow("Open Appearance ›", onClick = open) }
+                onOpenAppearance?.let { open -> LinkRow("Open Look ›", onClick = open) }
             }
             guidePart("g-solace", "FOR HARDER DAYS", "Solace") {
                 Text(
-                    "The last tab along the bottom. Start with \"It's too much right now\" for one breath with you, or tap \"How are you right now?\" " +
-                        "and pick a feeling for a suggestion. All tools has breathing, calm sounds (with a sleep timer), guided sessions read aloud " +
-                        "and gentle words. Scene, beside the question, changes Solace's own picture.",
+                    "The last tab along the bottom. Start with \"It's too much right now\" for one breath with you, or pick what you need: " +
+                        "breathing, calm sounds (with a sleep timer), guided sessions read aloud, and gentle words for a feeling.",
                     style = MaterialTheme.typography.bodyMedium,
                 )
                 Text(
@@ -290,70 +291,30 @@ private fun LinkRow(text: String, modifier: Modifier = Modifier.fillMaxWidth(), 
     )
 }
 
-/**
- * The notices that help in the first days take turns, so there is never more than one at a time: Start here (on
- * Discover) on the first day, then one tip a day on Today for the next week. While the app is paused, the small
- * paused line on Today takes the tip's place.
- */
-object Notices {
-    private const val DAY = 24L * 60 * 60 * 1000
-
-    /** When the app was first opened (the first time Today was shown). */
-    fun firstSeen(prefs: QuotePrefs): Long =
-        prefs.homeHintSince.let { if (it == 0L) System.currentTimeMillis().also { now -> prefs.homeHintSince = now } else it }
-
-    private fun startOfDay(ms: Long): Long = java.util.Calendar.getInstance().apply {
-        timeInMillis = ms
-        set(java.util.Calendar.HOUR_OF_DAY, 0); set(java.util.Calendar.MINUTE, 0); set(java.util.Calendar.SECOND, 0); set(java.util.Calendar.MILLISECOND, 0)
-    }.timeInMillis
-
-    /** 0 on the first day, 1 on the second, and so on (calendar days, not 24-hour spans). */
-    fun day(prefs: QuotePrefs, now: Long = System.currentTimeMillis()): Int =
-        Math.round((startOfDay(now) - startOfDay(firstSeen(prefs))) / DAY.toDouble()).toInt()
-
-    /** The Start here card: the first day only, until it has been opened. After that it's a small link. */
-    fun startHere(prefs: QuotePrefs): Boolean = !prefs.raw.getBoolean("start_seen", false) && day(prefs) == 0
-}
-
-/** The first week's tips on Today: one a day, from the second day. ✕ hides the day's tip; the next comes tomorrow. */
+/** The first days' tips on Today: one at a time, each dismissed with ✕ or moved on with Next tip. */
 object TodayTips {
     val all = listOf(
-        "Search and Settings are at the top of every page. Hold Settings for Appearance, the look of the app.",
+        "These three buttons are on every page: search, the look of the app, and settings.",
         "Swipe the quote left for the next one, right to go back. Tap the words to open its page.",
-        "Tap ♡ Save to keep a line in Yours. ••• More has Reflect, Read aloud, More like this and Share.",
+        "Tap ♡ Save to keep a line in Yours, or ✳ More like this for lines that echo it.",
         "Want a quote on your lock screen? Open Settings ⚙ and turn on Lock screen & daily quote.",
-        "Need a quiet spell? Pause, at the top of Settings, rests the lock-screen quote and reminders for a while.",
-        "On a hard day, Solace is at the bottom right. Tap How are you right now? and it finds what helps.",
+        "On a hard day, Solace is at the bottom right: breathing, calm sounds and gentle words.",
     )
 
-    /** The tip to show today, or -1: none on the first day, after the first week, once all are seen, or when turned off. */
-    fun current(prefs: QuotePrefs): Int {
-        val raw = prefs.raw
-        if (raw.getBoolean("tips_off", false)) return -1
-        val today = Notices.day(prefs)
-        if (today !in 1..7) return -1
-        var index = raw.getInt("tip_index", 0)
-        val shownDay = raw.getInt("tip_day", -1)
-        // A new day brings the next tip.
-        if (shownDay != today) {
-            if (shownDay >= 0) index++
-            raw.edit().putInt("tip_index", index).putInt("tip_day", today).apply()
-        }
-        if (raw.getInt("tip_hidden_day", -1) == today) return -1
-        return if (index < all.size) index else -1
-    }
+    /** The tip to show now, or -1 once they're all seen or turned off. */
+    fun current(prefs: QuotePrefs): Int =
+        if (prefs.raw.getBoolean("tips_off", false)) -1 else prefs.raw.getInt("tip_index", 0).takeIf { it < all.size } ?: -1
 
-    /** ✕: no more tips today. */
-    fun hideToday(prefs: QuotePrefs) = prefs.raw.edit().putInt("tip_hidden_day", Notices.day(prefs)).apply()
+    fun advance(prefs: QuotePrefs) = prefs.raw.edit().putInt("tip_index", prefs.raw.getInt("tip_index", 0) + 1).apply()
 
     fun turnOff(prefs: QuotePrefs) = prefs.raw.edit().putBoolean("tips_off", true).apply()
 }
 
-/** The day's tip on Today. */
+/** The tip card on Today. ✕ hides it until the app next opens (then the next tip shows). */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun TodayTipCard(prefs: QuotePrefs, onOpenGuide: () -> Unit) {
-    val index = remember { TodayTips.current(prefs) }
+    var index by remember { mutableIntStateOf(TodayTips.current(prefs)) }
     var hidden by remember { mutableStateOf(false) }
     if (hidden || index < 0) return
     val shape = RoundedCornerShape(16.dp)
@@ -366,57 +327,21 @@ fun TodayTipCard(prefs: QuotePrefs, onOpenGuide: () -> Unit) {
         Row(verticalAlignment = Alignment.Top) {
             Text(
                 buildAnnotatedString {
-                    withStyle(SpanStyle(color = GuideGold, fontWeight = FontWeight.SemiBold)) { append("Today's tip · ") }
+                    withStyle(SpanStyle(color = GuideGold, fontWeight = FontWeight.SemiBold)) { append("Tip ${index + 1} of ${TodayTips.all.size} · ") }
                     append(TodayTips.all[index])
                 },
                 style = MaterialTheme.typography.bodyMedium, color = Color.White, modifier = Modifier.weight(1f).padding(top = 2.dp),
             )
             Text(
                 "✕", color = Color.White.copy(alpha = 0.8f), fontSize = 16.sp,
-                modifier = Modifier.clip(CircleShape).clickable(onClickLabel = "Hide today's tip") { TodayTips.hideToday(prefs); hidden = true }.padding(horizontal = 10.dp, vertical = 2.dp),
+                modifier = Modifier.clip(CircleShape).clickable(onClickLabel = "Dismiss this tip") { TodayTips.advance(prefs); hidden = true }.padding(horizontal = 10.dp, vertical = 2.dp),
             )
         }
         // The buttons wrap onto a second line at large text sizes, so none is pushed off the card.
         FlowRow(verticalArrangement = Arrangement.Center) {
+            if (index < TodayTips.all.size - 1) TextButton(onClick = { TodayTips.advance(prefs); index = TodayTips.current(prefs) }) { Text("Next tip", color = GuideGold) }
             TextButton(onClick = onOpenGuide) { Text("See the whole guide ›", color = GuideGold) }
             TextButton(onClick = { TodayTips.turnOff(prefs); hidden = true }) { Text("Turn off tips", color = Color.White.copy(alpha = 0.7f), fontSize = 12.sp) }
-        }
-    }
-}
-
-/** On this day and the day's affirmation, folded into one quiet row on Today until asked for. */
-@Composable
-fun MoreFromToday(affirm: Boolean, onOnThisDay: () -> Unit, onAffirm: () -> Unit) {
-    val context = androidx.compose.ui.platform.LocalContext.current
-    val store = remember { context.getSharedPreferences("quotesonlock", android.content.Context.MODE_PRIVATE) }
-    var open by remember { mutableStateOf(store.getBoolean("today_more_open", false)) }
-    val accent = MaterialTheme.colorScheme.primary
-    val shape = RoundedCornerShape(16.dp)
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Row(
-            Modifier.fillMaxWidth().clip(shape).background(MaterialTheme.colorScheme.surfaceContainerHighest)
-                .border(1.dp, accent.copy(alpha = 0.3f), shape)
-                .clickable(onClickLabel = if (open) "Hide more from today" else "Show more from today") {
-                    open = !open; store.edit().putBoolean("today_more_open", open).apply()
-                }
-                .padding(start = 14.dp, end = 6.dp, top = 10.dp, bottom = 10.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Column(Modifier.weight(1f)) {
-                Text("More from today", style = MaterialTheme.typography.titleSmall)
-                Text(
-                    if (affirm) "On this day · Your affirmation" else "On this day",
-                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            Icon(
-                painterResource(R.drawable.ic_arrow_forward), contentDescription = null, tint = accent,
-                modifier = Modifier.padding(10.dp).size(18.dp).rotate(if (open) -90f else 90f),
-            )
-        }
-        if (open) {
-            OnThisDayCard(onOnThisDay)
-            if (affirm) AffirmTodayCard(onAffirm)
         }
     }
 }

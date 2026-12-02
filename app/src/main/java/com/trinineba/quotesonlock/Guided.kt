@@ -202,42 +202,14 @@ object CalmLog {
     }
 }
 
-/** The check-in on Solace: one row, so a stressed person sees a few choices, not fourteen. It opens the feelings. */
-@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
-@Composable
-fun CheckInCard(onOpen: (String) -> Unit, onWords: (Feeling) -> Unit) {
-    var open by remember { mutableStateOf(false) }
-    val picked = remember(open) { CalmLog.feeling }
-    SoftCard(Modifier.fillMaxWidth(), onClick = { open = true }) {
-        Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f)) {
-                Text("How are you right now?", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
-                Text(
-                    picked?.let { "You said " + it.label.lowercase() + " · see what might help" } ?: "Anxious, sad, can't sleep and more",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            Icon(painterResource(R.drawable.ic_arrow_forward), contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp))
-        }
-    }
-    if (open) androidx.compose.material3.ModalBottomSheet(onDismissRequest = { open = false }) {
-        Column(Modifier.padding(start = 20.dp, end = 20.dp, bottom = 28.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text("How are you right now?", fontFamily = BookSerif, fontSize = 22.sp)
-            Text("Pick one and we'll find what helps.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            CheckInChoices(onOpen = { open = false; onOpen(it) }, onWords = { open = false; onWords(it) })
-        }
-    }
-}
-
-/** The feelings, and a suggestion of what might help once one is picked. */
+/** The check-in at the top of Calm: how are you, and a suggestion of what might help. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun CheckInChoices(onOpen: (String) -> Unit, onWords: (Feeling) -> Unit) {
+fun CheckInCard(onOpen: (String) -> Unit, onWords: (Feeling) -> Unit) {
     val context = LocalContext.current
     var feeling by remember { mutableStateOf(CalmLog.feeling) }
     var quiet by remember { mutableStateOf(false) }
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    SettingsCard("How are you right now?") {
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Feeling.entries.forEach { f ->
                 FilterChip(
