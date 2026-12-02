@@ -13,3 +13,4 @@
 *.jks
 *.keystore
 !app/debug.keystore
+.kotlin/
