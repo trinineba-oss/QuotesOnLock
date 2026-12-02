@@ -151,11 +151,11 @@ private enum class Phase(val label: String) { IN("Breathe in…"), TOP_UP("A lit
 private class BreathPattern(val label: String, val about: String, val steps: List<Pair<Phase, Int>>)
 
 private val PATTERNS = listOf(
-    BreathPattern("Box 4-4-4-4", "In for 4, hold for 4, out for 4, rest for 4. Steady and even.",
+    BreathPattern("Box · steady", "In for 4, hold for 4, out for 4, rest for 4. Steady and even.",
         listOf(Phase.IN to 4, Phase.HOLD to 4, Phase.OUT to 4, Phase.REST to 4)),
-    BreathPattern("4-7-8", "In for 4, hold for 7, a long breath out for 8. Good before sleep.",
+    BreathPattern("4-7-8 · for sleep", "In for 4, hold for 7, a long breath out for 8. Good before sleep.",
         listOf(Phase.IN to 4, Phase.HOLD to 7, Phase.OUT to 8)),
-    BreathPattern("Long sigh", "Two breaths in through the nose, the second a small top-up, then a long, slow breath out.",
+    BreathPattern("Long sigh · quick calm", "Two breaths in through the nose, the second a small top-up, then a long, slow breath out.",
         listOf(Phase.IN to 2, Phase.TOP_UP to 1, Phase.OUT to 6)),
 )
 

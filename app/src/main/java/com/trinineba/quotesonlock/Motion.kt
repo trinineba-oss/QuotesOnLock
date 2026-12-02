@@ -33,8 +33,21 @@ object Motion {
         }
     }
 
-    /** True when the phone allows movement now. */
-    fun allowed(context: Context): Boolean = check(context) == Hold.NONE
+    /** The person's choice for [hold]: "ask" (not decided yet), "still" or "move". */
+    fun choice(context: Context, hold: Hold): String =
+        if (hold == Hold.NONE) "move" else QuotePrefs(context).raw.getString("motion_choice_" + hold.name, "ask") ?: "ask"
+
+    /** Remembers the choice for [hold] and lets every screen and the wallpaper follow it at once. */
+    fun choose(context: Context, hold: Hold, value: String) {
+        QuotePrefs(context).raw.edit().putString("motion_choice_" + hold.name, value).apply()
+        choices.value++
+    }
+
+    /** Bumped whenever a choice changes, so screens can recompose. */
+    val choices = MutableStateFlow(0)
+
+    /** True when themes may move now: nothing is holding them, or the person chose to keep them moving. */
+    fun allowed(context: Context): Boolean = check(context).let { it == Hold.NONE || choice(context, it) == "move" }
 
     /** Starts following battery saver; call again when the app returns to the front (the animation setting has no broadcast). */
     fun refresh(context: Context) {
@@ -53,10 +66,10 @@ object Motion {
         }
     }
 
-    /** A short note for Appearance, or null when nothing is holding the themes still. */
-    fun note(hold: Hold): String? = when (hold) {
-        Hold.BATTERY_SAVER -> "Held still while battery saver is on."
-        Hold.ANIMATIONS_OFF -> "Held still because animations are turned off in your phone's settings."
-        Hold.NONE -> null
+    /** What the mode is, for the prompt and Appearance. */
+    fun modeName(hold: Hold): String = when (hold) {
+        Hold.BATTERY_SAVER -> "battery saver is on"
+        Hold.ANIMATIONS_OFF -> "animations are turned off on your phone"
+        Hold.NONE -> ""
     }
 }

@@ -186,9 +186,17 @@ class QuoteRepository(
         prefs.favoritesJson = array.toString()
     }
 
+    /** The playlist's quotes: all favourites, or one collection's, in the order saved. */
+    fun playlist(source: String = prefs.playlistSource): List<Quote> {
+        val favs = favorites()
+        if (source.isEmpty()) return favs
+        val info = favoriteInfo()
+        return favs.filter { q -> info[QuoteData.wordsKey(q.text)]?.collections?.contains(source) == true }
+    }
+
     /** The quotes eligible for rotation, based on the categories the user turned on. */
     fun pool(): List<Quote> {
-        if (prefs.favoritesOnly) favorites().takeIf { it.isNotEmpty() }?.let { return it }
+        if (prefs.favoritesOnly) playlist().takeIf { it.isNotEmpty() }?.let { return it }
         val enabled = prefs.enabledCategories
         val mine = if (Category.CUSTOM in enabled) custom() else emptyList()
         return mine + bundled().filter { q -> q.category?.let { it in enabled } == true }
@@ -246,6 +254,19 @@ class QuoteRepository(
      * the current one can come up.
      */
     fun advance(): Quote? {
+        // A playlist played in order: the next saved quote after this one, back to the start after the last.
+        if (prefs.favoritesOnly && prefs.playlistInOrder) {
+            val list = playlist()
+            if (list.isNotEmpty()) {
+                val at = list.indexOfFirst { it.text == prefs.currentText }
+                val next = list[(at + 1).mod(list.size)]
+                current()?.let { saveHistory(history() + it) }
+                prefs.currentText = next.text
+                prefs.currentAuthor = next.author
+                QuoteWidgets.refresh(appContext)
+                return next
+            }
+        }
         val all = pool()
         // The mix: great ideas and myths can come up more often than their share of the pool.
         val pool = QuoteData.mixedPick(all, prefs.ideasMix, prefs.mythsMix, kotlin.random.Random.nextFloat())

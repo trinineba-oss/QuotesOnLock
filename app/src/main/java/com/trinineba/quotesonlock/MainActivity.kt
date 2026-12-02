@@ -245,9 +245,26 @@ private fun QuotesTheme(
     val context = LocalContext.current
     // In Calm, the background (and the colours that go with it) becomes the calm scene.
     val (shownTheme, wantsMotion) = CalmScene.shown(theme, animate)
-    // Battery saver, or animations turned off on the phone, hold every moving theme still.
+    // Battery saver, or animations turned off on the phone: the person decides whether themes keep moving.
     val hold by Motion.hold.collectAsState()
-    val shownAnimate = wantsMotion && hold == Motion.Hold.NONE
+    val choiceVersion by Motion.choices.collectAsState()
+    val choice = remember(hold, choiceVersion) { Motion.choice(context, hold) }
+    val shownAnimate = wantsMotion && (hold == Motion.Hold.NONE || choice == "move")
+    // Asked once per mode, the first time it happens with a moving theme; the answer is remembered.
+    if (wantsMotion && hold != Motion.Hold.NONE && choice == "ask") {
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { Motion.choose(context, hold, "still") },
+            title = { Text(if (hold == Motion.Hold.BATTERY_SAVER) "Battery saver is on" else "Animations are off") },
+            text = {
+                Text(
+                    "Moving themes use a little more battery. Would you like your theme to keep moving while " +
+                        Motion.modeName(hold) + ", or rest as a still picture? You can change this any time in Appearance.",
+                )
+            },
+            confirmButton = { TextButton(onClick = { Motion.choose(context, hold, "move") }) { Text("Keep moving") } },
+            dismissButton = { TextButton(onClick = { Motion.choose(context, hold, "still") }) { Text("Hold still") } },
+        )
+    }
     val colors = shownTheme.colorScheme(cardOpacity) ?: when {
         Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ->
             if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
@@ -1090,6 +1107,7 @@ private fun QuotesScreen(
         return
     }
     browse.lastOrNull()?.takeIf { it == "start" }?.let {
+        LaunchedEffect(Unit) { prefs.raw.edit().putBoolean("start_seen", true).apply() }
         LaunchedEffect(Unit) { prefs.startUsed = true }
         StartHereScreen(
             onBack = { browse = browse.dropLast(1) },
@@ -1300,6 +1318,7 @@ private fun QuotesScreen(
                             when {
                                 left -> {
                                     cardView.performHapticFeedback(android.view.HapticFeedbackConstants.CLOCK_TICK)
+                                    prefs.raw.edit().putInt("swipes", prefs.raw.getInt("swipes", 0) + 1).apply()
                                     swipe.animateTo(-width, tween(150))
                                     nextQuote()
                                     swipe.snapTo(width * 0.5f)
@@ -1307,6 +1326,7 @@ private fun QuotesScreen(
                                 }
                                 right && canGoBack -> {
                                     cardView.performHapticFeedback(android.view.HapticFeedbackConstants.CLOCK_TICK)
+                                    prefs.raw.edit().putInt("swipes", prefs.raw.getInt("swipes", 0) + 1).apply()
                                     swipe.animateTo(width, tween(150))
                                     previousQuote()
                                     swipe.snapTo(-width * 0.5f)
@@ -1475,7 +1495,8 @@ private fun QuotesScreen(
         }
         // The hint is for newcomers: shown for the first three days, then the card speaks for itself.
         val hintSince = prefs.homeHintSince.let { if (it == 0L) System.currentTimeMillis().also { now -> prefs.homeHintSince = now } else it }
-        val showHint = System.currentTimeMillis() - hintSince < 3L * 24 * 60 * 60 * 1000
+        // ...or until they've swiped five times, whichever comes first.
+        val showHint = System.currentTimeMillis() - hintSince < 3L * 24 * 60 * 60 * 1000 && prefs.raw.getInt("swipes", 0) < 5
         if (current != null && showHint) item(key = "home-hint") {
             Text(
                 if (swipeCard) "Swipe for the next quote · tap it to open" else "Tap the quote to open it",
@@ -1489,6 +1510,8 @@ private fun QuotesScreen(
         }
         item(key = "home-otd") { OnThisDayCard { LibraryLinks.open.value = "onthisday" } }
         if (prefs.raw.getBoolean("affirm_today", false)) item(key = "home-affirm") { AffirmTodayCard { page = Page.TOOLBOX; tool = "affirm:today" } }
+        // Room at the end, so the last card scrolls clear of the floating tab bar.
+        item(key = "home-end") { Spacer(Modifier.height(28.dp)) }
     }
 
     fun LazyListScope.discoverPage() {
@@ -1503,19 +1526,11 @@ private fun QuotesScreen(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(start = 12.dp).weight(1f),
                     )
-                    // Not sure where to go? A small way in, kept inside the search bar.
-                    Text(
-                        "Start here",
-                        style = MaterialTheme.typography.labelLarge,
-                        color = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.clip(RoundedCornerShape(14.dp))
-                            .border(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.45f), RoundedCornerShape(14.dp))
-                            .clickable(onClickLabel = "Start here") { browse = listOf("start") }
-                            .padding(horizontal = 12.dp, vertical = 8.dp),
-                    )
                 }
             }
         }
+        // New here? A card until "Start here" has been opened once; after that, a small link at the end of the page.
+        if (!prefs.raw.getBoolean("start_seen", false)) item(key = "d-start") { StartHereCard { browse = listOf("start") } }
         item(key = "d-resume") {
             // Continue: the latest place in each Library room, a reading path in progress, and today's lesson if not yet done.
             val resume = remember(page, browse) {
@@ -1577,14 +1592,19 @@ private fun QuotesScreen(
             }
         }
         item(key = "d-explore") {
+            // Every tile says what's inside and how much, so none is a mystery.
             val groupCounts = remember { repo.bundled().groupingBy { it.category?.group }.eachCount() }
+            val thingsCount = remember { repo.bundled().count { it.category == Category.IDEA_THINGS } }
+            val trailCount = remember { Trails.all(context).size }
+            val authorCount = remember { repo.bundled().mapNotNull { if (it.isIdea) null else authorName(it.author) }.distinct().size }
+            val ideaCount = (groupCounts[QuoteGroup.IDEAS] ?: 0) - thingsCount
             val tiles = listOf(
-                Triple("Great ideas", "${groupCounts[QuoteGroup.IDEAS] ?: 0}", BrowsePage.group(QuoteGroup.IDEAS)),
-                Triple("Myths & tales", "${(groupCounts[QuoteGroup.MYTHS] ?: 0) + (groupCounts[QuoteGroup.FOLKLORE] ?: 0)}", "myths"),
-                Triple("How things work", null, "things"),
-                Triple("Curiosity trails", null, "trails"),
-                Triple("Connections", null, "connections"),
-                Triple("Authors", null, BrowsePage.SEARCH),
+                Triple("Great ideas", "%,d ideas".format(ideaCount), BrowsePage.group(QuoteGroup.IDEAS)),
+                Triple("Myths & tales", "%,d stories".format((groupCounts[QuoteGroup.MYTHS] ?: 0) + (groupCounts[QuoteGroup.FOLKLORE] ?: 0)), "myths"),
+                Triple("How things work", "%,d explained".format(thingsCount), "things"),
+                Triple("Curiosity trails", "$trailCount trails", "trails"),
+                Triple("Connections", "Who read whom", "connections"),
+                Triple("Authors", "%,d voices".format(authorCount), BrowsePage.SEARCH),
             )
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 DiscoverLabel("Explore")
@@ -1594,6 +1614,14 @@ private fun QuotesScreen(
                     }
                 }
             }
+        }
+        if (prefs.raw.getBoolean("start_seen", false)) item(key = "d-start-link") {
+            Text(
+                "Not sure where to begin? Start here ›",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.clip(RoundedCornerShape(10.dp)).clickable { browse = listOf("start") }.padding(horizontal = 4.dp, vertical = 8.dp),
+            )
         }
     }
     fun LazyListScope.yoursPage() {
@@ -1617,12 +1645,24 @@ private fun QuotesScreen(
                 }
             }
         }
+        // The line saved most recently, at the top: what you keep is the first thing you see.
+        favorites.lastOrNull()?.let { latest ->
+            item(key = "y-latest") {
+                SoftCard(Modifier.fillMaxWidth(), onClick = { quotePage = latest to null }) {
+                    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Text("LATEST SAVED", style = MaterialTheme.typography.labelSmall, letterSpacing = 1.2.sp, color = MaterialTheme.colorScheme.primary)
+                        Text("“${latest.text}”", fontFamily = fontFamilyOf(quoteFont), fontSize = 17.sp, lineHeight = 23.sp, maxLines = 4, overflow = TextOverflow.Ellipsis)
+                        latest.byline?.let { Text("— $it", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+                    }
+                }
+            }
+        }
         item(key = "y-fav") {
             ToolRow(
                 R.drawable.ic_favorite_border,
                 "Favourites",
                 if (favorites.isEmpty()) "Tap the heart on a quote to keep it here"
-                else "${favorites.size} saved" + (if (collections.isNotEmpty()) " · ${collections.size} collection" + (if (collections.size == 1) "" else "s") else "") + if (favoritesOnly) " · only these on the lock screen" else "",
+                else "${favorites.size} saved" + (if (collections.isNotEmpty()) " · ${collections.size} collection" + (if (collections.size == 1) "" else "s") else "") + if (favoritesOnly) " · playing on the lock screen" else "",
             ) { favFilter = null; page = Page.FAVORITES }
         }
         if (collections.isNotEmpty()) {
@@ -1970,8 +2010,20 @@ private fun QuotesScreen(
                             },
                         )
                     }
-                    val hold by Motion.hold.collectAsState()
-                    Motion.note(hold)?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary) }
+                    // What moving themes do in battery saver, and when the phone's animations are off.
+                    val choiceVersion by Motion.choices.collectAsState()
+                    listOf(Motion.Hold.BATTERY_SAVER to "In battery saver", Motion.Hold.ANIMATIONS_OFF to "With animations off").forEach { (mode, label) ->
+                        val current = remember(choiceVersion) { Motion.choice(context, mode) }
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(label, style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
+                            listOf("still" to "Still", "move" to "Moving").forEach { (k, l) ->
+                                FilterChip(
+                                    selected = current == k, onClick = { Motion.choose(context, mode, k) }, label = { Text(l) },
+                                    modifier = Modifier.padding(start = 6.dp),
+                                )
+                            }
+                        }
+                    }
                     if (animate) {
                         LabeledSlider(
                             "Speed",
@@ -2285,6 +2337,13 @@ private fun QuotesScreen(
     }
 
     fun LazyListScope.schedulePage() {
+        item(key = "sch-playlist") {
+            ToolRow(
+                R.drawable.ic_favorite_border, "Lock-screen playlist",
+                if (favoritesOnly) (prefs.playlistSource.ifEmpty { "All favourites" }) + " · " + (if (prefs.playlistInOrder) "in order, repeating" else "shuffled")
+                else "Off · cycle through quotes you've saved",
+            ) { page = Page.FAVORITES }
+        }
         item(key = "sch-interval") {
             SettingsCard("Change the quote every") {
                 Row(
@@ -2434,23 +2493,39 @@ private fun QuotesScreen(
 
     fun LazyListScope.favoritesPage() {
         item(key = "f-only") {
-            SettingsCard("Lock screen") {
+            SettingsCard("Lock-screen playlist") {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        "Only show favourites",
-                        style = MaterialTheme.typography.bodyLarge,
-                        modifier = Modifier.weight(1f),
-                    )
+                    Column(Modifier.weight(1f)) {
+                        Text("Play my saved quotes", style = MaterialTheme.typography.bodyLarge)
+                        Text("The lock screen cycles through the quotes you choose, again and again.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
                     Switch(checked = favoritesOnly, onCheckedChange = { setFavoritesOnly(it) })
                 }
-                Text(
-                    if (favoritesOnly && favorites.isEmpty()) {
-                        "You have no favourites yet, so every enabled quote type is used for now."
-                    } else {
-                        "When on, the lock screen rotates only through the quotes saved here."
-                    },
-                    style = MaterialTheme.typography.bodySmall,
-                )
+                if (favoritesOnly) {
+                    var source by remember { mutableStateOf(prefs.playlistSource) }
+                    var inOrder by remember { mutableStateOf(prefs.playlistInOrder) }
+                    Text("From", style = MaterialTheme.typography.labelLarge)
+                    @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        (listOf("" to "All favourites") + collections.map { it to it }).forEach { (k, label) ->
+                            FilterChip(
+                                selected = source == k,
+                                onClick = { source = k; prefs.playlistSource = k; refreshNotification() },
+                                label = { Text(label + " · " + repo.playlist(k).size) },
+                            )
+                        }
+                    }
+                    Text("Order", style = MaterialTheme.typography.labelLarge)
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        FilterChip(selected = inOrder, onClick = { inOrder = true; prefs.playlistInOrder = true }, label = { Text("In order, repeating") })
+                        FilterChip(selected = !inOrder, onClick = { inOrder = false; prefs.playlistInOrder = false }, label = { Text("Shuffled") })
+                    }
+                    Text(
+                        if (repo.playlist(source).isEmpty()) "Nothing saved here yet, so all your quote types are used for now."
+                        else "How often it changes is set in Settings › Lock screen & daily quote.",
+                        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
             }
         }
         if (favorites.isEmpty()) {
@@ -2542,6 +2617,13 @@ private fun QuotesScreen(
             Text("What would help right now?", style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         item(key = "tb-sos") { SosButton { tool = "sos" } }
+        // How are you right now? comes first: one tap leads to what fits the feeling.
+        item(key = "tb-checkin") {
+            CheckInCard(onOpen = { tool = it }, onWords = { browse = listOf(BrowsePage.feeling(it)) })
+        }
+        // A person to talk to, by text first, always in sight.
+        item(key = "tb-talk") { TalkCard() }
+        item(key = "tb-all") { DiscoverLabel("All tools") }
         item(key = "tb-main-1") {
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 TileCard(Tile(R.drawable.ic_format_quote, "Words to stand on", "Affirmations") { tool = "affirm" }, Modifier.weight(1f))
@@ -2562,9 +2644,6 @@ private fun QuotesScreen(
                 DiscoverLabel("For tonight")
                 TileCard(Tile(R.drawable.ic_spa, "Wind down for sleep", "A dim screen, slow reading, sounds that fade away") { tool = "winddown" }, Modifier.fillMaxWidth(), wide = true)
             }
-        }
-        item(key = "tb-checkin") {
-            CheckInCard(onOpen = { tool = it }, onWords = { browse = listOf(BrowsePage.feeling(it)) })
         }
         item(key = "tb-playing") {
             val sound by SoundPlayer.state.collectAsState()

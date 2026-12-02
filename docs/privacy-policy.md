@@ -19,7 +19,8 @@ To work, the app keeps these on your phone only, in its private storage:
 - notes, journal entries and reflections you write;
 - what you write in Solace's tools (worries put down for later, your lifeline letter, thought records);
 - a short private record of which calm tools you used and whether they helped, shown back to you as "What helps you" (over the last 30 days);
-- your reading places and bookmarks.
+- your reading places and bookmarks;
+- your last few searches, so you can repeat them (you can clear them in search).
 
 None of this leaves the phone unless you choose to:
 

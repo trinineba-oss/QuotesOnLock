@@ -260,6 +260,7 @@ fun FindScreen(
     var kind by rememberSaveable { mutableStateOf(FindKind.ALL) }
     var results by remember { mutableStateOf(FindResults()) }
     var searchedFor by remember { mutableStateOf("") }
+    var recent by remember { mutableStateOf(RecentSearches.all(prefs)) }
     var opened by remember { mutableStateOf<Quote?>(null) }
     // On a wide screen: the essay title or letter id open in the right-hand pane.
     var paneEssay by rememberSaveable { mutableStateOf<String?>(null) }
@@ -273,6 +274,12 @@ fun FindScreen(
         val q = query
         results = withContext(Dispatchers.Default) { Find.search(context, bundled, q) }
         searchedFor = q.trim()
+        // A search that found something and was left a moment is remembered for next time.
+        if (q.trim().length >= 3 && results.total > 0) {
+            delay(1500)
+            RecentSearches.add(prefs, q.trim())
+            recent = RecentSearches.all(prefs)
+        }
     }
     opened?.let { q -> QuotePageSheet(quote = q, onDismiss = { opened = null }, onShowOnLock = onShow, onOpenAuthor = { opened = null; onOpenAuthor(it) }) }
 
@@ -294,7 +301,7 @@ fun FindScreen(
                                 value = query,
                                 onValueChange = { query = it; kind = FindKind.ALL },
                                 singleLine = true,
-                                placeholder = { Text("Quotes, essays, letters, ideas…") },
+                                placeholder = { Text("Search everything", maxLines = 1) },
                                 leadingIcon = { Icon(painterResource(R.drawable.ic_search), contentDescription = null) },
                                 trailingIcon = {
                                     if (query.isNotEmpty()) TextButton(onClick = { query = "" }) { Text("Clear") }
@@ -307,7 +314,11 @@ fun FindScreen(
                         }
                     }
                     if (searchedFor.length < 2) {
-                        findSuggestions(onPick = { query = it }, onOpenPage = onOpenPage)
+                        findSuggestions(
+                            recent = recent,
+                            onClearRecent = { RecentSearches.clear(prefs); recent = emptyList() },
+                            onPick = { query = it }, onOpenPage = onOpenPage,
+                        )
                     } else {
                         findResults(
                             results, searchedFor, kind, onKind = { kind = it },
@@ -344,7 +355,20 @@ fun FindScreen(
 }
 
 /** Before typing: a few things to try, and the ways in by subject, author and feeling. */
-private fun LazyListScope.findSuggestions(onPick: (String) -> Unit, onOpenPage: (String) -> Unit) {
+private fun LazyListScope.findSuggestions(recent: List<String>, onClearRecent: () -> Unit, onPick: (String) -> Unit, onOpenPage: (String) -> Unit) {
+    if (recent.isNotEmpty()) {
+        item(key = "f-recent") {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.weight(1f)) { FindLabel("RECENT") }
+                TextButton(onClick = onClearRecent) { Text("Clear") }
+            }
+        }
+        item(key = "f-recent-chips") {
+            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                recent.forEach { s -> FindChip(s, false) { onPick(s) } }
+            }
+        }
+    }
     item(key = "f-try") { FindLabel("TRY") }
     item(key = "f-try-chips") {
         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -730,3 +754,19 @@ internal fun ResumeRow(title: String, meta: String, onClick: () -> Unit) {
     }
 }
 
+
+/** The last few searches that found something, newest first; kept on this phone. */
+object RecentSearches {
+    private const val KEY = "recent_searches"
+    private const val MAX = 6
+
+    fun all(prefs: QuotePrefs): List<String> =
+        (prefs.raw.getString(KEY, "") ?: "").split('\n').filter { it.isNotBlank() }
+
+    fun add(prefs: QuotePrefs, q: String) {
+        val list = (listOf(q) + all(prefs).filter { !it.equals(q, ignoreCase = true) }).take(MAX)
+        prefs.raw.edit().putString(KEY, list.joinToString("\n")).apply()
+    }
+
+    fun clear(prefs: QuotePrefs) = prefs.raw.edit().remove(KEY).apply()
+}

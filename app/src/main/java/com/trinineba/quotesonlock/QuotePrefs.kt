@@ -340,10 +340,20 @@ class QuotePrefs(context: Context) {
         get() = prefs.getString("favorites", null)
         set(value) = prefs.edit().putString("favorites", value).apply()
 
-    /** Rotate only through favourites (when there are any). */
+    /** Rotate only through favourites (when there are any): the lock-screen playlist. */
     var favoritesOnly: Boolean
         get() = prefs.getBoolean("favorites_only", false)
         set(value) = prefs.edit().putBoolean("favorites_only", value).apply()
+
+    /** The playlist's source: "" for all favourites, or a collection's name. */
+    var playlistSource: String
+        get() = prefs.getString("playlist_source", "") ?: ""
+        set(value) = prefs.edit().putString("playlist_source", value).apply()
+
+    /** True to play the playlist in the order saved, repeating; false to shuffle it. */
+    var playlistInOrder: Boolean
+        get() = prefs.getBoolean("playlist_in_order", true)
+        set(value) = prefs.edit().putBoolean("playlist_in_order", value).apply()
 
     var customJson: String?
         get() = prefs.getString("custom", null)
