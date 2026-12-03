@@ -364,7 +364,7 @@ The recorded voice in Solace (the guided sessions, the practices' lines and the 
 
 ### Inside the temple
 
-The "Inside the temple" theme, shown behind the singing bowls in Solace, was drawn for the app (a zen hall at night, made with a small script from simple shapes), so it uses no outside picture. The candle flames, the lantern's flicker, the incense smoke and the drifting dust are drawn by the app as it runs.
+The "Inside the temple" theme, shown behind the singing bowls in Solace, was drawn for the app (a zen hall at night, lit only by candles and the moon, made with a small script from simple shapes: `tools/temple_scene.html`), so it uses no outside picture. The candle flames, the incense smoke and the drifting dust are drawn by the app as it runs.
 
 ### Calming sounds
 

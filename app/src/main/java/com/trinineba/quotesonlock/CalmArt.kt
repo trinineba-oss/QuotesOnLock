@@ -9,6 +9,7 @@ import android.graphics.RadialGradient
 import android.graphics.RectF
 import android.graphics.Shader
 import kotlin.math.PI
+import kotlin.math.cos
 import kotlin.math.max
 import kotlin.math.pow
 import kotlin.math.sin
@@ -398,10 +399,11 @@ internal object CalmArt {
     // ---- temple bell at dusk ------------------------------------------------------------------------
 
     /*
-     * Inside a zen temple at night: a drawn hall with a golden Buddha before a round moonlit window, a paper
-     * lantern, tatami and a low table with the singing bowl. Candle flames and the lantern flicker, a thread of
-     * incense smoke rises and curls, and a few specks of dust drift in the light. The picture (drawn for the app at
-     * 1080 x 2340) is scaled to the screen once; each frame is a bitmap copy, a few glows, flames, puffs and dots.
+     * Inside a zen temple at night: a drawn hall, lit only by three candles and the moon, with a gilt Buddha on a
+     * lotus pedestal before a round window onto a moonlit bamboo grove, a polished wooden floor and a low table with
+     * the singing bowl. The candle flames flicker, a thread of incense smoke rises straight, then waves, curls and
+     * breaks into wisps, and a few specks of dust drift in the light. The picture (drawn for the app at 1080 x 2340)
+     * is scaled to the screen once; each frame is a bitmap copy, a few glows, flames, smoke lines and dots.
      */
     private class ZenLight(val x: Float, val y: Float, val r: Float, val strength: Float, val flame: Float, val seed: Float) {
         val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -411,12 +413,11 @@ internal object CalmArt {
 
     private var zenKey = ""
     private var zenBg: Bitmap? = null
-    private var zenPuff: Bitmap? = null
     private var zenS = 1f
     private var zenLeft = 0f
     private var zenTop = 0f
     private var zenLights: List<ZenLight> = emptyList()
-    private val zenPuffPaint = Paint(Paint.FILTER_BITMAP_FLAG)
+    private val zenSmoke = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeCap = Paint.Cap.ROUND }
     private val zenFlame = Paint(Paint.ANTI_ALIAS_FLAG)
     private val zenDust = Paint(Paint.ANTI_ALIAS_FLAG)
 
@@ -426,7 +427,7 @@ internal object CalmArt {
 
     private fun zenLayers(w: Float, h: Float): Boolean {
         val k = "${w.toInt()}x${h.toInt()}"
-        if (k == zenKey && zenBg != null && zenPuff != null) return true
+        if (k == zenKey && zenBg != null) return true
         val ctx = appContext ?: return false
         val opts = android.graphics.BitmapFactory.Options().apply { inScaled = false }
         val pic = android.graphics.BitmapFactory.decodeResource(ctx.resources, R.drawable.zen_scene, opts) ?: return false
@@ -441,21 +442,11 @@ internal object CalmArt {
         zenS = pw / 1080f
         pic.recycle()
         zenLeft = left; zenTop = top
-        // One soft white puff, drawn many times over for the smoke.
-        val r = max(8, (14f * zenS * 2.2f).toInt())
-        val puff = Bitmap.createBitmap(r * 2, r * 2, Bitmap.Config.ARGB_8888)
-        Canvas(puff).drawCircle(r.toFloat(), r.toFloat(), r.toFloat(), Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            shader = RadialGradient(
-                r.toFloat(), r.toFloat(), r.toFloat(),
-                intArrayOf(0x90DCD6CC.toInt(), 0x34DCD6CC, 0x00DCD6CC), floatArrayOf(0f, 0.5f, 1f), Shader.TileMode.CLAMP,
-            )
-        })
-        // The lights: two candles on the altar, one on the table (each with a flame) and the paper lantern.
+        // The lights: two candles on the altar and one on the table, each with a flame.
         zenLights = listOf(
             ZenLight(290f, 1200f, 230f, 0.55f, 30f, 0f),
             ZenLight(790f, 1200f, 230f, 0.55f, 30f, 2.1f),
             ZenLight(720f, 1835f, 260f, 0.6f, 24f, 4.3f),
-            ZenLight(540f, 480f, 260f, 0.35f, 0f, 1.3f),
         )
         for (l in zenLights) {
             l.paint.shader = RadialGradient(
@@ -463,9 +454,70 @@ internal object CalmArt {
                 intArrayOf(0xFFFFB25A.toInt(), 0x55FF9A3C, 0x00FF9A3C), floatArrayOf(0f, 0.35f, 1f), Shader.TileMode.CLAMP,
             )
         }
-        zenBg?.recycle(); zenPuff?.recycle()
-        zenBg = bg; zenPuff = puff; zenKey = k
+        zenBg?.recycle()
+        zenBg = bg; zenKey = k
         return true
+    }
+
+    /**
+     * Filaments of the incense smoke: phase, how far it drifts aside, how strongly it curls, and its opacity.
+     * They share the straight thread at the bottom and drift apart higher up.
+     */
+    private val zenFilaments = arrayOf(
+        floatArrayOf(0f, 0f, 1f, 0.55f), floatArrayOf(1.7f, 0.45f, 0.85f, 0.38f), floatArrayOf(3.1f, -0.4f, 0.9f, 0.34f),
+        floatArrayOf(4.4f, 0.8f, 0.7f, 0.24f), floatArrayOf(5.6f, -0.75f, 0.75f, 0.22f),
+    )
+
+    private fun smooth(a: Float, b: Float, x: Float): Float {
+        val u = ((x - a) / (b - a)).coerceIn(0f, 1f)
+        return u * u * (3f - 2f * u)
+    }
+
+    /**
+     * Incense smoke as real smoke behaves: a thin straight thread above the tip (laminar), then waves that travel up
+     * the column, small curls that grow with height, and wisps that drift apart, widen and fade. A slow draught leans
+     * the whole column now and then. Drawn as short line segments, a soft wide pass under a finer bright one.
+     */
+    private fun zenIncense(c: Canvas, x0: Float, y0: Float, s: Float, t: Float) {
+        val top = 980f
+        val laminar = 170f
+        val step = 6f
+        val draught = 0.6f * sin(t * 0.13f) + 0.4f * sin(t * 0.071f + 2f)
+        for (f in zenFilaments) {
+            val ph = f[0]; val spread = f[1]; val curlK = f[2]; val alpha = f[3]
+            var px = x0
+            var py = y0
+            var h = step
+            while (h <= top) {
+                val u = h / top
+                val turb = smooth(laminar * 0.6f, laminar + 260f, h)
+                val w1 = sin(h * 0.018f - t * 1.6f + ph) * 22f
+                val w2 = sin(h * 0.041f - t * 2.3f + ph * 1.9f) * 9f
+                val w3 = sin(h * 0.0075f - t * 0.55f + ph * 0.6f) * 40f
+                val cr = curlK * turb * (6f + 34f * u)
+                val ca = h * 0.045f + sin(h * 0.011f - t * 0.7f + ph) * 2.6f - t * 2.1f + ph * 2.3f
+                val lean = draught * 70f * u * u + spread * 210f * u * u * turb
+                val x = x0 + (turb * (w1 + w2 + w3 * u) + lean + cos(ca) * cr) * s + sin(h * 0.3f + ph) * 0.4f * s
+                val y = y0 - h * s + sin(ca) * cr * 0.55f * s
+                val fadeIn = smooth(0f, 40f, h)
+                val fadeOut = (1f - u).pow(1.15f)
+                val breakup = 0.55f + 0.45f * sin(h * 0.023f - t * 1.1f + ph * 3.7f)
+                val a = alpha * fadeIn * fadeOut * (1f - turb * 0.35f * (1f - breakup)) * (if (h < laminar) 1.25f else 1f)
+                // Only the first filament draws the shared thread at the bottom.
+                if (h > laminar * 0.5f || ph == 0f) {
+                    val width = (1.6f + 14f * u * u + 3f * turb) * s
+                    zenSmoke.color = color(0xD6D2CC, a * 0.22f)
+                    zenSmoke.strokeWidth = width * 3.2f
+                    c.drawLine(px, py, x, y, zenSmoke)
+                    zenSmoke.color = color(0xE2DED8, a * 0.7f)
+                    zenSmoke.strokeWidth = width
+                    c.drawLine(px, py, x, y, zenSmoke)
+                }
+                px = x
+                py = y
+                h += step
+            }
+        }
     }
 
     private fun zen(c: Canvas, w: Float, h: Float, t: Float, d: Float) {
@@ -496,24 +548,7 @@ internal object CalmArt {
             c.drawOval(oval, zenFlame)
             c.restore()
         }
-        // Incense: a thread of puffs from the stick's glowing tip, drifting, widening and fading as it rises.
-        val puff = zenPuff!!
-        val pr = puff.width / 2f
-        val x0 = zx(365.5f)
-        val y0 = zy(1786f)
-        val rise = 900f * s
-        val n = 40
-        for (i in 0 until n) {
-            val p = ((t / 18f) + i / n.toFloat()) % 1f
-            val y = y0 - p * rise
-            val sway = (sin(p * 7f + t * 0.35f) * (3f + 55f * p * p) + sin(p * 3f + 1f) * 14f * p) * s
-            val size = 0.2f + 1.6f * p
-            val a = sin(PI.toFloat() * p).pow(0.6f) * (1f - p) * 1.4f
-            zenPuffPaint.alpha = (a.coerceIn(0f, 1f) * 255).toInt()
-            val half = pr * size
-            oval.set(x0 + sway - half, y - half, x0 + sway + half, y + half)
-            c.drawBitmap(puff, null, oval, zenPuffPaint)
-        }
+        zenIncense(c, zx(365.5f), zy(1786f), s, t)
         // Dust in the light: a few warm specks drifting slowly upward and twinkling.
         for (i in 0 until 24) {
             val f = i * 0.6180339f % 1f

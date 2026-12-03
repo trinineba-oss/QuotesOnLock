@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<!-- Draws the "Inside the temple" picture at 1080 x 2340. Open in Chrome and screenshot the canvas, e.g.
+     google-chrome --headless=new --hide-scrollbars --force-device-scale-factor=1 --window-size=1080,2340 --screenshot=zen.png tools/temple_scene.html
+     then save it as app/src/main/res/drawable-nodpi/zen_scene.webp, and a 720 x 300 crop of (72,628)-(1007,1018) as zen_frame.jpg. -->
+<html><body style="margin:0;background:#000"><canvas id="c" width="1080" height="2340"></canvas><script>
+// The proposed "Inside the temple" picture, drawn at 1080 x 2340 (the size the app's art is made at).
+// The lights, flames and incense tip stay where the app already animates them:
+// candles (290,1200) (790,1200), table candle (720,1835), lantern (540,480), incense tip (365.5,1786).
+function drawTemple(c) {
+  const W = 1080, H = 2340;
+  const R = (seed => () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; })(42);
+  const lg = (x0, y0, x1, y1, stops) => { const g = c.createLinearGradient(x0, y0, x1, y1); stops.forEach(([o, col]) => g.addColorStop(o, col)); return g; };
+  const rg = (x, y, r0, r1, stops, x1 = x, y1 = y) => { const g = c.createRadialGradient(x, y, r0, x1, y1, r1); stops.forEach(([o, col]) => g.addColorStop(o, col)); return g; };
+  const ell = (x, y, rx, ry, rot = 0) => { c.beginPath(); c.ellipse(x, y, rx, ry, rot, 0, Math.PI * 2); };
+
+  // ---- back wall: dark warm planks with grain ----
+  c.fillStyle = lg(0, 0, 0, 1500, [[0, '#120b07'], [0.45, '#2a1a10'], [1, '#1c120b']]);
+  c.fillRect(0, 0, W, 1500);
+  for (let x = 185; x < 895; x += 56) {
+    c.fillStyle = 'rgba(0,0,0,.28)'; c.fillRect(x, 380, 2, 1110);
+    c.fillStyle = 'rgba(255,200,140,.035)'; c.fillRect(x + 2, 380, 2, 1110);
+  }
+  c.lineWidth = 1.2;
+  for (let i = 0; i < 260; i++) {
+    const x = 185 + R() * 710, y = 380 + R() * 1110, len = 60 + R() * 220;
+    c.strokeStyle = `rgba(${R() < 0.5 ? '0,0,0' : '255,190,120'},${0.03 + R() * 0.05})`;
+    c.beginPath(); c.moveTo(x, y); c.bezierCurveTo(x + 3, y + len * 0.3, x - 3, y + len * 0.7, x + 1, y + len); c.stroke();
+  }
+  // warm light on the wall from the altar
+  c.fillStyle = rg(540, 1150, 0, 620, [[0, 'rgba(255,170,90,.22)'], [1, 'rgba(255,170,90,0)']]);
+  c.fillRect(0, 300, W, 1200);
+
+  // ---- ceiling: beams receding into the dark ----
+  c.fillStyle = lg(0, 0, 0, 380, [[0, '#070403'], [1, '#1a100a']]);
+  c.fillRect(0, 0, W, 380);
+  for (let i = 0; i < 9; i++) {
+    const y = 300 - i * (40 - i * 3), hgt = 20 - i * 1.6;
+    c.fillStyle = lg(0, y, 0, y + hgt, [[0, `rgba(80,52,32,${0.75 - i * 0.07})`], [1, `rgba(30,18,10,${0.8 - i * 0.07})`]]);
+    c.fillRect(0, y, W, hgt);
+  }
+  // the lintel beam
+  c.fillStyle = lg(0, 320, 0, 385, [[0, '#4a2f1c'], [0.4, '#3a2415'], [1, '#1d120a']]);
+  c.fillRect(0, 320, W, 64);
+  c.fillStyle = 'rgba(255,200,140,.18)'; c.fillRect(0, 320, W, 3);
+
+  // ---- shoji screens at the sides, faintly moonlit, with bamboo shadows on the paper ----
+  for (const [x0, x1] of [[0, 152], [928, 1080]]) {
+    c.save(); c.beginPath(); c.rect(x0, 384, x1 - x0, 1106); c.clip();
+    c.fillStyle = lg(0, 384, 0, 1490, [[0, '#3b3a3e'], [0.5, '#4a4a52'], [1, '#2c2a2c']]);
+    c.fillRect(x0, 384, x1 - x0, 1106);
+    c.fillStyle = 'rgba(140,165,210,.10)'; c.fillRect(x0, 384, x1 - x0, 1106);
+    // bamboo shadows
+    c.strokeStyle = 'rgba(20,22,30,.35)'; c.fillStyle = 'rgba(20,22,30,.28)';
+    for (let k = 0; k < 3; k++) {
+      const bx = x0 + 30 + k * 45 + (x0 ? 10 : 0);
+      c.lineWidth = 9 - k * 2; c.beginPath(); c.moveTo(bx, 1490); c.quadraticCurveTo(bx + 18, 900, bx + 6, 384); c.stroke();
+      for (let j = 0; j < 6; j++) {
+        const ly = 460 + j * 160 + k * 37, lx = bx + 8;
+        for (const dir of [-1, 1]) { c.beginPath(); c.ellipse(lx + dir * 32, ly + 12, 36, 7, dir * 0.45, 0, 7); c.fill(); }
+      }
+    }
+    // the lattice
+    c.fillStyle = '#1a110b';
+    for (let x = x0 + 4; x <= x1; x += 49) c.fillRect(x, 384, 7, 1106);
+    for (let y = 384; y <= 1490; y += 84) c.fillRect(x0, y, x1 - x0, 6);
+    c.restore();
+  }
+  // pillars
+  for (const px of [152, 892]) {
+    c.fillStyle = lg(px, 0, px + 36, 0, [[0, '#120a05'], [0.35, '#4a2e1a'], [0.6, '#3a2313'], [1, '#100804']]);
+    c.fillRect(px, 300, 36, 1200);
+  }
+
+  // ---- round window: moonlit bamboo grove ----
+  const wx = 540, wy = 880, wr = 300;
+  c.save(); ell(wx, wy, wr, wr); c.clip();
+  c.fillStyle = lg(0, wy - wr, 0, wy + wr, [[0, '#0d1a33'], [0.55, '#2a4466'], [1, '#4a6680']]);
+  c.fillRect(wx - wr, wy - wr, 2 * wr, 2 * wr);
+  c.fillStyle = rg(665, 690, 0, 260, [[0, 'rgba(220,235,255,.55)'], [0.25, 'rgba(180,205,240,.18)'], [1, 'rgba(180,205,240,0)']]);
+  c.fillRect(wx - wr, wy - wr, 2 * wr, 2 * wr);
+  c.fillStyle = rg(658, 682, 0, 48, [[0, '#fbf8ee'], [0.85, '#e8e6dc'], [1, 'rgba(230,228,220,0)']]); ell(665, 690, 48, 48); c.fill();
+  c.fillStyle = 'rgba(180,180,175,.25)'; ell(650, 700, 12, 9); c.fill(); ell(678, 676, 8, 6); c.fill();
+  // mist low in the grove
+  c.fillStyle = lg(0, 1000, 0, 1180, [[0, 'rgba(160,185,210,0)'], [1, 'rgba(160,185,210,.35)']]);
+  c.fillRect(wx - wr, 1000, 2 * wr, 200);
+  // bamboo stalks at two depths
+  const stalk = (x, w, col, lean) => {
+    c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(x, 1200); c.quadraticCurveTo(x + lean, 900, x + lean * 1.6, 560); c.stroke();
+    c.lineWidth = w + 3;
+    for (let y = 1160; y > 580; y -= 95 + w * 3) { const t = (1200 - y) / 640, xx = x + lean * 1.6 * t * t + lean * 2 * t * (1 - t); c.beginPath(); c.moveTo(xx - w / 2 - 1, y); c.lineTo(xx + w / 2 + 1, y); c.stroke(); }
+    c.fillStyle = col;
+    for (let j = 0; j < 5; j++) { const y = 640 + j * 120 + R() * 50, t = (1200 - y) / 640, xx = x + lean * 1.6 * t * t + lean * 2 * t * (1 - t);
+      for (let q = 0; q < 3; q++) { const dir = R() < 0.5 ? -1 : 1; c.beginPath(); c.ellipse(xx + dir * (30 + q * 8), y + q * 14, 34, 6, dir * (0.5 + q * 0.15), 0, 7); c.fill(); } }
+  };
+  [[330, 7, 'rgba(40,62,90,.8)', 10], [420, 8, 'rgba(40,62,90,.8)', -14], [700, 7, 'rgba(40,62,90,.8)', 8], [790, 9, 'rgba(40,62,90,.8)', -6]].forEach(a => stalk(...a));
+  [[290, 13, '#0b1424', -8], [372, 11, '#0b1424', 16], [745, 12, '#0b1424', -18], [832, 14, '#0b1424', 6]].forEach(a => stalk(...a));
+  c.restore();
+  // the wooden ring of the window, with an inner shadow
+  c.lineWidth = 26; c.strokeStyle = lg(wx - wr, wy - wr, wx + wr, wy + wr, [[0, '#6a4428'], [0.5, '#3d2716'], [1, '#22150b']]);
+  ell(wx, wy, wr + 13, wr + 13); c.stroke();
+  c.lineWidth = 3; c.strokeStyle = 'rgba(255,210,150,.25)'; ell(wx, wy, wr + 26, wr + 26); c.stroke();
+  c.lineWidth = 14; c.strokeStyle = 'rgba(0,0,0,.35)'; ell(wx, wy, wr - 6, wr - 6); c.stroke();
+
+  // ---- halo ----
+  c.fillStyle = rg(540, 770, 40, 190, [[0, 'rgba(255,215,140,.35)'], [0.6, 'rgba(255,200,120,.12)'], [1, 'rgba(255,200,120,0)']]); ell(540, 770, 190, 190); c.fill();
+  c.lineWidth = 4; c.strokeStyle = 'rgba(230,185,110,.55)'; ell(540, 770, 128, 128); c.stroke();
+  c.lineWidth = 1.5; c.strokeStyle = 'rgba(230,185,110,.35)'; ell(540, 770, 140, 140); c.stroke();
+
+  // ---- the Buddha ----
+  const gold = (x0, y0, x1, y1) => lg(x0, y0, x1, y1, [[0, '#f3cf7c'], [0.35, '#d6a24c'], [0.7, '#a8732d'], [1, '#6e4518']]);
+  const rim = (path, w = 7) => { c.save(); c.lineWidth = w; c.strokeStyle = 'rgba(175,205,240,.45)'; c.stroke(path); c.restore(); };
+  // lotus pedestal: two rows of petals over a base
+  c.fillStyle = lg(0, 1255, 0, 1310, [[0, '#8a5a24'], [1, '#3a2410']]); ell(540, 1282, 250, 34); c.fill();
+  const petal = (x, y, w, h, tilt, shade) => {
+    const p = new Path2D(); p.moveTo(x, y); p.bezierCurveTo(x - w, y - h * 0.3, x - w * 0.6, y - h * 0.9, x, y - h);
+    p.bezierCurveTo(x + w * 0.6, y - h * 0.9, x + w, y - h * 0.3, x, y);
+    c.save(); c.translate(x, y); c.rotate(tilt); c.translate(-x, -y);
+    c.fillStyle = lg(x, y - h, x, y, [[0, shade ? '#e9bd6c' : '#f6d891'], [1, shade ? '#7e5020' : '#a06a2a']]); c.fill(p);
+    c.strokeStyle = 'rgba(60,30,10,.55)'; c.lineWidth = 2; c.stroke(p);
+    c.strokeStyle = 'rgba(255,235,190,.35)'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(x, y - 6); c.lineTo(x, y - h * 0.8); c.stroke();
+    c.restore();
+  };
+  { // moonlight catching the outer edge of the figure, drawn under it so only the silhouette shows
+    const sil = [];
+    const lp = new Path2D(); lp.moveTo(330, 1235); lp.bezierCurveTo(330, 1150, 420, 1110, 540, 1112); lp.bezierCurveTo(660, 1110, 750, 1150, 750, 1235); lp.closePath(); sil.push(lp);
+    const hp = new Path2D(); hp.ellipse(540, 768, 62, 78, 0, 0, Math.PI * 2); sil.push(hp);
+    const sp = new Path2D(); sp.moveTo(505, 874); sp.bezierCurveTo(450, 876, 400, 900, 391, 965); sp.bezierCurveTo(386, 1030, 392, 1090, 420, 1118); sp.lineTo(660, 1118); sp.bezierCurveTo(688, 1090, 694, 1030, 690, 960); sp.bezierCurveTo(680, 900, 630, 876, 575, 874); sp.closePath(); sil.push(sp);
+    const up = new Path2D(); up.ellipse(540, 690, 34, 26, 0, 0, Math.PI * 2); sil.push(up);
+    c.save(); c.filter = 'blur(3px)'; sil.forEach(q => { c.lineWidth = 10; c.strokeStyle = 'rgba(175,205,240,.55)'; c.stroke(q); }); c.restore();
+  }
+  for (let i = -6; i <= 6; i++) petal(540 + i * 36, 1272, 26, 62, i * 0.05, true);
+  for (let i = -5; i <= 5; i++) petal(540 + i * 40 + 20 * Math.sign(i || 1) * 0, 1290, 30, 70, i * 0.06, false);
+  // crossed legs
+  const legs = new Path2D();
+  legs.moveTo(330, 1235); legs.bezierCurveTo(330, 1150, 420, 1110, 540, 1112); legs.bezierCurveTo(660, 1110, 750, 1150, 750, 1235);
+  legs.bezierCurveTo(700, 1262, 380, 1262, 330, 1235); legs.closePath();
+  c.fillStyle = gold(380, 1110, 700, 1260); c.fill(legs);
+  c.strokeStyle = 'rgba(80,45,15,.45)'; c.lineWidth = 3;
+  [[360, 1220, 470, 1160, 560, 1200], [430, 1240, 520, 1190, 640, 1215], [560, 1225, 650, 1170, 730, 1215], [600, 1245, 680, 1210, 740, 1232]].forEach(([a, b, d, e, f, g]) => { c.beginPath(); c.moveTo(a, b); c.quadraticCurveTo(d, e, f, g); c.stroke(); });
+  // the upturned soles
+  c.fillStyle = lg(0, 1150, 0, 1190, [[0, '#f1c97a'], [1, '#b17a35']]); ell(452, 1170, 34, 15, -0.3); c.fill(); ell(628, 1170, 34, 15, 0.3); c.fill();
+  // torso with the robe over the left shoulder
+  const torso = new Path2D();
+  torso.moveTo(480, 880); torso.bezierCurveTo(450, 890, 440, 910, 442, 950);
+  torso.bezierCurveTo(445, 1030, 458, 1090, 470, 1130); torso.lineTo(610, 1130);
+  torso.bezierCurveTo(622, 1090, 635, 1030, 638, 950); torso.bezierCurveTo(640, 910, 630, 890, 600, 880); torso.closePath();
+  c.fillStyle = gold(420, 870, 660, 1130); c.fill(torso);
+  // bare right side of the chest, lit
+  c.save(); c.clip(torso);
+  c.fillStyle = 'rgba(255,230,170,.22)'; c.beginPath(); c.moveTo(410, 880); c.lineTo(560, 880); c.quadraticCurveTo(500, 980, 450, 1130); c.lineTo(400, 1130); c.fill();
+  c.strokeStyle = 'rgba(70,38,12,.65)'; c.lineWidth = 4; c.beginPath(); c.moveTo(625, 872); c.quadraticCurveTo(540, 950, 470, 1128); c.stroke();
+  c.strokeStyle = 'rgba(70,38,12,.38)'; c.lineWidth = 3;
+  for (let k = 0; k < 4; k++) { c.beginPath(); c.moveTo(640 - k * 4, 900 + k * 50); c.quadraticCurveTo(590 - k * 10, 980 + k * 40, 540 - k * 20, 1125); c.stroke(); }
+  c.restore();
+  // arms and the hands resting in the lap
+  const armL = new Path2D(); armL.moveTo(505, 874); armL.bezierCurveTo(450, 876, 400, 900, 391, 965); armL.bezierCurveTo(386, 1030, 392, 1090, 420, 1118); armL.bezierCurveTo(450, 1140, 490, 1142, 520, 1138); armL.lineTo(520, 1104); armL.bezierCurveTo(480, 1102, 455, 1090, 448, 1050); armL.bezierCurveTo(440, 1000, 445, 930, 505, 874); armL.closePath();
+  const armR = new Path2D(); armR.moveTo(575, 874); armR.bezierCurveTo(630, 876, 680, 900, 689, 965); armR.bezierCurveTo(694, 1030, 688, 1090, 660, 1118); armR.bezierCurveTo(630, 1140, 590, 1142, 560, 1138); armR.lineTo(560, 1104); armR.bezierCurveTo(600, 1102, 625, 1090, 632, 1050); armR.bezierCurveTo(640, 1000, 635, 930, 575, 874); armR.closePath();
+  c.fillStyle = gold(370, 880, 700, 1140); c.fill(armL); c.fill(armR);
+  c.strokeStyle = 'rgba(70,38,12,.4)'; c.lineWidth = 3; c.stroke(armL); c.stroke(armR);
+  c.fillStyle = lg(0, 1095, 0, 1145, [[0, '#f5d38a'], [1, '#b98238']]); ell(540, 1120, 62, 22); c.fill();
+  c.strokeStyle = 'rgba(70,38,12,.5)'; c.lineWidth = 2.5; ell(540, 1120, 62, 22); c.stroke();
+  c.beginPath(); c.moveTo(512, 1108); c.quadraticCurveTo(540, 1092, 568, 1108); c.stroke();
+  // neck with its three folds
+  c.fillStyle = gold(510, 820, 570, 880); c.beginPath(); c.moveTo(512, 820); c.lineTo(568, 820); c.lineTo(578, 878); c.lineTo(502, 878); c.fill();
+  c.strokeStyle = 'rgba(80,45,15,.4)'; c.lineWidth = 2; for (const y of [840, 855, 868]) { c.beginPath(); c.moveTo(512, y); c.quadraticCurveTo(540, y + 5, 568, y); c.stroke(); }
+  // head: long earlobes, face, curls and the ushnisha
+  c.fillStyle = gold(470, 740, 500, 840); ell(476, 790, 14, 46, 0.08); c.fill(); ell(604, 790, 14, 46, -0.08); c.fill();
+  const head = new Path2D(); head.ellipse(540, 768, 62, 78, 0, 0, Math.PI * 2);
+  c.fillStyle = rg(520, 750, 10, 95, [[0, '#f6d58c'], [0.6, '#d4a04c'], [1, '#93622a']]); c.fill(head);
+  c.save(); c.clip(head);
+  c.fillStyle = '#5a3a1a'; c.fillRect(470, 680, 140, 52);
+  c.fillStyle = 'rgba(200,150,80,.6)'; for (let yy = 690; yy < 730; yy += 11) for (let xx = 476 + ((yy / 11) % 2) * 5; xx < 606; xx += 11) { ell(xx, yy, 3.5, 3.5); c.fill(); }
+  c.restore();
+  c.fillStyle = '#5a3a1a'; ell(540, 690, 34, 26); c.fill();
+  c.fillStyle = 'rgba(200,150,80,.6)'; for (let k = 0; k < 14; k++) { const a = k / 14 * Math.PI * 2; ell(540 + Math.cos(a) * 20, 690 + Math.sin(a) * 14, 3.5, 3.5); c.fill(); }
+  // face: lowered eyelids, brows, nose, a small smile, the urna
+  c.strokeStyle = 'rgba(70,38,12,.7)'; c.lineWidth = 2.5;
+  for (const s of [-1, 1]) {
+    c.beginPath(); c.moveTo(540 + s * 12, 762); c.quadraticCurveTo(540 + s * 26, 768, 540 + s * 40, 761); c.stroke();
+    c.beginPath(); c.moveTo(540 + s * 8, 745); c.quadraticCurveTo(540 + s * 26, 734, 540 + s * 46, 744); c.stroke();
+  }
+  c.lineWidth = 2; c.beginPath(); c.moveTo(540, 752); c.quadraticCurveTo(536, 780, 532, 790); c.quadraticCurveTo(540, 795, 548, 790); c.stroke();
+  c.beginPath(); c.moveTo(527, 810); c.quadraticCurveTo(540, 816, 553, 810); c.stroke();
+  c.fillStyle = '#7a4a1c'; ell(540, 738, 3.5, 3.5); c.fill();
+  c.fillStyle = 'rgba(255,240,200,.25)'; ell(520, 765, 20, 30); c.fill();
+
+  // ---- altar ----
+  c.fillStyle = lg(0, 1300, 0, 1480, [[0, '#5a1f14'], [0.15, '#3e140c'], [1, '#1c0905']]); c.fillRect(210, 1306, 660, 170);
+  c.fillStyle = lg(0, 1296, 0, 1312, [[0, '#c9954a'], [1, '#6e4a20']]); c.fillRect(196, 1296, 688, 14);
+  c.strokeStyle = 'rgba(210,160,80,.45)'; c.lineWidth = 3; c.strokeRect(240, 1336, 600, 110);
+  c.strokeStyle = 'rgba(210,160,80,.22)'; c.lineWidth = 2;
+  for (let k = 0; k < 3; k++) c.strokeRect(272 + k * 186, 1356, 164, 70);
+  c.fillStyle = 'rgba(255,170,90,.12)'; c.fillRect(210, 1306, 660, 50);
+  // bronze incense burner at the front
+  c.fillStyle = lg(500, 0, 580, 0, [[0, '#3a2612'], [0.4, '#9a7038'], [1, '#2a1a0c']]);
+  c.beginPath(); c.moveTo(500, 1300); c.quadraticCurveTo(500, 1340, 540, 1342); c.quadraticCurveTo(580, 1340, 580, 1300); c.fill();
+  c.fillStyle = '#2a1a0c'; ell(540, 1300, 40, 8); c.fill();
+  // candles on brass holders (the flames are drawn by the app)
+  for (const x of [290, 790]) {
+    c.fillStyle = lg(x - 26, 0, x + 26, 0, [[0, '#5a3c18'], [0.4, '#d6a650'], [1, '#4a300f']]);
+    c.beginPath(); c.moveTo(x - 30, 1296); c.lineTo(x + 30, 1296); c.lineTo(x + 12, 1280); c.lineTo(x - 12, 1280); c.fill();
+    c.fillRect(x - 6, 1262, 12, 20); ell(x, 1262, 24, 6); c.fill();
+    c.fillStyle = lg(x - 16, 0, x + 16, 0, [[0, '#d9cbb3'], [0.45, '#fff8ea'], [1, '#bfae95']]); c.fillRect(x - 15, 1204, 30, 56);
+    c.fillStyle = '#fffaf0'; ell(x, 1204, 15, 4); c.fill();
+    c.strokeStyle = '#222'; c.lineWidth = 2; c.beginPath(); c.moveTo(x, 1204); c.lineTo(x, 1196); c.stroke();
+  }
+
+  // ---- floor: polished dark wood with reflections ----
+  c.fillStyle = lg(0, 1476, 0, H, [[0, '#3a2516'], [0.35, '#26170d'], [1, '#140b06']]); c.fillRect(0, 1476, W, H - 1476);
+  c.fillStyle = '#0c0704'; c.fillRect(0, 1476, W, 14);
+  c.strokeStyle = 'rgba(0,0,0,.45)'; c.lineWidth = 2;
+  for (let k = -12; k <= 12; k++) { c.beginPath(); c.moveTo(540 + k * 70, 1490); c.lineTo(540 + k * 260, H); c.stroke(); }
+  c.strokeStyle = 'rgba(255,190,120,.035)';
+  for (let k = -12; k <= 12; k++) { c.beginPath(); c.moveTo(543 + k * 70, 1490); c.lineTo(546 + k * 260, H); c.stroke(); }
+  // reflections of the Buddha, the altar candles and the window
+  c.save(); c.globalCompositeOperation = 'lighter';
+  c.filter = 'blur(18px)';
+  c.fillStyle = lg(0, 1490, 0, 1880, [[0, 'rgba(200,140,60,.26)'], [1, 'rgba(200,140,60,0)']]); ell(540, 1640, 170, 170); c.fill();
+  for (const x of [290, 790]) { c.fillStyle = lg(0, 1490, 0, 1760, [[0, 'rgba(255,190,110,.4)'], [1, 'rgba(255,190,110,0)']]); ell(x, 1590, 14, 120); c.fill(); }
+  c.filter = 'none';
+  c.fillStyle = rg(540, 1520, 0, 260, [[0, 'rgba(120,150,190,.10)'], [1, 'rgba(120,150,190,0)']]); ell(540, 1540, 300, 60); c.fill();
+  c.restore();
+
+  // ---- low table with the singing bowl, incense and a candle ----
+  c.fillStyle = 'rgba(0,0,0,.45)'; ell(540, 2135, 380, 30); c.fill();
+  c.fillStyle = lg(0, 1880, 0, 1965, [[0, '#4a2a18'], [1, '#2c180c']]);
+  c.beginPath(); c.moveTo(232, 1886); c.lineTo(848, 1886); c.lineTo(884, 1962); c.lineTo(196, 1962); c.closePath(); c.fill();
+  c.fillStyle = 'rgba(255,200,140,.22)'; c.fillRect(196, 1960, 688, 3);
+  c.fillStyle = lg(0, 1962, 0, 1996, [[0, '#2a160a'], [1, '#160b05']]); c.fillRect(196, 1962, 688, 34);
+  c.fillStyle = '#140a04'; c.fillRect(228, 1996, 30, 130); c.fillRect(822, 1996, 30, 130);
+  c.fillStyle = 'rgba(255,190,110,.06)'; c.fillRect(228, 1996, 6, 130); c.fillRect(822, 1996, 6, 130);
+  // a pool of candle light on the table top
+  c.fillStyle = rg(700, 1920, 0, 260, [[0, 'rgba(255,180,100,.28)'], [1, 'rgba(255,180,100,0)']]); c.fillRect(196, 1886, 688, 76);
+  // cushion and bowl
+  c.fillStyle = lg(0, 1912, 0, 1950, [[0, '#b0322a'], [1, '#5c140f']]); ell(540, 1930, 104, 22); c.fill();
+  c.strokeStyle = 'rgba(230,180,90,.5)'; c.lineWidth = 2; ell(540, 1928, 92, 17); c.stroke();
+  const bowl = new Path2D(); bowl.moveTo(468, 1866); bowl.bezierCurveTo(470, 1912, 505, 1928, 540, 1928); bowl.bezierCurveTo(575, 1928, 610, 1912, 612, 1866); bowl.closePath();
+  c.fillStyle = lg(468, 0, 612, 0, [[0, '#4a3014'], [0.3, '#c8973e'], [0.45, '#f4d48a'], [0.7, '#9a6a28'], [1, '#3a240e']]); c.fill(bowl);
+  c.fillStyle = lg(0, 1858, 0, 1874, [[0, '#2a1a0a'], [1, '#5a3c18']]); ell(540, 1866, 72, 12); c.fill();
+  c.strokeStyle = '#e8c27a'; c.lineWidth = 3; ell(540, 1866, 72, 12); c.stroke();
+  c.strokeStyle = 'rgba(255,240,200,.5)'; c.lineWidth = 2; c.beginPath(); c.moveTo(500, 1880); c.quadraticCurveTo(505, 1905, 520, 1915); c.stroke();
+  // wooden striker
+  c.strokeStyle = '#6a4020'; c.lineWidth = 9; c.lineCap = 'round'; c.beginPath(); c.moveTo(610, 1945); c.lineTo(690, 1925); c.stroke(); c.lineCap = 'butt';
+  // incense holder and stick (the smoke rises from 365.5, 1786)
+  c.fillStyle = lg(340, 0, 392, 0, [[0, '#3a3430'], [0.4, '#9a9088'], [1, '#2a2420']]);
+  c.beginPath(); c.moveTo(340, 1890); c.lineTo(390, 1890); c.lineTo(384, 1922); c.lineTo(346, 1922); c.fill();
+  c.fillStyle = '#222'; ell(365, 1890, 25, 5); c.fill();
+  c.strokeStyle = '#6a2a18'; c.lineWidth = 3; c.beginPath(); c.moveTo(364, 1890); c.lineTo(365.5, 1790); c.stroke();
+  c.fillStyle = '#ff7a2a'; ell(365.5, 1788, 3, 4); c.fill();
+  c.fillStyle = rg(365.5, 1788, 0, 14, [[0, 'rgba(255,120,40,.6)'], [1, 'rgba(255,120,40,0)']]); ell(365.5, 1788, 14, 14); c.fill();
+  // table candle (flame at 720, 1835 from the app)
+  c.fillStyle = lg(700, 0, 740, 0, [[0, '#5a3c18'], [0.4, '#d6a650'], [1, '#4a300f']]); ell(720, 1896, 28, 7); c.fill();
+  c.fillStyle = lg(706, 0, 734, 0, [[0, '#d9cbb3'], [0.45, '#fff8ea'], [1, '#bfae95']]); c.fillRect(707, 1840, 26, 54);
+  c.fillStyle = '#fffaf0'; ell(720, 1840, 13, 3.5); c.fill();
+  c.strokeStyle = '#222'; c.lineWidth = 2; c.beginPath(); c.moveTo(720, 1840); c.lineTo(720, 1833); c.stroke();
+
+  // ---- darkness: only the candles and the moon light the hall ----
+  {
+    const dk = document.createElement('canvas'); dk.width = W; dk.height = H; const k = dk.getContext('2d');
+    k.fillStyle = 'rgba(4,2,1,.72)'; k.fillRect(0, 0, W, H);
+    k.globalCompositeOperation = 'destination-out';
+    const hole = (x, y, r, a) => { const g = k.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(0,0,0,${a})`); g.addColorStop(0.5, `rgba(0,0,0,${a * 0.45})`); g.addColorStop(1, 'rgba(0,0,0,0)'); k.fillStyle = g; k.fillRect(x - r, y - r, 2 * r, 2 * r); };
+    hole(290, 1200, 420, 0.85); hole(790, 1200, 420, 0.85); hole(720, 1840, 380, 0.85); hole(540, 1150, 360, 0.55);
+    hole(540, 880, 360, 0.9);      // the moonlit window
+    hole(540, 1560, 280, 0.35);    // moonlight spilling onto the floor
+    c.drawImage(dk, 0, 0);
+    // a faint cool wash of moonlight on the floor in front of the altar
+    c.save(); c.globalCompositeOperation = 'screen'; c.filter = 'blur(30px)';
+    c.fillStyle = 'rgba(70,95,140,.22)'; c.beginPath(); c.ellipse(540, 1600, 260, 70, 0, 0, Math.PI * 2); c.fill(); c.restore();
+  }
+  // ---- vignette ----
+  c.fillStyle = rg(540, 1050, 300, 1500, [[0, 'rgba(0,0,0,0)'], [0.7, 'rgba(0,0,0,.18)'], [1, 'rgba(0,0,0,.6)']]);
+  c.fillRect(0, 0, W, H);
+}
+drawTemple(document.getElementById("c").getContext("2d"));</script></body></html>
