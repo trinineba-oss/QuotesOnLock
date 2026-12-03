@@ -35,6 +35,8 @@ import kotlin.random.Random
  * - Candle on the table: a pillar candle with a living flame: it flickers all the time, sways, stretches and shivers,
  *   and now and then a draught bends it further; its light on the wall and table brightens and dims with it.
  * - Mystic Mountain: Hubble's picture of the Carina Nebula drifts slowly closer, with stars twinkling in front.
+ * - The Kiss: Klimt's painting, close on the couple. A soft band of light passes over the gold leaf now and then, as if
+ *   the painting were tilted under a lamp, and flecks of gold glint one at a time. Faces, hands and flowers stay as painted.
  *
  * Each painting drifts slowly, like the Painted collection. The bending is done with a bitmap mesh, so it costs one
  * textured draw. Wind and waves come from smooth noise, so the motion never settles into a rhythm. Sizes are given for
@@ -51,6 +53,7 @@ internal object LivingPaintArt {
         AppTheme.L_CANDLE -> R.drawable.living_candle
         AppTheme.L_SPACE -> R.drawable.living_space
         AppTheme.L_BAR -> R.drawable.living_bar
+        AppTheme.L_KISS -> R.drawable.living_kiss
         else -> null
     }
 
@@ -79,6 +82,7 @@ internal object LivingPaintArt {
         key = ""
         bitmap?.recycle(); bitmap = null
         sea?.recycle(); sea = null
+        kissGold?.recycle(); kissGold = null
     }
 
     /** Smooth value noise in about -1..1, a few octaves: gusts and waves that never repeat exactly. */
@@ -158,6 +162,7 @@ internal object LivingPaintArt {
             AppTheme.L_SPACE -> { plain(canvas, b); stars(canvas, w, h, t) }
             AppTheme.L_CANDLE -> { plain(canvas, b); candle(canvas, b, t) }
             AppTheme.L_BAR -> bar(canvas, b, w, h, t)
+            AppTheme.L_KISS -> kiss(context, canvas, b, w, h, t)
             else -> waves(canvas, b, w, h, t)
         }
         val sk = "${w.toInt()}x${h.toInt()}"
@@ -612,6 +617,67 @@ internal object LivingPaintArt {
             val r = (2f + 2.6f * m[4]) * s
             rect.set(x - r, y - r, x + r, y + r)
             c.drawBitmap(d, null, rect, dustPaint)
+        }
+        paint.alpha = 255
+    }
+
+    // The Kiss: where the gold is (a warm colour, its alpha the amount of gold), and the gold flecks that glint.
+    private var kissGold: Bitmap? = null
+    private val kissMatrix = android.graphics.Matrix()
+    private val sheenPaint = Paint(Paint.FILTER_BITMAP_FLAG).apply { xfermode = PorterDuffXfermode(PorterDuff.Mode.ADD) }
+    private val kissGlints = floatArrayOf(0.638f, 0.647f, 0.615f, 0.934f, 0.605f, 0.358f, 0.658f, 0.774f, 0.352f, 0.713f, 0.665f, 0.499f, 0.053f, 0.465f, 0.778f, 0.704f, 0.932f, 0.647f, 0.363f, 0.608f, 0.808f, 0.958f, 0.683f, 0.828f, 0.093f, 0.525f, 0.715f, 0.796f, 0.662f, 0.690f, 0.663f, 0.613f, 0.728f, 0.449f, 0.318f, 0.352f, 0.153f, 0.792f, 0.273f, 0.643f, 0.160f, 0.320f, 0.813f, 0.633f, 0.278f, 0.390f, 0.093f, 0.684f, 0.135f, 0.592f, 0.335f, 0.815f, 0.287f, 0.504f, 0.212f, 0.573f, 0.590f, 0.599f, 0.210f, 0.616f, 0.870f, 0.417f, 0.648f, 0.580f, 0.808f, 0.404f, 0.147f, 0.626f, 0.765f, 0.367f, 0.483f, 0.581f, 0.232f, 0.742f, 0.415f, 0.765f, 0.125f, 0.720f, 0.187f, 0.505f, 0.533f, 0.620f, 0.838f, 0.559f, 0.232f, 0.852f, 0.912f, 0.482f, 0.928f, 0.706f, 0.803f, 0.296f, 0.787f, 0.530f, 0.095f, 0.825f, 0.152f, 0.667f, 0.898f, 0.518f, 0.693f, 0.371f, 0.235f, 0.542f, 0.492f, 0.664f, 0.377f, 0.648f, 0.503f, 0.777f, 0.718f, 0.672f, 0.722f, 0.634f, 0.520f, 0.700f, 0.068f, 0.601f, 0.587f, 0.772f)
+    // each glint's own rhythm: start, period in seconds, brightness
+    private val kissRhythm = Random(11).let { r -> FloatArray(kissGlints.size / 2 * 3) { i -> when (i % 3) { 0 -> r.nextFloat(); 1 -> 3.5f + 3.5f * r.nextFloat(); else -> 0.6f + 0.4f * r.nextFloat() } } }
+
+    private fun kiss(context: Context, c: Canvas, b: Bitmap, w: Float, h: Float, t: Float) {
+        plain(c, b)
+        val bw = b.width * sc
+        val bh = b.height * sc
+        val gold = kissGold ?: BitmapFactory.decodeResource(context.resources, R.drawable.kiss_gold)?.also { kissGold = it }
+        if (gold != null) {
+            // The band runs diagonally (down and to the right) and crosses the screen every 12 seconds; its light is
+            // the gold mask's warm colour, kept only inside the band, and added to the painting so it glows.
+            val p = ((t / 12f) % 1f) * 1.6f - 0.3f
+            val dx = 0.55f / w
+            val dy = 0.45f / h
+            val n2 = dx * dx + dy * dy
+            fun at(u: Float) = floatArrayOf(dx * u / n2, dy * u / n2)
+            val a = at(p - 0.3f)
+            val z = at(p + 0.3f)
+            val stops = FloatArray(25) { it / 24f }
+            val colors = IntArray(25) { i ->
+                val d = (stops[i] - 0.5f) * 0.6f
+                val k = 0.22f * exp(-(d / 0.07f) * (d / 0.07f)) + 0.05f * exp(-(d / 0.25f) * (d / 0.25f))
+                argb(k / 0.27f, 255, 255, 255)
+            }
+            val band = LinearGradient(a[0], a[1], z[0], z[1], colors, stops, Shader.TileMode.CLAMP)
+            kissMatrix.setScale(bw / gold.width, bh / gold.height)
+            kissMatrix.postTranslate(ox, oy)
+            val mask = android.graphics.BitmapShader(gold, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP).apply { setLocalMatrix(kissMatrix) }
+            sheenPaint.shader = android.graphics.ComposeShader(mask, band, PorterDuff.Mode.DST_IN)
+            sheenPaint.alpha = (0.27f * 255).toInt()
+            c.drawRect(0f, 0f, w, h, sheenPaint)
+            sheenPaint.shader = null
+        }
+        val d = dot ?: return
+        // glints: each fleck flares briefly on its own rhythm, then rests
+        for (i in 0 until kissGlints.size / 2) {
+            val start = kissRhythm[i * 3]
+            val period = kissRhythm[i * 3 + 1]
+            val amp = kissRhythm[i * 3 + 2]
+            val k = max(0f, sin(2f * PI.toFloat() * (t / period + start))).pow(8) * amp
+            if (k < 0.03f) continue
+            val gx = ox + kissGlints[i * 2] * bw
+            val gy = oy + kissGlints[i * 2 + 1] * bh
+            if (gx < -20f || gx > w + 20f || gy < -20f || gy > h + 20f) continue
+            val r = 4.5f * s * (0.6f + 0.6f * k)
+            paint.alpha = (0.85f * k * 255).toInt()
+            rect.set(gx - r, gy - r, gx + r, gy + r)
+            c.drawBitmap(d, null, rect, paint)
+            fill.color = argb(0.6f * k, 255, 240, 200)
+            fill.strokeWidth = 1.1f * s
+            c.drawLine(gx - r * 2.2f, gy, gx + r * 2.2f, gy, fill)
+            c.drawLine(gx, gy - r * 2.2f, gx, gy + r * 2.2f, fill)
         }
         paint.alpha = 255
     }
