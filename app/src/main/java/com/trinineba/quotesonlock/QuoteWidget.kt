@@ -218,6 +218,13 @@ object QuoteWidgets {
         AppTheme.GLASS -> R.drawable.glass_frame
         AppTheme.WOODBLOCK -> R.drawable.woodblock_frame
         AppTheme.LIGHTBOX -> R.drawable.lightbox_frame
+        AppTheme.BOOKSHOP -> R.drawable.bookshop_frame
+        AppTheme.ATTIC -> R.drawable.attic_frame
+        AppTheme.MOORS -> R.drawable.moors_frame
+        AppTheme.RABBIT_HOLE -> R.drawable.rabbithole_frame
+        AppTheme.STUDY -> R.drawable.study_frame
+        AppTheme.SECRET_GARDEN -> R.drawable.secretgarden_frame
+        AppTheme.WIZARD -> R.drawable.wizard_frame
         AppTheme.SNOW -> R.drawable.snow_frame
         AppTheme.CANDLE -> R.drawable.candle_frame
         AppTheme.FIREFLIES -> R.drawable.fireflies_frame

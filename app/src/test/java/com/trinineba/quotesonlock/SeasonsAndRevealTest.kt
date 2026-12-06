@@ -15,6 +15,7 @@ class SeasonsAndRevealTest {
         // added since, free too
         "nook", "oneline", "cyanotype", "puppets", "neon", "woodcut", "engraving", "deco", "manuscript", "riso", "sunset",
         "inkwash", "fireflyshapes", "wind", "glass", "woodblock", "lightbox",
+        "bookshop", "attic", "moors", "rabbithole", "study", "secretgarden", "wizard",
     )
 
     @Test fun noExistingThemeGoesBehindThePass() {

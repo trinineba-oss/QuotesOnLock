@@ -177,6 +177,35 @@ enum class AppTheme(
         "lightbox", "Paper-cut lightbox", "Paper layers lit from behind", R.drawable.notif_frame_lightbox, 0xFF28140C.toInt(),
         0xFFFFF4E0.toInt(), 0xFFF0B060.toInt(),
     ),
+    // The literary themes and the Wizard's library, drawn in code ([SketchArt]).
+    BOOKSHOP(
+        "bookshop", "Bookshop after dark", "Rain on a little bookshop window", R.drawable.notif_frame_bookshop, 0xFF0B1020.toInt(),
+        0xFFFFF2E2.toInt(), 0xFFD8B56A.toInt(),
+    ),
+    ATTIC(
+        "attic", "Writer's attic", "Candlelight and rain on the skylight", R.drawable.notif_frame_attic, 0xFF21150D.toInt(),
+        0xFFFFF0DC.toInt(), 0xFFF3B562.toInt(),
+    ),
+    MOORS(
+        "moors", "Wuthering moors", "Wind over the heather at dusk", R.drawable.notif_frame_moors, 0xFF1E1C34.toInt(),
+        0xFFF6ECF2.toInt(), 0xFFE09A68.toInt(),
+    ),
+    RABBIT_HOLE(
+        "rabbithole", "Down the rabbit hole", "Falling slowly past shelves and teacups", R.drawable.notif_frame_rabbithole, 0xFF1A0F08.toInt(),
+        0xFFFFF2E2.toInt(), 0xFFE6A040.toInt(),
+    ),
+    STUDY(
+        "study", "Baker Street study", "A fire, a violin and fog outside", R.drawable.notif_frame_study, 0xFF1C2A22.toInt(),
+        0xFFF2EBDA.toInt(), 0xFFC9A050.toInt(),
+    ),
+    SECRET_GARDEN(
+        "secretgarden", "The secret garden", "A door in the wall swings open", R.drawable.notif_frame_secretgarden, 0xFFF4E8CC.toInt(),
+        0xFF1F2A18.toInt(), 0xFFB8344A.toInt(),
+    ),
+    WIZARD(
+        "wizard", "Wizard's library", "Floating candles and an owl at the window", R.drawable.notif_frame_wizard, 0xFF11131E.toInt(),
+        0xFFF4EEDF.toInt(), 0xFFE8B860.toInt(),
+    ),
     SNOW(
         "snow", "Snowy night", "Falling snow", R.drawable.notif_frame_snow, 0xFF141A30.toInt(),
         0xFFFFFFFF.toInt(), 0xFFCFE0F5.toInt(),
@@ -327,7 +356,8 @@ enum class AppTheme(
 
     /** Light themes use dark text. */
     val isLight: Boolean get() = this == VITRUVIAN || this == BLOSSOM || this == BOOK || this == BUTTERFLY || this == CLOUDS || this == BAMBOO ||
-        this == ONE_LINE || this == ENGRAVING || this == MANUSCRIPT || this == RISO || this == INK_WASH || this == WIND || this == WOODBLOCK
+        this == ONE_LINE || this == ENGRAVING || this == MANUSCRIPT || this == RISO || this == INK_WASH || this == WIND || this == WOODBLOCK ||
+        this == SECRET_GARDEN
 
     companion object {
         fun fromKey(key: String?): AppTheme = entries.firstOrNull { it.key == key } ?: CLASSIC
@@ -532,6 +562,13 @@ fun AppTheme.colorScheme(cardOpacity: Float): ColorScheme? = when (this) {
     AppTheme.GLASS -> calmScheme(true, 0xFFE8B04A, 0xFF14100C, 0xFFF2E8D8, 0xFFD6CCBC, cardOpacity)
     AppTheme.WOODBLOCK -> calmScheme(false, 0xFFB23A2A, 0xFFEFE3C8, 0xFF1D1A17, 0xFF4C463E, cardOpacity)
     AppTheme.LIGHTBOX -> calmScheme(true, 0xFFF0B060, 0xFF28140C, 0xFFFFF4E0, 0xFFE0CCB4, cardOpacity)
+    AppTheme.BOOKSHOP -> calmScheme(true, 0xFFD8B56A, 0xFF0B1020, 0xFFFFF2E2, 0xFFE3D2BC, cardOpacity)
+    AppTheme.ATTIC -> calmScheme(true, 0xFFF3B562, 0xFF21150D, 0xFFFFF0DC, 0xFFE6D2BC, cardOpacity)
+    AppTheme.MOORS -> calmScheme(true, 0xFFE09A68, 0xFF1E1C34, 0xFFF6ECF2, 0xFFD8CCDA, cardOpacity)
+    AppTheme.RABBIT_HOLE -> calmScheme(true, 0xFFE6A040, 0xFF1A0F08, 0xFFFFF2E2, 0xFFE3CDB4, cardOpacity)
+    AppTheme.STUDY -> calmScheme(true, 0xFFC9A050, 0xFF1C2A22, 0xFFF2EBDA, 0xFFD6CCB8, cardOpacity)
+    AppTheme.SECRET_GARDEN -> calmScheme(false, 0xFFB8344A, 0xFFF4E8CC, 0xFF1F2A18, 0xFF46503C, cardOpacity)
+    AppTheme.WIZARD -> calmScheme(true, 0xFFE8B860, 0xFF11131E, 0xFFF4EEDF, 0xFFD4CCBC, cardOpacity)
     AppTheme.SNOW -> calmScheme(true, 0xFFE6D2EE, 0xFF141A30, 0xFFF4F2FA, 0xFFD2CCE0, cardOpacity)
     AppTheme.CANDLE -> calmScheme(true, 0xFFFFC27A, 0xFF140C06, 0xFFFFF4E6, 0xFFE3CDB4, cardOpacity)
     AppTheme.FIREFLIES -> calmScheme(true, 0xFFE4F59A, 0xFF0C1A24, 0xFFEFF6EC, 0xFFC4D6C6, cardOpacity)
@@ -611,13 +648,14 @@ fun AppTheme.typography(base: Typography): Typography = when (this) {
     AppTheme.BLACK -> base.map(headings = { it.copy(fontFamily = BookSerif) }, all = { it })
     AppTheme.STARRY, AppTheme.AURORA, AppTheme.SPACE, AppTheme.WATER, AppTheme.RAIN, AppTheme.RAIN_NIGHT, AppTheme.NOOK,
     AppTheme.CYANOTYPE, AppTheme.PUPPETS, AppTheme.NEON, AppTheme.WOODCUT, AppTheme.DECO, AppTheme.SUNSET, AppTheme.FIREFLY_SHAPES, AppTheme.GLASS, AppTheme.LIGHTBOX,
+    AppTheme.BOOKSHOP, AppTheme.ATTIC, AppTheme.MOORS, AppTheme.RABBIT_HOLE, AppTheme.STUDY, AppTheme.WIZARD,
     AppTheme.SNOW, AppTheme.CANDLE, AppTheme.FIREFLIES, AppTheme.LAVENDER, AppTheme.WAVES, AppTheme.DROP, AppTheme.JELLY, AppTheme.MOUNTAINS, AppTheme.LANTERNS, AppTheme.LEAVES, AppTheme.SEA, AppTheme.P_TETONS, AppTheme.P_MAROON, AppTheme.P_BIGSUR, AppTheme.P_MONUMENT, AppTheme.P_LAKEDUSK, AppTheme.P_AUTUMN, AppTheme.P_SNOW, AppTheme.P_SUNFLOWERS, AppTheme.P_PLAINS, AppTheme.L_BLOSSOM, AppTheme.L_LANTERNS, AppTheme.L_MEADOW, AppTheme.L_CANDLE, AppTheme.L_SPACE, AppTheme.L_BAR, AppTheme.L_KISS -> base.map(
         headings = { it.copy(fontFamily = BookSerif) },
         all = { it.copy(shadow = Shadow(Color(0xE6000000), Offset(0f, 2f), 8f)) },
     )
     AppTheme.BOOK -> base.map(headings = { it }, all = { it.copy(fontFamily = BookSerif) })
     AppTheme.BUTTERFLY, AppTheme.CLOUDS, AppTheme.BAMBOO, AppTheme.ZEN, AppTheme.BLOSSOM, AppTheme.VITRUVIAN,
-    AppTheme.ONE_LINE, AppTheme.ENGRAVING, AppTheme.MANUSCRIPT, AppTheme.RISO, AppTheme.INK_WASH, AppTheme.WIND, AppTheme.WOODBLOCK -> base.map(headings = { it.copy(fontFamily = BookSerif) }, all = { it })
+    AppTheme.ONE_LINE, AppTheme.ENGRAVING, AppTheme.MANUSCRIPT, AppTheme.RISO, AppTheme.INK_WASH, AppTheme.WIND, AppTheme.WOODBLOCK, AppTheme.SECRET_GARDEN -> base.map(headings = { it.copy(fontFamily = BookSerif) }, all = { it })
 }
 
 private fun Typography.map(headings: (TextStyle) -> TextStyle, all: (TextStyle) -> TextStyle) = Typography(
@@ -648,7 +686,8 @@ fun ThemedBackground(theme: AppTheme, animate: Boolean, auroraIntensity: Float =
         AppTheme.VITRUVIAN -> VitruvianBackground(animate)
         AppTheme.AURORA -> AuroraBackground(animate, auroraIntensity)
         AppTheme.BOOK -> CalmBackground(theme, animate)
-        AppTheme.BUTTERFLY, AppTheme.ONE_LINE, AppTheme.CYANOTYPE, AppTheme.PUPPETS, AppTheme.NEON, AppTheme.WOODCUT, AppTheme.ENGRAVING, AppTheme.DECO, AppTheme.MANUSCRIPT, AppTheme.RISO, AppTheme.SUNSET, AppTheme.INK_WASH, AppTheme.FIREFLY_SHAPES, AppTheme.WIND, AppTheme.GLASS, AppTheme.WOODBLOCK, AppTheme.LIGHTBOX -> SketchBackground(theme, animate)
+        AppTheme.BUTTERFLY, AppTheme.ONE_LINE, AppTheme.CYANOTYPE, AppTheme.PUPPETS, AppTheme.NEON, AppTheme.WOODCUT, AppTheme.ENGRAVING, AppTheme.DECO, AppTheme.MANUSCRIPT, AppTheme.RISO, AppTheme.SUNSET, AppTheme.INK_WASH, AppTheme.FIREFLY_SHAPES, AppTheme.WIND, AppTheme.GLASS, AppTheme.WOODBLOCK, AppTheme.LIGHTBOX,
+        AppTheme.BOOKSHOP, AppTheme.ATTIC, AppTheme.MOORS, AppTheme.RABBIT_HOLE, AppTheme.STUDY, AppTheme.SECRET_GARDEN, AppTheme.WIZARD -> SketchBackground(theme, animate)
         AppTheme.SPACE -> SpaceBackground(animate)
         AppTheme.WATER -> WaterBackground(animate)
         AppTheme.DROP -> DropBackground(animate)

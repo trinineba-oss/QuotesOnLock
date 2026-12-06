@@ -15,6 +15,7 @@ import android.graphics.PorterDuffXfermode
 import android.graphics.RadialGradient
 import android.graphics.RectF
 import android.graphics.Shader
+import android.graphics.Typeface
 import android.os.Build
 import androidx.annotation.RequiresApi
 import kotlin.math.PI
@@ -84,7 +85,7 @@ internal class Rnd(seed: Int) {
 }
 
 /** How a draw combines with what is already there. */
-internal enum class Op { OVER, LIGHTER, SCREEN, MULTIPLY, DST_OUT, SRC_IN, CLEAR }
+internal enum class Op { OVER, LIGHTER, SCREEN, MULTIPLY, DST_OUT, SRC_IN, CLEAR, SOFT_LIGHT }
 
 /** A bitmap laid out in design units: [w] x [h] units at [px] pixels per unit. */
 internal class Layer(val bmp: Bitmap, val w: Float, val h: Float, val px: Float)
@@ -324,6 +325,18 @@ internal class Sk(var cv: Canvas, var target: Bitmap? = null) {
         op = o
     }
 
+    private val tp = Paint(Paint.ANTI_ALIAS_FLAG)
+
+    /** Fills [s] at ([x], [y]) (the baseline) in the fill colour, [size] units high, like the sketches' `fillText`. */
+    fun text(s: String, x: Float, y: Float, size: Float, align: Paint.Align = Paint.Align.CENTER, face: Typeface = Typeface.SERIF, style: Int = Typeface.NORMAL) {
+        tp.textSize = size
+        tp.typeface = Typeface.create(face, style)
+        tp.textAlign = align
+        tp.shader = null
+        applyColor(tp, fill, false)
+        cv.drawText(s, x, y, tp)
+    }
+
     fun translate(x: Float, y: Float) { cv.translate(x, y) }
     fun rotate(a: Float) { cv.rotate(a * 180f / PIF) }
     fun scale(x: Float, y: Float = x) { cv.scale(x, y) }
@@ -488,6 +501,7 @@ internal class Sk(var cv: Canvas, var target: Bitmap? = null) {
         val dstOut = PorterDuffXfermode(PorterDuff.Mode.DST_OUT)
         val srcIn = PorterDuffXfermode(PorterDuff.Mode.SRC_IN)
         val clear = PorterDuffXfermode(PorterDuff.Mode.CLEAR)
+        val overlay = PorterDuffXfermode(PorterDuff.Mode.OVERLAY)
 
         fun of(op: Op): PorterDuffXfermode? = when (op) {
             Op.OVER -> null
@@ -497,6 +511,7 @@ internal class Sk(var cv: Canvas, var target: Bitmap? = null) {
             Op.DST_OUT -> dstOut
             Op.SRC_IN -> srcIn
             Op.CLEAR -> clear
+            Op.SOFT_LIGHT -> overlay
         }
     }
 
@@ -511,6 +526,7 @@ internal class Sk(var cv: Canvas, var target: Bitmap? = null) {
                 Op.DST_OUT -> BlendMode.DST_OUT
                 Op.SRC_IN -> BlendMode.SRC_IN
                 Op.CLEAR -> BlendMode.CLEAR
+                Op.SOFT_LIGHT -> BlendMode.SOFT_LIGHT
             }
         }
     }
