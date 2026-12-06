@@ -3,7 +3,7 @@ package com.trinineba.quotesonlock
 import android.graphics.Canvas
 
 /**
- * The themes drawn entirely in code from the design sketches (prints, lights, pages and the butterfly garden).
+ * The themes drawn entirely in code from the design sketches (prints, lights, pages, the butterfly garden, and the literary themes).
  * Keeps the last two scenes alive (each holds its painted-once layers), so switching between the app and the
  * wallpaper doesn't repaint them, while older ones are let go.
  */
@@ -26,6 +26,13 @@ internal object SketchArt {
         AppTheme.GLASS -> StainedGlassScene()
         AppTheme.WOODBLOCK -> WoodblockScene()
         AppTheme.LIGHTBOX -> LightboxScene()
+        AppTheme.BOOKSHOP -> BookshopScene()
+        AppTheme.ATTIC -> AtticScene()
+        AppTheme.MOORS -> MoorsScene()
+        AppTheme.RABBIT_HOLE -> RabbitHoleScene()
+        AppTheme.STUDY -> StudyScene()
+        AppTheme.SECRET_GARDEN -> SecretGardenScene()
+        AppTheme.WIZARD -> WizardLibraryScene()
         else -> null
     }
 
