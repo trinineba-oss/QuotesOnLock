@@ -24,7 +24,7 @@ A NEW LINE, WHEREVER YOU LOOK
 • Swipe through quotes, save the ones that stay with you, and make collections of your own
 
 THEMES THAT MOVE
-66 themes to set the mood. Van Gogh's Starry Night gently swirling. Northern lights rippling across the sky. A jellyfish drifting through the deep. Rain on the window. Living paintings where wind runs through a lavender field, snow falls under the moon and a candle flickers on the table. Or keep it still, with nine oil-painted landscapes. Themes can follow the time of day, from dawn to starry night.
+67 themes to set the mood. Van Gogh's Starry Night gently swirling. Northern lights rippling across the sky. A jellyfish drifting through the deep. Rain on the window. Living paintings where wind runs through a lavender field, snow falls under the moon and a candle flickers on the table. Or keep it still, with nine oil-painted landscapes. Themes can follow the time of day, from dawn to starry night.
 
 MYTHS, FOLKTALES AND GREAT IDEAS
 • Nearly 1,000 great ideas, from Plato's cave to the butterfly effect, told simply, and how everyday things work
