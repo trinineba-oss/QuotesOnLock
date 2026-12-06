@@ -47,15 +47,22 @@ object ThemeGroups {
     val groups: List<Pair<String, List<AppTheme>>> by lazy {
         val listed = listOf(
             "Night skies" to listOf(AppTheme.STARRY, AppTheme.AURORA, AppTheme.SPACE, AppTheme.LANTERNS),
-            "Water" to listOf(AppTheme.WATER, AppTheme.RAIN, AppTheme.RAIN_NIGHT, AppTheme.DROP, AppTheme.JELLY, AppTheme.SEA),
+            "Water" to listOf(AppTheme.WATER, AppTheme.RAIN, AppTheme.RAIN_NIGHT, AppTheme.NOOK, AppTheme.DROP, AppTheme.JELLY, AppTheme.SEA),
             "Nature" to listOf(AppTheme.BUTTERFLY, AppTheme.FIREFLIES, AppTheme.BAMBOO, AppTheme.BLOSSOM, AppTheme.MOUNTAINS, AppTheme.LEAVES),
             "Art & quiet" to listOf(AppTheme.CLOUDS, AppTheme.L_KISS, AppTheme.ZEN, AppTheme.CANDLE, AppTheme.BOOK, AppTheme.VITRUVIAN),
+            "Prints & drawings" to listOf(AppTheme.ONE_LINE, AppTheme.INK_WASH, AppTheme.WOODBLOCK, AppTheme.WOODCUT, AppTheme.ENGRAVING, AppTheme.CYANOTYPE, AppTheme.RISO, AppTheme.WIND, AppTheme.MANUSCRIPT),
+            "Light & glow" to listOf(AppTheme.LIGHTBOX, AppTheme.GLASS, AppTheme.PUPPETS, AppTheme.NEON, AppTheme.DECO, AppTheme.SUNSET, AppTheme.FIREFLY_SHAPES),
+            "Literary" to listOf(AppTheme.BOOKSHOP, AppTheme.ATTIC, AppTheme.STUDY, AppTheme.MOORS, AppTheme.SECRET_GARDEN, AppTheme.RABBIT_HOLE, AppTheme.WIZARD),
             "Plain" to listOf(AppTheme.CLASSIC, AppTheme.BLACK),
             "Painted" to listOf(AppTheme.P_TETONS, AppTheme.P_MAROON, AppTheme.P_BIGSUR, AppTheme.P_MONUMENT, AppTheme.P_LAKEDUSK, AppTheme.P_AUTUMN, AppTheme.P_SNOW, AppTheme.P_SUNFLOWERS, AppTheme.P_PLAINS),
             "Living paintings" to listOf(AppTheme.LAVENDER, AppTheme.SNOW, AppTheme.WAVES, AppTheme.L_BLOSSOM, AppTheme.L_LANTERNS, AppTheme.L_MEADOW, AppTheme.L_CANDLE, AppTheme.L_SPACE, AppTheme.L_BAR),
         )
-        val rest = AppTheme.entries.filter { t -> listed.none { t in it.second } }
-        if (rest.isEmpty()) listed else listed + ("More" to rest)
+        val seasonal = Seasons.themes.map { it.theme }
+        val rest = AppTheme.entries.filter { t -> t !in seasonal && listed.none { t in it.second } }
+        // The newest seasonal themes come first (the Seasons pass); every other theme is free.
+        (if (seasonal.isEmpty()) emptyList() else listOf("Seasons" to seasonal)) +
+            (if (rest.isEmpty()) listed else listed + ("More" to rest))
+                .map { (name, list) -> name to list.filter { it !in seasonal } }.filter { it.second.isNotEmpty() }
     }
 
     /** Light themes show dark text. */
@@ -91,6 +98,13 @@ private fun ThemeTile(option: AppTheme?, selected: Boolean, sameAs: AppTheme?, m
             Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color(0xFFE8E4F4), Color(0xFFCFD6EE)))))
         }
         if (option == null) Box(Modifier.fillMaxSize().background(Color(0x66000000)))
+        // A seasonal theme without the pass: a small mark, and tapping it opens the pass (where it can be tried on).
+        if (option != null && Seasons.isLocked(androidx.compose.ui.platform.LocalContext.current, option)) Text(
+            "✦ Seasons",
+            style = MaterialTheme.typography.labelSmall,
+            color = Color.White,
+            modifier = Modifier.align(Alignment.TopEnd).padding(4.dp).clip(RoundedCornerShape(6.dp)).background(Color(0x99000000)).padding(horizontal = 5.dp, vertical = 1.dp),
+        )
         // The picture speaks for itself; only "same as the app" needs words on it.
         if (option == null) Text(
             "Same as\nthe app",
@@ -158,9 +172,13 @@ fun ThemePicker(
 ) {
     var filter by rememberSaveable { mutableStateOf("all") }
     var undo by remember { mutableStateOf<Pair<AppTheme?, String>?>(null) }
+    var passOpen by remember { mutableStateOf(false) }
+    val context = androidx.compose.ui.platform.LocalContext.current
     LaunchedEffect(undo) { if (undo != null) { delay(6000); undo = null } }
+    if (passOpen) SeasonsPassSheet(onDismiss = { passOpen = false }, onTryOn = { LockTryOn.start(context, it); passOpen = false })
     fun pick(t: AppTheme?) {
         if (t == selected) return
+        if (Seasons.isLocked(context, t)) { passOpen = true; return }
         undo = selected to (t?.label ?: "the same theme as the app")
         onPick(t)
     }

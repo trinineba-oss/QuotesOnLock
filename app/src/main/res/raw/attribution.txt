@@ -1,0 +1,14 @@
+# Attribution notes: key<TAB>kind<TAB>note, where key is the quote's words (letters and digits, lower case, first 80),
+# kind is "doubtful" (the line is shown as attributed, and kept off the lock screen when "Only lines traced to a source" is on)
+# or "paraphrase" (the author is right, the wording is a modern rendering). Shown on the quote page under "Source".
+# The rest of the collection is graded by tools/attribution_report.py: see docs/attribution-report.md.
+ajourneyofathousandmilesbeginswithasinglestep	paraphrase	A popular rendering of the Tao Te Ching, chapter 64. Older translations are closer to the Chinese: the journey of a thousand li begins beneath one's feet.
+theperfectistheenemyofthegood	paraphrase	Voltaire wrote “Le mieux est l’ennemi du bien” (the best is the enemy of the good) in his poem La Bégueule (1772), and he gave it as an Italian proverb.
+thejourneyisbetterthantheinn	doubtful	Widely credited to Cervantes, but we have not found it in Don Quixote or his other works. It may be a later proverb hung on his name.
+itsnotwhathappenstoyoubuthowyoureacttoitthatmatters	paraphrase	A modern summing-up, not a translation. The closest line Epictetus left is “Men are disturbed not by things, but by the opinions about things” (Enchiridion 5).
+ifyouhaveagardenandalibraryyouhaveeverythingyouneed	paraphrase	From a letter to Varro (Letters to Friends 9.4). Cicero wrote “si hortum in bibliotheca habes, deerit nihil”: if you have a garden by your library, nothing will be lacking. The usual English loosens it.
+lookdeepintonatureandthenyouwillunderstandeverythingbetter	doubtful	Recalled by his stepdaughter Margot as something he said to her after his sister Maja died in 1951. It is not in his own writings.
+thehardestthingintheworldtounderstandistheincometax	doubtful	Recalled by his tax accountant, Leo Mattersdorf, in a letter to Time in 1963. It is not in Einstein's own writings.
+nevermemorizesomethingthatyoucanlookup	doubtful	Not his words. It is a modern summary of a 1921 interview in which, asked the speed of sound, he said he did not carry such facts in his head when they were readily found in books.
+oftenitisntthemountainsaheadthatwearyououtitsthelittlepebbleinyourshoe	doubtful	Credited to Ali in many collections, but the saying is older: versions with a grain of sand in the shoe were in print in the early 1900s.
+firstyoujumpoffthecliffandbuildyourwingsonthewaydown	doubtful	Often credited to Bradbury, and he is said to have used it in talks, but we have not found it in his writings.

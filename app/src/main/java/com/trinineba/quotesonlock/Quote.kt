@@ -499,6 +499,8 @@ data class Quote(
     val era: String? = null,
     /** For a great idea or myth: a fuller explanation written for the app, shown in the app (not on the lock screen). */
     val more: String? = null,
+    /** Checked and found doubtful (res/raw/attribution.txt): the byline says "attributed". */
+    val attributed: Boolean = false,
 ) {
     val isIdea: Boolean get() = title != null
 
@@ -507,7 +509,11 @@ data class Quote(
 
     /** The line under the text: the source, and for an explanation who put the idea forward and when. */
     val byline: String?
-        get() = if (explained) listOfNotNull(author, era).joinToString(", ").ifBlank { null } else author
+        get() = when {
+            explained -> listOfNotNull(author, era).joinToString(", ").ifBlank { null }
+            attributed && author != null -> "$author (attributed)"
+            else -> author
+        }
 
     /** The whole card as plain text (lock screen, copying, sharing): title, text and the explanation. */
     fun fullText(withByline: Boolean = true): String = buildString {

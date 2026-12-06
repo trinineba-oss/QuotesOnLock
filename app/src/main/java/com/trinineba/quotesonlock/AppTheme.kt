@@ -88,7 +88,7 @@ enum class AppTheme(
         0xFF3B2A1A.toInt(), 0xFF7A2E1F.toInt(),
     ),
     BUTTERFLY(
-        "butterfly", "Butterflies", "Flying butterflies", R.drawable.notif_frame_butterfly, 0xFFFFF1F7.toInt(),
+        "butterfly", "Butterfly garden", "Butterflies drifting through the garden", R.drawable.notif_frame_butterfly, 0xFFFFF1F7.toInt(),
         0xFF4A1C33.toInt(), 0xFFC2185B.toInt(),
     ),
     SPACE(
@@ -106,6 +106,105 @@ enum class AppTheme(
     RAIN_NIGHT(
         "rainnight", "Rainy night", "Rain on the glass", R.drawable.notif_frame_rain_night, 0xFF141A2A.toInt(),
         0xFFFFFFFF.toInt(), 0xFFFFC27A.toInt(),
+    ),
+    /** A window streaming with rain, a cat asleep on the sill, a steaming mug and one warm lamp ([NookArt]). */
+    NOOK(
+        "nook", "Reading nook", "Rain, steam and a sleeping cat", R.drawable.notif_frame_nook, 0xFF1A120D.toInt(),
+        0xFFFFF2E2.toInt(), 0xFFF3A957.toInt(),
+    ),
+    // Drawn in code from the design sketches ([SketchArt]).
+    ONE_LINE(
+        "oneline", "One line", "A single line drawing itself", R.drawable.notif_frame_oneline, 0xFFF5F0E6.toInt(),
+        0xFF1E1B18.toInt(), 0xFF8A5A3A.toInt(),
+    ),
+    CYANOTYPE(
+        "cyanotype", "Cyanotype", "Seeds drifting in a sun print", R.drawable.notif_frame_cyanotype, 0xFF0E2C5A.toInt(),
+        0xFFF2F5FB.toInt(), 0xFFBFD6F2.toInt(),
+    ),
+    PUPPETS(
+        "puppets", "Shadow puppets", "A crane walking before the lamp", R.drawable.notif_frame_puppets, 0xFF3C1A0A.toInt(),
+        0xFFFFF0DC.toInt(), 0xFFF3B562.toInt(),
+    ),
+    NEON(
+        "neon", "Neon in the rain", "Flickering neon and falling rain", R.drawable.notif_frame_neon, 0xFF0C0814.toInt(),
+        0xFFF4ECFF.toInt(), 0xFFFF6FC0.toInt(),
+    ),
+    WOODCUT(
+        "woodcut", "Woodcut", "A lighthouse beam turning", R.drawable.notif_frame_woodcut, 0xFF14100D.toInt(),
+        0xFFEFE6D2.toInt(), 0xFFE8C27A.toInt(),
+    ),
+    ENGRAVING(
+        "engraving", "Copper engraving", "A boat on moonlit water", R.drawable.notif_frame_engraving, 0xFFF2E9D5.toInt(),
+        0xFF21180F.toInt(), 0xFF7A4E2A.toInt(),
+    ),
+    DECO(
+        "deco", "Art deco", "Searchlights and chasing bulbs", R.drawable.notif_frame_deco, 0xFF08090E.toInt(),
+        0xFFF6E6BF.toInt(), 0xFFD9B25F.toInt(),
+    ),
+    MANUSCRIPT(
+        "manuscript", "Illuminated manuscript", "Gold that glints, a deer grazing", R.drawable.notif_frame_manuscript, 0xFFEEE0BF.toInt(),
+        0xFF1B1410.toInt(), 0xFF9E2A1E.toInt(),
+    ),
+    RISO(
+        "riso", "Risograph", "Two inks, slightly off register", R.drawable.notif_frame_riso, 0xFFF4EDDC.toInt(),
+        0xFF1D2A55.toInt(), 0xFFD8436F.toInt(),
+    ),
+    SUNSET(
+        "sunset", "Sunset silhouettes", "Palms swaying as the sun goes down", R.drawable.notif_frame_sunset, 0xFF160A18.toInt(),
+        0xFFFFF2E0.toInt(), 0xFFFFB070.toInt(),
+    ),
+    INK_WASH(
+        "inkwash", "Ink wash", "Mist drifting between mountains", R.drawable.notif_frame_inkwash, 0xFFF2EBDB.toInt(),
+        0xFF2A2622.toInt(), 0xFFA8322A.toInt(),
+    ),
+    FIREFLY_SHAPES(
+        "fireflyshapes", "Gathering fireflies", "Fireflies that gather into shapes", R.drawable.notif_frame_fireflyshapes, 0xFF08100A.toInt(),
+        0xFFEEF3DC.toInt(), 0xFFE4F59A.toInt(),
+    ),
+    WIND(
+        "wind", "Wind lines", "The wind drawn in ink", R.drawable.notif_frame_wind, 0xFFEFE4CC.toInt(),
+        0xFF1C283E.toInt(), 0xFFB5452F.toInt(),
+    ),
+    GLASS(
+        "glass", "Stained glass", "Sunlight moving through glass", R.drawable.notif_frame_glass, 0xFF14100C.toInt(),
+        0xFFF2E8D8.toInt(), 0xFFE8B04A.toInt(),
+    ),
+    WOODBLOCK(
+        "woodblock", "Woodblock print", "Rain over the bridge", R.drawable.notif_frame_woodblock, 0xFFEFE3C8.toInt(),
+        0xFF1D1A17.toInt(), 0xFFB23A2A.toInt(),
+    ),
+    LIGHTBOX(
+        "lightbox", "Paper-cut lightbox", "Paper layers lit from behind", R.drawable.notif_frame_lightbox, 0xFF28140C.toInt(),
+        0xFFFFF4E0.toInt(), 0xFFF0B060.toInt(),
+    ),
+    // The literary themes and the Wizard's library, drawn in code ([SketchArt]).
+    BOOKSHOP(
+        "bookshop", "Bookshop after dark", "Rain on a little bookshop window", R.drawable.notif_frame_bookshop, 0xFF0B1020.toInt(),
+        0xFFFFF2E2.toInt(), 0xFFD8B56A.toInt(),
+    ),
+    ATTIC(
+        "attic", "Writer's attic", "Candlelight and rain on the skylight", R.drawable.notif_frame_attic, 0xFF21150D.toInt(),
+        0xFFFFF0DC.toInt(), 0xFFF3B562.toInt(),
+    ),
+    MOORS(
+        "moors", "Wuthering moors", "Wind over the heather at dusk", R.drawable.notif_frame_moors, 0xFF1E1C34.toInt(),
+        0xFFF6ECF2.toInt(), 0xFFE09A68.toInt(),
+    ),
+    RABBIT_HOLE(
+        "rabbithole", "Down the rabbit hole", "Falling slowly past shelves and teacups", R.drawable.notif_frame_rabbithole, 0xFF1A0F08.toInt(),
+        0xFFFFF2E2.toInt(), 0xFFE6A040.toInt(),
+    ),
+    STUDY(
+        "study", "Baker Street study", "A fire, a violin and fog outside", R.drawable.notif_frame_study, 0xFF1C2A22.toInt(),
+        0xFFF2EBDA.toInt(), 0xFFC9A050.toInt(),
+    ),
+    SECRET_GARDEN(
+        "secretgarden", "The secret garden", "A door in the wall swings open", R.drawable.notif_frame_secretgarden, 0xFFF4E8CC.toInt(),
+        0xFF1F2A18.toInt(), 0xFFB8344A.toInt(),
+    ),
+    WIZARD(
+        "wizard", "Wizard's library", "Floating candles and an owl at the window", R.drawable.notif_frame_wizard, 0xFF11131E.toInt(),
+        0xFFF4EEDF.toInt(), 0xFFE8B860.toInt(),
     ),
     SNOW(
         "snow", "Snowy night", "Falling snow", R.drawable.notif_frame_snow, 0xFF141A30.toInt(),
@@ -256,7 +355,9 @@ enum class AppTheme(
     val isCalm: Boolean get() = isPainted || LivingPaintArt.res(this) != null || this == SNOW || this == CANDLE || this == FIREFLIES || this == LAVENDER || this == CLOUDS || this == WAVES || this == BAMBOO || this == ZEN
 
     /** Light themes use dark text. */
-    val isLight: Boolean get() = this == VITRUVIAN || this == BLOSSOM || this == BOOK || this == BUTTERFLY || this == CLOUDS || this == BAMBOO
+    val isLight: Boolean get() = this == VITRUVIAN || this == BLOSSOM || this == BOOK || this == BUTTERFLY || this == CLOUDS || this == BAMBOO ||
+        this == ONE_LINE || this == ENGRAVING || this == MANUSCRIPT || this == RISO || this == INK_WASH || this == WIND || this == WOODBLOCK ||
+        this == SECRET_GARDEN
 
     companion object {
         fun fromKey(key: String?): AppTheme = entries.firstOrNull { it.key == key } ?: CLASSIC
@@ -444,6 +545,30 @@ fun AppTheme.colorScheme(cardOpacity: Float): ColorScheme? = when (this) {
         outline = Color(0xFFFFC27A),
         outlineVariant = Color(0x665A4030),
     )
+    AppTheme.NOOK -> calmScheme(true, 0xFFF3A957, 0xFF1A120D, 0xFFFFF4E6, 0xFFE3CDB4, cardOpacity)
+    AppTheme.ONE_LINE -> calmScheme(false, 0xFF8A5A3A, 0xFFF5F0E6, 0xFF1E1B18, 0xFF4A4440, cardOpacity)
+    AppTheme.CYANOTYPE -> calmScheme(true, 0xFFBFD6F2, 0xFF0E2C5A, 0xFFF2F5FB, 0xFFC9D6EA, cardOpacity)
+    AppTheme.PUPPETS -> calmScheme(true, 0xFFF3B562, 0xFF3C1A0A, 0xFFFFF0DC, 0xFFE6D2BC, cardOpacity)
+    AppTheme.NEON -> calmScheme(true, 0xFFFF6FC0, 0xFF0C0814, 0xFFF4ECFF, 0xFFD6CCE6, cardOpacity)
+    AppTheme.WOODCUT -> calmScheme(true, 0xFFE8C27A, 0xFF14100D, 0xFFEFE6D2, 0xFFD4C8B2, cardOpacity)
+    AppTheme.ENGRAVING -> calmScheme(false, 0xFF7A4E2A, 0xFFF2E9D5, 0xFF21180F, 0xFF4E4234, cardOpacity)
+    AppTheme.DECO -> calmScheme(true, 0xFFD9B25F, 0xFF08090E, 0xFFF6E6BF, 0xFFD8CCAE, cardOpacity)
+    AppTheme.MANUSCRIPT -> calmScheme(false, 0xFF9E2A1E, 0xFFEEE0BF, 0xFF1B1410, 0xFF4A3C30, cardOpacity)
+    AppTheme.RISO -> calmScheme(false, 0xFFD8436F, 0xFFF4EDDC, 0xFF1D2A55, 0xFF3E4A72, cardOpacity)
+    AppTheme.SUNSET -> calmScheme(true, 0xFFFFB070, 0xFF160A18, 0xFFFFF2E0, 0xFFE6D2C4, cardOpacity)
+    AppTheme.INK_WASH -> calmScheme(false, 0xFFA8322A, 0xFFF2EBDB, 0xFF2A2622, 0xFF55504A, cardOpacity)
+    AppTheme.FIREFLY_SHAPES -> calmScheme(true, 0xFFE4F59A, 0xFF08100A, 0xFFEEF3DC, 0xFFC8D2BC, cardOpacity)
+    AppTheme.WIND -> calmScheme(false, 0xFFB5452F, 0xFFEFE4CC, 0xFF1C283E, 0xFF44506A, cardOpacity)
+    AppTheme.GLASS -> calmScheme(true, 0xFFE8B04A, 0xFF14100C, 0xFFF2E8D8, 0xFFD6CCBC, cardOpacity)
+    AppTheme.WOODBLOCK -> calmScheme(false, 0xFFB23A2A, 0xFFEFE3C8, 0xFF1D1A17, 0xFF4C463E, cardOpacity)
+    AppTheme.LIGHTBOX -> calmScheme(true, 0xFFF0B060, 0xFF28140C, 0xFFFFF4E0, 0xFFE0CCB4, cardOpacity)
+    AppTheme.BOOKSHOP -> calmScheme(true, 0xFFD8B56A, 0xFF0B1020, 0xFFFFF2E2, 0xFFE3D2BC, cardOpacity)
+    AppTheme.ATTIC -> calmScheme(true, 0xFFF3B562, 0xFF21150D, 0xFFFFF0DC, 0xFFE6D2BC, cardOpacity)
+    AppTheme.MOORS -> calmScheme(true, 0xFFE09A68, 0xFF1E1C34, 0xFFF6ECF2, 0xFFD8CCDA, cardOpacity)
+    AppTheme.RABBIT_HOLE -> calmScheme(true, 0xFFE6A040, 0xFF1A0F08, 0xFFFFF2E2, 0xFFE3CDB4, cardOpacity)
+    AppTheme.STUDY -> calmScheme(true, 0xFFC9A050, 0xFF1C2A22, 0xFFF2EBDA, 0xFFD6CCB8, cardOpacity)
+    AppTheme.SECRET_GARDEN -> calmScheme(false, 0xFFB8344A, 0xFFF4E8CC, 0xFF1F2A18, 0xFF46503C, cardOpacity)
+    AppTheme.WIZARD -> calmScheme(true, 0xFFE8B860, 0xFF11131E, 0xFFF4EEDF, 0xFFD4CCBC, cardOpacity)
     AppTheme.SNOW -> calmScheme(true, 0xFFE6D2EE, 0xFF141A30, 0xFFF4F2FA, 0xFFD2CCE0, cardOpacity)
     AppTheme.CANDLE -> calmScheme(true, 0xFFFFC27A, 0xFF140C06, 0xFFFFF4E6, 0xFFE3CDB4, cardOpacity)
     AppTheme.FIREFLIES -> calmScheme(true, 0xFFE4F59A, 0xFF0C1A24, 0xFFEFF6EC, 0xFFC4D6C6, cardOpacity)
@@ -521,13 +646,16 @@ private fun calmScheme(dark: Boolean, accent: Long, card: Long, text: Long, text
 fun AppTheme.typography(base: Typography): Typography = when (this) {
     AppTheme.CLASSIC -> base
     AppTheme.BLACK -> base.map(headings = { it.copy(fontFamily = BookSerif) }, all = { it })
-    AppTheme.STARRY, AppTheme.AURORA, AppTheme.SPACE, AppTheme.WATER, AppTheme.RAIN, AppTheme.RAIN_NIGHT,
+    AppTheme.STARRY, AppTheme.AURORA, AppTheme.SPACE, AppTheme.WATER, AppTheme.RAIN, AppTheme.RAIN_NIGHT, AppTheme.NOOK,
+    AppTheme.CYANOTYPE, AppTheme.PUPPETS, AppTheme.NEON, AppTheme.WOODCUT, AppTheme.DECO, AppTheme.SUNSET, AppTheme.FIREFLY_SHAPES, AppTheme.GLASS, AppTheme.LIGHTBOX,
+    AppTheme.BOOKSHOP, AppTheme.ATTIC, AppTheme.MOORS, AppTheme.RABBIT_HOLE, AppTheme.STUDY, AppTheme.WIZARD,
     AppTheme.SNOW, AppTheme.CANDLE, AppTheme.FIREFLIES, AppTheme.LAVENDER, AppTheme.WAVES, AppTheme.DROP, AppTheme.JELLY, AppTheme.MOUNTAINS, AppTheme.LANTERNS, AppTheme.LEAVES, AppTheme.SEA, AppTheme.P_TETONS, AppTheme.P_MAROON, AppTheme.P_BIGSUR, AppTheme.P_MONUMENT, AppTheme.P_LAKEDUSK, AppTheme.P_AUTUMN, AppTheme.P_SNOW, AppTheme.P_SUNFLOWERS, AppTheme.P_PLAINS, AppTheme.L_BLOSSOM, AppTheme.L_LANTERNS, AppTheme.L_MEADOW, AppTheme.L_CANDLE, AppTheme.L_SPACE, AppTheme.L_BAR, AppTheme.L_KISS -> base.map(
         headings = { it.copy(fontFamily = BookSerif) },
         all = { it.copy(shadow = Shadow(Color(0xE6000000), Offset(0f, 2f), 8f)) },
     )
     AppTheme.BOOK -> base.map(headings = { it }, all = { it.copy(fontFamily = BookSerif) })
-    AppTheme.BUTTERFLY, AppTheme.CLOUDS, AppTheme.BAMBOO, AppTheme.ZEN, AppTheme.BLOSSOM, AppTheme.VITRUVIAN -> base.map(headings = { it.copy(fontFamily = BookSerif) }, all = { it })
+    AppTheme.BUTTERFLY, AppTheme.CLOUDS, AppTheme.BAMBOO, AppTheme.ZEN, AppTheme.BLOSSOM, AppTheme.VITRUVIAN,
+    AppTheme.ONE_LINE, AppTheme.ENGRAVING, AppTheme.MANUSCRIPT, AppTheme.RISO, AppTheme.INK_WASH, AppTheme.WIND, AppTheme.WOODBLOCK, AppTheme.SECRET_GARDEN -> base.map(headings = { it.copy(fontFamily = BookSerif) }, all = { it })
 }
 
 private fun Typography.map(headings: (TextStyle) -> TextStyle, all: (TextStyle) -> TextStyle) = Typography(
@@ -558,13 +686,15 @@ fun ThemedBackground(theme: AppTheme, animate: Boolean, auroraIntensity: Float =
         AppTheme.VITRUVIAN -> VitruvianBackground(animate)
         AppTheme.AURORA -> AuroraBackground(animate, auroraIntensity)
         AppTheme.BOOK -> CalmBackground(theme, animate)
-        AppTheme.BUTTERFLY -> ButterflyBackground(animate)
+        AppTheme.BUTTERFLY, AppTheme.ONE_LINE, AppTheme.CYANOTYPE, AppTheme.PUPPETS, AppTheme.NEON, AppTheme.WOODCUT, AppTheme.ENGRAVING, AppTheme.DECO, AppTheme.MANUSCRIPT, AppTheme.RISO, AppTheme.SUNSET, AppTheme.INK_WASH, AppTheme.FIREFLY_SHAPES, AppTheme.WIND, AppTheme.GLASS, AppTheme.WOODBLOCK, AppTheme.LIGHTBOX,
+        AppTheme.BOOKSHOP, AppTheme.ATTIC, AppTheme.MOORS, AppTheme.RABBIT_HOLE, AppTheme.STUDY, AppTheme.SECRET_GARDEN, AppTheme.WIZARD -> SketchBackground(theme, animate)
         AppTheme.SPACE -> SpaceBackground(animate)
         AppTheme.WATER -> WaterBackground(animate)
         AppTheme.DROP -> DropBackground(animate)
         AppTheme.JELLY -> JellyBackground(animate)
         AppTheme.RAIN -> RainBackground(animate, night = false)
         AppTheme.RAIN_NIGHT -> RainBackground(animate, night = true)
+        AppTheme.NOOK -> NookBackground(animate)
         AppTheme.SNOW, AppTheme.CANDLE, AppTheme.FIREFLIES, AppTheme.LAVENDER, AppTheme.CLOUDS, AppTheme.WAVES, AppTheme.BAMBOO, AppTheme.ZEN, AppTheme.BLOSSOM, AppTheme.MOUNTAINS, AppTheme.LANTERNS, AppTheme.LEAVES, AppTheme.SEA, AppTheme.P_TETONS, AppTheme.P_MAROON, AppTheme.P_BIGSUR, AppTheme.P_MONUMENT, AppTheme.P_LAKEDUSK, AppTheme.P_AUTUMN, AppTheme.P_SNOW, AppTheme.P_SUNFLOWERS, AppTheme.P_PLAINS, AppTheme.L_BLOSSOM, AppTheme.L_LANTERNS, AppTheme.L_MEADOW, AppTheme.L_CANDLE, AppTheme.L_SPACE, AppTheme.L_BAR, AppTheme.L_KISS -> CalmBackground(theme, animate)
     }
 }
@@ -723,13 +853,24 @@ private fun CalmBackground(theme: AppTheme, animate: Boolean) {
     }
 }
 
+/** A theme drawn in code ([SketchArt]); still themes show their chosen moment. */
 @Composable
-private fun ButterflyBackground(animate: Boolean) {
+private fun SketchBackground(theme: AppTheme, animate: Boolean) {
     // A loop of 2π·1000 ms makes the value plain seconds.
-    val time: State<Float> = if (animate) rememberLoopAngle(2000f * PI.toFloat()) else remember { mutableFloatStateOf(3f) }
+    val time: State<Float> = if (animate) rememberLoopAngle(2000f * PI.toFloat()) else remember(theme) { mutableFloatStateOf(SketchArt.stillTime(theme)) }
     Canvas(Modifier.fillMaxSize()) {
         val t = time.value
-        drawIntoCanvas { ButterflyArt.draw(it.nativeCanvas, size.width, size.height, t, density) }
+        drawIntoCanvas { SketchArt.draw(theme, it.nativeCanvas, size.width, size.height, t) }
+    }
+}
+
+@Composable
+private fun NookBackground(animate: Boolean) {
+    // A loop of 2π·1000 ms makes the value plain seconds.
+    val time: State<Float> = if (animate) rememberLoopAngle(2000f * PI.toFloat()) else remember { mutableFloatStateOf(4f) }
+    Canvas(Modifier.fillMaxSize()) {
+        val t = time.value
+        drawIntoCanvas { NookArt.draw(it.nativeCanvas, size.width, size.height, t, density) }
     }
 }
 
