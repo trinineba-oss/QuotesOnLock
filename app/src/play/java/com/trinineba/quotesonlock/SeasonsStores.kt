@@ -20,7 +20,15 @@ import com.android.billingclient.api.QueryPurchasesParams
  * asks whether the pass is active, acknowledges new purchases, and remembers the answer for when it is offline.
  */
 object SeasonsStores {
-    fun create(context: Context): SeasonsStore = PlaySeasons.get(context)
+    fun create(context: Context): SeasonsStore = if (BuildConfig.PREVIEW) PretendStore else PlaySeasons.get(context)
+}
+
+/** The test build's store: no Google Play, no charge; "buying" turns the pass on, so the whole flow can be tried. */
+private object PretendStore : SeasonsStore {
+    override val available = true
+    override fun refresh(context: Context) = Unit
+    override fun price(context: Context, onPrice: (String?) -> Unit) = onPrice("$9.99 (test, no charge)")
+    override fun buy(activity: Activity) = Seasons.setOwned(activity, true)
 }
 
 private class PlaySeasons private constructor(private val app: Context) : SeasonsStore {

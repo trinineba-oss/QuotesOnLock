@@ -61,6 +61,7 @@ object ThemeGroups {
         // The newest seasonal themes come first (the Seasons pass); every other theme is free.
         (if (seasonal.isEmpty()) emptyList() else listOf("Seasons" to seasonal)) +
             (if (rest.isEmpty()) listed else listed + ("More" to rest))
+                .map { (name, list) -> name to list.filter { it !in seasonal } }.filter { it.second.isNotEmpty() }
     }
 
     /** Light themes show dark text. */

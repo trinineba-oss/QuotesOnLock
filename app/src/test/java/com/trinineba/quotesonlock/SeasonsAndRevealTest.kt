@@ -12,6 +12,9 @@ class SeasonsAndRevealTest {
         "sea", "paint_tetons", "paint_maroon", "paint_bigsur", "paint_monument", "paint_lakedusk", "paint_autumn", "paint_snow",
         "paint_sunflowers", "paint_plains", "living_blossom", "living_lanterns", "living_meadow", "living_candle", "living_space",
         "living_bar", "living_kiss", "vitruvian",
+        // added since, free too
+        "nook", "oneline", "cyanotype", "puppets", "neon", "woodcut", "engraving", "deco", "manuscript", "riso", "sunset",
+        "inkwash", "fireflyshapes", "wind", "glass", "woodblock", "lightbox",
     )
 
     @Test fun noExistingThemeGoesBehindThePass() {

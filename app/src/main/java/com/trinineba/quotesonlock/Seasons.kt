@@ -57,7 +57,22 @@ object Seasons {
      * The seasonal themes, newest first. Empty until the first one ships; while it is empty the pass is not
      * offered anywhere, so nobody is asked to pay for nothing.
      */
-    val themes: List<SeasonalTheme> = emptyList()
+    val themes: List<SeasonalTheme> = if (BuildConfig.PREVIEW) samples() else emptyList()
+
+    /**
+     * The test build ("Quotes test") only: four of the new themes shown as if they were a season's, so the pass, its
+     * locked tiles, try-on and buying (with a pretend store, no charge) can be tried. In the real app they are free.
+     */
+    private fun samples() = listOf(
+        SeasonalTheme(AppTheme.WOODBLOCK, "Winter 2026 (sample)", "Japanese woodblock prints (ukiyo-e)",
+            "Flat colour cut from carved blocks and pressed by hand, as in Hokusai's and Hiroshige's landscapes of the 1830s."),
+        SeasonalTheme(AppTheme.CYANOTYPE, "Winter 2026 (sample)", "cyanotype sun prints",
+            "The Prussian-blue prints Anna Atkins made of seaweeds and ferns in 1843, laid on treated paper and printed by sunlight."),
+        SeasonalTheme(AppTheme.MANUSCRIPT, "Winter 2026 (sample)", "medieval illuminated manuscripts",
+            "Gold leaf, lapis blues and vine borders, after the hand-painted books of monasteries and court workshops."),
+        SeasonalTheme(AppTheme.GLASS, "Winter 2026 (sample)", "Gothic stained glass",
+            "Pieces of coloured glass held in lead lines, lit from behind, as in the windows of Chartres and Sainte-Chapelle."),
+    )
 
     val offered: Boolean get() = themes.isNotEmpty()
 
@@ -167,6 +182,14 @@ fun SeasonsPassSheet(onDismiss: () -> Unit, onTryOn: (AppTheme) -> Unit) {
                     )
                     TextButton(onClick = { store.refresh(context) }) { Text("Restore my pass") }
                 }
+            }
+            if (BuildConfig.PREVIEW) {
+                Text(
+                    "Test build: these sample themes are free in the real app, and buying here uses a pretend store with no charge.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                if (owned == true) TextButton(onClick = { Seasons.setOwned(context, false) }) { Text("Test build: take the pass away again") }
             }
         }
     }
