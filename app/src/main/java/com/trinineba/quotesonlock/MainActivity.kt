@@ -394,6 +394,7 @@ private fun QuotesScreen(
     var quoteSize by remember { mutableStateOf(prefs.size) }
     var quoteColor by remember { mutableStateOf(prefs.textColor) }
     var lockTheme by remember { mutableStateOf(prefs.lockTheme) }
+    var revealMode by remember { mutableStateOf(prefs.revealMode) }
     var hex by rememberSaveable { mutableStateOf("") }
     var categories by remember { mutableStateOf(prefs.enabledCategories) }
     var query by rememberSaveable { mutableStateOf("") }
@@ -1440,13 +1441,17 @@ private fun QuotesScreen(
                             len <= 400 -> 1
                             else -> 0
                         }
+                        // "Reveal every quote": each new quote comes up word by word; a tap shows it all at once.
+                        val everyReveal = remember(revealMode) { revealMode == "every" && DailyReveal.everyQuote(context, prefs) }
+                        val reveal = rememberWordReveal(quote.text, quote.shownText.split(' ').size, everyReveal)
+                        val revealBase = if (textColor != Color.Unspecified) textColor else androidx.compose.material3.LocalContentColor.current
                         Text(
-                            readingText(quote),
+                            reveal.apply(readingText(quote), revealBase),
                             fontFamily = if (quote.explained) null else family,
                             fontSize = (quoteSize.sizeSp + lift).sp,
                             lineHeight = ((quoteSize.sizeSp + lift) * 1.32f).sp,
                             color = textColor,
-                            modifier = Modifier.opensQuote { quotePage = quote to null },
+                            modifier = Modifier.opensQuote { if (reveal.running) reveal.skip() else { quotePage = quote to null } },
                         )
                         // The byline, with the read-aloud button at its end.
                         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -2483,16 +2488,17 @@ private fun QuotesScreen(
             // Its own permission prompt: granting it here must not switch on the lock-screen card.
             val askNotify = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
             SettingsCard("Today's quote") {
-                var reveal by remember { mutableStateOf(prefs.dailyReveal) }
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Column(Modifier.weight(1f)) {
-                        Text("Reveal the day's quote")
-                        Text(
-                            "The first time you open the app each day, the quote comes up word by word. Tap to skip. It never plays with animations off.",
-                            style = MaterialTheme.typography.bodySmall,
-                        )
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text("Reveal quotes word by word")
+                    Text(
+                        "The quote comes up one word at a time; tap to see it all at once. Never with animations off or in battery saver.",
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        listOf("off" to "Off", "daily" to "First of the day", "every" to "Every quote").forEach { (k, label) ->
+                            FilterChip(selected = revealMode == k, onClick = { revealMode = k; prefs.revealMode = k }, label = { Text(label) })
+                        }
                     }
-                    Switch(checked = reveal, onCheckedChange = { reveal = it; prefs.dailyReveal = it })
                 }
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {

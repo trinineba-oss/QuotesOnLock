@@ -366,10 +366,13 @@ class QuotePrefs(context: Context) {
         get() = prefs.getLong("lock_try_on_until", 0L)
         set(value) = prefs.edit().putLong("lock_try_on_until", value).apply()
 
-    /** Open the day's first quote with a short reveal (tap to skip). */
-    var dailyReveal: Boolean
-        get() = prefs.getBoolean("daily_reveal", true)
-        set(value) = prefs.edit().putBoolean("daily_reveal", value).apply()
+    /**
+     * How quotes come up word by word: "daily" (the day's first look at Today, full screen), "every" (every quote on
+     * Today, in the card) or "off". Tap skips either way.
+     */
+    var revealMode: String
+        get() = prefs.getString("reveal_mode", null) ?: if (prefs.getBoolean("daily_reveal", true)) "daily" else "off"
+        set(value) = prefs.edit().putString("reveal_mode", value).apply()
 
     /** The day (epoch day) the reveal last played, so it plays once a day. */
     var revealDay: Long

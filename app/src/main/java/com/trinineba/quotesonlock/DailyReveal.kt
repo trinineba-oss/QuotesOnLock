@@ -46,7 +46,11 @@ object DailyReveal {
     fun wordsMillis(words: Int): Long = (words * 110L).coerceIn(1200L, 2600L)
 
     fun due(context: Context, prefs: QuotePrefs, today: Long = LocalDate.now().toEpochDay()): Boolean =
-        prefs.dailyReveal && prefs.revealDay != today && Motion.check(context) == Motion.Hold.NONE
+        prefs.revealMode == "daily" && prefs.revealDay != today && Motion.check(context) == Motion.Hold.NONE
+
+    /** Every quote on Today comes up word by word in its card. */
+    fun everyQuote(context: Context, prefs: QuotePrefs): Boolean =
+        prefs.revealMode == "every" && Motion.check(context) == Motion.Hold.NONE
 
     fun played(prefs: QuotePrefs, today: Long = LocalDate.now().toEpochDay()) {
         prefs.revealDay = today
@@ -117,4 +121,42 @@ fun DailyRevealOverlay(quote: Quote, onDone: () -> Unit) {
             }
         }
     }
+}
+
+/**
+ * The word-by-word reveal inside a card: [apply] fades the words of a text in one by one; [skip] shows it all at once.
+ * The text is laid out whole from the start, so nothing moves as words appear.
+ */
+class WordReveal internal constructor(private val progress: Animatable<Float, androidx.compose.animation.core.AnimationVector1D>, private val scope: kotlinx.coroutines.CoroutineScope) {
+    val running: Boolean get() = progress.value < 1f
+
+    fun skip() { scope.launch { progress.snapTo(1f) } }
+
+    /** [base] is the text's colour; words not yet shown are transparent, the one coming up partly drawn. */
+    fun apply(text: androidx.compose.ui.text.AnnotatedString, base: androidx.compose.ui.graphics.Color): androidx.compose.ui.text.AnnotatedString {
+        if (!running) return text
+        val words = Regex("\\S+").findAll(text.text).toList()
+        if (words.isEmpty()) return text
+        val shown = progress.value * words.size
+        return androidx.compose.ui.text.AnnotatedString.Builder(text).apply {
+            words.forEachIndexed { i, w ->
+                val a = (shown - i).coerceIn(0f, 1f)
+                if (a < 1f) addStyle(SpanStyle(color = base.copy(alpha = base.alpha * a)), w.range.first, w.range.last + 1)
+            }
+        }.toAnnotatedString()
+    }
+}
+
+/** A reveal that plays each time [key] changes, when [enabled]; otherwise everything shows at once. */
+@Composable
+fun rememberWordReveal(key: Any?, words: Int, enabled: Boolean): WordReveal {
+    val progress = remember { Animatable(if (enabled) 0f else 1f) }
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    LaunchedEffect(key, enabled) {
+        if (!enabled || key == null) { progress.snapTo(1f); return@LaunchedEffect }
+        progress.snapTo(0f)
+        delay(150)
+        progress.animateTo(1f, tween(DailyReveal.wordsMillis(words).toInt(), easing = LinearEasing))
+    }
+    return remember(progress, scope) { WordReveal(progress, scope) }
 }
