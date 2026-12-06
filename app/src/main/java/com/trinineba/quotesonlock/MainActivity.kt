@@ -122,6 +122,7 @@ class MainActivity : ComponentActivity() {
         super.onResume()
         Motion.refresh(this)
         Pause.refresh(this)
+        LockTryOn.refresh(this)
     }
 
     companion object {
@@ -187,7 +188,10 @@ class MainActivity : ComponentActivity() {
         TimeOfDay.load(prefs)
         Motion.refresh(this)
         Pause.refresh(this)
+        LockTryOn.refresh(this)
         Rating.noteFirstOpen(this)
+        Seasons.load(this)
+        if (Seasons.offered) SeasonsStores.create(this).refresh(this)
         QuoteTypefaces.init(this)
         setContent {
             var theme by remember { mutableStateOf(prefs.theme) }
@@ -736,6 +740,16 @@ private fun QuotesScreen(
         Backdrop.recede.value = !onToday
         Folk.shown.value = folkNow
     }
+    // The day's first look at Today: a short reveal of the quote, skipped with a tap.
+    var revealing by remember { mutableStateOf<Quote?>(null) }
+    LaunchedEffect(onToday, current) {
+        val q = current
+        if (onToday && q != null && revealing == null && DailyReveal.due(context, prefs)) {
+            DailyReveal.played(prefs)
+            revealing = q
+        }
+    }
+    revealing?.let { q -> DailyRevealOverlay(q) { revealing = null } }
 
     quotePage?.let { (q, startTab) ->
         QuotePageSheet(
@@ -1842,6 +1856,21 @@ private fun QuotesScreen(
                 }
             }
         }
+        item(key = "traced-only") {
+            var tracedOnly by remember { mutableStateOf(prefs.tracedOnly) }
+            SoftCard(Modifier.fillMaxWidth()) {
+                Row(Modifier.padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text("Only lines traced to a source", style = MaterialTheme.typography.titleSmall)
+                        Text(
+                            "Skip lines that are only credited by name, or whose attribution is doubtful. Each quote's Source tab says how it was checked.",
+                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    Switch(checked = tracedOnly, onCheckedChange = { tracedOnly = it; prefs.tracedOnly = it })
+                }
+            }
+        }
         QuoteGroup.entries.forEach { group ->
             // Authors A–Z (ignoring a leading "The"); the themes keep their own order.
             val inGroup = Category.entries
@@ -1999,6 +2028,25 @@ private fun QuotesScreen(
                     prefs.theme = option
                     onTheme(option)
                     refreshNotification()
+                }
+            }
+        }
+        item(key = "ap-try-on") {
+            val trying by LockTryOn.trying.collectAsState()
+            SettingsCard("See it on your lock screen") {
+                if (trying != null) {
+                    LockTryOnBanner(onChanged = { lockTheme = prefs.lockTheme })
+                } else {
+                    Text(
+                        "Put ${theme.label} on your own lock screen for ${LockTryOn.MINUTES} minutes, over your own wallpaper, before you decide. Nothing changes for good unless you keep it.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    androidx.compose.material3.OutlinedButton(onClick = { LockTryOn.start(context, theme); lockTheme = prefs.lockTheme }) {
+                        Icon(painterResource(R.drawable.ic_lock), contentDescription = null, modifier = Modifier.size(18.dp))
+                        Spacer(Modifier.width(8.dp))
+                        Text("Try ${theme.label} on my lock screen")
+                    }
                 }
             }
         }
@@ -2406,6 +2454,17 @@ private fun QuotesScreen(
             // Its own permission prompt: granting it here must not switch on the lock-screen card.
             val askNotify = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
             SettingsCard("Today's quote") {
+                var reveal by remember { mutableStateOf(prefs.dailyReveal) }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text("Reveal the day's quote")
+                        Text(
+                            "The first time you open the app each day, the quote comes up word by word. Tap to skip. It never plays with animations off.",
+                            style = MaterialTheme.typography.bodySmall,
+                        )
+                    }
+                    Switch(checked = reveal, onCheckedChange = { reveal = it; prefs.dailyReveal = it })
+                }
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         Text("A quote each day")

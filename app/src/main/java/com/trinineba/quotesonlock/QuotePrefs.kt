@@ -340,6 +340,37 @@ class QuotePrefs(context: Context) {
         get() = prefs.getString("favorites", null)
         set(value) = prefs.edit().putString("favorites", value).apply()
 
+    /** Leave out lines only credited by name or found doubtful (see [Attribution]). */
+    var tracedOnly: Boolean
+        get() = prefs.getBoolean("traced_only", false)
+        set(value) = prefs.edit().putBoolean("traced_only", value).apply()
+
+    /**
+     * Trying a theme on the real lock screen: the lock theme to go back to ("" = follow the app's theme), or null
+     * when no try-on is running. [lockTryOnUntil] is when it goes back by itself.
+     */
+    var lockTryOnPrevious: String?
+        get() = prefs.getString("lock_try_on_previous", null)
+        set(value) {
+            val editor = prefs.edit()
+            if (value == null) editor.remove("lock_try_on_previous") else editor.putString("lock_try_on_previous", value)
+            editor.apply()
+        }
+
+    var lockTryOnUntil: Long
+        get() = prefs.getLong("lock_try_on_until", 0L)
+        set(value) = prefs.edit().putLong("lock_try_on_until", value).apply()
+
+    /** Open the day's first quote with a short reveal (tap to skip). */
+    var dailyReveal: Boolean
+        get() = prefs.getBoolean("daily_reveal", true)
+        set(value) = prefs.edit().putBoolean("daily_reveal", value).apply()
+
+    /** The day (epoch day) the reveal last played, so it plays once a day. */
+    var revealDay: Long
+        get() = prefs.getLong("reveal_day", -1L)
+        set(value) = prefs.edit().putLong("reveal_day", value).apply()
+
     /** Rotate only through favourites (when there are any): the lock-screen playlist. */
     var favoritesOnly: Boolean
         get() = prefs.getBoolean("favorites_only", false)

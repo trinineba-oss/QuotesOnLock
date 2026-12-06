@@ -1,0 +1,119 @@
+package com.trinineba.quotesonlock
+
+import android.content.Context
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.systemBarsPadding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import java.time.LocalDate
+
+/**
+ * The day's first look at Today opens with a short reveal: the quote's words come up one by one over the theme,
+ * then the author, and it steps aside by itself. A tap anywhere skips it at once. It plays once a day, never when
+ * the phone has animations turned off or is in battery saver, and can be turned off in Settings.
+ */
+object DailyReveal {
+    /** How long the words take to come up, whatever the length: short lines go slower, long ones faster. */
+    fun wordsMillis(words: Int): Long = (words * 110L).coerceIn(1200L, 2600L)
+
+    fun due(context: Context, prefs: QuotePrefs, today: Long = LocalDate.now().toEpochDay()): Boolean =
+        prefs.dailyReveal && prefs.revealDay != today && Motion.check(context) == Motion.Hold.NONE
+
+    fun played(prefs: QuotePrefs, today: Long = LocalDate.now().toEpochDay()) {
+        prefs.revealDay = today
+    }
+}
+
+@Composable
+fun DailyRevealOverlay(quote: Quote, onDone: () -> Unit) {
+    val words = remember(quote.text) { quote.shownText.split(' ') }
+    val shown = remember { Animatable(0f) }
+    val byline = remember { Animatable(0f) }
+    val scrim = remember { Animatable(0f) }
+    LaunchedEffect(quote.text) {
+        launch { scrim.animateTo(1f, tween(400)) }
+        delay(250)
+        shown.animateTo(words.size.toFloat(), tween(DailyReveal.wordsMillis(words.size).toInt(), easing = LinearEasing))
+        byline.animateTo(1f, tween(500, easing = FastOutSlowInEasing))
+        delay(1400)
+        onDone()
+    }
+    Dialog(onDismissRequest = onDone, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
+        Box(
+            Modifier.fillMaxSize()
+                .graphicsLayer { alpha = scrim.value }
+                .background(MaterialTheme.colorScheme.background.copy(alpha = 0.88f))
+                .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClickLabel = "Skip", onClick = onDone),
+        ) {
+            TextButton(onClick = onDone, modifier = Modifier.align(Alignment.TopEnd).systemBarsPadding().padding(8.dp)) { Text("Skip") }
+            Column(
+                Modifier.align(Alignment.Center).fillMaxWidth().padding(horizontal = 32.dp),
+                verticalArrangement = Arrangement.spacedBy(18.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                Text(
+                    "TODAY",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.primary,
+                    letterSpacing = 3.sp,
+                    modifier = Modifier.graphicsLayer { alpha = (shown.value * 2f).coerceAtMost(1f) },
+                )
+                quote.title?.let { Text(it, style = MaterialTheme.typography.titleLarge, fontFamily = BookSerif, textAlign = TextAlign.Center) }
+                // Every word is laid out from the start, so nothing shifts as they appear; each fades in turn.
+                val color = MaterialTheme.colorScheme.onBackground
+                Text(
+                    buildAnnotatedString {
+                        words.forEachIndexed { i, w ->
+                            val a = (shown.value - i).coerceIn(0f, 1f)
+                            withStyle(SpanStyle(color = color.copy(alpha = a))) { append(w) }
+                            if (i < words.lastIndex) append(' ')
+                        }
+                    },
+                    fontFamily = BookSerif,
+                    fontSize = if (quote.text.length <= 120) 26.sp else 21.sp,
+                    lineHeight = if (quote.text.length <= 120) 36.sp else 30.sp,
+                    textAlign = TextAlign.Center,
+                )
+                quote.byline?.let {
+                    Text(
+                        "— $it",
+                        fontFamily = BookSerif,
+                        fontSize = 16.sp,
+                        color = MaterialTheme.colorScheme.primary,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.graphicsLayer { alpha = byline.value; translationY = (1f - byline.value) * 12f },
+                    )
+                }
+            }
+        }
+    }
+}
