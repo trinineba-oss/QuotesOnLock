@@ -107,6 +107,11 @@ enum class AppTheme(
         "rainnight", "Rainy night", "Rain on the glass", R.drawable.notif_frame_rain_night, 0xFF141A2A.toInt(),
         0xFFFFFFFF.toInt(), 0xFFFFC27A.toInt(),
     ),
+    /** A window streaming with rain, a cat asleep on the sill, a steaming mug and one warm lamp ([NookArt]). */
+    NOOK(
+        "nook", "Reading nook", "Rain, steam and a sleeping cat", R.drawable.notif_frame_nook, 0xFF1A120D.toInt(),
+        0xFFFFF2E2.toInt(), 0xFFF3A957.toInt(),
+    ),
     SNOW(
         "snow", "Snowy night", "Falling snow", R.drawable.notif_frame_snow, 0xFF141A30.toInt(),
         0xFFFFFFFF.toInt(), 0xFFCFE0F5.toInt(),
@@ -444,6 +449,7 @@ fun AppTheme.colorScheme(cardOpacity: Float): ColorScheme? = when (this) {
         outline = Color(0xFFFFC27A),
         outlineVariant = Color(0x665A4030),
     )
+    AppTheme.NOOK -> calmScheme(true, 0xFFF3A957, 0xFF1A120D, 0xFFFFF4E6, 0xFFE3CDB4, cardOpacity)
     AppTheme.SNOW -> calmScheme(true, 0xFFE6D2EE, 0xFF141A30, 0xFFF4F2FA, 0xFFD2CCE0, cardOpacity)
     AppTheme.CANDLE -> calmScheme(true, 0xFFFFC27A, 0xFF140C06, 0xFFFFF4E6, 0xFFE3CDB4, cardOpacity)
     AppTheme.FIREFLIES -> calmScheme(true, 0xFFE4F59A, 0xFF0C1A24, 0xFFEFF6EC, 0xFFC4D6C6, cardOpacity)
@@ -521,7 +527,7 @@ private fun calmScheme(dark: Boolean, accent: Long, card: Long, text: Long, text
 fun AppTheme.typography(base: Typography): Typography = when (this) {
     AppTheme.CLASSIC -> base
     AppTheme.BLACK -> base.map(headings = { it.copy(fontFamily = BookSerif) }, all = { it })
-    AppTheme.STARRY, AppTheme.AURORA, AppTheme.SPACE, AppTheme.WATER, AppTheme.RAIN, AppTheme.RAIN_NIGHT,
+    AppTheme.STARRY, AppTheme.AURORA, AppTheme.SPACE, AppTheme.WATER, AppTheme.RAIN, AppTheme.RAIN_NIGHT, AppTheme.NOOK,
     AppTheme.SNOW, AppTheme.CANDLE, AppTheme.FIREFLIES, AppTheme.LAVENDER, AppTheme.WAVES, AppTheme.DROP, AppTheme.JELLY, AppTheme.MOUNTAINS, AppTheme.LANTERNS, AppTheme.LEAVES, AppTheme.SEA, AppTheme.P_TETONS, AppTheme.P_MAROON, AppTheme.P_BIGSUR, AppTheme.P_MONUMENT, AppTheme.P_LAKEDUSK, AppTheme.P_AUTUMN, AppTheme.P_SNOW, AppTheme.P_SUNFLOWERS, AppTheme.P_PLAINS, AppTheme.L_BLOSSOM, AppTheme.L_LANTERNS, AppTheme.L_MEADOW, AppTheme.L_CANDLE, AppTheme.L_SPACE, AppTheme.L_BAR, AppTheme.L_KISS -> base.map(
         headings = { it.copy(fontFamily = BookSerif) },
         all = { it.copy(shadow = Shadow(Color(0xE6000000), Offset(0f, 2f), 8f)) },
@@ -565,6 +571,7 @@ fun ThemedBackground(theme: AppTheme, animate: Boolean, auroraIntensity: Float =
         AppTheme.JELLY -> JellyBackground(animate)
         AppTheme.RAIN -> RainBackground(animate, night = false)
         AppTheme.RAIN_NIGHT -> RainBackground(animate, night = true)
+        AppTheme.NOOK -> NookBackground(animate)
         AppTheme.SNOW, AppTheme.CANDLE, AppTheme.FIREFLIES, AppTheme.LAVENDER, AppTheme.CLOUDS, AppTheme.WAVES, AppTheme.BAMBOO, AppTheme.ZEN, AppTheme.BLOSSOM, AppTheme.MOUNTAINS, AppTheme.LANTERNS, AppTheme.LEAVES, AppTheme.SEA, AppTheme.P_TETONS, AppTheme.P_MAROON, AppTheme.P_BIGSUR, AppTheme.P_MONUMENT, AppTheme.P_LAKEDUSK, AppTheme.P_AUTUMN, AppTheme.P_SNOW, AppTheme.P_SUNFLOWERS, AppTheme.P_PLAINS, AppTheme.L_BLOSSOM, AppTheme.L_LANTERNS, AppTheme.L_MEADOW, AppTheme.L_CANDLE, AppTheme.L_SPACE, AppTheme.L_BAR, AppTheme.L_KISS -> CalmBackground(theme, animate)
     }
 }
@@ -730,6 +737,16 @@ private fun ButterflyBackground(animate: Boolean) {
     Canvas(Modifier.fillMaxSize()) {
         val t = time.value
         drawIntoCanvas { ButterflyArt.draw(it.nativeCanvas, size.width, size.height, t, density) }
+    }
+}
+
+@Composable
+private fun NookBackground(animate: Boolean) {
+    // A loop of 2π·1000 ms makes the value plain seconds.
+    val time: State<Float> = if (animate) rememberLoopAngle(2000f * PI.toFloat()) else remember { mutableFloatStateOf(4f) }
+    Canvas(Modifier.fillMaxSize()) {
+        val t = time.value
+        drawIntoCanvas { NookArt.draw(it.nativeCanvas, size.width, size.height, t, density) }
     }
 }
 

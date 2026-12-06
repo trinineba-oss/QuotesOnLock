@@ -58,6 +58,7 @@ object QuoteShare {
             AppTheme.AURORA -> QuoteArt.drawAurora(canvas, w, h, 1.2f, false, prefs.auroraIntensity, density)
             AppTheme.BOOK -> cover(canvas, w, h, BitmapFactory.decodeResource(context.resources, R.drawable.paper))
             AppTheme.BUTTERFLY -> ButterflyArt.draw(canvas, w, h, 3f, density)
+            AppTheme.NOOK -> NookArt.draw(canvas, w, h, 4f, density)
             AppTheme.DROP -> cover(canvas, w, h, BitmapFactory.decodeResource(context.resources, R.drawable.drop_still))
             AppTheme.JELLY -> cover(canvas, w, h, BitmapFactory.decodeResource(context.resources, R.drawable.jelly_still))
             AppTheme.WATER -> cover(canvas, w, h, BitmapFactory.decodeResource(context.resources, R.drawable.water))
