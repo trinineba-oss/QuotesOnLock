@@ -23,6 +23,7 @@ internal class ManuscriptScene : SketchScene() {
         flowers = Array(50) { floatArrayOf(220f + r.f() * 640f, 1260f + r.f() * 220f, r.f()) }
     }
     private val ink = hex(0x1b1410)
+    private val PIC = 0.66f
     private val arch = SPath().apply { moveTo(220f, 1500f); lineTo(220f, 520f); quadTo(540f, 170f, 860f, 520f); lineTo(860f, 1500f); close() }
     override val still = 9f
 
@@ -87,7 +88,9 @@ internal class ManuscriptScene : SketchScene() {
                 i++
             }
         }
-        // the picture: arched, a blue ground with gold stars, a garden, a tree, a deer and a bird
+        // the picture: arched, a blue ground with gold stars, a garden, a tree, a deer and a bird. It is drawn smaller,
+        // under the clock, leaving the middle of the page plain for the quote: the quote becomes the page's text.
+        k.save(); k.translate(540f, 160f); k.scale(PIC); k.translate(-540f, -160f)
         k.saved {
             k.clip(arch)
             k.fs(hex(0x1f3d8a)); k.fillRect(220f, 160f, 640f, 1340f)
@@ -148,6 +151,7 @@ internal class ManuscriptScene : SketchScene() {
             k.fs(hex(0xe0a030)); k.beginPath(); k.moveTo(372f, 1278f - hop); k.lineTo(392f, 1282f - hop); k.lineTo(372f, 1287f - hop); k.fill()
         }
         k.ss(ink); k.lw = 7f; k.stroke(arch); gold(k, 220f, 1500f, 640f, 28f, t, false); k.ss(ink); k.lw = 7f; k.strokeRect(220f, 1500f, 640f, 28f)
+        k.restore()
         // the text block: a decorated initial and lines of script with a red rubric
         gold(k, 220f, 1580f, 128f, 128f, t, true); k.fs(hex(0x2d4f9a)); k.fillRect(234f, 1594f, 100f, 100f); k.ss(ink); k.lw = 3f; k.strokeRect(220f, 1580f, 128f, 128f)
         k.ss(hex(0xfffaf0)); k.lw = 3f; k.beginPath(); k.arc(284f, 1644f, 30f, 0f, 7f); k.moveTo(254f, 1644f); k.bezTo(270f, 1610f, 300f, 1680f, 314f, 1644f); k.stroke()

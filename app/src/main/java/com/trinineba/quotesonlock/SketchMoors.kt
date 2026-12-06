@@ -26,7 +26,7 @@ internal class MoorsScene : SketchScene() {
 
     private class Cloud(val i: Int, val y: Float, val sp: Float, val ph: Float)
 
-    private val clouds = listOf(Cloud(0, 180f, 70f, 0f), Cloud(1, 520f, 110f, 400f), Cloud(2, 820f, 50f, 800f))
+    private val clouds = listOf(Cloud(0, 180f, 70f, 0f), Cloud(1, 520f, 110f, 400f), Cloud(2, 620f, 50f, 800f))
     private val cloudTop = intArrayOf(rgba(80, 60, 90, .85f), rgba(110, 80, 100, .8f), rgba(60, 50, 80, .9f))
     private val cloudBot = intArrayOf(rgba(200, 120, 110, .75f), rgba(230, 150, 120, .7f), rgba(150, 90, 110, .8f))
 
@@ -49,15 +49,19 @@ internal class MoorsScene : SketchScene() {
 
     private var grass: List<Grass> = emptyList()
 
+    // the hills and the house sit high, above where the quote card goes; the tree stands low, below it
+    private val R = 350f
+
     private fun back(k: Sk) {
         val r = Rnd(13)
-        k.fs(k.lin(0f, 0f, 0f, 1400f, 0f to hex(0x1e1c34), 0.45f to hex(0x4a3a58), 0.75f to hex(0xa0606a), 1f to hex(0xe09a68))); k.fillRect(0f, 0f, SW, 1400f)
-        glow(k, 300f, 1300f, 500f, rgb(255, 200, 140), 0.55f)
+        k.fs(k.lin(0f, 0f, 0f, 1400f - R, 0f to hex(0x1e1c34), 0.45f to hex(0x4a3a58), 0.75f to hex(0xa0606a), 1f to hex(0xe09a68))); k.fillRect(0f, 0f, SW, 1400f)
+        glow(k, 300f, 1300f - R, 500f, rgb(255, 200, 140), 0.55f)
         for (i in 0 until 120) { val y = r.f() * 600f; k.fs(rgba(255, 250, 240, (1f - y / 600f) * (0.3f + r.f() * 0.6f))); val x = r.f() * SW; k.dot(x, y, r.f() * 1.8f + 0.4f) }
         k.saved { k.op = Op.LIGHTER; glow(k, 830f, 260f, 160f, rgb(255, 240, 210), 0.25f) }
         // a thin crescent moon
         val m = Sk.layer(120f, 120f, min(1f, px)) { mc -> mc.fs(hex(0xfbf0d6)); mc.dot(60f, 60f, 44f); mc.op = Op.DST_OUT; mc.dot(80f, 48f, 42f) }
         k.draw(m, 770f, 200f)
+        k.save(); k.translate(0f, -R)
         val far = ridge(1300f, 60f, 3, 0.004f)
         val mid = ridge(1480f, 110f, 7, 0.003f)
         val near = ridge(1820f, 90f, 11, 0.0026f)
@@ -70,6 +74,7 @@ internal class MoorsScene : SketchScene() {
         // a dry-stone wall running down the hill, and a track winding up to the house
         k.ss(hex(0x1a1520)); k.lw = 8f; k.beginPath(); k.moveTo(0f, 1520f); k.bezTo(250f, 1480f, 450f, 1430f, 640f, 1395f); k.stroke()
         k.ss(rgba(150, 120, 110, .35f)); k.lw = 10f; k.beginPath(); k.moveTo(420f, 1560f); k.bezTo(520f, 1500f, 560f, 1450f, 700f, 1400f); k.stroke()
+        k.restore()
         // heather on the near hill
         k.fs(k.lin(0f, 1700f, 0f, SH, 0f to hex(0x3a2440), 1f to hex(0x140c16))); k.fill(near)
         for (i in 0 until 2600) {
@@ -96,25 +101,25 @@ internal class MoorsScene : SketchScene() {
 
     override fun draw(k: Sk, t: Float) {
         val b = cached("back", SW, SH) { back(it) }
-        k.drawPart(b, 0f, 0f, SW, 1400f, 0f, 0f, SW, 1400f)
+        k.drawPart(b, 0f, 0f, SW, 1400f - R, 0f, 0f, SW, 1400f - R)
         // clouds racing across on the wind
         for (cl in clouds) { val l = cloud(cl.i); for (j in 0 until 2) { val x = fmod(t * cl.sp + cl.ph + j * 1000f, 2000f) - 900f; k.draw(l, x, cl.y) } }
-        k.drawPart(b, 0f, 1150f, SW, SH - 1150f, 0f, 1150f, SW, SH - 1150f)
+        k.drawPart(b, 0f, 885f, SW, SH - 885f, 0f, 885f, SW, SH - 885f)
         // mist lying between the hills, drifting
         for (i in 0 until 5) {
             val x = fmod(t * (10f + i * 3f) + i * 330f, 1600f) - 400f
-            val y = 1360f + (i % 3) * 70f
+            val y = 1360f - R + (i % 3) * 70f
             k.saved {
                 k.translate(x, y); k.scale(1f, 0.16f); k.translate(-x, -y)
                 k.fs(k.rad(x, y, 10f, 420f, 0f to rgba(200, 170, 190, .22f), 1f to rgba(200, 170, 190, 0f))); k.dot(x, y, 420f)
             }
         }
         // the lit window flickers like a fire inside
-        k.fs(rgba(255, 200, 120, 0.3f * sinf(t * 5f) * sinf(t * 2.3f))); k.fillRect(745f, 1325f, 22f, 28f)
+        k.fs(rgba(255, 200, 120, 0.3f * sinf(t * 5f) * sinf(t * 2.3f))); k.fillRect(745f, 1325f - R, 22f, 28f)
         // smoke from the chimney, torn sideways by the wind
         for (i in 0 until 12) {
             val p = fmod(t * 0.35f + i / 12f, 1f)
-            k.fs(rgba(150, 130, 150, 0.25f * (1f - p))); ell(k, 862f + p * 260f, 1215f - p * 90f + sinf(t * 2f + i) * 6f, 14f + p * 40f, 8f + p * 14f, -0.2f)
+            k.fs(rgba(150, 130, 150, 0.25f * (1f - p))); ell(k, 862f + p * 260f, 1215f - R - p * 90f + sinf(t * 2f + i) * 6f, 14f + p * 40f, 8f + p * 14f, -0.2f)
         }
         // birds riding the wind
         k.ss(rgba(20, 15, 25, .8f)); k.lw = 3f; k.cap = Paint.Cap.BUTT
@@ -131,7 +136,7 @@ internal class MoorsScene : SketchScene() {
             val dir = if (wnd && cosf(t * 0.05f) < 0f) -1f else 1f
             val hd = max(0f, sinf(t * 0.7f + s[2])) * 8f
             k.saved {
-                k.translate(x, s[1]); k.scale(dir, 1f); k.fs(hex(0x16121a)); k.fillRect(-14f, -4f, 4f, 12f); k.fillRect(10f, -4f, 4f, 12f); k.fillRect(-6f, -4f, 4f, 12f); k.fillRect(4f, -4f, 4f, 12f)
+                k.translate(x, s[1] - R); k.scale(dir, 1f); k.fs(hex(0x16121a)); k.fillRect(-14f, -4f, 4f, 12f); k.fillRect(10f, -4f, 4f, 12f); k.fillRect(-6f, -4f, 4f, 12f); k.fillRect(4f, -4f, 4f, 12f)
                 k.fs(hex(0xb4a4a8)); k.oval(0f, -12f, 24f, 14f); k.fs(rgba(255, 190, 150, .35f)); k.oval(-4f, -18f, 16f, 6f)
                 k.fs(hex(0x16121a)); ell(k, 26f, -16f + hd, 7f, 10f, 0.5f)
             }
@@ -139,7 +144,7 @@ internal class MoorsScene : SketchScene() {
         // the windswept tree, leaning away from the wind
         val sw = sinf(t * 1.3f) * 0.03f + sinf(t * 3.1f) * 0.012f
         k.saved {
-            k.translate(230f, 1720f); k.rotate(sw); k.ss(hex(0x120c14)); k.cap = Paint.Cap.ROUND
+            k.translate(200f, 2080f); k.scale(0.8f); k.rotate(sw); k.ss(hex(0x120c14)); k.cap = Paint.Cap.ROUND
             val tr = Rnd(5)
             fun br(x: Float, y: Float, len: Float, a: Float, w: Float, d: Int) {
                 if (d > 8 || len < 8f) return

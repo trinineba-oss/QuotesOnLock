@@ -69,6 +69,8 @@ internal class NeonScene : SketchScene() {
     }
 
     private fun sign(k: Sk, on: FloatArray, board: Boolean) {
+        // a little smaller and higher than in the sketch, so the quote card sits below it
+        k.save(); k.translate(540f, 470f); k.scale(0.75f); k.translate(-540f, -470f)
         if (board) {
             k.fs(rgba(10, 8, 14, .75f)); k.beginPath(); k.path.roundRect(180f, 560f, 760f, 900f, 30f); k.fill()
             k.fs(hex(0x3a3540)); for ((x, y) in listOf(210f to 590f, 910f to 590f, 210f to 1430f, 910f to 1430f)) k.dot(x, y, 9f)
@@ -85,6 +87,7 @@ internal class NeonScene : SketchScene() {
         // painted-out "back" of the tube where it doubles back, and the electrodes at the tube ends
         k.ss(hex(0x120e16)); k.lw = 10f; k.line(560f, 1380f, 620f, 1380f)
         k.fs(hex(0x5a5560)); for (x in floatArrayOf(255f, 705f)) k.fillRect(x - 8f, 1380f - 9f, 16f, 18f)
+        k.restore()
     }
 
     override fun draw(k: Sk, t: Float) {
@@ -93,7 +96,7 @@ internal class NeonScene : SketchScene() {
         val on = floatArrayOf(floatArrayOf(0.15f, 0.9f, 1f)[b1], if (b2 == 1) 1f else 0.1f, 1f)
         k.fs(bricks); k.fillRect(0f, 0f, SW, 1720f)
         val buzz = if (sin(t * 0.7f) > 0.96f) 0.3f else 1f
-        k.fs(k.rad(540f, 1000f, 50f, 1000f, 0f to rgba(255, 60, 170, 0.4f * buzz), .6f to rgba(120, 60, 200, 0.15f * buzz), 1f to rgba(0, 0, 0, 0f))); k.fillRect(0f, 0f, SW, 1720f)
+        k.fs(k.rad(540f, 870f, 50f, 1000f, 0f to rgba(255, 60, 170, 0.4f * buzz), .6f to rgba(120, 60, 200, 0.15f * buzz), 1f to rgba(0, 0, 0, 0f))); k.fillRect(0f, 0f, SW, 1720f)
         // wet streaks: water running down the bricks catching the pink light
         k.saved {
             k.op = Op.LIGHTER
@@ -239,6 +242,7 @@ internal class DecoScene : SketchScene() {
 /** Palms, a heron and a sailboat black against a tropical sunset, the sky rippling in the water below. */
 internal class SunsetScene : SketchScene() {
     private val blk = hex(0x0a0507)
+    private val DROP = 260f
     private val reflection = SlowLayer(0.25f)
     override val still = 9f
 
@@ -317,6 +321,9 @@ internal class SunsetScene : SketchScene() {
     }
 
     override fun draw(k: Sk, t: Float) {
+        // the horizon sits lower than in the sketch, so the sun and the heron are clear of the quote card
+        k.fs(hex(0x1d0f3e)); k.fillRect(0f, 0f, SW, DROP)
+        k.save(); k.translate(0f, DROP)
         k.saved { k.beginPath(); k.rect(0f, 0f, SW, 1470f); k.clip(); sky(k, t) }
         // water: the sky flipped and compressed, sliced into strips that ripple, darkening with depth
         k.fs(hex(0x160a18)); k.fillRect(0f, 1466f, SW, SH - 1466f)
@@ -326,7 +333,7 @@ internal class SunsetScene : SketchScene() {
         }
         k.save()
         var y = 0f
-        while (y < SH - 1466f) {
+        while (y < SH - 1466f - DROP) {
             val sy = 1460f - y * 0.8f
             val dx = sin(y * 0.07f + t * 2.2f) * (2f + y * 0.025f) + sin(y * 0.018f - t) * 5f
             k.alpha = max(0.12f, 0.8f - y / 1100f)
@@ -353,6 +360,7 @@ internal class SunsetScene : SketchScene() {
             while (x <= SW) { val yy = sy + sin(x * 0.01f + t * 0.8f + i) * 6f; if (x > 0f) k.lineTo(x, yy) else k.moveTo(x, yy); x += 30f }
             k.stroke()
         }
+        k.restore()
     }
 
     private data class Cloud(val x: Float, val y: Float, val w: Float, val sp: Float)

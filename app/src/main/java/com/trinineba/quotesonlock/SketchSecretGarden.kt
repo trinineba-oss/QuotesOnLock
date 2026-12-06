@@ -12,9 +12,10 @@ import kotlin.math.sqrt
 internal class SecretGardenScene : SketchScene() {
     override val still = 10f
 
-    private val dx0 = 380f
-    private val dx1 = 700f
-    private val dy0 = 1130f
+    // the door sits low in the wall, below where the quote card goes
+    private val dx0 = 390f
+    private val dx1 = 690f
+    private val dy0 = 1520f
     private val dy1 = 1990f
 
     private fun doorPath(k: Sk, x0: Float, x1: Float, y0: Float, y1: Float) {
@@ -27,12 +28,12 @@ internal class SecretGardenScene : SketchScene() {
     /** The garden beyond the door: sunlit roses and a path. */
     private fun beyond(b: Sk, r: Rnd) {
         b.fs(b.lin(0f, dy0, 0f, dy1, 0f to hex(0xfff6d8), 0.4f to hex(0xcfe6a0), 1f to hex(0x6a9a4a))); b.fillRect(dx0, dy0, dx1 - dx0, dy1 - dy0)
-        b.fs(hex(0xe8d8b0)); b.beginPath(); b.moveTo(500f, dy1); b.lineTo(580f, dy1); b.lineTo(552f, 1600f); b.lineTo(530f, 1600f); b.fill()
+        b.fs(hex(0xe8d8b0)); b.beginPath(); b.moveTo(500f, dy1); b.lineTo(580f, dy1); b.lineTo(552f, 1700f); b.lineTo(530f, 1700f); b.fill()
         val greens = intArrayOf(hex(0x3a7a3a), hex(0x4a8a3a), hex(0x2a6a2a))
         for (i in 0 until 140) {
             val x = dx0 + r.f() * (dx1 - dx0)
-            val y = 1450f + r.f() * 500f
-            val sz = 6f + (y - 1450f) / 30f
+            val y = 1660f + r.f() * 310f
+            val sz = 6f + (y - 1660f) / 20f
             b.fs(greens[i % 3]); b.dot(x, y, sz * 1.4f)
             if (r.f() < 0.5f) { b.fs(roseCols[(r.f() * 4f).toInt()]); b.dot(x, y - sz, sz * 0.9f); b.fs(rgba(120, 20, 40, .35f)); b.dot(x, y - sz, sz * 0.35f) }
         }
@@ -182,7 +183,7 @@ internal class SecretGardenScene : SketchScene() {
         k.saved {
             doorPath(k, dx0, dx1, dy0, dy1); k.clip(); k.alpha = 0.25f + 0.75f * min(1f, open * 2f); k.draw(bl, 0f, 0f); k.alpha = 1f
             // sunlight pouring through the opening
-            k.op = Op.LIGHTER; glow(k, 560f, 1350f, 500f, rgb(255, 240, 200), 0.35f * open)
+            k.op = Op.LIGHTER; glow(k, 540f, 1720f, 420f, rgb(255, 240, 200), 0.35f * open)
         }
         // the door itself, hinged on the left, turning towards us as it opens
         val dw = (dx1 - dx0) * (1f - amt)
@@ -192,7 +193,7 @@ internal class SecretGardenScene : SketchScene() {
             k.beginPath(); k.moveTo(dx0, dy1); k.lineTo(dx0, dy0 + 120f); k.quadTo(dx0 + dw * 0.1f, dy0 - 10f - skew, dx0 + dw * 0.5f, dy0 - skew * 0.6f); k.quadTo(dx0 + dw * 0.95f, dy0 - skew * 0.2f + 20f, dx0 + dw, dy0 + 160f - skew); k.lineTo(dx0 + dw, dy1 + skew * 0.6f); k.closePath()
             k.fs(k.lin(dx0, 0f, dx0 + max1(dw), 0f, 0f to hex(0x3a5a4a), 1f to (if (amt > 0.1f) hex(0x22382e) else hex(0x4a6a58)))); k.fill()
             k.ss(rgba(0, 0, 0, .35f)); k.lw = 3f; for (i in 1 until 6) { val x = dx0 + dw * i / 6f; k.line(x, dy0, x, dy1 + skew * 0.6f * i / 6f) }
-            k.fs(hex(0x1a1a18)); for (y in floatArrayOf(dy0 + 220f, dy1 - 220f)) k.fillRect(dx0, y, dw * 0.8f, 16f)
+            k.fs(hex(0x1a1a18)); for (y in floatArrayOf(dy0 + 170f, dy1 - 110f)) k.fillRect(dx0, y, dw * 0.8f, 16f)
             k.ss(hex(0x1a1a18)); k.lw = 6f; k.beginPath(); k.arc(dx0 + dw * 0.85f, (dy0 + dy1) / 2f + 40f, 22f * (1f - amt * 0.6f), 0f, 7f); k.stroke()
         }
         k.draw(fr, 0f, 0f)
