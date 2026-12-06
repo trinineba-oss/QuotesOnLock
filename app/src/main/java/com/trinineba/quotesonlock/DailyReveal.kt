@@ -72,7 +72,7 @@ fun DailyRevealOverlay(quote: Quote, onDone: () -> Unit) {
             Modifier.fillMaxSize()
                 .graphicsLayer { alpha = scrim.value }
                 // The painted themes have a see-through background, so the veil uses the card colour.
-                .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.9f))
+                .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.97f))
                 .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClickLabel = "Skip", onClick = onDone),
         ) {
             TextButton(onClick = onDone, modifier = Modifier.align(Alignment.TopEnd).systemBarsPadding().padding(8.dp)) { Text("Skip") }
