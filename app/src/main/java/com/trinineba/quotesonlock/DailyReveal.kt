@@ -71,7 +71,8 @@ fun DailyRevealOverlay(quote: Quote, onDone: () -> Unit) {
         Box(
             Modifier.fillMaxSize()
                 .graphicsLayer { alpha = scrim.value }
-                .background(MaterialTheme.colorScheme.background.copy(alpha = 0.88f))
+                // The painted themes have a see-through background, so the veil uses the card colour.
+                .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.9f))
                 .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClickLabel = "Skip", onClick = onDone),
         ) {
             TextButton(onClick = onDone, modifier = Modifier.align(Alignment.TopEnd).systemBarsPadding().padding(8.dp)) { Text("Skip") }
@@ -89,7 +90,7 @@ fun DailyRevealOverlay(quote: Quote, onDone: () -> Unit) {
                 )
                 quote.title?.let { Text(it, style = MaterialTheme.typography.titleLarge, fontFamily = BookSerif, textAlign = TextAlign.Center) }
                 // Every word is laid out from the start, so nothing shifts as they appear; each fades in turn.
-                val color = MaterialTheme.colorScheme.onBackground
+                val color = MaterialTheme.colorScheme.onSurface
                 Text(
                     buildAnnotatedString {
                         words.forEachIndexed { i, w ->
