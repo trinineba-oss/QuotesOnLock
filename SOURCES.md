@@ -553,6 +553,10 @@ Seven of the living themes are painted the same way (Mystic Mountain is the phot
 
 The earlier drawn versions of Falling blossoms, Floating lanterns, Butterflies, Space and Candlelight are kept alongside these.
 
+## Themes drawn in code
+
+Sixteen themes, and the Butterfly garden that replaces the earlier drawn Butterflies, are drawn entirely in code for the app, from sketches made for it: One line, Cyanotype, Shadow puppets, Neon in the rain, Woodcut, Copper engraving, Art deco, Illuminated manuscript, Risograph, Sunset silhouettes, Ink wash, Gathering fireflies, Wind lines, Stained glass, Woodblock print and Paper-cut lightbox. They use no outside pictures, so there is nothing to license; each has a small still picture for the widget and the lock-screen card, cut from its own drawing.
+
 ## Talk to someone
 
 Solace's "Talk to someone" offers free, confidential crisis services that can be reached by text or online chat as well as by phone, so nobody has to call. Each was checked on its official website on 28 November 2026:

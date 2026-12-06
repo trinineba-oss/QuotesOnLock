@@ -152,7 +152,8 @@ class QuoteWallpaperService : WallpaperService() {
             when (theme) {
                 AppTheme.BLACK -> canvas.drawColor(android.graphics.Color.BLACK)
                 AppTheme.AURORA -> drawAurora(canvas, if (moving()) t * 2f * PI.toFloat() / 10f else 1.2f)
-                AppTheme.BUTTERFLY -> ButterflyArt.draw(canvas, width.toFloat(), height.toFloat(), if (moving()) t else 3f, resources.displayMetrics.density)
+                AppTheme.BUTTERFLY, AppTheme.ONE_LINE, AppTheme.CYANOTYPE, AppTheme.PUPPETS, AppTheme.NEON, AppTheme.WOODCUT, AppTheme.ENGRAVING, AppTheme.DECO, AppTheme.MANUSCRIPT, AppTheme.RISO, AppTheme.SUNSET, AppTheme.INK_WASH, AppTheme.FIREFLY_SHAPES, AppTheme.WIND, AppTheme.GLASS, AppTheme.WOODBLOCK, AppTheme.LIGHTBOX ->
+                    SketchArt.draw(theme, canvas, width.toFloat(), height.toFloat(), if (moving()) t else null)
                 AppTheme.WATER -> drawWater(canvas, t)
                 AppTheme.DROP -> drawDrop(canvas, t)
                 AppTheme.JELLY -> drawJelly(canvas, t)
