@@ -204,6 +204,11 @@ class QuotePrefs(context: Context) {
         get() = prefs.getInt("sound_timer", 30)
         set(value) = prefs.edit().putInt("sound_timer", value).apply()
 
+    /** Music playing with other sounds sits behind them, softer and muffled, as if from another room. */
+    var soundMuffleMusic: Boolean
+        get() = prefs.getBoolean("sound_muffle_music", true)
+        set(value) = prefs.edit().putBoolean("sound_muffle_music", value).apply()
+
     var breatheSound: String
         get() = prefs.getString("breathe_sound", "") ?: ""
         set(value) = prefs.edit().putString("breathe_sound", value).apply()
