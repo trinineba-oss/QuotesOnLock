@@ -225,6 +225,7 @@ object QuoteWidgets {
         AppTheme.STUDY -> R.drawable.study_frame
         AppTheme.SECRET_GARDEN -> R.drawable.secretgarden_frame
         AppTheme.WIZARD -> R.drawable.wizard_frame
+        AppTheme.EVEY -> R.drawable.evey_frame
         AppTheme.SNOW -> R.drawable.snow_frame
         AppTheme.CANDLE -> R.drawable.candle_frame
         AppTheme.FIREFLIES -> R.drawable.fireflies_frame
