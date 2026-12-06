@@ -1442,7 +1442,7 @@ private fun QuotesScreen(
                             else -> 0
                         }
                         // "Reveal every quote": each new quote comes up word by word; a tap shows it all at once.
-                        val everyReveal = remember(revealMode) { revealMode == "every" && DailyReveal.everyQuote(context, prefs) }
+                        val everyReveal = remember(revealMode, quote.text) { revealMode == "every" && DailyReveal.everyQuote(context, prefs) }
                         val reveal = rememberWordReveal(quote.text, quote.shownText.split(' ').size, everyReveal)
                         val revealBase = if (textColor != Color.Unspecified) textColor else androidx.compose.material3.LocalContentColor.current
                         Text(
@@ -2491,12 +2491,25 @@ private fun QuotesScreen(
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text("Reveal quotes word by word")
                     Text(
-                        "The quote comes up one word at a time; tap to see it all at once. Never with animations off or in battery saver.",
+                        "The quote comes up one word at a time; tap to see it all at once.",
                         style = MaterialTheme.typography.bodySmall,
                     )
                     Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         listOf("off" to "Off", "daily" to "First of the day", "every" to "Every quote").forEach { (k, label) ->
                             FilterChip(selected = revealMode == k, onClick = { revealMode = k; prefs.revealMode = k }, label = { Text(label) })
+                        }
+                    }
+                    if (revealMode != "off") {
+                        var always by remember { mutableStateOf(prefs.revealAlways) }
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Column(Modifier.weight(1f)) {
+                                Text("Also in battery saver and with animations off", style = MaterialTheme.typography.bodyMedium)
+                                Text(
+                                    "Off: it steps aside then, to save battery and for anyone who finds motion uncomfortable.",
+                                    style = MaterialTheme.typography.bodySmall,
+                                )
+                            }
+                            Switch(checked = always, onCheckedChange = { always = it; prefs.revealAlways = it })
                         }
                     }
                 }

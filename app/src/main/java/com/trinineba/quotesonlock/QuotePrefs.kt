@@ -374,6 +374,11 @@ class QuotePrefs(context: Context) {
         get() = prefs.getString("reveal_mode", null) ?: if (prefs.getBoolean("daily_reveal", true)) "daily" else "off"
         set(value) = prefs.edit().putString("reveal_mode", value).apply()
 
+    /** Play the reveal even in battery saver or with the phone's animations turned off. */
+    var revealAlways: Boolean
+        get() = prefs.getBoolean("reveal_always", false)
+        set(value) = prefs.edit().putBoolean("reveal_always", value).apply()
+
     /** The day (epoch day) the reveal last played, so it plays once a day. */
     var revealDay: Long
         get() = prefs.getLong("reveal_day", -1L)

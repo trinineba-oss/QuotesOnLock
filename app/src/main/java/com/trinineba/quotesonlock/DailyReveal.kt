@@ -46,11 +46,20 @@ object DailyReveal {
     fun wordsMillis(words: Int): Long = (words * 110L).coerceIn(1200L, 2600L)
 
     fun due(context: Context, prefs: QuotePrefs, today: Long = LocalDate.now().toEpochDay()): Boolean =
-        prefs.revealMode == "daily" && prefs.revealDay != today && Motion.check(context) == Motion.Hold.NONE
+        prefs.revealMode == "daily" && prefs.revealDay != today && allowed(context, prefs)
 
     /** Every quote on Today comes up word by word in its card. */
     fun everyQuote(context: Context, prefs: QuotePrefs): Boolean =
-        prefs.revealMode == "every" && Motion.check(context) == Motion.Hold.NONE
+        prefs.revealMode == "every" && allowed(context, prefs)
+
+    /** Held back in battery saver and with animations off, unless the person asked for it to play anyway. */
+    fun allowed(context: Context, prefs: QuotePrefs): Boolean = prefs.revealAlways || Motion.check(context) == Motion.Hold.NONE
+
+    /**
+     * Compose slows its animations by the phone's animator scale, so with animations off a reveal would end at once.
+     * The reveal is only played when allowed (above), so it always runs at its own pace.
+     */
+    val ownPace = object : androidx.compose.ui.MotionDurationScale { override val scaleFactor = 1f }
 
     fun played(prefs: QuotePrefs, today: Long = LocalDate.now().toEpochDay()) {
         prefs.revealDay = today
@@ -63,14 +72,14 @@ fun DailyRevealOverlay(quote: Quote, onDone: () -> Unit) {
     val shown = remember { Animatable(0f) }
     val byline = remember { Animatable(0f) }
     val scrim = remember { Animatable(0f) }
-    LaunchedEffect(quote.text) {
+    LaunchedEffect(quote.text) { kotlinx.coroutines.withContext(DailyReveal.ownPace) {
         launch { scrim.animateTo(1f, tween(400)) }
         delay(250)
         shown.animateTo(words.size.toFloat(), tween(DailyReveal.wordsMillis(words.size).toInt(), easing = LinearEasing))
         byline.animateTo(1f, tween(500, easing = FastOutSlowInEasing))
         delay(1400)
         onDone()
-    }
+    } }
     Dialog(onDismissRequest = onDone, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
         Box(
             Modifier.fillMaxSize()
@@ -155,8 +164,10 @@ fun rememberWordReveal(key: Any?, words: Int, enabled: Boolean): WordReveal {
     LaunchedEffect(key, enabled) {
         if (!enabled || key == null) { progress.snapTo(1f); return@LaunchedEffect }
         progress.snapTo(0f)
-        delay(150)
-        progress.animateTo(1f, tween(DailyReveal.wordsMillis(words).toInt(), easing = LinearEasing))
+        kotlinx.coroutines.withContext(DailyReveal.ownPace) {
+            delay(150)
+            progress.animateTo(1f, tween(DailyReveal.wordsMillis(words).toInt(), easing = LinearEasing))
+        }
     }
     return remember(progress, scope) { WordReveal(progress, scope) }
 }
