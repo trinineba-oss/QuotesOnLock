@@ -186,6 +186,7 @@ class MainActivity : ComponentActivity() {
         if (savedInstanceState == null) askTool(intent)
         CalmScene.load(this)
         TimeOfDay.load(prefs)
+        NightLight.load(prefs)
         Motion.refresh(this)
         Pause.refresh(this)
         LockTryOn.refresh(this)
@@ -295,8 +296,19 @@ private fun QuotesTheme(
             onBackground = Color(0xFFF4F1EA),
         )
     } ?: colors
+    // Dim at night: after nine the picture darkens and warms and moving themes slow down (checked each minute).
+    val nightLight by NightLight.on
+    var nightNow by remember { mutableStateOf(false) }
+    LaunchedEffect(nightLight) {
+        while (nightLight) {
+            nightNow = NightLight.isNight(java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY))
+            kotlinx.coroutines.delay(60_000)
+        }
+        nightNow = false
+    }
+    val night = nightLight && nightNow
     MaterialTheme(colorScheme = shownColors, typography = shownTheme.typography(appTypography())) {
-        CompositionLocalProvider(LocalMotionSpeed provides motionSpeed, LocalCardSoftness provides cardSoftness) {
+        CompositionLocalProvider(LocalMotionSpeed provides motionSpeed * (if (night) NightLight.SLOW else 1f), LocalCardSoftness provides cardSoftness) {
             Box(Modifier.fillMaxSize()) {
                 // Off Today, the picture steps back (dimmed and softened) so whatever is on top of it reads easily.
                 val recede by Backdrop.recede
@@ -310,6 +322,10 @@ private fun QuotesTheme(
                     label = "background",
                     modifier = if (amount > 0f) Modifier.blur((8 * amount).dp, androidx.compose.ui.draw.BlurredEdgeTreatment.Rectangle) else Modifier,
                 ) { (t, a) -> ThemedBackground(t, a, auroraIntensity) }
+                val veil by androidx.compose.animation.core.animateFloatAsState(
+                    if (night && pictured) 1f else 0f, androidx.compose.animation.core.tween(2500), label = "night",
+                )
+                if (veil > 0f) Box(Modifier.fillMaxSize().background(Color(NightLight.VEIL).let { it.copy(alpha = it.alpha * veil) }))
                 // A folktale on Today brings its country's colours; the wallpaper returns with the next quote.
                 var lastFolk by remember { mutableStateOf<FolkPalette?>(null) }
                 folk?.let { lastFolk = it }
@@ -1018,7 +1034,8 @@ private fun QuotesScreen(
             "breathe" -> BreatheScreen(repo) { tool = null }
             "ground" -> GroundScreen(onBack = { tool = null }, onBreathe = { tool = "breathe" })
             "reframe" -> ReframeScreen(prefs) { tool = null }
-            "sounds" -> SoundsScreen(prefs) { tool = null }
+            "sounds" -> SoundsScreen(prefs, onSleep = { tool = "sleep" }) { tool = null }
+            "sleep" -> SleepScreen(repo) { tool = "sounds" }
             "lifeline" -> LifelineScreen(prefs, repo) { tool = null; favorites = repo.favorites(); favInfo = repo.favoriteInfo(); collections = repo.collections() }
             "winddown" -> WindDownScreen(repo) { tool = null }
             else -> when {
@@ -2118,6 +2135,18 @@ private fun QuotesScreen(
                         )
                     }
                     Switch(checked = byTime, onCheckedChange = { TimeOfDay.set(prefs, it) }, modifier = Modifier.padding(start = 12.dp))
+                }
+                val nightLight by NightLight.on
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text("Dim at night")
+                        Text(
+                            "From 9 pm to 6 am the picture gets darker and warmer and moving themes slow down. On the live wallpaper too.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    Switch(checked = nightLight, onCheckedChange = { NightLight.set(prefs, it) }, modifier = Modifier.padding(start = 12.dp))
                 }
                 var randomTheme by remember { mutableStateOf(prefs.randomTheme) }
                 Text("Random theme")

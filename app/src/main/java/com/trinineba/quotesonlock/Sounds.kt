@@ -26,6 +26,10 @@ import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlin.math.PI
+import kotlin.math.cos
+import kotlin.math.sin
+import kotlin.random.Random
 
 /** How a sound is grouped on the Sounds screen. */
 enum class SoundKind(val heading: String) { NATURE("Nature"), QUIET("Steady and still"), MUSIC("Music") }
@@ -43,27 +47,32 @@ enum class Soundscape(
     val kind: SoundKind = SoundKind.NATURE,
     /** A few words on where it was recorded or what it is, under the name. */
     val note: String = "",
+    /** How loud the recording is (integrated loudness in LUFS, measured with ffmpeg's ebur128), so all can play equally loud. */
+    val loudness: Float = SoundLevels.TARGET_LUFS,
 ) {
-    RAIN("rain", "Rain on the window", R.raw.snd_rain, R.drawable.rain_night_frame, AppTheme.RAIN_NIGHT, note = "on a roof window in Kraków"),
-    TENT("tent", "Rain on a tent", R.raw.snd_tent, R.drawable.rain_frame, AppTheme.RAIN, note = "a campground in California"),
-    LEAVES("leaves", "Rain on leaves", R.raw.snd_leaves, R.drawable.paint_autumnriver_frame, AppTheme.P_AUTUMN, note = "a valley of fallen leaves, Lithuania"),
-    STORM("storm", "Distant storm", R.raw.snd_storm, R.drawable.space_frame, AppTheme.RAIN_NIGHT, note = "summer thunder on the Rhine"),
-    WAVES("waves", "Waves on the shore", R.raw.snd_waves, R.drawable.paint_bigsur_frame, AppTheme.P_BIGSUR, note = "the Baltic at Rewal"),
-    STREAM("stream", "Mountain stream", R.raw.snd_stream, R.drawable.water_frame, AppTheme.WATER, note = "near Talasnal, Portugal"),
-    FALLS("falls", "Waterfall", R.raw.snd_falls, R.drawable.paint_maroon_frame, AppTheme.P_MAROON, note = "Bull Creek, Texas"),
-    WIND("wind", "Wind in the trees", R.raw.snd_wind, R.drawable.paint_plains_frame, AppTheme.P_PLAINS, note = "dry oak leaves, Yorkshire"),
-    FIRE("fire", "Campfire", R.raw.snd_fire, R.drawable.candle_frame, AppTheme.CANDLE, note = "at dusk, British Columbia"),
-    FOREST("forest", "Night crickets", R.raw.snd_forest, R.drawable.fireflies_frame, AppTheme.FIREFLIES, note = "a summer night in Provence"),
-    FROGS("frogs", "Frogs on a summer night", R.raw.snd_frogs, R.drawable.paint_lakedusk_frame, AppTheme.P_LAKEDUSK, note = "a lake in Lithuania"),
-    BIRDS("birds", "Dawn chorus", R.raw.snd_birds, R.drawable.paint_tetons_frame, AppTheme.P_TETONS, note = "a forest in North Carolina"),
-    BROWN("brown", "Brown noise", R.raw.snd_brown, R.drawable.aurora_frame, AppTheme.SPACE, SoundKind.QUIET, "deep and even, for focus or sleep"),
-    BOWL("bowl", "Singing bowls", R.raw.snd_bowl, R.drawable.zen_frame, AppTheme.ZEN, SoundKind.QUIET, "slow rings that fade away"),
-    SATIE("satie", "Satie: Gymnopédie No. 1", R.raw.mus_satie, R.drawable.lavender_frame, AppTheme.LAVENDER, SoundKind.MUSIC, "Gregor Horvath, piano"),
-    BACH("bach", "Bach: Aria from the Goldberg Variations", R.raw.mus_bach, R.drawable.starry_frame, AppTheme.AURORA, SoundKind.MUSIC, "Kimiko Ishizaka, piano"),
-    NOCTURNE("nocturne", "Chopin: Nocturne Op. 9 No. 2", R.raw.mus_nocturne, R.drawable.starry_frame, AppTheme.STARRY, SoundKind.MUSIC, "Aaron Dunn, piano"),
-    MOONLIGHT("moonlight", "Beethoven: Moonlight Sonata", R.raw.mus_moonlight, R.drawable.snow_frame, AppTheme.SNOW, SoundKind.MUSIC, "Paul Pitman, piano");
+    RAIN("rain", "Rain on the window", R.raw.snd_rain, R.drawable.rain_night_frame, AppTheme.RAIN_NIGHT, note = "on a roof window in Kraków", loudness = -24.6f),
+    TENT("tent", "Rain on a tent", R.raw.snd_tent, R.drawable.rain_frame, AppTheme.RAIN, note = "a campground in California", loudness = -25.1f),
+    LEAVES("leaves", "Rain on leaves", R.raw.snd_leaves, R.drawable.paint_autumnriver_frame, AppTheme.P_AUTUMN, note = "a valley of fallen leaves, Lithuania", loudness = -26.4f),
+    STORM("storm", "Distant storm", R.raw.snd_storm, R.drawable.space_frame, AppTheme.RAIN_NIGHT, note = "summer thunder on the Rhine", loudness = -25.3f),
+    WAVES("waves", "Waves on the shore", R.raw.snd_waves, R.drawable.paint_bigsur_frame, AppTheme.P_BIGSUR, note = "the Baltic at Rewal", loudness = -24.5f),
+    STREAM("stream", "Mountain stream", R.raw.snd_stream, R.drawable.water_frame, AppTheme.WATER, note = "near Talasnal, Portugal", loudness = -25.3f),
+    FALLS("falls", "Waterfall", R.raw.snd_falls, R.drawable.paint_maroon_frame, AppTheme.P_MAROON, note = "Bull Creek, Texas", loudness = -26.1f),
+    WIND("wind", "Wind in the trees", R.raw.snd_wind, R.drawable.paint_plains_frame, AppTheme.P_PLAINS, note = "dry oak leaves, Yorkshire", loudness = -26.4f),
+    FIRE("fire", "Campfire", R.raw.snd_fire, R.drawable.candle_frame, AppTheme.CANDLE, note = "at dusk, British Columbia", loudness = -29.0f),
+    FOREST("forest", "Night crickets", R.raw.snd_forest, R.drawable.fireflies_frame, AppTheme.FIREFLIES, note = "a summer night in Provence", loudness = -27.7f),
+    FROGS("frogs", "Frogs on a summer night", R.raw.snd_frogs, R.drawable.paint_lakedusk_frame, AppTheme.P_LAKEDUSK, note = "a lake in Lithuania", loudness = -27.9f),
+    BIRDS("birds", "Dawn chorus", R.raw.snd_birds, R.drawable.paint_tetons_frame, AppTheme.P_TETONS, note = "a forest in North Carolina", loudness = -26.4f),
+    BROWN("brown", "Brown noise", R.raw.snd_brown, R.drawable.aurora_frame, AppTheme.SPACE, SoundKind.QUIET, "deep and even, for focus or sleep", loudness = -28.1f),
+    BOWL("bowl", "Singing bowls", R.raw.snd_bowl, R.drawable.zen_frame, AppTheme.ZEN, SoundKind.QUIET, "slow rings that fade away", loudness = -27.0f),
+    SATIE("satie", "Satie: Gymnopédie No. 1", R.raw.mus_satie, R.drawable.lavender_frame, AppTheme.LAVENDER, SoundKind.MUSIC, "Gregor Horvath, piano", loudness = -25.1f),
+    BACH("bach", "Bach: Aria from the Goldberg Variations", R.raw.mus_bach, R.drawable.starry_frame, AppTheme.AURORA, SoundKind.MUSIC, "Kimiko Ishizaka, piano", loudness = -25.0f),
+    NOCTURNE("nocturne", "Chopin: Nocturne Op. 9 No. 2", R.raw.mus_nocturne, R.drawable.starry_frame, AppTheme.STARRY, SoundKind.MUSIC, "Aaron Dunn, piano", loudness = -25.0f),
+    MOONLIGHT("moonlight", "Beethoven: Moonlight Sonata", R.raw.mus_moonlight, R.drawable.snow_frame, AppTheme.SNOW, SoundKind.MUSIC, "Paul Pitman, piano", loudness = -25.9f);
 
     val music: Boolean get() = kind == SoundKind.MUSIC
+
+    /** The volume that brings this recording to the shared loudness, so switching sounds never jumps. */
+    val gain: Float get() = SoundLevels.gain(loudness)
 
     companion object {
         fun fromKey(key: String?): Soundscape? = entries.firstOrNull { it.key == key }
@@ -86,11 +95,37 @@ object SoundScenes {
         scene("Summer night", Soundscape.FROGS to 0.55f, Soundscape.FOREST to 0.7f),
         scene("Storm far away", Soundscape.STORM to 0.85f, Soundscape.RAIN to 0.4f),
         scene("Deep focus", Soundscape.BROWN to 0.7f, Soundscape.RAIN to 0.3f),
+        // The three most-watched kinds of relaxation video: a cosy room in the rain with soft piano,
+        // steady noise for sleep, and rain with a singing bowl.
+        scene("Reading nook", Soundscape.RAIN to 0.8f, Soundscape.FIRE to 0.4f, Soundscape.SATIE to 0.3f),
+        scene("Deep sleep", Soundscape.BROWN to 0.6f, Soundscape.WAVES to 0.3f),
+        scene("Temple night", Soundscape.RAIN to 0.6f, Soundscape.BOWL to 0.5f),
     )
 
     /** The scene this mix is, if it's one of them (the same sounds, whatever the volumes). */
     fun matching(layers: List<SoundLayer>): SoundScene? =
         all.firstOrNull { sc -> sc.layers.map { it.sound }.toSet() == layers.map { it.sound }.toSet() }
+}
+
+/** Matching loudness, so every sound plays equally loud and switching between them never jumps. */
+object SoundLevels {
+    /** The shared loudness. The quietest recording (the campfire) sits just under it and plays at full volume. */
+    const val TARGET_LUFS = -28f
+
+    /** The volume (0–1) that brings a recording of [lufs] to [TARGET_LUFS]: louder ones are turned down, never up. */
+    fun gain(lufs: Float): Float = Math.pow(10.0, ((TARGET_LUFS - lufs) / 20f).toDouble()).toFloat().coerceIn(0.05f, 1f)
+}
+
+/** How the sleep timer ends: the sound fades out slowly, so nothing wakes the listener. */
+object SleepFade {
+    /** The longest fade: ten minutes. */
+    const val MAX_MS = 10 * 60_000L
+
+    /** How long the fade at the end of a timer of [totalMs] lasts: ten minutes, or a third of a short timer (at least one). */
+    fun fadeMs(totalMs: Long): Long = if (totalMs <= 0L) MAX_MS else (totalMs / 3).coerceIn(60_000L, MAX_MS)
+
+    /** The fade in whole minutes, for the screen. */
+    fun fadeMinutes(timerMinutes: Int): Int = (fadeMs(timerMinutes * 60_000L) / 60_000L).toInt()
 }
 
 /** One sound in a mix, with its own volume (0–1) under the overall volume. */
@@ -204,17 +239,22 @@ object SoundPlayer {
 }
 
 /**
- * Plays a mix of up to three looping sounds in the foreground (so it keeps going with the screen off), each
- * with its own volume, starting with a short fade-in, with a sleep timer that fades out over the last three minutes,
- * and a notification to pause, stop or add time.
+ * Plays a mix of up to three sounds in the foreground (so it keeps going with the screen off), each with its own
+ * volume and all matched to one loudness. It fades in over five seconds; a sleep timer fades it out slowly over its
+ * last minutes (see [SleepFade]); and a notification can pause, stop or add time.
+ *
+ * Nature sounds never simply jump back to the start: near the end of a loop the next pass starts at a new point
+ * and the two crossfade over a few seconds, so the repeat is hard to hear. Music plays whole and repeats, and when
+ * it plays with other sounds it can sit behind them, softer and muffled, as if from another room.
  */
 class SoundService : Service() {
-    private val players = LinkedHashMap<Soundscape, MediaPlayer>()
+    private val voices = LinkedHashMap<Soundscape, Voice>()
     private var layers: List<SoundLayer> = emptyList()
     private var playing = false
     private var forBreathe = false
     private var endsAt = 0L
     private var pausedLeft = 0L
+    private var fadeMs = SleepFade.MAX_MS
     private var fadeInFrom = 0L
     private var ducked = false
     private val handler = Handler(Looper.getMainLooper())
@@ -231,6 +271,7 @@ class SoundService : Service() {
                 stopAll()
                 return
             }
+            voices.values.forEach { it.tick() }
             applyVolume()
             handler.postDelayed(this, 200)
         }
@@ -269,31 +310,159 @@ class SoundService : Service() {
         return START_NOT_STICKY
     }
 
-    private fun newPlayer(s: Soundscape): MediaPlayer? = runCatching {
+    private fun newPlayer(s: Soundscape, loop: Boolean): MediaPlayer? = runCatching {
         MediaPlayer().apply {
             setAudioAttributes(ATTRIBUTES)
             resources.openRawResourceFd(s.raw).use { setDataSource(it.fileDescriptor, it.startOffset, it.length) }
-            isLooping = true
+            isLooping = loop
             setVolume(0f, 0f)
             prepare()
         }
     }.getOrNull()
 
-    /** Makes [wanted] the mix: keeps the players already running, starts new ones, releases the rest. */
-    private fun setMix(wanted: List<SoundLayer>, breathe: Boolean, ownMinutes: Int? = null) {
-        val wasEmpty = players.isEmpty()
-        val keep = wanted.map { it.sound }.toSet()
-        players.keys.filter { it !in keep }.forEach { s -> players.remove(s)?.let { release(it) } }
-        val added = mutableListOf<MediaPlayer>()
-        wanted.forEach { l ->
-            if (l.sound !in players) newPlayer(l.sound)?.let { players[l.sound] = it; added += it }
+    /**
+     * One sound of the mix. A nature sound starts at a random point; a few seconds before a pass ends, the next
+     * pass starts at another random point and the two crossfade (equal power, so the level stays even). Music is
+     * one player that repeats, with an optional muffling equalizer.
+     */
+    private inner class Voice(val sound: Soundscape) {
+        private var cur: MediaPlayer? = open()
+        private var next: MediaPlayer? = null
+        private var crossFrom = 0L
+        private var eq: android.media.audiofx.Equalizer? = null
+        private var level = 0f
+        private var muffled = false
+
+        val ok: Boolean get() = cur != null
+
+        private fun open(): MediaPlayer? = newPlayer(sound, loop = sound.music)?.also { mp ->
+            if (!sound.music) {
+                val d = runCatching { mp.duration }.getOrDefault(-1)
+                if (d > 4 * CROSSFADE_MS) runCatching { mp.seekTo(Random.nextInt(0, (d * 2 / 3).toInt())) }
+                // A pass that ends before its crossfade began (the tick was held up) starts the next at once.
+                mp.setOnCompletionListener { ended(it) }
+            }
         }
-        layers = wanted.filter { it.sound in players }
+
+        fun start() {
+            listOfNotNull(cur, next).forEach { mp -> if (!runCatching { mp.isPlaying }.getOrDefault(true)) runCatching { mp.start() } }
+        }
+
+        fun pause() {
+            // A crossfade cut short by a pause simply ends: the new pass carries on when it resumes.
+            if (next != null) finishCross()
+            cur?.let { runCatching { it.pause() } }
+        }
+
+        fun release() {
+            eq?.let { runCatching { it.release() } }
+            eq = null
+            listOfNotNull(cur, next).forEach { releasePlayer(it) }
+            cur = null
+            next = null
+        }
+
+        fun setLevel(v: Float, muffle: Boolean) {
+            level = v
+            if (muffle != muffled) {
+                muffled = muffle
+                applyMuffle()
+            }
+            levels()
+        }
+
+        fun tick() {
+            val a = cur ?: return
+            if (sound.music) return
+            val now = SystemClock.elapsedRealtime()
+            if (next == null) {
+                val left = runCatching { a.duration - a.currentPosition }.getOrDefault(Int.MAX_VALUE)
+                if (left in 0..CROSSFADE_MS) {
+                    next = open()?.also { b -> b.setVolume(0f, 0f); runCatching { b.start() } }
+                    crossFrom = now
+                }
+            } else if (now - crossFrom >= CROSSFADE_MS) {
+                finishCross()
+            }
+            levels()
+        }
+
+        private fun finishCross() {
+            cur?.let { releasePlayer(it) }
+            cur = next
+            next = null
+            crossFrom = 0L
+        }
+
+        private fun ended(mp: MediaPlayer) {
+            if (mp !== cur) return
+            if (next == null) {
+                next = open()?.also { b -> runCatching { b.start() } }
+                if (next == null) {
+                    // No second player: play this one again from the top rather than fall silent.
+                    runCatching { mp.seekTo(0); mp.start() }
+                    return
+                }
+            }
+            finishCross()
+            levels()
+        }
+
+        /** Sets the players' volumes for [level] and, mid-crossfade, how far the crossfade has got. */
+        private fun levels() {
+            val b = next
+            if (b == null) {
+                runCatching { cur?.setVolume(level, level) }
+                return
+            }
+            val p = ((SystemClock.elapsedRealtime() - crossFrom).toFloat() / CROSSFADE_MS).coerceIn(0f, 1f)
+            val out = level * cos(p * PI.toFloat() / 2f)
+            val inn = level * sin(p * PI.toFloat() / 2f)
+            runCatching { cur?.setVolume(out, out) }
+            runCatching { b.setVolume(inn, inn) }
+        }
+
+        /** Music behind other sounds: the treble turned down, as if heard through a wall. Some phones can't; then it just plays. */
+        private fun applyMuffle() {
+            if (!sound.music) return
+            eq?.let { runCatching { it.release() } }
+            eq = null
+            val mp = cur ?: return
+            if (!muffled) return
+            eq = runCatching {
+                android.media.audiofx.Equalizer(0, mp.audioSessionId).apply {
+                    val min = bandLevelRange[0]
+                    for (b in 0 until numberOfBands.toInt()) {
+                        val hz = getCenterFreq(b.toShort()) / 1000
+                        val cut: Short = when {
+                            hz >= 3000 -> min
+                            hz >= 900 -> (min * 0.6f).toInt().toShort()
+                            else -> 0.toShort()
+                        }
+                        setBandLevel(b.toShort(), cut)
+                    }
+                    enabled = true
+                }
+            }.getOrNull()
+        }
+    }
+
+    /** Makes [wanted] the mix: keeps the sounds already playing, starts new ones, releases the rest. */
+    private fun setMix(wanted: List<SoundLayer>, breathe: Boolean, ownMinutes: Int? = null) {
+        val wasEmpty = voices.isEmpty()
+        val keep = wanted.map { it.sound }.toSet()
+        voices.keys.filter { it !in keep }.forEach { s -> voices.remove(s)?.release() }
+        val added = mutableListOf<Voice>()
+        wanted.forEach { l ->
+            if (l.sound !in voices) Voice(l.sound).takeIf { it.ok }?.let { voices[l.sound] = it; added += it }
+        }
+        layers = wanted.filter { it.sound in voices }
         if (layers.isEmpty()) return stopAll()
         if (wasEmpty || breathe != forBreathe || ownMinutes != null) {
             forBreathe = breathe
             val minutes = ownMinutes ?: if (breathe) 0 else prefs.soundTimer
             endsAt = if (minutes > 0) SystemClock.elapsedRealtime() + minutes * 60_000L else 0L
+            fadeMs = SleepFade.fadeMs(minutes * 60_000L)
             pausedLeft = 0L
         }
         if (!requestFocus()) return stopAll()
@@ -302,7 +471,7 @@ class SoundService : Service() {
         if (wasEmpty || playing || added.isNotEmpty()) {
             // Adding a sound to a paused mix resumes the whole mix.
             if (!playing && pausedLeft > 0 && endsAt == 0L) endsAt = SystemClock.elapsedRealtime() + pausedLeft
-            players.values.forEach { mp -> if (!mp.isPlaying) runCatching { mp.start() } }
+            voices.values.forEach { it.start() }
             playing = true
             listenNoisy(true)
             handler.removeCallbacks(tick)
@@ -319,10 +488,10 @@ class SoundService : Service() {
     }
 
     private fun pause() {
-        if (players.isEmpty() || !playing) return
-        players.values.forEach { runCatching { it.pause() } }
+        if (voices.isEmpty() || !playing) return
+        voices.values.forEach { it.pause() }
         playing = false
-        pausedLeft = if (endsAt > 0) (endsAt - SystemClock.elapsedRealtime()).coerceAtLeast(FADE_MS) else 0L
+        pausedLeft = if (endsAt > 0) (endsAt - SystemClock.elapsedRealtime()).coerceAtLeast(fadeMs) else 0L
         endsAt = 0L
         handler.removeCallbacks(tick)
         listenNoisy(false)
@@ -330,13 +499,13 @@ class SoundService : Service() {
     }
 
     private fun resume() {
-        if (players.isEmpty() || playing) return
+        if (voices.isEmpty() || playing) return
         if (!requestFocus()) return
         if (pausedLeft > 0) endsAt = SystemClock.elapsedRealtime() + pausedLeft
         pausedLeft = 0L
         fadeInFrom = SystemClock.elapsedRealtime()
         applyVolume()
-        players.values.forEach { runCatching { it.start() } }
+        voices.values.forEach { it.start() }
         playing = true
         listenNoisy(true)
         publish()
@@ -355,32 +524,38 @@ class SoundService : Service() {
         publish()
     }
 
-    /** The volume or the timer changed in the app. */
+    /** The volume, the timer or the muffling changed in the app. */
     private fun settings() {
-        if (players.isEmpty()) return stopAll()
+        if (voices.isEmpty()) return stopAll()
         if (!forBreathe) {
             val minutes = prefs.soundTimer
             val left = if (minutes > 0) minutes * 60_000L else 0L
+            fadeMs = SleepFade.fadeMs(left)
             if (playing) {
                 endsAt = if (left > 0) SystemClock.elapsedRealtime() + left else 0L
             } else {
                 pausedLeft = left
             }
         }
-        if (playing) applyVolume()
+        applyVolume()
         publish()
     }
 
-    /** Overall volume × the layer's own × the fade-in × the timer's fade-out × ducking under speech. */
+    /**
+     * Overall volume × the layer's own × the sound's loudness match × the fade-in × the timer's fade-out ×
+     * ducking under speech. Music playing with other sounds is a little softer when it is muffled.
+     */
     private fun applyVolume() {
         val now = SystemClock.elapsedRealtime()
         val fadeIn = ((now - fadeInFrom).toFloat() / FADE_IN_MS).coerceIn(0f, 1f)
-        val fadeOut = if (endsAt > 0) ((endsAt - now).toFloat() / FADE_MS).coerceIn(0f, 1f) else 1f
+        val fadeOut = if (endsAt > 0) ((endsAt - now).toFloat() / fadeMs).coerceIn(0f, 1f) else 1f
         val duck = if (ducked) 0.2f else 1f
-        val master = prefs.soundVolume * fadeIn * fadeIn * fadeOut * duck
+        val master = prefs.soundVolume * fadeIn * fadeIn * fadeOut * fadeOut * duck
+        val muffle = prefs.soundMuffleMusic && layers.any { !it.sound.music }
         layers.forEach { l ->
-            val v = (master * l.volume).coerceIn(0f, 1f)
-            runCatching { players[l.sound]?.setVolume(v, v) }
+            val behind = if (muffle && l.sound.music) 0.8f else 1f
+            val v = (master * l.volume * l.sound.gain * behind).coerceIn(0f, 1f)
+            voices[l.sound]?.setLevel(v, muffle && l.sound.music)
         }
     }
 
@@ -399,15 +574,15 @@ class SoundService : Service() {
         noisyRegistered = on
     }
 
-    private fun release(mp: MediaPlayer) {
+    private fun releasePlayer(mp: MediaPlayer) {
         runCatching { mp.stop() }
         runCatching { mp.release() }
     }
 
     private fun releasePlayers() {
         handler.removeCallbacks(tick)
-        players.values.forEach { release(it) }
-        players.clear()
+        voices.values.forEach { it.release() }
+        voices.clear()
     }
 
     private fun stopAll() {
@@ -502,8 +677,9 @@ class SoundService : Service() {
         const val EXTRA_BREATHE = "breathe"
         private const val CHANNEL_ID = "sounds"
         private const val NOTIFICATION_ID = 4207
-        private const val FADE_MS = 180_000L
-        private const val FADE_IN_MS = 2_500L
+        private const val FADE_IN_MS = 5_000L
+        /** How long one pass of a nature loop takes to crossfade into the next. */
+        private const val CROSSFADE_MS = 4_000
         private val ATTRIBUTES: AudioAttributes = AudioAttributes.Builder()
             .setUsage(AudioAttributes.USAGE_MEDIA)
             .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)

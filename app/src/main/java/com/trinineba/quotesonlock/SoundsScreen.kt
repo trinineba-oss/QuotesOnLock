@@ -64,12 +64,13 @@ fun soundTimeLeft(state: SoundState, now: Long): String? {
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun SoundsScreen(prefs: QuotePrefs, onBack: () -> Unit) {
+fun SoundsScreen(prefs: QuotePrefs, onSleep: () -> Unit = {}, onBack: () -> Unit) {
     val context = LocalContext.current
     val state by SoundPlayer.state.collectAsState()
     var volume by remember { mutableFloatStateOf(prefs.soundVolume) }
     var timer by remember { mutableIntStateOf(prefs.soundTimer) }
     var saved by remember { mutableStateOf(prefs.savedMixes) }
+    var muffle by remember { mutableStateOf(prefs.soundMuffleMusic) }
     var naming by remember { mutableStateOf(false) }
     var now by remember { mutableLongStateOf(android.os.SystemClock.elapsedRealtime()) }
     LaunchedEffect(state.playing) {
@@ -155,6 +156,7 @@ fun SoundsScreen(prefs: QuotePrefs, onBack: () -> Unit) {
                         }
                     }
                     Row(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.End) {
+                        TextButton(onClick = onSleep) { Text("Sleep screen") }
                         TextButton(onClick = { naming = true }) { Text("Save this mix") }
                     }
                 }
@@ -214,6 +216,26 @@ fun SoundsScreen(prefs: QuotePrefs, onBack: () -> Unit) {
                         onValueChange = { volume = it; prefs.soundVolume = it; SoundPlayer.settingsChanged(context) },
                         valueRange = 0.05f..1f,
                     )
+                    Text(
+                        "Every sound is matched to the same loudness, so switching never jumps.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 10.dp)) {
+                        Column(Modifier.weight(1f)) {
+                            Text("Music from another room")
+                            Text(
+                                "With other sounds, music sits behind them, softer and muffled.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                        androidx.compose.material3.Switch(
+                            checked = muffle,
+                            onCheckedChange = { muffle = it; prefs.soundMuffleMusic = it; SoundPlayer.settingsChanged(context) },
+                            modifier = Modifier.padding(start = 12.dp),
+                        )
+                    }
                 }
             }
         }
@@ -231,7 +253,7 @@ fun SoundsScreen(prefs: QuotePrefs, onBack: () -> Unit) {
                         }
                     }
                     Text(
-                        if (timer > 0) "Fades out slowly over the last three minutes." else "Plays until you stop it.",
+                        if (timer > 0) "Fades out slowly over the last ${SleepFade.fadeMinutes(timer)} minutes." else "Plays until you stop it.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -240,7 +262,8 @@ fun SoundsScreen(prefs: QuotePrefs, onBack: () -> Unit) {
         }
         item(key = "s-note") {
             Text(
-                "Nature sounds are real recordings in the public domain (see About › Sources), made into long seamless loops. " +
+                "Nature sounds are real recordings in the public domain (see About › Sources), made into long loops that " +
+                    "blend into themselves at a new point each time, so you don't hear them repeat. " +
                     "Brown noise and the singing bowls are made by the app. The music starts again after a short pause.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
