@@ -2787,8 +2787,8 @@ private fun QuotesScreen(
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 DiscoverLabel("Rituals")
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    TileCard(Tile(R.drawable.ic_sunny, "Open the day", "Today's line, breaths, one intention") { tool = "ritual:morning" }, Modifier.weight(1f))
-                    TileCard(Tile(R.drawable.ic_bedtime, "Close the day", "A sound, a look back, then sleep") { tool = "ritual:evening" }, Modifier.weight(1f))
+                    TileCard(Tile(R.drawable.ic_sunny, "Open the day", "A line, breaths, an affirmation, an intention") { tool = "ritual:morning" }, Modifier.weight(1f))
+                    TileCard(Tile(R.drawable.ic_bedtime, "Close the day", "A sound, a look back, an affirmation, sleep") { tool = "ritual:evening" }, Modifier.weight(1f))
                 }
             }
         }

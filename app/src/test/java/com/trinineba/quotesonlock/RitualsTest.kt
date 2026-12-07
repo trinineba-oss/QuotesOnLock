@@ -27,9 +27,9 @@ class RitualsTest {
 
     @Test fun defaultStepsAreTheShortOnes() {
         val morning = Rituals.parseSteps(null, RitualKind.MORNING).filter { it.second }.map { it.first }
-        assertEquals(listOf(RitualStep.LINE, RitualStep.BREATHS, RitualStep.INTENTION), morning)
+        assertEquals(listOf(RitualStep.LINE, RitualStep.BREATHS, RitualStep.AFFIRM, RitualStep.INTENTION), morning)
         val evening = Rituals.parseSteps(null, RitualKind.EVENING).filter { it.second }.map { it.first }
-        assertEquals(listOf(RitualStep.SOUND, RitualStep.LOOKBACK, RitualStep.NIGHTLINE, RitualStep.SLEEP), evening)
+        assertEquals(listOf(RitualStep.SOUND, RitualStep.LOOKBACK, RitualStep.NIGHT_AFFIRM, RitualStep.NIGHTLINE, RitualStep.SLEEP), evening)
     }
 
     @Test fun savedStepsKeepTheirOrderAndNewOnesJoin() {
@@ -47,10 +47,10 @@ class RitualsTest {
         assertEquals(RitualStep.SOUND, steps.first().first)
     }
 
-    @Test fun theDefaultMorningIsAboutThreeMinutes() {
+    @Test fun theDefaultMorningIsAboutFourMinutes() {
         val on = Rituals.parseSteps(null, RitualKind.MORNING).filter { it.second }.map { it.first }
-        assertEquals(3, Rituals.minutes(on))
-        assertTrue(Rituals.summary(RitualKind.MORNING, on).endsWith("about 3 min"))
+        assertEquals(4, Rituals.minutes(on))
+        assertTrue(Rituals.summary(RitualKind.MORNING, on).endsWith("about 4 min"))
         val evening = Rituals.parseSteps(null, RitualKind.EVENING).filter { it.second }.map { it.first }
         assertTrue(Rituals.summary(RitualKind.EVENING, evening).endsWith(", then sleep"))
     }

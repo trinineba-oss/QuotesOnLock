@@ -113,8 +113,8 @@ enum class RitualStep(
 ) {
     LINE("line", RitualKind.MORNING, "Today's line", "Today's quote, word by word; read aloud if you like", 45, true),
     BREATHS("breaths", RitualKind.MORNING, "Three slow breaths", "About half a minute, with soft vibrations", 45, true),
+    AFFIRM("affirmation", RitualKind.MORNING, "Words to stand on", "Today's affirmation, said with you", 60, true),
     INTENTION("intention", RitualKind.MORNING, "One intention", "What matters today?", 90, true),
-    AFFIRM("affirm", RitualKind.MORNING, "Words to stand on", "Today's affirmation, said with you", 90, false, "affirm:today"),
     GENTLE("gentle", RitualKind.MORNING, "A gentle start", "Guided and read aloud, about 4 minutes", 240, false, "guide:morning"),
     WORK("work", RitualKind.MORNING, "The morning's work", "Marcus Aurelius on getting up", 180, false, "practice:morning"),
     PAGES("pages", RitualKind.MORNING, "Morning pages", "Write freely for a few minutes", 300, false, "practice:pages"),
@@ -124,6 +124,7 @@ enum class RitualStep(
     WORRY("worry", RitualKind.EVENING, "Put the worry down", "Write it down for tomorrow's worry time", 90, false, "worry"),
     SIGHS("sighs", RitualKind.EVENING, "Three long sighs", "A double breath in, a long breath out", 40, false),
     THANKS("thanks", RitualKind.EVENING, "Thank you", "A guided few minutes of gratitude", 240, false, "guide:gratitude"),
+    NIGHT_AFFIRM("nightaffirm", RitualKind.EVENING, "Words to rest on", "An affirmation for the night, said with you", 60, true),
     NIGHTLINE("nightline", RitualKind.EVENING, "Tonight's line", "A quiet line for the night, read slowly", 60, true),
     GUIDED_SLEEP("intosleep", RitualKind.EVENING, "Into sleep, guided", "A slow wind-down, read aloud", 300, false, "guide:sleep"),
     SLEEP("sleep", RitualKind.EVENING, "Into the dark", "The sleep screen; the sound fades out by itself", 0, true);
@@ -248,6 +249,14 @@ object Rituals {
 
     /** How long the sound plays before it fades out, in minutes. */
     const val SOUND_MINUTES = 45
+
+    /** The ritual's affirmation: the morning has today's line; the evening a steadying or grateful one, the same all evening. */
+    fun affirmation(context: Context, kind: RitualKind, day: Long): Affirmation? {
+        if (kind == RitualKind.MORNING) return Affirm.today(context)
+        val lines = Affirm.sets(context).filter { it.key in setOf("steady", "enough", "thanks") }.flatMap { it.lines }
+        if (lines.isEmpty()) return null
+        return lines[Math.floorMod(day * 31, lines.size.toLong()).toInt()]
+    }
 
     /** Tonight's line: a quiet line for the night from the comfort lines, the same all evening. */
     fun nightLine(context: Context, repo: QuoteRepository, day: Long): Quote? {
@@ -453,6 +462,10 @@ fun RitualScreen(
                         val line = remember { Rituals.nightLine(context, repo, Rituals.today(kind)) ?: today }
                         if (line == null) LaunchedEffect(Unit) { next() } else LineStep(line, "ritual:night", slow = true) { next() }
                     }
+                    step == RitualStep.AFFIRM || step == RitualStep.NIGHT_AFFIRM -> {
+                        val line = remember { Rituals.affirmation(context, kind, Rituals.today(kind)) }
+                        if (line == null) LaunchedEffect(Unit) { next() } else AffirmStep(prefs, line, "ritual:affirm") { next() }
+                    }
                     step == RitualStep.BREATHS -> BreathStep(sigh = false) { next() }
                     step == RitualStep.SIGHS -> BreathStep(sigh = true) { next() }
                     step == RitualStep.INTENTION -> IntentionStep(prefs) { next() }
@@ -517,6 +530,43 @@ private fun LineStep(quote: Quote, voiceKey: String, slow: Boolean, next: () -> 
         )
         quote.byline?.let {
             Text("— $it", fontFamily = BookSerif, fontStyle = FontStyle.Italic, fontSize = 15.sp, color = MaterialTheme.colorScheme.primary, textAlign = TextAlign.Center)
+        }
+    }
+}
+
+/** Words to stand on: an affirmation from the collection, word by word, said slowly with you, and kept if you like. */
+@Composable
+private fun AffirmStep(prefs: QuotePrefs, line: Affirmation, voiceKey: String, next: () -> Unit) {
+    val context = LocalContext.current
+    val speaking by QuoteVoice.speaking.collectAsState()
+    val text = remember(line.text) { Affirm.shown(line.text) }
+    val reveal = rememberWordReveal(line.text, text.split(' ').size, enabled = DailyReveal.allowed(context, prefs))
+    var kept by remember { mutableStateOf(line.text in Affirm.kept(prefs)) }
+    StepFrame(
+        footer = {
+            OutlinedButton(onClick = {
+                if (speaking == voiceKey) QuoteVoice.stop() else {
+                    // Read twice, slowly, with room to say it along.
+                    val said = QuoteVoice.normal(line.text)
+                    QuoteVoice.speakParts(context, voiceKey, listOf(QuoteVoice.Segment(said, null, 4_000L), QuoteVoice.Segment(said, null, 0L)), slower = 0.8f)
+                }
+            }) { Text(if (speaking == voiceKey) "Stop" else "Say it with me") }
+            Button(onClick = next, modifier = Modifier.weight(1f)) { Text("Next") }
+        },
+    ) {
+        val color = MaterialTheme.colorScheme.onSurface
+        Text(
+            reveal.apply(AnnotatedString(text), color),
+            fontFamily = BookSerif,
+            fontSize = if (text.length <= 140) 24.sp else 19.sp,
+            lineHeight = if (text.length <= 140) 34.sp else 28.sp,
+            textAlign = TextAlign.Center,
+            color = color,
+            modifier = Modifier.clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClickLabel = "Show it all") { reveal.skip() },
+        )
+        Text("— ${line.by}", fontFamily = BookSerif, fontStyle = FontStyle.Italic, fontSize = 15.sp, color = MaterialTheme.colorScheme.primary, textAlign = TextAlign.Center)
+        TextButton(onClick = { Affirm.toggleKeep(prefs, line.text); kept = !kept }) {
+            Text(if (kept) "Kept in your affirmations ✓" else "Keep it in my affirmations")
         }
     }
 }
