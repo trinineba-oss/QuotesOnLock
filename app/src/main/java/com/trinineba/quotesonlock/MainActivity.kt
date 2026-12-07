@@ -426,9 +426,11 @@ private fun QuotesScreen(
     var page by rememberSaveable { mutableStateOf(if (openUpdates) Page.ABOUT else Page.HOME) }
     var solaceScene by remember { mutableStateOf(false) }
     // Calm and its tools show the calm wallpaper.
-    LaunchedEffect(page, tool) { CalmScene.active.value = page == Page.TOOLBOX || tool != null }
+    LaunchedEffect(page, tool) { CalmScene.active.value = (page == Page.TOOLBOX || tool != null) && tool?.startsWith("ritual") != true }
     // After a Calm tool, one optional "how do you feel now?" (when it was used for at least a minute).
     var rateTool by remember { mutableStateOf<String?>(null) }
+    // A ritual that opened one of the tools as a step, to go back to when that tool closes.
+    var ritualResume by rememberSaveable { mutableStateOf<String?>(null) }
     var lastTool by remember { mutableStateOf<String?>(null) }
     var toolSince by remember { mutableStateOf(0L) }
     LaunchedEffect(tool) {
@@ -438,6 +440,15 @@ private fun QuotesScreen(
             lastTool = t
             toolSince = now
         } else {
+            val back = ritualResume
+            if (back != null) {
+                // Back into the ritual: no "how do you feel now?" in the middle of it.
+                ritualResume = null
+                lastTool = null
+                rateTool = null
+                tool = back
+                return@LaunchedEffect
+            }
             val was = lastTool
             if (was != null && rateTool == null && CalmLog.rated(was) && now - toolSince >= 60_000L) rateTool = was
             lastTool = null
@@ -1044,6 +1055,28 @@ private fun QuotesScreen(
                 t.startsWith("look:") -> Looking.all(context).firstOrNull { it.key == t.removePrefix("look:") }
                     ?.let { sc -> LookScreen(sc, onBack = { tool = null }, onFinished = { rateTool = t; tool = null }) }
                     ?: run { tool = null }
+                t.startsWith("ritual:") -> RitualKind.fromKey(t.removePrefix("ritual:"))
+                    ?.let { kind ->
+                        RitualScreen(
+                            kind, repo, current,
+                            onOpenTool = { next -> ritualResume = t; tool = next },
+                            onEdit = { tool = "ritualedit:" + kind.key },
+                            onClose = { tool = null },
+                        )
+                    }
+                    ?: run { tool = null }
+                t.startsWith("ritualedit:") -> RitualKind.fromKey(t.removePrefix("ritualedit:"))
+                    ?.let { kind ->
+                        RitualEditScreen(
+                            kind, onBack = { tool = null },
+                            askNotifications = {
+                                if (Build.VERSION.SDK_INT >= 33 &&
+                                    ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+                                ) askWorryNotify.launch(Manifest.permission.POST_NOTIFICATIONS)
+                            },
+                        )
+                    }
+                    ?: run { tool = null }
                 t.startsWith("practice:") -> Practices.byKey(t.removePrefix("practice:"))
                     ?.let { pr -> PracticeScreen(pr, repo, current, onBack = { tool = null }, onFinished = { rateTool = t; tool = null }) }
                     ?: run { tool = null }
@@ -1329,6 +1362,10 @@ private fun QuotesScreen(
             item(key = "home-paused") { TodayPauseLine(pausedUntil) }
         } else if (TodayTips.current(prefs) >= 0) {
             item(key = "home-tip") { TodayTipCard(prefs) { tool = "guide" } }
+        }
+        // The ritual of the hour: Open the day in the morning, Close the day in the evening.
+        item(key = "home-ritual") {
+            RitualTodayCard(prefs, refresh = tool, onBegin = { tool = "ritual:" + it.key }, onEdit = { tool = "ritualedit:" + it.key })
         }
         // On a tall phone the quote sits lower, in the painting, rather than pressed against the top.
         item(key = "home-space") {
@@ -2746,6 +2783,15 @@ private fun QuotesScreen(
         }
         // A person to talk to, by text first, always in sight.
         item(key = "tb-talk") { TalkCard() }
+        item(key = "tb-rituals") {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                DiscoverLabel("Rituals")
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    TileCard(Tile(R.drawable.ic_sunny, "Open the day", "A line, breaths, an affirmation, an intention") { tool = "ritual:morning" }, Modifier.weight(1f))
+                    TileCard(Tile(R.drawable.ic_bedtime, "Close the day", "A sound, a look back, an affirmation, sleep") { tool = "ritual:evening" }, Modifier.weight(1f))
+                }
+            }
+        }
         item(key = "tb-all") { DiscoverLabel("All tools") }
         item(key = "tb-main-1") {
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
