@@ -87,6 +87,7 @@ class QuoteWallpaperService : WallpaperService() {
 
         // A new quote, theme or style redraws straight away.
         override fun onSharedPreferenceChanged(sharedPreferences: SharedPreferences?, key: String?) {
+            if (key == "night_light") nightCheckedAt = Long.MIN_VALUE / 2
             if (visible) {
                 handler.removeCallbacks(frame)
                 handler.post(frame)
@@ -105,6 +106,18 @@ class QuoteWallpaperService : WallpaperService() {
             return motionAllowed
         }
 
+        private var nightCheckedAt = -60_000L
+        private var nightCached = false
+
+        /** Whether Dim at night is on and it is night, checked at most once a minute. */
+        private fun nightNow(now: Long): Boolean {
+            if (now - nightCheckedAt > 60_000) {
+                nightCached = NightLight.now(prefs)
+                nightCheckedAt = now
+            }
+            return nightCached
+        }
+
         private fun moving() = !stillOnly && prefs.animateBackground && theme.motionLabel != null && motionAllowed()
 
         private fun draw() {
@@ -117,10 +130,13 @@ class QuoteWallpaperService : WallpaperService() {
             var fading = false
             try {
                 val now = SystemClock.elapsedRealtime()
-                clock += ((now - lastFrame) / 1000f).coerceAtMost(0.1f) * prefs.motionSpeed
+                val night = nightNow(now)
+                clock += ((now - lastFrame) / 1000f).coerceAtMost(0.1f) * prefs.motionSpeed * (if (night) NightLight.SLOW else 1f)
                 lastFrame = now
                 val t = clock
                 if (panelled()) drawPanelled(canvas, t) else drawScene(canvas, t)
+                // Dim at night: a warm, dark veil over the picture, under the quote.
+                if (night && theme != AppTheme.BLACK) canvas.drawColor(NightLight.VEIL)
                 fading = prefs.wallpaperShowQuote && drawQuote(canvas)
             } finally {
                 holder.unlockCanvasAndPost(canvas)
@@ -136,12 +152,15 @@ class QuoteWallpaperService : WallpaperService() {
             when (theme) {
                 AppTheme.BLACK -> canvas.drawColor(android.graphics.Color.BLACK)
                 AppTheme.AURORA -> drawAurora(canvas, if (moving()) t * 2f * PI.toFloat() / 10f else 1.2f)
-                AppTheme.BUTTERFLY -> ButterflyArt.draw(canvas, width.toFloat(), height.toFloat(), if (moving()) t else 3f, resources.displayMetrics.density)
+                AppTheme.BUTTERFLY, AppTheme.ONE_LINE, AppTheme.CYANOTYPE, AppTheme.PUPPETS, AppTheme.NEON, AppTheme.WOODCUT, AppTheme.ENGRAVING, AppTheme.DECO, AppTheme.MANUSCRIPT, AppTheme.RISO, AppTheme.SUNSET, AppTheme.INK_WASH, AppTheme.FIREFLY_SHAPES, AppTheme.WIND, AppTheme.GLASS, AppTheme.WOODBLOCK, AppTheme.LIGHTBOX,
+                AppTheme.BOOKSHOP, AppTheme.ATTIC, AppTheme.MOORS, AppTheme.RABBIT_HOLE, AppTheme.STUDY, AppTheme.SECRET_GARDEN, AppTheme.WIZARD, AppTheme.EVEY ->
+                    SketchArt.draw(theme, canvas, width.toFloat(), height.toFloat(), if (moving()) t else null)
                 AppTheme.WATER -> drawWater(canvas, t)
                 AppTheme.DROP -> drawDrop(canvas, t)
                 AppTheme.JELLY -> drawJelly(canvas, t)
                 AppTheme.RAIN -> drawRain(canvas, t, night = false)
                 AppTheme.RAIN_NIGHT -> drawRain(canvas, t, night = true)
+                AppTheme.NOOK -> NookArt.draw(canvas, width.toFloat(), height.toFloat(), if (moving()) t else 4f, resources.displayMetrics.density)
                 AppTheme.SNOW, AppTheme.CANDLE, AppTheme.FIREFLIES, AppTheme.LAVENDER, AppTheme.CLOUDS, AppTheme.WAVES, AppTheme.BAMBOO, AppTheme.ZEN, AppTheme.BOOK, AppTheme.BLOSSOM, AppTheme.MOUNTAINS, AppTheme.LANTERNS, AppTheme.LEAVES, AppTheme.SEA, AppTheme.P_TETONS, AppTheme.P_MAROON, AppTheme.P_BIGSUR, AppTheme.P_MONUMENT, AppTheme.P_LAKEDUSK, AppTheme.P_AUTUMN, AppTheme.P_SNOW, AppTheme.P_SUNFLOWERS, AppTheme.P_PLAINS, AppTheme.L_BLOSSOM, AppTheme.L_LANTERNS, AppTheme.L_MEADOW, AppTheme.L_CANDLE, AppTheme.L_SPACE, AppTheme.L_BAR, AppTheme.L_KISS -> {
                     CalmArt.attach(this@QuoteWallpaperService)
                     runCatching { CalmArt.draw(theme, canvas, width.toFloat(), height.toFloat(), if (moving()) t else CalmArt.stillTime(theme), resources.displayMetrics.density) }

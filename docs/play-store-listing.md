@@ -24,7 +24,7 @@ A NEW LINE, WHEREVER YOU LOOK
 • Swipe through quotes, save the ones that stay with you, and make collections of your own
 
 THEMES THAT MOVE
-40 themes to set the mood. Van Gogh's Starry Night gently swirling. Northern lights rippling across the sky. A jellyfish drifting through the deep. Rain on the window. Living paintings where wind runs through a lavender field, snow falls under the moon and a candle flickers on the table. Or keep it still, with nine oil-painted landscapes. Themes can follow the time of day, from dawn to starry night.
+67 themes to set the mood. Van Gogh's Starry Night gently swirling. Northern lights rippling across the sky. A jellyfish drifting through the deep. Rain on the window. Living paintings where wind runs through a lavender field, snow falls under the moon and a candle flickers on the table. Or keep it still, with nine oil-painted landscapes. Themes can follow the time of day, from dawn to starry night.
 
 MYTHS, FOLKTALES AND GREAT IDEAS
 • Nearly 1,000 great ideas, from Plato's cave to the butterfly effect, told simply, and how everyday things work
@@ -55,7 +55,7 @@ MADE TO BE YOURS
 • Back everything up to a file you choose
 
 PRIVATE BY DESIGN
-No account. No ads. No tracking. Quotes on Lock collects no data and has no internet access: everything you save stays on your phone.
+No account. No ads, ever: the lock screen and widgets show only your quote. No tracking. Quotes on Lock collects no data and has no internet access: everything you save stays on your phone.
 
 Take a breath. Find a line. Carry it with you.
 

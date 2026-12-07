@@ -553,6 +553,16 @@ Seven of the living themes are painted the same way (Mystic Mountain is the phot
 
 The earlier drawn versions of Falling blossoms, Floating lanterns, Butterflies, Space and Candlelight are kept alongside these.
 
+## Themes drawn in code
+
+Sixteen themes, and the Butterfly garden that replaces the earlier drawn Butterflies, are drawn entirely in code for the app, from sketches made for it: One line, Cyanotype, Shadow puppets, Neon in the rain, Woodcut, Copper engraving, Art deco, Illuminated manuscript, Risograph, Sunset silhouettes, Ink wash, Gathering fireflies, Wind lines, Stained glass, Woodblock print and Paper-cut lightbox. They use no outside pictures, so there is nothing to license; each has a small still picture for the widget and the lock-screen card, cut from its own drawing.
+
+Seven more are drawn the same way, from sketches made for the app: the literary themes Bookshop after dark, Writer's attic, Wuthering moors, Down the rabbit hole, Baker Street study and The secret garden, and the Wizard's library. They are original scenes that nod to public-domain books (Emily Brontë's *Wuthering Heights*, Lewis Carroll's *Alice's Adventures in Wonderland*, Arthur Conan Doyle's Sherlock Holmes stories and Frances Hodgson Burnett's *The Secret Garden*); nothing in them is taken from a film, an illustrated edition or any other work, and the Wizard's library uses no names, places or marks from any book series. They use no outside pictures, so there is nothing to license.
+
+Evey is drawn the same way: the developer's own dog, drawn from family photos shared by the developer. The photos themselves are not in the app.
+
+Calm water, Rainy day and Rainy night are made in code too. Calm water is a GPU drawing of a sunrise sky on rippling water; its still pictures (`water.jpg`, `water_frame.jpg`) are frames of the same drawing. Rainy day and Rainy night draw rain on a window over a view outside, and that view is a picture made for the app, not a photograph: grey hills and houses reflected in still water by day (`rain_scene.jpg`, with its fogged copy `rain_fog.jpg`) and coloured city lights out of focus at night (`rain_night_scene.jpg`, `rain_night_fog.jpg`). Their still pictures (`rain_still.jpg`, `rain_night_still.jpg` and the frames) are rendered from the same maths. They use no outside pictures, so there is nothing to license.
+
 ## Talk to someone
 
 Solace's "Talk to someone" offers free, confidential crisis services that can be reached by text or online chat as well as by phone, so nobody has to call. Each was checked on its official website on 28 November 2026:

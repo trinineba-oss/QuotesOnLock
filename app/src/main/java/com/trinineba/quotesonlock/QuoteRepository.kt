@@ -38,8 +38,11 @@ class QuoteRepository(
         return index[QuoteData.wordsKey(quote.text)] ?: quote
     }
 
-    private fun loadBundled(): List<Quote> =
-        appContext.resources.openRawResource(R.raw.quotes).bufferedReader().useLines { QuoteData.parseQuotes(it) }
+    private fun loadBundled(): List<Quote> {
+        val notes = Attribution.notes(appContext)
+        return appContext.resources.openRawResource(R.raw.quotes).bufferedReader().useLines { QuoteData.parseQuotes(it) }
+            .map { q -> if (notes[Attribution.key(q.text)]?.doubtful == true) q.copy(attributed = true) else q }
+    }
 
     fun custom(): List<Quote> {
         val raw = prefs.customJson ?: return emptyList()
@@ -199,7 +202,10 @@ class QuoteRepository(
         if (prefs.favoritesOnly) playlist().takeIf { it.isNotEmpty() }?.let { return it }
         val enabled = prefs.enabledCategories
         val mine = if (Category.CUSTOM in enabled) custom() else emptyList()
-        return mine + bundled().filter { q -> q.category?.let { it in enabled } == true }
+        val all = mine + bundled().filter { q -> q.category?.let { it in enabled } == true }
+        if (!prefs.tracedOnly) return all
+        // Only lines traced to a source: your own lines stay, and so does everything if nothing would be left.
+        return all.filter { Attribution.traced(Attribution.levelOf(appContext, it)) }.ifEmpty { all }
     }
 
     /** How many quotes a category holds, whether or not it is turned on. */

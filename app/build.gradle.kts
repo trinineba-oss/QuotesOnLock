@@ -9,6 +9,7 @@ android {
     compileSdk = 36
 
     defaultConfig {
+        buildConfigField("boolean", "PREVIEW", "false")
         applicationId = "com.trinineba.quotesonlock"
         minSdk = 26
         // Google Play: new apps and updates must target Android 16 (API 36) from 31 August 2026.
@@ -54,6 +55,8 @@ android {
             initWith(getByName("release"))
             applicationIdSuffix = ".preview"
             versionNameSuffix = "-preview"
+            // Shows the Seasons pass with sample seasonal themes and a pretend store (no charge), for trying it out.
+            buildConfigField("boolean", "PREVIEW", "true")
             signingConfig = signingConfigs.getByName("debug")
             matchingFallbacks += listOf("release")
         }
@@ -107,6 +110,8 @@ android {
 dependencies {
     // Google Play's in-app rating card, in the Play build only (it adds no permissions).
     "playImplementation"("com.google.android.play:review:2.0.2")
+    // The Seasons pass (a yearly subscription), in the Play build only; the GitHub build has no store.
+    "playImplementation"("com.android.billingclient:billing:8.0.0")
     implementation("androidx.core:core-ktx:1.15.0")
     implementation("androidx.activity:activity-compose:1.9.3")
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.7")

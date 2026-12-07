@@ -204,6 +204,11 @@ class QuotePrefs(context: Context) {
         get() = prefs.getInt("sound_timer", 30)
         set(value) = prefs.edit().putInt("sound_timer", value).apply()
 
+    /** Music playing with other sounds sits behind them, softer and muffled, as if from another room. */
+    var soundMuffleMusic: Boolean
+        get() = prefs.getBoolean("sound_muffle_music", true)
+        set(value) = prefs.edit().putBoolean("sound_muffle_music", value).apply()
+
     var breatheSound: String
         get() = prefs.getString("breathe_sound", "") ?: ""
         set(value) = prefs.edit().putString("breathe_sound", value).apply()
@@ -339,6 +344,45 @@ class QuotePrefs(context: Context) {
     var favoritesJson: String?
         get() = prefs.getString("favorites", null)
         set(value) = prefs.edit().putString("favorites", value).apply()
+
+    /** Leave out lines only credited by name or found doubtful (see [Attribution]). */
+    var tracedOnly: Boolean
+        get() = prefs.getBoolean("traced_only", false)
+        set(value) = prefs.edit().putBoolean("traced_only", value).apply()
+
+    /**
+     * Trying a theme on the real lock screen: the lock theme to go back to ("" = follow the app's theme), or null
+     * when no try-on is running. [lockTryOnUntil] is when it goes back by itself.
+     */
+    var lockTryOnPrevious: String?
+        get() = prefs.getString("lock_try_on_previous", null)
+        set(value) {
+            val editor = prefs.edit()
+            if (value == null) editor.remove("lock_try_on_previous") else editor.putString("lock_try_on_previous", value)
+            editor.apply()
+        }
+
+    var lockTryOnUntil: Long
+        get() = prefs.getLong("lock_try_on_until", 0L)
+        set(value) = prefs.edit().putLong("lock_try_on_until", value).apply()
+
+    /**
+     * How quotes come up word by word: "daily" (the day's first look at Today, full screen), "every" (every quote on
+     * Today, in the card) or "off". Tap skips either way.
+     */
+    var revealMode: String
+        get() = prefs.getString("reveal_mode", null) ?: if (prefs.getBoolean("daily_reveal", true)) "daily" else "off"
+        set(value) = prefs.edit().putString("reveal_mode", value).apply()
+
+    /** Play the reveal even in battery saver or with the phone's animations turned off. */
+    var revealAlways: Boolean
+        get() = prefs.getBoolean("reveal_always", false)
+        set(value) = prefs.edit().putBoolean("reveal_always", value).apply()
+
+    /** The day (epoch day) the reveal last played, so it plays once a day. */
+    var revealDay: Long
+        get() = prefs.getLong("reveal_day", -1L)
+        set(value) = prefs.edit().putLong("reveal_day", value).apply()
 
     /** Rotate only through favourites (when there are any): the lock-screen playlist. */
     var favoritesOnly: Boolean

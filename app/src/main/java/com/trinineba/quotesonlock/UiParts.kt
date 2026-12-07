@@ -305,6 +305,31 @@ internal fun themePicture(option: AppTheme): Int? = when (option) {
     AppTheme.WATER -> R.drawable.water_frame
     AppTheme.RAIN -> R.drawable.rain_frame
     AppTheme.RAIN_NIGHT -> R.drawable.rain_night_frame
+    AppTheme.NOOK -> R.drawable.nook_frame
+    AppTheme.ONE_LINE -> R.drawable.oneline_frame
+    AppTheme.CYANOTYPE -> R.drawable.cyanotype_frame
+    AppTheme.PUPPETS -> R.drawable.puppets_frame
+    AppTheme.NEON -> R.drawable.neon_frame
+    AppTheme.WOODCUT -> R.drawable.woodcut_frame
+    AppTheme.ENGRAVING -> R.drawable.engraving_frame
+    AppTheme.DECO -> R.drawable.deco_frame
+    AppTheme.MANUSCRIPT -> R.drawable.manuscript_frame
+    AppTheme.RISO -> R.drawable.riso_frame
+    AppTheme.SUNSET -> R.drawable.sunset_frame
+    AppTheme.INK_WASH -> R.drawable.inkwash_frame
+    AppTheme.FIREFLY_SHAPES -> R.drawable.fireflyshapes_frame
+    AppTheme.WIND -> R.drawable.wind_frame
+    AppTheme.GLASS -> R.drawable.glass_frame
+    AppTheme.WOODBLOCK -> R.drawable.woodblock_frame
+    AppTheme.LIGHTBOX -> R.drawable.lightbox_frame
+    AppTheme.BOOKSHOP -> R.drawable.bookshop_frame
+    AppTheme.ATTIC -> R.drawable.attic_frame
+    AppTheme.MOORS -> R.drawable.moors_frame
+    AppTheme.RABBIT_HOLE -> R.drawable.rabbithole_frame
+    AppTheme.STUDY -> R.drawable.study_frame
+    AppTheme.SECRET_GARDEN -> R.drawable.secretgarden_frame
+    AppTheme.WIZARD -> R.drawable.wizard_frame
+    AppTheme.EVEY -> R.drawable.evey_frame
     AppTheme.SNOW -> R.drawable.snow_frame
     AppTheme.CANDLE -> R.drawable.candle_frame
     AppTheme.FIREFLIES -> R.drawable.fireflies_frame

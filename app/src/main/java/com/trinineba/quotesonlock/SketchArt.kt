@@ -1,0 +1,65 @@
+package com.trinineba.quotesonlock
+
+import android.graphics.Canvas
+
+/**
+ * The themes drawn entirely in code from the design sketches (prints, lights, pages, the butterfly garden, and the literary themes).
+ * Keeps the last two scenes alive (each holds its painted-once layers), so switching between the app and the
+ * wallpaper doesn't repaint them, while older ones are let go.
+ */
+internal object SketchArt {
+    private fun make(theme: AppTheme): SketchScene? = when (theme) {
+        AppTheme.BUTTERFLY -> GardenScene()
+        AppTheme.ONE_LINE -> OneLineScene()
+        AppTheme.CYANOTYPE -> CyanotypeScene()
+        AppTheme.PUPPETS -> PuppetScene()
+        AppTheme.NEON -> NeonScene()
+        AppTheme.WOODCUT -> WoodcutScene()
+        AppTheme.ENGRAVING -> EngravingScene()
+        AppTheme.DECO -> DecoScene()
+        AppTheme.MANUSCRIPT -> ManuscriptScene()
+        AppTheme.RISO -> RisoScene()
+        AppTheme.SUNSET -> SunsetScene()
+        AppTheme.INK_WASH -> InkWashScene()
+        AppTheme.FIREFLY_SHAPES -> FireflyShapesScene()
+        AppTheme.WIND -> WindScene()
+        AppTheme.GLASS -> StainedGlassScene()
+        AppTheme.WOODBLOCK -> WoodblockScene()
+        AppTheme.LIGHTBOX -> LightboxScene()
+        AppTheme.BOOKSHOP -> BookshopScene()
+        AppTheme.ATTIC -> AtticScene()
+        AppTheme.MOORS -> MoorsScene()
+        AppTheme.RABBIT_HOLE -> RabbitHoleScene()
+        AppTheme.STUDY -> StudyScene()
+        AppTheme.SECRET_GARDEN -> SecretGardenScene()
+        AppTheme.WIZARD -> WizardLibraryScene()
+        AppTheme.EVEY -> EveyScene()
+        else -> null
+    }
+
+    private val live = LinkedHashMap<AppTheme, SketchScene>()
+    private val sk = Sk(Canvas())
+
+    private fun scene(theme: AppTheme): SketchScene? {
+        live.remove(theme)?.let { live[theme] = it; return it }
+        val s = make(theme) ?: return null
+        live[theme] = s
+        while (live.size > 2) live.remove(live.keys.first())
+        return s
+    }
+
+    /** The time of the theme's still picture. */
+    @Synchronized
+    fun stillTime(theme: AppTheme): Float = scene(theme)?.still ?: 0f
+
+    /**
+     * Draws [theme] covering a [w] x [h] canvas at [t] seconds, or its still picture when [t] is null.
+     * Returns false if the theme isn't one of these.
+     */
+    @Synchronized
+    fun draw(theme: AppTheme, canvas: Canvas, w: Float, h: Float, t: Float?): Boolean {
+        val s = scene(theme) ?: return false
+        s.render(sk, canvas, w, h, t ?: s.still)
+        return true
+    }
+}

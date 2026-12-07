@@ -122,6 +122,7 @@ class MainActivity : ComponentActivity() {
         super.onResume()
         Motion.refresh(this)
         Pause.refresh(this)
+        LockTryOn.refresh(this)
     }
 
     companion object {
@@ -185,9 +186,13 @@ class MainActivity : ComponentActivity() {
         if (savedInstanceState == null) askTool(intent)
         CalmScene.load(this)
         TimeOfDay.load(prefs)
+        NightLight.load(prefs)
         Motion.refresh(this)
         Pause.refresh(this)
+        LockTryOn.refresh(this)
         Rating.noteFirstOpen(this)
+        Seasons.load(this)
+        if (Seasons.offered) SeasonsStores.create(this).refresh(this)
         QuoteTypefaces.init(this)
         setContent {
             var theme by remember { mutableStateOf(prefs.theme) }
@@ -291,8 +296,19 @@ private fun QuotesTheme(
             onBackground = Color(0xFFF4F1EA),
         )
     } ?: colors
+    // Dim at night: after nine the picture darkens and warms and moving themes slow down (checked each minute).
+    val nightLight by NightLight.on
+    var nightNow by remember { mutableStateOf(false) }
+    LaunchedEffect(nightLight) {
+        while (nightLight) {
+            nightNow = NightLight.isNight(java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY))
+            kotlinx.coroutines.delay(60_000)
+        }
+        nightNow = false
+    }
+    val night = nightLight && nightNow
     MaterialTheme(colorScheme = shownColors, typography = shownTheme.typography(appTypography())) {
-        CompositionLocalProvider(LocalMotionSpeed provides motionSpeed, LocalCardSoftness provides cardSoftness) {
+        CompositionLocalProvider(LocalMotionSpeed provides motionSpeed * (if (night) NightLight.SLOW else 1f), LocalCardSoftness provides cardSoftness) {
             Box(Modifier.fillMaxSize()) {
                 // Off Today, the picture steps back (dimmed and softened) so whatever is on top of it reads easily.
                 val recede by Backdrop.recede
@@ -306,6 +322,10 @@ private fun QuotesTheme(
                     label = "background",
                     modifier = if (amount > 0f) Modifier.blur((8 * amount).dp, androidx.compose.ui.draw.BlurredEdgeTreatment.Rectangle) else Modifier,
                 ) { (t, a) -> ThemedBackground(t, a, auroraIntensity) }
+                val veil by androidx.compose.animation.core.animateFloatAsState(
+                    if (night && pictured) 1f else 0f, androidx.compose.animation.core.tween(2500), label = "night",
+                )
+                if (veil > 0f) Box(Modifier.fillMaxSize().background(Color(NightLight.VEIL).let { it.copy(alpha = it.alpha * veil) }))
                 // A folktale on Today brings its country's colours; the wallpaper returns with the next quote.
                 var lastFolk by remember { mutableStateOf<FolkPalette?>(null) }
                 folk?.let { lastFolk = it }
@@ -374,6 +394,7 @@ private fun QuotesScreen(
     var quoteSize by remember { mutableStateOf(prefs.size) }
     var quoteColor by remember { mutableStateOf(prefs.textColor) }
     var lockTheme by remember { mutableStateOf(prefs.lockTheme) }
+    var revealMode by remember { mutableStateOf(prefs.revealMode) }
     var hex by rememberSaveable { mutableStateOf("") }
     var categories by remember { mutableStateOf(prefs.enabledCategories) }
     var query by rememberSaveable { mutableStateOf("") }
@@ -736,6 +757,16 @@ private fun QuotesScreen(
         Backdrop.recede.value = !onToday
         Folk.shown.value = folkNow
     }
+    // The day's first look at Today: a short reveal of the quote, skipped with a tap.
+    var revealing by remember { mutableStateOf<Quote?>(null) }
+    LaunchedEffect(onToday, current) {
+        val q = current
+        if (onToday && q != null && revealing == null && DailyReveal.due(context, prefs)) {
+            DailyReveal.played(prefs)
+            revealing = q
+        }
+    }
+    revealing?.let { q -> DailyRevealOverlay(q) { revealing = null } }
 
     quotePage?.let { (q, startTab) ->
         QuotePageSheet(
@@ -1004,7 +1035,8 @@ private fun QuotesScreen(
             "breathe" -> BreatheScreen(repo) { tool = null }
             "ground" -> GroundScreen(onBack = { tool = null }, onBreathe = { tool = "breathe" })
             "reframe" -> ReframeScreen(prefs) { tool = null }
-            "sounds" -> SoundsScreen(prefs) { tool = null }
+            "sounds" -> SoundsScreen(prefs, onSleep = { tool = "sleep" }) { tool = null }
+            "sleep" -> SleepScreen(repo) { tool = "sounds" }
             "lifeline" -> LifelineScreen(prefs, repo) { tool = null; favorites = repo.favorites(); favInfo = repo.favoriteInfo(); collections = repo.collections() }
             "winddown" -> WindDownScreen(repo) { tool = null }
             else -> when {
@@ -1409,13 +1441,17 @@ private fun QuotesScreen(
                             len <= 400 -> 1
                             else -> 0
                         }
+                        // "Reveal every quote": each new quote comes up word by word; a tap shows it all at once.
+                        val everyReveal = remember(revealMode, quote.text) { revealMode == "every" && DailyReveal.everyQuote(context, prefs) }
+                        val reveal = rememberWordReveal(quote.text, quote.shownText.split(' ').size, everyReveal)
+                        val revealBase = if (textColor != Color.Unspecified) textColor else androidx.compose.material3.LocalContentColor.current
                         Text(
-                            readingText(quote),
+                            reveal.apply(readingText(quote), revealBase),
                             fontFamily = if (quote.explained) null else family,
                             fontSize = (quoteSize.sizeSp + lift).sp,
                             lineHeight = ((quoteSize.sizeSp + lift) * 1.32f).sp,
                             color = textColor,
-                            modifier = Modifier.opensQuote { quotePage = quote to null },
+                            modifier = Modifier.opensQuote { if (reveal.running) reveal.skip() else { quotePage = quote to null } },
                         )
                         // The byline, with the read-aloud button at its end.
                         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -1842,6 +1878,21 @@ private fun QuotesScreen(
                 }
             }
         }
+        item(key = "traced-only") {
+            var tracedOnly by remember { mutableStateOf(prefs.tracedOnly) }
+            SoftCard(Modifier.fillMaxWidth()) {
+                Row(Modifier.padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text("Only lines traced to a source", style = MaterialTheme.typography.titleSmall)
+                        Text(
+                            "Skip lines that are only credited by name, or whose attribution is doubtful. Each quote's Source tab says how it was checked.",
+                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    Switch(checked = tracedOnly, onCheckedChange = { tracedOnly = it; prefs.tracedOnly = it })
+                }
+            }
+        }
         QuoteGroup.entries.forEach { group ->
             // Authors A–Z (ignoring a leading "The"); the themes keep their own order.
             val inGroup = Category.entries
@@ -2002,6 +2053,25 @@ private fun QuotesScreen(
                 }
             }
         }
+        item(key = "ap-try-on") {
+            val trying by LockTryOn.trying.collectAsState()
+            SettingsCard("See it on your lock screen") {
+                if (trying != null) {
+                    LockTryOnBanner(onChanged = { lockTheme = prefs.lockTheme })
+                } else {
+                    Text(
+                        "Put ${theme.label} on your own lock screen for ${LockTryOn.MINUTES} minutes, over your own wallpaper, before you decide. Nothing changes for good unless you keep it.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    androidx.compose.material3.OutlinedButton(onClick = { LockTryOn.start(context, theme); lockTheme = prefs.lockTheme }) {
+                        Icon(painterResource(R.drawable.ic_lock), contentDescription = null, modifier = Modifier.size(18.dp))
+                        Spacer(Modifier.width(8.dp))
+                        Text("Try ${theme.label} on my lock screen")
+                    }
+                }
+            }
+        }
         if (theme.motionLabel != null || theme == AppTheme.AURORA || lockTheme == AppTheme.AURORA) item(key = "ap-this") {
             SettingsCard("This theme") {
                 theme.motionLabel?.let { label ->
@@ -2070,6 +2140,18 @@ private fun QuotesScreen(
                         )
                     }
                     Switch(checked = byTime, onCheckedChange = { TimeOfDay.set(prefs, it) }, modifier = Modifier.padding(start = 12.dp))
+                }
+                val nightLight by NightLight.on
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text("Dim at night")
+                        Text(
+                            "From 9 pm to 6 am the picture gets darker and warmer and moving themes slow down. On the live wallpaper too.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    Switch(checked = nightLight, onCheckedChange = { NightLight.set(prefs, it) }, modifier = Modifier.padding(start = 12.dp))
                 }
                 var randomTheme by remember { mutableStateOf(prefs.randomTheme) }
                 Text("Random theme")
@@ -2406,6 +2488,31 @@ private fun QuotesScreen(
             // Its own permission prompt: granting it here must not switch on the lock-screen card.
             val askNotify = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
             SettingsCard("Today's quote") {
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text("Reveal quotes word by word")
+                    Text(
+                        "The quote comes up one word at a time; tap to see it all at once.",
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        listOf("off" to "Off", "daily" to "First of the day", "every" to "Every quote").forEach { (k, label) ->
+                            FilterChip(selected = revealMode == k, onClick = { revealMode = k; prefs.revealMode = k }, label = { Text(label) })
+                        }
+                    }
+                    if (revealMode != "off") {
+                        var always by remember { mutableStateOf(prefs.revealAlways) }
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Column(Modifier.weight(1f)) {
+                                Text("Also in battery saver and with animations off", style = MaterialTheme.typography.bodyMedium)
+                                Text(
+                                    "Off: it steps aside then, to save battery and for anyone who finds motion uncomfortable.",
+                                    style = MaterialTheme.typography.bodySmall,
+                                )
+                            }
+                            Switch(checked = always, onCheckedChange = { always = it; prefs.revealAlways = it })
+                        }
+                    }
+                }
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         Text("A quote each day")
