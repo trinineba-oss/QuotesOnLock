@@ -72,7 +72,6 @@ The screenshots can be rendered from the app with the Robolectric setup used dur
 - **Test on real phones.** At least one older budget phone, one recent phone and a tablet, through the internal testing track.
 - **The app's name.** Pick one spelling and use it everywhere (launcher label, store listing, privacy policy, shared-picture credit): "Quotes on Lock" or "Quotes On Lock".
 - **The bar theme.** Written permission from your brother for his music, and confirmation that the bar's name can be used.
-- **Seasons pass.** Follow `docs/seasons-pass-setup.md` (payments profile, the `seasons_yearly` subscription, licence testers, Data safety). It stays hidden until a seasonal theme is added, so the first release can go out without it.
 
 ## Release day, in order
 

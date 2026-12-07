@@ -12,7 +12,7 @@ The version on Google Play has **no internet access at all**: Android does not g
 
 ## Purchases
 
-On Google Play, the optional Seasons pass (a yearly subscription for new seasonal themes) is bought, renewed and cancelled through Google Play. Google handles the payment under its own terms; the developer never sees your card or account details. The app only asks Google Play whether your pass is active and remembers the answer on your phone. Every other theme and feature is free, and the app never shows ads.
+There are none. Every theme and feature is free, and the app never shows ads.
 
 ## What stays on your phone
 

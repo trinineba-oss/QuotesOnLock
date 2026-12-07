@@ -135,12 +135,8 @@ fun LockTryOnBanner(onChanged: () -> Unit) {
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSecondaryContainer,
         )
-        var passOpen by remember { mutableStateOf(false) }
-        if (passOpen) SeasonsPassSheet(onDismiss = { passOpen = false }, onTryOn = { LockTryOn.start(context, it); passOpen = false })
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            // A seasonal theme can be tried by anyone; keeping it needs the pass.
-            if (Seasons.isLocked(context, theme)) Button(onClick = { passOpen = true }) { Text("Keep it with the pass") }
-            else Button(onClick = { LockTryOn.keep(context); onChanged() }) { Text("Keep it") }
+            Button(onClick = { LockTryOn.keep(context); onChanged() }) { Text("Keep it") }
             OutlinedButton(onClick = { LockTryOn.goBack(context); onChanged() }) { Text("Go back") }
         }
     }

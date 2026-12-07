@@ -191,8 +191,6 @@ class MainActivity : ComponentActivity() {
         Pause.refresh(this)
         LockTryOn.refresh(this)
         Rating.noteFirstOpen(this)
-        Seasons.load(this)
-        if (Seasons.offered) SeasonsStores.create(this).refresh(this)
         QuoteTypefaces.init(this)
         setContent {
             var theme by remember { mutableStateOf(prefs.theme) }
