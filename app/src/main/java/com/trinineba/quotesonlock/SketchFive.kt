@@ -166,7 +166,8 @@ internal class FireflyShapesScene : SketchScene() {
         val edge = ArrayList<FloatArray>()
         for (y in 0 until 585 step 2) for (x in 0 until 270 step 2) if (on(x, y)) {
             val e = !on(x - 3, y) || !on(x + 3, y) || !on(x, y - 3) || !on(x, y + 3)
-            (if (e) edge else inside).add(floatArrayOf(x * 4f, y * 4f))
+            // a little smaller and higher than in the sketch, so the shape forms above the quote card
+            (if (e) edge else inside).add(floatArrayOf(540f + (x * 4f - 540f) * 0.75f, 450f + (y * 4f - 640f) * 0.75f))
         }
         val r2 = Rnd(77)
         return Array(n) {
@@ -369,10 +370,11 @@ internal class StainedGlassScene : SketchScene() {
         if (abs(x - ax) > aw / 2 - 60f || y > bottom - 60f) return intArrayOf(150, 30, 40)
         if (hypot(x - ax, y - 640f) < 120f) return intArrayOf(240, 190, 60)
         if (hypot(x - ax, y - 640f) < 170f) return intArrayOf(230, 140, 50)
-        val hill = 1280f - 80f * sin((x - 200f) * 0.01f)
+        // the tree and the hilltop sit in the upper window, above where the quote card goes
+        val hill = 1170f - 70f * sin((x - 200f) * 0.01f)
         if (y > hill) return intArrayOf(60, 120, 70)
-        if (abs(x - ax) < 22f && y > 980f) return intArrayOf(110, 70, 40)
-        if (hypot(x - ax, y - 960f) < 150f) return intArrayOf(70, 150, 80)
+        if (abs(x - ax) < 22f && y > 900f) return intArrayOf(110, 70, 40)
+        if (hypot(x - ax, y - 890f) < 140f) return intArrayOf(70, 150, 80)
         return if (y < 900f) intArrayOf(40, 80, 160) else intArrayOf(60, 110, 180)
     }
 
@@ -441,7 +443,7 @@ internal class StainedGlassScene : SketchScene() {
         k.saved {
             k.clip(archPath); k.ss(rgba(60, 35, 20, .55f)); k.lw = 3f
             for (i in 0 until 16) { val a = i / 16f * 6.283f; k.line(ax + cos(a) * 60f, 640f + sin(a) * 60f, ax + cos(a) * 110f, 640f + sin(a) * 110f) }
-            for (i in 0 until 24) { val a = i * 2.4f; val r = 30f + (i * 37) % 110; k.beginPath(); k.ellipse(ax + cos(a) * r, 960f + sin(a) * r * 0.9f, 16f, 7f, a, 0f, 7f); k.stroke() }
+            for (i in 0 until 24) { val a = i * 2.4f; val r = 30f + (i * 37) % 110; k.beginPath(); k.ellipse(ax + cos(a) * r * 0.93f, 890f + sin(a) * r * 0.84f, 16f, 7f, a, 0f, 7f); k.stroke() }
             k.ss(hex(0x100d0b)); k.lw = 5f; k.join = Paint.Join.ROUND
             for (p in panes) { panePath(k, p); k.stroke() }
             k.lw = 12f
@@ -561,8 +563,13 @@ internal class LightboxScene : SketchScene() {
         val clouds = SPath()
         for (c in arrayOf(floatArrayOf(180f, 470f, 260f), floatArrayOf(760f, 860f, 300f), floatArrayOf(380f, 1000f, 220f))) for (i in 0 until 4) clouds.blob(c[0] + i * c[2] * 0.22f, c[1] - (i % 2) * 16f, c[2] * 0.16f, 26f)
         add(Sheet(hex(0xf7d9a6), 2f, SPath().apply { rect(-80f, -80f, SW + 160f, SH + 160f) }, moon = true, clouds = clouds))
+        // the pagoda stands on a hilltop above where the quote card goes
+        val (px, py, ps) = Triple(300f, 1060f, 0.85f)
         add(Sheet(hex(0xf0b878), 5f, ridgePath(1250f, 260f, 3, 0.8f, step = 12f)))
-        add(Sheet(hex(0xdc9152), 9f, ridgePath(1420f, 200f, 5, 1.1f, step = 12f).also { pagoda(it, 300f, 1290f, 1f) }, windows = listOf(floatArrayOf(300f, 1230f), floatArrayOf(300f, 1158f), floatArrayOf(300f, 1092f))))
+        add(Sheet(hex(0xdc9152), 9f, ridgePath(1420f, 200f, 5, 1.1f, step = 12f).also {
+            it.moveTo(px - 340f, 1460f); it.bezTo(px - 200f, 1300f, px - 130f, py, px, py); it.bezTo(px + 130f, py, px + 200f, 1300f, px + 340f, 1460f); it.close()
+            pagoda(it, px, py + 6f, ps)
+        }, windows = listOf(floatArrayOf(px, py - 60f * ps), floatArrayOf(px, py - 132f * ps), floatArrayOf(px, py - 198f * ps))))
         add(Sheet(hex(0xb85f2c), 14f, ridgePath(1640f, 150f, 8, 1.4f, step = 12f).also { p -> val r = Rnd(12); for (i in 0 until 9) { val x = 560f + i * 60f + r.f() * 20f; pineCut(p, x, 1560f + sin(x * 0.01f) * 30f, 140f + r.f() * 90f) } }))
         // houses on the near hill with lit windows
         val wins = ArrayList<FloatArray>()

@@ -68,11 +68,12 @@ internal class OneLineScene : SketchScene() {
     private val xs = FloatArray(n)
     private val ys = FloatArray(n)
     override val still = 5f
+    private val FIT = 0.85f
 
     override fun draw(k: Sk, t: Float) {
         k.fs(hex(0xf5f0e6)); k.fillRect(0f, 0f, SW, SH)
         k.fs(paper); k.fillRect(0f, 0f, SW, SH)
-        k.fs(k.rad(560f, 900f, 100f, 1300f, 0f to rgba(255, 255, 255, .35f), 1f to rgba(120, 100, 70, .12f))); k.fillRect(0f, 0f, SW, SH)
+        k.fs(k.rad(560f, 760f, 100f, 1300f, 0f to rgba(255, 255, 255, .35f), 1f to rgba(120, 100, 70, .12f))); k.fillRect(0f, 0f, SW, SH)
         // 14 s per shape: the pen draws it, it rests, then the line flows into the next shape
         val cyc = t / 14f
         val a = floor(cyc).toInt() % 3
@@ -84,8 +85,9 @@ internal class OneLineScene : SketchScene() {
         val (ax, ay) = shapes[a]
         val (bx, by) = shapes[b]
         for (i in 0 until n) {
-            xs[i] = lerp(ax[i], bx[i], m) + sin(i * 0.05f + t * 0.6f) * 2f
-            ys[i] = lerp(ay[i], by[i], m) + cos(i * 0.043f + t * 0.5f) * 2f
+            // drawn a little smaller and higher, between the clock and the quote card
+            xs[i] = 540f + (lerp(ax[i], bx[i], m) - 540f) * FIT + sin(i * 0.05f + t * 0.6f) * 2f
+            ys[i] = 440f + (lerp(ay[i], by[i], m) - 520f) * FIT + cos(i * 0.043f + t * 0.5f) * 2f
         }
         k.cap = Paint.Cap.ROUND
         // a broad nib held at an angle: thick on down-strokes, thin across
@@ -200,7 +202,7 @@ internal class CyanotypeScene : SketchScene() {
 
     private fun dandelion(k: Sk, x: Float, y: Float, s: Float, sway: Float, t: Float) {
         k.lw = 4f
-        k.beginPath(); k.moveTo(x, y + 700f); k.quadTo(x + sway * 20f, y + 350f, x, y); k.stroke()
+        k.beginPath(); k.moveTo(x, 2290f); k.quadTo(x + sway * 20f, (y + 2290f) / 2f, x, y); k.stroke()
         k.lw = 1.6f
         for (i in 0 until 70) {
             val a = i * 2.39996f
@@ -235,7 +237,7 @@ internal class CyanotypeScene : SketchScene() {
         val sw2 = sin(t * 0.38f + 1f)
         frond(k, 140f, 2280f, 1400f, -1.4f, sw, 1.0f); frond(k, 960f, 2300f, 1100f, -1.9f, sw2, 0.8f)
         ginkgo(k, 820f, 470f, 1.1f, 0.5f + sw2 * 0.03f); ginkgo(k, 260f, 640f, 0.75f, -0.6f + sw * 0.03f); ginkgo(k, 640f, 300f, 0.55f, 0.2f)
-        dandelion(k, 560f, 1050f, 1.0f, sw, t)
+        dandelion(k, 560f, 800f, 1.0f, sw, t)
         for (i in 0 until 9) {
             val x = 300f + i * 60f
             val s = sin(t * 0.7f + i) * 10f
@@ -316,7 +318,8 @@ internal class PuppetScene : SketchScene() {
         // the crane: dyed hide body with carved lace, a jointed neck, split pins
         val bob = sin(t * 0.7f) * 0.14f
         k.saved {
-            k.translate(540f, 1430f)
+            // raised above the quote card, standing on long legs in the water
+            k.translate(540f, 1000f)
             k.fs(rgba(175, 45, 32, .8f)); k.beginPath(); k.moveTo(-200f, 10f); k.bezTo(-150f, -110f, 120f, -120f, 190f, -30f); k.bezTo(170f, 60f, -60f, 110f, -200f, 10f); k.fill(); k.ss(ink); k.lw = 7f; k.stroke()
             laceRow(k, -150f, -10f, 140f, -50f, 11, 14f); laceRow(k, -120f, 30f, 120f, -5f, 9, 11f); rosette(k, 40f, -50f, 36f)
             // the wing, dyed green, raised a little in time with the head
@@ -342,10 +345,10 @@ internal class PuppetScene : SketchScene() {
                 k.fs(ink); k.beginPath(); k.moveTo(26f, -6f); k.lineTo(140f, 6f); k.lineTo(26f, 8f); k.closePath(); k.fill()
             }
             // legs as thin rods, one tucked
-            k.ss(ink); k.lw = 7f; k.beginPath(); k.moveTo(0f, 60f); k.lineTo(10f, 430f); k.lineTo(60f, 440f); k.stroke()
+            k.ss(ink); k.lw = 7f; k.beginPath(); k.moveTo(0f, 60f); k.lineTo(10f, 880f); k.lineTo(60f, 890f); k.stroke()
             k.beginPath(); k.moveTo(-30f, 60f); k.lineTo(-80f, 200f); k.lineTo(-10f, 240f); k.stroke(); pin(k, 0f, 60f)
             // control rods out of the frame
-            k.ss(rgba(30, 14, 6, .45f)); k.lw = 4f; k.beginPath(); k.moveTo(0f, 0f); k.lineTo(-60f, 1000f); k.moveTo(170f, -50f); k.lineTo(240f, 1000f); k.stroke()
+            k.ss(rgba(30, 14, 6, .45f)); k.lw = 4f; k.beginPath(); k.moveTo(0f, 0f); k.lineTo(-60f, 1400f); k.moveTo(170f, -50f); k.lineTo(240f, 1400f); k.stroke()
         }
         // lotus flowers and pads on the water, reeds, ripples
         for ((x, y, s) in listOf(Triple(230f, 1930f, 1f), Triple(820f, 1960f, 0.8f), Triple(660f, 2010f, 0.6f))) {
@@ -423,6 +426,9 @@ internal class WoodcutScene : SketchScene() {
     private val clouds = arrayOf(floatArrayOf(200f, 420f, 380f), floatArrayOf(780f, 330f, 300f), floatArrayOf(560f, 620f, 420f), floatArrayOf(130f, 760f, 260f))
     override val still = 9f
 
+    /** How far the island, the lighthouse and the sea are raised above where the sketch had them. */
+    private val RAISE = 450f
+
     /** A gouge: a narrow lens from ([x0], [y0]) to ([x1], [y1]), [w] wide at its middle. */
     private fun cut(k: Sk, x0: Float, y0: Float, x1: Float, y1: Float, w: Float) {
         val dx = x1 - x0
@@ -458,13 +464,15 @@ internal class WoodcutScene : SketchScene() {
 
     override fun draw(k: Sk, t: Float) {
         k.fs(inkCol); k.fillRect(0f, 0f, SW, SH)
-        k.draw(sky(), 0f, 0f)
+        // the sky's top part only: the horizon sits higher, so the lighthouse stands clear of the quote card
+        k.drawPart(sky(), 0f, 0f, SW, 1520f - RAISE, 0f, 0f, SW, 1520f - RAISE)
         // clouds: bands cut away cleanly, with a dark rim
         for ((cx, cy, wd) in clouds.map { Triple(it[0], it[1], it[2]) }) {
             val x = cx + sin(t * 0.03f + cx) * 40f
             k.fs(paperCol); for (q in 0 until 5) cut(k, x - wd * 0.5f + q * 12f, cy + q * 12f - 20f, x + wd * 0.5f - q * 20f, cy + q * 12f - 20f, 8f - q)
             k.fs(inkCol); for (q in 0 until 4) cut(k, x - wd * 0.4f + q * wd * 0.2f, cy + 10f, x - wd * 0.3f + q * wd * 0.2f, cy + 30f, 3f)
         }
+        k.save(); k.translate(0f, -RAISE)
         val lx = 700f
         val ly = 990f
         val a = t * 0.35f
@@ -499,9 +507,9 @@ internal class WoodcutScene : SketchScene() {
         k.fs(paperCol); for (q in 0 until 9) cut(k, 660f + q * 9f, 1022f, 664f + q * 9f, 1022f, 2f)
         // the sea: rolling crests, each a curved gouge with a dark hollow below
         k.fs(paperCol)
-        for (row in 0 until 28) {
+        for (row in 0 until 31) {
             val y = 1640f + row * 25f + row * row * 0.5f
-            val kk = row / 28f
+            val kk = row / 31f
             val sp = 70f + kk * 110f
             var x = -sp + fmod(t * (10f + kk * 24f) + row * 37f, sp)
             while (x < SW + sp) {
@@ -517,6 +525,7 @@ internal class WoodcutScene : SketchScene() {
             k.op = Op.MULTIPLY; k.fs(rgba(240, 160, 40, 0.6f + 0.3f * max(0f, bx)))
             for (i in 0 until 18) { val y = 1700f + i * 30f; val x = lx + bx * (220f + i * 44f) + sin(t * 3f + i) * 12f; cut(k, x - 50f, y, x + 50f, y, 4f) }
         }
+        k.restore()
         // the print: wood grain in the black, a ragged paper margin
         k.saved { k.op = Op.SCREEN; k.alpha = 0.6f; k.fs(grain); k.fillRect(0f, 0f, SW, SH) }
         k.ss(paperCol); k.lw = 70f; k.strokeRect(0f, 0f, SW, SH)
@@ -535,12 +544,15 @@ internal class EngravingScene : SketchScene() {
     private val bot = FloatArray(220)
     override val still = 9f
 
+    // the horizon and the ship sit high, above where the quote card goes, with open sea below
+    private val H = 1060f
+
     private fun tone(x: Float, y: Float, t: Float, sx: Float, sy: Float): Float {
         val moon = hypot(x - 700f, y - 560f)
         if (moon < 125f) return 0.02f
         val halo = max(0f, 1f - max(0f, moon - 125f) / 420f)
         var v = 0.66f - 0.4f * halo - 0.14f * (y / 1300f)
-        if (y < 1100f) {
+        if (y < H - 160f) {
             for (c in 0 until 3) {
                 val cy = CY[c]
                 val sp = SP[c]
@@ -550,23 +562,23 @@ internal class EngravingScene : SketchScene() {
                 if (d > -60f && d < 40f) v -= 0.18f * (1f - abs(d + 10f) / 50f)
             }
         }
-        if (y > 1260f) {
-            v = 0.5f + 0.35f * ((y - 1260f) / 1100f)
-            val half = 30f + (y - 1260f) * 0.25f
+        if (y > H) {
+            v = 0.5f + 0.35f * ((y - H) / 1300f)
+            val half = 30f + (y - H) * 0.22f
             if (abs(x - 700f) < half && y < 2000f) v -= 0.5f * (1f - abs(x - 700f) / half) * (0.5f + 0.5f * sin(y * 0.21f + x * 0.05f + t * 2f))
         }
         // a lighthouse far off on the right, a ship on the left
-        if (x > 930f && x < 958f && y > 1080f && y < 1262f) return 0.95f
-        if (y > 1230f && y < 1262f && x > 880f && x < 1040f) return 0.92f
-        if (y < sy && y > sy - 360f && abs(x - sx) < (sy - y) * 0.4f && x > sx - 4f) return 0.9f
-        if (y < sy - 40f && y > sy - 290f && x < sx - 8f && x > sx - (sy - y) * 0.36f - 8f) return 0.88f
-        if (y >= sy - 10f && y < sy + 44f && abs(x - sx) < 170f - (y - sy) * 1.3f) return 0.97f
+        if (x > 934f && x < 956f && y > H - 145f && y < H + 2f) return 0.95f
+        if (y > H - 26f && y < H + 2f && x > 890f && x < 1010f) return 0.92f
+        if (y < sy && y > sy - 280f && abs(x - sx) < (sy - y) * 0.4f && x > sx - 4f) return 0.9f
+        if (y < sy - 30f && y > sy - 225f && x < sx - 6f && x > sx - (sy - y) * 0.36f - 6f) return 0.88f
+        if (y >= sy - 8f && y < sy + 34f && abs(x - sx) < 132f - (y - sy) * 1.3f) return 0.97f
         return v.coerceIn(0f, 1f)
     }
 
     override fun draw(k: Sk, t: Float) {
         val sx = 330f + sin(t * 0.04f) * 40f
-        val sy = 1250f + sin(t * 0.8f) * 6f
+        val sy = H - 8f + sin(t * 0.8f) * 5f
         k.fs(hex(0xf2e9d5)); k.fillRect(0f, 0f, SW, SH)
         // plate tone: a faint film of ink left on the wiped plate
         k.fs(k.rad(540f, 1100f, 300f, 1500f, 0f to rgba(120, 90, 60, 0f), 1f to rgba(120, 90, 60, .12f))); k.fillRect(60f, 60f, SW - 120f, SH - 120f)
@@ -578,7 +590,7 @@ internal class EngravingScene : SketchScene() {
             var x = 74f
             while (x <= SW - 74f) {
                 val w = max(0f, tone(x, y, t, sx, sy) - 0.05f) * 3.2f
-                val wave = if (y > 1260f) sin(x * 0.02f + y * 0.3f + t * 0.7f) * 2f else 0f
+                val wave = if (y > H) sin(x * 0.02f + y * 0.3f + t * 0.7f) * 2f else 0f
                 top[n] = y - w + wave
                 bot[n] = y + w + wave
                 n++
@@ -611,10 +623,10 @@ internal class EngravingScene : SketchScene() {
         k.fs(rgba(33, 24, 15, .55f)); for (c in craters) k.dot(c[0], c[1], 1.2f + c[2] * 2.2f)
         // rigging, and the lighthouse's beam as a few fine lines
         k.ss(hex(0x21180f)); k.lw = 1.5f
-        k.beginPath(); k.moveTo(sx, sy - 360f); k.lineTo(sx + 170f, sy); k.moveTo(sx, sy - 360f); k.lineTo(sx - 160f, sy); k.moveTo(sx, sy - 380f); k.lineTo(sx, sy - 360f); k.stroke()
+        k.beginPath(); k.moveTo(sx, sy - 280f); k.lineTo(sx + 132f, sy); k.moveTo(sx, sy - 280f); k.lineTo(sx - 124f, sy); k.moveTo(sx, sy - 296f); k.lineTo(sx, sy - 280f); k.stroke()
         val ba = sin(t * 0.5f) * 0.4f
         k.ss(rgba(33, 24, 15, .4f))
-        for (q in -3..3) k.line(944f, 1090f, 944f - 600f * cos(ba + q * 0.01f), 1090f + 600f * sin(ba + q * 0.01f) * 0.2f)
+        for (q in -3..3) k.line(945f, H - 140f, 945f - 600f * cos(ba + q * 0.01f), H - 140f + 600f * sin(ba + q * 0.01f) * 0.2f)
         // birds
         k.lw = 2.5f
         for (i in 0 until 3) {
@@ -631,7 +643,7 @@ internal class EngravingScene : SketchScene() {
     }
 
     private companion object {
-        val CY = floatArrayOf(820f, 960f, 380f)
+        val CY = floatArrayOf(740f, 840f, 380f)
         val SP = floatArrayOf(0.004f, 0.006f, 0.005f)
         val PH = floatArrayOf(0f, 2f, 4f)
     }

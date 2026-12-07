@@ -33,6 +33,7 @@ internal object SketchArt {
         AppTheme.STUDY -> StudyScene()
         AppTheme.SECRET_GARDEN -> SecretGardenScene()
         AppTheme.WIZARD -> WizardLibraryScene()
+        AppTheme.EVEY -> EveyScene()
         else -> null
     }
 

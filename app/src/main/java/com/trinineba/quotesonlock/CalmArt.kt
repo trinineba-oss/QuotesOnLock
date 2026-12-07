@@ -162,29 +162,57 @@ internal object CalmArt {
 
     // ---- candlelight ---------------------------------------------------------------------------
 
+    /** Three pillar candles of different heights on a shelf, low in the frame, below where the quote card goes. */
+    private class Pillar(val x: Float, val top: Float, val cw: Float, val ph: Float, val drips: FloatArray)
+    private val pillars = listOf(
+        Pillar(0.33f, 0.765f, 0.15f, 0f, floatArrayOf(-0.32f, 0.06f, 0.0f, 0.12f, 0.30f, 0.05f)),
+        Pillar(0.55f, 0.725f, 0.17f, 2.1f, floatArrayOf(-0.36f, 0.05f, -0.02f, 0.13f, 0.32f, 0.07f)),
+        Pillar(0.74f, 0.80f, 0.13f, 4.0f, floatArrayOf(-0.3f, 0.04f, 0.02f, 0.06f, 0.3f, 0.1f)),
+    )
+
     private fun candle(c: Canvas, w: Float, h: Float, t: Float, d: Float) {
+        val shelf = h * 0.88f
         c.drawColor(0xFF0C0704.toInt())
-        val flicker = 0.92f + 0.05f * sin(t * 7.1f) + 0.03f * sin(t * 13.7f + 1f) + 0.02f * sin(t * 3.3f)
-        val cx = w / 2f
-        val top = h * 0.62f
-        glow(c, cx, top - h * 0.03f, w * 0.95f * flicker, 0xFF963C, 0.30f)
-        glow(c, cx, top - h * 0.03f, w * 0.35f * flicker, 0xFFBE6E, 0.35f)
-        val cw = w * 0.16f
-        fill.shader = LinearGradient(cx - cw / 2, 0f, cx + cw / 2, 0f,
-            intArrayOf(0xFFB89A74.toInt(), 0xFFF2E2C4.toInt(), 0xFFA3845F.toInt()), floatArrayOf(0f, 0.45f, 1f), Shader.TileMode.CLAMP)
-        oval.set(cx - cw / 2, top, cx + cw / 2, top + h * 0.42f)
-        c.drawRoundRect(oval, 6 * d, 6 * d, fill)
-        fill.shader = null
-        fill.color = 0x80FFDCA0.toInt()
-        oval.set(cx - cw / 2, top + 2 * d - cw * 0.12f, cx + cw / 2, top + 2 * d + cw * 0.12f)
-        c.drawOval(oval, fill)
-        stroke.color = 0xFF2A1A10.toInt()
-        stroke.strokeWidth = 2 * d
-        c.drawLine(cx, top, cx, top - h * 0.012f, stroke)
-        val fh = h * 0.085f * flicker
-        val fw = w * 0.035f
-        val sway = sin(t * 2.3f) * fw * 0.25f + sin(t * 5.7f) * fw * 0.1f
-        val fb = top - h * 0.008f
+        vertical(c, 0f, 0f, shelf, w, intArrayOf(0xFF0E0805.toInt(), 0xFF2A170C.toInt(), 0xFF4A2A14.toInt()), floatArrayOf(0f, 0.6f, 1f))
+        val fl = pillars.map { 0.92f + 0.05f * sin(t * 7.1f + it.ph) + 0.03f * sin(t * 13.7f + it.ph * 2f) + 0.02f * sin(t * 3.3f + it.ph) }
+        pillars.forEachIndexed { i, p ->
+            glow(c, w * p.x, h * (p.top - 0.03f), w * 0.6f * fl[i], 0xFF963C, 0.22f)
+            glow(c, w * p.x, h * (p.top - 0.03f), w * 0.2f * fl[i], 0xFFBE6E, 0.3f)
+        }
+        vertical(c, 0f, shelf, h, w, intArrayOf(0xFF5A3418.toInt(), 0xFF3A2010.toInt(), 0xFF120A06.toInt()), floatArrayOf(0f, 0.08f, 1f))
+        fill.color = 0x40FFC88C
+        c.drawRect(0f, shelf, w, shelf + 2 * d, fill)
+        pillars.forEachIndexed { i, p ->
+            val cx = w * p.x
+            val top = h * p.top
+            val cw = w * p.cw
+            fill.color = 0x59000000
+            oval.set(cx - cw * 0.7f, shelf - 2 * d, cx + cw * 0.7f, shelf + 10 * d)
+            c.drawOval(oval, fill)
+            fill.shader = LinearGradient(cx - cw / 2, 0f, cx + cw / 2, 0f,
+                intArrayOf(0xFFA8885F.toInt(), 0xFFF2E2C4.toInt(), 0xFF93744F.toInt()), floatArrayOf(0f, 0.45f, 1f), Shader.TileMode.CLAMP)
+            oval.set(cx - cw / 2, top, cx + cw / 2, shelf)
+            c.drawRoundRect(oval, 4 * d, 4 * d, fill)
+            fill.shader = null
+            // the melted rim, and wax running down
+            fill.color = 0xE6FFECC8.toInt()
+            oval.set(cx - cw / 2, top + 2 * d - cw * 0.1f, cx + cw / 2, top + 2 * d + cw * 0.1f)
+            c.drawOval(oval, fill)
+            for (j in 0 until 3) {
+                val dx = cx + cw * p.drips[j * 2]
+                val dl = h * p.drips[j * 2 + 1] * 0.5f
+                oval.set(dx - 3 * d, top, dx + 3 * d, top + dl)
+                c.drawRoundRect(oval, 3 * d, 3 * d, fill)
+                c.drawCircle(dx, top + dl, 3.6f * d, fill)
+            }
+            stroke.color = 0xFF2A1A10.toInt()
+            stroke.strokeWidth = 2 * d
+            c.drawLine(cx, top, cx, top - h * 0.01f, stroke)
+            flame(c, cx, top - h * 0.007f, h * 0.06f * fl[i], w * 0.028f, sin(t * 2.3f + p.ph) * w * 0.007f + sin(t * 5.7f + p.ph) * w * 0.003f)
+        }
+    }
+
+    private fun flame(c: Canvas, cx: Float, fb: Float, fh: Float, fw: Float, sway: Float) {
         listOf(1f to 0xD9FFAA3C.toInt(), 0.7f to 0xF2FFE196.toInt(), 0.4f to 0xF2FFFAE6.toInt()).forEach { (k, col) ->
             path.reset()
             path.moveTo(cx, fb)
@@ -196,7 +224,6 @@ internal object CalmArt {
         fill.color = 0x593C5AC8
         oval.set(cx - fw * 0.35f, fb - fh * 0.18f, cx + fw * 0.35f, fb + fh * 0.02f)
         c.drawOval(oval, fill)
-        vertical(c, 0f, h * 0.96f, h, w, intArrayOf(0xFF2A1810.toInt(), 0xFF120A06.toInt()), null)
     }
 
     // ---- fireflies in an enchanted forest ---------------------------------------------------------
