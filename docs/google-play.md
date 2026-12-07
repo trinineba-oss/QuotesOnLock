@@ -73,6 +73,8 @@ The screenshots can be rendered from the app with the Robolectric setup used dur
 - **The app's name.** Pick one spelling and use it everywhere (launcher label, store listing, privacy policy, shared-picture credit): "Quotes on Lock" or "Quotes On Lock".
 - **The bar theme.** Written permission from your brother for his music, and confirmation that the bar's name can be used.
 
+- **Tip jar.** Approved, built after the payments profile is set up: see `docs/tip-jar.md`.
+
 ## Release day, in order
 
 1. Closed test done: at least 12 testers for 14 days on the closed track (Play Console shows when you are eligible to apply for production).
