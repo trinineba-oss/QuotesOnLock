@@ -1,5 +1,5 @@
 """Renders the still pictures for the "A single drop" theme with the same maths as DropArt.SHADER:
-drop_still.jpg (the full screen, shown when the theme can't move) and drop_frame.jpg (the card and widget
+drop_still.webp (the full screen, shown when the theme can't move) and drop_frame.webp (the card and widget
 frame). Usage: drop_still.py <tau seconds after impact> <out dir>"""
 import sys, math, numpy as np
 from PIL import Image
@@ -74,6 +74,6 @@ def render(W, H, tau):
 if __name__ == '__main__':
     tau = float(sys.argv[1]); out = sys.argv[2]
     full = render(720, 1560, tau)
-    full.save(out + '/drop_still.jpg', quality=88)
+    full.save(out + '/drop_still.webp', quality=84, method=6)
     W, Hh = 720, 1560
-    full.crop((0, 690, W, 990)).save(out + '/drop_frame.jpg', quality=88)
+    full.crop((0, 690, W, 990)).save(out + '/drop_frame.webp', quality=84, method=6)

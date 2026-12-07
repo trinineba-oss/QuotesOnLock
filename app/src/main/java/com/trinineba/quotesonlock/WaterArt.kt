@@ -4,7 +4,7 @@ package com.trinineba.quotesonlock
  * Calm water at sunrise, drawn per pixel on the GPU (Android 13+): a camera looks down at a water
  * plane whose surface is the sum of 32 small waves; each point reflects a sunrise sky (more so
  * toward the distance) and glints where it catches the low sun. Generated together with the still
- * images water.jpg and water_frame.jpg so all three match. Every wave repeats in [LOOP_SECONDS].
+ * images water.webp and water_frame.webp so all three match. Every wave repeats in [LOOP_SECONDS].
  */
 internal object WaterArt {
     const val LOOP_SECONDS = 8.0f

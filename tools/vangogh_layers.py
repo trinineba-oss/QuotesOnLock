@@ -28,5 +28,5 @@ loop[:,:B]=al*sky[:,L:L+B]+(1-al)*sky[:,:B]
 loop=loop.astype(np.uint8)
 Image.fromarray(loop).save(sys.argv[3]+'_sky.webp',quality=80,method=6)
 # 3. still (widgets, frames): the original painting
-c.save(sys.argv[3]+'_still.jpg',quality=82)
+c.save(sys.argv[3]+'_still.webp',quality=84,method=6)
 print(W,H,loop.shape)

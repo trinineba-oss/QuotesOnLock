@@ -5,7 +5,7 @@ package com.trinineba.quotesonlock
  * ([scene], with a fogged copy in [fog]) sits behind faint falling rain; on the glass are still
  * droplets and a few drops that slide down in bursts, clearing a trail and leaving beads. Each
  * drop is a small lens showing an upside-down, wider view of the scene. A Python copy of this
- * maths renders the still pictures (rain_still.jpg, rain_frame.jpg) so they match.
+ * maths renders the still pictures (rain_still.webp, rain_frame.webp) so they match.
  */
 internal object RainArt {
     /** Points the shader at the scene and fog pictures (cover-scaled to the screen) and sets the clock. */

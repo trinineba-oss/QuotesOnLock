@@ -8,7 +8,7 @@ package com.trinineba.quotesonlock
  * moment ago, so they trail its path, and each beat sends a slow ripple down them. A ring of tiny lights twinkles along
  * its margin, a smaller one drifts far off in the deep, and sparse marine snow falls past. Sized from the shorter side,
  * so in landscape it is a small, distant light in a wide dark.
- * tools/jelly_still/jelly.frag is the same maths in WebGL, used to render jelly_still.jpg and jelly_frame.jpg.
+ * tools/jelly_still/jelly.frag is the same maths in WebGL, used to render jelly_still.webp and jelly_frame.webp.
  */
 internal object JellyArt {
     const val SHADER = """

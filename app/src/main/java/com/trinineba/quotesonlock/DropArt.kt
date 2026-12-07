@@ -6,7 +6,7 @@ package com.trinineba.quotesonlock
  * droplet that falls back, and fine rings spread out, bending the reflections of soft out-of-focus lights.
  * The water is a height field of three damped ring packets per drop (the last drop's are still fading); its
  * slope bends the mirrored backdrop and lights glints. tools/drop_still.py renders the same maths for the
- * still pictures (drop_still.jpg, drop_frame.jpg).
+ * still pictures (drop_still.webp, drop_frame.webp).
  */
 internal object DropArt {
     const val PERIOD = 5.0f
