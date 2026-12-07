@@ -567,7 +567,8 @@ internal object CalmArt {
     /*
      * The old paper page in a quiet room. A soft beam of light falls across it from a window, brightening and
      * dimming as clouds pass; specks of dust drift slowly in the beam; and every 24 seconds the top corner of the
-     * page lifts in a draught and settles again. The paper is scaled to the screen once.
+     * page lifts in a draught and settles again. The page (rag paper, two dog-eared corners and a small tear) is drawn
+     * once for the screen's size and then shown as one picture each frame.
      */
     private var bookKey = ""
     private var bookBg: Bitmap? = null
@@ -577,18 +578,16 @@ internal object CalmArt {
     private val bookShade = Paint(Paint.ANTI_ALIAS_FLAG)
     private var bookBw = 0f
 
-    private fun bookLayers(w: Float, h: Float): Boolean {
-        val k = "${w.toInt()}x${h.toInt()}"
+    private fun bookLayers(w: Float, h: Float, d: Float): Boolean {
+        val k = "${w.toInt()}x${h.toInt()}@$d"
         if (k == bookKey && bookBg != null) return true
         val ctx = appContext ?: return false
         val opts = android.graphics.BitmapFactory.Options().apply { inScaled = false }
-        val pic = android.graphics.BitmapFactory.decodeResource(ctx.resources, R.drawable.paper, opts) ?: return false
-        val scale = maxOf(h / pic.height, w / pic.width)
-        val pw = pic.width * scale
-        val ph = pic.height * scale
+        val pic = android.graphics.BitmapFactory.decodeResource(ctx.resources, R.drawable.paper_texture, opts) ?: return false
         val bg = Bitmap.createBitmap(max(1, w.toInt()), max(1, h.toInt()), Bitmap.Config.ARGB_8888)
         val cv = Canvas(bg)
-        cv.drawBitmap(pic, null, RectF((w - pw) / 2f, (h - ph) / 2f, (w + pw) / 2f, (h + ph) / 2f), bitmapPaint)
+        // The rag paper with its edge, folded corners and tear, drawn once (see BookPaper).
+        BookPaper.draw(cv, w, h, d, pic)
         // The room is a little dimmer than the beam.
         cv.drawColor(0x1C28190A)
         pic.recycle()
@@ -605,7 +604,7 @@ internal object CalmArt {
     }
 
     private fun book(c: Canvas, w: Float, h: Float, t: Float, d: Float) {
-        if (!bookLayers(w, h)) {
+        if (!bookLayers(w, h, d)) {
             c.drawColor(0xFFF1E4C6.toInt())
             return
         }

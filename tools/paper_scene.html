@@ -1,0 +1,174 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#222}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script id="fs" type="x-shader/x-fragment">
+precision highp float;
+uniform vec2 res;      // canvas size in px
+uniform float t;       // seconds
+uniform float d;       // density (px per dp)
+uniform float edge;    // strength of the aged edge, 0..1
+
+// --- noise (all of this ports to AGSL as is: vec -> float2/half3) ---
+float hash(vec2 p){ p = fract(p*vec2(123.34, 456.21)); p += dot(p, p+45.32); return fract(p.x*p.y); }
+float vnoise(vec2 p){
+  vec2 i = floor(p), f = fract(p);
+  vec2 u = f*f*(3.0-2.0*f);
+  return mix(mix(hash(i), hash(i+vec2(1,0)), u.x), mix(hash(i+vec2(0,1)), hash(i+vec2(1,1)), u.x), u.y);
+}
+float fbm(vec2 p){
+  float s = 0.0, a = 0.5;
+  for (int i = 0; i < 5; i++){ s += a*vnoise(p); p = p*2.03 + 17.1; a *= 0.5; }
+  return s;
+}
+// Fibres: noise stretched hard along one direction, sharpened into thin raised threads. The direction
+// wanders slowly across the sheet, so the threads curl and cross like real rag fibres, not hatching.
+float fibres(vec2 p, float ang, float seed){
+  ang += 2.4*(vnoise(p*0.012 + seed) - 0.5);
+  vec2 w = p + 14.0*vec2(vnoise(p*0.05 + seed*2.0), vnoise(p*0.05 + seed*5.0));
+  float c = cos(ang), s = sin(ang);
+  vec2 q = vec2(c*w.x + s*w.y, -s*w.x + c*w.y);
+  float n = vnoise(vec2(q.x*0.16, q.y*2.4) + seed);
+  float ridge = 1.0 - abs(2.0*n - 1.0);          // 1 on the thread, 0 between
+  float gate = smoothstep(0.62, 0.9, vnoise(q*vec2(0.06, 0.11) + seed*3.0)); // short threads that come and go
+  return pow(ridge, 10.0) * gate;
+}
+// The paper's surface height, in paper units (p is in dp, so the look is the same on every phone).
+float height(vec2 p){
+  float cloud = fbm(p*0.018);                    // the "formation": soft clouds of pulp a few mm across
+  float tooth = vnoise(p*0.9)*0.5 + vnoise(p*2.1)*0.25; // fine tooth of the surface
+  float f = fibres(p, 0.35, 1.0) + fibres(p, 1.9, 7.0) + fibres(p, -1.0, 13.0)*0.8;
+  return cloud*0.9 + tooth*0.22 + f*0.3;
+}
+
+// The sheet itself at a point (dp), with the window light fixed: this is what gets drawn once and kept.
+vec3 sheet(vec2 p, vec2 frag, vec2 uv){
+  float e = 0.6;
+  float h  = height(p);
+  float hx = height(p + vec2(e, 0.0));
+  float hy = height(p + vec2(0.0, e));
+  vec3 n = normalize(vec3((h - hx)*2.2, (h - hy)*2.2, e));
+  vec3 L = normalize(vec3(-0.75, -0.55, 0.55));
+  float lit = dot(n, L);
+  float cloud = fbm(p*0.018);
+  vec3 cream = vec3(0.945, 0.894, 0.776);
+  vec3 warm  = vec3(0.905, 0.835, 0.690);
+  vec3 col = mix(cream, warm, smoothstep(0.35, 0.75, cloud)*0.55);
+  col *= 0.93 + 0.11*lit;
+  col += (hash(frag) - 0.5) * 0.018;
+  vec2 cell = floor(p/38.0);
+  vec2 fp = (vec2(hash(cell), hash(cell+3.1)) + cell) * 38.0;
+  float fr = 0.5 + 0.9*hash(cell+7.7);
+  float fleck = (hash(cell+11.0) > 0.86) ? smoothstep(fr, fr*0.3, length((p - fp)*vec2(1.0, 0.55))) : 0.0;
+  col = mix(col, vec3(0.55, 0.45, 0.33), fleck*0.45);
+  vec2 pc = vec2(0.32, 0.30);
+  float pool = exp(-dot((uv - pc)*vec2(1.0, 0.6), (uv - pc)*vec2(1.0, 0.6)) * 3.2);
+  col += vec3(1.0, 0.96, 0.86) * pool * 0.036;
+  vec2 q = uv*(1.0 - uv);
+  float v = pow(q.x*q.y*16.0, 0.18);
+  return mix(col*vec3(0.80, 0.70, 0.55), col, mix(1.0, v, edge));
+}
+// The page underneath: the same paper, a little further into the book, so a touch darker.
+vec3 below(vec2 p, vec2 frag, vec2 uv){ return sheet(p + vec2(311.0, 97.0), frag, uv) * vec3(0.86, 0.83, 0.78); }
+
+// A dog-eared corner. c: distance in from the two edges that meet there (dp). s: size of the fold.
+// Returns rgb, and in .a whether the fold decided this pixel (1) or the plain page shows (0); shadow in m.
+vec4 dogEar(vec2 c, float s, vec2 pFromC0, vec2 axis, vec2 frag, vec2 uv, out float m){
+  m = 1.0;
+  float k = c.x + c.y;
+  vec2 tipC = vec2(s, s) - 0.16*s;                 // the flap's tip, worn round
+  if (k < s) {
+    // Folded away: the page beneath shows, shaded by the raised crease.
+    vec3 col = below(pFromC0, frag, uv);
+    col *= 1.0 - 0.18*exp(-(s - k)/5.0);
+    return vec4(col, 1.0);
+  }
+  bool inFlap = c.x < s && c.y < s;
+  if (inFlap && c.x > tipC.x && c.y > tipC.y && length(c - tipC) > 0.16*s) inFlap = false;
+  if (inFlap) {
+    // The back of the corner, reflected over the crease; less aged than the front, shaded towards the fold.
+    vec2 r = vec2(s - c.y, s - c.x);
+    vec2 pr = pFromC0 + (r - c) * axis;
+    vec3 col = sheet(pr + vec2(57.0, 233.0), frag, uv) * vec3(1.02, 1.015, 1.0);
+    float fromCrease = (k - s) / 1.4142;
+    col *= 0.90 + 0.10*smoothstep(0.0, 0.6*s, fromCrease);
+    col += vec3(1.0, 0.97, 0.9) * 0.06 * exp(-fromCrease/0.9);   // the crease catches the light
+    // The flap's own edges, a faint line.
+    float edgeD = min(s - c.x, s - c.y);
+    col *= 1.0 - 0.10*exp(-edgeD/0.7);
+    return vec4(col, 1.0);
+  }
+  // Just outside the flap: its soft shadow on the page.
+  float dx = max(c.x - s, 0.0), dy = max(c.y - s, 0.0);
+  float dd = (c.x < s + 6.0 && c.y < s + 6.0 && k > s) ? max(dx, dy) : 99.0;
+  m = 1.0 - 0.16*exp(-dd/2.4);
+  return vec4(0.0);
+}
+
+void main(){
+  vec2 frag = vec2(gl_FragCoord.x, res.y - gl_FragCoord.y);
+  vec2 p = frag / d;
+  vec2 uv = frag / res;
+  vec2 S = res / d;                                  // the screen in dp
+  float m1, m2;
+  // Top-left corner, folded down; bottom-right, a smaller fold. (Top-right is the corner that lifts.)
+  vec4 a = dogEar(p, 38.0, p, vec2(1.0, 1.0), frag, uv, m1);
+  if (a.a > 0.5) { gl_FragColor = vec4(a.rgb, 1.0); return; }
+  vec2 cBR = S - p;
+  vec4 b = dogEar(cBR, 28.0, p, vec2(-1.0, -1.0), frag, uv, m2);
+  if (b.a > 0.5) { gl_FragColor = vec4(b.rgb, 1.0); return; }
+
+  vec3 col = sheet(p, frag, uv) * m1 * m2;
+
+  // A small tear in from the right-hand edge, about two-thirds down: a jagged slit, the page below
+  // showing through, its torn edges paler and furred where the fibres pulled apart.
+  float u = S.x - p.x;
+  float depth = 24.0;
+  if (u < depth + 8.0) {
+    float y0 = 0.64*S.y;
+    float cv = y0 + 0.30*u + 1.3*sin(u*0.33);
+    float open = 3.4*pow(max(0.0, 1.0 - u/depth), 0.85);
+    float top = cv - open - 0.9*vnoise(vec2(u*1.4, 3.0));
+    float bot = cv + open*0.7 + 0.9*vnoise(vec2(u*1.4, 9.0));
+    if (u < depth && p.y > top && p.y < bot) {
+      vec3 under = below(p, frag, uv);
+      under *= 0.78 + 0.22*smoothstep(0.0, 2.2, p.y - top);   // the upper lip shades the gap
+      col = under;
+    } else {
+      float dTop = top - p.y, dBot = p.y - bot;
+      float rim = (u < depth) ? min(abs(dTop), abs(dBot)) : 99.0;
+      // Torn fibres: a pale, furry fringe.
+      float fur = smoothstep(1.6, 0.0, rim) * (0.55 + 0.45*vnoise(p*3.5));
+      col = mix(col, vec3(0.985, 0.96, 0.90), fur*0.75);
+      // A soft shadow under the lower lip, where it lifts a hair.
+      if (u < depth && dBot > 0.0) col *= 1.0 - 0.10*exp(-dBot/1.6)*(1.0 - u/depth);
+      // Beyond the end, the tear continues as a hairline that hasn't opened.
+      if (u >= depth - 1.0 && u < depth + 7.0) {
+        float hl = abs(p.y - cv);
+        col *= 1.0 - 0.22*smoothstep(0.7, 0.0, hl)*smoothstep(depth + 7.0, depth, u);
+      }
+    }
+  }
+  gl_FragColor = vec4(col, 1.0);
+}
+</script>
+<script>
+const P = new URLSearchParams(location.search);
+const W = +P.get('w') || 540, H = +P.get('h') || 1200, D = +P.get('d') || 1.5, T = +P.get('t') || 0, EDGE = P.has('edge') ? +P.get('edge') : 1;
+const c = document.getElementById('c'); c.width = W; c.height = H;
+const gl = c.getContext('webgl', {preserveDrawingBuffer: true});
+const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
+const pr = gl.createProgram();
+gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}'));
+gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, document.getElementById('fs').textContent));
+gl.linkProgram(pr); gl.useProgram(pr);
+const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+const a = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+gl.uniform2f(gl.getUniformLocation(pr, 'res'), W, H);
+gl.uniform1f(gl.getUniformLocation(pr, 'd'), D);
+gl.uniform1f(gl.getUniformLocation(pr, 'edge'), EDGE);
+window.frame = (t) => { gl.uniform1f(gl.getUniformLocation(pr, 't'), t); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.finish(); };
+frame(T); window.ready = true;
+</script></body></html>

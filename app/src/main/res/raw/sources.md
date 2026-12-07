@@ -353,7 +353,7 @@ Legge's Tao Teh King marks words he supplied with parentheses; the app drops tho
 
 ### Artwork
 
-The Starry Night theme uses Vincent van Gogh's *The Starry Night* (1889), public domain, from the Google Art Project scan on Wikimedia Commons. The Van Gogh's clouds theme uses his *Wheat Field with Cypresses* (1889), The Metropolitan Museum of Art (1993.132), from the Met's Open Access image (public domain); the sky was separated from the hills and cypresses for the app, and a seamless loop made from van Gogh's own sky drifts behind them. The northern-lights frame and the old-paper texture are generated for this app.
+The Starry Night theme uses Vincent van Gogh's *The Starry Night* (1889), public domain, from the Google Art Project scan on Wikimedia Commons. The Van Gogh's clouds theme uses his *Wheat Field with Cypresses* (1889), The Metropolitan Museum of Art (1993.132), from the Met's Open Access image (public domain); the sky was separated from the hills and cypresses for the app, and a seamless loop made from van Gogh's own sky drifts behind them. The northern-lights frame is generated for this app. The Old book's rag paper is drawn for the app by a shader written for it (tools/paper_scene.html: the texture with `?edge=0` and its main reduced to the bare sheet gives paper_texture.webp; the full page at 720×1280 gives paper.webp); in the app the folded corners and the tear are drawn at the screen's edges by BookPaper.kt.
 
 ### Calm: guided sessions and practices
 
