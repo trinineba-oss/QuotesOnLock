@@ -50,7 +50,7 @@ enum class Soundscape(
     /** How loud the recording is (integrated loudness in LUFS, measured with ffmpeg's ebur128), so all can play equally loud. */
     val loudness: Float = SoundLevels.TARGET_LUFS,
 ) {
-    RAIN("rain", "Rain on the window", R.raw.snd_rain, R.drawable.rain_night_frame, AppTheme.RAIN_NIGHT, note = "on a roof window in Kraków", loudness = -24.6f),
+    RAIN("rain", "Rain on the window", R.raw.snd_rain, R.drawable.rain_night_frame, AppTheme.RAIN_NIGHT, note = "drops on the glass on a rainy night", loudness = -23.8f),
     TENT("tent", "Rain on a tent", R.raw.snd_tent, R.drawable.rain_frame, AppTheme.RAIN, note = "a campground in California", loudness = -25.1f),
     LEAVES("leaves", "Rain on leaves", R.raw.snd_leaves, R.drawable.paint_autumnriver_frame, AppTheme.P_AUTUMN, note = "a valley of fallen leaves, Lithuania", loudness = -26.4f),
     STORM("storm", "Distant storm", R.raw.snd_storm, R.drawable.space_frame, AppTheme.RAIN_NIGHT, note = "summer thunder on the Rhine", loudness = -25.3f),
