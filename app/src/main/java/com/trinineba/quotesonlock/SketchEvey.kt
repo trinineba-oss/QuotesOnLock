@@ -149,7 +149,7 @@ internal class EveyScene : SketchScene() {
     }
     private val earNearP = path { moveTo(356f, 1915f); bezTo(305f, 1912f, 280f, 1975f, 286f, 2045f); bezTo(290f, 2092f, 318f, 2108f, 340f, 2092f); bezTo(362f, 2075f, 350f, 2030f, 356f, 1995f); bezTo(360f, 1970f, 372f, 1950f, 372f, 1935f); close() }
     private val earFarP = path { moveTo(448f, 1922f); bezTo(498f, 1925f, 516f, 1985f, 508f, 2045f); bezTo(504f, 2088f, 478f, 2098f, 460f, 2080f); bezTo(448f, 2060f, 456f, 2020f, 452f, 1990f); bezTo(450f, 1965f, 440f, 1945f, 436f, 1935f); close() }
-    private val neckP = path { moveTo(352f, 1990f); bezTo(345f, 2060f, 372f, 2115f, 425f, 2135f); bezTo(470f, 2140f, 505f, 2120f, 515f, 2085f); bezTo(515f, 2040f, 490f, 2000f, 462f, 1985f); close() }
+    private val neckP = path { moveTo(362f, 2000f); bezTo(352f, 2050f, 368f, 2100f, 420f, 2112f); bezTo(468f, 2116f, 500f, 2096f, 506f, 2060f); bezTo(508f, 2025f, 492f, 1998f, 470f, 1985f); close() }
     private val noseP = path { moveTo(372f, 2040f); bezTo(372f, 2022f, 418f, 2020f, 420f, 2040f); bezTo(420f, 2058f, 404f, 2064f, 396f, 2064f); bezTo(386f, 2064f, 372f, 2058f, 372f, 2040f); close() }
 
     private fun tailL() = part("tail", 640f, 1970f, 260f, 130f) { k ->
@@ -287,7 +287,7 @@ internal class EveyScene : SketchScene() {
             k.saved { k.translate(wig * sinf(t * 14f + PIF) * 7f, -wig * max(0f, sinf(t * 14f + PIF)) * 4f); put(k, pawL("paw2", 452f, 2074f, .05f)) }
             // the head: resting on her paws, lifting now and then
             k.saved {
-                k.translate(6f * lift, -120f * lift)
+                k.translate(4f * lift, -62f * lift)
                 k.translate(405f, 1985f); k.rotate(.1f - .16f * lift + jig * 2f); k.translate(-405f, -1985f)
                 if (lift > .02f) k.saved { k.alpha = min1(lift * 3f); put(k, neckL()); k.alpha = 1f }
                 k.saved { k.translate(450f, 1928f); k.rotate(-earFlick); k.translate(-450f, -1928f); put(k, earL("earFar", earFarP, 426f, 95f, false)) }
