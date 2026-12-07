@@ -70,3 +70,14 @@ The screenshots can be rendered from the app with the Robolectric setup used dur
 - **Modern authors.** Short excerpts from authors still in copyright (Camus, Murakami, Morrison and others) are the main legal risk on a public store. Options: ship them switched off by default, leave them out of the Play build, or keep them as brief credited quotation.
 - **Crisis lines.** Done: "Talk to someone" (text first) covers the US, Canada, the UK, Ireland, Australia and New Zealand, and findahelpline.com elsewhere. Recheck the numbers before each release (SOURCES.md lists them).
 - **Test on real phones.** At least one older budget phone, one recent phone and a tablet, through the internal testing track.
+- **The app's name.** Pick one spelling and use it everywhere (launcher label, store listing, privacy policy, shared-picture credit): "Quotes on Lock" or "Quotes On Lock".
+- **The bar theme.** Written permission from your brother for his music, and confirmation that the bar's name can be used.
+- **Seasons pass.** Follow `docs/seasons-pass-setup.md` (payments profile, the `seasons_yearly` subscription, licence testers, Data safety). It stays hidden until a seasonal theme is added, so the first release can go out without it.
+
+## Release day, in order
+
+1. Closed test done: at least 12 testers for 14 days on the closed track (Play Console shows when you are eligible to apply for production).
+2. Apply for production access in Play Console and answer its questions about the test.
+3. Build the public bundle with the testers' welcome switched off: `./gradlew bundlePlayFullRelease -Pproduction` (CI: add `-Pproduction` to the bundle step for this one build). Everything else in the bundle is the same as the closed test.
+4. Upload it to **Production**, roll out to a small percentage first (for example 20%), watch Android vitals for a few days, then go to 100%.
+5. After release, keep the closed-test track for trying new builds before they reach everyone.

@@ -79,8 +79,8 @@ android {
             dimension = "store"
             buildConfigField("boolean", "UPDATES", "false")
             // The closed test on Google Play: the welcome thanks testers and links to their group.
-            // Set to "false" before the release to everyone.
-            buildConfigField("boolean", "TESTING", "true")
+            // For the release to everyone, build with -Pproduction (./gradlew bundlePlayFullRelease -Pproduction).
+            buildConfigField("boolean", "TESTING", if (project.hasProperty("production")) "false" else "true")
             // The Play upload key when CI has it; otherwise the debug key, so the bundle still builds for checking.
             signingConfig = signingConfigs.findByName("upload") ?: signingConfigs.getByName("debug")
         }
