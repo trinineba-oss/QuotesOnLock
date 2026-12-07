@@ -56,6 +56,7 @@ object QuoteShare {
             AppTheme.STARRY -> cover(canvas, w, h, BitmapFactory.decodeResource(context.resources, R.drawable.starry_night))
             AppTheme.VITRUVIAN -> cover(canvas, w, h, BitmapFactory.decodeResource(context.resources, R.drawable.vitruvian))
             AppTheme.AURORA -> QuoteArt.drawAurora(canvas, w, h, 1.2f, false, prefs.auroraIntensity, density)
+            AppTheme.PINKFLIES -> ButterflyArt.draw(canvas, w, h, 3f, density)
             AppTheme.BUTTERFLY, AppTheme.ONE_LINE, AppTheme.CYANOTYPE, AppTheme.PUPPETS, AppTheme.NEON, AppTheme.WOODCUT, AppTheme.ENGRAVING, AppTheme.DECO, AppTheme.MANUSCRIPT, AppTheme.RISO, AppTheme.SUNSET, AppTheme.INK_WASH, AppTheme.FIREFLY_SHAPES, AppTheme.WIND, AppTheme.GLASS, AppTheme.WOODBLOCK, AppTheme.LIGHTBOX,
             AppTheme.BOOKSHOP, AppTheme.ATTIC, AppTheme.MOORS, AppTheme.RABBIT_HOLE, AppTheme.STUDY, AppTheme.SECRET_GARDEN, AppTheme.WIZARD, AppTheme.EVEY -> SketchArt.draw(theme, canvas, w, h, null)
             AppTheme.NOOK -> NookArt.draw(canvas, w, h, 4f, density)

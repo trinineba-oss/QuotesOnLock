@@ -91,6 +91,10 @@ enum class AppTheme(
         "butterfly", "Butterfly garden", "Butterflies drifting through the garden", R.drawable.notif_frame_butterfly, 0xFFFFF1F7.toInt(),
         0xFF4A1C33.toInt(), 0xFFC2185B.toInt(),
     ),
+    PINKFLIES(
+        "pinkflies", "Monarchs & glasswings", "Flying butterflies", R.drawable.notif_frame_butterfly, 0xFFFFF1F7.toInt(),
+        0xFF4A1C33.toInt(), 0xFFC2185B.toInt(),
+    ),
     SPACE(
         "space", "Deep space", "Drifting stars", R.drawable.notif_frame_space, 0xFF0A0B22.toInt(),
         0xFFFFFFFF.toInt(), 0xFFC8B8FF.toInt(),
@@ -360,7 +364,7 @@ enum class AppTheme(
     val isCalm: Boolean get() = isPainted || LivingPaintArt.res(this) != null || this == SNOW || this == CANDLE || this == FIREFLIES || this == LAVENDER || this == CLOUDS || this == WAVES || this == BAMBOO || this == ZEN
 
     /** Light themes use dark text. */
-    val isLight: Boolean get() = this == VITRUVIAN || this == BLOSSOM || this == BOOK || this == BUTTERFLY || this == CLOUDS || this == BAMBOO ||
+    val isLight: Boolean get() = this == VITRUVIAN || this == BLOSSOM || this == BOOK || this == BUTTERFLY || this == PINKFLIES || this == CLOUDS || this == BAMBOO ||
         this == ONE_LINE || this == ENGRAVING || this == MANUSCRIPT || this == RISO || this == INK_WASH || this == WIND || this == WOODBLOCK ||
         this == SECRET_GARDEN
 
@@ -606,7 +610,7 @@ fun AppTheme.colorScheme(cardOpacity: Float): ColorScheme? = when (this) {
     AppTheme.DROP -> calmScheme(true, 0xFFF2B66B, 0xFF0A1A24, 0xFFF0F2F0, 0xFFC9D3D6, cardOpacity)
     AppTheme.JELLY -> calmScheme(true, 0xFF8FD6FF, 0xFF030A14, 0xFFEEF4FA, 0xFFBFCCDA, cardOpacity)
     AppTheme.ZEN -> calmScheme(true, 0xFFF0B98C, 0xFF2A1E14, 0xFFF3EEE4, 0xFFD8C9B2, cardOpacity)
-    AppTheme.BUTTERFLY -> lightColorScheme(
+    AppTheme.BUTTERFLY, AppTheme.PINKFLIES -> lightColorScheme(
         primary = Color(0xFFC2185B),
         onPrimary = Color.White,
         primaryContainer = Color(0xFFF8BBD9),
@@ -660,7 +664,7 @@ fun AppTheme.typography(base: Typography): Typography = when (this) {
         all = { it.copy(shadow = Shadow(Color(0xE6000000), Offset(0f, 2f), 8f)) },
     )
     AppTheme.BOOK -> base.map(headings = { it }, all = { it.copy(fontFamily = BookSerif) })
-    AppTheme.BUTTERFLY, AppTheme.CLOUDS, AppTheme.BAMBOO, AppTheme.ZEN, AppTheme.BLOSSOM, AppTheme.VITRUVIAN,
+    AppTheme.BUTTERFLY, AppTheme.PINKFLIES, AppTheme.CLOUDS, AppTheme.BAMBOO, AppTheme.ZEN, AppTheme.BLOSSOM, AppTheme.VITRUVIAN,
     AppTheme.ONE_LINE, AppTheme.ENGRAVING, AppTheme.MANUSCRIPT, AppTheme.RISO, AppTheme.INK_WASH, AppTheme.WIND, AppTheme.WOODBLOCK, AppTheme.SECRET_GARDEN -> base.map(headings = { it.copy(fontFamily = BookSerif) }, all = { it })
 }
 
@@ -692,6 +696,7 @@ fun ThemedBackground(theme: AppTheme, animate: Boolean, auroraIntensity: Float =
         AppTheme.VITRUVIAN -> VitruvianBackground(animate)
         AppTheme.AURORA -> AuroraBackground(animate, auroraIntensity)
         AppTheme.BOOK -> CalmBackground(theme, animate)
+        AppTheme.PINKFLIES -> ButterflyBackground(animate)
         AppTheme.BUTTERFLY, AppTheme.ONE_LINE, AppTheme.CYANOTYPE, AppTheme.PUPPETS, AppTheme.NEON, AppTheme.WOODCUT, AppTheme.ENGRAVING, AppTheme.DECO, AppTheme.MANUSCRIPT, AppTheme.RISO, AppTheme.SUNSET, AppTheme.INK_WASH, AppTheme.FIREFLY_SHAPES, AppTheme.WIND, AppTheme.GLASS, AppTheme.WOODBLOCK, AppTheme.LIGHTBOX,
         AppTheme.BOOKSHOP, AppTheme.ATTIC, AppTheme.MOORS, AppTheme.RABBIT_HOLE, AppTheme.STUDY, AppTheme.SECRET_GARDEN, AppTheme.WIZARD, AppTheme.EVEY -> SketchBackground(theme, animate)
         AppTheme.SPACE -> SpaceBackground(animate)
@@ -877,6 +882,17 @@ private fun NookBackground(animate: Boolean) {
     Canvas(Modifier.fillMaxSize()) {
         val t = time.value
         drawIntoCanvas { NookArt.draw(it.nativeCanvas, size.width, size.height, t, density) }
+    }
+}
+
+/** Monarchs, glasswings and the pink storybook butterflies (see ButterflyArt). */
+@Composable
+private fun ButterflyBackground(animate: Boolean) {
+    // A loop of 2π·1000 ms makes the value plain seconds.
+    val time: State<Float> = if (animate) rememberLoopAngle(2000f * PI.toFloat()) else remember { mutableFloatStateOf(3f) }
+    Canvas(Modifier.fillMaxSize()) {
+        val t = time.value
+        drawIntoCanvas { ButterflyArt.draw(it.nativeCanvas, size.width, size.height, t, density) }
     }
 }
 
