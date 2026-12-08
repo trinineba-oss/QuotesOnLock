@@ -97,6 +97,7 @@ object QuoteVoice {
         rateFactor = 1f
         duck = true
         val parts = segments(quote)
+        bundledChoice()?.let { voice -> sayBundled(quote.text, parts, voice); return }
         val engine = tts
         if (engine == null || !ready) {
             pending = quote.text to parts
@@ -127,6 +128,7 @@ object QuoteVoice {
                 return
             }
         }
+        bundledChoice()?.let { voice -> sayBundled(key, parts, voice); return }
         val engine = tts
         if (engine == null || !ready) {
             pending = key to parts
@@ -142,8 +144,62 @@ object QuoteVoice {
         generation++
         clearTimings()
         tts?.stop()
+        if (::app.isInitialized) BundledVoices.get(app)?.stop()
         releasePlayer()
         done()
+    }
+
+    // ---- a voice that ships with the app (the test build's Kokoro), used in place of the phone's when there is one
+
+    /** Settings value that picks a bundled voice ("kokoro:af_heart"); "" means the default, which is the bundled one. */
+    const val BUNDLED = "kokoro:"
+
+    /** The bundled voice to read with, or null for the phone's voice. */
+    private fun bundledChoice(): String? {
+        val b = BundledVoices.get(app) ?: return null
+        val wanted = QuotePrefs(app).voiceName
+        return when {
+            wanted.isEmpty() -> b.voices.first().first
+            wanted.startsWith(BUNDLED) -> wanted.removePrefix(BUNDLED).takeIf { id -> b.voices.any { it.first == id } } ?: b.voices.first().first
+            else -> null
+        }
+    }
+
+    private fun sayBundled(key: String, parts: List<Segment>, voice: String) {
+        val bundled = BundledVoices.get(app) ?: return
+        tts?.stop()
+        releasePlayer()
+        pending = null
+        if (duck) requestFocus()
+        val gen = ++generation
+        clearTimings()
+        segments = parts
+        mutable.value = key
+        readingRange.value = null
+        if (parts.isEmpty()) { done(); return }
+        // Kokoro's own pace is brisk for quotes; the speed setting (0.85 by default) moves it from a calmer one.
+        val speed = (QuotePrefs(app).voiceRate / 0.85f * 0.92f * rateFactor).coerceIn(0.5f, 1.6f)
+        bundled.speak(
+            parts.map { SpokenText.forVoice(it.text) }, parts.map { it.pauseAfterMs }, speed, voice,
+            onStart = { i ->
+                main.post {
+                    if (gen == generation) readingRange.value = parts.getOrNull(i)?.map?.takeIf { it.isNotEmpty() }?.let { it.first()..it.last() }
+                }
+            },
+            onEnd = { ok ->
+                main.post {
+                    if (gen != generation) return@post
+                    if (ok) done() else {
+                        // The bundled voice failed: read it with the phone's voice instead.
+                        val engine = tts
+                        if (engine != null && ready) say(engine, key, parts) else {
+                            pending = key to parts
+                            if (engine == null) tts = TextToSpeech(app) { status -> onReady(status) }
+                        }
+                    }
+                }
+            },
+        )
     }
 
     // ---- the natural voice: lines recorded for the app (res/raw/voice_index.txt), played in place of the phone's voice

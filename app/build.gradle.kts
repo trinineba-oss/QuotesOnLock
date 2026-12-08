@@ -56,6 +56,8 @@ android {
             versionNameSuffix = "-preview"
             signingConfig = signingConfigs.getByName("debug")
             matchingFallbacks += listOf("release")
+            // Its Kokoro voice runs on 64-bit ARM phones only (nearly all current ones), which keeps the native code small.
+            ndk { abiFilters += "arm64-v8a" }
         }
     }
 
@@ -107,6 +109,8 @@ android {
 dependencies {
     // Google Play's in-app rating card, in the Play build only (it adds no permissions).
     "playImplementation"("com.google.android.play:review:2.0.2")
+    // The test build's own voice (Kokoro, through sherpa-onnx, Apache 2.0). tools/kokoro/fetch.sh downloads it.
+    "previewImplementation"(files("libs/sherpa-onnx-static-link-onnxruntime-2.0.3.aar"))
     implementation("androidx.core:core-ktx:1.15.0")
     implementation("androidx.activity:activity-compose:1.9.3")
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.7")

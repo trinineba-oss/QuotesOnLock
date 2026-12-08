@@ -1,0 +1,152 @@
+# Names and old forms the dictionaries lack or get wrong, in ARPAbet (CMUdict's notation; 1 = main stress).
+# Converted to Kokoro's British or American sounds by extra_lexicon.py.
+kahlil K AA0 L IY1 L
+gibran JH IH0 B R AA1 N
+rabindranath R AH0 B IH1 N D R AH0 N AA2 T
+tagore T AH0 G AO1 R
+aurelius AO0 R IY1 L IY0 AH0 S
+rumi R UW1 M IY0
+schopenhauer SH OW1 P AH0 N HH AW2 ER0
+montaigne M AA0 N T EY1 N
+søren S ER1 AH0 N
+soren S ER1 AH0 N
+kierkegaard K IH1 R K AH0 G AA2 R D
+tzu D Z UW1
+theragatha T EH2 R AH0 G AA1 T AH0
+therigatha T EH2 R IH0 G AA1 T AH0
+josé HH OW0 Z EY1
+garcía G AA0 R S IY1 AH0
+dhammapada D AH2 M AH0 P AH1 D AH0
+müller M UH1 L ER0
+rilke R IH1 L K AH0
+leopardi L EY2 OW0 P AA1 R D IY0
+unamuno UW2 N AH0 M UW1 N OW0
+turgenev T UH0 R G EY1 N Y EH0 F
+pessoa P EH0 S OW1 AH0
+italo IY1 T AH0 L OW0
+kabir K AH0 B IH1 R
+haruki HH AH0 R UW1 K IY0
+nikos N IY1 K OW0 S
+kazantzakis K AA2 Z AH0 N D Z AA1 K IY0 S
+qur'an K ER0 AA1 N
+quran K ER0 AA1 N
+baudelaire B OW2 D AH0 L EH1 R
+brontë B R AA1 N T IY0
+musashi M UW0 S AA1 SH IY0
+frédéric F R EH1 D ER0 IH0 K
+amiel AE0 M Y EH1 L
+hazlitt HH AE1 Z L IH0 T
+zhuangzi JH W AA1 NG D Z AH0
+alighieri AE2 L IH0 G Y EH1 R IY0
+traherne T R AH0 HH ER1 N
+lermontov L EH1 R M AH0 N T AO0 F
+thich T IH1 K
+nhat N Y AH1 T
+hanh HH AA1 N
+hölderlin HH ER1 L D ER0 L IH0 N
+hamsun HH AA1 M S UH0 N
+saadi S AA0 D IY1
+sa'di S AA0 D IY1
+beauvoir B OW0 V W AA1 R
+anaïs AE2 N AH0 IY1 S
+nin N IY1 N
+lorca L AO1 R K AH0
+yalom Y AA1 L AH0 M
+khayyam K AY0 AA1 M
+cioran CH AO0 R AA1 N
+cavafy K AH0 V AA1 F IY0
+bergson B EH1 R G S AH0 N
+wittgenstein V IH1 T G AH0 N SH T AY2 N
+czesław CH EH1 S W AA0 F
+miłosz M IY1 W AO0 SH
+baltasar B AE2 L T AH0 S AA1 R
+gracián G R AE2 S IY0 AA1 N
+novalis N OW0 V AA1 L IH0 S
+saramago S AE2 R AH0 M AA1 G OW0
+kenkō K EH1 NG K OW0
+silesius S IH0 L IY1 Z IY0 AH0 S
+wisława V IH0 S W AA1 V AH0
+szymborska SH IH0 M B AO1 R S K AH0
+sutta S UH1 T AH0
+nipata N IH0 P AA1 T AH0
+fausböll F AW1 S B ER0 L
+márquez M AA1 R K EH0 Z
+bachelard B AE2 SH AH0 L AA1 R
+celan T S EH0 L AA1 N
+bysshe B IH1 SH
+büchner B UH1 K N ER0
+bhagavad B AH1 G AH0 V AH0 D
+gita G IY1 T AH0
+lafcadio L AE0 F K AA1 D IY0 OW0
+tsvetaeva T S V IH0 T AA1 Y IH0 V AH0
+solnit S AA1 L N IH0 T
+rochefoucauld R AO2 SH F UW0 K OW1
+upanishads UW0 P AE1 N IH0 SH AE2 D Z
+tranströmer T R AA1 N S T R ER0 M ER0
+naipaul N AY1 P AO0 L
+ávila AE1 V IH0 L AH0
+rozanov R AH0 Z AA1 N AH0 F
+lispector L IH0 S P EH1 K T ER0
+exupéry EH2 G Z UW0 P EH1 R IY0
+hammarskjöld HH AE1 M ER0 SH ER2 L D
+bécquer B EH1 K ER0
+shestov SH EH1 S T AO0 F
+gaiman G EY1 M AH0 N
+akhmatova AA0 K M AA1 T AH0 V AH0
+bulgakov B UH0 L G AA1 K AO0 F
+krishnamurti K R IH2 SH N AH0 M UH1 R T IY0
+strindberg S T R IH1 N D B ER0 G
+verlaine V EH0 R L EH1 N
+chamfort SH AA1 M F AO0 R
+héloïse EH2 L OW0 IY1 Z
+heloise EH2 L OW0 IY1 Z
+bruyère B R W IY0 EH1 R
+tillich T IH1 L IH0 K
+tyutchev T Y UW1 CH EH0 F
+chü JH UW1
+gasset G AA0 S EH1 T
+maeterlinck M EY1 T ER0 L IH0 NG K
+chinua CH IH1 N W AA0
+gogol G OW1 G AO0 L
+svevo Z V EY1 V OW0
+chōmei CH OW1 M EY0
+honoré AA2 N AH0 R EY1
+berdyaev B EH0 R D Y AA1 Y EH0 F
+teilhard T EY1 Y AA0 R
+chardin SH AA0 R D AE1 N
+okri AA1 K R IY0
+osip OW1 S IH0 P
+mandelstam M AE1 N D AH0 L S T AH0 M
+kempis K EH1 M P IH0 S
+rimbaud R AE1 M B OW0
+eugène ER0 ZH EH1 N
+ionesco IY2 AH0 N EH1 S K OW0
+martí M AA0 R T IY1
+laertius L EY0 ER1 SH IY0 AH0 S
+ryōkan R Y OW1 K AA0 N
+ikkyū IH1 K Y UW0
+kawabata K AE2 W AH0 B AA1 T AH0
+yasunari Y AE2 S UW0 N AA1 R IY0
+bashō B AA1 SH OW0
+mishima M IH0 SH IY1 M AH0
+molière M AA1 L Y EH0 R
+sōseki S OW1 S EH0 K IY0
+natsume N AA1 T S UW0 M EY0
+kokinshū K OW2 K IH0 N SH UW1
+citium S IH1 SH IY0 AH0 M
+cleanthes K L IY0 AE1 N TH IY0 Z
+gogh G AA1 F
+goethe G ER1 T AH0
+abelard AE1 B AH0 L AA2 R D
+abelard's AE1 B AH0 L AA2 R D Z
+gitanjali G IY2 T AA1 N JH AH0 L IY0
+tis T IH1 Z
+'tis T IH1 Z
+tho DH OW1
+thro TH R UW1
+o'er OW1 ER0
+e'er EH1 R
+ne'er N EH1 R
+heav'n HH EH1 V AH0 N
+ev'ry EH1 V R IY0
+th' DH

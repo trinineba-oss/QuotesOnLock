@@ -14,3 +14,10 @@
 *.keystore
 !app/debug.keystore
 .kotlin/
+# Kokoro voice for the test build: downloaded by tools/kokoro/fetch.sh, too big for git.
+/app/libs/*.aar
+/app/src/preview/assets/kokoro/model.int8.onnx
+/app/src/preview/assets/kokoro/voices.bin
+/app/src/preview/assets/kokoro/tokens.txt
+/app/src/preview/assets/kokoro/lexicon-*.txt
+/app/src/preview/assets/kokoro/LICENSE

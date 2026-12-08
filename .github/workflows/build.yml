@@ -28,7 +28,9 @@ jobs:
           path: app/build/outputs/apk/githubFull/release/app-github-full-release.apk
       # A test APK that installs beside the Play version ("Quotes test", its own app ID and data).
       - name: Build test APK (beside the Play version)
-        run: ./gradlew assemblePlayFullPreview
+        run: |
+          tools/kokoro/fetch.sh
+          ./gradlew assemblePlayFullPreview
       - uses: actions/upload-artifact@v4
         with:
           name: quotes-on-lock-test-apk

@@ -55,9 +55,18 @@ fun ReadAloudSettings(prefs: QuotePrefs, onLockScreenChanged: () -> Unit) {
     var voices by remember { mutableStateOf(emptyList<Voice>()) }
     var menu by remember { mutableStateOf(false) }
     val speaking by QuoteVoice.speaking.collectAsState()
-    LaunchedEffect(Unit) { QuoteVoice.warmUp(context) { voices = QuoteVoice.voices() } }
+    val bundled = remember { BundledVoices.get(context) }
+    LaunchedEffect(Unit) {
+        bundled?.warmUp()
+        QuoteVoice.warmUp(context) { voices = QuoteVoice.voices() }
+    }
 
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        if (bundled != null) Text(
+            "This test build has its own voice, Kokoro, which runs on your phone with nothing sent anywhere. " +
+                "It reads quotes by default; the first reading takes a few seconds while it loads. Rare words may sound odd.",
+            style = MaterialTheme.typography.bodySmall,
+        )
         Text(
             "Tap the speaker beside a quote to hear it, using your phone's own voices. The words light up as they are read. " +
                 "For the most natural sound, pick a voice marked natural; voices marked online sound best but need the internet. " +
@@ -79,18 +88,31 @@ fun ReadAloudSettings(prefs: QuotePrefs, onLockScreenChanged: () -> Unit) {
             Text("Voice", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.width(78.dp))
             Box(Modifier.weight(1f)) {
                 val current = voices.firstOrNull { it.name == voiceName }
-                TextButton(onClick = { menu = true }, enabled = voices.isNotEmpty()) {
+                val ownName = bundled?.let { b ->
+                    val id = if (voiceName.isEmpty()) b.voices.first().first else voiceName.removePrefix(QuoteVoice.BUNDLED)
+                    b.voices.firstOrNull { it.first == id && (voiceName.isEmpty() || voiceName.startsWith(QuoteVoice.BUNDLED)) }?.second
+                }
+                TextButton(onClick = { menu = true }, enabled = voices.isNotEmpty() || bundled != null) {
                     Text(
                         when {
-                            voices.isEmpty() -> "Best available"
+                            ownName != null -> "Kokoro · $ownName"
                             current != null -> voiceLabel(current, voices)
+                            bundled != null -> "Phone's best voice"
                             else -> "Best available"
                         } + " ▾",
                     )
                 }
                 DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                    DropdownMenuItem(text = { Text("Best available (automatic)") }, onClick = {
-                        voiceName = ""; prefs.voiceName = ""; menu = false
+                    bundled?.voices?.forEach { (id, label) ->
+                        DropdownMenuItem(text = { Text("Kokoro · $label") }, onClick = {
+                            val v = QuoteVoice.BUNDLED + id
+                            voiceName = v; prefs.voiceName = v; menu = false
+                            QuoteVoice.speak(context, SAMPLE)
+                        })
+                    }
+                    DropdownMenuItem(text = { Text(if (bundled != null) "Phone's best voice" else "Best available (automatic)") }, onClick = {
+                        val v = if (bundled != null) "phone" else ""
+                        voiceName = v; prefs.voiceName = v; menu = false
                         QuoteVoice.speak(context, SAMPLE)
                     })
                     voices.forEach { v ->
