@@ -29,7 +29,7 @@ jobs:
       # A test APK that installs beside the Play version ("Quotes test", its own app ID and data).
       - name: Build test APK (beside the Play version)
         run: |
-          tools/kokoro/fetch.sh
+          tools/piper/fetch.sh
           ./gradlew assemblePlayFullPreview
       - uses: actions/upload-artifact@v4
         with:

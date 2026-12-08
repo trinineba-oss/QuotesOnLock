@@ -1,76 +1,125 @@
 package com.trinineba.quotesonlock
 
+import android.app.ActivityManager
+import android.app.ApplicationExitInfo
 import android.content.Context
 import android.media.AudioAttributes
 import android.media.AudioFormat
 import android.media.AudioTrack
+import android.os.Build
 import android.os.SystemClock
 import com.k2fsa.sherpa.onnx.OfflineTts
 import com.k2fsa.sherpa.onnx.OfflineTtsConfig
-import com.k2fsa.sherpa.onnx.OfflineTtsKokoroModelConfig
 import com.k2fsa.sherpa.onnx.OfflineTtsModelConfig
+import com.k2fsa.sherpa.onnx.OfflineTtsVitsModelConfig
+import java.io.File
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 import java.util.concurrent.Executors
 import java.util.concurrent.LinkedBlockingQueue
 import java.util.concurrent.TimeUnit
 
 /**
- * The test build's own voice: Kokoro (82M, Apache 2.0), run on the phone by sherpa-onnx (Apache 2.0). Its files are
- * in assets/kokoro (fetched by tools/kokoro/fetch.sh, not kept in git). Words are looked up in the pronunciation
- * lists that come with Kokoro, plus extra-us.txt / extra-gb.txt made for this app's texts by tools/kokoro.
+ * The test build's own voices: Piper (MIT), run on the phone by sherpa-onnx (Apache 2.0). Two voices trained only
+ * on public-domain recordings: Cori (British, LibriVox) and LJ (American, LJ Speech). Their files are in
+ * assets/piper (fetched by tools/piper/fetch.sh, not kept in git) except lexicon-en.txt, the pronunciation list
+ * made for them by tools/piper/make_lexicon.py.
  */
 object BundledVoices {
-    private var voice: KokoroVoice? = null
+    private var voice: PiperVoice? = null
 
     fun get(context: Context): BundledVoice? {
         voice?.let { return it }
-        val there = runCatching { context.assets.list("kokoro")?.contains("model.int8.onnx") == true }.getOrDefault(false)
+        val there = runCatching { context.assets.list("piper")?.contains("lexicon-en.txt") == true }.getOrDefault(false)
         if (!there) return null
-        return KokoroVoice(context.applicationContext).also { voice = it }
+        return PiperVoice(context.applicationContext).also { voice = it }
     }
 }
 
-private class KokoroVoice(private val app: Context) : BundledVoice {
-    // Speaker numbers in Kokoro v1.0's voices.bin. American voices use the American word list, British the British.
-    private val speakers = linkedMapOf(
-        "af_heart" to 3, "af_bella" to 2, "am_michael" to 16, "bf_emma" to 21, "bm_george" to 26, "bm_fable" to 25,
-    )
-    override val voices = listOf(
-        "af_heart" to "Heart (American)",
-        "af_bella" to "Bella (American)",
-        "am_michael" to "Michael (American)",
-        "bf_emma" to "Emma (British)",
-        "bm_george" to "George (British)",
-        "bm_fable" to "Fable (British)",
-    )
+private class PiperVoice(private val app: Context) : BundledVoice {
+    // id -> model file in assets/piper
+    private val models = linkedMapOf("cori" to "en_GB-cori-medium.onnx", "lj" to "en_US-ljspeech-medium.onnx")
+    override val voices = listOf("cori" to "Cori (British)", "lj" to "LJ (American)")
 
-    private val synth = Executors.newSingleThreadExecutor { Thread(it, "kokoro-synth").apply { priority = Thread.NORM_PRIORITY } }
-    private val play = Executors.newSingleThreadExecutor { Thread(it, "kokoro-play").apply { priority = Thread.MAX_PRIORITY } }
+    private val synth = Executors.newSingleThreadExecutor { Thread(it, "piper-synth") }
+    private val play = Executors.newSingleThreadExecutor { Thread(it, "piper-play").apply { priority = Thread.MAX_PRIORITY } }
 
     @Volatile private var job = 0
     private var engine: OfflineTts? = null
-    private var engineBritish = false
+    private var engineVoice = ""
     @Volatile private var track: AudioTrack? = null
 
     private sealed class Item {
-        class Audio(val index: Int, val samples: FloatArray, val pauseMs: Long) : Item()
+        class Audio(val index: Int, val samples: FloatArray, val pauseMs: Long, val rate: Int) : Item()
         class End(val ok: Boolean) : Item()
     }
 
-    /** The engine for American or British words, loaded on the synthesis thread (a few seconds the first time). */
-    private fun engineFor(british: Boolean): OfflineTts {
-        engine?.let { if (engineBritish == british) return it }
+    // ---- a short record of what the voice did, shown in Settings › Read aloud so a problem on a phone can be reported
+
+    private val logFile = File(app.noBackupFilesDir, "voice-log.txt")
+
+    private fun log(line: String) {
+        runCatching {
+            val time = SimpleDateFormat("HH:mm:ss", Locale.ROOT).format(Date())
+            val old = if (logFile.exists()) logFile.readLines().takeLast(7) else emptyList()
+            logFile.writeText((old + "$time $line").joinToString("\n"))
+        }
+    }
+
+    override val status: String
+        get() {
+            val lines = runCatching { if (logFile.exists()) logFile.readLines() else emptyList() }.getOrDefault(emptyList())
+            return (listOfNotNull(lastExit()) + lines).joinToString("\n")
+        }
+
+    /** Why the app last closed, if it crashed or was stopped for memory (Android 11 and later). */
+    private fun lastExit(): String? {
+        if (Build.VERSION.SDK_INT < 30) return null
+        val info = runCatching {
+            app.getSystemService(ActivityManager::class.java).getHistoricalProcessExitReasons(app.packageName, 0, 1).firstOrNull()
+        }.getOrNull() ?: return null
+        val why = when (info.reason) {
+            ApplicationExitInfo.REASON_CRASH -> "crashed (Java)"
+            ApplicationExitInfo.REASON_CRASH_NATIVE -> "crashed (native code)"
+            ApplicationExitInfo.REASON_LOW_MEMORY -> "closed by Android for low memory"
+            ApplicationExitInfo.REASON_ANR -> "stopped responding"
+            ApplicationExitInfo.REASON_EXCESSIVE_RESOURCE_USAGE -> "closed for using too much"
+            else -> return null
+        }
+        val time = SimpleDateFormat("d MMM HH:mm", Locale.ROOT).format(Date(info.timestamp))
+        return "Last close: $why, $time. ${info.description.orEmpty()}".trim()
+    }
+
+    // ---- the engine
+
+    /**
+     * A voice's files, copied out of the app the first time (about 70 MB) so the engine opens them as ordinary
+     * files: that way it checks them and reports a problem as an exception instead of crashing the app.
+     */
+    private fun file(name: String): File {
+        val dir = File(app.noBackupFilesDir, "piper-1").apply { mkdirs() }
+        val f = File(dir, name)
+        if (f.exists()) return f
+        val part = File(dir, "$name.part")
+        app.assets.open("piper/$name").use { input -> part.outputStream().use { input.copyTo(it, 1 shl 16) } }
+        part.renameTo(f)
+        return f
+    }
+
+    private fun engineFor(voice: String): OfflineTts {
+        engine?.let { if (engineVoice == voice) return it }
         engine?.release()
         engine = null
-        val d = "kokoro/"
-        val kokoro = OfflineTtsKokoroModelConfig().apply {
-            model = d + "model.int8.onnx"
-            voices = d + "voices.bin"
-            tokens = d + "tokens.txt"
-            lexicon = if (british) "${d}lexicon-gb-en.txt,${d}extra-gb.txt" else "${d}lexicon-us-en.txt,${d}extra-us.txt"
+        log("loading $voice")
+        val vits = OfflineTtsVitsModelConfig().apply {
+            model = file(models.getValue(voice)).path
+            tokens = file("tokens.txt").path
+            lexicon = file("lexicon-en.txt").path
         }
         val model = OfflineTtsModelConfig().apply {
-            this.kokoro = kokoro
-            numThreads = Runtime.getRuntime().availableProcessors().coerceIn(2, 4)
+            this.vits = vits
+            numThreads = 2
             debug = false
             provider = "cpu"
         }
@@ -78,11 +127,12 @@ private class KokoroVoice(private val app: Context) : BundledVoice {
             this.model = model
             maxNumSentences = 1
         }
-        return OfflineTts(app.assets, config).also { engine = it; engineBritish = british }
+        // No asset manager: the engine reads the copied files.
+        return OfflineTts(null, config).also { engine = it; engineVoice = voice; log("loaded $voice") }
     }
 
     override fun warmUp() {
-        synth.execute { runCatching { engineFor(false) } }
+        synth.execute { runCatching { engineFor(models.keys.first()) }.onFailure { log("failed to load: $it") } }
     }
 
     override fun speak(
@@ -92,74 +142,63 @@ private class KokoroVoice(private val app: Context) : BundledVoice {
         val my = ++job
         stopTrack()
         val queue = LinkedBlockingQueue<Item>()
-        val sid = speakers[voice] ?: speakers.values.first()
-        val british = voice.startsWith("b")
+        val id = voice.takeIf { it in models } ?: models.keys.first()
 
         // Makes each sentence in turn, so the next is ready while this one is heard.
         synth.execute {
             var ok = true
             try {
-                val tts = engineFor(british)
+                val tts = engineFor(id)
+                val rate = tts.sampleRate()
                 for ((i, text) in texts.withIndex()) {
                     if (my != job) break
-                    val parts = ArrayList<FloatArray>()
-                    tts.generateWithCallback(text, sid, speed) { chunk ->
-                        parts += chunk.copyOf()
-                        if (my == job) 1 else 0
-                    }
+                    val audio = tts.generate(text, 0, speed)
                     if (my != job) break
-                    val all = FloatArray(parts.sumOf { it.size })
-                    var at = 0
-                    for (p in parts) { p.copyInto(all, at); at += p.size }
-                    queue.put(Item.Audio(i, all, pausesMs.getOrElse(i) { 0L }))
+                    queue.put(Item.Audio(i, audio.samples, pausesMs.getOrElse(i) { 0L }, rate))
                 }
             } catch (t: Throwable) {
                 ok = false
+                log("failed: $t")
             }
             queue.put(Item.End(ok))
         }
 
         // Plays them as they come.
         play.execute {
-            val rate = 24000
-            val t = runCatching { newTrack(rate) }.getOrNull()
-            if (t == null) {
-                if (my == job) onEnd(false)
-                return@execute
-            }
-            track = t
+            var t: AudioTrack? = null
+            var rate = 22050
             var written = 0L
             var ended: Boolean? = null
             try {
-                t.play()
                 while (my == job) {
                     val item = queue.poll(250, TimeUnit.MILLISECONDS) ?: continue
                     when (item) {
                         is Item.Audio -> {
                             if (item.samples.isEmpty()) continue
+                            val out = t ?: newTrack(item.rate).also { rate = item.rate; t = it; track = it; it.play() }
                             // The words start to be heard once what was written before has played.
-                            val lead = ((written - t.playbackHeadPosition.toLong()).coerceAtLeast(0) * 1000 / rate)
+                            val lead = (written - out.playbackHeadPosition.toLong()).coerceAtLeast(0) * 1000 / rate
                             val index = item.index
                             Thread {
                                 if (lead > 0) SystemClock.sleep(lead)
                                 if (my == job) onStart(index)
                             }.start()
-                            written += writeAll(t, item.samples, my)
-                            if (item.pauseMs > 0) written += writeAll(t, FloatArray((rate * item.pauseMs / 1000).toInt()), my)
+                            written += writeAll(out, item.samples, my)
+                            if (item.pauseMs > 0) written += writeAll(out, FloatArray((rate * item.pauseMs / 1000).toInt()), my)
                         }
                         is Item.End -> { ended = item.ok; break }
                     }
                 }
                 // Let the last of it play out.
-                if (ended == true) {
-                    while (my == job && t.playbackHeadPosition.toLong() < written) SystemClock.sleep(30)
+                val out = t
+                if (ended == true && out != null) {
+                    while (my == job && out.playbackHeadPosition.toLong() < written) SystemClock.sleep(30)
                 }
-            } catch (_: Throwable) {
+            } catch (e: Throwable) {
+                log("playback failed: $e")
                 ended = false
             } finally {
-                runCatching { t.stop() }
-                t.release()
-                if (track === t) track = null
+                t?.let { runCatching { it.stop() }; it.release(); if (track === it) track = null }
             }
             if (my == job && ended != null) onEnd(ended == true)
         }
@@ -190,7 +229,7 @@ private class KokoroVoice(private val app: Context) : BundledVoice {
                     .build(),
             )
             .setAudioFormat(format)
-            .setBufferSizeInBytes(maxOf(min, rate * 4 / 4))
+            .setBufferSizeInBytes(maxOf(min, rate * 4 / 2))
             .setTransferMode(AudioTrack.MODE_STREAM)
             .build()
     }

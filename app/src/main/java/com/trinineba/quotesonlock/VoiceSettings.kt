@@ -63,8 +63,8 @@ fun ReadAloudSettings(prefs: QuotePrefs, onLockScreenChanged: () -> Unit) {
 
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         if (bundled != null) Text(
-            "This test build has its own voice, Kokoro, which runs on your phone with nothing sent anywhere. " +
-                "It reads quotes by default; the first reading takes a few seconds while it loads. Rare words may sound odd.",
+            "This test build has its own voices (Piper), which run on your phone with nothing sent anywhere. " +
+                "They read quotes by default; the first reading takes a moment while the voice loads. Rare words may sound odd.",
             style = MaterialTheme.typography.bodySmall,
         )
         Text(
@@ -95,7 +95,7 @@ fun ReadAloudSettings(prefs: QuotePrefs, onLockScreenChanged: () -> Unit) {
                 TextButton(onClick = { menu = true }, enabled = voices.isNotEmpty() || bundled != null) {
                     Text(
                         when {
-                            ownName != null -> "Kokoro · $ownName"
+                            ownName != null -> "Piper · $ownName"
                             current != null -> voiceLabel(current, voices)
                             bundled != null -> "Phone's best voice"
                             else -> "Best available"
@@ -104,7 +104,7 @@ fun ReadAloudSettings(prefs: QuotePrefs, onLockScreenChanged: () -> Unit) {
                 }
                 DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                     bundled?.voices?.forEach { (id, label) ->
-                        DropdownMenuItem(text = { Text("Kokoro · $label") }, onClick = {
+                        DropdownMenuItem(text = { Text("Piper · $label") }, onClick = {
                             val v = QuoteVoice.BUNDLED + id
                             voiceName = v; prefs.voiceName = v; menu = false
                             QuoteVoice.speak(context, SAMPLE)
@@ -145,6 +145,11 @@ fun ReadAloudSettings(prefs: QuotePrefs, onLockScreenChanged: () -> Unit) {
                 prefs.notifRead = it
                 onLockScreenChanged()
             })
+        }
+        // Test build only: what the voice last did, so a problem can be reported.
+        if (bundled != null) {
+            val status = remember(speaking) { bundled.status }
+            if (status.isNotEmpty()) Text("Voice log:\n$status", style = MaterialTheme.typography.labelSmall)
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedButton(onClick = { QuoteVoice.toggle(context, SAMPLE) }) {

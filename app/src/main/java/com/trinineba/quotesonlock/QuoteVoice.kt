@@ -149,10 +149,10 @@ object QuoteVoice {
         done()
     }
 
-    // ---- a voice that ships with the app (the test build's Kokoro), used in place of the phone's when there is one
+    // ---- a voice that ships with the app (the test build's Piper voices), used in place of the phone's when there is one
 
-    /** Settings value that picks a bundled voice ("kokoro:af_heart"); "" means the default, which is the bundled one. */
-    const val BUNDLED = "kokoro:"
+    /** Settings value that picks a bundled voice ("bundled:cori"); "" means the default, which is the bundled one. */
+    const val BUNDLED = "bundled:"
 
     /** The bundled voice to read with, or null for the phone's voice. */
     private fun bundledChoice(): String? {
@@ -177,8 +177,8 @@ object QuoteVoice {
         mutable.value = key
         readingRange.value = null
         if (parts.isEmpty()) { done(); return }
-        // Kokoro's own pace is brisk for quotes; the speed setting (0.85 by default) moves it from a calmer one.
-        val speed = (QuotePrefs(app).voiceRate / 0.85f * 0.92f * rateFactor).coerceIn(0.5f, 1.6f)
+        // The speed setting's default (0.85) is the voice's own pace.
+        val speed = (QuotePrefs(app).voiceRate / 0.85f * rateFactor).coerceIn(0.5f, 1.6f)
         bundled.speak(
             parts.map { SpokenText.forVoice(it.text) }, parts.map { it.pauseAfterMs }, speed, voice,
             onStart = { i ->

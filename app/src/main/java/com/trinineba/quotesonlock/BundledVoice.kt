@@ -4,7 +4,7 @@ import java.util.Locale
 
 /**
  * A voice that ships inside the app and runs on the phone, with nothing sent anywhere. Only the test build has one
- * (Kokoro, see src/preview); [BundledVoices.get] gives null in the other builds, which read with the phone's voices.
+ * (Piper, see src/preview); [BundledVoices.get] gives null in the other builds, which read with the phone's voices.
  */
 interface BundledVoice {
     /** The voices on offer, best first: an id and how the settings name it. */
@@ -18,6 +18,9 @@ interface BundledVoice {
     fun speak(texts: List<String>, pausesMs: List<Long>, speed: Float, voice: String, onStart: (Int) -> Unit, onEnd: (Boolean) -> Unit)
 
     fun stop()
+
+    /** What the voice last did, for testers to report (empty when there is nothing to say). */
+    val status: String get() = ""
 
     /** Loads the voice ahead of the first reading, on a background thread. */
     fun warmUp() {}
