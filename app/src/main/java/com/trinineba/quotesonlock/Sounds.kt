@@ -32,7 +32,12 @@ import kotlin.math.sin
 import kotlin.random.Random
 
 /** How a sound is grouped on the Sounds screen. */
-enum class SoundKind(val heading: String) { NATURE("Nature"), QUIET("Steady and still"), MUSIC("Music") }
+enum class SoundKind(val heading: String) {
+    NATURE("Nature"), PLACES("Places"), LOFI("Lofi"), QUIET("Steady and still"), FREQUENCY("Frequencies"), MUSIC("Music");
+
+    /** Loops that must repeat exactly, beat for beat or cycle for cycle, rather than crossfade from a random point. */
+    val exact: Boolean get() = this == MUSIC || this == LOFI || this == FREQUENCY
+}
 
 /**
  * The calming sounds: each a seamless stereo loop in res/raw, shown with artwork and, in Calm, the matching
@@ -62,14 +67,35 @@ enum class Soundscape(
     FOREST("forest", "Night crickets", R.raw.snd_forest, R.drawable.fireflies_frame, AppTheme.FIREFLIES, note = "a summer night in Provence", loudness = -27.7f),
     FROGS("frogs", "Frogs on a summer night", R.raw.snd_frogs, R.drawable.paint_lakedusk_frame, AppTheme.P_LAKEDUSK, note = "a lake in Lithuania", loudness = -27.9f),
     BIRDS("birds", "Dawn chorus", R.raw.snd_birds, R.drawable.paint_tetons_frame, AppTheme.P_TETONS, note = "a forest in North Carolina", loudness = -26.4f),
+    CAFE("cafe", "Café in the afternoon", R.raw.snd_cafe, R.drawable.bookshop_frame, AppTheme.BOOKSHOP, SoundKind.PLACES, "Malá Strana, Prague", loudness = -26.0f),
+    TRAIN("train", "Night train", R.raw.snd_train, R.drawable.lanterns_frame, AppTheme.LANTERNS, SoundKind.PLACES, "a couchette, Munich to Rome", loudness = -26.2f),
+    UMBRELLA("umbrella", "Rain on an umbrella", R.raw.snd_umbrella, R.drawable.clouds_frame, AppTheme.CLOUDS, SoundKind.PLACES, "a street in Innsbruck", loudness = -27.1f),
+    CHIMES("chimes", "Glass wind chimes", R.raw.snd_chimes, R.drawable.blossom_frame, AppTheme.BLOSSOM, SoundKind.PLACES, "Byōdō-ji temple, Japan", loudness = -25.9f),
+    RIVER("river", "River at night", R.raw.snd_river, R.drawable.moors_frame, AppTheme.MOORS, SoundKind.PLACES, "the River Holme, Yorkshire", loudness = -27.9f),
+    NIGHTSTORM("nightstorm", "Night storm", R.raw.snd_nightstorm, R.drawable.rain_night_frame, AppTheme.RAIN_NIGHT, SoundKind.PLACES, "rain and thunder, Minas Gerais, Brazil", loudness = -26.0f),
+    LOFI_WINDOW("lofi_window", "Rainy window", R.raw.lofi_window, R.drawable.nook_frame, AppTheme.NOOK, SoundKind.LOFI, "slow, warm keys · 72 bpm", loudness = -26.1f),
+    LOFI_NIGHT("lofi_night", "Late night", R.raw.lofi_night, R.drawable.attic_frame, AppTheme.ATTIC, SoundKind.LOFI, "soft and dusky · 78 bpm", loudness = -26.0f),
+    LOFI_SUNDAY("lofi_sunday", "Sunday morning", R.raw.lofi_sunday, R.drawable.living_kiss_frame, AppTheme.L_KISS, SoundKind.LOFI, "light, a little brighter · 84 bpm", loudness = -26.1f),
     BROWN("brown", "Brown noise", R.raw.snd_brown, R.drawable.aurora_frame, AppTheme.SPACE, SoundKind.QUIET, "deep and even, for focus or sleep", loudness = -28.1f),
     BOWL("bowl", "Singing bowls", R.raw.snd_bowl, R.drawable.zen_frame, AppTheme.ZEN, SoundKind.QUIET, "slow rings that fade away", loudness = -27.0f),
+    DELTA("delta", "Delta · for sleep", R.raw.tone_delta, R.drawable.space_frame, AppTheme.SPACE, SoundKind.FREQUENCY, "binaural, 2 Hz beat · headphones", loudness = -26.0f),
+    THETA("theta", "Theta · drifting", R.raw.tone_theta, R.drawable.aurora_frame, AppTheme.AURORA, SoundKind.FREQUENCY, "binaural, 6 Hz beat · headphones", loudness = -26.0f),
+    ALPHA("alpha", "Alpha · calm focus", R.raw.tone_alpha, R.drawable.starry_frame, AppTheme.STARRY, SoundKind.FREQUENCY, "binaural, 10 Hz beat · headphones", loudness = -26.0f),
+    HZ432("hz432", "Drone at 432", R.raw.tone_432, R.drawable.lavender_frame, AppTheme.LAVENDER, SoundKind.FREQUENCY, "a warm, slowly breathing chord", loudness = -26.0f),
+    HZ528("hz528", "Drone at 528", R.raw.tone_528, R.drawable.bamboo_frame, AppTheme.BAMBOO, SoundKind.FREQUENCY, "bright and open", loudness = -26.0f),
+    OM("om", "Om", R.raw.tone_om, R.drawable.candle_frame, AppTheme.CANDLE, SoundKind.FREQUENCY, "a low hum at 136 Hz, like a held chant", loudness = -26.0f),
     SATIE("satie", "Satie: Gymnopédie No. 1", R.raw.mus_satie, R.drawable.lavender_frame, AppTheme.LAVENDER, SoundKind.MUSIC, "Gregor Horvath, piano", loudness = -25.1f),
     BACH("bach", "Bach: Aria from the Goldberg Variations", R.raw.mus_bach, R.drawable.starry_frame, AppTheme.AURORA, SoundKind.MUSIC, "Kimiko Ishizaka, piano", loudness = -25.0f),
     NOCTURNE("nocturne", "Chopin: Nocturne Op. 9 No. 2", R.raw.mus_nocturne, R.drawable.starry_frame, AppTheme.STARRY, SoundKind.MUSIC, "Aaron Dunn, piano", loudness = -25.0f),
     MOONLIGHT("moonlight", "Beethoven: Moonlight Sonata", R.raw.mus_moonlight, R.drawable.snow_frame, AppTheme.SNOW, SoundKind.MUSIC, "Paul Pitman, piano", loudness = -25.9f);
 
     val music: Boolean get() = kind == SoundKind.MUSIC
+
+    /** Repeats exactly (music, lofi and tones) instead of crossfading from a random point. */
+    val exactLoop: Boolean get() = kind.exact
+
+    /** A binaural beat: works only with headphones. */
+    val binaural: Boolean get() = this == DELTA || this == THETA || this == ALPHA
 
     /** The volume that brings this recording to the shared loudness, so switching sounds never jumps. */
     val gain: Float get() = SoundLevels.gain(loudness)
@@ -100,6 +126,9 @@ object SoundScenes {
         scene("Reading nook", Soundscape.RAIN to 0.8f, Soundscape.FIRE to 0.4f, Soundscape.SATIE to 0.3f),
         scene("Deep sleep", Soundscape.BROWN to 0.6f, Soundscape.WAVES to 0.3f),
         scene("Temple night", Soundscape.RAIN to 0.6f, Soundscape.BOWL to 0.5f),
+        scene("Café in the rain", Soundscape.CAFE to 0.7f, Soundscape.UMBRELLA to 0.6f),
+        scene("Study session", Soundscape.LOFI_WINDOW to 0.75f, Soundscape.UMBRELLA to 0.4f),
+        scene("Sleeper train", Soundscape.TRAIN to 0.85f, Soundscape.RAIN to 0.3f),
     )
 
     /** The scene this mix is, if it's one of them (the same sounds, whatever the volumes). */
@@ -335,8 +364,8 @@ class SoundService : Service() {
 
         val ok: Boolean get() = cur != null
 
-        private fun open(): MediaPlayer? = newPlayer(sound, loop = sound.music)?.also { mp ->
-            if (!sound.music) {
+        private fun open(): MediaPlayer? = newPlayer(sound, loop = sound.exactLoop)?.also { mp ->
+            if (!sound.exactLoop) {
                 val d = runCatching { mp.duration }.getOrDefault(-1)
                 if (d > 4 * CROSSFADE_MS) runCatching { mp.seekTo(Random.nextInt(0, (d * 2 / 3).toInt())) }
                 // A pass that ends before its crossfade began (the tick was held up) starts the next at once.
@@ -373,7 +402,7 @@ class SoundService : Service() {
 
         fun tick() {
             val a = cur ?: return
-            if (sound.music) return
+            if (sound.exactLoop) return
             val now = SystemClock.elapsedRealtime()
             if (next == null) {
                 val left = runCatching { a.duration - a.currentPosition }.getOrDefault(Int.MAX_VALUE)

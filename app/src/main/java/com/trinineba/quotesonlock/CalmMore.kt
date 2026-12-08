@@ -240,6 +240,9 @@ object Looking {
         "tetons" -> R.drawable.look_tetons
         "maroon" -> R.drawable.look_maroon
         "bigsur" -> R.drawable.look_bigsur
+        "snowpines" -> R.drawable.look_snowpines
+        "sunflowers" -> R.drawable.look_sunflowers
+        "autumnriver" -> R.drawable.look_autumnriver
         else -> R.drawable.look_monument
     }
 }

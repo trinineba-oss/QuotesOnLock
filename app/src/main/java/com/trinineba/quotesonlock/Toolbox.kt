@@ -68,7 +68,8 @@ enum class Feeling(val key: String, val label: String, val heading: String, val 
     OVERWHELMED("overwhelmed", "Overwhelmed", "For when it's all too much", "One thing at a time. Small steps, and permission to rest."),
     ANGRY("angry", "Angry", "For when you feel angry", "Anger is real and has its reasons. These lines are about letting it cool."),
     NUMB("numb", "Numb", "For when you feel numb", "Small beauties to notice: light, spring, music, a sky."),
-    SLEEP("sleep", "Can't sleep", "For when you can't sleep", "Quiet lines for the night: dark, stars, stillness and rest.");
+    SLEEP("sleep", "Can't sleep", "For when you can't sleep", "Quiet lines for the night: dark, stars, stillness and rest."),
+    WORK("work", "Stressed about work", "For when work is weighing on you", "On busyness, rest and doing one thing well. You are more than your to-do list.");
 
     companion object {
         fun fromKey(key: String?): Feeling? = entries.firstOrNull { it.key == key }

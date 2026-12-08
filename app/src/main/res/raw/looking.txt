@@ -24,3 +24,21 @@ S|The colours|Notice the warm reds and oranges of the sand and rock, and the coo
 S|The sky|Look up at the clouds: hundreds of small, soft patches, like ripples on sand. See how they thin out towards the horizon.|.5|.2|1.6
 S|One small thing|Find the tufts of dry grass in the foreground, pale gold against the red earth. Life grows here too, slowly, with very little water.|.76|.82|2.4
 S|The whole|Now take in the whole valley: the tall rocks, the open ground and the great sky over them. They have stood here for millions of years. Breathe out slowly, and let the space settle in you.
+V|snowpines|Pines after a snowfall|Yellowstone National Park, Wyoming|Painted for the app from a photograph by Carol M. Highsmith, Library of Congress, public domain|Life seems neither long nor short, and we take no more heed to save time or make haste than do the trees and stars.|John Muir, My First Summer in the Sierra
+S|Arriving|Let your breath slow, and your shoulders soften. It is very quiet here; snow has a way of hushing everything. Just look.
+S|The colours|There is almost no colour at all: white, silver, the soft grey of shadow inside the branches, and a little pale blue sky between the tips of the trees. Notice how restful that is for the eyes.
+S|The frost|Look closely at one branch near the left. Every needle is coated in white, as if the tree had been dipped in frost. The brushstrokes curl like feathers.|.22|.55|2.2
+S|The tallest tree|Find the tallest tree on the right. Start at its very tip, against the sky, and let your eyes walk slowly down through its branches, one tier at a time.|.8|.18|1.8
+S|The whole|Now soften your gaze and take in the whole stand of pines, standing together in the cold, perfectly still. Breathe out slowly, and let that stillness settle in you.
+V|sunflowers|A field of sunflowers|Near Beloit, Wisconsin|Painted for the app from a photograph by Carol M. Highsmith, Library of Congress, public domain|It is enough to lie on the sward in the shadow of green boughs, to listen to the songs of summer, to drink in the sunlight, the air, the flowers, the sky, the beauty of all.|Richard Jefferies, The Story of My Heart
+S|Arriving|Let yourself arrive. It is high summer, and the field goes on further than you can see. There is nothing to do but look.
+S|The colours|Notice the colours: bright yellow petals, dark brown centres, deep green leaves, and at the very top a thin band of grey-blue where the field meets the sky.
+S|One flower|Choose one flower near the front. Look at the ring of petals, each one a single stroke of yellow, and the dark centre where the seeds are packed in tight spirals.|.73|.74|2.4
+S|Into the distance|Now let your eyes travel back across the field. The flowers grow smaller and smaller until they become little dots of gold, thousands of them, all facing the same way.|.5|.15|1.8
+S|The whole|Take in the whole field at once, warm and bright. Breathe in slowly, as if you could breathe in the summer itself, and breathe out.
+V|autumnriver|A river in autumn|Along the Colorado River, Colorado|Painted for the app from a photograph by Carol M. Highsmith, Library of Congress, public domain|Gradually the village murmur subsided, and we seemed to be embarked on the placid current of our dreams, floating from past to future as silently as one awakes to fresh morning or evening thoughts.|Henry David Thoreau, A Week on the Concord and Merrimack Rivers
+S|Arriving|Settle where you are. You are standing on a riverbank on a cool autumn day. Let your breathing slow to the pace of the water.
+S|The colours|Follow the colours: the gold and copper of the trees along the bank, the dark green of the pines on the hill, the soft white clouds, and the silver-grey of the river.
+S|The water|Look at the river. Near the far bank it runs shallow and quick over stones; nearer to you it slows and holds the pale sky. Let your eyes drift with it.|.4|.7|1.7
+S|One small thing|Find the pale tree on the far bank, just below the hill, with its thin white trunk among the golden ones. Rest your eyes on it for a few breaths.|.41|.33|2.4
+S|The whole|Now take in the whole scene, sky, hill, trees and water, all moving slowly into the season. Breathe out, and let the river carry something away for you.

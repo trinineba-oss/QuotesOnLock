@@ -180,10 +180,11 @@ object CalmLog {
             Feeling.SAD -> listOf("guide:compassion", "guide:kindness", "guide:gratitude", "words", "guide:breathing", "sounds")
             Feeling.GRIEVING -> listOf("words", "guide:compassion", "guide:kindness", "sounds", "guide:breathing")
             Feeling.LONELY -> listOf("guide:kindness", "guide:compassion", "words", "lifeline", "sounds")
-            Feeling.OVERWHELMED -> listOf("guide:breathing", "guide:wave", "guide:mountain", "ground", "guide:leaves", "guide:tension", "breathe")
+            Feeling.OVERWHELMED -> listOf("guide:breathing", "guide:worry", "guide:wave", "guide:mountain", "ground", "guide:leaves", "guide:tension", "breathe")
             Feeling.ANGRY -> listOf("breathe", "guide:wave", "guide:tension", "guide:walking", "reframe")
             Feeling.NUMB -> listOf("ground", "guide:walking", "guide:bodyscan", "sounds", "words")
-            Feeling.SLEEP -> listOf("winddown", "guide:sleep", "guide:backtosleep", "guide:bodyscan", "sounds")
+            Feeling.SLEEP -> listOf("winddown", "guide:sleep", "guide:countdown", "guide:backtosleep", "guide:bodyscan", "sounds")
+            Feeling.WORK -> listOf("guide:worry", "guide:breathing", "breathe", "guide:bignerves", "guide:tension", "sounds")
             null -> listOf("sounds", "guide:morning", "guide:gratitude", "guide:bodyscan", "guide:leaves", "guide:breathing", "winddown")
         }
         val log = entries(context).filter { feeling == null || it.feeling == feeling.key }

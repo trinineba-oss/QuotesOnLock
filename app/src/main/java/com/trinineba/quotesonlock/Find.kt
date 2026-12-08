@@ -150,6 +150,7 @@ object Find {
             listOf("anger", "angr", "rage", "furious", "mad").any { w.startsWith(it) } -> Feeling.ANGRY
             listOf("numb", "empty", "hollow").any { w.startsWith(it) } -> Feeling.NUMB
             listOf("sleep", "insomnia", "awake", "restless").any { w.startsWith(it) } -> Feeling.SLEEP
+            listOf("work", "job", "boss", "office", "deadline", "career").any { w.startsWith(it) } -> Feeling.WORK
             else -> null
         }
     }

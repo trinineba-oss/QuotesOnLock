@@ -388,3 +388,101 @@ v_385|I have, as it were, my own sun and moon and stars, and a little world all 
 v_386|I love life - that's my real weakness. I love it so much that I am incapable of imagining what is not life.
 v_387|Let me enjoy the earth no less Because the all-enacting Might That fashioned forth its loveliness Had other aims than my delight.
 v_388|I taste a liquor never brewed, From tankards scooped in pearl; Not all the vats upon the Rhine Yield such an alcohol!
+v_389|Find somewhere to sit, and let your body be supported. This is a few minutes set aside just for worrying.
+v_390|Take a slow breath in, and a longer breath out.
+v_391|Many people find it helps to give worries their own time, so they don't follow us around all day.
+v_392|So for now, let them come. Whatever is on your mind, you have permission to think about it.
+v_393|Notice the first worry that arrives. Just name it to yourself, in a few words.
+v_394|Now ask, gently: is this something I can do anything about?
+v_395|If it is, think of one small step you could take, and when you might take it.
+v_396|Not the whole solution. Just the next small step, something you could do in ten minutes.
+v_397|If it isn't, if it's out of your hands, see if you can let it be there without arguing with it.
+v_398|Notice what the worry feels like in your body. A tight chest, a busy stomach, warm hands. Breathe around it.
+v_399|Now let the next worry come, if there is one, and ask the same question.
+v_400|Can I do anything about this? If so, what is one small step? If not, can I let it be?
+v_401|Take your time. There's no need to solve everything today.
+v_402|Now imagine putting each worry into a box, and closing the lid. They will still be there later, if you need them.
+v_403|You can come back to them at your next worry time. Until then, they can wait.
+v_404|Take one more slow breath, and let your shoulders drop.
+v_405|Worry time is over. Turn your attention to something in front of you: a sound, a colour, the feel of your hands.
+v_406|And carry on with your day, a little lighter.
+v_407|That was hard. Let yourself stop for a moment.
+v_408|Feel your feet on the floor, and the weight of your body being held.
+v_409|Breathe out slowly, as if you were blowing on hot tea. Then let the breath come back in by itself.
+v_410|Do that twice more. A long, slow breath out, and an easy breath in.
+v_411|Notice where the conversation is still living in your body. Perhaps a hot face, a tight jaw, a fast heart.
+v_412|You don't need to fix it. Just put a hand there, if you like, and breathe towards it.
+v_413|Your mind may be replaying what was said, or what you wish you had said. That's normal.
+v_414|Notice the replay without joining in. Oh, here it is again.
+v_415|Ask yourself: what did I need in that conversation? To be heard, to be respected, to be safe?
+v_416|Whatever it was, that need makes sense.
+v_417|Now think of the other person for a moment, if you can. What might they have needed?
+v_418|You don't have to agree with them. Just notice that they, too, were carrying something.
+v_419|You can decide later what, if anything, to do next. Right now, your only task is to settle.
+v_420|Take one more long breath out.
+v_421|When you're ready, come back to what's around you, a little steadier than before.
+v_422|Wherever you are, pause for a moment. You can keep your eyes open.
+v_423|Take a slow breath in, and let it go.
+v_424|First, look around and notice five things you can see. Let your eyes rest on each one.
+v_425|Notice a colour you hadn't seen before, or the way the light falls on something.
+v_426|Now notice four things you can feel. Your clothes, the chair, the air on your skin, your feet on the ground.
+v_427|Notice three things you can hear. Near sounds, far sounds, even the quietest ones.
+v_428|Let the sounds come to you, without needing to name them.
+v_429|Notice two things you can smell. If you can't smell anything, notice the air as you breathe in.
+v_430|And notice one thing you can taste, even if it's just the inside of your mouth.
+v_431|Now take in everything at once: the seeing, the feeling, the hearing.
+v_432|You are here, in this place, in this moment.
+v_433|Take one more breath, and carry on gently.
+v_434|Find a comfortable way to sit, and let your eyes close, or rest on one spot.
+v_435|Breathe slowly for a few moments, and let yourself arrive.
+v_436|Bring to mind something you did that you keep going back to. Not the hardest thing in your life, just something that still stings.
+v_437|Notice what you feel as you remember it. Perhaps shame, regret, or a heaviness. Let it be there.
+v_438|Now, gently, look at what happened as if a friend had done it.
+v_439|What was going on for them at the time? Were they tired, afraid, hurt, or trying their best with what they knew?
+v_440|Most mistakes are made by people doing what made sense to them in that moment. That doesn't excuse harm. It does make it human.
+v_441|If someone was hurt, ask yourself what, if anything, you could do to make it right. An apology, a change, a kindness.
+v_442|If there is something, make a quiet promise to do it. If there isn't, let that be enough.
+v_443|Now place a hand on your heart, if you like, and say silently: I made a mistake. I am more than this mistake.
+v_444|Let the words settle.
+v_445|You might add: I can learn from this. I can let it go.
+v_446|Breathe in, and feel the hand on your heart. Breathe out, and let a little of the weight go.
+v_447|Forgiving yourself doesn't mean forgetting. It means you no longer have to carry it in the same way.
+v_448|Rest here for a few breaths, as kindly as you would sit with a friend.
+v_449|When you're ready, take a deeper breath.
+v_450|And open your eyes, gently.
+v_451|Settle into bed, and let your body be heavy.
+v_452|Take a long breath in, and a slow breath out.
+v_453|We're going to count down slowly together. With each number, let your body sink a little deeper.
+v_454|There's nothing to get right. If you lose count, just pick up wherever I am.
+v_455|Twenty.
+v_456|Nineteen.
+v_457|Eighteen.
+v_458|Seventeen.
+v_459|Sixteen.
+v_460|Fifteen.
+v_461|Fourteen.
+v_462|Thirteen.
+v_463|Twelve.
+v_464|Eleven.
+v_465|Ten.
+v_466|Nine.
+v_467|Eight.
+v_468|Seven.
+v_469|Six.
+v_470|Three.
+v_471|Two.
+v_472|One.
+v_473|Let the numbers go now. There's nothing left to do.
+v_474|Just the breath, and the dark, and rest.
+v_475|Something big is coming. Let's take a moment to steady yourself.
+v_476|Notice the nerves, wherever they are in your body. A flutter, a racing heart, cold hands.
+v_477|These feelings are your body getting ready. The same sensations come with excitement.
+v_478|Breathe in for four. One, two, three, four.
+v_479|And out for six. One, two, three, four, five, six.
+v_480|Again. In for four. One, two, three, four.
+v_481|Feel your feet on the ground. Press them down a little, and feel how solid it is.
+v_482|Now think of one thing you have prepared, or one thing you know you can do.
+v_483|Picture the first minute going well. Just the first minute. You walk in, you begin, you breathe.
+v_484|You don't need to be perfect. You only need to begin.
+v_485|Let your shoulders drop, and your jaw soften.
+v_486|One more slow breath out. Now go and do it.

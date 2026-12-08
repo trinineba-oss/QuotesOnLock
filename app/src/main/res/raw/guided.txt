@@ -309,3 +309,116 @@ L:25|If you like, give your place a single word, a name that will bring it back 
 6|This place is always here. You can come back to it at any time, just by closing your eyes and breathing.
 8|Now slowly let the picture fade, and notice the room around you again.
 3|Open your eyes when you are ready.
+
+S|worry|Worry time|Give worries a place, then put them down|4|8|rain
+5|Find somewhere to sit, and let your body be supported. This is a few minutes set aside just for worrying.
+8|Take a slow breath in, and a longer breath out.
+6|Many people find it helps to give worries their own time, so they don't follow us around all day.
+6|So for now, let them come. Whatever is on your mind, you have permission to think about it.
+15|Notice the first worry that arrives. Just name it to yourself, in a few words.
+6|Now ask, gently: is this something I can do anything about?
+12|If it is, think of one small step you could take, and when you might take it.
+L:6|Not the whole solution. Just the next small step, something you could do in ten minutes.
+12|If it isn't, if it's out of your hands, see if you can let it be there without arguing with it.
+L:15|Notice what the worry feels like in your body. A tight chest, a busy stomach, warm hands. Breathe around it.
+6|Now let the next worry come, if there is one, and ask the same question.
+L:20|Can I do anything about this? If so, what is one small step? If not, can I let it be?
+20|Take your time. There's no need to solve everything today.
+6|Now imagine putting each worry into a box, and closing the lid. They will still be there later, if you need them.
+L:8|You can come back to them at your next worry time. Until then, they can wait.
+8|Take one more slow breath, and let your shoulders drop.
+6|Worry time is over. Turn your attention to something in front of you: a sound, a colour, the feel of your hands.
+4|And carry on with your day, a little lighter.
+
+S|conversation|After a hard conversation|Settle the body, then the story|3|6|waves
+5|That was hard. Let yourself stop for a moment.
+6|Feel your feet on the floor, and the weight of your body being held.
+8|Breathe out slowly, as if you were blowing on hot tea. Then let the breath come back in by itself.
+L:12|Do that twice more. A long, slow breath out, and an easy breath in.
+6|Notice where the conversation is still living in your body. Perhaps a hot face, a tight jaw, a fast heart.
+12|You don't need to fix it. Just put a hand there, if you like, and breathe towards it.
+6|Your mind may be replaying what was said, or what you wish you had said. That's normal.
+L:8|Notice the replay without joining in. Oh, here it is again.
+6|Ask yourself: what did I need in that conversation? To be heard, to be respected, to be safe?
+15|Whatever it was, that need makes sense.
+L:6|Now think of the other person for a moment, if you can. What might they have needed?
+L:15|You don't have to agree with them. Just notice that they, too, were carrying something.
+6|You can decide later what, if anything, to do next. Right now, your only task is to settle.
+10|Take one more long breath out.
+4|When you're ready, come back to what's around you, a little steadier than before.
+
+S|senses|Five senses|Arrive where you are|2|4|birds
+5|Wherever you are, pause for a moment. You can keep your eyes open.
+6|Take a slow breath in, and let it go.
+10|First, look around and notice five things you can see. Let your eyes rest on each one.
+L:8|Notice a colour you hadn't seen before, or the way the light falls on something.
+10|Now notice four things you can feel. Your clothes, the chair, the air on your skin, your feet on the ground.
+10|Notice three things you can hear. Near sounds, far sounds, even the quietest ones.
+L:8|Let the sounds come to you, without needing to name them.
+8|Notice two things you can smell. If you can't smell anything, notice the air as you breathe in.
+6|And notice one thing you can taste, even if it's just the inside of your mouth.
+L:12|Now take in everything at once: the seeing, the feeling, the hearing.
+6|You are here, in this place, in this moment.
+4|Take one more breath, and carry on gently.
+
+S|forgive|Forgiving yourself|For the thing you keep replaying|3|7|bowl
+5|Find a comfortable way to sit, and let your eyes close, or rest on one spot.
+8|Breathe slowly for a few moments, and let yourself arrive.
+6|Bring to mind something you did that you keep going back to. Not the hardest thing in your life, just something that still stings.
+12|Notice what you feel as you remember it. Perhaps shame, regret, or a heaviness. Let it be there.
+6|Now, gently, look at what happened as if a friend had done it.
+12|What was going on for them at the time? Were they tired, afraid, hurt, or trying their best with what they knew?
+L:15|Most mistakes are made by people doing what made sense to them in that moment. That doesn't excuse harm. It does make it human.
+6|If someone was hurt, ask yourself what, if anything, you could do to make it right. An apology, a change, a kindness.
+12|If there is something, make a quiet promise to do it. If there isn't, let that be enough.
+6|Now place a hand on your heart, if you like, and say silently: I made a mistake. I am more than this mistake.
+12|Let the words settle.
+L:6|You might add: I can learn from this. I can let it go.
+L:15|Breathe in, and feel the hand on your heart. Breathe out, and let a little of the weight go.
+6|Forgiving yourself doesn't mean forgetting. It means you no longer have to carry it in the same way.
+L:20|Rest here for a few breaths, as kindly as you would sit with a friend.
+10|When you're ready, take a deeper breath.
+4|And open your eyes, gently.
+
+S|countdown|Counting down to sleep|Slowly, with the breath|4|11|tent
+5|Settle into bed, and let your body be heavy.
+8|Take a long breath in, and a slow breath out.
+6|We're going to count down slowly together. With each number, let your body sink a little deeper.
+6|There's nothing to get right. If you lose count, just pick up wherever I am.
+L:10|Twenty.
+L:10|Nineteen.
+L:10|Eighteen.
+L:10|Seventeen.
+L:10|Sixteen.
+L:10|Fifteen.
+L:10|Fourteen.
+L:10|Thirteen.
+L:10|Twelve.
+L:10|Eleven.
+12|Ten.
+12|Nine.
+12|Eight.
+12|Seven.
+14|Six.
+14|Five.
+14|Four.
+16|Three.
+16|Two.
+20|One.
+6|Let the numbers go now. There's nothing left to do.
+20|Just the breath, and the dark, and rest.
+
+S|bignerves|Before something big|Steady nerves for an exam, a talk or a call|2|4|stream
+5|Something big is coming. Let's take a moment to steady yourself.
+6|Notice the nerves, wherever they are in your body. A flutter, a racing heart, cold hands.
+6|These feelings are your body getting ready. The same sensations come with excitement.
+8|Breathe in for four. One, two, three, four.
+8|And out for six. One, two, three, four, five, six.
+L:8|Again. In for four. One, two, three, four.
+L:8|And out for six. One, two, three, four, five, six.
+8|Feel your feet on the ground. Press them down a little, and feel how solid it is.
+6|Now think of one thing you have prepared, or one thing you know you can do.
+L:10|Picture the first minute going well. Just the first minute. You walk in, you begin, you breathe.
+6|You don't need to be perfect. You only need to begin.
+6|Let your shoulders drop, and your jaw soften.
+4|One more slow breath out. Now go and do it.

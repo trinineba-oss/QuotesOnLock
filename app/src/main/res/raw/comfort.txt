@@ -119,3 +119,31 @@ sleep|If I say, Surely the darkness shall cover me; even the night shall be ligh
 sleep|idea:Endymion
 sleep|idea:The Tao That Can Be Told
 sleep|idea:Wu Xing
+sleep|In the night of weariness let me give myself up to sleep without struggle, resting my trust upon thee. Let me not force my flagging spirit into a poor preparation for thy worship.
+sleep|Time can mend a deal of things; a spit and a shake, a meal and a good night's rest, and it will heal the sorriest of wounds.
+sleep|I wake, and moonbeams play around my bed,\nGlittering like hoar-frost to my wondering eyes;\nUp towards the glorious moon I raise my head,\nThen lay me down,—and thoughts of home arise.
+sleep|We watch the swans that sleep in a shadowy place,\nAnd now and again one wakes and uplifts its head;\nHow still you are—your gaze is on my face—\nWe watch the swans and never a word is said.
+sleep|When night comes and you too are dark, lie down and be dark with a will. And when morning comes and you are still dark stand up and say to the day with a will, "I am still dark."
+sleep|idea:How Sleep Comes
+sleep|idea:Sleep Cleans and Consolidates
+overwhelmed|The state of vacancy should be brought to the utmost degree, and that of stillness guarded with unwearying vigour. All things alike go through their processes of activity, and then we see them return to their original state.
+overwhelmed|What is more restful than a mind at peace, and what more toilsome than anger? What is more at leisure than clemency, what fuller of business than cruelty?
+overwhelmed|A life too full of excitement is an exhausting life, in which continually stronger stimuli are needed to give the thrill that has come to be thought an essential part of pleasure.
+overwhelmed|idea:Deliberate Rest
+overwhelmed|idea:Knowing When You Have Enough
+overwhelmed|idea:Parkinson's Law
+work|Extreme busyness, whether at school or college, kirk or market, is a symptom of deficient vitality; and a faculty for idleness implies a catholic appetite and a strong sense of personal identity.
+work|It is the privilege of a tranquil and peaceful mind to review all the parts of its life: but the minds of busy men are like animals under the yoke, and cannot bend aside or look back.
+work|Men were not intended to work with the accuracy of tools, to be precise and perfect in all their actions.
+work|He who is too busy doing good finds no time to be good.
+work|How narrow is the vision that exalts the busyness of the ant above the singing of the grasshopper.
+work|It is not that I object to the work, mind you; I like work: it fascinates me.
+work|Little do ye know your own blessedness; for to travel hopefully is a better thing than to arrive, and the true success is to labour.
+work|And in keeping yourself with labour you are in truth loving life, and to love life through labour is to be intimate with life’s inmost secret.
+work|After all, the best part of a holiday is perhaps not so much to be resting yourself, as to see all the other fellows busy working.
+work|idea:Parkinson's Law
+work|idea:The Pareto Principle
+work|idea:The Zeigarnik Effect
+work|idea:Deep Work
+work|idea:Deliberate Rest
+work|idea:Knowing When You Have Enough
