@@ -954,3 +954,114 @@ Q|I often think that the night is more alive and more richly colored than the da
 P|The oldest comfort of all is in the Psalms, sung for three thousand years by people who knew long nights.
 Q|For his anger endureth but a moment; in his favour is life: weeping may endure for a night, but joy cometh in the morning.
 P|So tonight, when the light goes, it may be worth remembering that the night is not only an absence of day. It is the place where the body mends and the mind sorts its treasures; where we go alone, and dream, and sometimes meet the people we love. Weeping may endure for a night. But the night is also, every time, the way to morning.
+E|The shape of a day|Aristotle, Marcus Aurelius, William James, Proust, Mark Twain, Beckett, Annie Dillard and the new science of habit|4E7A6A|The examined life
+P|We tend to think of a life as a handful of large decisions: where to live, whom to love, what work to do. But most of a life is not decided at all. It is repeated. The first thing we reach for on waking, the road we take to work, the tone of voice we use when we are tired. Long before anyone studied habit in a laboratory, writers noticed that these small repetitions quietly add up to the shape of a life.
+Q|How we spend our days is, of course, how we spend our lives. What we do with this hour, and that one, is what we are doing.
+P|Aristotle made the same point about character itself. Nobody, he argued, is born brave or just. We become brave by doing brave things and just by doing just things, again and again, until they come naturally. Virtue, for him, was less like a talent than like a craft, learned the way a builder learns to build: by building.
+Q|So too then is it with the Virtues: for by acting in the various relations in which we are thrown with our fellow men, we come to be, some just, some unjust: and by acting in dangerous positions and being habituated to feel fear or confidence, we come to be, some brave, others cowards.
+P|Marcus Aurelius turned the idea inward. It is not only our actions that we repeat but our thoughts, and thoughts wear grooves too. What we dwell on each day becomes the colour of the mind that dwells on it.
+Q|Such as are thy habitual thoughts, such also will be the character of thy mind; for the soul is dyed by the thoughts.
+P|Seventeen centuries later the psychologist William James wrote a chapter on habit in his Principles of Psychology that is still quoted today. He admired habit for freeing the mind from a thousand small decisions, but he also saw the danger in it, and he wrote a warning to the young that is hard to read without a shiver.
+Q|Could the young but realize how soon they will become mere walking bundles of habits, they would give more heed to their conduct while in the plastic state. We are spinning our own fates, good or evil, and never to be undone. Every smallest stroke of virtue or of vice leaves its never so little scar.
+P|It is a sobering passage, but there is hope folded inside it. If the smallest strokes count against us, they also count for us. That is the central message of the new writers on habit. James Clear compares habits to compound interest: small, invisible gains that, kept up for long enough, change everything.
+I|Habits Compound
+P|Clear goes further. The deepest change, he suggests, is not in what we do but in who we believe we are, and every small action is evidence for one self-image or another.
+I|Every Action Is a Vote
+P|Proust, who knew more than most about the gap between wanting to write and writing, saw that great work comes not from great ambition but from ordinary, daily labour.
+Q|For just as it is not the desire to become famous but the habit of being laborious that enables us to produce a finished work, so it is not the activity of the present moment but wise reflexions from the past that help us to safeguard the future.
+P|How, then, do habits change? Here the old moralists and the new researchers part company a little. The moralists called for willpower. The psychologist Wendy Wood, after decades of study, suggests that our surroundings matter far more: make the good thing easy and the bad thing awkward, and behaviour follows.
+I|Shape the Room, Not the Will
+P|Mark Twain, as usual, was more realistic than the moralists.
+Q|Habit is habit, and not to be flung out of the window by any man, but coaxed down-stairs a step at a time.
+P|Coaxed down a step at a time: that is almost exactly what the behaviour scientist BJ Fogg recommends. Make the new habit so small you cannot fail, tie it to something you already do, and let it grow from there.
+I|Start Tiny
+P|None of this turns life into a machine. Habit has its shadow, and Beckett, who wrote a whole short book about Proust and habit, knew it well.
+Q|We have time to grow old. The air is full of our cries. But habit is a great deadener.
+P|Part of the art, then, is noticing when a routine has stopped serving the life it was built for, and being willing to begin again. But for the most part our habits are the quiet way we choose, day after day, who we will be. The day is the unit, and the day, in the end, is the life.
+E|Getting it wrong|Goethe, Samuel Smiles, Tagore, Gibran, George Eliot, Neil Gaiman, Theodore Roosevelt and the new thinking on failure|B0703A|Courage
+P|Nobody likes being wrong. Getting something wrong in front of other people can feel like a small public death, and many of us arrange our lives to avoid it. We don't raise the hand, don't send the manuscript, don't try the dance. Goethe, who tried almost everything, from poetry and theatre to botany and a theory of colour that turned out mostly mistaken, had little patience with that kind of caution.
+Q|There are people who make no mistakes because they never wish to do anything worth doing.
+P|The Victorians, who believed fiercely in self-improvement, made failure part of the method. Samuel Smiles, whose Self-Help sold more copies in its day than most novels, filled it with inventors and engineers who failed their way forward.
+Q|We learn wisdom from failure much more than from success. We often discover what will do, by finding out what will not do; and probably he who never made a mistake never made a discovery.
+P|This is how science works, too. A good hypothesis is a guess that is ready to be shown wrong, and most of what we know was reached by ruling out what turned out to be false. Tagore said it in a single line, as he so often did.
+Q|The stream of truth flows through its channels of mistakes.
+P|Modern psychology has added a twist: what we make of a failure matters as much as the failure itself. Carol Dweck's research suggested that people who believe ability can grow tend to treat a setback as information, while people who believe talent is fixed treat it as a verdict on who they are.
+I|Growth Mindset
+P|There is another trap, subtler than the first: judging a decision only by how it turned out. The former poker player Annie Duke calls it resulting. A wise choice can end badly through bad luck, and a foolish one can end well, and if we learn only from outcomes we learn the wrong lessons.
+I|Don't Judge a Decision by Its Outcome
+P|Separating the choice from the luck is a kind of mercy towards ourselves. So is refusing to let one failure stand for the whole person. Gibran, in The Prophet, made the point with the sea.
+Q|To measure you by your smallest deed is to reckon the power of ocean by the frailty of its foam. To judge you by your failures is to cast blame upon the seasons for their inconstancy.
+P|George Eliot, who wrote with unmatched tenderness about people's errors, asked for something like friendship with imperfection, our own and other people's.
+Q|We must have some comradeship with imperfection; and it is, happily, possible to feel gratitude even where we discern a mistake that may have been injurious, the vehicle of the mistake being an affectionate intention prosecuted through a life-time of kindly offices.
+P|Comradeship is the right word. A mistake is less an enemy than a companion on any road worth walking. Neil Gaiman, in a New Year's message to his readers, turned the usual wish on its head.
+Q|I hope that in this year to come, you make mistakes. Because if you are making mistakes, then you are making new things, trying new things, learning, living, pushing yourself, changing yourself, changing your world. You're doing things you've never done before, and more importantly, you're Doing Something. So that's my wish for you, and all of us, and my wish for myself. Make New Mistakes. Make glorious, amazing mistakes. Make mistakes nobody's ever made before. Don't freeze, don't stop, don't worry that it isn't good enough, or it isn't perfect, whatever it is: art, or love, or work or family or life. Whatever it is you're scared of doing, Do it. Make your mistakes, next year and forever.
+P|Theodore Roosevelt, who lost his mother and his young wife on the same day and went on to a life of almost relentless trying, put the stakes plainly.
+Q|It is hard to fail, but it is worse never to have tried to succeed.
+P|None of this makes failure pleasant. It stings, and perhaps it should, because the sting is how we learn what mattered to us. But never risking the sting costs more. The bill simply arrives later and more quietly, as the list of things we never tried.
+E|The comparison trap|Seneca, Thackeray, Schopenhauer, Turgenev, Leopardi, Jung, Gibran and the psychology of envy|6A5A8C|The examined life
+P|Ask people how well off they are, and their answer often depends less on what they have than on what the people around them have. A salary that felt like riches in one office feels meagre in the next. Psychologists have studied this for more than seventy years.
+I|Social Comparison
+P|Comparison is not all bad. It is how children learn and how we tell whether we are on course. But it has a dark twin, and that twin is envy. Seneca, who knew the glittering careers of Rome from the inside, warned his readers not to envy the man in purple.
+Q|When, therefore, you see a man often wear the purple robes of office, and hear his name often repeated in the forum, do not envy him: he gains these things by losing so much of his life.
+P|Envy looks only at what others have, never at what it cost them. Thackeray, who spent a whole novel among the strivers and climbers of Vanity Fair, noticed how often the people we envy are not happy at all.
+Q|Many rich people, whom we poor devils are in the habit of envying, lead contentedly an existence like that above described.
+P|Even when we catch up, it rarely helps. Psychologists describe a treadmill: whatever we gain soon becomes normal, and our eyes move on to the next person ahead.
+I|The Hedonic Treadmill
+P|Schopenhauer, who was not an optimist about much, thought that character decides far more of our happiness than circumstance does.
+Q|A good, temperate, gentle character can be happy in needy circumstances, whilst a covetous, envious and malicious man, even if he be the richest in the world, goes miserable.
+P|Today the trap is set more cleverly than ever. A phone shows us the best moments of hundreds of lives at once, and it is only natural to set our ordinary days against them. But the spiral itself is old. Turgenev's superfluous man described it perfectly, more than a century and a half before anyone scrolled.
+Q|I analysed myself to the last thread, compared myself with others, recalled the slightest glances, smiles, words of the people to whom I had tried to open myself out, put the worst construction on everything, laughed vindictively at my own pretensions to 'be like every one else,'—and suddenly, in the midst of my laughter, collapsed utterly into gloom, sank into absurd dejection, and then began again as before—went round and round, in fact, like a squirrel on its wheel.
+P|Is there a way out? Leopardi suggested that the truly great escape comparison by measuring themselves against something higher than other people.
+Q|So it is that nearly all great men are modest: they compare themselves continually not with others but with the idea of perfection they hold before their minds, infinitely clearer and greater than the one the crowd possesses; and they consider how far they are from attaining it.
+P|Jung went further still. In the private book of visions he kept for sixteen years, he wrote a line that reads almost like a prescription.
+Q|What is to come will be created in you and from you. Hence look into yourself. Do not compare, do not measure. No other way is like yours.
+P|The writer Morgan Housel makes the same point in the language of money. Without a sense of enough, he argues, no amount brings peace, because the goalposts move with every step.
+I|Knowing When You Have Enough
+P|Gibran, as ever, found the sharpest way to say it.
+Q|The silence of the envious is too noisy.
+P|Envy is loud inside the person who feels it and silent to everyone else. The cure is not to stop seeing other people but to see them more fully: as people with their own costs and griefs, walking their own roads, and not as runners in our race.
+E|In praise of rest|Stevenson, Lao Tzu, Tagore, Montaigne, Thoreau, Dickinson and the case for slowing down|3A6A7A|How to be alone
+P|We live in an age that admires busyness. Asked how we are, many of us answer "busy" in a tone that is half complaint and half boast. Robert Louis Stevenson, in an essay called An Apology for Idlers, saw through it nearly a century and a half ago.
+Q|Extreme busyness, whether at school or college, kirk or market, is a symptom of deficient vitality; and a faculty for idleness implies a catholic appetite and a strong sense of personal identity.
+P|Stevenson was no idler himself. He wrote constantly, often while ill. His point was about appetite: someone who can be idle has room for curiosity, wandering and talk, for all the things that never appear on a list of tasks. Busyness, he saw, has a hidden cost.
+Q|Perpetual devotion to what a man calls his business, is only to be sustained by perpetual neglect of many other things.
+P|Lao Tzu, more than two thousand years earlier, had used an image that anyone who has stood by a pond will recognise. The quickest way to clear muddy water is to stop stirring it.
+Q|Who can make the muddy water clear? Let it be still, and it will gradually become clear. Who can secure the condition of rest? Let movement go on, and the condition of rest will gradually arise.
+P|Rest is not the opposite of a good life but part of its rhythm. Tagore asked for the kind of idleness that is not guilty or restless, but deep and calm.
+Q|Let my doing nothing when I have nothing to do become untroubled in its depth of peace like the evening in the seashore when the water is silent.
+P|Science has begun to say the same. While we sleep, the brain clears away waste and files the day's learning into memory. Even daydreaming has its uses: when we stop concentrating, a network of brain regions becomes more active that seems to help us remember, imagine and make sense of ourselves.
+I|Sleep Cleans and Consolidates
+I|The Default Mode
+P|Montaigne, who retired to a tower full of books at thirty-eight and spent the rest of his life writing about whatever came into his head, understood that pleasure needs emptiness around it.
+Q|He who will not give himself leisure to be thirsty can never find the true pleasure of drinking.
+P|The writer Cal Newport, after studying the working lives of scientists and artists, argues that the best work has often been done at a natural, uneven pace, with seasons of intensity and seasons of rest.
+I|Slow Productivity
+P|Thoreau, watching the new telegraph wires go up in the 1850s, wondered whether speed was worth anything if there was nothing much to say.
+Q|We are in great haste to construct a magnetic telegraph from Maine to Texas; but Maine and Texas, it may be, have nothing important to communicate.
+P|And Oliver Burkeman reminds us of the plainest fact of all: we have about four thousand weeks, and we will never get everything done. Accepting that is not defeat. It is what lets us stop running long enough to notice where we are.
+I|Four Thousand Weeks
+P|Emily Dickinson, who rarely left her father's house, found her own way of keeping a day of rest.
+Q|Some keep the Sabbath going to church;\nI keep it staying at home,\nWith a bobolink for a chorister,\nAnd an orchard for a dome.
+P|A day kept like that is not wasted. Rest is how the water clears, how the field recovers, how the mind finds what it was looking for while it was looking elsewhere. To rest well is not to stop living. It is to live at a pace where living can be felt.
+E|Thank you|Cicero, Seneca, Epicurus, Wordsworth, Hamsun, Gibran, George Herbert and Saadi on gratitude|C08A3A|Love in many forms
+P|Of all the virtues, gratitude may be the quietest. It makes no speeches and wins no battles. And yet some of the oldest voices we have rank it above all the others. Cicero, the Roman orator, said so in a speech defending a friend.
+Q|Gratitude is not only the greatest of virtues, but the parent of all the others.
+P|Seneca wrote seven whole books on giving and receiving. He noticed that gratitude needs something many of us lack: the habit of looking back. A person always rushing toward the next thing has no time to notice what has already been given.
+Q|How can any man feel gratitude for benefits, if he skips through his whole life entirely engrossed with the present and the future?
+P|Epicurus, who is often remembered as a philosopher of pleasure, turned out to be a philosopher of memory too. Past joys, he taught, are not lost. They can be returned to, and they can steady us when the present is hard.
+Q|We must heal our misfortunes by the grateful recollection of what has been and by the recognition that it is impossible to make undone what has been done.
+P|Modern psychology has tested these old intuitions and found that, by and large, they hold. People who regularly notice what they are grateful for tend to feel a little happier and more connected, though the effects are modest rather than miraculous.
+I|Gratitude
+P|Part of the secret seems to be attention. Gratitude is a way of savouring: of slowing down enough to let a good thing actually register.
+I|Savouring
+P|The best gratitude is not polite but overwhelming. In Knut Hamsun's novel Pan, a young man living alone in a hut in the northern forests is struck one night by the sheer fact of being alive.
+Q|Thanks for my life, for my breath, for the boon of being alive to-night; thanks from my heart for these!
+P|Wordsworth found that the smallest things could set off the same feeling, so much that it went beyond words.
+Q|Thanks to the human heart by which we live,\nThanks to its tenderness, its joys, and fears,\nTo me the meanest flower that blows can give\nThoughts that do often lie too deep for tears.
+P|Gratitude is also how we keep what is gone. Gibran, writing about pleasure, suggests remembering our joys the way farmers remember a good season.
+Q|They should remember their pleasures with gratitude, as they would the harvest of a summer.
+P|The poet George Herbert, a country parson who died young, ended one of his poems with a prayer that asks for exactly one more gift.
+Q|Thou that hast given so much to me,\nGive one thing more, a grateful heart.
+P|A grateful heart is the gift that makes every other gift visible. Without it, the good things in a life pass by unnoticed; with it, even an ordinary morning becomes something given. The Persian poet Saadi reminds us that it is not a matter of saying the words.
+Q|Render thanks each moment from thy heart, for gratitude is not the work of the tongue alone.
+P|Gratitude, then, is not a debt to be paid off but a way of seeing. It does not require that life be easy, only that we look at it long enough to see what is there.
