@@ -14,7 +14,3 @@
 *.keystore
 !app/debug.keystore
 .kotlin/
-# Piper voices for the test build: downloaded by tools/piper/fetch.sh, too big for git.
-/app/libs/*.aar
-/app/src/preview/assets/piper/*.onnx
-/app/src/preview/assets/piper/tokens.txt

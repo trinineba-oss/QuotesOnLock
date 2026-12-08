@@ -1,16 +1,20 @@
 package com.trinineba.quotesonlock
 
-import android.speech.tts.Voice
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.width
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Slider
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -19,143 +23,242 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 
+// Commas, so a change to the pacing can be heard.
 private val SAMPLE = Quote(
-    text = "The soul is dyed by the colour of its thoughts.",
+    text = "Love the art which you have learned, humble though it be, and in it find your recreation.",
     author = "Marcus Aurelius",
 )
 
-/** A readable name for a voice: its language and region, numbered when there are several, and how it sounds. */
-private fun voiceLabel(voice: Voice, all: List<Voice>): String {
-    val same = all.filter { it.locale == voice.locale }
-    val base = voice.locale.displayName + if (same.size > 1) " · ${same.indexOf(voice) + 1}" else ""
-    val notes = listOfNotNull(
-        "natural".takeIf { voice.quality >= Voice.QUALITY_HIGH },
-        "online".takeIf { voice.isNetworkConnectionRequired },
-    )
-    return if (notes.isEmpty()) base else "$base (${notes.joinToString(", ")})"
-}
+private val Online = Color(0xFF2F4A3A) to Color(0xFFBFE6CB)
+private val OnPhone = Color(0xFF3B3A46) to Color(0xFFD0CDE6)
 
-/** Appearance › Read aloud: speed, voice, the lock-screen button and a sample. */
+/** Appearance › Read aloud: the voice, how it sounds, and the lock-screen button. */
 @Composable
 fun ReadAloudSettings(prefs: QuotePrefs, onLockScreenChanged: () -> Unit) {
     val context = LocalContext.current
     var rate by remember { mutableFloatStateOf(prefs.voiceRate) }
+    var pitch by remember { mutableFloatStateOf(prefs.voicePitch) }
+    var pacing by remember { mutableIntStateOf(prefs.voicePacing) }
+    var warmth by remember { mutableIntStateOf(prefs.voiceWarmth) }
+    var online by remember { mutableStateOf(prefs.onlineVoices) }
     var voiceName by remember { mutableStateOf(prefs.voiceName) }
     var notifRead by remember { mutableStateOf(prefs.notifRead) }
     var natural by remember { mutableStateOf(prefs.naturalVoice) }
-    var voices by remember { mutableStateOf(emptyList<Voice>()) }
-    var menu by remember { mutableStateOf(false) }
+    var choices by remember { mutableStateOf(emptyList<QuoteVoice.VoiceChoice>()) }
+    var needsData by remember { mutableStateOf(false) }
+    var showAll by remember { mutableStateOf(false) }
     val speaking by QuoteVoice.speaking.collectAsState()
-    val bundled = remember { BundledVoices.get(context) }
     LaunchedEffect(Unit) {
-        bundled?.warmUp()
-        QuoteVoice.warmUp(context) { voices = QuoteVoice.voices() }
-    }
-
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        if (bundled != null) Text(
-            "This test build has its own voices (Piper), which run on your phone with nothing sent anywhere. " +
-                "They read quotes by default; the first reading takes a moment while the voice loads. Rare words may sound odd.",
-            style = MaterialTheme.typography.bodySmall,
-        )
-        Text(
-            "Tap the speaker beside a quote to hear it, using your phone's own voices. The words light up as they are read. " +
-                "For the most natural sound, pick a voice marked natural; voices marked online sound best but need the internet. " +
-                "More voices: Voice settings › Speech Services by Google › Install voice data.",
-            style = MaterialTheme.typography.bodySmall,
-        )
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("Speed", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.width(78.dp))
-            Slider(
-                value = rate,
-                onValueChange = { rate = it },
-                onValueChangeFinished = { prefs.voiceRate = rate },
-                valueRange = 0.5f..1.3f,
-                modifier = Modifier.weight(1f),
-            )
-            Text("%.2f×".format(rate), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.width(52.dp), textAlign = TextAlign.End)
+        QuoteVoice.warmUp(context) {
+            choices = QuoteVoice.choices()
+            needsData = QuoteVoice.needsVoiceData()
         }
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("Voice", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.width(78.dp))
-            Box(Modifier.weight(1f)) {
-                val current = voices.firstOrNull { it.name == voiceName }
-                val ownName = bundled?.let { b ->
-                    val id = if (voiceName.isEmpty()) b.voices.first().first else voiceName.removePrefix(QuoteVoice.BUNDLED)
-                    b.voices.firstOrNull { it.first == id && (voiceName.isEmpty() || voiceName.startsWith(QuoteVoice.BUNDLED)) }?.second
-                }
-                TextButton(onClick = { menu = true }, enabled = voices.isNotEmpty() || bundled != null) {
-                    Text(
-                        when {
-                            ownName != null -> "Piper · $ownName"
-                            current != null -> voiceLabel(current, voices)
-                            bundled != null -> "Phone's best voice"
-                            else -> "Best available"
-                        } + " ▾",
+    }
+    fun sample() = QuoteVoice.speak(context, SAMPLE)
+
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        SettingsCard("Voice") {
+            Text(
+                "Tap the speaker beside any quote to hear it. Words light up as they're read.",
+                style = MaterialTheme.typography.bodySmall,
+            )
+            if (choices.isEmpty()) {
+                Text("Best available voice", style = MaterialTheme.typography.bodyMedium)
+            } else {
+                val shown = if (showAll) choices else choices.take(5)
+                val selected = choices.firstOrNull { c ->
+                    c.id == voiceName || c.local?.name == voiceName || c.network?.name == voiceName
+                }?.id ?: choices.first().id
+                shown.forEachIndexed { i, c ->
+                    VoiceRow(
+                        choice = c,
+                        selected = c.id == selected,
+                        recommended = i == 0,
+                        online = online,
+                        onSelect = { voiceName = c.id; prefs.voiceName = c.id; sample() },
+                        onPlay = { QuoteVoice.preview(context, SAMPLE, c.id) },
                     )
                 }
-                DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                    bundled?.voices?.forEach { (id, label) ->
-                        DropdownMenuItem(text = { Text("Piper · $label") }, onClick = {
-                            val v = QuoteVoice.BUNDLED + id
-                            voiceName = v; prefs.voiceName = v; menu = false
-                            QuoteVoice.speak(context, SAMPLE)
-                        })
-                    }
-                    DropdownMenuItem(text = { Text(if (bundled != null) "Phone's best voice" else "Best available (automatic)") }, onClick = {
-                        val v = if (bundled != null) "phone" else ""
-                        voiceName = v; prefs.voiceName = v; menu = false
-                        QuoteVoice.speak(context, SAMPLE)
-                    })
-                    voices.forEach { v ->
-                        DropdownMenuItem(text = { Text(voiceLabel(v, voices)) }, onClick = {
-                            voiceName = v.name; prefs.voiceName = v.name; menu = false
-                            QuoteVoice.speak(context, SAMPLE)
-                        })
-                    }
+                if (choices.size > 5) TextButton(onClick = { showAll = !showAll }) {
+                    Text(if (showAll) "Fewer voices" else "All voices on this phone (${choices.size}) ›")
                 }
             }
-        }
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f)) {
-                Text("Natural voice in Solace")
+            SwitchRow(
+                "Use online voices when connected",
+                "The most natural sound. Off: always the on-phone voice, which never waits for a signal.",
+                online,
+            ) { online = it; prefs.onlineVoices = it; sample() }
+            if (needsData) Row(
+                Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Color(0xFF2B3330)).padding(12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
                 Text(
-                    "Guided sessions, practices and Wind down are read by a recorded natural voice, kept in the app. " +
-                        "Off: your phone's voice reads them. Quotes always use your phone's voice.",
+                    "Google's high-quality voices aren't installed yet. They're free and make every voice clearer.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = Color(0xFFCFE1D6),
+                    modifier = Modifier.weight(1f),
+                )
+                TextButton(onClick = { QuoteVoice.installVoiceData(context) }) { Text("Install ›") }
+            }
+        }
+
+        SettingsCard("Sound") {
+            LabeledSlider("Speed", "%.2f×".format(rate), rate, 0.5f..1.3f, { rate = it }, { prefs.voiceRate = rate; sample() })
+            LabeledSlider(
+                "Pitch",
+                when {
+                    pitch < 0.98f -> "Calmer"
+                    pitch > 1.02f -> "Brighter"
+                    else -> "Natural"
+                },
+                pitch, 0.75f..1.2f, { pitch = it }, { prefs.voicePitch = pitch; sample() },
+            )
+            Column {
+                Text("Pacing", style = MaterialTheme.typography.bodyLarge)
+                Text(
+                    "How long it rests at commas, between sentences and before the author's name.",
                     style = MaterialTheme.typography.bodySmall,
                 )
+                Segmented(listOf("Brisk", "Natural", "Unhurried"), pacing) { pacing = it; prefs.voicePacing = it; sample() }
             }
-            Switch(checked = natural, onCheckedChange = { natural = it; prefs.naturalVoice = it })
+            Column {
+                SwitchRow(
+                    "Warmth",
+                    "A soft, fuller tone with a little room around the voice, like someone reading nearby.",
+                    warmth >= 0,
+                ) { on ->
+                    warmth = if (on) 1 else -1
+                    prefs.voiceWarmth = warmth
+                    sample()
+                }
+                if (warmth >= 0) Segmented(listOf("Subtle", "Warm", "Room"), warmth) { warmth = it; prefs.voiceWarmth = it; sample() }
+            }
         }
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f)) {
-                Text("Read aloud on the lock-screen card")
-                Text("Puts a \"Read aloud\" button on the card in place of Pause.", style = MaterialTheme.typography.bodySmall)
-            }
-            Switch(checked = notifRead, onCheckedChange = {
+
+        SettingsCard("Also") {
+            SwitchRow(
+                "Natural voice in Solace",
+                "Guided sessions, practices and Wind down use a recorded voice kept in the app. Off: the voice chosen above.",
+                natural,
+            ) { natural = it; prefs.naturalVoice = it }
+            SwitchRow("Read aloud on the lock-screen card", "Puts a \"Read aloud\" button on the card in place of Pause.", notifRead) {
                 notifRead = it
                 prefs.notifRead = it
                 onLockScreenChanged()
-            })
-        }
-        // Test build only: what the voice last did, so a problem can be reported.
-        if (bundled != null) {
-            val status = remember(speaking) { bundled.status }
-            if (status.isNotEmpty()) Text("Voice log:\n$status", style = MaterialTheme.typography.labelSmall)
-        }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedButton(onClick = { QuoteVoice.toggle(context, SAMPLE) }) {
-                Text(if (speaking == SAMPLE.text) "Stop" else "Try it")
             }
-            TextButton(onClick = { QuoteVoice.openSettings(context) }) { Text("Voice settings") }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedButton(onClick = { QuoteVoice.toggle(context, SAMPLE) }) {
+                    Text(if (speaking == SAMPLE.text) "Stop" else "▶  Try it")
+                }
+                TextButton(onClick = { QuoteVoice.openSettings(context) }) { Text("Voice settings") }
+            }
+        }
+    }
+}
+
+@Composable
+private fun VoiceRow(
+    choice: QuoteVoice.VoiceChoice,
+    selected: Boolean,
+    recommended: Boolean,
+    online: Boolean,
+    onSelect: () -> Unit,
+    onPlay: () -> Unit,
+) {
+    val accent = MaterialTheme.colorScheme.primary
+    val usesOnline = online && choice.network != null
+    val (tagBg, tagFg) = if (usesOnline) Online else OnPhone
+    val note = when {
+        usesOnline && choice.localInstalled -> "Most natural · on-phone version without a signal"
+        usesOnline -> "Most natural · needs a connection"
+        else -> "Works anywhere, no signal needed"
+    }
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(14.dp))
+            .background(if (selected) accent.copy(alpha = 0.14f) else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.05f))
+            .then(if (selected) Modifier.border(1.dp, accent.copy(alpha = 0.55f), RoundedCornerShape(14.dp)) else Modifier)
+            .clickable(role = Role.RadioButton, onClick = onSelect)
+            .padding(start = 2.dp, end = 10.dp, top = 6.dp, bottom = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        RadioButton(selected = selected, onClick = onSelect)
+        Column(Modifier.weight(1f)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(choice.title, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f, fill = false))
+                Text(
+                    if (usesOnline) "ONLINE" else "ON PHONE",
+                    fontSize = 10.sp,
+                    fontWeight = FontWeight.Medium,
+                    color = tagFg,
+                    modifier = Modifier.padding(start = 6.dp).clip(RoundedCornerShape(8.dp)).background(tagBg).padding(horizontal = 6.dp, vertical = 1.dp),
+                )
+            }
+            Text(if (recommended) "Recommended · $note" else note, style = MaterialTheme.typography.bodySmall)
+        }
+        Box(
+            Modifier.size(34.dp).clip(CircleShape).background(accent).clickable(onClickLabel = "Hear ${choice.title}", onClick = onPlay),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text("▶", color = MaterialTheme.colorScheme.onPrimary, fontSize = 13.sp)
+        }
+    }
+}
+
+@Composable
+private fun SwitchRow(title: String, body: String, checked: Boolean, onChange: (Boolean) -> Unit) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Column(Modifier.weight(1f).padding(end = 12.dp)) {
+            Text(title, style = MaterialTheme.typography.bodyLarge)
+            Text(body, style = MaterialTheme.typography.bodySmall)
+        }
+        Switch(checked = checked, onCheckedChange = onChange)
+    }
+}
+
+/** A row of choices, one picked (Brisk · Natural · Unhurried). */
+@Composable
+private fun Segmented(options: List<String>, selected: Int, onSelect: (Int) -> Unit) {
+    val accent = MaterialTheme.colorScheme.primary
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .padding(top = 8.dp)
+            .clip(RoundedCornerShape(14.dp))
+            .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f))
+            .padding(3.dp),
+        horizontalArrangement = Arrangement.spacedBy(3.dp),
+    ) {
+        options.forEachIndexed { i, label ->
+            val on = i == selected
+            Text(
+                label,
+                textAlign = TextAlign.Center,
+                style = MaterialTheme.typography.labelLarge,
+                color = if (on) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier
+                    .weight(1f)
+                    .clip(RoundedCornerShape(11.dp))
+                    .background(if (on) accent else Color.Transparent)
+                    .clickable(role = Role.RadioButton) { onSelect(i) }
+                    .padding(vertical = 8.dp),
+            )
         }
     }
 }

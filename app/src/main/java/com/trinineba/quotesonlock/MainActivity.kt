@@ -2464,9 +2464,7 @@ private fun QuotesScreen(
             1 -> appearanceCardTab()
             2 -> appearanceElsewhereTab()
             else -> item(key = "ap-voice") {
-                SettingsCard("Read aloud") {
-                    ReadAloudSettings(prefs) { refreshNotification() }
-                }
+                ReadAloudSettings(prefs) { refreshNotification() }
             }
         }
     }

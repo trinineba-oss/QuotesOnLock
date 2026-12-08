@@ -6,6 +6,8 @@ import android.media.AudioAttributes
 import android.media.AudioFocusRequest
 import android.media.AudioManager
 import android.media.MediaPlayer
+import android.media.audiofx.EnvironmentalReverb
+import android.media.audiofx.Equalizer
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -51,9 +53,10 @@ object QuoteVoice {
 
     /**
      * One piece of speech. [map] gives, for each character spoken, its place in the quote's shown text, so the
-     * screen can highlight what is being said; it is null for the title, byline and explanations.
+     * screen can highlight what is being said; it is null for the title, byline and explanations. [pitch] is
+     * relative to the chosen pitch (the author is read a little lower).
      */
-    class Segment(val text: String, val map: IntArray?, val pauseAfterMs: Long)
+    class Segment(val text: String, val map: IntArray?, val pauseAfterMs: Long, val pitch: Float = 1f)
 
     // Each reading gets a new generation, so callbacks from a reading that was stopped are ignored.
     private var generation = 0
@@ -96,8 +99,8 @@ object QuoteVoice {
         app = context.applicationContext
         rateFactor = 1f
         duck = true
+        quoteMode = true
         val parts = segments(quote)
-        bundledChoice()?.let { voice -> sayBundled(quote.text, parts, voice); return }
         val engine = tts
         if (engine == null || !ready) {
             pending = quote.text to parts
@@ -111,6 +114,15 @@ object QuoteVoice {
     // A guided session can slow the voice down and leave the calming sounds at their own level.
     private var rateFactor = 1f
     private var duck = true
+    // Quotes get the pacing setting (rests at commas, between sentences, before the author); sessions keep their own.
+    private var quoteMode = false
+
+    /** Reads [quote] with the voice [choiceId] without choosing it (the play buttons in the settings). */
+    fun preview(context: Context, quote: Quote, choiceId: String) {
+        previewVoice = choiceId
+        speak(context, quote)
+    }
+    private var previewVoice: String? = null
 
     /**
      * Reads prepared [parts] (a guided session, a passage) under [key]; [slower] multiplies the user's speed,
@@ -120,6 +132,7 @@ object QuoteVoice {
         app = context.applicationContext
         rateFactor = slower
         duck = duckSounds
+        quoteMode = false
         // Every line already recorded in the natural voice (guided sessions, practices, Wind down): play those.
         if (parts.isNotEmpty() && QuotePrefs(app).naturalVoice) {
             val ids = parts.map { recordings()[normal(it.text)] }
@@ -128,7 +141,6 @@ object QuoteVoice {
                 return
             }
         }
-        bundledChoice()?.let { voice -> sayBundled(key, parts, voice); return }
         val engine = tts
         if (engine == null || !ready) {
             pending = key to parts
@@ -144,62 +156,8 @@ object QuoteVoice {
         generation++
         clearTimings()
         tts?.stop()
-        if (::app.isInitialized) BundledVoices.get(app)?.stop()
         releasePlayer()
         done()
-    }
-
-    // ---- a voice that ships with the app (the test build's Piper voices), used in place of the phone's when there is one
-
-    /** Settings value that picks a bundled voice ("bundled:cori"); "" means the default, which is the bundled one. */
-    const val BUNDLED = "bundled:"
-
-    /** The bundled voice to read with, or null for the phone's voice. */
-    private fun bundledChoice(): String? {
-        val b = BundledVoices.get(app) ?: return null
-        val wanted = QuotePrefs(app).voiceName
-        return when {
-            wanted.isEmpty() -> b.voices.first().first
-            wanted.startsWith(BUNDLED) -> wanted.removePrefix(BUNDLED).takeIf { id -> b.voices.any { it.first == id } } ?: b.voices.first().first
-            else -> null
-        }
-    }
-
-    private fun sayBundled(key: String, parts: List<Segment>, voice: String) {
-        val bundled = BundledVoices.get(app) ?: return
-        tts?.stop()
-        releasePlayer()
-        pending = null
-        if (duck) requestFocus()
-        val gen = ++generation
-        clearTimings()
-        segments = parts
-        mutable.value = key
-        readingRange.value = null
-        if (parts.isEmpty()) { done(); return }
-        // The speed setting's default (0.85) is the voice's own pace.
-        val speed = (QuotePrefs(app).voiceRate / 0.85f * rateFactor).coerceIn(0.5f, 1.6f)
-        bundled.speak(
-            parts.map { SpokenText.forVoice(it.text) }, parts.map { it.pauseAfterMs }, speed, voice,
-            onStart = { i ->
-                main.post {
-                    if (gen == generation) readingRange.value = parts.getOrNull(i)?.map?.takeIf { it.isNotEmpty() }?.let { it.first()..it.last() }
-                }
-            },
-            onEnd = { ok ->
-                main.post {
-                    if (gen != generation) return@post
-                    if (ok) done() else {
-                        // The bundled voice failed: read it with the phone's voice instead.
-                        val engine = tts
-                        if (engine != null && ready) say(engine, key, parts) else {
-                            pending = key to parts
-                            if (engine == null) tts = TextToSpeech(app) { status -> onReady(status) }
-                        }
-                    }
-                }
-            },
-        )
     }
 
     // ---- the natural voice: lines recorded for the app (res/raw/voice_index.txt), played in place of the phone's voice
@@ -269,18 +227,81 @@ object QuoteVoice {
     }
 
     /**
-     * The voices for the phone's language (and English), most natural first, for the settings. Voices that need
-     * the internet are included, as they are often the most natural, and marked as such in the list.
+     * One voice as the settings offer it: the phone's engine often has two of each, one on the phone and one
+     * online (Google's online ones sound most natural). [local] is null when only the online one is there or the
+     * phone one isn't downloaded; [localInstalled] says whether it is.
      */
-    fun voices(): List<Voice> {
+    class VoiceChoice(
+        val id: String, val title: String, val local: Voice?, val network: Voice?, val localInstalled: Boolean,
+    )
+
+    private fun base(v: Voice) = v.name.removeSuffix("-local").removeSuffix("-network")
+
+    // Google's voices don't say whether they are a man's or a woman's; these are the ones known.
+    private val googleVoices = mapOf(
+        "iob" to "woman", "iog" to "woman", "iol" to "man", "iom" to "man", "sfg" to "woman", "tpc" to "woman",
+        "tpd" to "man", "tpf" to "woman", "gba" to "woman", "gbb" to "man", "gbc" to "woman", "gbd" to "man",
+        "gbg" to "woman", "rjs" to "man", "aua" to "woman", "aub" to "man", "auc" to "woman", "aud" to "man",
+        "ahp" to "woman", "cxx" to "woman", "ene" to "woman", "end" to "man",
+    )
+    private val accents = mapOf(
+        "GB" to "British", "US" to "American", "AU" to "Australian", "IE" to "Irish", "IN" to "Indian",
+        "NG" to "Nigerian", "ZA" to "South African", "CA" to "Canadian", "NZ" to "New Zealand",
+    )
+
+    /** The voices for the phone's language (and English), best first: the phone's own region, then British, American and the rest. */
+    fun choices(): List<VoiceChoice> {
         val engine = tts ?: return emptyList()
         if (!ready) return emptyList()
-        val lang = Locale.getDefault().language
-        return runCatching { engine.voices.orEmpty() }.getOrDefault(emptySet())
-            .filter { it.features?.contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED) != true }
-            .filter { it.locale.language == lang || it.locale.language == "en" }
-            .sortedWith(compareBy<Voice>({ it.locale.language != lang }, { -it.quality }, { it.isNetworkConnectionRequired }, { it.name }))
+        val here = Locale.getDefault()
+        val all = runCatching { engine.voices.orEmpty() }.getOrDefault(emptySet())
+            .filter { it.locale.language == here.language || it.locale.language == "en" }
+        val order = listOf(here.country, "GB", "US", "AU", "IE", "IN")
+        val list = all.groupBy { base(it) }.mapNotNull { (id, vs) ->
+            val network = vs.firstOrNull { it.isNetworkConnectionRequired }
+            val local = vs.firstOrNull { !it.isNetworkConnectionRequired }
+            val installed = local != null && local.features?.contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED) != true
+            if (!installed && network == null) return@mapNotNull null
+            val loc = (local ?: network)!!.locale
+            val place = if (loc.language == "en") accents[loc.country] ?: loc.displayCountry.ifEmpty { "English" } else loc.displayName
+            val who = googleVoices[id.substringAfter("-x-", "").take(3)]
+            VoiceChoice(id, if (who != null) "$place · $who" else place, local, network, installed)
+        }.sortedWith(
+            compareBy<VoiceChoice>(
+                { (it.local ?: it.network)!!.locale.language != here.language && here.language != "en" },
+                { order.indexOf((it.local ?: it.network)!!.locale.country).let { i -> if (i < 0) order.size else i } },
+                { it.network == null },
+                { !it.localInstalled },
+                { -((it.local ?: it.network)!!.quality) },
+                { it.id },
+            ),
+        )
+        // Number voices that would share a name ("British · woman 2").
+        val seen = HashMap<String, Int>()
+        val totals = list.groupingBy { it.title }.eachCount()
+        return list.map { c ->
+            if ((totals[c.title] ?: 0) < 2) c else {
+                val n = (seen[c.title] ?: 0) + 1
+                seen[c.title] = n
+                VoiceChoice(c.id, "${c.title} $n", c.local, c.network, c.localInstalled)
+            }
+        }
     }
+
+    /** True when the phone's engine is Google's and the voice it would read with first isn't downloaded. */
+    fun needsVoiceData(): Boolean {
+        val engine = tts ?: return false
+        if (!ready || engine.defaultEngine != GOOGLE) return false
+        return choices().firstOrNull()?.localInstalled == false
+    }
+
+    fun installVoiceData(context: Context) {
+        runCatching {
+            context.startActivity(Intent(TextToSpeech.Engine.ACTION_INSTALL_TTS_DATA).setPackage(GOOGLE).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        }.onFailure { openSettings(context) }
+    }
+
+    private const val GOOGLE = "com.google.android.tts"
 
     /** Starts the engine early (for the settings' voice list) without saying anything. */
     fun warmUp(context: Context, then: () -> Unit = {}) {
@@ -321,9 +342,9 @@ object QuoteVoice {
             }
 
             override fun onRangeStart(utteranceId: String?, start: Int, end: Int, frame: Int) {
-                val map = segmentOf(utteranceId)?.map ?: return
-                if (start < 0 || end <= start || start >= map.size) return
-                val range = map[start]..map[(end - 1).coerceAtMost(map.size - 1)]
+                segmentOf(utteranceId)?.map ?: return
+                val i = utteranceId!!.substringAfter(':').toIntOrNull() ?: return
+                val range = shownRange(i, start, end)?.takeIf { it.first >= 0 && it.last >= 0 } ?: return
                 val t = timing(utteranceId!!)
                 synchronized(t) {
                     if (frame > 0) t.hasFrames = true
@@ -337,7 +358,21 @@ object QuoteVoice {
 
             @Deprecated("Deprecated in Java")
             override fun onError(utteranceId: String?) = finishIfCurrent(utteranceId)
-            override fun onError(utteranceId: String?, errorCode: Int) = finishIfCurrent(utteranceId)
+            override fun onError(utteranceId: String?, errorCode: Int) {
+                // The online voice couldn't be reached: carry on from this sentence with its on-phone twin.
+                val network = errorCode == TextToSpeech.ERROR_NETWORK || errorCode == TextToSpeech.ERROR_NETWORK_TIMEOUT
+                val i = utteranceId?.takeIf { it.substringBefore(':') == generation.toString() }?.substringAfter(':')?.toIntOrNull()
+                if (network && i != null && SystemClock.elapsedRealtime() >= offlineUntil) {
+                    offlineUntil = SystemClock.elapsedRealtime() + 10 * 60_000L
+                    val key = mutable.value
+                    val rest = segments.drop(i)
+                    if (key != null && rest.isNotEmpty()) {
+                        main.post { tts?.let { say(it, key, rest) } }
+                        return
+                    }
+                }
+                finishIfCurrent(utteranceId)
+            }
             override fun onStop(utteranceId: String?, interrupted: Boolean) = finishIfCurrent(utteranceId)
         })
         pending?.let { (key, parts) -> say(engine, key, parts) }
@@ -354,26 +389,163 @@ object QuoteVoice {
         return segments.getOrNull(id.substringAfter(':').toIntOrNull() ?: return null)
     }
 
+    // After an online voice fails, the on-phone one is used for a while.
+    private var offlineUntil = 0L
+
     /**
-     * The voice to use: the one chosen in the settings, or else the most natural voice installed on the
-     * phone for its language (engines often default to a plainer one).
+     * The voice to use: the one chosen in the settings (its online version when allowed and reachable), or else the
+     * best one for the phone's language (engines often default to a plainer one).
      */
     private fun chooseVoice(engine: TextToSpeech): Boolean {
+        val prefs = QuotePrefs(app)
+        val wanted = previewVoice ?: prefs.voiceName
+        previewVoice = null
         val all = runCatching { engine.voices.orEmpty() }.getOrDefault(emptySet())
-        val wanted = QuotePrefs(app).voiceName
-        all.firstOrNull { it.name == wanted && wanted.isNotEmpty() }?.let { engine.voice = it; return true }
-        val here = Locale.getDefault()
-        val best = all
-            .filter { !it.isNetworkConnectionRequired && it.features?.contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED) != true }
-            .filter { it.locale.language == here.language }
-            .sortedWith(compareBy<Voice>({ it.locale.country != here.country }, { -it.quality }, { it.latency }))
-            .firstOrNull()
-        if (best != null) {
-            engine.voice = best
-            return true
+        val list = choices()
+        val pick = list.firstOrNull { it.id == wanted }
+            ?: all.firstOrNull { it.name == wanted && wanted.isNotEmpty() }?.let { engine.voice = it; return true }
+            ?: list.firstOrNull()
+        if (pick != null) {
+            val online = prefs.onlineVoices && SystemClock.elapsedRealtime() >= offlineUntil
+            val v = if (online && pick.network != null) pick.network else if (pick.localInstalled) pick.local else pick.network
+            if (v != null) {
+                engine.voice = v
+                return true
+            }
         }
+        val here = Locale.getDefault()
         val result = engine.setLanguage(here)
         return result >= TextToSpeech.LANG_AVAILABLE || engine.setLanguage(Locale.ENGLISH) >= TextToSpeech.LANG_AVAILABLE
+    }
+
+    // ---- Warmth: a soft EQ and a little room, attached to the voice's own audio so the highlighting stays in step
+
+    private var effectSession = 0
+    private var equalizer: Equalizer? = null
+    private var reverb: EnvironmentalReverb? = null
+    private var effectLevel = -2
+
+    /** The audio session carrying the warmth effects, or 0 for none. */
+    private fun warmthSession(): Int {
+        val level = QuotePrefs(app).voiceWarmth
+        if (level == effectLevel) return effectSession
+        equalizer?.release(); equalizer = null
+        reverb?.release(); reverb = null
+        effectLevel = level
+        if (level < 0) {
+            effectSession = 0
+            return 0
+        }
+        if (effectSession == 0) effectSession = app.getSystemService(AudioManager::class.java).generateAudioSessionId()
+        val strength = if (level == 0) 0.6f else 1f
+        equalizer = runCatching {
+            Equalizer(0, effectSession).apply {
+                val (lo, hi) = bandLevelRange.let { it[0] to it[1] }
+                for (b in 0 until numberOfBands) {
+                    val hz = getCenterFreq(b.toShort()) / 1000
+                    // Fuller low-mids, a gentler top: the "radio" edge of a speech engine is mostly 2-6 kHz.
+                    val mb = when {
+                        hz < 120 -> 100
+                        hz < 450 -> 300
+                        hz < 1500 -> 0
+                        hz < 6000 -> -250
+                        else -> -150
+                    } * strength
+                    setBandLevel(b.toShort(), mb.toInt().coerceIn(lo.toInt(), hi.toInt()).toShort())
+                }
+                enabled = true
+            }
+        }.getOrNull()
+        if (level >= 1) reverb = runCatching {
+            EnvironmentalReverb(0, effectSession).apply {
+                val room = level == 2
+                roomLevel = (if (room) -1400 else -2200).toShort()
+                roomHFLevel = (-1200).toShort()
+                decayTime = if (room) 1000 else 600
+                decayHFRatio = 600.toShort()
+                reflectionsLevel = (if (room) -1200 else -1800).toShort()
+                reflectionsDelay = 8
+                reverbLevel = (if (room) -1100 else -1900).toShort()
+                reverbDelay = 14
+                diffusion = 850.toShort()
+                density = 900.toShort()
+                enabled = true
+            }
+        }.getOrNull()
+        return effectSession
+    }
+
+    // ---- pacing: rests at commas inside a sentence, written as speech markup for Google's engine
+
+    private val pacingScale get() = when (QuotePrefs(app).voicePacing) { 0 -> 0.67f; 2 -> 1.5f; else -> 1f }
+
+    /**
+     * What is said for [seg] and, for each character of it, its place in the quote's shown text (-1 for markup).
+     * With Google's engine and a quote, a short rest follows each comma, and a longer one each colon, semicolon or dash.
+     */
+    private fun spoken(seg: Segment, markup: Boolean): Pair<String, IntArray?> {
+        val map = seg.map
+        if (!markup || map == null) return seg.text to map
+        val out = StringBuilder("<speak>")
+        val m = ArrayList<Int>()
+        repeat(out.length) { m.add(-1) }
+        val scale = pacingScale
+        val text = seg.text
+        for ((k, c) in text.withIndex()) {
+            val esc = when (c) { '&' -> "&amp;"; '<' -> "&lt;"; '>' -> "&gt;"; else -> c.toString() }
+            out.append(esc)
+            repeat(esc.length) { m.add(map[k]) }
+            val rest = when (c) { ',' -> 150; ';', ':', '—', '–' -> 300; else -> 0 }
+            if (rest > 0 && k < text.lastIndex && text.substring(k + 1).any { it.isLetterOrDigit() }) {
+                val tag = "<break time=\"${(rest * scale).toInt()}ms\"/>"
+                out.append(tag)
+                repeat(tag.length) { m.add(-1) }
+            }
+        }
+        out.append("</speak>")
+        repeat(8) { m.add(-1) }
+        return out.toString() to m.toIntArray()
+    }
+
+    // What each utterance said (the text given to the engine) and where its characters sit in the shown text.
+    private var said: List<Pair<String, IntArray?>> = emptyList()
+
+    private val wordChar = { c: Char -> c.isLetterOrDigit() || c == '\'' || c == '’' }
+
+    /** Whether [start, end) of [text] is a whole word. */
+    private fun isWord(text: String, start: Int, end: Int): Boolean =
+        end <= text.length && start < end && (start until end).all { wordChar(text[it]) } &&
+            (start == 0 || !wordChar(text[start - 1])) && (end == text.length || !wordChar(text[end]))
+
+    /**
+     * The shown-text range for a word the engine reports in utterance [i]. With markup, engines differ on whether
+     * they count from the markup or the plain words, so whichever lands on a whole word is used.
+     */
+    private fun shownRange(i: Int, start: Int, end: Int): IntRange? {
+        val (text, map) = said.getOrNull(i) ?: return null
+        if (map == null || start < 0 || end <= start) return null
+        if (!text.startsWith("<speak>")) {
+            if (start >= map.size) return null
+            return map[start]..map[(end - 1).coerceAtMost(map.size - 1)]
+        }
+        if (isWord(text, start, end)) return map[start]..map[end - 1]
+        // Counted on the plain words: rebuild them without the markup, with the same map.
+        val plain = StringBuilder()
+        val pm = ArrayList<Int>()
+        var k = 0
+        while (k < text.length) {
+            if (text[k] == '<') { k = text.indexOf('>', k).let { if (it < 0) text.length else it + 1 }; continue }
+            if (text[k] == '&') {
+                val semi = text.indexOf(';', k)
+                if (semi > 0) {
+                    plain.append(when (text.substring(k, semi + 1)) { "&amp;" -> '&'; "&lt;" -> '<'; else -> '>' })
+                    pm.add(map[k]); k = semi + 1; continue
+                }
+            }
+            plain.append(text[k]); pm.add(map[k]); k++
+        }
+        val p = plain.toString()
+        return if (isWord(p, start, end)) pm[start]..pm[end - 1] else null
     }
 
     private fun say(engine: TextToSpeech, key: String, parts: List<Segment>) {
@@ -386,24 +558,36 @@ object QuoteVoice {
             return
         }
         releasePlayer()
-        engine.setSpeechRate(QuotePrefs(app).voiceRate * rateFactor)
-        engine.setPitch(1f)
+        val prefs = QuotePrefs(app)
+        engine.setSpeechRate(prefs.voiceRate * rateFactor)
         if (duck) requestFocus()
         val gen = ++generation
         clearTimings()
         segments = parts
         mutable.value = key
         readingRange.value = null
-        // Sentence by sentence, with short natural pauses: after the title, between sentences, before the byline.
+        val session = runCatching { warmthSession() }.getOrDefault(0)
+        val markup = quoteMode && runCatching { engine.defaultEngine }.getOrNull() == GOOGLE
+        val scale = if (quoteMode) pacingScale else 1f
+        said = parts.map { spoken(it, markup) }
+        // Sentence by sentence, with natural pauses: after the title, between sentences, before the byline.
         var ok = true
         parts.forEachIndexed { i, seg ->
             val mode = if (i == 0) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD
-            ok = ok && engine.speak(seg.text, mode, Bundle(), "$gen:$i") == TextToSpeech.SUCCESS
+            // The pitch is taken when each piece is queued, so the author can be a little lower.
+            engine.setPitch(prefs.voicePitch * seg.pitch)
+            val params = Bundle().apply {
+                if (session != 0) putInt(TextToSpeech.Engine.KEY_PARAM_SESSION_ID, session)
+                putString(TextToSpeech.Engine.KEY_FEATURE_NETWORK_TIMEOUT_MS, "2500")
+                putString(TextToSpeech.Engine.KEY_FEATURE_NETWORK_RETRIES_COUNT, "1")
+            }
+            ok = ok && engine.speak(said[i].first, mode, params, "$gen:$i") == TextToSpeech.SUCCESS
             lastId = "$gen:$i"
             if (seg.pauseAfterMs > 0 && i < parts.lastIndex) {
-                engine.playSilentUtterance(seg.pauseAfterMs, TextToSpeech.QUEUE_ADD, "$gen:p$i")
+                engine.playSilentUtterance((seg.pauseAfterMs * scale).toLong(), TextToSpeech.QUEUE_ADD, "$gen:p$i")
             }
         }
+        engine.setPitch(prefs.voicePitch)
         if (!ok || parts.isEmpty()) done()
     }
 
@@ -464,7 +648,7 @@ object QuoteVoice {
             var b = spoken.length
             while (a < b && spoken[a].isWhitespace()) a++
             while (b > a && spoken[b - 1].isWhitespace()) b--
-            if (b > a) out += Segment(spoken.substring(a, b), map.subList(a, b).toIntArray(), 120)
+            if (b > a) out += Segment(spoken.substring(a, b), map.subList(a, b).toIntArray(), 300)
             start = end
         }
         return out
@@ -479,8 +663,8 @@ object QuoteVoice {
         val out = mutableListOf<Segment>()
         quote.title?.let { out += Segment("$it.", null, 450) }
         val body = bodySegments(quote.shownText)
-        body.forEachIndexed { i, seg -> out += if (i == body.lastIndex) Segment(seg.text, seg.map, 500) else seg }
-        if (!byline.isNullOrBlank()) out += Segment("$byline.", null, 650)
+        body.forEachIndexed { i, seg -> out += if (i == body.lastIndex) Segment(seg.text, seg.map, 600) else seg }
+        if (!byline.isNullOrBlank()) out += Segment("$byline.", null, 650, pitch = 0.94f)
         if (quote.isIdea) quote.brief?.takeIf { it.isNotBlank() && !quote.explained }?.let { out += Segment("In brief: $it", null, 650) }
         quote.more?.let { out += Segment(it, null, 0) }
         return out

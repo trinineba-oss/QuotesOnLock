@@ -186,6 +186,26 @@ class QuotePrefs(context: Context) {
         get() = prefs.getString("voice_name", "") ?: ""
         set(value) = prefs.edit().putString("voice_name", value).apply()
 
+    /** Pitch of the voice (1 is its own); a little lower by default, which sounds calmer. */
+    var voicePitch: Float
+        get() = prefs.getFloat("voice_pitch", 0.94f)
+        set(value) = prefs.edit().putFloat("voice_pitch", value).apply()
+
+    /** How long quotes rest at commas, between sentences and before the author: 0 brisk, 1 natural, 2 unhurried. */
+    var voicePacing: Int
+        get() = prefs.getInt("voice_pacing", 1)
+        set(value) = prefs.edit().putInt("voice_pacing", value).apply()
+
+    /** Warmth: a softer, fuller tone with a little room around the voice; -1 off, else 0 subtle, 1 warm, 2 room. */
+    var voiceWarmth: Int
+        get() = prefs.getInt("voice_warmth", 1)
+        set(value) = prefs.edit().putInt("voice_warmth", value).apply()
+
+    /** Use a voice's online version when there is a connection (the phone's speech engine fetches it, not the app). */
+    var onlineVoices: Boolean
+        get() = prefs.getBoolean("online_voices", true)
+        set(value) = prefs.edit().putBoolean("online_voices", value).apply()
+
     /** Guided sessions, practices and Wind down use the recorded natural voice (else the phone's own voice). */
     var naturalVoice: Boolean
         get() = prefs.getBoolean("natural_voice", true)
