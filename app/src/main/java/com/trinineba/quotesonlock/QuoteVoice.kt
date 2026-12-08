@@ -51,6 +51,12 @@ object QuoteVoice {
     private val readingRange = MutableStateFlow<IntRange?>(null)
     val reading: StateFlow<IntRange?> = readingRange
 
+    /** Which of the parts given to [speakParts] is being heard (an essay lights its paragraph with it). */
+    private val partNow = MutableStateFlow<Int?>(null)
+    val readingPart: StateFlow<Int?> = partNow
+    // After a network fallback the rest is read as a new list; this keeps [readingPart] counting from the start.
+    private var partOffset = 0
+
     /**
      * One piece of speech. [map] gives, for each character spoken, its place in the quote's shown text, so the
      * screen can highlight what is being said; it is null for the title, byline and explanations. [pitch] is
@@ -100,6 +106,7 @@ object QuoteVoice {
         rateFactor = 1f
         duck = true
         quoteMode = true
+        partOffset = 0
         val parts = segments(quote)
         val engine = tts
         if (engine == null || !ready) {
@@ -126,13 +133,15 @@ object QuoteVoice {
 
     /**
      * Reads prepared [parts] (a guided session, a passage) under [key]; [slower] multiplies the user's speed,
-     * and [duckSounds] false leaves the calming sounds where they are rather than dipping them.
+     * and [duckSounds] false leaves the calming sounds where they are rather than dipping them. [paced] gives it
+     * the pacing setting, as quotes have (essays).
      */
-    fun speakParts(context: Context, key: String, parts: List<Segment>, slower: Float = 1f, duckSounds: Boolean = true) {
+    fun speakParts(context: Context, key: String, parts: List<Segment>, slower: Float = 1f, duckSounds: Boolean = true, paced: Boolean = false) {
         app = context.applicationContext
         rateFactor = slower
         duck = duckSounds
-        quoteMode = false
+        quoteMode = paced
+        partOffset = 0
         // Every line already recorded in the natural voice (guided sessions, practices, Wind down): play those.
         if (parts.isNotEmpty() && QuotePrefs(app).naturalVoice) {
             val ids = parts.map { recordings()[normal(it.text)] }
@@ -195,6 +204,7 @@ object QuoteVoice {
         segments = parts
         mutable.value = key
         readingRange.value = null
+        partNow.value = null
         // The recordings are at a calm pace already; the speed setting (0.85 by default) moves them from there.
         val speed = (QuotePrefs(app).voiceRate / 0.85f).coerceIn(0.75f, 1.3f)
         val manager = app.getSystemService(AudioManager::class.java)
@@ -207,6 +217,7 @@ object QuoteVoice {
                 return
             }
             player = mp
+            partNow.value = i
             readingRange.value = seg.map?.takeIf { it.isNotEmpty() }?.let { it.first()..it.last() }
             mp.setOnCompletionListener {
                 it.release()
@@ -330,6 +341,7 @@ object QuoteVoice {
 
             override fun onStart(utteranceId: String?) {
                 val seg = segmentOf(utteranceId) ?: return
+                utteranceId!!.substringAfter(':').toIntOrNull()?.let { partNow.value = partOffset + it }
                 // A whole sentence lights up as it starts to play; the words reported for it then narrow it further.
                 readingRange.value = seg.map?.takeIf { it.isNotEmpty() }?.let { it.first()..it.last() }
                 if (seg.map == null) return
@@ -367,6 +379,7 @@ object QuoteVoice {
                     val key = mutable.value
                     val rest = segments.drop(i)
                     if (key != null && rest.isNotEmpty()) {
+                        partOffset += i
                         main.post { tts?.let { say(it, key, rest) } }
                         return
                     }
@@ -485,7 +498,7 @@ object QuoteVoice {
      */
     private fun spoken(seg: Segment, markup: Boolean): Pair<String, IntArray?> {
         val map = seg.map
-        if (!markup || map == null) return seg.text to map
+        if (!markup) return seg.text to map
         val out = StringBuilder("<speak>")
         val m = ArrayList<Int>()
         repeat(out.length) { m.add(-1) }
@@ -494,7 +507,7 @@ object QuoteVoice {
         for ((k, c) in text.withIndex()) {
             val esc = when (c) { '&' -> "&amp;"; '<' -> "&lt;"; '>' -> "&gt;"; else -> c.toString() }
             out.append(esc)
-            repeat(esc.length) { m.add(map[k]) }
+            repeat(esc.length) { m.add(map?.get(k) ?: -1) }
             val rest = when (c) { ',' -> 150; ';', ':', '—', '–' -> 300; else -> 0 }
             if (rest > 0 && k < text.lastIndex && text.substring(k + 1).any { it.isLetterOrDigit() }) {
                 val tag = "<break time=\"${(rest * scale).toInt()}ms\"/>"
@@ -504,7 +517,7 @@ object QuoteVoice {
         }
         out.append("</speak>")
         repeat(8) { m.add(-1) }
-        return out.toString() to m.toIntArray()
+        return out.toString() to if (map == null) null else m.toIntArray()
     }
 
     // What each utterance said (the text given to the engine) and where its characters sit in the shown text.
@@ -566,6 +579,7 @@ object QuoteVoice {
         segments = parts
         mutable.value = key
         readingRange.value = null
+        partNow.value = null
         val session = runCatching { warmthSession() }.getOrDefault(0)
         val markup = quoteMode && runCatching { engine.defaultEngine }.getOrNull() == GOOGLE
         val scale = if (quoteMode) pacingScale else 1f
@@ -595,6 +609,7 @@ object QuoteVoice {
         clearTimings()
         mutable.value = null
         readingRange.value = null
+        partNow.value = null
         focus?.let { f -> runCatching { app.getSystemService(AudioManager::class.java).abandonAudioFocusRequest(f) } }
         focus = null
     }
