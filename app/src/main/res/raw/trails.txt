@@ -183,3 +183,16 @@ S|Groupthink|In a close team the same pressure can be disastrous: clever people 
 S|Madness in Herds|Whole societies can do it too. Charles Mackay chronicled tulip manias and financial bubbles, and noticed that people recover their senses one by one.
 S|The Bystander Effect|Crowds can also freeze. The more people who see an emergency, the less likely any one of them is to help.
 S|The Wisdom of Crowds|And yet a crowd can be wiser than any expert, as when hundreds of fairgoers guessed the weight of an ox. The difference is whether people think for themselves.
+R|enough|How much is enough?|A treadmill, the neighbours, a sense of enough, lagom, small is beautiful|8A6A3A
+S|The Hedonic Treadmill|It begins with a puzzle: why the new thing we longed for so quickly stops making us happy.
+S|Social Comparison|Part of the answer is that we measure ourselves against the people around us, not against what we need.
+S|Relative Deprivation|So people can feel poorer even as they grow richer, if those around them grow richer faster.
+S|Knowing When You Have Enough|The way off the treadmill, Morgan Housel suggests, is to decide what enough looks like before the goalposts move.
+S|Lagom|The Swedes have a word for it: not too much, not too little, just the right amount.
+S|Small Is Beautiful|And E. F. Schumacher took the same idea to whole economies, asking what wealth and work are really for.
+R|slow|Is it all right to slow down?|Slow work, deliberate rest, the wandering mind, winter, four thousand weeks|3A6A7A
+S|Slow Productivity|It begins with a surprise: many of history's great thinkers worked at an uneven, unhurried pace.
+S|Deliberate Rest|They often worked only a few focused hours a day, then walked, napped or played, and rested seriously.
+S|The Default Mode|Rest isn't empty: when we stop concentrating, a brain network becomes active that helps us remember and imagine.
+S|Wintering|And some rest is not chosen. Katherine May suggests we meet life's winters the way animals and trees do: by slowing down to repair.
+S|Four Thousand Weeks|Underneath it all is a plain fact: we will never get everything done, and accepting that lets us choose what matters.

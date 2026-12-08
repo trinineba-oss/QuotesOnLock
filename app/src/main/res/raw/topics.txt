@@ -175,3 +175,30 @@ S|i|The Boy and the Filberts
 S|i|The Monkey and the Crocodile
 S|i|The Emperor's New Clothes
 S|i|The Old Man and His Grandson
+T|Habits that last|a course in 8 steps|4E7A6A|Eight ideas from popular books on building habits and focus, from James Clear's tiny gains to Oliver Burkeman's four thousand weeks. Each in our own words, with what the research does and doesn't show.|course
+S|i|Habits Compound
+S|i|Every Action Is a Vote
+S|i|The Habit Loop
+S|i|Shape the Room, Not the Will
+S|i|Start Tiny
+S|i|Deep Work
+S|i|Less but Better
+S|i|Four Thousand Weeks
+T|Decide better|a course in 8 steps|3C78C8|Eight tools for clearer choices, from a poker player, a forecasting tournament, scientists and investors: judge decisions fairly, think in probabilities and look one step further.|course
+S|i|Don't Judge a Decision by Its Outcome
+S|i|The Scout Mindset
+S|i|Superforecasters
+S|i|Noise in Judgement
+S|i|Kind and Wicked Worlds
+S|i|Think Like a Scientist
+S|i|Second-Order Thinking
+S|i|Inversion
+T|Kinder with yourself and others|a course in 8 steps|C27A6A|Eight ideas for hard feelings and hard conversations, from Adlerian psychology, a hostage negotiator, nonviolent communication and Buddhist teachers.|course
+S|i|Don't Take It Personally
+S|i|The Separation of Tasks
+S|i|Observations, Feelings, Needs, Requests
+S|i|Tactical Empathy
+S|i|RAIN
+S|i|The Voice in Your Head
+S|i|Staying with Groundlessness
+S|i|Choosing What to Care About
