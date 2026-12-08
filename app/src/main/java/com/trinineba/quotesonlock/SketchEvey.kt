@@ -16,7 +16,9 @@ internal class EveyScene : SketchScene() {
     private val wy = 300f
     private val ww = 540f
     private val wh = 640f
-    private val floor = 1720f
+    // everything near the floor sits this much higher than first drawn, so the app's bottom bar doesn't cover her
+    private val LIFT = 210f
+    private val floor = 1720f - LIFT
 
     private val stars = Rnd(3).let { r -> Array(40) { floatArrayOf(wx + r.f() * ww, wy + r.f() * wh * 0.5f, 0.3f + 0.5f * r.f(), 1.5f + r.f() * 2f) } }
 
@@ -76,12 +78,12 @@ internal class EveyScene : SketchScene() {
         // the slate floor
         k.fs(k.lin(0f, floor, 0f, SH, 0f to hex(0x4a4f54), 1f to hex(0x2c3034))); k.fillRect(0f, floor, SW, SH - floor)
         k.ss(rgba(20, 22, 25, .6f)); k.lw = 3f
-        for (yy in floatArrayOf(floor, 1830f, 1990f, 2200f)) k.line(0f, yy, SW, yy)
+        for (yy in floatArrayOf(floor, floor + 110f, floor + 270f, floor + 480f, floor + 740f)) k.line(0f, yy, SW, yy)
         for (i in -6 until 8) k.line(540f + i * 150f, floor, 540f + i * 330f, SH)
         k.fs(rgba(30, 20, 10, .5f)); k.fillRect(0f, floor - 5f, SW, 10f)
         // her ball
         k.saved {
-            k.translate(985f, 1775f); k.fs(rgba(0, 0, 0, .3f)); ell(k, 0f, 38f, 44f, 10f)
+            k.translate(985f, 1775f - LIFT); k.fs(rgba(0, 0, 0, .3f)); ell(k, 0f, 38f, 44f, 10f)
             val cols = intArrayOf(hex(0xe23a3a), hex(0xf2d23a), hex(0x2f7fd8), hex(0x3aa15a), hex(0xf28c2e))
             for (i in 0 until 5) { k.fs(cols[i]); k.beginPath(); k.moveTo(0f, 0f); k.arc(0f, 0f, 42f, i * 1.256f, (i + 1) * 1.256f); k.closePath(); k.fill() }
             k.fs(rgba(255, 255, 255, .35f)); ell(k, -12f, -14f, 12f, 8f, -.5f)
@@ -109,7 +111,7 @@ internal class EveyScene : SketchScene() {
     }
 
     /** Evey and her bed are drawn a little larger than the sketch, about the bed's centre. */
-    private fun big(k: Sk) { k.translate(540f, 1990f); k.scale(1.3f); k.translate(-540f, -1990f) }
+    private fun big(k: Sk) { k.translate(0f, -LIFT); k.translate(540f, 1990f); k.scale(1.3f); k.translate(-540f, -1990f) }
 
     private fun pow(x: Float, n: Int): Float { var v = 1f; repeat(n) { v *= x }; return v }
 
@@ -332,7 +334,7 @@ internal class EveyScene : SketchScene() {
             val p = fmod(t * 0.18f + i / 3f, 1f)
             val s = 14f + p * 12f
             val x = 250f - p * 60f + sinf(p * 6f) * 14f
-            val y = 1820f - p * 230f
+            val y = 1820f - LIFT - p * 230f
             k.ss(rgba(255, 245, 225, .7f * sinf(PIF * p)))
             k.beginPath(); k.moveTo(x - s, y - s); k.lineTo(x + s, y - s); k.lineTo(x - s, y + s); k.lineTo(x + s, y + s); k.stroke()
         }
