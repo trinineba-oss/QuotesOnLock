@@ -302,9 +302,9 @@ private val UNDER = listOf(Soundscape.RAIN, Soundscape.WAVES, Soundscape.STREAM,
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun GuideScreen(guide: Guide, onBack: () -> Unit, onFinished: () -> Unit) {
+fun GuideScreen(guide: Guide, onBack: () -> Unit, onFinished: () -> Unit, autoStart: Boolean = false, startLong: Boolean = false) {
     val context = LocalContext.current
-    var long by rememberSaveable { mutableStateOf(false) }
+    var long by rememberSaveable { mutableStateOf(startLong) }
     var started by rememberSaveable { mutableStateOf(false) }
     var paused by rememberSaveable { mutableStateOf(false) }
     var from by rememberSaveable { mutableIntStateOf(0) }
@@ -330,6 +330,7 @@ fun GuideScreen(guide: Guide, onBack: () -> Unit, onFinished: () -> Unit) {
     }
 
     fun start() {
+        GuidePlays.record(context, guide.key, long)
         reached = from
         started = true
         paused = false
@@ -341,6 +342,9 @@ fun GuideScreen(guide: Guide, onBack: () -> Unit, onFinished: () -> Unit) {
         speakFrom(from)
     }
 
+    // Played straight from a card: begin at once.
+    var autoDone by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(Unit) { if (autoStart && !autoDone && !started) { autoDone = true; start() } }
     // The session ends when the voice has said the last step.
     LaunchedEffect(speaking) {
         if (started && !paused && speaking == null && reached >= steps.lastIndex) {

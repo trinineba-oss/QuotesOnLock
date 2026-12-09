@@ -387,6 +387,8 @@ private fun QuotesScreen(
     var swipeCard by remember { mutableStateOf(prefs.swipeCard) }
     var ideasMix by remember { mutableStateOf(prefs.ideasMix) }
     var tool by rememberSaveable { mutableStateOf<String?>(null) }
+    // Where a guided session returns to: its library page when opened from there, otherwise the page underneath.
+    var guideBack by rememberSaveable { mutableStateOf<String?>(null) }
     var mythsMix by remember { mutableStateOf(prefs.mythsMix) }
     var quoteFont by remember { mutableStateOf(prefs.font) }
     var quoteSize by remember { mutableStateOf(prefs.size) }
@@ -1048,10 +1050,20 @@ private fun QuotesScreen(
             "sleep" -> SleepScreen(repo) { tool = "sounds" }
             "lifeline" -> LifelineScreen(prefs, repo) { tool = null; favorites = repo.favorites(); favInfo = repo.favoriteInfo(); collections = repo.collections() }
             "winddown" -> WindDownScreen(repo) { tool = null }
+            "guided" -> GuidedLibraryScreen(onBack = { guideBack = null; tool = null }, onOpen = { guideBack = "guided"; tool = it })
             else -> when {
                 t.startsWith("guide:") -> Guides.byKey(context, t.removePrefix("guide:"))
-                    ?.let { g -> GuideScreen(g, onBack = { tool = null }, onFinished = { rateTool = t; tool = null }) }
+                    ?.let { g -> GuideScreen(g, onBack = { tool = guideBack }, onFinished = { rateTool = t; tool = guideBack }) }
                     ?: run { tool = null }
+                // Played straight from a card: "guideplay:key" or "guideplay:key:long".
+                t.startsWith("guideplay:") -> t.removePrefix("guideplay:").split(':').let { parts ->
+                    Guides.byKey(context, parts[0])?.let { g ->
+                        GuideScreen(
+                            g, onBack = { tool = guideBack }, onFinished = { rateTool = "guide:" + g.key; tool = guideBack },
+                            autoStart = true, startLong = parts.getOrNull(1) == "long",
+                        )
+                    } ?: run { tool = null }
+                }
                 t.startsWith("look:") -> Looking.all(context).firstOrNull { it.key == t.removePrefix("look:") }
                     ?.let { sc -> LookScreen(sc, onBack = { tool = null }, onFinished = { rateTool = t; tool = null }) }
                     ?: run { tool = null }
@@ -1596,6 +1608,7 @@ private fun QuotesScreen(
                 textAlign = androidx.compose.ui.text.style.TextAlign.Center,
             )
         }
+        item(key = "home-tonight") { TonightGuideCard { page = Page.TOOLBOX; guideBack = null; tool = it } }
         item(key = "home-otd") { OnThisDayCard { LibraryLinks.open.value = "onthisday" } }
         if (prefs.raw.getBoolean("affirm_today", false)) item(key = "home-affirm") { AffirmTodayCard { page = Page.TOOLBOX; tool = "affirm:today" } }
         // Room at the end, so the last card scrolls clear of the floating tab bar.
@@ -2779,6 +2792,22 @@ private fun QuotesScreen(
         item(key = "tb-checkin") {
             CheckInCard(onOpen = { tool = it }, onWords = { browse = listOf(BrowsePage.feeling(it)) })
         }
+        // Guided sessions, read aloud: one picked for the moment, then the rest by need.
+        item(key = "tb-listen") {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Box(Modifier.weight(1f)) { DiscoverLabel("Listen now") }
+                    Text(
+                        "All ${remember { runCatching { Guides.all(context).size }.getOrDefault(0) }} ›",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.clip(RoundedCornerShape(8.dp)).clickable(onClickLabel = "All guided sessions") { guideBack = null; tool = "guided" }.padding(4.dp),
+                    )
+                }
+                ListenNowCard { guideBack = null; tool = it }
+                GuidedNeedShelf { guideBack = null; tool = it }
+            }
+        }
         // A person to talk to, by text first, always in sight.
         item(key = "tb-talk") { TalkCard() }
         item(key = "tb-rituals") {
@@ -2822,10 +2851,10 @@ private fun QuotesScreen(
                 ) { tool = "sounds" }
             }
         }
-        item(key = "tb-guided") {
+        item(key = "tb-wise") {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                DiscoverLabel("Guided · read aloud")
-                GuidedShelf { tool = it }
+                DiscoverLabel("From the wise")
+                PracticesShelf { guideBack = null; tool = it }
             }
         }
         item(key = "tb-quick") {

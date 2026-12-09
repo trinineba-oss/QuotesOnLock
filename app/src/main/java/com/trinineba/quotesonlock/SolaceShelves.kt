@@ -51,16 +51,10 @@ private fun ShelfCard(title: String, line: String, foot: String?, onClick: () ->
     }
 }
 
-/** Guided sessions read aloud and the practices from the wise, on one shelf. */
+/** The practices from the wise, on their own shelf (the guided sessions have Listen now). */
 @Composable
-fun GuidedShelf(onOpen: (String) -> Unit) {
-    val context = LocalContext.current
-    val guides = remember { runCatching { Guides.all(context) }.getOrDefault(emptyList()) }
+fun PracticesShelf(onOpen: (String) -> Unit) {
     LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        items(guides.size, key = { "g-" + guides[it].key }) { i ->
-            val g = guides[i]
-            ShelfCard(g.title, g.subtitle, "${g.shortMinutes} or ${g.longMinutes} min") { onOpen("guide:" + g.key) }
-        }
         items(Practices.all.size, key = { "p-" + Practices.all[it].key }) { i ->
             val p = Practices.all[i]
             ShelfCard(p.title, p.subtitle, "About ${p.minutes} min") { onOpen("practice:" + p.key) }

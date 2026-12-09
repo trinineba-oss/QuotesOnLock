@@ -21,6 +21,13 @@ class CalmContentTest {
         }
     }
 
+    @Test fun everyGuidedSessionHasAShelf() {
+        val keys = raw("guided.txt").useLines { Guides.parse(it) }.map { it.key }.toSet()
+        val grouped = GuideShelf.groups.flatMap { it.second }.toSet()
+        assertEquals("sessions missing from a need group", emptySet<String>(), keys - grouped)
+        assertEquals("groups naming unknown sessions", emptySet<String>(), grouped - keys)
+    }
+
     @Test fun windDownPassagesAreInTheCollection() {
         WIND_DOWN.forEach { start -> assertTrue("missing: $start", quotes.any { it.text.startsWith(start) }) }
     }
