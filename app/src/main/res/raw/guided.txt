@@ -22,7 +22,7 @@ L:15|If there is any discomfort, you might breathe towards it, and on the out-br
 8|As this pause comes to an end, take this wider awareness with you into whatever comes next.
 3|Thank you for taking this time.
 
-S|bodyscan|Body scan|Resting attention, from feet to head|7|15|waves
+S|bodyscan|Body scan|Resting attention, from feet to head|6|14|waves
 5|Settle into a comfortable position, lying down if you can. Let your arms rest by your sides.
 8|Close your eyes if that feels right. Take a few slower breaths, and let each out-breath be a little longer than the one before.
 6|In this practice we will move our attention slowly through the body. You don't have to relax. Just notice what is there.
@@ -127,7 +127,7 @@ L:15|May you be free from the suffering that makes you act as you do.
 6|Rest for a moment in whatever you feel now.
 3|And when you are ready, return.
 
-S|sleep|Into sleep|A slow wind-down to drift off with|5|11|rain
+S|sleep|Into sleep|A slow wind-down to drift off with|4|11|rain
 5|Lie down in bed, and let your head sink into the pillow.
 8|There is nothing more to do today. Whatever was left undone can wait until tomorrow. It will still be there, and so will you.
 6|Take a slow breath in, and let it out with a sigh.
@@ -150,7 +150,7 @@ L:30|Sinking, softly, into rest.
 8|You can stop listening now, whenever you like, and let sleep come in its own time.
 20|Goodnight.
 
-S|morning|A gentle start|Arriving in the day, kindly|4|8|birds
+S|morning|A gentle start|Arriving in the day, kindly|3|6|birds
 4|Before the day begins, take a moment here. Sit up, or stay lying down if you are still in bed.
 8|Take a slow breath in, and let it go. There's no hurry yet.
 10|Notice that you are here. A new day, that hasn't happened before.
@@ -167,7 +167,7 @@ L:20|If the day pulls you away from it, as days do, you can come back to it at a
 6|Take one more slow breath, a little deeper than the others.
 3|And go gently into your day.
 
-S|compassion|A kind hand|For a hard day: kindness towards yourself|5|10|bowl
+S|compassion|A kind hand|For a hard day: kindness towards yourself|3|7|bowl
 5|Find a comfortable way to sit or lie down. This is a short pause for when things are hard.
 8|Take a slow breath, and as you breathe out, let your shoulders soften.
 5|Bring to mind what is difficult right now. Not the hardest thing in your life, just what is weighing on you today.
@@ -185,7 +185,7 @@ L:20|If being kind to yourself feels strange, or even hard, that's alright. Just
 8|Stay here for a few more breaths, with your hand, and your kindness.
 4|When you are ready, take a deeper breath, and go on with your day as gently as you can.
 
-S|leaves|Leaves on a stream|Watching thoughts float by|5|10|stream
+S|leaves|Leaves on a stream|Watching thoughts float by|3|7|stream
 5|Sit comfortably, and let your eyes close, or rest them on one spot.
 8|Take a few slow breaths, and let your body settle.
 6|Now imagine you are sitting beside a gentle stream. The water is slow and clear.
@@ -204,7 +204,7 @@ L:25|Sitting by the stream. Leaf after leaf. Thought after thought, floating by.
 6|Now let the picture of the stream fade, and come back to the room. Notice the sounds around you.
 4|And open your eyes when you are ready.
 
-S|wave|Riding the wave|When a strong feeling rises|4|8|waves
+S|wave|Riding the wave|When a strong feeling rises|3|6|waves
 4|If a strong feeling is here right now, panic, anger, fear or sadness, you don't have to fight it.
 6|Feelings rise and fall like waves. Even the biggest wave passes.
 6|Plant your feet on the floor. Feel the ground holding you up.
@@ -221,7 +221,7 @@ L:20|If the feeling grows, that's the wave cresting. Stay with your breath. It w
 10|Whatever is left, let it be. It will keep passing.
 4|Take one more slow breath, and when you are ready, carry on, gently.
 
-S|backtosleep|Back to sleep|For waking in the night|4|9|tent
+S|backtosleep|Back to sleep|For waking in the night|3|7|tent
 5|You've woken in the night. That's alright. It happens to everyone, and sleep will come back.
 8|You don't need to check the time. Whatever time it is, it's a time for resting.
 6|Let your body lie heavy on the bed. Let the pillow hold your head.
@@ -239,7 +239,7 @@ L:25|Let each breath out be a little slower, a little softer.
 8|There's nothing to do. Nowhere to be until the morning.
 20|You can stop listening now, and drift.
 
-S|walking|Walking slowly|A short walk, step by step|5|10|wind
+S|walking|Walking slowly|A short walk, step by step|3|7|wind
 5|This is a walk to take slowly, indoors or outside. Find a quiet stretch where you can walk up and down, ten or twenty steps.
 6|Stand still first, and feel your feet on the ground. Feel your weight, and the way your body balances.
 5|Now begin to walk, more slowly than usual.
@@ -257,7 +257,7 @@ L:25|Lifting, moving, placing.
 8|Stand still, and feel your whole body standing here, breathing.
 3|Thank you for this walk.
 
-S|mountain|The mountain|Steady as a mountain, whatever the weather|5|10|wind
+S|mountain|The mountain|Steady as a mountain, whatever the weather|3|7|wind
 5|Sit tall and steady, with your feet on the floor and your hands resting in your lap. Let your eyes close.
 8|Take a few slow breaths, and feel the weight of your body, settled and supported.
 6|Now picture a mountain. One you know, or one you imagine. See its broad base, rooted deep in the earth, and its peak rising into the sky.
@@ -274,7 +274,7 @@ L:25|Sit here a little longer, still and steady, letting whatever weather is her
 6|When you are ready, take a deeper breath, and bring a little of the mountain's steadiness with you.
 3|Open your eyes when you choose.
 
-S|gratitude|Thank you|A quiet few minutes of gratitude|4|8|bowl
+S|gratitude|Thank you|A quiet few minutes of gratitude|3|6|bowl
 4|Find a comfortable way to sit, and let your breathing slow down by itself.
 8|In this short practice, we will simply notice some of what we are grateful for. It doesn't need to be big.
 5|Begin with your body. Something that is working for you right now. Your breath, coming and going without effort. Your heart, beating.
@@ -291,7 +291,7 @@ L:15|If you like, imagine telling them so. Notice how it feels to say it.
 6|Rest for a moment in this feeling of having been given things. Of not being alone.
 3|And when you are ready, open your eyes, and carry a little of it with you.
 
-S|safeplace|A safe place|Rest in a calm place of your own|5|10|stream
+S|safeplace|A safe place|Rest in a calm place of your own|4|7|stream
 5|Settle into a comfortable position, and close your eyes if that feels right.
 8|Take a slow breath in, and a long breath out. And again.
 5|In this practice you will picture a place where you feel completely calm and safe. It can be somewhere real, or a place you invent.

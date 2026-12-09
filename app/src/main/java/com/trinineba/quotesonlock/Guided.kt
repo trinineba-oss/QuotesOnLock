@@ -294,7 +294,10 @@ fun GuideRow(onOpen: (String) -> Unit) {
 }
 
 /** The sounds offered under a guided session or Wind down. */
-private val UNDER = listOf(Soundscape.RAIN, Soundscape.WAVES, Soundscape.STREAM, Soundscape.FIRE, Soundscape.FOREST, Soundscape.BOWL, Soundscape.BROWN)
+private val UNDER = listOf(Soundscape.RAIN, Soundscape.TENT, Soundscape.WAVES, Soundscape.STREAM, Soundscape.BIRDS, Soundscape.WIND, Soundscape.FIRE, Soundscape.FOREST, Soundscape.BOWL, Soundscape.BROWN)
+
+/** Sessions meant for falling asleep: when they end, the sound underneath fades slowly instead of stopping. */
+private val SLEEPY = setOf("sleep", "backtosleep", "countdown")
 
 /**
  * A guided session read aloud by the phone's voice, a little slower than usual, with the step being spoken shown
@@ -350,7 +353,10 @@ fun GuideScreen(guide: Guide, onBack: () -> Unit, onFinished: () -> Unit, autoSt
         if (started && !paused && speaking == null && reached >= steps.lastIndex) {
             started = false
             from = 0
-            if (startedSound) SoundPlayer.stop(context)
+            if (startedSound) {
+                if (guide.key in SLEEPY) SoundPlayer.fadeOut(context, 10) else SoundPlayer.stop(context)
+                startedSound = false
+            }
             onFinished()
         }
     }
@@ -386,7 +392,9 @@ fun GuideScreen(guide: Guide, onBack: () -> Unit, onFinished: () -> Unit, autoSt
             }
             item {
                 Text(
-                    "Read aloud by your phone's own voice, a little slower than usual. Find a comfortable place; you can close your eyes once it begins.",
+                    (if (QuotePrefs(context).naturalVoice) "Read aloud in a calm, recorded voice. " else "Read aloud by your phone's own voice, a little slower than usual. ") +
+                        if (guide.key in SLEEPY) "Lie down and get comfortable; when it ends, the sound fades away slowly over ten minutes."
+                        else "Find a comfortable place; you can close your eyes once it begins.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -537,7 +545,7 @@ fun WindDownScreen(repo: QuoteRepository, onBack: () -> Unit) {
                         } else {
                             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                 FilterChip(selected = under.isEmpty(), onClick = { under = "" }, label = { Text("None") })
-                                (UNDER + Soundscape.TENT + Soundscape.SATIE).forEach { s ->
+                                (UNDER + Soundscape.SATIE).forEach { s ->
                                     FilterChip(selected = under == s.key, onClick = { under = s.key }, label = { Text(s.label) })
                                 }
                             }

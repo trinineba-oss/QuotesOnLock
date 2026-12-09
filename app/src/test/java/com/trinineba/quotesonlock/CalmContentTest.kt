@@ -46,7 +46,7 @@ class CalmContentTest {
         fun normal(t: String) = t.replace("\\n", " ").replace(Regex("\\s+"), " ").trim()
         val index = raw("voice_index.txt").readLines().filter { it.isNotBlank() && !it.startsWith("#") }
             .associate { normal(it.substringAfter('|')) to it.substringBefore('|') }
-        index.values.forEach { assertTrue("missing file $it", raw("$it.ogg").exists()) }
+        index.values.forEach { assertTrue("missing file $it", raw("$it.webm").exists()) }
         val lines = mutableListOf<String>()
         raw("guided.txt").useLines { Guides.parse(it) }.forEach { g -> g.steps(true).forEach { lines += it.text } }
         Practices.all.forEach { p -> p.quote?.let { lines += it }; lines += p.spoken }

@@ -208,6 +208,11 @@ object SoundPlayer {
         }
     }
 
+    /** Lets what's playing fade slowly to silence over [minutes] (after a sleep session), then stop. */
+    fun fadeOut(context: Context, minutes: Int) {
+        if (state.value.layers.isNotEmpty()) send(context, SoundService.ACTION_FADE) { putExtra(SoundService.EXTRA_MINUTES, minutes) }
+    }
+
     /** Fifteen more minutes before the sounds fade out. */
     fun extend(context: Context) {
         if (state.value.layers.isNotEmpty()) send(context, SoundService.ACTION_EXTEND)
@@ -333,6 +338,7 @@ class SoundService : Service() {
             ACTION_PAUSE -> pause()
             ACTION_RESUME -> resume()
             ACTION_EXTEND -> extend()
+            ACTION_FADE -> fadeAway(intent.getIntExtra(EXTRA_MINUTES, 10))
             ACTION_SETTINGS -> settings()
             else -> stopAll()
         }
@@ -541,6 +547,19 @@ class SoundService : Service() {
         handler.post(tick)
     }
 
+    /** From now, a slow fade over [minutes] and then silence (sooner if a timer was already closer). */
+    private fun fadeAway(minutes: Int) {
+        if (voices.isEmpty()) return stopAll()
+        val ms = minutes.coerceAtLeast(1) * 60_000L
+        val now = SystemClock.elapsedRealtime()
+        if (playing && (endsAt == 0L || endsAt - now > ms)) {
+            endsAt = now + ms
+            fadeMs = ms
+            applyVolume()
+            publish()
+        }
+    }
+
     /** "+15 min" from the notification: more time, or a timer if there was none. */
     private fun extend() {
         val now = SystemClock.elapsedRealtime()
@@ -695,6 +714,7 @@ class SoundService : Service() {
 
     companion object {
         const val ACTION_MIX = "com.trinineba.quotesonlock.sound.MIX"
+        const val ACTION_FADE = "com.trinineba.quotesonlock.sound.FADE"
         const val ACTION_VOLUMES = "com.trinineba.quotesonlock.sound.VOLUMES"
         const val ACTION_PAUSE = "com.trinineba.quotesonlock.sound.PAUSE"
         const val ACTION_RESUME = "com.trinineba.quotesonlock.sound.RESUME"

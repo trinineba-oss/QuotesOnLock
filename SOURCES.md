@@ -361,7 +361,7 @@ The guided sessions (breathing space, body scan, letting go of tension, loving-k
 
 ### The natural voice
 
-The recorded voice in Solace (the guided sessions, the practices' lines and the Wind down passages) was made for the app with Kokoro-82M (by hexgrad, Apache License 2.0), using its "Heart" voice, run offline once when the app was built: about 43 minutes of speech in 487 short recordings (res/raw/v_*.ogg, listed in voice_index.txt). Lines that are not recorded, such as your favourites in Slow reading and every quote elsewhere, are read by the phone's own voice; Read aloud settings can switch the recorded voice off.
+The recorded voice in Solace (the guided sessions, the practices' lines and the Wind down passages) was made for the app with Kokoro-82M (by hexgrad, Apache License 2.0), using its "Heart" voice, run offline once when the app was built: about 43 minutes of speech in 487 short recordings (res/raw/v_*.webm, Opus, listed in voice_index.txt). Lines that are not recorded, such as your favourites in Slow reading and every quote elsewhere, are read by the phone's own voice; Read aloud settings can switch the recorded voice off.
 
 ### Inside the temple
 
