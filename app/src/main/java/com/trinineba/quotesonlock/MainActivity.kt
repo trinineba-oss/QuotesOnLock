@@ -540,6 +540,18 @@ private fun QuotesScreen(
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { QuoteWidgets.refresh(context) }
 
     var welcome by rememberSaveable { mutableStateOf(!prefs.welcomeDone) }
+    // Simple or Everything: how much each page shows. Settled once, before the welcome (see AppMode).
+    var simple by remember { AppMode.settle(prefs); mutableStateOf(AppMode.simple(prefs)) }
+    // In Simple, "More" on a page shows that page in full until you leave it.
+    var discoverMore by rememberSaveable { mutableStateOf(false) }
+    var solaceMore by rememberSaveable { mutableStateOf(false) }
+    var settingsMore by rememberSaveable { mutableStateOf(false) }
+    var askEverything by remember { mutableStateOf(false) }
+    var welcomeSimple by rememberSaveable { mutableStateOf(true) }
+    fun setSimple(on: Boolean) {
+        AppMode.set(prefs, on); simple = on
+        discoverMore = false; solaceMore = false; settingsMore = false
+    }
     var widgetTheme by remember { mutableStateOf(prefs.widgetTheme) }
     var lastBackup by remember { mutableStateOf(prefs.lastBackup) }
     var backupStatus by remember { mutableStateOf<String?>(null) }
@@ -975,9 +987,24 @@ private fun QuotesScreen(
                             "\"Install unknown apps\" for Quotes on Lock.",
                     ) {}
                 }
+                item(key = "w-mode") {
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text("How would you like it?", fontFamily = BookSerif, fontSize = 22.sp, modifier = Modifier.padding(top = 6.dp))
+                        Text("You can change this any time in Settings.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        ModeChoice(
+                            "Keep it simple", "A quote on your lock screen, a few to save, and a calm corner for hard moments.",
+                            selected = welcomeSimple,
+                        ) { welcomeSimple = true }
+                        ModeChoice(
+                            "Show me everything", "The whole library, essays, learning, rituals, the sound mixer and every setting.",
+                            selected = !welcomeSimple,
+                        ) { welcomeSimple = false }
+                    }
+                }
                 item(key = "w-start") {
                     Button(
                         onClick = {
+                            setSimple(welcomeSimple)
                             prefs.welcomeDone = true
                             welcome = false
                             if (current == null) nextQuote()
@@ -988,6 +1015,7 @@ private fun QuotesScreen(
                     ) { Text("Start reading") }
                     TextButton(
                         onClick = {
+                            setSimple(welcomeSimple)
                             prefs.welcomeDone = true
                             welcome = false
                             if (current == null) nextQuote()
@@ -997,6 +1025,7 @@ private fun QuotesScreen(
                     ) { Text("Show me around first") }
                     TextButton(
                         onClick = {
+                            setSimple(welcomeSimple)
                             prefs.welcomeDone = true
                             welcome = false
                             if (current == null) nextQuote()
@@ -1336,6 +1365,38 @@ private fun QuotesScreen(
 
     fun up(): Page = if (page == Page.THEMES && appearanceFromTab) lastTab else parentOf(page, lastTab)
     BackHandler(enabled = page != Page.HOME) { page = up() }
+    BackHandler(enabled = simple && ((page == Page.DISCOVER && discoverMore) || (page == Page.TOOLBOX && solaceMore) || (page == Page.SETTINGS && settingsMore))) {
+        when (page) { Page.DISCOVER -> discoverMore = false; Page.TOOLBOX -> solaceMore = false; else -> settingsMore = false }
+    }
+    // Leaving a page shown in full folds it back to its simple form.
+    LaunchedEffect(page) {
+        if (page != Page.DISCOVER) discoverMore = false
+        if (page != Page.TOOLBOX) solaceMore = false
+        if (page !in setOf(Page.SETTINGS, Page.QUOTES, Page.THEMES, Page.SCHEDULE, Page.ABOUT)) settingsMore = false
+    }
+    if (askEverything) {
+        AlertDialog(
+            onDismissRequest = { askEverything = false },
+            title = { Text("Show everything?") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text("These will appear:")
+                    AppMode.addedByEverything.forEach { (where, what) ->
+                        Text(
+                            androidx.compose.ui.text.buildAnnotatedString {
+                                pushStyle(androidx.compose.ui.text.SpanStyle(fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)); append(where); pop()
+                                append(" · $what")
+                            },
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
+                    }
+                    Text("Your quotes, favourites and settings stay exactly as they are.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            },
+            confirmButton = { TextButton(onClick = { askEverything = false; setSimple(false) }) { Text("Show everything") } },
+            dismissButton = { TextButton(onClick = { askEverything = false }) { Text("Not now") } },
+        )
+    }
 
     fun LazyListScope.header() {
         item(key = "header-${page.name}") {
@@ -1424,11 +1485,11 @@ private fun QuotesScreen(
                     onFix = { tool = "help:lockoff" },
                 )
             }
-            if (TodayTips.current(prefs) >= 0) item(key = "home-tip") { TodayTipCard(prefs) { tool = "help" } }
+            if (!simple && TodayTips.current(prefs) >= 0) item(key = "home-tip") { TodayTipCard(prefs) { tool = "help" } }
         }
         // The ritual of the hour: Open the day in the morning, Close the day in the evening. Late at night it and
         // the bedtime session are one Tonight card.
-        item(key = "home-ritual") {
+        if (!simple) item(key = "home-ritual") {
             var tonightTick by remember { mutableIntStateOf(0) }
             val merged = remember(tool, tonightTick) { Tonight.merged(context, prefs) }
             if (merged) {
@@ -1597,7 +1658,7 @@ private fun QuotesScreen(
                             )
                         }
                     }
-                    current?.let { q -> EchoNote(q, favorites) { a, b -> writingPair = a to b } }
+                    if (!simple) current?.let { q -> EchoNote(q, favorites) { a, b -> writingPair = a to b } }
                     val favorite = quote != null && favorites.any { it.text == quote.text }
                     Row(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.SpaceAround) {
                         // Without swiping, the card keeps its own Previous and Next.
@@ -1624,7 +1685,9 @@ private fun QuotesScreen(
                                 }
                             }
                         }
-                        MoreLikeThisAction(quote) { refreshFavorites() }
+                        // Simple keeps three actions: Save, Next and More.
+                        if (!simple) MoreLikeThisAction(quote) { refreshFavorites() }
+                        else if (swipeCard) QuoteAction(R.drawable.ic_arrow_forward, "Next") { nextQuote() }
                         Box {
                             QuoteAction(R.drawable.ic_more_horiz, "More", enabled = quote != null) { cardMenu = true }
                             if (quote != null) androidx.compose.material3.DropdownMenu(expanded = cardMenu, onDismissRequest = { cardMenu = false }) {
@@ -1640,7 +1703,7 @@ private fun QuotesScreen(
                         }
                     }
                     // A quiet question to think with, inside the card where it reads easily; writing stays on the phone.
-                    if (reflectOn) quote?.let { q ->
+                    if (reflectOn && !simple) quote?.let { q ->
                         HorizontalDivider(color = MaterialTheme.colorScheme.primary.copy(alpha = 0.2f))
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(
@@ -1672,15 +1735,48 @@ private fun QuotesScreen(
             )
         }
         item(key = "home-tonight") {
-            if (!remember(tool) { Tonight.merged(context, prefs) }) TonightGuideCard { page = Page.TOOLBOX; guideBack = null; tool = it }
+            if (simple || !remember(tool) { Tonight.merged(context, prefs) }) TonightGuideCard { page = Page.TOOLBOX; guideBack = null; tool = it }
         }
-        item(key = "home-otd") { OnThisDayCard { LibraryLinks.open.value = "onthisday" } }
-        if (prefs.raw.getBoolean("affirm_today", false)) item(key = "home-affirm") { AffirmTodayCard { page = Page.TOOLBOX; tool = "affirm:today" } }
+        if (!simple) item(key = "home-otd") { OnThisDayCard { LibraryLinks.open.value = "onthisday" } }
+        if (!simple && prefs.raw.getBoolean("affirm_today", false)) item(key = "home-affirm") { AffirmTodayCard { page = Page.TOOLBOX; tool = "affirm:today" } }
         // Room at the end, so the last card scrolls clear of the floating tab bar.
         item(key = "home-end") { Spacer(Modifier.height(28.dp)) }
     }
 
+    /** Simple Discover: search, three ways to begin, one thing to read today, and More to explore. */
+    fun LazyListScope.simpleDiscoverPage() {
+        tabHeader("Discover")
+        item(key = "ds-search") {
+            SoftCard(Modifier.fillMaxWidth(), onClick = { browse = listOf("find") }) {
+                Row(Modifier.padding(start = 18.dp, end = 10.dp).heightIn(min = 52.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Icon(painterResource(R.drawable.ic_search), contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text("Search quotes, authors, feelings", style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(start = 12.dp).weight(1f))
+                }
+            }
+        }
+        item(key = "ds-begin") { DiscoverLabel("Where would you like to begin?") }
+        item(key = "ds-m1") { MoodCard("☕", "I have two minutes", "One small idea to keep, and a question", Color(0xFF2B4C8C)) { browse = listOf("learn") } }
+        item(key = "ds-m2") { MoodCard("📖", "I want something to read", "Short essays: many voices, one question", Color(0xFF5A6B8C)) { browse = listOf("essays") } }
+        item(key = "ds-m3") { MoodCard("🌧", "I'm going through something", "Gentle words, a breathing space", Color(0xFF7A4A6A)) { page = Page.TOOLBOX } }
+        item(key = "ds-read") {
+            val essay = remember { AppMode.ofTheDay(runCatching { Essays.all(context) }.getOrDefault(emptyList()), java.util.Calendar.getInstance().get(java.util.Calendar.DAY_OF_YEAR)) }
+            if (essay != null) Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                DiscoverLabel("To read today")
+                SoftCard(Modifier.fillMaxWidth(), onClick = { browse = listOf("essays:" + essay.title) }) {
+                    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text("ESSAY · ${essay.minutes} MIN", style = MaterialTheme.typography.labelSmall, letterSpacing = 1.2.sp, color = MaterialTheme.colorScheme.primary)
+                        Text(essay.title, fontFamily = BookSerif, fontSize = 22.sp)
+                        Text(essay.voices, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+            }
+        }
+        item(key = "ds-more") { MoreRow("More to explore", "Library, essays, paths, Learn, ideas, myths, trails") { discoverMore = true } }
+        item(key = "ds-end") { Spacer(Modifier.height(28.dp)) }
+    }
+
     fun LazyListScope.discoverPage() {
+        if (simple && !discoverMore) return simpleDiscoverPage()
         tabHeader("Discover")
         item(key = "d-search") {
             SoftCard(Modifier.fillMaxWidth(), onClick = { browse = listOf("find") }) {
@@ -1860,7 +1956,75 @@ private fun QuotesScreen(
         }
     }
 
+    /** Simple or Everything, at the bottom of Settings. Everything asks first, listing what will appear. */
+    @Composable
+    fun ModeSwitch() {
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(top = 8.dp)) {
+            DiscoverLabel("How much the app shows")
+            Row(
+                Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh).padding(4.dp),
+            ) {
+                listOf(true to "Simple", false to "Everything").forEach { (isSimple, label) ->
+                    val on = simple == isSimple
+                    Box(
+                        Modifier.weight(1f).clip(RoundedCornerShape(20.dp))
+                            .background(if (on) MaterialTheme.colorScheme.primary else Color.Transparent)
+                            .selectable(selected = on, role = androidx.compose.ui.semantics.Role.RadioButton) {
+                                if (!on) { if (isSimple) setSimple(true) else askEverything = true }
+                            }
+                            .padding(vertical = 10.dp),
+                        contentAlignment = Alignment.Center,
+                    ) { Text(label, fontWeight = if (on) FontWeight.SemiBold else FontWeight.Normal, color = if (on) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface) }
+                }
+            }
+            Text(
+                if (simple) "Simple keeps the essentials on each page. The rest is one tap behind More." else "Every page shows all it has. Simple keeps only the essentials.",
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+
+    /** Simple Settings: the lock screen with how often, the picture, Pause, backup, Help, More settings and the mode. */
+    fun LazyListScope.simpleSettingsPage() {
+        item(key = "ss-lock") {
+            SoftCard(Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(painterResource(R.drawable.ic_lock), contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(26.dp))
+                        Column(Modifier.weight(1f).padding(start = 14.dp)) {
+                            Text("Lock screen quote", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                            Text(if (enabled) "On · a quiet card that changes on its own" else "Off", style = MaterialTheme.typography.bodySmall)
+                        }
+                        Switch(checked = enabled, onCheckedChange = { onToggle(it) })
+                    }
+                    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        INTERVALS.filter { it.first in setOf(30L, 60L, 180L, 1440L) }.forEach { (minutes, label) ->
+                            FilterChip(
+                                selected = interval == minutes,
+                                onClick = {
+                                    interval = minutes
+                                    prefs.intervalMinutes = minutes
+                                    if (enabled || QuoteWidgets.hasAny(context)) QuoteScheduler.schedule(context, minutes)
+                                },
+                                label = { Text(label) },
+                            )
+                        }
+                    }
+                }
+            }
+        }
+        item(key = "ss-look") {
+            ToolRow(R.drawable.ic_palette, "Picture", theme.label) { prefs.raw.edit().putInt("ap_tab", 0).apply(); appearanceFromTab = false; page = Page.THEMES }
+        }
+        item(key = "ss-pause") { PauseRow() }
+        item(key = "ss-backup") { ToolRow(R.drawable.ic_favorite_border, "Back up my favourites", "Save one small file, or restore it on a new phone") { page = Page.ABOUT } }
+        item(key = "ss-help") { ToolRow(R.drawable.ic_info, "Help", "Search help, common questions") { tool = "help" } }
+        item(key = "ss-more") { ToolRow(R.drawable.ic_more_horiz, "More settings", "Quotes & authors, card & text, widgets, voice, schedule") { settingsMore = true } }
+        item(key = "ss-mode") { ModeSwitch() }
+    }
+
     fun LazyListScope.settingsPage() {
+        if (simple && !settingsMore) return simpleSettingsPage()
         item(key = "s-pause") { PauseRow() }
         item(key = "s-guide") {
             ToolRow(R.drawable.ic_info, "Help", "Search help, common questions, and the lock screen step by step") { tool = "help" }
@@ -1895,6 +2059,7 @@ private fun QuotesScreen(
                 latest?.takeIf { it.build > currentBuild }?.let { "Update available: build ${it.build}" } ?: "Sources, backup and restore, feedback",
             ) { page = Page.ABOUT }
         }
+        item(key = "s-mode") { ModeSwitch() }
     }
 
     fun LazyListScope.quotesPage() {
@@ -2847,7 +3012,38 @@ private fun QuotesScreen(
         }
     }
 
+    /** Simple Solace: Too much right now?, the feelings, one suggestion, Breathe and Sounds, then All tools. */
+    fun LazyListScope.simpleToolboxPage() {
+        tabHeader("Solace")
+        item(key = "ts-sos") {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                OutlinedButton(onClick = { tool = "sos" }) { Text("It's too much right now") }
+            }
+        }
+        item(key = "ts-checkin") { CheckInCard(onOpen = { tool = it }, onWords = { browse = listOf(BrowsePage.feeling(it)) }) }
+        item(key = "ts-now") {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                DiscoverLabel("For right now")
+                ListenNowCard { guideBack = null; tool = it }
+            }
+        }
+        item(key = "ts-tiles") {
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                TileCard(Tile(R.drawable.ic_air, "Breathe", "1 to 5 minutes") { tool = "breathe" }, Modifier.weight(1f))
+                TileCard(Tile(R.drawable.ic_graphic_eq, "Sounds", "Rain, sea, fire · timer") { tool = "sounds" }, Modifier.weight(1f))
+            }
+        }
+        item(key = "ts-more") {
+            val n = remember { runCatching { Guides.all(context).size }.getOrDefault(0) }
+            MoreRow("All tools", "$n guided sessions, rituals, words, looking, lifeline") { solaceMore = true }
+        }
+        // A person to talk to stays in sight in both modes.
+        item(key = "ts-talk") { TalkCard() }
+        item(key = "ts-end") { Spacer(Modifier.height(28.dp)) }
+    }
+
     fun LazyListScope.toolboxPage() {
+        if (simple && !solaceMore) return simpleToolboxPage()
         tabHeader("Solace")
         item(key = "tb-ask") {
             Text("What would help right now?", style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)

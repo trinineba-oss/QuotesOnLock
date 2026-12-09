@@ -222,6 +222,15 @@ P|Sounds keep playing and nothing is lost. Resume, on Today or in Settings, brin
 GO|Settings|page:settings
 R|lockon,daily
 
+A|modes|settings|Simple or Everything|How much each page shows|simple everything mode advanced basic less more too much cluttered busy hide show all missing where gone
+P|Simple keeps the essentials on each page: the quote on Today; search and three ways to begin on Discover; one suggestion, Breathe and Sounds on Solace; and the main settings.
+P|Nothing is removed. In Simple, "More to explore" on Discover, "All tools" on Solace and "More settings" in Settings show the whole page.
+N|Open Settings and scroll to the bottom.
+N|Under "How much the app shows", choose Simple or Everything. Everything lists what will appear before it changes.
+P|Your quotes, favourites and settings stay exactly as they are in both.
+GO|Settings|page:settings
+R|around,look
+
 A|feedback|settings|Send us a note|A typo, an idea, or something that didn't work|feedback contact email bug problem typo idea suggestion report
 P|Found a typo in a quote, have an idea, or something didn't work? Send us a note: it opens a short form in your browser.
 GO|Send feedback|url:feedback
@@ -251,5 +260,6 @@ T|Widget|Appearance › Lock screen|appearance:2|widget home screen|
 T|Read-aloud voice|Appearance › Voice|appearance:3|voice speech read aloud speaker speed pitch recorded|
 T|Backup & restore|Settings › About|page:about|backup back up save restore export import file|
 T|Send feedback|Settings › About|url:feedback|feedback contact bug idea typo|
+T|How much the app shows|Settings|page:settings|simple everything mode advanced basic less more|
 T|Sleep timer|Solace › Sounds|tool:sounds|sleep timer stop after sounds|
 T|Ritual steps|Solace › Rituals|tool:ritualedit:evening|ritual steps morning evening|

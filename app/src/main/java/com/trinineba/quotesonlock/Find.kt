@@ -659,7 +659,7 @@ fun StartHereScreen(
 }
 
 @Composable
-private fun MoodCard(icon: String, title: String, subtitle: String, tint: Color, onClick: () -> Unit) {
+internal fun MoodCard(icon: String, title: String, subtitle: String, tint: Color, onClick: () -> Unit) {
     Row(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(tint.copy(alpha = 0.85f))
             .clickable(onClickLabel = title, onClick = onClick).padding(horizontal = 14.dp, vertical = 14.dp),
