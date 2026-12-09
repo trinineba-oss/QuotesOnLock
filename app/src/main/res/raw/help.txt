@@ -1,0 +1,255 @@
+# Help: articles, the settings search can find, and the common questions.
+# Every name here must match the app's own labels. Routes are checked by HelpTest.
+#
+# Q|article key                              a common question, in order
+# A|key|topic|title|summary|extra search words   an article; the lines under it are its parts:
+#   P|text          a paragraph
+#   N|text          a numbered step
+#   PH|phone|text   one phone's way (shown as chips: pick your phone)
+#   SW|lock         the lock-screen switch, right in the article
+#   GO|label|route  a button that opens the place
+#   R|key,key       related articles
+# T|title|where|route|search words|switch     a setting, found by search (switch: lock, or empty)
+#
+# Routes: page:<settings|schedule|quotes|appearance|about|favorites|mine|today|discover|yours|solace>,
+# appearance:<0 theme|1 card & text|2 lock screen|3 voice>, tool:<key>, browse:<key>, phone:<notifications|app>,
+# url:feedback, help:<article key>
+
+Q|lockoff
+Q|often
+Q|backup
+Q|look
+Q|sleep
+Q|who
+Q|pause
+
+# ---------- Lock screen & widgets ----------
+
+A|lockoff|lock|Quotes aren't on my lock screen|Phone settings that hide quiet notifications|missing not showing disappeared gone hidden notification blocked samsung xiaomi redmi poco battery
+SW|lock
+P|If the switch is on and you still don't see a quote, your phone is probably hiding quiet notifications. The quote is a quiet one on purpose, so it never buzzes. Pick your phone:
+PH|Most phones|Open your phone's Settings › Notifications › Notifications on lock screen, and choose "Show conversations, default and silent".
+PH|Samsung|Settings › Notifications › Lock screen notifications: turn it on and choose to show content. Then Settings › Battery › Background usage limits, and make sure Quotes on Lock isn't a sleeping app.
+PH|Xiaomi|For Xiaomi, Redmi and POCO: Settings › Apps › Quotes on Lock. Turn on Autostart, set Battery saver to No restrictions, and allow lock screen notifications.
+PH|Other|In this app's page in your phone's settings, allow notifications on the lock screen, and set battery use to Unrestricted.
+GO|Open phone's notification settings|phone:notifications
+GO|App & battery|phone:app
+R|often,widget,playlist
+
+A|lockon|lock|Put a quote on your lock screen|Turn it on and choose how often it changes|start enable switch on notification permission allow
+SW|lock
+N|Turn on the switch above (or Settings › Lock screen & daily quote).
+N|Allow notifications when Android asks. The quote is a quiet notification: it never buzzes or makes a sound.
+N|Choose how often it changes in Settings › Lock screen & daily quote.
+GO|Lock screen & daily quote|page:schedule
+R|lockoff,often,locktheme
+
+A|often|lock|Change how often the quote changes|Every 15 minutes up to once a day|interval frequency hourly hour daily minutes schedule repeats repeat
+N|Open Settings › Lock screen & daily quote.
+N|Under "Change the quote every", pick from 15 minutes to Daily.
+P|Allow repeats, on the same page, lets any quote come up again. With it off, nothing repeats until every quote you have switched on has been shown.
+GO|Lock screen & daily quote|page:schedule
+R|daily,playlist,who
+
+A|daily|lock|A quote each day at a set time|A morning notification with the day's quote|daily reminder notification morning time alarm
+P|Besides the lock-screen card, the app can send one notification a day with a quote, at the time you choose.
+N|Open Settings › Lock screen & daily quote.
+N|Turn on "A quote each day" and tap the time to change it.
+GO|Lock screen & daily quote|page:schedule
+R|often,pause
+
+A|playlist|lock|A playlist of your favourites on the lock screen|Only the quotes you saved, in order or shuffled|playlist favourites favorites collection cycle loop saved only
+N|Save some quotes first: tap ♡ on any quote.
+N|Open Settings › Lock screen & daily quote › Lock-screen playlist.
+N|Turn on "Play my saved quotes", choose From (all favourites or one collection) and the Order.
+P|It changes as often as the rest of the lock screen.
+GO|Lock screen & daily quote|page:schedule
+R|favourites,often
+
+A|widget|lock|Add the quote widget|Today's quote on your home screen|widget home screen homescreen large small
+N|Open Appearance (the palette button) › Lock screen.
+N|Under Widget, tap Add large (with a heart and next) or Add small.
+P|Or long-press an empty spot on your home screen, tap Widgets, and find Quotes on Lock. The widget keeps changing even when the lock-screen quote is off.
+GO|Appearance › Lock screen|appearance:2
+R|wallpaper,locktheme
+
+A|wallpaper|lock|Live wallpaper with today's quote|The lock-screen theme behind your apps|live wallpaper background home lock moving
+N|Open Appearance › Lock screen.
+N|Under Live wallpaper, tap Set and confirm.
+P|"Show the quote on the wallpaper" turns the words on or off. If they cover your clock or notifications, move them Higher, Middle or Lower.
+GO|Appearance › Lock screen|appearance:2
+R|widget,locktheme
+
+A|locktheme|lock|A different theme on the lock screen|Separate pictures for the lock screen, widget and Solace|lock screen theme picture different separate widget solace scene
+P|The app, the lock screen, the widget and Solace can each have their own picture.
+N|Open Appearance › Lock screen.
+N|Under "Where it shows", tap the lock screen, the widget or Solace and pick a theme.
+GO|Appearance › Lock screen|appearance:2
+R|look,wallpaper
+
+# ---------- Today ----------
+
+A|around|today|Find your way around|Four places along the bottom, three buttons at the top|tabs bottom bar navigation menu buttons top where
+P|Along the bottom: Today (your quote for now), Discover (everything to read and explore), Yours (what you keep) and Solace (calm, sleep and gentle words for a feeling).
+P|At the top of every tab, three round buttons: search everything, Appearance (the palette), and Settings (the gear). On Solace, the palette changes Solace's own scene.
+R|quote,search,look
+
+A|quote|today|Everything a quote can do|Swipe, open, save, hear, share|swipe save heart favourite share copy context author page more like this reflect next previous
+N|Swipe the card left for the next quote, right to go back.
+N|Tap the words to open the quote's page: where it comes from, what it means, and your note.
+N|Tap the name to meet the author.
+N|Tap the speaker to hear it read aloud, and ♡ to keep it in Yours.
+N|⋯ More shares it as a picture or as text, copies it, or opens it in context.
+P|Swiping can be turned off in Appearance › Card & text › "Swipe the card to change quotes".
+R|listen,share,favourites
+
+A|listen|today|Hear a quote read aloud|The speaker, and changing the voice|read aloud voice speak speech tts speaker listen audio speed pitch
+P|Tap the speaker beside any quote. The words light up as they're read.
+N|To change the voice, its speed or pitch, open Appearance › Voice.
+P|Guided sessions in Solace use a recorded voice kept in the app; that is in Appearance › Voice too.
+GO|Appearance › Voice|appearance:3
+R|quote,guided
+
+A|share|today|Share a quote as a picture|A picture, a story-sized picture, or text|share picture image instagram story whatsapp send copy text
+N|Tap ⋯ More under the quote (or Share on its page).
+N|Choose Share as a picture, Share as a story (tall) for Instagram Stories or WhatsApp Status, or Copy text.
+P|Pictures use the theme, font and card you chose in Appearance.
+R|quote,look
+
+A|rituals|today|Open the day and Close the day|A short morning and evening ritual on Today|ritual morning evening routine close the day open the day night bedtime intention
+P|In the morning (5 to 10) and the evening (7 pm on), Today shows a card with a short ritual: a line, breaths, an affirmation, a look back. Begin starts it, Steps changes what's in it, and Not today folds it away.
+P|Late in the evening it joins the bedtime session in one Tonight card.
+GO|Close the day steps|tool:ritualedit:evening
+GO|Open the day steps|tool:ritualedit:morning
+R|sleep,guided
+
+# ---------- Discover ----------
+
+A|search|discover|Search everything|Words, feelings, authors, and help too|search find look up typo spelling feeling
+P|The search button at the top of every tab looks through quotes, essays, letters, ideas, authors, help and settings.
+P|It understands feelings ("can't sleep", "letting go") and forgives spelling mistakes ("Neitzsche").
+GO|Search|browse:find
+R|start,who
+
+A|start|discover|Not sure where to begin|Start here asks what you're in the mood for|begin start where new recommend mood suggestion
+P|Discover › Start here asks what you're in the mood for: two minutes, something to read, a subject to be guided through, how things work, or help with something you're going through. Then it takes you there.
+GO|Start here|browse:start
+R|search,around
+
+A|who|discover|Choose which writers and kinds of quote you see|Turn writers, types, ideas and myths on or off|authors writers modern types categories filter turn off hide remove myths folklore ideas mix fewer
+N|Open Settings › Quotes & authors.
+N|Turn any kind of quote, or any writer, on or off. "Find an author or theme" narrows the list.
+P|Under How often, Great ideas and Myths & folklore can come up Less, Usual or More.
+GO|Quotes & authors|page:quotes
+R|often,mine
+
+# ---------- Yours ----------
+
+A|favourites|yours|Save favourites and make collections|♡ keeps a quote; collections group them|favourites favorites save heart keep collection group list folder note
+N|Tap ♡ on any quote to keep it in Yours › Favourites.
+N|In Favourites, tap Collections on a quote to put it in one ("Work", "Read again").
+N|Add a note to say why it matters to you.
+GO|Favourites|page:favorites
+R|playlist,backup
+
+A|backup|yours|Back up your favourites|One small file, kept wherever you choose|backup back up save restore export import file transfer new phone drive move
+N|Open Settings › About (the last row).
+N|Under Backup & restore, tap Save backup file and choose where to keep it (Downloads, Drive…).
+N|On a new phone, tap Restore… and pick the file. Favourites and your own quotes are added; nothing is overwritten.
+GO|Backup & restore|page:about
+R|favourites,mine
+
+A|mine|yours|Add quotes of your own|Lines you love, or your own words|own custom add write my quotes personal
+N|Open Yours › My own quotes.
+N|Write the line and, if you like, who said it. Then tap Add.
+P|Your own quotes can come up on the lock screen too: they're one of the kinds in Settings › Quotes & authors.
+GO|My own quotes|page:mine
+R|favourites,who
+
+A|notes|yours|Notes and journal|Your notebook, and notes on quotes|notes journal notebook write diary reflect reflection
+P|Yours › Notes & journal is your notebook: thoughts, lists and answers to Reflect. A quote's page has Note and Journal for writing about that line.
+GO|Notes & journal|browse:notes
+R|favourites
+
+# ---------- Solace ----------
+
+A|sleep|solace|Fall asleep to a sound (sleep timer)|Sounds that fade out on their own|sleep timer sounds rain night fall asleep fade stop after insomnia noise
+N|Open Solace › Sounds and play a scene, or tap up to three sounds to mix your own.
+N|Under "Stop after", pick how long. The sound fades out slowly at the end.
+N|Sleep screen shows a dim quote that slowly fades to black while it plays.
+P|The bedtime guided sessions end by letting their sound fade away over ten minutes.
+GO|Sounds|tool:sounds
+R|guided,rituals
+
+A|guided|solace|Guided sessions read aloud|Short or long, with a sound under them|guided meditation session read aloud listen relax sleep body scan voice
+P|Solace › Listen now has sessions read aloud in a calm voice: for sleep, worry, kindness, the body and the morning. Each comes short or long, with a gentle sound under it.
+P|"All" shows every session by what it's for.
+GO|All guided sessions|tool:guided
+R|sleep,toomuch
+
+A|toomuch|solace|When it's too much|One breath with you, and people to talk to|sos panic anxiety crisis help emergency overwhelmed suicide talk someone hotline
+P|At the top of Solace, "It's too much right now" breathes with you, one step at a time. You can also long-press the app's icon and choose Too much.
+P|Talk to someone lists free, confidential lines you can text, chat with or call. Solace is a companion, not a medical or emergency service.
+GO|It's too much right now|tool:sos
+R|breathe,guided
+
+A|breathe|solace|Breathing exercises|Box, 4-7-8, and a long sigh|breathe breathing calm box 478 sigh tile quick settings shortcut
+P|Solace › Breathe has a few patterns to breathe along with.
+P|Two quick ways in: long-press the app's icon and tap Breathe, or add the Breathe tile to your phone's quick settings.
+GO|Breathe|tool:breathe
+R|toomuch,sleep
+
+# ---------- Settings & backup ----------
+
+A|look|settings|Change the picture, font or card|Appearance: theme, card & text, lock screen, voice|appearance look theme picture painting background wallpaper font text size colour color card opacity dark
+N|Tap the palette button at the top of any tab (or Settings › Appearance).
+N|Theme picks the picture. Card & text sets the card, the font, its size and colour.
+N|Lock screen gives the lock screen, widget and Solace their own themes. Voice sets how quotes are read.
+P|A small preview stays at the top while you change things.
+GO|Appearance|page:appearance
+R|timeofday,locktheme
+
+A|timeofday|settings|Paintings that follow the time of day|Dawn, day, dusk and night, and dimming at night|time of day dawn dusk night dim darker random surprise change automatically
+N|Open Appearance › Theme.
+N|Under "Changing on its own": Follow the time of day, Dim at night, or a Random theme each day.
+GO|Appearance › Theme|appearance:0
+R|look
+
+A|pause|settings|Pause everything for a while|Quiet the lock screen and reminders|pause quiet stop break silence rest snooze holiday off
+N|Open Settings and tap Pause at the top.
+N|Choose for 1 hour, until tomorrow, or until you turn it back on.
+P|Sounds keep playing and nothing is lost. Resume, on Today or in Settings, brings everything back.
+GO|Settings|page:settings
+R|lockon,daily
+
+A|feedback|settings|Send us a note|A typo, an idea, or something that didn't work|feedback contact email bug problem typo idea suggestion report
+P|Found a typo in a quote, have an idea, or something didn't work? Send us a note: it opens a short form in your browser.
+GO|Send feedback|url:feedback
+R|search
+
+# ---------- Settings that search can find ----------
+
+T|Lock screen quote|Settings › Lock screen & daily quote|page:schedule|lock screen notification on off quote|lock
+T|Change the quote every|Settings › Lock screen & daily quote|page:schedule|how often interval frequency hourly minutes|
+T|Allow repeats|Settings › Lock screen & daily quote|page:schedule|repeat again same|
+T|Lock-screen playlist|Settings › Lock screen & daily quote|page:schedule|playlist favourites favorites collection|
+T|A quote each day|Settings › Lock screen & daily quote|page:schedule|daily reminder notification morning time|
+T|Reveal quotes word by word|Settings › Lock screen & daily quote|page:schedule|reveal word animation|
+T|Pause Quotes on Lock|Settings › Pause|page:settings|pause quiet rest stop snooze|
+T|Quotes & authors|Settings › Quotes & authors|page:quotes|writers authors modern types categories myths ideas folklore|
+T|Theme|Appearance › Theme|appearance:0|theme picture painting background|
+T|Follow the time of day|Appearance › Theme|appearance:0|time day dawn dusk night|
+T|Dim at night|Appearance › Theme|appearance:0|dim dark night darker|
+T|Random theme|Appearance › Theme|appearance:0|random surprise|
+T|Card opacity and soft edge|Appearance › Card & text|appearance:1|card opacity transparent see through soft edge|
+T|Font, size and colour|Appearance › Card & text|appearance:1|font text size bigger smaller colour color typeface|
+T|Swipe the card to change quotes|Appearance › Card & text|appearance:1|swipe gesture card|
+T|Lock screen theme|Appearance › Lock screen|appearance:2|lock screen theme picture|
+T|Solace's scene|Appearance › Lock screen|appearance:2|solace scene picture|
+T|Live wallpaper|Appearance › Lock screen|appearance:2|live wallpaper background|
+T|Widget|Appearance › Lock screen|appearance:2|widget home screen|
+T|Read-aloud voice|Appearance › Voice|appearance:3|voice speech read aloud speaker speed pitch recorded|
+T|Backup & restore|Settings › About|page:about|backup back up save restore export import file|
+T|Send feedback|Settings › About|url:feedback|feedback contact bug idea typo|
+T|Sleep timer|Solace › Sounds|tool:sounds|sleep timer stop after sounds|
+T|Ritual steps|Solace › Rituals|tool:ritualedit:evening|ritual steps morning evening|

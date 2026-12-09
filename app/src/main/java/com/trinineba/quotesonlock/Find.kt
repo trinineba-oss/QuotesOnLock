@@ -91,8 +91,10 @@ class FindResults(
     val related: List<Quote> = emptyList(),
     /** The query as it was read, when a misspelt word was corrected ("nietzsche" for "neitzsche"). */
     val corrected: String? = null,
+    /** Help articles and settings ("lock screen", "backup", "font"), shown first. */
+    val help: HelpResults = HelpResults(),
 ) {
-    val total: Int get() = essays.size + letters.size + leonardo.size + plato.size + items.size + things.size + paths.size + quotes.size + authors.size + subjects.size + feelings.size
+    val total: Int get() = help.size + essays.size + letters.size + leonardo.size + plato.size + items.size + things.size + paths.size + quotes.size + authors.size + subjects.size + feelings.size
 }
 
 /** Search across everything: quotes, essays, letters, ideas, myths and tales, how things work, reading paths, authors and subjects. */
@@ -231,11 +233,12 @@ object Find {
             quotes.take(4).flatMap { h -> MoreLikeThis.of(context, h.quote) }
                 .filter { it.text !in shownKeys && !it.isIdea }.distinctBy { it.text }.take(8)
         }.getOrDefault(emptyList())
-        return FindResults(essays, letters, leonardo, plato, items, things, paths, quotes, authors, subjects, feelings, related, sq.corrected)
+        val help = runCatching { Help.search(Help.book(context), query) }.getOrDefault(HelpResults())
+        return FindResults(essays, letters, leonardo, plato, items, things, paths, quotes, authors, subjects, feelings, related, sq.corrected, help)
     }
 }
 
-private enum class FindKind(val label: String) { ALL("All"), QUOTES("Quotes"), ESSAYS("Essays"), LETTERS("Letters"), LEONARDO("Leonardo"), PLATO("Plato"), IDEAS("Ideas, myths & tales"), THINGS("How things work"), PATHS("Paths"), AUTHORS("Authors") }
+private enum class FindKind(val label: String) { ALL("All"), HELP("Help & settings"), QUOTES("Quotes"), ESSAYS("Essays"), LETTERS("Letters"), LEONARDO("Leonardo"), PLATO("Plato"), IDEAS("Ideas, myths & tales"), THINGS("How things work"), PATHS("Paths"), AUTHORS("Authors") }
 
 private val Gold = Color(0xFFD4A72C)
 
@@ -253,6 +256,9 @@ fun FindScreen(
     onOpenAuthor: (String) -> Unit,
     onOpenPage: (String) -> Unit,
     onShow: (Quote) -> Unit,
+    lockOn: Boolean = false,
+    onLock: (Boolean) -> Unit = {},
+    onRoute: (String) -> Unit = {},
 ) {
     val context = LocalContext.current
     val prefs = remember { QuotePrefs(context) }
@@ -326,6 +332,7 @@ fun FindScreen(
                             selected = paneEssay ?: paneLetter,
                             onEssay = openEssay, onLetter = openLetter, onQuote = { opened = it }, onThing = onOpenThing,
                             onPath = onOpenPath, onAuthor = onOpenAuthor, onOpenPage = onOpenPage,
+                            lockOn = lockOn, onLock = onLock, onRoute = onRoute,
                         )
                     }
                 }
@@ -400,9 +407,12 @@ private fun LazyListScope.findResults(
     onPath: (String) -> Unit,
     onAuthor: (String) -> Unit,
     onOpenPage: (String) -> Unit,
+    lockOn: Boolean,
+    onLock: (Boolean) -> Unit,
+    onRoute: (String) -> Unit,
 ) {
     val counts = listOf(
-        FindKind.ALL to r.total, FindKind.QUOTES to r.quotes.size, FindKind.ESSAYS to r.essays.size, FindKind.LETTERS to r.letters.size, FindKind.LEONARDO to r.leonardo.size, FindKind.PLATO to r.plato.size,
+        FindKind.ALL to r.total, FindKind.HELP to r.help.size, FindKind.QUOTES to r.quotes.size, FindKind.ESSAYS to r.essays.size, FindKind.LETTERS to r.letters.size, FindKind.LEONARDO to r.leonardo.size, FindKind.PLATO to r.plato.size,
         FindKind.IDEAS to r.items.size, FindKind.THINGS to r.things.size, FindKind.PATHS to r.paths.size, FindKind.AUTHORS to r.authors.size,
     ).filter { it.second > 0 || it.first == FindKind.ALL }
     // Highlight what the search actually looked for (the corrected spelling, if any).
@@ -446,6 +456,14 @@ private fun LazyListScope.findResults(
                 )
             }
         }
+    }
+    // Help & settings first: someone typing "lock screen" or "backup" is usually looking for the app, not a quote.
+    if ((all || kind == FindKind.HELP) && r.help.size > 0) {
+        // In All, three rows at most so the quotes stay close: up to two settings, then articles.
+        section(FindKind.HELP, "Help & settings", r.help.size, 3)
+        val sCap = if (all) minOf(r.help.settings.size, if (r.help.articles.isEmpty()) 3 else 2) else Int.MAX_VALUE
+        val aCap = if (all) 3 - sCap else Int.MAX_VALUE
+        helpResults(r.help, lockOn, onLock, onRoute, onArticle = { onRoute("help:$it") }, settingsCap = sCap, articlesCap = aCap)
     }
     if ((all || kind == FindKind.ESSAYS) && r.essays.isNotEmpty()) {
         section(FindKind.ESSAYS, "Essays", r.essays.size, 3)
@@ -607,11 +625,11 @@ fun StartHereScreen(
     onGo: (String) -> Unit,
     onCalm: () -> Unit,
     onOpenAuthor: (String) -> Unit,
+    onHelp: () -> Unit = {},
 ) {
     var view by rememberSaveable { mutableStateOf("") }
     when (view) {
         "read" -> { SomethingToRead(onBack = { view = "" }, onGo = onGo, onOpenAuthor = onOpenAuthor); return }
-        "tour" -> { HowToUseScreen(onBack = { view = "" }); return }
     }
     ToolScreen("Start here", onBack) {
         item {
@@ -632,9 +650,9 @@ fun StartHereScreen(
         item { FindLabel("OR JUST SEE WHAT'S HERE") }
         item {
             Text(
-                "How to use the app: a short guide to every part, from the four tabs to the lock screen ›",
+                "Help: common questions, every part of the app, and the lock screen step by step ›",
                 style = MaterialTheme.typography.bodyMedium,
-                modifier = Modifier.clickable { view = "tour" }.padding(vertical = 4.dp),
+                modifier = Modifier.clickable { onHelp() }.padding(vertical = 4.dp),
             )
         }
     }

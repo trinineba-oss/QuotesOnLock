@@ -349,3 +349,70 @@ fun TonightGuideCard(onPlay: (String) -> Unit) {
         }
     }
 }
+
+/**
+ * Late in the evening, Close the day and the bedtime session are one card on Today rather than two: the ritual
+ * first (ticked once done), then the session, then its sound fading away. ✕ folds both away for the night.
+ */
+object Tonight {
+    /** The bedtime session for now: counting down from 21:00, back to sleep before 04:00; null when off or hidden. */
+    fun guide(context: Context, hour: Int = Calendar.getInstance().get(Calendar.HOUR_OF_DAY)): Guide? {
+        if (!(hour >= 21 || hour < 4) || GuidePlays.hiddenTonight(context) || !GuidePlays.tonightOn(context)) return null
+        val key = if (hour < 4) "backtosleep" else "countdown"
+        return runCatching { Guides.all(context) }.getOrDefault(emptyList()).firstOrNull { it.key == key }
+    }
+
+    /** True when the evening ritual and the bedtime session would both be on Today, so they show as one card. */
+    fun merged(context: Context, prefs: QuotePrefs, hour: Int = Calendar.getInstance().get(Calendar.HOUR_OF_DAY)): Boolean =
+        Rituals.onToday(prefs) && Rituals.forHour(hour) == RitualKind.EVENING &&
+            !Rituals.skippedToday(prefs, RitualKind.EVENING) && guide(context, hour) != null
+}
+
+@Composable
+fun TonightCard(prefs: QuotePrefs, refresh: Any?, onRitual: () -> Unit, onPlay: (String) -> Unit, onHidden: () -> Unit) {
+    val context = LocalContext.current
+    val g = remember(refresh) { Tonight.guide(context) } ?: return
+    val done = remember(refresh) { Rituals.doneToday(prefs, RitualKind.EVENING) }
+    val steps = remember(refresh) { Rituals.steps(prefs, RitualKind.EVENING).filter { it.second && it.first != RitualStep.SLEEP }.map { it.first } }
+    SoftCard(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(start = 16.dp, end = 6.dp, top = 10.dp, bottom = 12.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    "TONIGHT",
+                    style = MaterialTheme.typography.labelMedium, letterSpacing = 1.4.sp,
+                    color = MaterialTheme.colorScheme.primary, modifier = Modifier.weight(1f),
+                )
+                Box(
+                    Modifier.size(36.dp).clip(CircleShape).clickable(onClickLabel = "Hide for tonight") {
+                        Rituals.skipToday(prefs, RitualKind.EVENING); GuidePlays.hideTonight(context); onHidden()
+                    },
+                    contentAlignment = Alignment.Center,
+                ) { Text("✕", color = MaterialTheme.colorScheme.onSurfaceVariant) }
+            }
+            @Composable
+            fun Step(mark: String, filled: Color?, title: String, note: String, label: String?, onClick: (() -> Unit)?) {
+                Row(
+                    Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp))
+                        .then(if (onClick != null) Modifier.clickable(onClickLabel = label, onClick = onClick) else Modifier)
+                        .padding(vertical = 7.dp, horizontal = 2.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    Box(
+                        Modifier.size(26.dp).clip(CircleShape).background(filled ?: MaterialTheme.colorScheme.surfaceContainerHighest),
+                        contentAlignment = Alignment.Center,
+                    ) { Text(mark, fontSize = 12.sp, color = if (filled != null) Color(0xFF1A1408) else MaterialTheme.colorScheme.onSurfaceVariant) }
+                    Column(Modifier.weight(1f)) {
+                        Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = if (onClick != null && filled != null) FontWeight.SemiBold else FontWeight.Normal)
+                        Text(note, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+            }
+            val gold = MaterialTheme.colorScheme.primary
+            if (done) Step("✓", Color(0xFF7FC98C), "Close the day", "Done", null, null)
+            else Step("1", gold, "Close the day", if (steps.isEmpty()) "Straight to sleep" else "About ${Rituals.minutes(steps)} min · a look back, then rest", "Begin Close the day", onRitual)
+            Step("▶", if (done) gold else null, g.title, "${g.shortMinutes} min, read aloud ${GuideShelf.soundLine(g)}", "Play ${g.title}") { onPlay("guideplay:" + g.key) }
+            if (g.sound != null) Step("☾", null, "Then ${g.sound.label.lowercase()} until you sleep", "It fades out slowly on its own", null, null)
+        }
+    }
+}

@@ -50,246 +50,11 @@ import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
 
 /*
- * How to use the app: one guide with quick links to each part (it replaces the short tour), and, on the first
- * days, one small tip at a time on Today. Every path named here matches the app's own labels.
+ * On the first days, one small tip at a time on Today, and the way to this app's pages in the phone's own settings.
+ * The help itself is in Help.kt.
  */
 
 private val GuideGold = Color(0xFFF2D49A)
-
-/** The guide's parts, in order, with the label of each quick link. */
-private val GUIDE_PARTS = listOf("Getting around", "A quote", "Lock screen", "Not showing?", "Your look", "Solace", "Tips")
-
-/**
- * The guide. [onOpenLockSettings] (optional) opens Settings › Lock screen & daily quote from the lock-screen part;
- * [onOpenAppearance] (optional) opens Appearance from "Your look".
- */
-@OptIn(ExperimentalLayoutApi::class, androidx.compose.foundation.ExperimentalFoundationApi::class)
-@Composable
-fun HowToUseScreen(onBack: () -> Unit, onOpenLockSettings: (() -> Unit)? = null, onOpenAppearance: (() -> Unit)? = null) {
-    BackHandler(onBack = onBack)
-    val list = rememberLazyListState()
-    val scope = rememberCoroutineScope()
-    var shown by remember { mutableIntStateOf(0) }
-    // The pinned quick links' height, so a part opens just below them rather than behind them.
-    var linksHeight by remember { mutableIntStateOf(0) }
-    // The header and the quick links are the first two items; part i is item i + 2.
-    fun jump(i: Int) { shown = i; scope.launch { list.animateScrollToItem(i + 2, -(linksHeight + 24)) } }
-    Scaffold { padding ->
-        LazyColumn(
-            state = list,
-            modifier = Modifier.fillMaxSize().padding(padding),
-            contentPadding = PaddingValues(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            item(key = "g-head") {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Box(
-                        Modifier.size(48.dp).clip(CircleShape).background(MaterialTheme.colorScheme.surfaceContainerHighest)
-                            .clickable(onClickLabel = "Back", onClick = onBack),
-                        contentAlignment = Alignment.Center,
-                    ) { Icon(painterResource(R.drawable.ic_arrow_back), contentDescription = "Back") }
-                    Text("How to use the app", style = MaterialTheme.typography.headlineMedium, modifier = Modifier.padding(start = 14.dp))
-                }
-            }
-            // The quick links stay at the top while you read, on a solid backing.
-            stickyHeader(key = "g-links") {
-                FlowRow(
-                    Modifier.fillMaxWidth().onSizeChanged { linksHeight = it.height }.clip(RoundedCornerShape(14.dp))
-                        .background(MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 1f))
-                        .padding(horizontal = 8.dp, vertical = 2.dp),
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                ) {
-                    GUIDE_PARTS.forEachIndexed { i, label ->
-                        FilterChip(selected = shown == i, onClick = { jump(i) }, label = { Text(label) })
-                    }
-                }
-            }
-            guidePart("g-around", "GETTING AROUND", "Four places, along the bottom") {
-                TabStrip()
-                Defs(
-                    "Today" to "Your quote for now, with On this day and a word for the morning",
-                    "Discover" to "Everything to explore: search, the library, essays, ideas, myths and curiosity trails",
-                    "Yours" to "What you keep: favourites, collections, notes and quotes of your own",
-                    "Solace" to "For when it's too much: breathing, calm sounds and gentle words",
-                )
-                Text("At the top of every page, three round buttons:", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 6.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    RoundIcon(R.drawable.ic_search); RoundIcon(R.drawable.ic_palette); RoundIcon(R.drawable.ic_settings)
-                }
-                Defs(
-                    "Search" to "Anything: a word, a feeling (\"can't sleep\"), an author, a title",
-                    "Look" to "Themes, the card and the text. In Solace it changes Solace's own scene",
-                    "Settings" to "The lock screen, which quotes you see, backup",
-                )
-            }
-            guidePart("g-quote", "ON TODAY", "Everything a quote can do") {
-                Steps(
-                    "Swipe" to "left for the next quote, right to go back",
-                    "Tap the words" to "to open the quote's page: where it comes from, what it means, and your note",
-                    "Tap the name" to "to meet the author",
-                    "Tap the speaker" to "to hear it read aloud",
-                    "♡ Save" to "to keep it in Yours",
-                    "✳ More like this" to "for lines that echo it",
-                    "⋯ More" to "to share it as a picture or as text, copy it, or read it in context",
-                )
-                Text(
-                    "Under the quote, Reflect asks a small question about it; your answer is kept with your notes.",
-                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            guidePart("g-lock", "ON YOUR PHONE", "A quote on your lock screen") {
-                Steps(
-                    "1" to "Open Settings (the ⚙ button)",
-                    "2" to "Turn on the switch beside Lock screen & daily quote, and allow notifications when Android asks",
-                    "3" to "Tap that row to choose how often the quote changes",
-                )
-                onOpenLockSettings?.let { open -> LinkRow("Open it straight away ›", onClick = open) }
-                Text("Also", style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 6.dp))
-                Steps(
-                    "Widget" to "Look › Lock screen › Add large or Add small",
-                    "Live wallpaper" to "Look › Lock screen › Live wallpaper › Set",
-                    "A quiet spell" to "Settings › Pause rests the lock-screen quote and reminders for an hour, until tomorrow or until you say. Pause on the lock-screen quote rests it until morning",
-                    "A morning word" to "Solace › Words to stand on › A morning affirmation",
-                )
-            }
-            guidePart("g-lockhelp", "IF IT DOESN'T SHOW", "Not seeing quotes on your lock screen?") {
-                Text(
-                    "The lock-screen quote is a quiet notification, so it never buzzes. Some phones hide quiet notifications on the lock screen, or stop apps in the background to save battery. Find your phone below:",
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-                Defs(
-                    "Most phones" to "Settings › Notifications › Notifications on lock screen › choose \"Show conversations, default, and silent\"",
-                    "Samsung" to "Settings › Notifications › Lock screen notifications › turn it on and choose to show content. Then Settings › Battery › Background usage limits: make sure Quotes on Lock isn't a sleeping app",
-                    "Xiaomi, Redmi, POCO" to "Settings › Apps › Quotes on Lock: turn on Autostart, set Battery saver to No restrictions, and allow lock screen notifications",
-                    "Others" to "In the app's settings, allow notifications on the lock screen and set its battery use to Unrestricted",
-                )
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    val context = androidx.compose.ui.platform.LocalContext.current
-                    LinkRow("Notifications ›", Modifier.weight(1f)) { PhoneSettings.notifications(context) }
-                    LinkRow("App & battery ›", Modifier.weight(1f)) { PhoneSettings.app(context) }
-                }
-            }
-            guidePart("g-look", "YOUR LOOK", "Make it yours") {
-                Text(
-                    "Tap Look (the palette button). A small preview stays at the top while you change things, and four tabs keep it short:",
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-                Defs(
-                    "Theme" to "40 paintings and moving scenes, swiped sideways by group. Some can follow the time of day",
-                    "Card & text" to "How strong the card is, the font, the size and the colour",
-                    "Lock screen" to "Separate themes for the lock screen, the widget and Solace, and the live wallpaper",
-                    "Voice" to "How quotes are read aloud",
-                )
-                onOpenAppearance?.let { open -> LinkRow("Open Look ›", onClick = open) }
-            }
-            guidePart("g-solace", "FOR HARDER DAYS", "Solace") {
-                Text(
-                    "The last tab along the bottom. Start with \"It's too much right now\" for one breath with you, or pick what you need: " +
-                        "breathing, calm sounds (with a sleep timer), guided sessions read aloud, and gentle words for a feeling.",
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-                Text(
-                    "If you need a person, \"Talk to someone\" lists free, confidential crisis lines you can text, chat with or call. " +
-                        "Solace is a companion, not a medical or emergency service.",
-                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            guidePart("g-tips", "TIPS", "Small things worth knowing") {
-                Defs(
-                    "Search" to "understands feelings and forgives typos: try \"letting go\" or \"Neitzsche\"",
-                    "Not sure?" to "Discover › Start here asks what you're in the mood for",
-                    "Back up" to "Settings › About & backup › Save backup file, kept wherever you choose",
-                    "Too many?" to "Settings › Quotes & authors turns any writers or kinds of quote on or off",
-                )
-            }
-            item(key = "g-end") { TextButton(onClick = onBack) { Text("Got it") } }
-        }
-    }
-}
-
-private fun LazyListScope.guidePart(key: String, kicker: String, title: String, body: @Composable () -> Unit) {
-    item(key = key) {
-        SoftCard(Modifier.fillMaxWidth()) {
-            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text(kicker, style = MaterialTheme.typography.labelSmall, letterSpacing = 1.4.sp, color = MaterialTheme.colorScheme.primary)
-                Text(title, fontFamily = BookSerif, fontSize = 21.sp)
-                body()
-            }
-        }
-    }
-}
-
-/** A row of term and meaning, the term in gold. */
-@Composable
-private fun Defs(vararg rows: Pair<String, String>) {
-    Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
-        rows.forEach { (term, meaning) ->
-            Row {
-                Text(term, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary, modifier = Modifier.width(92.dp))
-                Text(meaning, style = MaterialTheme.typography.bodyMedium)
-            }
-        }
-    }
-}
-
-/** Steps: a gold badge (a number or a short name), then what to do. */
-@Composable
-private fun Steps(vararg rows: Pair<String, String>) {
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        rows.forEach { (badge, text) ->
-            if (badge.length <= 2) {
-                Row(verticalAlignment = Alignment.Top) {
-                    Box(Modifier.size(22.dp).clip(CircleShape).background(GuideGold), contentAlignment = Alignment.Center) {
-                        Text(badge, fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color(0xFF1A1408))
-                    }
-                    Text(text, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(start = 10.dp))
-                }
-            } else {
-                Text(
-                    buildAnnotatedString {
-                        withStyle(SpanStyle(fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)) { append(badge) }
-                        append(" "); append(text)
-                    },
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun TabStrip() {
-    Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh).padding(vertical = 8.dp),
-        horizontalArrangement = Arrangement.SpaceAround,
-    ) {
-        listOf(R.drawable.ic_today to "Today", R.drawable.ic_explore to "Discover", R.drawable.ic_bookmark to "Yours", R.drawable.ic_spa to "Solace").forEach { (icon, name) ->
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Icon(painterResource(icon), contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
-                Text(name, style = MaterialTheme.typography.labelSmall)
-            }
-        }
-    }
-}
-
-@Composable
-private fun RoundIcon(icon: Int) {
-    Box(
-        Modifier.size(36.dp).clip(CircleShape).background(MaterialTheme.colorScheme.surfaceContainerHighest),
-        contentAlignment = Alignment.Center,
-    ) { Icon(painterResource(icon), contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp)) }
-}
-
-@Composable
-private fun LinkRow(text: String, modifier: Modifier = Modifier.fillMaxWidth(), onClick: () -> Unit) {
-    Text(
-        text,
-        style = MaterialTheme.typography.bodyMedium,
-        color = MaterialTheme.colorScheme.primary,
-        modifier = modifier.clip(RoundedCornerShape(10.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh)
-            .clickable(onClick = onClick).padding(horizontal = 12.dp, vertical = 9.dp),
-    )
-}
 
 /** The first days' tips on Today: one at a time, each dismissed with ✕ or moved on with Next tip. */
 object TodayTips {
@@ -297,7 +62,7 @@ object TodayTips {
         "These three buttons are on every page: search, the look of the app, and settings.",
         "Swipe the quote left for the next one, right to go back. Tap the words to open its page.",
         "Tap ♡ Save to keep a line in Yours, or ✳ More like this for lines that echo it.",
-        "Want a quote on your lock screen? Open Settings ⚙ and turn on Lock screen & daily quote.",
+        "The small line at the top says whether quotes reach your lock screen. Tap it to turn them on, or to change how often.",
         "On a hard day, Solace is at the bottom right: breathing, calm sounds and gentle words.",
     )
 
@@ -340,7 +105,7 @@ fun TodayTipCard(prefs: QuotePrefs, onOpenGuide: () -> Unit) {
         // The buttons wrap onto a second line at large text sizes, so none is pushed off the card.
         FlowRow(verticalArrangement = Arrangement.Center) {
             if (index < TodayTips.all.size - 1) TextButton(onClick = { TodayTips.advance(prefs); index = TodayTips.current(prefs) }) { Text("Next tip", color = GuideGold) }
-            TextButton(onClick = onOpenGuide) { Text("See the whole guide ›", color = GuideGold) }
+            TextButton(onClick = onOpenGuide) { Text("Open help ›", color = GuideGold) }
             TextButton(onClick = { TodayTips.turnOff(prefs); hidden = true }) { Text("Turn off tips", color = Color.White.copy(alpha = 0.7f), fontSize = 12.sp) }
         }
     }

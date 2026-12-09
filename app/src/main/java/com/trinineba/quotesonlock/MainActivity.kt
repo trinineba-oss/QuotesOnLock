@@ -991,10 +991,10 @@ private fun QuotesScreen(
                             prefs.welcomeDone = true
                             welcome = false
                             if (current == null) nextQuote()
-                            tool = "guide"
+                            tool = "help:around"
                         },
                         modifier = Modifier.fillMaxWidth(),
-                    ) { Text("Take the two-minute guide first") }
+                    ) { Text("Show me around first") }
                     TextButton(
                         onClick = {
                             prefs.welcomeDone = true
@@ -1010,15 +1010,38 @@ private fun QuotesScreen(
         return
     }
 
+    /** Opens a place in the app from Help or search: page:, appearance:<tab>, tool:, browse:, phone:, url:, help:. */
+    fun goRoute(r: String) {
+        val kind = r.substringBefore(':')
+        val v = r.substringAfter(':', "")
+        fun toPage(p: Page) {
+            tool = null; browse = emptyList()
+            if (p in TABS) { page = p; return }
+            if (page in TABS) lastTab = page
+            appearanceFromTab = false
+            page = p
+        }
+        when (kind) {
+            "page" -> when (v) {
+                "settings" -> toPage(Page.SETTINGS); "schedule" -> toPage(Page.SCHEDULE); "quotes" -> toPage(Page.QUOTES)
+                "appearance" -> toPage(Page.THEMES); "about" -> toPage(Page.ABOUT); "favorites" -> toPage(Page.FAVORITES)
+                "mine" -> toPage(Page.MINE); "discover" -> toPage(Page.DISCOVER); "yours" -> toPage(Page.YOURS)
+                "solace" -> toPage(Page.TOOLBOX); else -> toPage(Page.HOME)
+            }
+            "appearance" -> { prefs.raw.edit().putInt("ap_tab", v.toIntOrNull()?.coerceIn(0, 3) ?: 0).apply(); toPage(Page.THEMES) }
+            "tool" -> { browse = emptyList(); page = Page.TOOLBOX; tool = v }
+            "browse" -> { tool = null; browse = listOf(v) }
+            "phone" -> if (v == "app") PhoneSettings.app(context) else PhoneSettings.notifications(context)
+            "url" -> runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(FEEDBACK_URL))) }
+            "help" -> tool = r
+        }
+    }
+
     // The toolbox's tools open full screen, over the page.
     val askWorryNotify = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
     tool?.let { t ->
         when (t) {
-            "guide" -> HowToUseScreen(
-                onBack = { tool = null },
-                onOpenLockSettings = { tool = null; page = Page.SCHEDULE },
-                onOpenAppearance = { tool = null; page = Page.THEMES },
-            )
+            "guide", "help" -> HelpScreen("", enabled, onLock = { onToggle(it) }, onRoute = { goRoute(it) }, onBack = { tool = null })
             "sos" -> SosScreen(onBack = { tool = null }, onTool = { tool = it })
             "worry" -> WorryScreen(
                 prefs, onBack = { tool = null }, onStart = { tool = "worrytime" },
@@ -1089,6 +1112,10 @@ private fun QuotesScreen(
                         )
                     }
                     ?: run { tool = null }
+                // help:<article key> or help:topic:<topic>
+                t.startsWith("help:") -> androidx.compose.runtime.key(t) {
+                    HelpScreen(t.removePrefix("help:"), enabled, onLock = { onToggle(it) }, onRoute = { goRoute(it) }, onBack = { tool = null })
+                }
                 t.startsWith("practice:") -> Practices.byKey(t.removePrefix("practice:"))
                     ?.let { pr -> PracticeScreen(pr, repo, current, onBack = { tool = null }, onFinished = { rateTool = t; tool = null }) }
                     ?: run { tool = null }
@@ -1190,6 +1217,9 @@ private fun QuotesScreen(
                 browse = emptyList()
                 page = Page.HOME
             },
+            lockOn = enabled,
+            onLock = { onToggle(it) },
+            onRoute = { goRoute(it) },
         )
         return
     }
@@ -1201,6 +1231,7 @@ private fun QuotesScreen(
             onGo = { browse = browse + it },
             onCalm = { browse = emptyList(); page = Page.TOOLBOX },
             onOpenAuthor = { browse = browse + BrowsePage.author(it) },
+            onHelp = { tool = "help" },
         )
         return
     }
@@ -1320,8 +1351,17 @@ private fun QuotesScreen(
                 Text(
                     page.title,
                     style = MaterialTheme.typography.headlineMedium,
-                    modifier = Modifier.padding(start = 14.dp),
+                    modifier = Modifier.padding(start = 14.dp).weight(1f),
                 )
+                // Help for this page, opened on its topic.
+                Box(
+                    modifier = Modifier
+                        .size(44.dp)
+                        .clip(CircleShape)
+                        .background(MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.7f))
+                        .clickable(onClickLabel = "Help with " + page.title) { tool = "help:" + helpTopicFor(page.name) },
+                    contentAlignment = Alignment.Center,
+                ) { Text("?", fontSize = 21.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary) }
             }
         }
     }
@@ -1372,12 +1412,35 @@ private fun QuotesScreen(
         // While paused, a small line with Resume takes the tip's place.
         if (pausedUntil != 0L) {
             item(key = "home-paused") { TodayPauseLine(pausedUntil) }
-        } else if (TodayTips.current(prefs) >= 0) {
-            item(key = "home-tip") { TodayTipCard(prefs) { tool = "guide" } }
+        } else {
+            // Whether quotes are reaching the lock screen, at a glance, with one tap to fix it when they aren't.
+            item(key = "home-lock") {
+                val blocked = enabled && remember(tool, page) { !androidx.core.app.NotificationManagerCompat.from(context).areNotificationsEnabled() }
+                LockStatusLine(
+                    on = enabled, blocked = blocked,
+                    every = INTERVALS.firstOrNull { it.first == interval }?.second?.lowercase()?.let { if (it == "1 hour") "hour" else if (it == "daily") "day" else it } ?: "$interval min",
+                    onOpen = { lastTab = Page.HOME; appearanceFromTab = false; page = Page.SCHEDULE },
+                    onTurnOn = { onToggle(true) },
+                    onFix = { tool = "help:lockoff" },
+                )
+            }
+            if (TodayTips.current(prefs) >= 0) item(key = "home-tip") { TodayTipCard(prefs) { tool = "help" } }
         }
-        // The ritual of the hour: Open the day in the morning, Close the day in the evening.
+        // The ritual of the hour: Open the day in the morning, Close the day in the evening. Late at night it and
+        // the bedtime session are one Tonight card.
         item(key = "home-ritual") {
-            RitualTodayCard(prefs, refresh = tool, onBegin = { tool = "ritual:" + it.key }, onEdit = { tool = "ritualedit:" + it.key })
+            var tonightTick by remember { mutableIntStateOf(0) }
+            val merged = remember(tool, tonightTick) { Tonight.merged(context, prefs) }
+            if (merged) {
+                TonightCard(
+                    prefs, refresh = tool to tonightTick,
+                    onRitual = { tool = "ritual:evening" },
+                    onPlay = { page = Page.TOOLBOX; guideBack = null; tool = it },
+                    onHidden = { tonightTick++ },
+                )
+            } else {
+                RitualTodayCard(prefs, refresh = tool, onBegin = { tool = "ritual:" + it.key }, onEdit = { tool = "ritualedit:" + it.key })
+            }
         }
         // On a tall phone the quote sits lower, in the painting, rather than pressed against the top.
         item(key = "home-space") {
@@ -1608,7 +1671,9 @@ private fun QuotesScreen(
                 textAlign = androidx.compose.ui.text.style.TextAlign.Center,
             )
         }
-        item(key = "home-tonight") { TonightGuideCard { page = Page.TOOLBOX; guideBack = null; tool = it } }
+        item(key = "home-tonight") {
+            if (!remember(tool) { Tonight.merged(context, prefs) }) TonightGuideCard { page = Page.TOOLBOX; guideBack = null; tool = it }
+        }
         item(key = "home-otd") { OnThisDayCard { LibraryLinks.open.value = "onthisday" } }
         if (prefs.raw.getBoolean("affirm_today", false)) item(key = "home-affirm") { AffirmTodayCard { page = Page.TOOLBOX; tool = "affirm:today" } }
         // Room at the end, so the last card scrolls clear of the floating tab bar.
@@ -1798,7 +1863,7 @@ private fun QuotesScreen(
     fun LazyListScope.settingsPage() {
         item(key = "s-pause") { PauseRow() }
         item(key = "s-guide") {
-            ToolRow(R.drawable.ic_info, "How to use the app", "A short guide to every part, with the lock screen step by step") { tool = "guide" }
+            ToolRow(R.drawable.ic_info, "Help", "Search help, common questions, and the lock screen step by step") { tool = "help" }
         }
         item(key = "s-lock") {
             SoftCard(Modifier.fillMaxWidth(), onClick = { page = Page.SCHEDULE }) {
