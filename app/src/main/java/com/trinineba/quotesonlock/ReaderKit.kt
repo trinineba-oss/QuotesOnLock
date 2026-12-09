@@ -168,7 +168,7 @@ fun PassageSelection(source: String, bookTitle: String, content: @Composable () 
             Surface(shape = RoundedCornerShape(14.dp), tonalElevation = 6.dp, shadowElevation = 8.dp) {
                 Row(Modifier.padding(4.dp)) {
                     TextButton(onClick = {
-                        selected(copy)?.let { message = if (Reading.savePassage(context, it, source)) "Saved to Favourites" else "Already in Favourites" }
+                        selected(copy)?.let { message = if (Reading.savePassage(context, it, source)) "Saved. It's in Yours › Saved quotes" else "Already saved" }
                         menu = null
                     }) { Text("♡ Save") }
                     TextButton(onClick = {
@@ -227,7 +227,7 @@ fun ReaderBar(
         BarIcon(if (speaking == listenKey) "■" else "▶", if (speaking == listenKey) "Stop reading aloud" else "Read aloud") {
             Reading.toggleListen(context, listenKey, listenTitle, paragraphs)
         }
-        BarIcon(if (bookmarked) "★" else "☆", if (bookmarked) "Remove bookmark" else "Bookmark this page", onClick = onBookmark)
+        BarIcon(if (bookmarked) "★" else "☆", if (bookmarked) "Saved page: tap to remove" else "Save page", onClick = onBookmark)
         TextButton(onClick = onNext, enabled = nextLabel != null, modifier = Modifier.weight(1f)) {
             Text((nextLabel ?: "") + " ›", maxLines = 1, overflow = TextOverflow.Ellipsis)
         }

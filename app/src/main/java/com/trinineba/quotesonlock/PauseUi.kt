@@ -37,25 +37,29 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-/** Settings: one row like the others. Tapping Pause asks for how long; while paused it says until when, with Resume. */
+/**
+ * Pause, as a line inside the lock-screen card in Settings, under its switch: shown only while the
+ * lock screen is on (or already paused), so it's clear what it pauses.
+ */
 @Composable
-fun PauseRow() {
+fun PauseLine() {
     val context = LocalContext.current
     val until by Pause.until.collectAsState()
     var choosing by remember { mutableStateOf(false) }
     val paused = until != 0L
     val accent = MaterialTheme.colorScheme.primary
-    SoftCard(
-        Modifier.fillMaxWidth().then(if (paused) Modifier.border(1.dp, accent.copy(alpha = 0.45f), RoundedCornerShape(16.dp)) else Modifier),
-        onClick = if (paused) null else ({ choosing = true }),
-    ) {
-        Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-            Icon(painterResource(R.drawable.ic_pause), contentDescription = null, tint = accent, modifier = Modifier.size(26.dp))
-            Column(Modifier.weight(1f).padding(start = 14.dp)) {
-                Text(if (paused) Pause.label(until) else "Pause Quotes on Lock", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+    Column {
+        HorizontalDivider(color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f))
+        Row(Modifier.padding(top = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icon(painterResource(R.drawable.ic_pause), contentDescription = null, tint = accent, modifier = Modifier.size(22.dp))
+            Column(Modifier.weight(1f).padding(start = 16.dp)) {
+                Text(
+                    if (paused) Pause.label(until) else "Need a quiet spell?",
+                    style = MaterialTheme.typography.bodyMedium,
+                )
                 Text(
                     when {
-                        !paused -> "Quiet the lock-screen quote and reminders for a while"
+                        !paused -> "Pause the quote and reminders for a while"
                         until == Pause.FOREVER -> "Resume brings everything back"
                         else -> "Back at ${Pause.clock(until)} with a fresh quote"
                     },
@@ -64,11 +68,8 @@ fun PauseRow() {
                 )
             }
             Spacer(Modifier.width(8.dp))
-            if (paused) {
-                Button(onClick = { Pause.resume(context) }) { Text("Resume") }
-            } else {
-                OutlinedButton(onClick = { choosing = true }) { Text("Pause") }
-            }
+            if (paused) Button(onClick = { Pause.resume(context) }) { Text("Resume") }
+            else OutlinedButton(onClick = { choosing = true }) { Text("Pause") }
         }
     }
     if (choosing) PauseSheet { choosing = false }

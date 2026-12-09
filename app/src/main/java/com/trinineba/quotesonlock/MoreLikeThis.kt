@@ -222,8 +222,12 @@ fun MoreLikeThisAction(quote: Quote?, onFavoritesChanged: () -> Unit = {}) {
     val context = LocalContext.current
     var open by remember { mutableStateOf(false) }
     val available = remember(quote?.text) { quote != null && MoreLikeThis.has(context, quote) }
-    // Always in its place, so Save and More never move; dimmed when there is nothing like this quote.
-    QuoteAction(R.drawable.ic_hub, "More like this", enabled = available) { if (available) open = true }
+    // Always in its place and drawn like Save and More (a dimmed button looked switched off);
+    // when nothing is close to this quote, it says so instead.
+    QuoteAction(R.drawable.ic_hub, "More like this", enabled = quote != null) {
+        if (available) open = true
+        else android.widget.Toast.makeText(context, "Nothing close to this one yet. Swipe for the next quote.", android.widget.Toast.LENGTH_SHORT).show()
+    }
     if (open && quote != null) MoreLikeThisSheet(quote, { open = false }, onFavoritesChanged)
 }
 

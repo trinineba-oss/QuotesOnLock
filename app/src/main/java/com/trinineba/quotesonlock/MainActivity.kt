@@ -44,6 +44,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.material3.IconButton
 import androidx.compose.ui.layout.layout
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -477,6 +478,9 @@ private fun QuotesScreen(
     }
     var wallpaperQuote by remember { mutableStateOf(prefs.wallpaperShowQuote) }
     var wallpaperPosition by remember { mutableStateOf(prefs.wallpaperQuotePosition) }
+    var wallpaperHome by remember { mutableStateOf(prefs.wallpaperHome) }
+    var wallpaperTap by remember { mutableStateOf(prefs.wallpaperDoubleTap) }
+    var wallpaperMotion by remember { mutableStateOf(prefs.wallpaperMotion) }
     val sources = remember { readSources(context) }
     // The sources split at their headings: (heading, its lines).
     val sourceSections = remember(sources) {
@@ -962,31 +966,39 @@ private fun QuotesScreen(
                     }
                 }
                 item(key = "w-look") {
-                    WelcomeStep(R.drawable.ic_palette, "Pick a look", "For the app, the lock-screen card and the widgets. More choices in Appearance.") {
-                        AppTheme.entries.chunked(5).forEach { row ->
+                    // Eight looks with their names, not a wall of thumbnails; the rest wait in Appearance.
+                    val picks = remember(theme) {
+                        val keys = listOf("paint_tetons", "paint_lakedusk", "starry", "rain", "paint_sunflowers", "living_candle", "paint_bigsur", "zen")
+                        val list = keys.map { AppTheme.fromKey(it) }.filter { it.key in keys }.toMutableList()
+                        if (theme !in list && list.isNotEmpty()) list[list.lastIndex] = theme
+                        list
+                    }
+                    WelcomeStep(R.drawable.ic_palette, "Pick a look", "For the app, the lock-screen card and the widgets.") {
+                        picks.chunked(4).forEach { row ->
                             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                 row.forEach { option ->
-                                    LockThemeTile(option, selected = theme == option, modifier = Modifier.weight(1f)) {
-                                        prefs.theme = option
-                                        onTheme(option)
-                                        refreshNotification()
+                                    Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+                                        LockThemeTile(option, selected = theme == option, modifier = Modifier.fillMaxWidth()) {
+                                            prefs.theme = option
+                                            onTheme(option)
+                                            refreshNotification()
+                                        }
+                                        Text(
+                                            option.label, style = MaterialTheme.typography.labelSmall, maxLines = 2, minLines = 2,
+                                            textAlign = androidx.compose.ui.text.style.TextAlign.Center, lineHeight = 13.sp,
+                                            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                                            color = if (theme == option) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                                            modifier = Modifier.padding(top = 3.dp),
+                                        )
                                     }
                                 }
-                                repeat(5 - row.size) { Spacer(Modifier.weight(1f)) }
+                                repeat(4 - row.size) { Spacer(Modifier.weight(1f)) }
                             }
                         }
-                        Text(theme.label, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+                        Text("%d more in Appearance, any time.".format(AppTheme.entries.size - picks.size), style = MaterialTheme.typography.bodySmall)
                     }
                 }
-                // Only the GitHub build updates itself; Play updates the Play build.
-                if (BuildConfig.UPDATES) item(key = "w-updates") {
-                    WelcomeStep(
-                        R.drawable.ic_info,
-                        "Updates come from GitHub",
-                        "About & updates finds new builds. The first time you install one, Android will ask you to allow " +
-                            "\"Install unknown apps\" for Quotes on Lock.",
-                    ) {}
-                }
+                // The GitHub note about "Install unknown apps" now waits for the first update, in About.
                 item(key = "w-mode") {
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text("How would you like it?", fontFamily = BookSerif, fontSize = 22.sp, modifier = Modifier.padding(top = 6.dp))
@@ -1008,8 +1020,7 @@ private fun QuotesScreen(
                             prefs.welcomeDone = true
                             welcome = false
                             if (current == null) nextQuote()
-                            // Once, after the welcome: where would you like to begin?
-                            browse = listOf("start")
+                            page = Page.HOME
                         },
                         modifier = Modifier.fillMaxWidth().height(52.dp),
                     ) { Text("Start reading") }
@@ -1023,16 +1034,6 @@ private fun QuotesScreen(
                         },
                         modifier = Modifier.fillMaxWidth(),
                     ) { Text("Show me around first") }
-                    TextButton(
-                        onClick = {
-                            setSimple(welcomeSimple)
-                            prefs.welcomeDone = true
-                            welcome = false
-                            if (current == null) nextQuote()
-                            page = Page.HOME
-                        },
-                        modifier = Modifier.fillMaxWidth(),
-                    ) { Text("Skip, straight to quotes", color = MaterialTheme.colorScheme.onSurfaceVariant) }
                 }
             }
         }
@@ -1102,6 +1103,10 @@ private fun QuotesScreen(
             "sleep" -> SleepScreen(repo) { tool = "sounds" }
             "lifeline" -> LifelineScreen(prefs, repo) { tool = null; favorites = repo.favorites(); favInfo = repo.favoriteInfo(); collections = repo.collections() }
             "winddown" -> WindDownScreen(repo) { tool = null }
+            "sleephub" -> SleepHubScreen(prefs, onBack = { guideBack = null; tool = null }) { t ->
+                if (t.startsWith("guide")) guideBack = "sleephub"
+                tool = t
+            }
             "guided" -> GuidedLibraryScreen(onBack = { guideBack = null; tool = null }, onOpen = { guideBack = "guided"; tool = it })
             else -> when {
                 t.startsWith("guide:") -> Guides.byKey(context, t.removePrefix("guide:"))
@@ -1428,12 +1433,13 @@ private fun QuotesScreen(
     }
 
     /** The title of a tab, with the settings gear. */
+    @OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
     fun LazyListScope.tabHeader(title: String) {
         item(key = "tab-header-$title") {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(title, style = MaterialTheme.typography.headlineMedium, modifier = Modifier.weight(1f))
-                // Search everything, from any tab.
-                Box(
+                // Search everything, from any tab. Discover has its own search bar, so not twice there.
+                if (page != Page.DISCOVER) Box(
                     modifier = Modifier
                         .size(44.dp)
                         .clip(CircleShape)
@@ -1441,20 +1447,24 @@ private fun QuotesScreen(
                         .clickable(onClickLabel = "Search everything") { browse = listOf("find") },
                     contentAlignment = Alignment.Center,
                 ) { Icon(painterResource(R.drawable.ic_search), contentDescription = "Search", tint = MaterialTheme.colorScheme.primary) }
-                Spacer(Modifier.width(8.dp))
-                // Appearance, one tap away. On Solace it chooses Solace's own scene.
+                if (page != Page.DISCOVER) Spacer(Modifier.width(8.dp))
+                // Appearance, one tap away (Everything mode; Simple keeps it in Settings → Picture).
+                // On Solace it chooses Solace's own scene. A long press says what it does.
                 val solace = page == Page.TOOLBOX
-                Box(
+                if (!simple) Box(
                     modifier = Modifier
                         .size(44.dp)
                         .clip(CircleShape)
                         .background(MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.7f))
-                        .clickable(onClickLabel = if (solace) "Solace's scene" else "Appearance") {
+                        .combinedClickable(
+                            onClickLabel = if (solace) "Solace's scene" else "Appearance",
+                            onLongClick = { android.widget.Toast.makeText(context, if (solace) "Change Solace's scene" else "Change the look", android.widget.Toast.LENGTH_SHORT).show() },
+                        ) {
                             if (solace) solaceScene = true else { lastTab = page; appearanceFromTab = true; page = Page.THEMES }
                         },
                     contentAlignment = Alignment.Center,
                 ) { Icon(painterResource(R.drawable.ic_palette), contentDescription = if (solace) "Solace's scene" else "Appearance", tint = MaterialTheme.colorScheme.primary) }
-                Spacer(Modifier.width(8.dp))
+                if (!simple) Spacer(Modifier.width(8.dp))
                 Box(
                     modifier = Modifier
                         .size(44.dp)
@@ -1498,6 +1508,7 @@ private fun QuotesScreen(
                     onRitual = { tool = "ritual:evening" },
                     onPlay = { page = Page.TOOLBOX; guideBack = null; tool = it },
                     onHidden = { tonightTick++ },
+                    onAll = { tool = "sleephub" },
                 )
             } else {
                 RitualTodayCard(prefs, refresh = tool, onBegin = { tool = "ritual:" + it.key }, onEdit = { tool = "ritualedit:" + it.key })
@@ -1735,7 +1746,7 @@ private fun QuotesScreen(
             )
         }
         item(key = "home-tonight") {
-            if (simple || !remember(tool) { Tonight.merged(context, prefs) }) TonightGuideCard { page = Page.TOOLBOX; guideBack = null; tool = it }
+            if (simple || !remember(tool) { Tonight.merged(context, prefs) }) TonightGuideCard(onAll = { tool = "sleephub" }) { page = Page.TOOLBOX; guideBack = null; tool = it }
         }
         if (!simple) item(key = "home-otd") { OnThisDayCard { LibraryLinks.open.value = "onthisday" } }
         if (!simple && prefs.raw.getBoolean("affirm_today", false)) item(key = "home-affirm") { AffirmTodayCard { page = Page.TOOLBOX; tool = "affirm:today" } }
@@ -1771,7 +1782,7 @@ private fun QuotesScreen(
                 }
             }
         }
-        item(key = "ds-more") { MoreRow("More to explore", "Library, essays, paths, Learn, ideas, myths, trails") { discoverMore = true } }
+        item(key = "ds-more") { MoreRow("More to explore", "Read · Learn · People") { discoverMore = true } }
         item(key = "ds-end") { Spacer(Modifier.height(28.dp)) }
     }
 
@@ -1783,7 +1794,7 @@ private fun QuotesScreen(
                 Row(Modifier.padding(start = 18.dp, end = 10.dp).heightIn(min = 52.dp), verticalAlignment = Alignment.CenterVertically) {
                     Icon(painterResource(R.drawable.ic_search), contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                     Text(
-                        "Search everything",
+                        "Search quotes, authors, feelings",
                         style = MaterialTheme.typography.bodyLarge,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(start = 12.dp).weight(1f),
@@ -1817,7 +1828,7 @@ private fun QuotesScreen(
                 Row(
                     Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp))
                         .then(if (folded) Modifier.background(MaterialTheme.colorScheme.surfaceContainerHighest) else Modifier)
-                        .clickable(onClickLabel = if (folded) "Show Continue" else "Minimise Continue") {
+                        .clickable(onClickLabel = if (folded) "Show Continue" else "Hide Continue") {
                             folded = !folded; prefs.raw.edit().putBoolean("fold_continue", folded).apply()
                         }
                         .padding(start = if (folded) 12.dp else 0.dp, top = 2.dp, bottom = 2.dp),
@@ -1832,51 +1843,26 @@ private fun QuotesScreen(
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f),
                     ) else Spacer(Modifier.weight(1f))
-                    Icon(
-                        painterResource(R.drawable.ic_arrow_forward), contentDescription = null, tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.padding(10.dp).size(16.dp).rotate(if (folded) 90f else -90f),
-                    )
+                    Box(Modifier.padding(horizontal = 10.dp, vertical = 8.dp)) { FoldWord(folded) }
                 }
                 if (!folded) resume.forEach { (t, m, route) -> ResumeRow(t, m) { browse = listOf(route) } }
             }
         }
-        item(key = "d-read") {
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                DiscoverLabel("Read")
-                Row(Modifier.height(androidx.compose.foundation.layout.IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    TileCard(Tile(R.drawable.ic_menu_book, "Library", "Books & letters") { browse = listOf("library") }, Modifier.weight(1f).fillMaxHeight())
-                    TileCard(Tile(R.drawable.ic_edit_note, "Essays", "Many voices, one question") { browse = listOf("essays") }, Modifier.weight(1f).fillMaxHeight())
-                }
-                Row(Modifier.height(androidx.compose.foundation.layout.IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    TileCard(Tile(R.drawable.ic_explore, "Reading paths", "Guided journeys") { browse = listOf("paths") }, Modifier.weight(1f).fillMaxHeight())
-                    TileCard(Tile(R.drawable.ic_today, "Learn", "Two minutes a day") { browse = listOf("learn") }, Modifier.weight(1f).fillMaxHeight())
-                }
-            }
-        }
-        item(key = "d-explore") {
-            // Every tile says what's inside and how much, so none is a mystery.
-            val groupCounts = remember { repo.bundled().groupingBy { it.category?.group }.eachCount() }
-            val thingsCount = remember { repo.bundled().count { it.category == Category.IDEA_THINGS } }
-            val trailCount = remember { Trails.all(context).size }
-            val authorCount = remember { repo.bundled().mapNotNull { if (it.isIdea) null else authorName(it.author) }.distinct().size }
-            val ideaCount = (groupCounts[QuoteGroup.IDEAS] ?: 0) - thingsCount
-            val tiles = listOf(
-                Triple("Great ideas", "%,d ideas".format(ideaCount), BrowsePage.group(QuoteGroup.IDEAS)),
-                Triple("Myths & tales", "%,d stories".format((groupCounts[QuoteGroup.MYTHS] ?: 0) + (groupCounts[QuoteGroup.FOLKLORE] ?: 0)), "myths"),
-                Triple("How things work", "%,d explained".format(thingsCount), "things"),
-                Triple("Curiosity trails", "$trailCount trails", "trails"),
-                Triple("Connections", "Who read whom", "connections"),
-                Triple("Authors", "%,d voices".format(authorCount), BrowsePage.SEARCH),
-            )
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                DiscoverLabel("Explore")
-                tiles.chunked(3).forEach { row ->
-                    Row(Modifier.height(androidx.compose.foundation.layout.IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        row.forEach { (title, sub, route) -> MiniTile(title, sub, Modifier.weight(1f).fillMaxHeight()) { browse = listOf(route) } }
-                    }
-                }
-            }
-        }
+        // Ten ways in, sorted by what you want to do: read something, learn something, or meet the people.
+        // Each subtitle says what you get, not what the thing is called.
+        item(key = "d-read") { DiscoverLabel("Read") }
+        item(key = "d-library") { ToolRow(R.drawable.ic_menu_book, "Library", "Whole books and letters, free to read") { browse = listOf("library") } }
+        item(key = "d-essays") { ToolRow(R.drawable.ic_edit_note, "Essays", "Short reads: many voices, one question") { browse = listOf("essays") } }
+        item(key = "d-paths") { ToolRow(R.drawable.ic_explore, "Reading paths", "Short guided journeys, a few minutes a day") { browse = listOf("paths") } }
+        item(key = "d-myths") { ToolRow(R.drawable.ic_quote, "Myths & tales", "%,d stories from around the world".format(remember { repo.bundled().count { it.category?.group == QuoteGroup.MYTHS || it.category?.group == QuoteGroup.FOLKLORE } })) { browse = listOf("myths") } }
+        item(key = "d-learn") { DiscoverLabel("Learn") }
+        item(key = "d-lesson") { ToolRow(R.drawable.ic_today, "Today's lesson", "One idea in two minutes") { browse = listOf("learn") } }
+        item(key = "d-ideas") { ToolRow(R.drawable.ic_psychology, "Great ideas", "%,d ideas that changed how people think".format(remember { repo.bundled().count { it.category?.group == QuoteGroup.IDEAS && it.category != Category.IDEA_THINGS } })) { browse = listOf(BrowsePage.group(QuoteGroup.IDEAS)) } }
+        item(key = "d-things") { ToolRow(R.drawable.ic_settings, "How things work", "%,d everyday things, explained".format(remember { repo.bundled().count { it.category == Category.IDEA_THINGS } })) { browse = listOf("things") } }
+        item(key = "d-trails") { ToolRow(R.drawable.ic_hub, "Curiosity trails", "Hop from idea to idea · ${remember { Trails.all(context).size }} trails") { browse = listOf("trails") } }
+        item(key = "d-people") { DiscoverLabel("People") }
+        item(key = "d-authors") { ToolRow(R.drawable.ic_format_quote, "Authors", "%,d voices, with a page for each".format(remember { repo.bundled().mapNotNull { if (it.isIdea) null else authorName(it.author) }.distinct().size })) { browse = listOf(BrowsePage.SEARCH) } }
+        item(key = "d-who") { ToolRow(R.drawable.ic_visibility, "Who read whom", "Who influenced whom, writer to writer") { browse = listOf("connections") } }
         if (prefs.raw.getBoolean("start_seen", false)) item(key = "d-start-link") {
             Text(
                 "Not sure where to begin? Start here ›",
@@ -1900,7 +1886,7 @@ private fun QuotesScreen(
                 Column(Modifier.align(Alignment.BottomStart).padding(16.dp)) {
                     Text("Your own corner", color = Color.White, fontFamily = BookSerif, fontSize = 24.sp)
                     Text(
-                        "Tap ♡ on any line to keep it here. Notes, bookmarks and lines of your own gather here too, and stay on this phone.",
+                        "Everything you save, write or add lives here, and stays on this phone.",
                         color = Color.White.copy(alpha = 0.88f),
                         style = MaterialTheme.typography.bodySmall.copy(shadow = null),
                     )
@@ -1922,8 +1908,8 @@ private fun QuotesScreen(
         item(key = "y-fav") {
             ToolRow(
                 R.drawable.ic_favorite_border,
-                "Favourites",
-                if (favorites.isEmpty()) "Tap the heart on a quote to keep it here"
+                "Saved quotes",
+                if (favorites.isEmpty()) "Tap ♡ Save on any quote"
                 else "${favorites.size} saved" + (if (collections.isNotEmpty()) " · ${collections.size} collection" + (if (collections.size == 1) "" else "s") else "") + if (favoritesOnly) " · playing on the lock screen" else "",
             ) { favFilter = null; page = Page.FAVORITES }
         }
@@ -1943,11 +1929,11 @@ private fun QuotesScreen(
         }
         item(key = "y-notes") {
             val n = remember(page, browse) { noteCount(context) }
-            ToolRow(R.drawable.ic_edit_note, "Notes & journal", if (n == 0) "Your notebook: thoughts, lists and reflections on quotes" else "Your notebook · $n note" + if (n == 1) "" else "s") { browse = listOf("notes") }
+            ToolRow(R.drawable.ic_edit_note, "Notes & journal", if (n == 0) "Your thoughts, lists and reflections" else "Your notebook · $n note" + if (n == 1) "" else "s") { browse = listOf("notes") }
         }
         item(key = "y-bookmarks") {
             val n = remember(page, browse) { prefs.readerBookmarks.size }
-            ToolRow(R.drawable.ic_bookmark, "Library bookmarks", if (n == 0) "Tap ☆ while reading to keep a page here" else "$n bookmarked page" + if (n == 1) "" else "s") {
+            ToolRow(R.drawable.ic_bookmark, "Saved pages", if (n == 0) "Tap ☆ Save page while reading a book" else "$n saved page" + if (n == 1) "" else "s") {
                 page = Page.DISCOVER; browse = listOf("library")
             }
         }
@@ -1997,7 +1983,7 @@ private fun QuotesScreen(
                         }
                         Switch(checked = enabled, onCheckedChange = { onToggle(it) })
                     }
-                    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    if (enabled) Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         INTERVALS.filter { it.first in setOf(30L, 60L, 180L, 1440L) }.forEach { (minutes, label) ->
                             FilterChip(
                                 selected = interval == minutes,
@@ -2010,47 +1996,56 @@ private fun QuotesScreen(
                             )
                         }
                     }
+                    val pausedUntil by Pause.until.collectAsState()
+                    if (enabled || pausedUntil != 0L) PauseLine()
                 }
             }
         }
         item(key = "ss-look") {
             ToolRow(R.drawable.ic_palette, "Picture", theme.label) { prefs.raw.edit().putInt("ap_tab", 0).apply(); appearanceFromTab = false; page = Page.THEMES }
         }
-        item(key = "ss-pause") { PauseRow() }
+        item(key = "ss-wallpaper") {
+            ToolRow(R.drawable.ic_wallpaper, "Use as my wallpaper", "Today's quote behind your apps") { openWallpaperPicker(context) }
+        }
         item(key = "ss-backup") { ToolRow(R.drawable.ic_favorite_border, "Back up my favourites", "Save one small file, or restore it on a new phone") { page = Page.ABOUT } }
-        item(key = "ss-help") { ToolRow(R.drawable.ic_info, "Help", "Search help, common questions") { tool = "help" } }
+        item(key = "ss-help") { ToolRow(R.drawable.ic_help, "Help", "Search help, common questions") { tool = "help" } }
         item(key = "ss-more") { ToolRow(R.drawable.ic_more_horiz, "More settings", "Quotes & authors, card & text, widgets, voice, schedule") { settingsMore = true } }
         item(key = "ss-mode") { ModeSwitch() }
     }
 
     fun LazyListScope.settingsPage() {
         if (simple && !settingsMore) return simpleSettingsPage()
-        item(key = "s-pause") { PauseRow() }
-        item(key = "s-guide") {
-            ToolRow(R.drawable.ic_info, "Help", "Search help, common questions, and the lock screen step by step") { tool = "help" }
-        }
         item(key = "s-lock") {
             SoftCard(Modifier.fillMaxWidth(), onClick = { page = Page.SCHEDULE }) {
-                Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Icon(painterResource(R.drawable.ic_lock), contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(26.dp))
-                    Column(Modifier.weight(1f).padding(start = 14.dp)) {
-                        Text("Lock screen & daily quote", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
-                        Text(
-                            (if (enabled) "On · every " + (INTERVALS.firstOrNull { it.first == interval }?.second?.lowercase() ?: "$interval min") else "Off") + " · today's quote, schedule",
-                            style = MaterialTheme.typography.bodySmall,
-                        )
+                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(painterResource(R.drawable.ic_lock), contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(26.dp))
+                        Column(Modifier.weight(1f).padding(start = 14.dp)) {
+                            Text("Lock screen & daily quote", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                            Text(
+                                (if (enabled) "On · every " + (INTERVALS.firstOrNull { it.first == interval }?.second?.lowercase() ?: "$interval min") else "Off") + " · today's quote, schedule",
+                                style = MaterialTheme.typography.bodySmall,
+                            )
+                        }
+                        Switch(checked = enabled, onCheckedChange = { onToggle(it) })
                     }
-                    Switch(checked = enabled, onCheckedChange = { onToggle(it) })
+                    // Pause only makes sense once there's something running to pause.
+                    val pausedUntil by Pause.until.collectAsState()
+                    if (enabled || pausedUntil != 0L) PauseLine()
                 }
             }
         }
         item(key = "s-quotes") {
             val typeCount = Category.entries.count { it != Category.CUSTOM && countOf(it) > 0 }
             val onCount = Category.entries.count { it in categories && countOf(it) > 0 }
-            ToolRow(R.drawable.ic_format_quote, "Quotes & authors", "$onCount of $typeCount types on · modern authors · ideas and myths mix") { page = Page.QUOTES }
+            ToolRow(R.drawable.ic_format_quote, "Quotes & authors", (if (onCount == typeCount) "Every kind of quote on" else "$onCount of $typeCount kinds of quote on") +
+                (if (Category.MODERN.all { it in categories }) " · modern authors too" else " · modern authors off") + " · ideas and myths mixed in") { page = Page.QUOTES }
         }
         item(key = "s-look") {
             ToolRow(R.drawable.ic_palette, "Appearance", theme.label + " · " + quoteFont.label + " · wallpaper, widgets, read aloud") { page = Page.THEMES }
+        }
+        item(key = "s-guide") {
+            ToolRow(R.drawable.ic_help, "Help", "Search help, common questions, the lock screen step by step") { tool = "help" }
         }
         item(key = "s-about") {
             ToolRow(
@@ -2592,7 +2587,7 @@ private fun QuotesScreen(
                     Column(Modifier.weight(1f)) {
                         Text("Set as wallpaper")
                         Text(
-                            "The lock-screen theme with today's quote, on your lock and home screen.",
+                            "The theme with today's quote, behind your apps and on the lock screen.",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -2623,6 +2618,28 @@ private fun QuotesScreen(
                         }
                     }
                     Text("Move it if it overlaps your clock or notifications.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text("ON THE HOME SCREEN", style = MaterialTheme.typography.labelSmall, letterSpacing = 1.2.sp, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 6.dp))
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        listOf("top" to "Quote at the top", "none" to "Picture only").forEach { (v, label) ->
+                            FilterChip(selected = wallpaperHome == v, onClick = { wallpaperHome = v; prefs.wallpaperHome = v }, label = { Text(label) })
+                        }
+                    }
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f)) {
+                            Text("Double-tap for the next quote")
+                            Text("On an empty spot of the home screen", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        Switch(checked = wallpaperTap, onCheckedChange = { wallpaperTap = it; prefs.wallpaperDoubleTap = it })
+                    }
+                }
+                if (theme.motionLabel != null || prefs.lockTheme?.motionLabel != null) {
+                    Text("MOVING PICTURE", style = MaterialTheme.typography.labelSmall, letterSpacing = 1.2.sp, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 6.dp))
+                    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        listOf("all" to "Everywhere", "lock" to "Lock screen only", "still" to "Still").forEach { (v, label) ->
+                            FilterChip(selected = wallpaperMotion == v, onClick = { wallpaperMotion = v; prefs.wallpaperMotion = v }, label = { Text(label) })
+                        }
+                    }
+                    Text("\"Lock screen only\" keeps the picture still behind your apps, which saves battery.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
         }
@@ -2932,7 +2949,7 @@ private fun QuotesScreen(
         if (favorites.isEmpty()) {
             item(key = "f-empty") {
                 Text(
-                    "No favourites yet. Tap ♡ next to a quote on the home screen, or \"♡ Favourite\" in Browse & search.",
+                    "Nothing saved yet. Tap ♡ Save under a quote on Today, or on any quote in search.",
                     style = MaterialTheme.typography.bodyMedium,
                 )
             }
@@ -3015,12 +3032,10 @@ private fun QuotesScreen(
     /** Simple Solace: Too much right now?, the feelings, one suggestion, Breathe and Sounds, then All tools. */
     fun LazyListScope.simpleToolboxPage() {
         tabHeader("Solace")
-        item(key = "ts-sos") {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                OutlinedButton(onClick = { tool = "sos" }) { Text("It's too much right now") }
-            }
-        }
+        // The most important thing on this page, so it's the big first card in both modes.
+        item(key = "ts-sos") { SosButton { tool = "sos" } }
         item(key = "ts-checkin") { CheckInCard(onOpen = { tool = it }, onWords = { browse = listOf(BrowsePage.feeling(it)) }) }
+        item(key = "ts-sleep") { SleepCard { tool = "sleephub" } }
         item(key = "ts-now") {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 DiscoverLabel("For right now")
@@ -3053,6 +3068,8 @@ private fun QuotesScreen(
         item(key = "tb-checkin") {
             CheckInCard(onOpen = { tool = it }, onWords = { browse = listOf(BrowsePage.feeling(it)) })
         }
+        // Everything for bedtime is on one page.
+        item(key = "tb-sleep") { SleepCard { tool = "sleephub" } }
         // Guided sessions, read aloud: one picked for the moment, then the rest by need.
         item(key = "tb-listen") {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -3093,15 +3110,6 @@ private fun QuotesScreen(
                 TileCard(Tile(R.drawable.ic_edit, "Unstuck", "When you can't start") { tool = "unstuck" }, Modifier.weight(1f))
             }
         }
-        // In the evening, winding down comes first.
-        val hour = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)
-        val evening = hour >= 19 || hour < 4
-        if (evening) item(key = "tb-tonight") {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                DiscoverLabel("For tonight")
-                TileCard(Tile(R.drawable.ic_spa, "Wind down for sleep", "A dim screen, slow reading, sounds that fade away") { tool = "winddown" }, Modifier.fillMaxWidth(), wide = true)
-            }
-        }
         item(key = "tb-playing") {
             val sound by SoundPlayer.state.collectAsState()
             sound.sound?.takeIf { !sound.forBreathe }?.let { _ ->
@@ -3131,9 +3139,6 @@ private fun QuotesScreen(
                 LookingShelf { tool = "look:$it" }
             }
         }
-        if (!evening) item(key = "tb-winddown") {
-            TileCard(Tile(R.drawable.ic_spa, "Wind down for sleep", "A dim screen, slow reading, sounds that fade away") { tool = "winddown" }, Modifier.fillMaxWidth(), wide = true)
-        }
         item(key = "tb-lifeline") { ToolRow(R.drawable.ic_volunteer_activism, "My lifeline", "A letter to yourself, kept thoughts, what helps") { tool = "lifeline" } }
         item(key = "tb-helps") { WhatHelpsCard() }
         item(key = "tb-note") {
@@ -3160,6 +3165,13 @@ private fun QuotesScreen(
                 if (release != null && release.build > currentBuild) {
                     val notes = release.notes
                     if (notes.isNotEmpty()) Text(notes, style = MaterialTheme.typography.bodySmall)
+                    // Said here, next to Install, where it matters (it used to sit on the welcome screen).
+                    if (!Updater.canInstall(context)) Text(
+                        "The first time, Android asks you to allow \"Install unknown apps\" for Quotes on Lock. " +
+                            "That's normal for apps from GitHub: tap Allow, then come back.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                 }
                 downloadProgress?.let { LinearProgressIndicator(progress = { it }, modifier = Modifier.fillMaxWidth()) }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -3308,7 +3320,7 @@ private fun QuotesScreen(
                     listOf(
                         TabItem(R.drawable.ic_today, "Today"),
                         TabItem(R.drawable.ic_explore, "Discover"),
-                        TabItem(R.drawable.ic_bookmark, "Yours"),
+                        TabItem(R.drawable.ic_favorite_border, "Yours"),
                         TabItem(R.drawable.ic_spa, "Solace"),
                     ),
                     selected = listOf(Page.HOME, Page.DISCOVER, Page.YOURS, Page.TOOLBOX).indexOf(page),
@@ -3351,7 +3363,7 @@ private enum class Page(val title: String) {
     QUOTES("Quotes & authors"),
     THEMES("Appearance"),
     SCHEDULE("Lock screen & daily quote"),
-    FAVORITES("Favourites"),
+    FAVORITES("Saved quotes"),
     MINE("My quotes"),
     ABOUT(if (BuildConfig.UPDATES) "About, backup & updates" else "About & backup"),
 }

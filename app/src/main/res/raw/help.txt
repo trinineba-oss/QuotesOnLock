@@ -73,10 +73,13 @@ P|Or long-press an empty spot on your home screen, tap Widgets, and find Quotes 
 GO|Appearance › Lock screen|appearance:2
 R|wallpaper,locktheme
 
-A|wallpaper|lock|Live wallpaper with today's quote|The lock-screen theme behind your apps|live wallpaper background home lock moving
+A|wallpaper|lock|Live wallpaper with today's quote|Today's quote behind your apps and on the lock screen|live wallpaper background home screen lock moving double tap battery
 N|Open Appearance › Lock screen.
 N|Under Live wallpaper, tap Set and confirm.
 P|"Show the quote on the wallpaper" turns the words on or off. If they cover your clock or notifications, move them Higher, Middle or Lower.
+P|Behind your apps the quote sits smaller, near the top, so app icons don't cover it. Choose "Picture only" to keep the home screen clear.
+P|Double-tap an empty spot of the home screen for the next quote. "Lock screen only" keeps the picture still behind your apps, which saves battery.
+P|Some phones (Samsung and Xiaomi among them) only show a live wallpaper on the home screen; the lock-screen card still works there.
 GO|Appearance › Lock screen|appearance:2
 R|widget,locktheme
 
@@ -145,15 +148,15 @@ R|often,mine
 
 # ---------- Yours ----------
 
-A|favourites|yours|Save favourites and make collections|♡ keeps a quote; collections group them|favourites favorites save heart keep collection group list folder note
-N|Tap ♡ on any quote to keep it in Yours › Favourites.
-N|In Favourites, tap Collections on a quote to put it in one ("Work", "Read again").
+A|favourites|yours|Save quotes and make collections|♡ Save keeps a quote; ☆ Save page keeps a page of a book|favourites favorites save saved heart keep collection group list folder note bookmark page
+N|Tap ♡ Save on any quote to keep it in Yours › Saved quotes.
+N|In Saved quotes, tap Collections on a quote to put it in one ("Work", "Read again").
 N|Add a note to say why it matters to you.
-GO|Favourites|page:favorites
+GO|Saved quotes|page:favorites
 R|playlist,backup
 
 A|backup|yours|Back up your favourites|One small file, kept wherever you choose|backup back up save restore export import file transfer new phone drive move
-N|Open Settings › About (the last row).
+N|Open Settings › About (near the end).
 N|Under Backup & restore, tap Save backup file and choose where to keep it (Downloads, Drive…).
 N|On a new phone, tap Restore… and pick the file. Favourites and your own quotes are added; nothing is overwritten.
 GO|Backup & restore|page:about
@@ -173,7 +176,9 @@ R|favourites
 
 # ---------- Solace ----------
 
-A|sleep|solace|Fall asleep to a sound (sleep timer)|Sounds that fade out on their own|sleep timer sounds rain night fall asleep fade stop after insomnia noise
+A|sleep|solace|Help with sleep|One Sleep page: sessions, wind-down and sounds that fade|sleep timer sounds rain night fall asleep fade stop after insomnia noise bed bedtime wind down
+P|Solace › Sleep gathers everything for bedtime in the order you'd use it: tonight's session, Close the day, Wind down, the sleep sessions, and sounds that fade away. The Tonight card on Today and the "Can't sleep" feeling lead there too.
+GO|Sleep|tool:sleephub
 N|Open Solace › Sounds and play a scene, or tap up to three sounds to mix your own.
 N|Under "Stop after", pick how long. The sound fades out slowly at the end.
 N|Sleep screen shows a dim quote that slowly fades to black while it plays.
@@ -216,7 +221,7 @@ GO|Appearance › Theme|appearance:0
 R|look
 
 A|pause|settings|Pause everything for a while|Quiet the lock screen and reminders|pause quiet stop break silence rest snooze holiday off
-N|Open Settings and tap Pause at the top.
+N|Open Settings. While the lock screen is on, its card has a Pause button under the switch.
 N|Choose for 1 hour, until tomorrow, or until you turn it back on.
 P|Sounds keep playing and nothing is lost. Resume, on Today or in Settings, brings everything back.
 GO|Settings|page:settings
@@ -244,7 +249,7 @@ T|Allow repeats|Settings › Lock screen & daily quote|page:schedule|repeat agai
 T|Lock-screen playlist|Settings › Lock screen & daily quote|page:schedule|playlist favourites favorites collection|
 T|A quote each day|Settings › Lock screen & daily quote|page:schedule|daily reminder notification morning time|
 T|Reveal quotes word by word|Settings › Lock screen & daily quote|page:schedule|reveal word animation|
-T|Pause Quotes on Lock|Settings › Pause|page:settings|pause quiet rest stop snooze|
+T|Pause Quotes on Lock|Settings › Lock screen card|page:settings|pause quiet rest stop snooze|
 T|Quotes & authors|Settings › Quotes & authors|page:quotes|writers authors modern types categories myths ideas folklore|
 T|Theme|Appearance › Theme|appearance:0|theme picture painting background|
 T|Follow the time of day|Appearance › Theme|appearance:0|time day dawn dusk night|
@@ -262,4 +267,6 @@ T|Backup & restore|Settings › About|page:about|backup back up save restore exp
 T|Send feedback|Settings › About|url:feedback|feedback contact bug idea typo|
 T|How much the app shows|Settings|page:settings|simple everything mode advanced basic less more|
 T|Sleep timer|Solace › Sounds|tool:sounds|sleep timer stop after sounds|
+T|Sleep page|Solace › Sleep|tool:sleephub|sleep bed bedtime night insomnia wind down|
+T|Wallpaper on the home screen|Appearance › Lock screen|appearance:2|home screen wallpaper double tap next battery picture only|
 T|Ritual steps|Solace › Rituals|tool:ritualedit:evening|ritual steps morning evening|

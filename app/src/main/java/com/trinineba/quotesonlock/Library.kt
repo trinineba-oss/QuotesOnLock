@@ -176,7 +176,7 @@ fun LibraryScreen(onBack: () -> Unit, onOpen: (String) -> Unit) {
             }
         }
         if (bookmarks.isNotEmpty()) {
-            item { LibLabel("Bookmarks") }
+            item { LibLabel("Saved pages") }
             val all = recentTitles(context, bookmarks)
             items(all, key = { "b-" + it.first }) { (k, label, route) ->
                 Row(

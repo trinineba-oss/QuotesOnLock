@@ -66,9 +66,9 @@ fun PracticesShelf(onOpen: (String) -> Unit) {
 @Composable
 fun QuickToolsShelf(worries: Int, onOpen: (String) -> Unit) {
     val tools = listOf(
-        Triple("Ground yourself", "Five things you see…", "ground"),
-        Triple("Look at a thought", "What would you tell a friend?", "reframe"),
-        Triple("Put the worry down", if (worries == 0) "Write it now, look at it later" else "$worries kept for later", "worry"),
+        Triple("Ground yourself", "5 things you see", "ground"),
+        Triple("Look at a thought", "As if a friend said it", "reframe"),
+        Triple("Put the worry down", if (worries == 0) "Write it, look later" else "$worries kept for later", "worry"),
     )
     // Only three, so they share the width instead of running off the edge.
     androidx.compose.foundation.layout.Row(

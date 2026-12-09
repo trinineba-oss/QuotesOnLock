@@ -32,10 +32,19 @@ class AppModeTest {
         listOf("discoverMore = true", "solaceMore = true", "settingsMore = true", "item(key = \"s-mode\") { ModeSwitch() }", "item(key = \"ss-mode\") { ModeSwitch() }")
             .forEach { assertTrue(it, main.contains(it)) }
         // Every way out of the welcome applies the choice.
-        assertEquals(3, Regex("setSimple\\(welcomeSimple\\)").findAll(main).count())
+        assertEquals(2, Regex("setSimple\\(welcomeSimple\\)").findAll(main).count())
         // Safety stays in sight in Simple: the too-much button and a person to talk to.
         val simpleSolace = main.substringAfter("fun LazyListScope.simpleToolboxPage()").substringBefore("fun LazyListScope.toolboxPage()")
         assertTrue(simpleSolace.contains("tool = \"sos\""))
         assertTrue(simpleSolace.contains("TalkCard()"))
+        // The too-much card is the big one in both modes, and sleep has one way in.
+        assertTrue(simpleSolace.contains("SosButton"))
+        assertTrue(simpleSolace.contains("tool = \"sleephub\""))
+    }
+
+    @Test fun pauseOnlyWhereThereIsSomethingToPause() {
+        // Pause lives inside the lock-screen card, shown while it's on (or already paused), never as its own row.
+        assertTrue(!main.contains("PauseRow()"))
+        assertEquals(2, Regex("if \\(enabled \\|\\| pausedUntil != 0L\\) PauseLine\\(\\)").findAll(main).count())
     }
 }

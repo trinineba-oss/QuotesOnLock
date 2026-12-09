@@ -118,6 +118,21 @@ class QuotePrefs(context: Context) {
         get() = prefs.getFloat("wallpaper_quote_position", 0.55f)
         set(value) = prefs.edit().putFloat("wallpaper_quote_position", value).apply()
 
+    /** On the home screen (behind the apps): "top" puts a smaller quote near the top, "none" shows the picture only. */
+    var wallpaperHome: String
+        get() = prefs.getString("wallpaper_home", "top") ?: "top"
+        set(value) = prefs.edit().putString("wallpaper_home", value).apply()
+
+    /** A double tap on an empty spot of the home screen brings the next quote. */
+    var wallpaperDoubleTap: Boolean
+        get() = prefs.getBoolean("wallpaper_double_tap", true)
+        set(value) = prefs.edit().putBoolean("wallpaper_double_tap", value).apply()
+
+    /** Where the wallpaper's picture moves: "all", "lock" (still behind the apps, to save battery) or "still". */
+    var wallpaperMotion: String
+        get() = prefs.getString("wallpaper_motion", "lock") ?: "lock"
+        set(value) = prefs.edit().putString("wallpaper_motion", value).apply()
+
     /** Swiping the home-screen card in the app changes the quote (left: next, right: previous). */
     var swipeCard: Boolean
         get() = prefs.getBoolean("swipe_card", true)

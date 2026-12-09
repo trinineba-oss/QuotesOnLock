@@ -256,17 +256,19 @@ internal fun FoldingCard(
                 Spacer(Modifier.weight(1f))
             }
             Box(
-                Modifier.size(40.dp).clip(CircleShape).clickable(onClickLabel = if (folded) "Show $label" else "Minimise $label") { fold(!folded) },
+                Modifier.height(40.dp).clip(RoundedCornerShape(12.dp)).clickable(onClickLabel = if (folded) "Show $label" else "Hide $label") { fold(!folded) }
+                    .padding(horizontal = 8.dp),
                 contentAlignment = Alignment.Center,
-            ) {
-                Icon(
-                    painterResource(R.drawable.ic_arrow_forward), contentDescription = null, tint = accent,
-                    modifier = Modifier.size(18.dp).rotate(if (folded) 90f else -90f),
-                )
-            }
+            ) { FoldWord(folded) }
         }
         if (!folded) Column(Modifier.padding(end = 10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) { content() }
     }
+}
+
+/** "Hide ⌃" on an open card, "Show ⌄" on a folded one: a word, so it can't be mistaken for "back to top". */
+@Composable
+internal fun FoldWord(folded: Boolean) {
+    Text(if (folded) "Show ⌄" else "Hide ⌃", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
 }
 
 /** A small tile: a title and an optional short line, in the same card style as everything else. */

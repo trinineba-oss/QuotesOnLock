@@ -156,6 +156,7 @@ object CalmLog {
             "reframe" -> "Look at a thought"
             "sounds" -> "Sounds"
             "winddown" -> "Wind down"
+            "sleephub" -> "All sleep options"
             "lifeline" -> "My lifeline"
             else -> tool
         }
@@ -183,7 +184,7 @@ object CalmLog {
             Feeling.OVERWHELMED -> listOf("guide:breathing", "guide:worry", "guide:wave", "guide:mountain", "ground", "guide:leaves", "guide:tension", "breathe")
             Feeling.ANGRY -> listOf("breathe", "guide:wave", "guide:tension", "guide:walking", "reframe")
             Feeling.NUMB -> listOf("ground", "guide:walking", "guide:bodyscan", "sounds", "words")
-            Feeling.SLEEP -> listOf("winddown", "guide:sleep", "guide:countdown", "guide:backtosleep", "guide:bodyscan", "sounds")
+            Feeling.SLEEP -> listOf("winddown", "sleephub", "guide:sleep", "guide:countdown", "guide:backtosleep", "guide:bodyscan", "sounds")
             Feeling.WORK -> listOf("guide:worry", "guide:breathing", "breathe", "guide:bignerves", "guide:tension", "sounds")
             null -> listOf("sounds", "guide:morning", "guide:gratitude", "guide:bodyscan", "guide:leaves", "guide:breathing", "winddown")
         }
@@ -268,6 +269,7 @@ private fun suggestionWhy(tool: String): String = when (tool) {
     "reframe" -> "What would you tell a friend?"
     "sounds" -> "Rain, waves, fire, piano"
     "winddown" -> "A dim screen, slow reading, sounds that fade"
+    "sleephub" -> "Sessions, wind-down and sounds, on one page"
     "words" -> "Lines chosen for this feeling"
     "lifeline" -> "Your letter, kept thoughts, what helps"
     else -> ""

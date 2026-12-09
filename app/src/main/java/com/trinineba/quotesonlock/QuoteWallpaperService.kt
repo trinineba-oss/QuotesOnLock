@@ -26,6 +26,9 @@ import kotlin.math.max
  */
 class QuoteWallpaperService : WallpaperService() {
     private companion object {
+        /** WallpaperManager.COMMAND_TAP: a tap on an empty spot of the home screen. */
+        const val WallpaperManager_COMMAND_TAP = "android.wallpaper.tap"
+
         /** How long a new quote takes to fade in over the old one. */
         const val CARD_FADE_MS = 600f
 
@@ -55,16 +58,63 @@ class QuoteWallpaperService : WallpaperService() {
         private val theme: AppTheme
             get() = (prefs.lockTheme ?: prefs.theme).let { if (it == AppTheme.CLASSIC) AppTheme.STARRY else it }
 
+        private val keyguard by lazy { getSystemService(KEYGUARD_SERVICE) as android.app.KeyguardManager }
+
+        /** True behind the apps (unlocked), false on the lock screen. */
+        private fun onHome(): Boolean = !isPreview && !keyguard.isKeyguardLocked
+
+        // Unlocking (and locking) changes which layout fits, so redraw then.
+        private val lockChange = object : android.content.BroadcastReceiver() {
+            override fun onReceive(context: android.content.Context, intent: android.content.Intent) {
+                if (visible) { handler.removeCallbacks(frame); handler.post(frame) }
+            }
+        }
+
+        // Swiping between home pages slides the picture a little (on launchers that report it).
+        private var pageOffset = 0.5f
+
+        // A double tap on an empty spot of the home screen: two taps close together in time and place.
+        private var lastTapAt = 0L
+        private var lastTapX = 0
+        private var lastTapY = 0
+
         override fun onCreate(surfaceHolder: SurfaceHolder) {
             QuoteTypefaces.init(this@QuoteWallpaperService)
             super.onCreate(surfaceHolder)
             prefs.registerListener(this)
+            val filter = android.content.IntentFilter().apply {
+                addAction(android.content.Intent.ACTION_USER_PRESENT)
+                addAction(android.content.Intent.ACTION_SCREEN_OFF)
+            }
+            runCatching { registerReceiver(lockChange, filter) }
         }
 
         override fun onDestroy() {
             handler.removeCallbacks(frame)
             prefs.unregisterListener(this)
+            runCatching { unregisterReceiver(lockChange) }
             super.onDestroy()
+        }
+
+        override fun onOffsetsChanged(xOffset: Float, yOffset: Float, xStep: Float, yStep: Float, xPixels: Int, yPixels: Int) {
+            if (xStep <= 0f || xStep >= 1f) return
+            pageOffset = xOffset
+            if (visible) { handler.removeCallbacks(frame); handler.post(frame) }
+        }
+
+        override fun onCommand(action: String?, x: Int, y: Int, z: Int, extras: android.os.Bundle?, resultRequested: Boolean): android.os.Bundle? {
+            if (action == WallpaperManager_COMMAND_TAP && prefs.wallpaperDoubleTap && onHome()) {
+                val now = SystemClock.uptimeMillis()
+                val slop = 48 * resources.displayMetrics.density
+                if (now - lastTapAt < 350 && kotlin.math.abs(x - lastTapX) < slop && kotlin.math.abs(y - lastTapY) < slop) {
+                    lastTapAt = 0L
+                    // The same as Next on the notification, so the lock screen and widgets follow.
+                    sendBroadcast(android.content.Intent(this@QuoteWallpaperService, NextQuoteReceiver::class.java))
+                } else {
+                    lastTapAt = now; lastTapX = x; lastTapY = y
+                }
+            }
+            return super.onCommand(action, x, y, z, extras, resultRequested)
         }
 
         override fun onVisibilityChanged(visible: Boolean) {
@@ -118,7 +168,8 @@ class QuoteWallpaperService : WallpaperService() {
             return nightCached
         }
 
-        private fun moving() = !stillOnly && prefs.animateBackground && theme.motionLabel != null && motionAllowed()
+        private fun moving() = !stillOnly && prefs.animateBackground && theme.motionLabel != null && motionAllowed() &&
+            when (prefs.wallpaperMotion) { "still" -> false; "lock" -> !onHome(); else -> true }
 
         private fun draw() {
             if (width == 0 || height == 0) return
@@ -134,10 +185,14 @@ class QuoteWallpaperService : WallpaperService() {
                 clock += ((now - lastFrame) / 1000f).coerceAtMost(0.1f) * prefs.motionSpeed * (if (night) NightLight.SLOW else 1f)
                 lastFrame = now
                 val t = clock
+                // A gentle drift with the home pages: up to 3% of the width either way.
+                val drift = if (onHome() && !panelled()) (0.5f - pageOffset) * width * 0.06f else 0f
+                if (drift != 0f) { canvas.save(); canvas.scale(1.07f, 1.07f, width / 2f, height / 2f); canvas.translate(drift, 0f) }
                 if (panelled()) drawPanelled(canvas, t) else drawScene(canvas, t)
+                if (drift != 0f) canvas.restore()
                 // Dim at night: a warm, dark veil over the picture, under the quote.
                 if (night && theme != AppTheme.BLACK) canvas.drawColor(NightLight.VEIL)
-                fading = prefs.wallpaperShowQuote && drawQuote(canvas)
+                fading = prefs.wallpaperShowQuote && !(onHome() && prefs.wallpaperHome == "none") && drawQuote(canvas)
             } finally {
                 holder.unlockCanvasAndPost(canvas)
             }
@@ -428,8 +483,12 @@ class QuoteWallpaperService : WallpaperService() {
         private fun drawQuote(canvas: Canvas): Boolean {
             val quote = repo.current() ?: return false
             val metrics = resources.displayMetrics
+            // Behind the apps the quote is smaller and near the top, where app icons don't cover it.
+            val home = onHome() && prefs.wallpaperHome == "top"
+            val position = if (home) 0.2f else prefs.wallpaperQuotePosition
+            val textScale = if (home) 0.82f else 1f
             val key = listOf(quote.text, quote.byline, width, height, theme.key, prefs.style, prefs.cardOpacity,
-                prefs.wallpaperQuotePosition, prefs.cardSoftness, metrics.density, resources.configuration.fontScale).joinToString("|")
+                position, textScale, prefs.cardSoftness, metrics.density, resources.configuration.fontScale).joinToString("|")
             val now = SystemClock.elapsedRealtime()
             if (key != cardKey || card == null) {
                 val picture = Picture()
@@ -437,12 +496,12 @@ class QuoteWallpaperService : WallpaperService() {
                 // On the wallpaper an idea shows its name and text; the explanation would crowd the screen.
                 val body = quote.title?.let { "$it\n\n${quote.shownText}" }
                 QuoteArt.drawQuoteCard(
-                    rec, width, height, metrics.density, android.util.TypedValue.applyDimension(android.util.TypedValue.COMPLEX_UNIT_SP, 1f, metrics), theme, prefs.style,
-                    quote.text, quote.byline, prefs.cardOpacity, prefs.wallpaperQuotePosition, prefs.cardSoftness,
+                    rec, width, height, metrics.density, android.util.TypedValue.applyDimension(android.util.TypedValue.COMPLEX_UNIT_SP, 1f, metrics) * textScale, theme, prefs.style,
+                    quote.text, quote.byline, prefs.cardOpacity, position, prefs.cardSoftness,
                     body = body,
                 )
                 picture.endRecording()
-                // Only a new quote fades; a change of size or style simply redraws.
+                // Only a new quote fades; a change of size, style or screen simply redraws.
                 if (card != null && cardText.isNotEmpty() && cardText != quote.text && visible) {
                     oldCard = card
                     fadeStart = now
