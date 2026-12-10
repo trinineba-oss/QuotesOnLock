@@ -2089,7 +2089,7 @@ private fun QuotesScreen(
             }
         }
         item(key = "ss-look") {
-            ToolRow(R.drawable.ic_palette, "Picture", theme.label) { prefs.raw.edit().putInt("ap_tab", 0).apply(); appearanceFromTab = false; page = Page.THEMES }
+            ToolRow(R.drawable.ic_palette, "Picture & reading voice", theme.label + " · how the reading voice sounds") { prefs.raw.edit().putInt("ap_tab", 0).apply(); appearanceFromTab = false; page = Page.THEMES }
         }
         item(key = "ss-wallpaper") {
             ToolRow(R.drawable.ic_wallpaper, "Use as my wallpaper", "Today's quote behind your apps") { openWallpaperPicker(context) }
@@ -2129,7 +2129,7 @@ private fun QuotesScreen(
                 (if (Category.MODERN.all { it in categories }) " · modern authors too" else " · modern authors off") + " · ideas and myths mixed in") { page = Page.QUOTES }
         }
         item(key = "s-look") {
-            ToolRow(R.drawable.ic_palette, "Appearance", theme.label + " · " + quoteFont.label + " · wallpaper, widgets, read aloud") { page = Page.THEMES }
+            ToolRow(R.drawable.ic_palette, "Appearance & reading voice", theme.label + " · " + quoteFont.label + " · wallpaper, widgets, how the reading voice sounds") { page = Page.THEMES }
         }
         item(key = "s-guide") {
             ToolRow(R.drawable.ic_help, "Help", "Search help, common questions, the lock screen step by step") { tool = "help" }
