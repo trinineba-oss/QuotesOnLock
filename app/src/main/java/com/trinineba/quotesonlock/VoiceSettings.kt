@@ -152,7 +152,7 @@ fun ReadAloudSettings(prefs: QuotePrefs, onLockScreenChanged: () -> Unit) {
 
         SettingsCard("Also") {
             SwitchRow(
-                "Natural voice in Solace",
+                "Natural voice in Haven",
                 "Guided sessions, practices and Wind down use a recorded voice kept in the app. Off: the voice chosen above.",
                 natural,
             ) { natural = it; prefs.naturalVoice = it }
