@@ -1745,6 +1745,38 @@ private fun QuotesScreen(
                 textAlign = androidx.compose.ui.text.style.TextAlign.Center,
             )
         }
+        // One new thing: a card offered once, when something just done makes a feature useful. While it's up,
+        // Simple's time-of-day line waits, so there's never more than one thing under the quote.
+        item(key = "home-new") {
+            var answered by remember { mutableIntStateOf(0) }
+            val thing = remember(answered, favorites.size, favoritesOnly, simple) {
+                Discovery.noteVisit(prefs)
+                val u = Discovery.usage(context, prefs, favorites.size, favoritesOnly, simple) { name ->
+                    repo.bundled().any { !it.isIdea && authorName(it.author) == name }
+                }
+                Discovery.choose(u, Discovery.done(prefs), Discovery.todays(prefs))?.also { Discovery.markShown(prefs, it.key, u.day) }
+            }
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                if (thing != null) {
+                    NewThingCard(
+                        thing,
+                        onShow = {
+                            Discovery.answer(prefs, thing.key); answered++
+                            val a = thing.action
+                            when {
+                                a == "favorites" -> { lastTab = Page.HOME; appearanceFromTab = false; page = Page.FAVORITES }
+                                a.startsWith("author:") -> browse = listOf(BrowsePage.author(a.removePrefix("author:")))
+                                a.startsWith("ritual:") -> tool = a
+                                a == "learn" -> browse = listOf("learn")
+                            }
+                        },
+                        onNotNow = { Discovery.answer(prefs, thing.key); answered++ },
+                    )
+                } else if (simple) {
+                    DayLine(prefs, onAffirm = { page = Page.TOOLBOX; tool = "affirm:today" }, onOnThisDay = { LibraryLinks.open.value = "onthisday" })
+                }
+            }
+        }
         item(key = "home-tonight") {
             if (simple || !remember(tool) { Tonight.merged(context, prefs) }) TonightGuideCard(onAll = { tool = "sleephub" }) { page = Page.TOOLBOX; guideBack = null; tool = it }
         }
