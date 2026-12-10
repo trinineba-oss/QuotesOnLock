@@ -832,7 +832,7 @@ fun RitualEditScreen(kind: RitualKind, onBack: () -> Unit, askNotifications: () 
                 Column(Modifier.weight(1f)) {
                     Text("Offer it on Today", style = MaterialTheme.typography.titleSmall)
                     Text(
-                        "Mornings from 5 to 11, evenings from 7 pm. It's always in Solace too.",
+                        "Mornings from 5 to 11, evenings from 7 pm. It's always in Haven too.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )

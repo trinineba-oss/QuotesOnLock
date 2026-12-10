@@ -63,7 +63,7 @@ object TodayTips {
         "Swipe the quote left for the next one, right to go back. Tap the words to open its page.",
         "Tap ♡ Save to keep a line in Yours, or ✳ More like this for lines that echo it.",
         "The small line at the top says whether quotes reach your lock screen. Tap it to turn them on, or to change how often.",
-        "On a hard day, Solace is at the bottom right: breathing, calm sounds and gentle words.",
+        "On a hard day, Haven is at the bottom right: breathing, calm sounds and gentle words.",
     )
 
     /** The tip to show now, or -1 once they're all seen or turned off. */

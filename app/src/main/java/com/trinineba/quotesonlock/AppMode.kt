@@ -26,7 +26,7 @@ object AppMode {
     val addedByEverything = listOf(
         "Today" to "rituals, On this day, Reflect, More like this, tips",
         "Discover" to "Continue, Library, essays, paths, Learn, ideas, myths, trails",
-        "Solace" to "every guided session, rituals, affirmations, Unstuck, looking, lifeline",
+        "Haven" to "every guided session, rituals, affirmations, Unstuck, looking, lifeline",
         "Settings" to "every page, straight from Settings",
     )
 

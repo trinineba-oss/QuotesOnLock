@@ -163,7 +163,7 @@ fun SosScreen(onBack: () -> Unit, onTool: (String) -> Unit) {
                 OutlinedButton(onClick = { onTool("sounds") }) { Text("Some quiet sound") }
                 // A quiet way to reach a person, by text first: never a pop-up.
                 TalkCard(onDark = true, modifier = Modifier.padding(top = 6.dp).widthIn(max = 320.dp))
-                TextButton(onClick = onBack) { Text("Back to Solace") }
+                TextButton(onClick = onBack) { Text("Back to Haven") }
                 Spacer(Modifier.height(16.dp))
                 Text(
                     "If you might hurt yourself, you don't have to be alone with it. Text someone now, or call your local emergency number.",

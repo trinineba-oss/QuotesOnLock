@@ -106,7 +106,7 @@ object Help {
         HelpTopic("today", "Today", "Your quote"),
         HelpTopic("discover", "Discover", "Read & explore"),
         HelpTopic("yours", "Yours", "What you keep"),
-        HelpTopic("solace", "Solace", "Calm & sleep"),
+        HelpTopic("solace", "Haven", "Calm & sleep"),
         HelpTopic("lock", "Lock screen", "& widgets"),
         HelpTopic("settings", "Settings", "& backup"),
     )

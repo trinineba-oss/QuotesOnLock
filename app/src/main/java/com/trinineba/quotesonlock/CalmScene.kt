@@ -154,9 +154,9 @@ fun SolaceSceneSheet(onDismiss: () -> Unit) {
                 .padding(start = 20.dp, end = 20.dp, bottom = 28.dp),
             verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp),
         ) {
-            Text("Solace's scene", style = MaterialTheme.typography.headlineSmall)
+            Text("Haven's scene", style = MaterialTheme.typography.headlineSmall)
             Text(
-                "The calm picture behind Solace, separate from the app's own theme.",
+                "The calm picture behind Haven, separate from the app's own theme.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

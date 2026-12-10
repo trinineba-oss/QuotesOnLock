@@ -83,18 +83,18 @@ P|Some phones (Samsung and Xiaomi among them) only show a live wallpaper on the 
 GO|Appearance › Lock screen|appearance:2
 R|widget,locktheme
 
-A|locktheme|lock|A different theme on the lock screen|Separate pictures for the lock screen, widget and Solace|lock screen theme picture different separate widget solace scene
-P|The app, the lock screen, the widget and Solace can each have their own picture.
+A|locktheme|lock|A different theme on the lock screen|Separate pictures for the lock screen, widget and Haven|lock screen theme picture different separate widget solace haven scene
+P|The app, the lock screen, the widget and Haven can each have their own picture.
 N|Open Appearance › Lock screen.
-N|Under "Where it shows", tap the lock screen, the widget or Solace and pick a theme.
+N|Under "Where it shows", tap the lock screen, the widget or Haven and pick a theme.
 GO|Appearance › Lock screen|appearance:2
 R|look,wallpaper
 
 # ---------- Today ----------
 
 A|around|today|Find your way around|Four places along the bottom, three buttons at the top|tabs bottom bar navigation menu buttons top where
-P|Along the bottom: Today (your quote for now), Discover (everything to read and explore), Yours (what you keep) and Solace (calm, sleep and gentle words for a feeling).
-P|At the top of every tab, three round buttons: search everything, Appearance (the palette), and Settings (the gear). On Solace, the palette changes Solace's own scene.
+P|Along the bottom: Today (your quote for now), Discover (everything to read and explore), Yours (what you keep) and Haven (calm, sleep and gentle words for a feeling).
+P|At the top of every tab, three round buttons: search everything, Appearance (the palette), and Settings (the gear). On Haven, the palette changes Haven's own scene.
 R|quote,search,look
 
 A|quote|today|Everything a quote can do|Swipe, open, save, hear, share|swipe save heart favourite share copy context author page more like this reflect next previous
@@ -109,7 +109,7 @@ R|listen,share,favourites
 A|listen|today|Hear a quote read aloud|The speaker, and changing the voice|read aloud voice speak speech tts speaker listen audio speed pitch
 P|Tap the speaker beside any quote. The words light up as they're read.
 N|To change the voice, its speed or pitch, open Appearance › Voice.
-P|Guided sessions in Solace use a recorded voice kept in the app; that is in Appearance › Voice too.
+P|Guided sessions in Haven use a recorded voice kept in the app; that is in Appearance › Voice too.
 GO|Appearance › Voice|appearance:3
 R|quote,guided
 
@@ -174,12 +174,12 @@ P|Yours › Notes & journal is your notebook: thoughts, lists and answers to Ref
 GO|Notes & journal|browse:notes
 R|favourites
 
-# ---------- Solace ----------
+# ---------- Haven ----------
 
 A|sleep|solace|Help with sleep|One Sleep page: sessions, wind-down and sounds that fade|sleep timer sounds rain night fall asleep fade stop after insomnia noise bed bedtime wind down
-P|Solace › Sleep gathers everything for bedtime in the order you'd use it: tonight's session, Close the day, Wind down, the sleep sessions, and sounds that fade away. The Tonight card on Today and the "Can't sleep" feeling lead there too.
+P|Haven › Sleep gathers everything for bedtime in the order you'd use it: tonight's session, Close the day, Wind down, the sleep sessions, and sounds that fade away. The Tonight card on Today and the "Can't sleep" feeling lead there too.
 GO|Sleep|tool:sleephub
-N|Open Solace › Sounds and play a scene, or tap up to three sounds to mix your own.
+N|Open Haven › Sounds and play a scene, or tap up to three sounds to mix your own.
 N|Under "Stop after", pick how long. The sound fades out slowly at the end.
 N|Sleep screen shows a dim quote that slowly fades to black while it plays.
 P|The bedtime guided sessions end by letting their sound fade away over ten minutes.
@@ -187,19 +187,19 @@ GO|Sounds|tool:sounds
 R|guided,rituals
 
 A|guided|solace|Guided sessions read aloud|Short or long, with a sound under them|guided meditation session read aloud listen relax sleep body scan voice
-P|Solace › Listen now has sessions read aloud in a calm voice: for sleep, worry, kindness, the body and the morning. Each comes short or long, with a gentle sound under it.
+P|Haven › Listen now has sessions read aloud in a calm voice: for sleep, worry, kindness, the body and the morning. Each comes short or long, with a gentle sound under it.
 P|"All" shows every session by what it's for.
 GO|All guided sessions|tool:guided
 R|sleep,toomuch
 
 A|toomuch|solace|When it's too much|One breath with you, and people to talk to|sos panic anxiety crisis help emergency overwhelmed suicide talk someone hotline
-P|At the top of Solace, "It's too much right now" breathes with you, one step at a time. You can also long-press the app's icon and choose Too much.
-P|Talk to someone lists free, confidential lines you can text, chat with or call. Solace is a companion, not a medical or emergency service.
+P|At the top of Haven, "It's too much right now" breathes with you, one step at a time. You can also long-press the app's icon and choose Too much.
+P|Talk to someone lists free, confidential lines you can text, chat with or call. Haven is a companion, not a medical or emergency service.
 GO|It's too much right now|tool:sos
 R|breathe,guided
 
 A|breathe|solace|Breathing exercises|Box, 4-7-8, and a long sigh|breathe breathing calm box 478 sigh tile quick settings shortcut
-P|Solace › Breathe has a few patterns to breathe along with.
+P|Haven › Breathe has a few patterns to breathe along with.
 P|Two quick ways in: long-press the app's icon and tap Breathe, or add the Breathe tile to your phone's quick settings.
 GO|Breathe|tool:breathe
 R|toomuch,sleep
@@ -209,7 +209,7 @@ R|toomuch,sleep
 A|look|settings|Change the picture, font or card|Appearance: theme, card & text, lock screen, voice|appearance look theme picture painting background wallpaper font text size colour color card opacity dark
 N|Tap the palette button at the top of any tab (or Settings › Appearance).
 N|Theme picks the picture. Card & text sets the card, the font, its size and colour.
-N|Lock screen gives the lock screen, widget and Solace their own themes. Voice sets how quotes are read.
+N|Lock screen gives the lock screen, widget and Haven their own themes. Voice sets how quotes are read.
 P|A small preview stays at the top while you change things.
 GO|Appearance|page:appearance
 R|timeofday,locktheme
@@ -228,8 +228,8 @@ GO|Settings|page:settings
 R|lockon,daily
 
 A|modes|settings|Simple or Everything|How much each page shows|simple everything mode advanced basic less more too much cluttered busy hide show all missing where gone
-P|Simple keeps the essentials on each page: the quote on Today; search and three ways to begin on Discover; one suggestion, Breathe and Sounds on Solace; and the main settings.
-P|Nothing is removed. In Simple, "More to explore" on Discover, "All tools" on Solace and "More settings" in Settings show the whole page.
+P|Simple keeps the essentials on each page: the quote on Today; search and three ways to begin on Discover; one suggestion, Breathe and Sounds on Haven; and the main settings.
+P|Nothing is removed. In Simple, "More to explore" on Discover, "All tools" on Haven and "More settings" in Settings show the whole page.
 N|Open Settings and scroll to the bottom.
 N|Under "How much the app shows", choose Simple or Everything. Everything lists what will appear before it changes.
 P|Your quotes, favourites and settings stay exactly as they are in both.
@@ -259,14 +259,14 @@ T|Card opacity and soft edge|Appearance › Card & text|appearance:1|card opacit
 T|Font, size and colour|Appearance › Card & text|appearance:1|font text size bigger smaller colour color typeface|
 T|Swipe the card to change quotes|Appearance › Card & text|appearance:1|swipe gesture card|
 T|Lock screen theme|Appearance › Lock screen|appearance:2|lock screen theme picture|
-T|Solace's scene|Appearance › Lock screen|appearance:2|solace scene picture|
+T|Haven's scene|Appearance › Lock screen|appearance:2|solace scene picture|
 T|Live wallpaper|Appearance › Lock screen|appearance:2|live wallpaper background|
 T|Widget|Appearance › Lock screen|appearance:2|widget home screen|
 T|Read-aloud voice|Appearance › Voice|appearance:3|voice speech read aloud speaker speed pitch recorded|
 T|Backup & restore|Settings › About|page:about|backup back up save restore export import file|
 T|Send feedback|Settings › About|url:feedback|feedback contact bug idea typo|
 T|How much the app shows|Settings|page:settings|simple everything mode advanced basic less more|
-T|Sleep timer|Solace › Sounds|tool:sounds|sleep timer stop after sounds|
-T|Sleep page|Solace › Sleep|tool:sleephub|sleep bed bedtime night insomnia wind down|
+T|Sleep timer|Haven › Sounds|tool:sounds|sleep timer stop after sounds|
+T|Sleep page|Haven › Sleep|tool:sleephub|sleep bed bedtime night insomnia wind down|
 T|Wallpaper on the home screen|Appearance › Lock screen|appearance:2|home screen wallpaper double tap next battery picture only|
-T|Ritual steps|Solace › Rituals|tool:ritualedit:evening|ritual steps morning evening|
+T|Ritual steps|Haven › Rituals|tool:ritualedit:evening|ritual steps morning evening|
