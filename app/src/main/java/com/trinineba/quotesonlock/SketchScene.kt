@@ -34,6 +34,21 @@ internal abstract class SketchScene {
         return n
     }
 
+    /**
+     * A picture shipped with the app ([id], a drawable-nodpi image), standing for a [w] x [h] area in the scene's units.
+     * Decoded once; null until [SketchArt.attach] has given us the app's resources.
+     */
+    protected fun picture(id: Int, w: Float, h: Float): Layer? {
+        val key = "pic:$id"
+        layers[key]?.let { return it }
+        val res = SketchArt.res ?: return null
+        val opts = android.graphics.BitmapFactory.Options().apply { inScaled = false }
+        val b = android.graphics.BitmapFactory.decodeResource(res, id, opts) ?: return null
+        val l = Layer(b, w, h, b.width / w)
+        layers[key] = l
+        return l
+    }
+
     /** Throws away the layer [name], so the next [cached] call paints it afresh. */
     protected fun forget(name: String) {
         layers.remove(name)

@@ -49,17 +49,17 @@ import kotlinx.coroutines.delay
 object ThemeGroups {
     val groups: List<Pair<String, List<AppTheme>>> by lazy {
         val listed = listOf(
-            "Night skies" to listOf(AppTheme.STARRY, AppTheme.AURORA, AppTheme.SPACE, AppTheme.LANTERNS),
+            "Night skies" to listOf(AppTheme.STARRY, AppTheme.AURORA, AppTheme.SPACE, AppTheme.LANTERNS, AppTheme.NIGHT_DRIVE),
             "Water" to listOf(AppTheme.WATER, AppTheme.RAIN, AppTheme.RAIN_NIGHT, AppTheme.NOOK, AppTheme.DROP, AppTheme.JELLY, AppTheme.SEA),
             "Nature" to listOf(AppTheme.BUTTERFLY, AppTheme.PINKFLIES, AppTheme.FIREFLIES, AppTheme.BAMBOO, AppTheme.BLOSSOM, AppTheme.MOUNTAINS, AppTheme.LEAVES),
-            "Art & quiet" to listOf(AppTheme.CLOUDS, AppTheme.L_KISS, AppTheme.ZEN, AppTheme.CANDLE, AppTheme.BOOK, AppTheme.VITRUVIAN),
+            "Art & quiet" to listOf(AppTheme.CLOUDS, AppTheme.MELTING, AppTheme.L_KISS, AppTheme.ZEN, AppTheme.CANDLE, AppTheme.BOOK, AppTheme.VITRUVIAN),
             "Prints & drawings" to listOf(AppTheme.ONE_LINE, AppTheme.INK_WASH, AppTheme.WOODBLOCK, AppTheme.WOODCUT, AppTheme.ENGRAVING, AppTheme.CYANOTYPE, AppTheme.RISO, AppTheme.WIND, AppTheme.MANUSCRIPT),
-            "Light & glow" to listOf(AppTheme.LIGHTBOX, AppTheme.GLASS, AppTheme.PUPPETS, AppTheme.NEON, AppTheme.DECO, AppTheme.SUNSET, AppTheme.FIREFLY_SHAPES),
+            "Light & glow" to listOf(AppTheme.LIGHTBOX, AppTheme.GLASS, AppTheme.PUPPETS, AppTheme.NEON, AppTheme.DECO, AppTheme.SUNSET, AppTheme.FIREFLY_SHAPES, AppTheme.TERMINAL, AppTheme.L_BAR),
             "Literary" to listOf(AppTheme.BOOKSHOP, AppTheme.ATTIC, AppTheme.STUDY, AppTheme.MOORS, AppTheme.SECRET_GARDEN, AppTheme.RABBIT_HOLE, AppTheme.WIZARD),
             "Evey" to listOf(AppTheme.EVEY),
             "Plain" to listOf(AppTheme.CLASSIC, AppTheme.BLACK),
             "Painted" to listOf(AppTheme.P_TETONS, AppTheme.P_MAROON, AppTheme.P_BIGSUR, AppTheme.P_MONUMENT, AppTheme.P_LAKEDUSK, AppTheme.P_AUTUMN, AppTheme.P_SNOW, AppTheme.P_SUNFLOWERS, AppTheme.P_PLAINS),
-            "Living paintings" to listOf(AppTheme.LAVENDER, AppTheme.SNOW, AppTheme.WAVES, AppTheme.L_BLOSSOM, AppTheme.L_LANTERNS, AppTheme.L_MEADOW, AppTheme.L_CANDLE, AppTheme.L_SPACE, AppTheme.L_BAR),
+            "Living paintings" to listOf(AppTheme.LAVENDER, AppTheme.SNOW, AppTheme.WAVES, AppTheme.L_BLOSSOM, AppTheme.L_LANTERNS, AppTheme.L_MEADOW, AppTheme.L_CANDLE, AppTheme.L_SPACE),
         )
         val rest = AppTheme.entries.filter { t -> listed.none { t in it.second } }
         (if (rest.isEmpty()) listed else listed + ("More" to rest)).filter { it.second.isNotEmpty() }
@@ -80,7 +80,7 @@ object ThemeGroups {
             in 5..10 -> "This morning" to listOf(AppTheme.BLOSSOM, AppTheme.MOUNTAINS, AppTheme.SECRET_GARDEN, AppTheme.INK_WASH, AppTheme.P_SUNFLOWERS)
             in 11..16 -> "This afternoon" to listOf(AppTheme.WATER, AppTheme.BUTTERFLY, AppTheme.CYANOTYPE, AppTheme.ONE_LINE, AppTheme.P_BIGSUR)
             in 17..20 -> "This evening" to listOf(AppTheme.BOOKSHOP, AppTheme.CANDLE, AppTheme.LANTERNS, AppTheme.ATTIC, AppTheme.SUNSET)
-            else -> "Tonight" to listOf(AppTheme.EVEY, AppTheme.ZEN, AppTheme.NOOK, AppTheme.RAIN_NIGHT, AppTheme.STARRY)
+            else -> "Tonight" to listOf(AppTheme.EVEY, AppTheme.NIGHT_DRIVE, AppTheme.ZEN, AppTheme.NOOK, AppTheme.RAIN_NIGHT, AppTheme.STARRY)
         }
         return name to list.filter { it !in skip }.take(3)
     }
