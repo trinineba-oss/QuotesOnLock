@@ -37,6 +37,11 @@ internal object SketchArt {
         AppTheme.MELTING -> MeltingHoursScene()
         AppTheme.NIGHT_DRIVE -> NightDriveScene()
         AppTheme.TERMINAL -> TerminalScene()
+        AppTheme.CHAKRA -> ChakraScene()
+        AppTheme.LOTUS -> LotusScene()
+        AppTheme.OM -> OmScene()
+        AppTheme.ASHRAM -> AshramScene()
+        AppTheme.YANTRA -> YantraScene()
         AppTheme.L_BAR -> GreenBartenderScene()
         else -> null
     }
