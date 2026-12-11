@@ -580,6 +580,16 @@ Four motion wallpapers were designed as phone mockups for the app and are drawn 
 - Terminal glow: a green phosphor terminal with a globe of dots. It shows the browwwsers mark (an eye with a power symbol), redrawn in code from the logo shared by its owner, Allan, a supporting tester of the app, with permission.
 - The Green Bartender: a cocktail bar drawn for the app, with the Green Bartender logo, shared by the developer's family and used with permission, redrawn as a neon sign. The lettering is set in Cinzel by Natasha Raissa Jacobs (SIL Open Font License 1.1), drawn into the sign's picture; the font itself is not in the app.
 
+Five yoga wallpapers were designed as phone mockups for a tester who practises yoga, and are drawn in code the same way:
+
+- Chakra rise: an original figure in meditation by still water, with the seven chakra lights climbing the spine on each breath.
+- Lotus pond at dawn: an original pond at sunrise where a lotus opens and closes, with koi, dew and a dragonfly.
+- Om in breath: a gold Om paced to 4-7-8 breathing, with a mala of 108 beads. The Om is set in Tiro Devanagari Sanskrit by John Hudson and Fiona Ross of Tiro Typeworks (SIL Open Font License 1.1) and ships as two pictures, the polished glyph (`om_gold.webp`) and its glow (`om_glow.webp`); the font itself is not in the app.
+- Himalayan ashram: an original snow peak at sunrise seen from an ashram roof, with prayer flags, prayer wheels and butter lamps.
+- Sri Yantra: the traditional figure, drawn line by line in gold from its centre. The yantra is a sacred geometric form in the public domain; its proportions here were drawn for the app.
+
+Their card frames (`chakra_frame.webp`, `lotus_frame.webp`, `om_frame.webp`, `ashram_frame.webp`, `yantra_frame.webp`) are crops of the same drawings.
+
 Calm water, Rainy day and Rainy night are made in code too. Calm water is a GPU drawing of a sunrise sky on rippling water; its still pictures (`water.webp`, `water_frame.webp`) are frames of the same drawing. Rainy day and Rainy night draw rain on a window over a view outside, and that view is a picture made for the app, not a photograph: grey hills and houses reflected in still water by day (`rain_scene.webp`, with its fogged copy `rain_fog.webp`) and coloured city lights out of focus at night (`rain_night_scene.webp`, `rain_night_fog.webp`). Their still pictures (`rain_still.webp`, `rain_night_still.webp` and the frames) are rendered from the same maths. They use no outside pictures, so there is nothing to license.
 
 ## Talk to someone

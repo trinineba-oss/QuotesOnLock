@@ -85,7 +85,7 @@ internal class Rnd(seed: Int) {
 }
 
 /** How a draw combines with what is already there. */
-internal enum class Op { OVER, LIGHTER, SCREEN, MULTIPLY, DST_OUT, SRC_IN, CLEAR, SOFT_LIGHT }
+internal enum class Op { OVER, LIGHTER, SCREEN, MULTIPLY, DST_OUT, SRC_IN, CLEAR, SOFT_LIGHT, DST_IN }
 
 /** A bitmap laid out in design units: [w] x [h] units at [px] pixels per unit. */
 internal class Layer(val bmp: Bitmap, val w: Float, val h: Float, val px: Float)
@@ -217,6 +217,8 @@ internal class Sk(var cv: Canvas, var target: Bitmap? = null) {
     var shadowBlur = 0f
     var shadowY = 0f
     var dash: FloatArray? = null
+    /** How far along the dash pattern each stroke starts (the sketches' `lineDashOffset`); not saved with [save]. */
+    var dashPhase = 0f
     val path = SPath()
 
     /** Starts a fresh frame on [canvas]: default styles, empty path. */
@@ -225,7 +227,7 @@ internal class Sk(var cv: Canvas, var target: Bitmap? = null) {
         stack.clear()
         fill = Color.BLACK; fillSh = null; stroke = Color.BLACK; strokeSh = null; lw = 1f
         cap = Paint.Cap.BUTT; join = Paint.Join.MITER; alpha = 1f; op = Op.OVER
-        shadowColor = 0; shadowBlur = 0f; shadowY = 0f; dash = null
+        shadowColor = 0; shadowBlur = 0f; shadowY = 0f; dash = null; dashPhase = 0f
         path.reset()
     }
 
@@ -450,7 +452,7 @@ internal class Sk(var cv: Canvas, var target: Bitmap? = null) {
         p.strokeWidth = lw
         p.strokeCap = cap
         p.strokeJoin = join
-        p.pathEffect = dash?.let { DashPathEffect(it, 0f) }
+        p.pathEffect = dash?.let { DashPathEffect(it, dashPhase) }
     }
 
     private fun prepBitmap() {
@@ -500,6 +502,7 @@ internal class Sk(var cv: Canvas, var target: Bitmap? = null) {
         val multiply = PorterDuffXfermode(PorterDuff.Mode.MULTIPLY)
         val dstOut = PorterDuffXfermode(PorterDuff.Mode.DST_OUT)
         val srcIn = PorterDuffXfermode(PorterDuff.Mode.SRC_IN)
+        val dstIn = PorterDuffXfermode(PorterDuff.Mode.DST_IN)
         val clear = PorterDuffXfermode(PorterDuff.Mode.CLEAR)
         val overlay = PorterDuffXfermode(PorterDuff.Mode.OVERLAY)
 
@@ -512,6 +515,7 @@ internal class Sk(var cv: Canvas, var target: Bitmap? = null) {
             Op.SRC_IN -> srcIn
             Op.CLEAR -> clear
             Op.SOFT_LIGHT -> overlay
+            Op.DST_IN -> dstIn
         }
     }
 
@@ -527,6 +531,7 @@ internal class Sk(var cv: Canvas, var target: Bitmap? = null) {
                 Op.SRC_IN -> BlendMode.SRC_IN
                 Op.CLEAR -> BlendMode.CLEAR
                 Op.SOFT_LIGHT -> BlendMode.SOFT_LIGHT
+                Op.DST_IN -> BlendMode.DST_IN
             }
         }
     }

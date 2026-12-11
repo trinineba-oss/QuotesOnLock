@@ -55,6 +55,7 @@ object ThemeGroups {
             "Art & quiet" to listOf(AppTheme.CLOUDS, AppTheme.MELTING, AppTheme.L_KISS, AppTheme.ZEN, AppTheme.CANDLE, AppTheme.BOOK, AppTheme.VITRUVIAN),
             "Prints & drawings" to listOf(AppTheme.ONE_LINE, AppTheme.INK_WASH, AppTheme.WOODBLOCK, AppTheme.WOODCUT, AppTheme.ENGRAVING, AppTheme.CYANOTYPE, AppTheme.RISO, AppTheme.WIND, AppTheme.MANUSCRIPT),
             "Light & glow" to listOf(AppTheme.LIGHTBOX, AppTheme.GLASS, AppTheme.PUPPETS, AppTheme.NEON, AppTheme.DECO, AppTheme.SUNSET, AppTheme.FIREFLY_SHAPES, AppTheme.TERMINAL, AppTheme.L_BAR),
+            "Yoga & stillness" to listOf(AppTheme.OM, AppTheme.CHAKRA, AppTheme.LOTUS, AppTheme.ASHRAM, AppTheme.YANTRA),
             "Literary" to listOf(AppTheme.BOOKSHOP, AppTheme.ATTIC, AppTheme.STUDY, AppTheme.MOORS, AppTheme.SECRET_GARDEN, AppTheme.RABBIT_HOLE, AppTheme.WIZARD),
             "Evey" to listOf(AppTheme.EVEY),
             "Plain" to listOf(AppTheme.CLASSIC, AppTheme.BLACK),

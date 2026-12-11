@@ -43,7 +43,7 @@ internal class TerminalScene : SketchScene() {
         "$ uptime", "  up 214 days, all quiet",
         "$ fetch --line today", "  1 line found, 0 ads",
         "$ ping browwwsers", "  64 bytes from browwwsers: time=12 ms",
-        "$ sync themes", "  71 themes, all up to date",
+        "$ sync themes", "  76 themes, all up to date",
         "$ tail -f night", "  stars: ok   coffee: low",
     )
     private val PING = 5
