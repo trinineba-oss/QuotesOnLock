@@ -308,3 +308,124 @@ object Explore {
         return byPart + season
     }
 }
+
+/** Something partway through that Discover's "Carry on" card can offer. [key] names it in the day log. */
+class CarryOn(val key: String, val kind: String, val title: String, val subtitle: String, val at: Int, val total: Int, val route: String)
+
+/**
+ * Simple adapting to what's used, without adding anything to a page: Discover's daily card becomes "Carry on" for
+ * something returned to, and Haven's "For right now" puts first a session that has helped at this time of day.
+ */
+object Adapt {
+    private const val ON = "adapt_simple"
+    private const val DAYS = "adapt_days"
+    private const val NOW = "adapt_now"
+
+    fun on(prefs: QuotePrefs): Boolean = prefs.raw.getBoolean(ON, true)
+    fun setOn(prefs: QuotePrefs, on: Boolean) = prefs.raw.edit().putBoolean(ON, on).apply()
+
+    fun days(prefs: QuotePrefs): Map<String, List<Long>> = runCatching {
+        val o = org.json.JSONObject(prefs.raw.getString(DAYS, "{}") ?: "{}")
+        o.keys().asSequence().associateWith { k -> o.getString(k).split(',').mapNotNull { it.toLongOrNull() } }
+    }.getOrDefault(emptyMap())
+
+    /** Notes that [key] was opened today; only the last two weeks are kept. */
+    fun noteDay(prefs: QuotePrefs, key: String, day: Long = Discovery.today()) {
+        val all = days(prefs)
+        val mine = all[key].orEmpty()
+        if (day in mine) return
+        val o = org.json.JSONObject()
+        (all + (key to (mine + day))).forEach { (k, v) ->
+            val kept = v.filter { it > day - 14 }
+            if (kept.isNotEmpty()) o.put(k, kept.joinToString(","))
+        }
+        prefs.raw.edit().putString(DAYS, o.toString()).apply()
+    }
+
+    /** The one thing to carry on: opened on two or more days in the last two weeks, and within the last ten days. */
+    fun choose(cands: List<CarryOn>, days: Map<String, List<Long>>, today: Long): CarryOn? =
+        cands.filter { c ->
+            val d = days[c.key].orEmpty().filter { it > today - 14 }
+            c.at in 1..c.total && d.size >= 2 && d.max() > today - 10
+        }.maxByOrNull { days[it.key].orEmpty().max() }
+
+    /** Everything partway through: Library books and other reading rooms, the last reading path, and courses. */
+    fun candidates(context: android.content.Context, prefs: QuotePrefs): List<CarryOn> = buildList {
+        Reading.recent(prefs).filter { it.total > 1 && it.index < it.total - 1 }.forEach { p ->
+            val kind = when (p.room) {
+                "trails" -> "Curiosity trail"
+                "letters" -> "Letters"
+                "leonardo" -> "Notebooks"
+                "plato" -> "Dialogues"
+                else -> "Library"
+            }
+            add(CarryOn(placeKey(p.room, p.item), kind, p.title, p.subtitle, p.index + 1, p.total, p.route))
+        }
+        prefs.lastPath?.takeIf { it !in prefs.pathsDone }?.let { t ->
+            runCatching { ReadingPaths.all(context) }.getOrNull()?.firstOrNull { it.title == t }?.let { path ->
+                val step = prefs.pathStep(t)
+                if (step > 0) add(CarryOn("path:$t", "Reading path", t, path.subtitle, step + 1, path.steps.size, "paths:$t"))
+            }
+        }
+        runCatching { Learn.topics(context) }.getOrDefault(emptyList()).filter { it.course }.forEach { c ->
+            val step = Learn.topicStep(prefs, c.title)
+            if (step in 1 until c.steps.size) add(CarryOn("course:${c.title}", "Course", c.title, "Next: " + c.steps[step].ref, step + 1, c.steps.size, "learncourse:${c.title}"))
+        }
+    }
+
+    /** One key per reading room; trails each have their own. */
+    fun placeKey(room: String, item: String): String = if (room == "trails") "place:trails|$item" else "place:$room"
+
+    fun part(hour: Int): String = when (hour) {
+        in 5..11 -> "mornings"
+        in 12..17 -> "afternoons"
+        else -> "evenings"
+    }
+
+    /**
+     * The guided session that has helped at this part of the day lately ([log]: time, tool, result), with how many
+     * times. Skipped if it was offered for two days already without being played ([offered]: key, first day offered).
+     */
+    fun helpedNow(log: List<Triple<Long, String, Int>>, hour: Int, now: Long, today: Long, offered: Pair<String, Long>?, playedSince: Boolean): Pair<String, Int>? {
+        val zone = java.util.TimeZone.getDefault()
+        val p = part(hour)
+        val best = log.filter { (t, tool, r) ->
+            r > 0 && tool.startsWith("guide:") && now - t < 14 * 86_400_000L &&
+                part(java.util.Calendar.getInstance(zone).apply { timeInMillis = t }.get(java.util.Calendar.HOUR_OF_DAY)) == p
+        }.groupingBy { it.second.removePrefix("guide:") }.eachCount().entries.maxByOrNull { it.value } ?: return null
+        if (offered != null && offered.first == best.key && !playedSince && today - offered.second >= 2) return null
+        return best.key to best.value
+    }
+
+    fun offered(prefs: QuotePrefs): Pair<String, Long>? = prefs.raw.getString(NOW, null)?.split('|')
+        ?.takeIf { it.size == 2 }?.let { (k, d) -> d.toLongOrNull()?.let { k to it } }
+
+    fun markOffered(prefs: QuotePrefs, key: String, day: Long) {
+        if (offered(prefs)?.first != key) prefs.raw.edit().putString(NOW, "$key|$day").apply()
+    }
+
+    fun clearOffered(prefs: QuotePrefs) = prefs.raw.edit().putString(NOW, null).apply()
+
+    fun timesLine(n: Int, hour: Int): String = (if (n == 1) "Helped you once lately" else if (n == 2) "Helped you twice lately" else "Helped you $n times lately") + " · your " + part(hour)
+}
+
+/** Discover's daily card when there's something to carry on: what it is, where you are, and today's essay below. */
+@Composable
+fun CarryOnCard(c: CarryOn, essayTitle: String?, onOpen: () -> Unit, onEssay: () -> Unit) {
+    val accent = MaterialTheme.colorScheme.primary
+    SoftCard(Modifier.fillMaxWidth(), onClick = onOpen) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text("${c.kind.uppercase()} · ${c.at} OF ${c.total}", style = MaterialTheme.typography.labelSmall, letterSpacing = 1.2.sp, color = accent, maxLines = 1)
+            Text(c.title, fontFamily = BookSerif, fontSize = 22.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            if (c.subtitle.isNotEmpty()) Text(c.subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            androidx.compose.material3.LinearProgressIndicator(
+                progress = { (c.at.toFloat() / c.total).coerceIn(0f, 1f) },
+                modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
+            )
+            if (essayTitle != null) Text(
+                "Or today's essay: $essayTitle ›", style = MaterialTheme.typography.labelLarge, color = accent,
+                modifier = Modifier.padding(top = 4.dp).clip(RoundedCornerShape(8.dp)).clickable(onClickLabel = "Open today's essay", onClick = onEssay).padding(vertical = 6.dp),
+            )
+        }
+    }
+}

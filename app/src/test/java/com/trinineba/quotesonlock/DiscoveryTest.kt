@@ -100,3 +100,59 @@ class ExploreTest {
         assertEquals(4, long.minutesFrom(4))
     }
 }
+
+/** Simple adapting: Discover's Carry on, and Haven's pick of what has helped. */
+class AdaptTest {
+    private fun c(key: String, at: Int = 3, total: Int = 8) = CarryOn(key, "Course", key, "", at, total, "learncourse:$key")
+
+    @Test fun carryOnNeedsTwoDaysInTwoWeeks() {
+        val today = 100L
+        assertNull(Adapt.choose(listOf(c("a")), mapOf("a" to listOf(99L)), today))
+        assertEquals("a", Adapt.choose(listOf(c("a")), mapOf("a" to listOf(95L, 99L)), today)?.key)
+        // Two days, but both more than two weeks ago.
+        assertNull(Adapt.choose(listOf(c("a")), mapOf("a" to listOf(80L, 84L)), today))
+    }
+
+    @Test fun carryOnGoesAfterTenQuietDays() {
+        assertNull(Adapt.choose(listOf(c("a")), mapOf("a" to listOf(88L, 90L)), 100L))
+        assertEquals("a", Adapt.choose(listOf(c("a")), mapOf("a" to listOf(88L, 91L)), 100L)?.key)
+    }
+
+    @Test fun theMostRecentWinsAndOnlyOneShows() {
+        val days = mapOf("a" to listOf(92L, 96L), "b" to listOf(94L, 99L))
+        assertEquals("b", Adapt.choose(listOf(c("a"), c("b")), days, 100L)?.key)
+    }
+
+    @Test fun somethingFinishedIsNotOffered() {
+        assertNull(Adapt.choose(listOf(c("a", at = 9, total = 8)), mapOf("a" to listOf(95L, 99L)), 100L))
+    }
+
+    private val hour = 60L * 60 * 1000
+    private fun evening(daysAgo: Int, now: Long): Long {
+        val cal = java.util.Calendar.getInstance().apply { timeInMillis = now; add(java.util.Calendar.DAY_OF_YEAR, -daysAgo); set(java.util.Calendar.HOUR_OF_DAY, 21) }
+        return cal.timeInMillis
+    }
+
+    @Test fun aSessionThatHelpedThisPartOfTheDayComesFirst() {
+        val now = java.util.Calendar.getInstance().apply { set(java.util.Calendar.HOUR_OF_DAY, 22) }.timeInMillis
+        val log = listOf(Triple(evening(1, now), "guide:worrytime", 1), Triple(evening(3, now), "guide:worrytime", 1), Triple(evening(2, now), "guide:sleep", 0))
+        assertEquals("worrytime" to 2, Adapt.helpedNow(log, 22, now, 100L, null, false))
+        // Helped in the evening says nothing about the morning.
+        assertNull(Adapt.helpedNow(log, 8, now, 100L, null, false))
+        // "Not helped" never counts.
+        assertNull(Adapt.helpedNow(listOf(Triple(evening(1, now), "guide:sleep", 0)), 22, now, 100L, null, false))
+    }
+
+    @Test fun aPickSkippedForTwoDaysStepsAside() {
+        val now = java.util.Calendar.getInstance().apply { set(java.util.Calendar.HOUR_OF_DAY, 22) }.timeInMillis
+        val log = listOf(Triple(evening(1, now), "guide:worrytime", 1))
+        assertEquals("worrytime" to 1, Adapt.helpedNow(log, 22, now, 100L, "worrytime" to 99L, false))
+        assertNull(Adapt.helpedNow(log, 22, now, 100L, "worrytime" to 98L, false))
+        assertEquals("worrytime" to 1, Adapt.helpedNow(log, 22, now, 100L, "worrytime" to 98L, true))
+    }
+
+    @Test fun theReasonSaysHowOftenAndWhen() {
+        assertEquals("Helped you twice lately · your evenings", Adapt.timesLine(2, 21))
+        assertEquals("Helped you once lately · your mornings", Adapt.timesLine(1, 8))
+    }
+}

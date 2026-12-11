@@ -1310,6 +1310,17 @@ private fun QuotesScreen(
         )
         return
     }
+    browse.lastOrNull()?.takeIf { it.startsWith("learncourse:") }?.let { route ->
+        androidx.compose.runtime.key(route) {
+            LearnScreen(
+                onBack = { browse = browse.dropLast(1) },
+                onOpenAuthor = { browse = browse + BrowsePage.author(it) },
+                onOpenPaths = { browse = browse + "paths" },
+                startTopic = route.removePrefix("learncourse:"),
+            )
+        }
+        return
+    }
     browse.lastOrNull()?.takeIf { it.startsWith("trail:") }?.let { route ->
         val r = route.removePrefix("trail:")
         androidx.compose.runtime.key(r) {
@@ -1860,7 +1871,14 @@ private fun QuotesScreen(
         item(key = "ds-m3") { MoodCard("🌧", "I'm going through something", "Gentle words, a breathing space", Color(0xFF7A4A6A)) { page = Page.TOOLBOX } }
         item(key = "ds-read") {
             val essay = remember { AppMode.ofTheDay(runCatching { Essays.all(context) }.getOrDefault(emptyList()), java.util.Calendar.getInstance().get(java.util.Calendar.DAY_OF_YEAR)) }
-            if (essay != null) Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            // Partway through something come back to on two or more days: the same card offers to carry on.
+            val carry = remember(page, browse) {
+                if (Adapt.on(prefs)) Adapt.choose(Adapt.candidates(context, prefs), Adapt.days(prefs), Discovery.today()) else null
+            }
+            if (carry != null) Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                DiscoverLabel("Carry on")
+                CarryOnCard(carry, essay?.title, onOpen = { browse = listOf(carry.route) }, onEssay = { essay?.let { browse = listOf("essays:" + it.title) } })
+            } else if (essay != null) Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 DiscoverLabel("To read today")
                 SoftCard(Modifier.fillMaxWidth(), onClick = { browse = listOf("essays:" + essay.title) }) {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -2056,6 +2074,21 @@ private fun QuotesScreen(
                 if (simple) "Simple keeps the essentials on each page. The rest is one tap behind More." else "Every page shows all it has. Simple keeps only the essentials.",
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+            if (simple) {
+                var adapt by remember { mutableStateOf(Adapt.on(prefs)) }
+                SoftCard(Modifier.fillMaxWidth().padding(top = 4.dp)) {
+                    Row(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f).padding(end = 12.dp)) {
+                            Text("Let Simple adapt to what I use", style = MaterialTheme.typography.bodyLarge)
+                            Text(
+                                "Discover can offer to carry on where you left off, and Haven's suggestion leans on what has helped. Nothing is added to the pages.",
+                                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                        Switch(checked = adapt, onCheckedChange = { adapt = it; Adapt.setOn(prefs, it) })
+                    }
+                }
+            }
         }
     }
 
@@ -3132,7 +3165,7 @@ private fun QuotesScreen(
         item(key = "ts-now") {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 DiscoverLabel("For right now")
-                ListenNowCard { guideBack = null; tool = it }
+                ListenNowCard(adapt = Adapt.on(prefs)) { guideBack = null; tool = it }
             }
         }
         item(key = "ts-tiles") {

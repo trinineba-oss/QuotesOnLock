@@ -95,6 +95,22 @@ object GuideShelf {
 
     fun helped(context: Context, key: String) = CalmLog.entries(context).any { it.tool == "guide:$key" && it.result > 0 }
 
+    /** The session that has helped at this part of the day lately, and the line that says so; null if none. */
+    fun helpedPick(context: Context, guides: List<Guide>): Pair<Guide, String>? {
+        val prefs = QuotePrefs(context)
+        val hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY)
+        val today = Discovery.today()
+        val offered = Adapt.offered(prefs)
+        val since = offered?.let { java.time.LocalDate.ofEpochDay(it.second).atStartOfDay(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli() }
+        val last = GuidePlays.last(context)
+        val playedSince = offered != null && since != null && last != null && last.key == offered.first && last.time >= since
+        val log = CalmLog.entries(context).map { Triple(it.time, it.tool, it.result) }
+        val (key, n) = Adapt.helpedNow(log, hour, System.currentTimeMillis(), today, offered, playedSince) ?: return null
+        val g = guides.firstOrNull { it.key == key } ?: return null
+        if (playedSince) prefs.raw.edit().putString("adapt_now", "$key|$today").apply() else Adapt.markOffered(prefs, key, today)
+        return g to Adapt.timesLine(n, hour)
+    }
+
     /** One session for this moment: by the hour first, then new ones, then what has helped, then a gentle rotation. */
     fun pickNow(context: Context, guides: List<Guide>, hour: Int = Calendar.getInstance().get(Calendar.HOUR_OF_DAY)): Guide? {
         if (guides.isEmpty()) return null
@@ -170,11 +186,13 @@ private fun PlayDisc(size: Int, filled: Boolean, onClick: () -> Unit, label: Str
 
 /** Solace's "Listen now": one session picked for the moment, played with one tap. */
 @Composable
-fun ListenNowCard(onOpen: (String) -> Unit) {
+fun ListenNowCard(adapt: Boolean = false, onOpen: (String) -> Unit) {
     val context = LocalContext.current
     val guides = remember { runCatching { Guides.all(context) }.getOrDefault(emptyList()) }
-    val g = remember { GuideShelf.pickNow(context, guides) } ?: return
-    val isNew = remember { GuideShelf.isNew(context, g.key) }
+    // In Simple, when adapting: a session that has helped at this part of the day comes first, with the reason.
+    val helped = remember(adapt) { if (adapt) GuideShelf.helpedPick(context, guides) else null }
+    val g = helped?.first ?: remember { GuideShelf.pickNow(context, guides) } ?: return
+    val isNew = remember { helped == null && GuideShelf.isNew(context, g.key) }
     Box(
         Modifier.fillMaxWidth().height(178.dp).clip(RoundedCornerShape(20.dp))
             .clickable(onClickLabel = "Open ${g.title}") { onOpen("guide:" + g.key) },
@@ -189,7 +207,7 @@ fun ListenNowCard(onOpen: (String) -> Unit) {
             Column(Modifier.weight(1f)) {
                 Text(g.title, fontFamily = BookSerif, fontSize = 23.sp, color = Color.White, fontWeight = FontWeight.Medium)
                 Text(g.subtitle, style = MaterialTheme.typography.bodySmall.copy(shadow = null), color = Color.White.copy(alpha = 0.88f), maxLines = 2)
-                Text("${g.minutesLine()} · ${GuideShelf.soundLine(g)}", style = MaterialTheme.typography.labelMedium.copy(shadow = null), color = Color(0xFFFFD79C), modifier = Modifier.padding(top = 4.dp))
+                Text(helped?.second ?: "${g.minutesLine()} · ${GuideShelf.soundLine(g)}", style = MaterialTheme.typography.labelMedium.copy(shadow = null), color = Color(0xFFFFD79C), modifier = Modifier.padding(top = 4.dp))
             }
             Spacer(Modifier.width(10.dp))
             PlayDisc(52, filled = true, onClick = { onOpen("guideplay:" + g.key) }, label = "Play ${g.title}")

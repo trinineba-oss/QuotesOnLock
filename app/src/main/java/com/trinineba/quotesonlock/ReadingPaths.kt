@@ -190,7 +190,7 @@ private fun PathScreen(path: ReadingPath, prefs: QuotePrefs, onBack: () -> Unit,
         prefs.setPathStep(path.title, at)
         prefs.lastPath = path.title
     }
-    LaunchedEffect(path.title) { prefs.lastPath = path.title }
+    LaunchedEffect(path.title) { prefs.lastPath = path.title; Adapt.noteDay(prefs, "path:${path.title}") }
     val step = path.steps[at]
     val quote = remember(path.title, at) { ReadingPaths.resolve(bundled, step) }
     opened?.let { q ->
