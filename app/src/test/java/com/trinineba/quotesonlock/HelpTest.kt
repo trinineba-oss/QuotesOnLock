@@ -24,7 +24,8 @@ class HelpTest {
 
     @Test fun everyRouteGoesSomewhere() {
         val pages = setOf("settings", "schedule", "quotes", "appearance", "about", "favorites", "mine", "today", "discover", "yours", "solace")
-        val routes = book.articles.flatMap { a -> a.parts.filterIsInstance<HelpPart.Go>().map { it.route } } + book.settings.map { it.route }
+        val routes = book.articles.flatMap { a -> a.parts.filterIsInstance<HelpPart.Go>().map { it.route } + a.parts.filterIsInstance<HelpPart.Feature>().map { it.route } } +
+            book.settings.map { it.route }
         assertTrue(routes.size > 30)
         routes.forEach { r ->
             val kind = r.substringBefore(':'); val v = r.substringAfter(':')
@@ -76,5 +77,17 @@ class HelpTest {
             val t = helpTopicFor(p)
             assertTrue(p, if (t.startsWith("topic:")) Help.topics.any { it.key == t.removePrefix("topic:") } else book.article(t) != null)
         }
+    }
+
+    @Test fun whatElseCanItDo() {
+        val a = book.article(Help.FEATURES)!!
+        val rows = a.parts.filterIsInstance<HelpPart.Feature>()
+        assertTrue(rows.size >= 20)
+        assertEquals(5, a.parts.filterIsInstance<HelpPart.Head>().size)
+        // Every row says where it lives, in both modes.
+        rows.forEach { assertTrue(it.name, it.where.isNotBlank() && it.whereSimple.isNotBlank() && it.line.isNotBlank()) }
+        assertTrue(rows.any { it.where != it.whereSimple })
+        listOf("what can it do", "features", "what else").forEach { q -> assertEquals(q, Help.FEATURES, Help.search(book, q).articles.first().key) }
+        assertTrue(book.article("modes")!!.related.contains(Help.FEATURES))
     }
 }

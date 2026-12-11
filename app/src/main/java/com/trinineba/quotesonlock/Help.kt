@@ -3,6 +3,7 @@ package com.trinineba.quotesonlock
 import android.content.Context
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -65,6 +66,9 @@ sealed class HelpPart {
     class Phone(val phone: String, val text: String) : HelpPart()
     class Toggle(val which: String) : HelpPart()
     class Go(val label: String, val route: String) : HelpPart()
+    class Head(val text: String) : HelpPart()
+    /** A row that opens a feature and says where it lives; [whereSimple] when Simple puts it elsewhere. */
+    class Feature(val name: String, val line: String, val route: String, val where: String, val whereSimple: String) : HelpPart()
 }
 
 class HelpArticle(
@@ -84,6 +88,8 @@ class HelpArticle(
             is HelpPart.Phone -> it.phone + " " + it.text
             is HelpPart.Go -> it.label
             is HelpPart.Toggle -> ""
+            is HelpPart.Head -> it.text
+            is HelpPart.Feature -> it.name + " " + it.line
         }
     }
 }
@@ -111,6 +117,9 @@ object Help {
         HelpTopic("settings", "Settings", "& backup"),
     )
 
+    /** The article that lists what the app can do, shown at the top of Help home. */
+    const val FEATURES = "features"
+
     /** The route kinds an article's button or a setting may use (checked by the tests). */
     val routeKinds = setOf("page", "appearance", "tool", "browse", "phone", "url", "help")
 
@@ -137,6 +146,8 @@ object Help {
                 "PH" -> parts += HelpPart.Phone(f[1], f[2])
                 "SW" -> parts += HelpPart.Toggle(f[1])
                 "GO" -> parts += HelpPart.Go(f[1], f[2])
+                "H" -> parts += HelpPart.Head(f[1])
+                "F" -> parts += HelpPart.Feature(f[1], f[2], f[3], f[4], f.getOrNull(5)?.takeIf { it.isNotBlank() } ?: f[4])
                 "R" -> related = f[1].split(',').map { it.trim() }.filter { it.isNotEmpty() }
                 "T" -> { close(); settings += HelpSetting(f[1], f[2], f[3], f.getOrElse(4) { "" }, f.getOrNull(5)?.takeIf { it.isNotBlank() }) }
             }
@@ -250,6 +261,7 @@ fun HelpScreen(
                         }
                         helpResults(r, lockOn, onLock, onRoute, onArticle = { open(it) })
                     } else {
+                        book.article(Help.FEATURES)?.let { f -> item(key = "h-features") { FeaturesEntry(f.title, f.summary) { open(f.key) } } }
                         item(key = "h-common") { HelpLabel("Common questions") }
                         items(book.common.mapNotNull { book.article(it) }, key = { "hq-" + it.key }) { a -> HelpRow(a.title, null) { open(a.key) } }
                         item(key = "h-topics") { HelpLabel("Topics") }
@@ -291,6 +303,8 @@ private fun LazyListScope.helpArticle(
 ) {
     item(key = "ha-title-" + a.key) { Text(a.title, fontFamily = BookSerif, fontSize = 25.sp, lineHeight = 31.sp) }
     item(key = "ha-body-" + a.key) {
+        val context = LocalContext.current
+        val simple = remember { AppMode.simple(QuotePrefs(context)) }
         var phone by rememberSaveable(a.key) { mutableStateOf(a.parts.filterIsInstance<HelpPart.Phone>().firstOrNull()?.phone) }
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             var phonesShown = false
@@ -314,6 +328,8 @@ private fun LazyListScope.helpArticle(
                         phones.firstOrNull { it.phone == phone }?.let { Text(it.text, style = MaterialTheme.typography.bodyLarge) }
                     }
                     is HelpPart.Go -> Unit
+                    is HelpPart.Head -> HelpLabel(p.text)
+                    is HelpPart.Feature -> FeatureRow(p, simple) { if (p.route.startsWith("help:")) open(p.route.removePrefix("help:")) else onRoute(p.route) }
                 }
             }
             if (buttons.isNotEmpty()) FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -402,6 +418,48 @@ private fun HelpKind(text: String) {
 @Composable
 internal fun HelpLabel(text: String) {
     Text(text.uppercase(), style = MaterialTheme.typography.labelMedium, letterSpacing = 1.4.sp, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 6.dp))
+}
+
+/** "What else can it do?" on Help home: an invitation, edged in the accent colour. */
+@Composable
+private fun FeaturesEntry(title: String, summary: String, onClick: () -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp))
+            .border(1.5.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(14.dp))
+            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+            .clickable(onClick = onClick).padding(horizontal = 14.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(Modifier.size(32.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primary.copy(alpha = 0.18f)), contentAlignment = Alignment.Center) {
+            Text("✦", color = MaterialTheme.colorScheme.primary, fontSize = 15.sp)
+        }
+        Column(Modifier.weight(1f).padding(start = 12.dp)) {
+            Text(title, style = MaterialTheme.typography.bodyLarge)
+            Text(summary, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        Text("›", color = MaterialTheme.colorScheme.primary, fontSize = 20.sp, modifier = Modifier.width(18.dp).padding(start = 6.dp))
+    }
+}
+
+/** One feature in "What else can it do?": its name, what it's for, and where it lives in this mode. */
+@Composable
+private fun FeatureRow(f: HelpPart.Feature, simple: Boolean, onClick: () -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh)
+            .clickable(onClickLabel = "Open " + f.name, onClick = onClick).padding(horizontal = 14.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(f.name, style = MaterialTheme.typography.bodyLarge)
+            Text(f.line, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(
+                (if (simple) f.whereSimple else f.where).uppercase(),
+                style = MaterialTheme.typography.labelSmall, letterSpacing = 0.6.sp, color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.padding(top = 3.dp),
+            )
+        }
+        Text("›", color = MaterialTheme.colorScheme.primary, fontSize = 20.sp, modifier = Modifier.width(18.dp).padding(start = 6.dp))
+    }
 }
 
 @Composable

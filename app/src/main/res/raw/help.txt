@@ -8,6 +8,8 @@
 #   PH|phone|text   one phone's way (shown as chips: pick your phone)
 #   SW|lock         the lock-screen switch, right in the article
 #   GO|label|route  a button that opens the place
+#   H|text          a heading inside an article
+#   F|name|line|route|where|where in Simple   a row that opens a feature, saying where it lives (Simple: optional)
 #   R|key,key       related articles
 # T|title|where|route|search words|switch     a setting, found by search (switch: lock, or empty)
 #
@@ -91,6 +93,39 @@ GO|Appearance › Lock screen|appearance:2
 R|look,wallpaper
 
 # ---------- Today ----------
+
+A|features|today|What else can it do?|What you might not have found yet, page by page|what can features more hidden everything tour else extra discover find out explore all things
+P|Simple mode keeps each page quiet, but nothing is taken away. All of this works in Simple too. Tap one to open it.
+H|Today
+F|Open the day · Close the day|Two quiet minutes, morning and evening|tool:ritual:morning|Today and Haven › Rituals|Haven › All tools › Rituals
+F|Hear it read aloud|Any quote, in the voice you choose|help:listen|Today › ⋯ More › Read aloud
+F|Share as a picture|Square, or story-sized for Instagram|help:share|Today › ⋯ More
+H|Discover
+F|Today's lesson|One idea in two minutes, and short courses|browse:learn|Discover › Learn|Discover › More to explore › Learn
+F|Reading paths|Short guided journeys, a few minutes a day|browse:paths|Discover › Read|Discover › More to explore › Read
+F|Library|Whole books and letters, free to read|browse:library|Discover › Read|Discover › More to explore › Read
+F|Essays|Short reads: many voices, one question|browse:essays|Discover › Read|Discover › To read today
+F|Myths & tales|Stories from around the world|browse:myths|Discover › Read|Discover › More to explore › Read
+F|Curiosity trails|Hop from idea to idea|browse:trails|Discover › Learn|Discover › More to explore › Learn
+F|On this day|Who was born, who died, what happened|browse:onthisday|Today, below the quote|Today, some afternoons
+F|Who read whom|Which writers shaped which|browse:connections|Discover › People|Discover › More to explore › People
+H|Yours
+F|Collections|Group the quotes you save|page:favorites|Yours › Saved quotes
+F|My own quotes|Lines you love, or your own words|page:mine|Yours › My own quotes
+F|Notes & journal|Notes on quotes, and a journal|browse:notes|Yours › Notes & journal
+H|Haven
+F|Guided sessions|Calm, sleep and hard moments, read aloud|tool:guided|Haven › Listen now|Haven › All tools
+F|Sleep|Sessions, wind-down and sounds, on one page|tool:sleephub|Haven, and Today in the evening
+F|Put the worry down|Write it down, look at it later|tool:worry|Haven › Quick tools|Haven › All tools › Quick tools
+F|Unstuck|When you can't start|tool:unstuck|Haven › All tools
+F|Words to stand on|Affirmations from real lines|tool:affirm|Haven › All tools
+F|My lifeline|A letter to yourself, for a hard day|tool:lifeline|Haven, near the end|Haven › All tools
+H|Your phone
+F|A playlist on the lock screen|Only the quotes you saved, in turn|help:playlist|Settings › Lock screen & daily quote
+F|Quote widget|Today's quote on your home screen|help:widget|Your home screen
+F|Live wallpaper|Today's quote behind your apps|help:wallpaper|Your phone's wallpaper settings
+F|Paintings that follow the time of day|Dawn, day, dusk and night|help:timeofday|Appearance › Theme
+R|modes,around,quote
 
 A|around|today|Find your way around|Four places along the bottom, three buttons at the top|tabs bottom bar navigation menu buttons top where
 P|Along the bottom: Today (your quote for now), Discover (everything to read and explore), Yours (what you keep) and Haven (calm, sleep and gentle words for a feeling).
@@ -234,7 +269,7 @@ N|Open Settings and scroll to the bottom.
 N|Under "How much the app shows", choose Simple or Everything. Everything lists what will appear before it changes.
 P|Your quotes, favourites and settings stay exactly as they are in both.
 GO|Settings|page:settings
-R|around,look
+R|features,around,look
 
 A|feedback|settings|Send us a note|A typo, an idea, or something that didn't work|feedback contact email bug problem typo idea suggestion report
 P|Found a typo in a quote, have an idea, or something didn't work? Send us a note: it opens a short form in your browser.
