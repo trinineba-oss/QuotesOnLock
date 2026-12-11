@@ -562,7 +562,6 @@ Seven of the living themes are painted the same way (Mystic Mountain is the phot
 - Mystic Mountain: "Hubble Captures Spectacular 'Landscape' in the Carina Nebula" (2010), NASA, ESA, M. Livio and the Hubble 20th Anniversary Team (STScI), released by NASA; shown as the photograph, not painted.
 
 - Candle on the table: a scene painted for the app (a pillar candle on a wooden table against a warm wall), finished with the same light brushwork; its flame is drawn live.
-- The bar at night: a bartender's dream bar, artwork shared by the developer's family and used with permission. The right-hand part of the picture is shown, panning slowly along the bar; the lamplight, the glints on the glass and the dust in the light are drawn live.
 
 The earlier drawn versions of Falling blossoms, Floating lanterns, Butterflies, Space and Candlelight are kept alongside these.
 
@@ -573,6 +572,23 @@ Sixteen themes, and the Butterfly garden (beside the earlier drawn Monarchs & gl
 Seven more are drawn the same way, from sketches made for the app: the literary themes Bookshop after dark, Writer's attic, Wuthering moors, Down the rabbit hole, Baker Street study and The secret garden, and the Wizard's library. They are original scenes that nod to public-domain books (Emily Brontë's *Wuthering Heights*, Lewis Carroll's *Alice's Adventures in Wonderland*, Arthur Conan Doyle's Sherlock Holmes stories and Frances Hodgson Burnett's *The Secret Garden*); nothing in them is taken from a film, an illustrated edition or any other work, and the Wizard's library uses no names, places or marks from any book series. They use no outside pictures, so there is nothing to license.
 
 Evey is drawn the same way: the developer's own dog, drawn from family photos shared by the developer. The photos themselves are not in the app.
+
+Four motion wallpapers were designed as phone mockups for the app and are drawn the same way, with their painted backgrounds made by a small program from those drawings and shipped as pictures:
+
+- Melting hours: an original surreal desert with soft, melting clocks, painted in brush strokes. It is made in the spirit of the surrealists and copies no painting: the scene, its clocks, tree, slab, floating stone and long-legged elephant were all drawn for the app.
+- Night drive: an original scene from the driver's seat on an empty road under the Milky Way.
+- Terminal glow: a green phosphor terminal with a globe of dots. It shows the browwwsers mark (an eye with a power symbol), redrawn in code from the logo shared by its owner, Allan, a supporting tester of the app, with permission.
+- The Green Bartender: a cocktail bar drawn for the app, with the Green Bartender logo, shared by the developer's family and used with permission, redrawn as a neon sign. The lettering is set in Cinzel by Natasha Raissa Jacobs (SIL Open Font License 1.1), drawn into the sign's picture; the font itself is not in the app.
+
+Five yoga wallpapers were designed as phone mockups for a tester who practises yoga, and are drawn in code the same way:
+
+- Chakra rise: an original figure in meditation by still water, with the seven chakra lights climbing the spine on each breath.
+- Lotus pond at dawn: an original pond at sunrise where a lotus opens and closes, with koi, dew and a dragonfly.
+- Om in breath: a gold Om paced to 4-7-8 breathing, with a mala of 108 beads. The Om is set in Tiro Devanagari Sanskrit by John Hudson and Fiona Ross of Tiro Typeworks (SIL Open Font License 1.1) and ships as two pictures, the polished glyph (`om_gold.webp`) and its glow (`om_glow.webp`); the font itself is not in the app.
+- Himalayan ashram: an original snow peak at sunrise seen from an ashram roof, with prayer flags, prayer wheels and butter lamps.
+- Sri Yantra: the traditional figure, drawn line by line in gold from its centre. The yantra is a sacred geometric form in the public domain; its proportions here were drawn for the app.
+
+Their card frames (`chakra_frame.webp`, `lotus_frame.webp`, `om_frame.webp`, `ashram_frame.webp`, `yantra_frame.webp`) are crops of the same drawings.
 
 Calm water, Rainy day and Rainy night are made in code too. Calm water is a GPU drawing of a sunrise sky on rippling water; its still pictures (`water.webp`, `water_frame.webp`) are frames of the same drawing. Rainy day and Rainy night draw rain on a window over a view outside, and that view is a picture made for the app, not a photograph: grey hills and houses reflected in still water by day (`rain_scene.webp`, with its fogged copy `rain_fog.webp`) and coloured city lights out of focus at night (`rain_night_scene.webp`, `rain_night_fog.webp`). Their still pictures (`rain_still.webp`, `rain_night_still.webp` and the frames) are rendered from the same maths. They use no outside pictures, so there is nothing to license.
 

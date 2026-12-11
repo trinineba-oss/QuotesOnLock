@@ -227,6 +227,14 @@ object QuoteWidgets {
         AppTheme.SECRET_GARDEN -> R.drawable.secretgarden_frame
         AppTheme.WIZARD -> R.drawable.wizard_frame
         AppTheme.EVEY -> R.drawable.evey_frame
+        AppTheme.MELTING -> R.drawable.melting_frame
+        AppTheme.NIGHT_DRIVE -> R.drawable.night_drive_frame
+        AppTheme.TERMINAL -> R.drawable.terminal_frame
+        AppTheme.CHAKRA -> R.drawable.chakra_frame
+        AppTheme.LOTUS -> R.drawable.lotus_frame
+        AppTheme.OM -> R.drawable.om_frame
+        AppTheme.ASHRAM -> R.drawable.ashram_frame
+        AppTheme.YANTRA -> R.drawable.yantra_frame
         AppTheme.SNOW -> R.drawable.snow_frame
         AppTheme.CANDLE -> R.drawable.candle_frame
         AppTheme.FIREFLIES -> R.drawable.fireflies_frame
