@@ -26,7 +26,7 @@ object UiSounds {
         TAB(intArrayOf(R.raw.ui_tab), 0.35f),
         ON(intArrayOf(R.raw.ui_on), 0.35f),
         OFF(intArrayOf(R.raw.ui_off), 0.3f),
-        THEME(intArrayOf(R.raw.ui_theme), 0.5f),
+        THEME(intArrayOf(R.raw.ui_theme), 0.6f),
         COPY(intArrayOf(R.raw.ui_pop), 0.4f),
         FINISH(intArrayOf(R.raw.ui_finish), 0.6f),
     }
