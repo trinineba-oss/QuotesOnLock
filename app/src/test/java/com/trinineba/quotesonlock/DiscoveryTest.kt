@@ -58,3 +58,45 @@ class DiscoveryTest {
 
     private fun Usage.copyDay(d: Long) = Usage(d, hour, firstDay, saved, playlistOn, mornings, evenings, morningDone, eveningDone, lessonsSeen, birthday, simple)
 }
+
+/** Things to try in search, and how long a reading path takes. */
+class ExploreTest {
+    @Test fun eveningsOfferSleepFirst() {
+        assertEquals(setOf("Sleep", "Close the day"), Explore.pick(emptySet(), 22, simple = true).take(2).map { it.title }.toSet())
+        assertEquals("Sleep", Explore.pick(emptySet(), 22, simple = false).first().title)
+        assertEquals("Open the day", Explore.pick(emptySet(), 7, simple = true).first().title)
+    }
+
+    @Test fun somethingOpenedFromAnywhereDropsOff() {
+        val opened = setOf("tool:sleephub", "tool:ritual:evening", "tool:affirm:today")
+        val evening = Explore.pick(opened, 22, simple = false, n = 20).map { it.route }
+        org.junit.Assert.assertFalse("tool:sleephub" in evening)
+        org.junit.Assert.assertFalse("tool:affirm" in evening)
+        // Morning-only things never show in the evening.
+        org.junit.Assert.assertFalse("tool:ritual:morning" in evening)
+    }
+
+    @Test fun simplePutsWhatItsPagesDontShowFirst() {
+        val afternoon = Explore.pick(emptySet(), 14, simple = true, n = 20)
+        org.junit.Assert.assertTrue(afternoon.takeWhile { !it.inSimple }.size >= 8)
+        org.junit.Assert.assertTrue(afternoon.takeLast(2).all { it.inSimple })
+    }
+
+    @Test fun whenEverythingIsOpenedTheSectionGoes() {
+        assertEquals(emptyList<TryThing>(), Explore.pick(Explore.all.map { it.route }.toSet(), 14, simple = true))
+    }
+
+    @Test fun wordsChangeWithTheDayAndSeason() {
+        org.junit.Assert.assertTrue("can't sleep" in Explore.words(23, 5))
+        org.junit.Assert.assertTrue("winter" in Explore.words(9, 11))
+        org.junit.Assert.assertTrue("summer" in Explore.words(9, 6))
+    }
+
+    @Test fun aPathSaysHowLongItTakes() {
+        val p = ReadingPath("t", "s", 0, listOf(PathStep(true, "a", "b", "one two three"), PathStep(false, "c", "d", "four five")))
+        assertEquals(1, p.minutes)
+        val long = ReadingPath("t", "s", 0, List(8) { PathStep(true, "a", "b", "word ".repeat(50)) })
+        assertEquals(8, long.minutes)
+        assertEquals(4, long.minutesFrom(4))
+    }
+}

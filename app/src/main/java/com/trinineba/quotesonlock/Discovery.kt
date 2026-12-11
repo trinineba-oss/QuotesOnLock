@@ -237,3 +237,74 @@ fun DayLine(prefs: QuotePrefs, onAffirm: () -> Unit, onOnThisDay: () -> Unit) {
         ) { Text("✕", color = MaterialTheme.colorScheme.onSurfaceVariant) }
     }
 }
+
+/** A feature offered under "Things to try" in search. [route] is a Help route ("tool:x" or "browse:x"). */
+class TryThing(val title: String, val subtitle: String, val route: String, val part: String = "", val inSimple: Boolean = false)
+
+/** "Things to try": features not opened yet, picked for the time of day, and search words that change with it. */
+object Explore {
+    private const val OPENED = "opened_routes"
+
+    val all = listOf(
+        TryThing("Sleep", "Sessions, wind-down and sounds, on one page", "tool:sleephub", "evening", inSimple = true),
+        TryThing("Close the day", "Two quiet minutes before sleep", "tool:ritual:evening", "evening"),
+        TryThing("Open the day", "A line, breaths, an affirmation, an intention", "tool:ritual:morning", "morning"),
+        TryThing("Words to stand on", "Affirmations from real lines", "tool:affirm", "morning"),
+        TryThing("Who read whom", "Who influenced whom, writer to writer", "browse:connections"),
+        TryThing("Reading paths", "Short guided journeys, a few minutes a day", "browse:paths"),
+        TryThing("Today's lesson", "One idea in two minutes", "browse:learn", inSimple = true),
+        TryThing("Curiosity trails", "Hop from idea to idea", "browse:trails"),
+        TryThing("Myths & tales", "Stories from around the world", "browse:myths"),
+        TryThing("The Library", "Whole books and letters, free to read", "browse:library"),
+        TryThing("Essays", "Short reads: many voices, one question", "browse:essays", inSimple = true),
+        TryThing("On this day", "Who was born, who died, what happened", "browse:onthisday"),
+        TryThing("Unstuck", "When you can't start", "tool:unstuck"),
+        TryThing("Worry time", "Put a worry down until later", "tool:worrytime"),
+        TryThing("My lifeline", "A letter to yourself, kept thoughts, what helps", "tool:lifeline"),
+        TryThing("Guided sessions", "Calm, sleep and hard moments, read aloud", "tool:guided"),
+    )
+
+    fun part(hour: Int): String = when (hour) {
+        in 5..11 -> "morning"
+        in 12..17 -> "afternoon"
+        else -> "evening"
+    }
+
+    fun opened(prefs: QuotePrefs): Set<String> = prefs.raw.getString(OPENED, null).orEmpty().split('\n').filter { it.isNotEmpty() }.toSet()
+
+    /** Notes that a tool or page was opened, from anywhere: "tool:affirm:today" counts as "tool:affirm". */
+    fun noteOpened(prefs: QuotePrefs, route: String) {
+        val have = opened(prefs)
+        if (route.isEmpty() || route in have) return
+        prefs.raw.edit().putString(OPENED, (have + route).joinToString("\n")).apply()
+    }
+
+    fun isOpened(route: String, opened: Set<String>): Boolean = opened.any { it == route || it.startsWith("$route:") }
+
+    /**
+     * Up to [n] things not opened yet: this part of the day's first, then (in Simple) the ones Simple's pages don't
+     * show, then the rest in list order.
+     */
+    fun pick(opened: Set<String>, hour: Int, simple: Boolean, n: Int = 4): List<TryThing> {
+        val now = part(hour)
+        return all.filter { !isOpened(it.route, opened) && (it.part.isEmpty() || it.part == now) }
+            .sortedWith(compareBy({ if (it.part == now) 0 else 1 }, { if (simple && !it.inSimple) 0 else 1 }))
+            .take(n)
+    }
+
+    /** Words to search for, changing with the part of the day, with one for the season. */
+    fun words(hour: Int, month: Int): List<String> {
+        val byPart = when (part(hour)) {
+            "morning" -> listOf("courage", "a new day", "hope", "Seneca", "how a plane flies")
+            "afternoon" -> listOf("friendship", "the sea", "curiosity", "Carnival", "how we see colour")
+            else -> listOf("can't sleep", "stars", "the moon", "grief", "rest")
+        }
+        val season = when (month) {
+            11, 0, 1 -> "winter"
+            2, 3, 4 -> "spring"
+            5, 6, 7 -> "summer"
+            else -> "autumn"
+        }
+        return byPart + season
+    }
+}

@@ -48,7 +48,15 @@ import androidx.compose.ui.unit.sp
 
 /** One step of a reading path: a quote (by its exact text) or an idea or myth (by its title). */
 class PathStep(val isIdea: Boolean, val ref: String, val label: String, val note: String)
-class ReadingPath(val title: String, val subtitle: String, val tint: Long, val steps: List<PathStep>)
+class ReadingPath(val title: String, val subtitle: String, val tint: Long, val steps: List<PathStep>) {
+    /** About how long the path takes to read: each step's note, plus a quote or an idea's longer text, at 200 words a minute. */
+    val minutes: Int get() = minutesFrom(0)
+
+    fun minutesFrom(step: Int): Int {
+        val words = steps.drop(step).sumOf { it.note.split(' ').count { w -> w.isNotBlank() } + if (it.isIdea) 150 else 40 }
+        return ((words + 199) / 200).coerceAtLeast(1)
+    }
+}
 
 /** Short guided sequences through the collection (res/raw/paths.txt). */
 object ReadingPaths {
@@ -160,8 +168,8 @@ private fun PathCard(path: ReadingPath, step: Int, finished: Boolean, onClick: (
         Text(
             when {
                 finished -> "${path.steps.size} steps · ✓ finished"
-                started -> "Step ${step + 1} of ${path.steps.size}"
-                else -> "${path.steps.size} steps"
+                started -> "Step ${step + 1} of ${path.steps.size} · about ${path.minutesFrom(step)} min left"
+                else -> "${path.steps.size} steps · about ${path.minutes} min"
             },
             color = Color.White.copy(alpha = 0.85f),
             style = MaterialTheme.typography.labelMedium,

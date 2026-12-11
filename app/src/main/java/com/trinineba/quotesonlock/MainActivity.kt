@@ -437,6 +437,7 @@ private fun QuotesScreen(
     var lastTool by remember { mutableStateOf<String?>(null) }
     var toolSince by remember { mutableStateOf(0L) }
     LaunchedEffect(tool) {
+        tool?.let { Explore.noteOpened(prefs, "tool:$it") }
         val now = System.currentTimeMillis()
         val t = tool
         if (t != null) {
@@ -497,6 +498,7 @@ private fun QuotesScreen(
     }
     // Open pages of the quote browser, innermost last; empty means the main screen.
     var browse by rememberSaveable(stateSaver = androidx.compose.runtime.saveable.listSaver<List<String>, String>(save = { it }, restore = { it })) { mutableStateOf(emptyList<String>()) }
+    LaunchedEffect(browse) { browse.lastOrNull()?.let { Explore.noteOpened(prefs, "browse:$it") } }
     // The question under the home quote; its switch is in Notes & journal, so read it again on coming back.
     val reflectOn = remember(page, browse) { prefs.reflectPrompt }
     val libraryRequest by LibraryLinks.open.collectAsState()
