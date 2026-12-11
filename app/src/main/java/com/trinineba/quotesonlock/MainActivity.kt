@@ -11,6 +11,8 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.wrapContentWidth
@@ -546,6 +548,8 @@ private fun QuotesScreen(
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { QuoteWidgets.refresh(context) }
 
     var welcome by rememberSaveable { mutableStateOf(!prefs.welcomeDone) }
+    // The end of setup: the chosen look with the first quote on it, and one warm line (the peak-end rule).
+    var finale by rememberSaveable { mutableStateOf(false) }
     // Simple or Everything: how much each page shows. Settled once, before the welcome (see AppMode).
     var simple by remember { AppMode.settle(prefs); mutableStateOf(AppMode.simple(prefs)) }
     // In Simple, "More" on a page shows that page in full until you leave it.
@@ -968,15 +972,10 @@ private fun QuotesScreen(
                     }
                 }
                 item(key = "w-look") {
-                    // Eight looks with their names, not a wall of thumbnails; the rest wait in Appearance.
-                    val picks = remember(theme) {
-                        val keys = listOf("paint_tetons", "paint_lakedusk", "starry", "rain", "paint_sunflowers", "living_candle", "paint_bigsur", "zen")
-                        val list = keys.map { AppTheme.fromKey(it) }.filter { it.key in keys }.toMutableList()
-                        if (theme !in list && list.isNotEmpty()) list[list.lastIndex] = theme
-                        list
-                    }
-                    WelcomeStep(R.drawable.ic_palette, "Pick a look", "For the app, the lock-screen card and the widgets.") {
-                        picks.chunked(4).forEach { row ->
+                    // Three looks, so the first choice is easy (Hick's law); the rest wait in Appearance.
+                    val picks = remember { listOf(AppTheme.INK_WASH, AppTheme.BOOKSHOP, AppTheme.EVEY) }
+                    WelcomeStep(R.drawable.ic_palette, "Pick a look to start", "Three to begin with, for the app, the lock-screen card and the widgets.") {
+                        picks.chunked(3).forEach { row ->
                             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                 row.forEach { option ->
                                     Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -994,10 +993,10 @@ private fun QuotesScreen(
                                         )
                                     }
                                 }
-                                repeat(4 - row.size) { Spacer(Modifier.weight(1f)) }
+                                repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
                             }
                         }
-                        Text("%d more in Appearance, any time.".format(AppTheme.entries.size - picks.size), style = MaterialTheme.typography.bodySmall)
+                        Text("There are %d when you want more, in Appearance.".format(AppTheme.entries.size), style = MaterialTheme.typography.bodySmall)
                     }
                 }
                 // The GitHub note about "Install unknown apps" now waits for the first update, in About.
@@ -1023,6 +1022,7 @@ private fun QuotesScreen(
                             welcome = false
                             if (current == null) nextQuote()
                             page = Page.HOME
+                            finale = true
                         },
                         modifier = Modifier.fillMaxWidth().height(52.dp),
                     ) { Text("Start reading") }
@@ -1036,6 +1036,36 @@ private fun QuotesScreen(
                         },
                         modifier = Modifier.fillMaxWidth(),
                     ) { Text("Show me around first") }
+                }
+            }
+        }
+        return
+    }
+
+    if (finale) {
+        androidx.activity.compose.BackHandler { finale = false }
+        Box(Modifier.fillMaxSize().then(Modifier.windowInsetsPadding(androidx.compose.foundation.layout.WindowInsets.systemBars)).padding(22.dp)) {
+            Column(Modifier.align(Alignment.Center).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                current?.let { q ->
+                    SoftCard(Modifier.fillMaxWidth()) {
+                        Column(Modifier.padding(20.dp)) {
+                            Text("“${q.text}”", fontFamily = fontFamilyOf(quoteFont), fontSize = (quoteSize.sizeSp + 1).sp)
+                            q.author?.let {
+                                Text(it, fontFamily = fontFamilyOf(quoteFont), fontSize = (quoteSize.sizeSp * 0.85f).sp, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 8.dp))
+                            }
+                        }
+                    }
+                }
+                SoftCard(Modifier.fillMaxWidth()) {
+                    Column(Modifier.padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text("This is yours now.", fontFamily = BookSerif, fontSize = 24.sp, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+                        Text(
+                            (if (enabled) "It's on your lock screen too. " else "") + "A new line arrives every morning. Tap it any time to see where it comes from.",
+                            style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                        )
+                        Button(onClick = { finale = false }, modifier = Modifier.fillMaxWidth().height(52.dp).padding(top = 4.dp)) { Text("Done") }
+                    }
                 }
             }
         }
@@ -1434,6 +1464,25 @@ private fun QuotesScreen(
         }
     }
 
+    /** Once, the first time Haven opens: what lives here, since the name alone doesn't say. */
+    fun LazyListScope.havenHint() {
+        if (!prefs.raw.getBoolean("haven_hint_seen", false)) item(key = "haven-hint") {
+            var shown by remember { mutableStateOf(true) }
+            LaunchedEffect(Unit) { prefs.raw.edit().putBoolean("haven_hint_seen", true).apply() }
+            if (shown) Row(
+                Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f))
+                    .padding(start = 16.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text("Sounds, rituals and sleep live here.", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+                Box(
+                    Modifier.size(48.dp).clickable(onClickLabel = "Close the hint") { shown = false },
+                    contentAlignment = Alignment.Center,
+                ) { Text("✕", color = MaterialTheme.colorScheme.onSurfaceVariant) }
+            }
+        }
+    }
+
     /** The title of a tab, with the settings gear. */
     @OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
     fun LazyListScope.tabHeader(title: String) {
@@ -1446,7 +1495,10 @@ private fun QuotesScreen(
                         .size(44.dp)
                         .clip(CircleShape)
                         .background(MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.7f))
-                        .clickable(onClickLabel = "Search everything") { browse = listOf("find") },
+                        .combinedClickable(
+                            onClickLabel = "Search everything",
+                            onLongClick = { android.widget.Toast.makeText(context, "Search everything", android.widget.Toast.LENGTH_SHORT).show() },
+                        ) { browse = listOf("find") },
                     contentAlignment = Alignment.Center,
                 ) { Icon(painterResource(R.drawable.ic_search), contentDescription = "Search", tint = MaterialTheme.colorScheme.primary) }
                 if (page != Page.DISCOVER) Spacer(Modifier.width(8.dp))
@@ -1459,20 +1511,23 @@ private fun QuotesScreen(
                         .clip(CircleShape)
                         .background(MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.7f))
                         .combinedClickable(
-                            onClickLabel = if (solace) "Solace's scene" else "Appearance",
-                            onLongClick = { android.widget.Toast.makeText(context, if (solace) "Change Solace's scene" else "Change the look", android.widget.Toast.LENGTH_SHORT).show() },
+                            onClickLabel = if (solace) "Haven's scene" else "Appearance",
+                            onLongClick = { android.widget.Toast.makeText(context, if (solace) "Change Haven's scene" else "Change the look", android.widget.Toast.LENGTH_SHORT).show() },
                         ) {
                             if (solace) solaceScene = true else { lastTab = page; appearanceFromTab = true; page = Page.THEMES }
                         },
                     contentAlignment = Alignment.Center,
-                ) { Icon(painterResource(R.drawable.ic_palette), contentDescription = if (solace) "Solace's scene" else "Appearance", tint = MaterialTheme.colorScheme.primary) }
+                ) { Icon(painterResource(R.drawable.ic_palette), contentDescription = if (solace) "Haven's scene" else "Appearance", tint = MaterialTheme.colorScheme.primary) }
                 if (!simple) Spacer(Modifier.width(8.dp))
                 Box(
                     modifier = Modifier
                         .size(44.dp)
                         .clip(CircleShape)
                         .background(MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.7f))
-                        .clickable(onClickLabel = "Settings") { lastTab = page; appearanceFromTab = false; page = Page.SETTINGS },
+                        .combinedClickable(
+                            onClickLabel = "Settings",
+                            onLongClick = { android.widget.Toast.makeText(context, "Settings", android.widget.Toast.LENGTH_SHORT).show() },
+                        ) { lastTab = page; appearanceFromTab = false; page = Page.SETTINGS },
                     contentAlignment = Alignment.Center,
                 ) { Icon(painterResource(R.drawable.ic_settings), contentDescription = "Settings", tint = MaterialTheme.colorScheme.primary) }
             }
@@ -2036,7 +2091,7 @@ private fun QuotesScreen(
             }
         }
         item(key = "ss-look") {
-            ToolRow(R.drawable.ic_palette, "Picture", theme.label) { prefs.raw.edit().putInt("ap_tab", 0).apply(); appearanceFromTab = false; page = Page.THEMES }
+            ToolRow(R.drawable.ic_palette, "Picture & reading voice", theme.label + " · how the reading voice sounds") { prefs.raw.edit().putInt("ap_tab", 0).apply(); appearanceFromTab = false; page = Page.THEMES }
         }
         item(key = "ss-wallpaper") {
             ToolRow(R.drawable.ic_wallpaper, "Use as my wallpaper", "Today's quote behind your apps") { openWallpaperPicker(context) }
@@ -2076,7 +2131,7 @@ private fun QuotesScreen(
                 (if (Category.MODERN.all { it in categories }) " · modern authors too" else " · modern authors off") + " · ideas and myths mixed in") { page = Page.QUOTES }
         }
         item(key = "s-look") {
-            ToolRow(R.drawable.ic_palette, "Appearance", theme.label + " · " + quoteFont.label + " · wallpaper, widgets, read aloud") { page = Page.THEMES }
+            ToolRow(R.drawable.ic_palette, "Appearance & reading voice", theme.label + " · " + quoteFont.label + " · wallpaper, widgets, how the reading voice sounds") { page = Page.THEMES }
         }
         item(key = "s-guide") {
             ToolRow(R.drawable.ic_help, "Help", "Search help, common questions, the lock screen step by step") { tool = "help" }
@@ -2348,7 +2403,10 @@ private fun QuotesScreen(
         item(key = "ap-theme") {
             SettingsCard("Theme") {
                 val recentThemes = remember(theme) { ThemeGroups.recent(prefs) }
-                ThemePicker(selected = theme, appTheme = theme, recent = recentThemes, allowSame = false, rows = true) { picked ->
+                ThemePicker(
+                    selected = theme, appTheme = theme, recent = recentThemes, allowSame = false, rows = true, guided = true,
+                    onTryOn = { t -> LockTryOn.start(context, t); lockTheme = prefs.lockTheme },
+                ) { picked ->
                     val option = picked ?: return@ThemePicker
                     // Choosing a painting by hand stops the time-of-day changes.
                     if (TimeOfDay.on.value) TimeOfDay.set(prefs, false)
@@ -2602,13 +2660,13 @@ private fun QuotesScreen(
                 var solaceOpen by rememberSaveable { mutableStateOf(false) }
                 Row(
                     Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh)
-                        .clickable(onClickLabel = if (solaceOpen) "Close" else "Choose Solace's scene") { solaceOpen = !solaceOpen }
+                        .clickable(onClickLabel = if (solaceOpen) "Close" else "Choose Haven's scene") { solaceOpen = !solaceOpen }
                         .padding(horizontal = 14.dp, vertical = 10.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Column(Modifier.weight(1f)) {
-                        Text("Solace", style = MaterialTheme.typography.titleSmall)
-                        Text("A slow, calm scene behind the Solace tab", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text("Haven", style = MaterialTheme.typography.titleSmall)
+                        Text("A slow, calm scene behind the Haven tab", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     Text(if (solaceOpen) "⌃" else "›", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
                 }
@@ -3065,7 +3123,8 @@ private fun QuotesScreen(
 
     /** Simple Solace: Too much right now?, the feelings, one suggestion, Breathe and Sounds, then All tools. */
     fun LazyListScope.simpleToolboxPage() {
-        tabHeader("Solace")
+        tabHeader("Haven")
+        havenHint()
         // The most important thing on this page, so it's the big first card in both modes.
         item(key = "ts-sos") { SosButton { tool = "sos" } }
         item(key = "ts-checkin") { CheckInCard(onOpen = { tool = it }, onWords = { browse = listOf(BrowsePage.feeling(it)) }) }
@@ -3093,7 +3152,8 @@ private fun QuotesScreen(
 
     fun LazyListScope.toolboxPage() {
         if (simple && !solaceMore) return simpleToolboxPage()
-        tabHeader("Solace")
+        tabHeader("Haven")
+        havenHint()
         item(key = "tb-ask") {
             Text("What would help right now?", style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
@@ -3355,7 +3415,7 @@ private fun QuotesScreen(
                         TabItem(R.drawable.ic_today, "Today"),
                         TabItem(R.drawable.ic_explore, "Discover"),
                         TabItem(R.drawable.ic_favorite_border, "Yours"),
-                        TabItem(R.drawable.ic_spa, "Solace"),
+                        TabItem(R.drawable.ic_spa, "Haven"),
                     ),
                     selected = listOf(Page.HOME, Page.DISCOVER, Page.YOURS, Page.TOOLBOX).indexOf(page),
                 ) { i -> listOf(Page.HOME, Page.DISCOVER, Page.YOURS, Page.TOOLBOX)[i].let { page = it; lastTab = it } }
@@ -3392,7 +3452,7 @@ private enum class Page(val title: String) {
     HOME("Today"),
     DISCOVER("Discover"),
     YOURS("Yours"),
-    TOOLBOX("Solace"),
+    TOOLBOX("Haven"),
     SETTINGS("Settings"),
     QUOTES("Quotes & authors"),
     THEMES("Appearance"),

@@ -13,6 +13,9 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
@@ -70,6 +73,20 @@ object ThemeGroups {
     /** The last few app themes chosen, newest first, kept in prefs. */
     fun recent(prefs: QuotePrefs): List<AppTheme> =
         (prefs.raw.getString("recent_themes", "") ?: "").split(',').mapNotNull { k -> AppTheme.entries.firstOrNull { it.key == k } }
+
+    /** A name for the picks row and three themes that suit the hour, leaving out [skip] (the current and recent ones). */
+    fun forNow(hour: Int, skip: Collection<AppTheme>): Pair<String, List<AppTheme>> {
+        val (name, list) = when (hour) {
+            in 5..10 -> "This morning" to listOf(AppTheme.BLOSSOM, AppTheme.MOUNTAINS, AppTheme.SECRET_GARDEN, AppTheme.INK_WASH, AppTheme.P_SUNFLOWERS)
+            in 11..16 -> "This afternoon" to listOf(AppTheme.WATER, AppTheme.BUTTERFLY, AppTheme.CYANOTYPE, AppTheme.ONE_LINE, AppTheme.P_BIGSUR)
+            in 17..20 -> "This evening" to listOf(AppTheme.BOOKSHOP, AppTheme.CANDLE, AppTheme.LANTERNS, AppTheme.ATTIC, AppTheme.SUNSET)
+            else -> "Tonight" to listOf(AppTheme.EVEY, AppTheme.ZEN, AppTheme.NOOK, AppTheme.RAIN_NIGHT, AppTheme.STARRY)
+        }
+        return name to list.filter { it !in skip }.take(3)
+    }
+
+    /** The group a theme sits in, for the preview. */
+    fun groupOf(t: AppTheme): String? = groups.firstOrNull { t in it.second }?.first
 
     fun remember(prefs: QuotePrefs, t: AppTheme) {
         val list = (listOf(t) + recent(prefs).filter { it != t }).take(3)
@@ -145,6 +162,85 @@ private fun GroupLabel(name: String, count: Int, rows: Boolean) {
     }
 }
 
+/** A folded group: three small pictures, its name and count, and a chevron. The whole row is the touch target. */
+@Composable
+private fun GroupRow(name: String, themes: List<AppTheme>, open: Boolean, onToggle: () -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().heightIn(min = 56.dp).clip(RoundedCornerShape(12.dp))
+            .clickable(onClickLabel = if (open) "Fold $name" else "Open $name", onClick = onToggle)
+            .padding(horizontal = 4.dp, vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(Modifier.width(64.dp).height(44.dp)) {
+            themes.take(3).forEachIndexed { i, t ->
+                val pic = themePicture(t)
+                Box(
+                    Modifier.padding(start = (i * 14).dp).width(30.dp).height(44.dp).clip(RoundedCornerShape(7.dp))
+                        .border(1.5.dp, MaterialTheme.colorScheme.surface, RoundedCornerShape(7.dp))
+                        .background(Brush.verticalGradient(listOf(Color(0xFFE8E4F4), Color(0xFFCFD6EE)))),
+                ) { if (pic != null) Image(painterResource(pic), contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize()) }
+            }
+        }
+        Column(Modifier.weight(1f).padding(start = 10.dp)) {
+            Text(name, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+            Text(if (themes.size == 1) "1 theme" else "${themes.size} themes", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        Text(if (open) "⌃" else "›", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(end = 8.dp))
+    }
+}
+
+/**
+ * A theme seen whole before it is chosen: its picture full screen with a sample quote, its name and group, one bright
+ * button to try it on the lock screen for a few minutes ([onTryOn], when given) and a quiet one to use it now.
+ */
+@Composable
+private fun ThemePreview(t: AppTheme, onTryOn: (() -> Unit)?, onUse: () -> Unit, onClose: () -> Unit) {
+    androidx.compose.ui.window.Dialog(onDismissRequest = onClose, properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)) {
+        Box(Modifier.fillMaxSize().background(Color(0xFF0C0E1C))) {
+            val pic = themePicture(t)
+            Box(
+                Modifier.align(Alignment.TopCenter).padding(top = 48.dp).fillMaxWidth(0.62f).fillMaxHeight(0.6f)
+                    .clip(RoundedCornerShape(22.dp))
+                    .background(Brush.verticalGradient(listOf(Color(0xFFE8E4F4), Color(0xFFCFD6EE)))),
+            ) {
+                if (pic != null) Image(painterResource(pic), contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+                Column(
+                    Modifier.align(Alignment.Center).padding(14.dp).clip(RoundedCornerShape(14.dp))
+                        .background(Color(0xB0140E1A)).padding(12.dp),
+                ) {
+                    Text("“Adopt the pace of nature: her secret is patience.”", fontFamily = BookSerif, fontSize = 14.sp, lineHeight = 19.sp, color = Color.White)
+                    Text("Ralph Waldo Emerson", fontSize = 11.sp, color = Color(0xFFE8D8B0), modifier = Modifier.padding(top = 6.dp))
+                }
+            }
+            Box(
+                Modifier.align(Alignment.TopEnd).padding(14.dp).size(44.dp).clip(androidx.compose.foundation.shape.CircleShape)
+                    .background(Color(0x66000000)).clickable(onClickLabel = "Close", onClick = onClose),
+                contentAlignment = Alignment.Center,
+            ) { Text("✕", color = Color.White, fontSize = 16.sp) }
+            Column(
+                Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(horizontal = 22.dp, vertical = 26.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                Text(t.label, fontFamily = BookSerif, fontSize = 24.sp, color = Color.White)
+                Text(
+                    listOfNotNull(ThemeGroups.groupOf(t), if (ThemeGroups.moving(t)) "moves gently" else "still", if (ThemeGroups.light(t)) "light" else null).joinToString(" · "),
+                    style = MaterialTheme.typography.bodySmall, color = Color(0xFFD8D0E0),
+                )
+                if (onTryOn != null) {
+                    androidx.compose.material3.Button(onClick = onTryOn, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+                        Text("Try it on my lock screen · ${LockTryOn.MINUTES} min")
+                    }
+                    androidx.compose.material3.OutlinedButton(onClick = onUse, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+                        Text("Use it now", color = Color.White)
+                    }
+                } else {
+                    androidx.compose.material3.Button(onClick = onUse, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) { Text("Use it now") }
+                }
+            }
+        }
+    }
+}
+
 /**
  * The theme picker: filters (all, light, dark, moving, still), the themes grouped by mood with a sample quote on each,
  * recently used ones first, and an undo after each change. With [allowSame] (lock screen, widget) the first choice is
@@ -158,8 +254,16 @@ fun ThemePicker(
     allowSame: Boolean,
     /** Each group as one row swiped sideways (Appearance), instead of a grid. */
     rows: Boolean = false,
+    /**
+     * The app's own picker: a few picks for the hour first, the groups folded until opened, and each theme seen whole
+     * before it is chosen, with [onTryOn] to put it on the lock screen for a few minutes.
+     */
+    guided: Boolean = false,
+    onTryOn: ((AppTheme) -> Unit)? = null,
     onPick: (AppTheme?) -> Unit,
 ) {
+    var previewing by remember { mutableStateOf<AppTheme?>(null) }
+    var openGroups by rememberSaveable { mutableStateOf("") }
     var filter by rememberSaveable { mutableStateOf("all") }
     var undo by remember { mutableStateOf<Pair<AppTheme?, String>?>(null) }
     LaunchedEffect(undo) { if (undo != null) { delay(6000); undo = null } }
@@ -167,6 +271,16 @@ fun ThemePicker(
         if (t == selected) return
         undo = selected to (t?.label ?: "the same theme as the app")
         onPick(t)
+    }
+    // In the guided picker a tap opens the preview; choosing happens there.
+    fun tap(t: AppTheme?) { if (guided && t != null) previewing = t else pick(t) }
+    previewing?.let { t ->
+        ThemePreview(
+            t,
+            onTryOn = onTryOn?.let { f -> { f(t); previewing = null } },
+            onUse = { pick(t); previewing = null },
+            onClose = { previewing = null },
+        )
     }
     val keep: (AppTheme) -> Boolean = { t ->
         when (filter) {
@@ -187,23 +301,46 @@ fun ThemePicker(
                 TextButton(onClick = { onPick(before); undo = null }) { Text("Undo", color = MaterialTheme.colorScheme.inversePrimary) }
             }
         }
-        val tiles: @Composable (List<AppTheme?>) -> Unit = { list -> if (rows) TileStrip(list, selected, appTheme, ::pick) else TileRows(list, selected, appTheme, ::pick) }
+        val tiles: @Composable (List<AppTheme?>) -> Unit = { list -> if (rows) TileStrip(list, selected, appTheme, ::tap) else TileRows(list, selected, appTheme, ::tap) }
         if (allowSame) TileRows(listOf(null), selected, appTheme, ::pick)
         val recentShown = recent.filter(keep).take(3)
+        if (guided && filter == "all") {
+            val hour = remember { java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY) }
+            val (name, picks) = remember(selected, recentShown) { ThemeGroups.forNow(hour, recentShown + listOfNotNull(selected)) }
+            if (picks.isNotEmpty()) {
+                GroupLabel(name, picks.size, false)
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    picks.forEach { t -> ThemeTile(t, selected == t, appTheme, Modifier.weight(1f), height = 132.dp) { tap(t) } }
+                    repeat(3 - picks.size) { Spacer(Modifier.weight(1f)) }
+                }
+            }
+        }
         if (!allowSame && recentShown.isNotEmpty() && filter == "all") {
-            GroupLabel("Recently used", recentShown.size, rows)
-            tiles(recentShown)
+            GroupLabel(if (guided) "Your last three" else "Recently used", recentShown.size, rows)
+            if (guided) TileRows(recentShown, selected, appTheme, ::tap) else tiles(recentShown)
         }
         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             listOf("all" to "All", "light" to "Light", "dark" to "Dark", "moving" to "Moving", "still" to "Still").forEach { (k, label) ->
                 FilterChip(selected = filter == k, onClick = { filter = k }, label = { Text(label) })
             }
         }
+        if (guided && filter == "all") GroupLabel("All ${AppTheme.entries.size} themes", 0, false)
         ThemeGroups.groups.forEach { (name, themes) ->
             val shown = themes.filter(keep)
             if (shown.isNotEmpty()) {
-                GroupLabel(name, shown.size, rows)
-                tiles(shown)
+                if (guided && filter == "all") {
+                    // Folded until opened, so the page shows a dozen rows instead of every theme at once.
+                    val open = name in openGroups.split('|')
+                    GroupRow(name, shown, open) {
+                        val set = openGroups.split('|').filter { it.isNotEmpty() }.toMutableSet()
+                        if (!set.add(name)) set.remove(name)
+                        openGroups = set.joinToString("|")
+                    }
+                    if (open) TileRows(shown, selected, appTheme, ::tap)
+                } else {
+                    GroupLabel(name, shown.size, rows)
+                    tiles(shown)
+                }
             }
         }
     }

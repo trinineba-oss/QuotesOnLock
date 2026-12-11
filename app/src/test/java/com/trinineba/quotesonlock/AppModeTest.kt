@@ -24,7 +24,7 @@ class AppModeTest {
     }
 
     @Test fun everythingListsEachPage() {
-        assertEquals(listOf("Today", "Discover", "Solace", "Settings"), AppMode.addedByEverything.map { it.first })
+        assertEquals(listOf("Today", "Discover", "Haven", "Settings"), AppMode.addedByEverything.map { it.first })
     }
 
     @Test fun simplePagesKeepAWayToEverything() {
