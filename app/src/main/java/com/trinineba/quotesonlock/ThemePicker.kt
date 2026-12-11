@@ -267,8 +267,10 @@ fun ThemePicker(
     var filter by rememberSaveable { mutableStateOf("all") }
     var undo by remember { mutableStateOf<Pair<AppTheme?, String>?>(null) }
     LaunchedEffect(undo) { if (undo != null) { delay(6000); undo = null } }
+    val uiContext = androidx.compose.ui.platform.LocalContext.current
     fun pick(t: AppTheme?) {
         if (t == selected) return
+        UiSounds.play(uiContext, UiSounds.Cue.THEME)
         undo = selected to (t?.label ?: "the same theme as the app")
         onPick(t)
     }

@@ -167,6 +167,7 @@ private val PATTERNS = listOf(
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun BreatheScreen(repo: QuoteRepository, onBack: () -> Unit) {
+    HushUiSounds()
     val context = LocalContext.current
     val view = LocalView.current
     var patternIndex by rememberSaveable { mutableIntStateOf(0) }
