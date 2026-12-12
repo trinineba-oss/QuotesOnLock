@@ -53,7 +53,7 @@ From the next push, the Play bundle is signed with this key. The build checks th
 - **Ads:** no ads.
 - **Content rating:** fill in the questionnaire honestly. The app has quotations and myths that mention death, war and grief, and no violence, sexual content, gambling or user-to-user interaction.
 - **Target audience:** 13 and over (it is not designed for children).
-- **Health apps:** if asked, it is a general wellness app (breathing, calm sounds, reflection). It is not a medical device and gives no diagnosis or treatment. Solace says so in the app.
+- **Health apps:** if asked, it is a general wellness app (breathing, calm sounds, reflection). It is not a medical device and gives no diagnosis or treatment. Haven says so in the app.
 - **News app, government app, financial features:** no.
 
 ## 5. Store listing
