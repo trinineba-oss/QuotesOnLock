@@ -78,14 +78,14 @@ internal class LotusScene : SketchScene() {
         // the lotus opens, stays, and closes again
         val c = fmod(t + 6f, 48f)
         val op = sstep(2f, 17f, c) * (1f - sstep(34f, 46f, c))
-        k.saved { k.alpha = .25f; k.translate(150f, 800f); k.scale(1f, -.5f); lotus(k, 0f, 400f, 1.65f, op) }
+        k.saved { k.alpha = .25f; k.translate(150f, 725f); k.scale(1f, -.5f); lotus(k, 0f, 400f, 1.65f, op) }
         lotus(k, 150f + sinf(t * .6f) * .6f, 396f, 1.65f, op)
         k.fs(k.rad(150f, 372f, 0f, 64f, 0f to rgba(255, 220, 230, .15f + .2f * op), 1f to rgba(255, 220, 230, 0f))); k.fillRect(80f, 306f, 140f, 110f)
         // two koi turning slowly under the water below the card
         for (j in 0 until 2) {
             val a = t * (if (j == 1) -.11f else .085f) + j * 2.6f
             val x = 150f + cosf(a) * 95f
-            val y = 592f + sinf(a) * 26f
+            val y = 522f + sinf(a) * 26f
             val dir = if (j == 1) -1f else 1f
             val hd = atan2(cosf(a) * 26f * dir, -sinf(a) * 95f * dir)
             val wag = sinf(t * 4f + j) * .35f
@@ -100,7 +100,7 @@ internal class LotusScene : SketchScene() {
             }
         }
         // a second bud below the card
-        lotus(k, 108f, 586f, .62f, .08f + .06f * sinf(t * .3f))
+        lotus(k, 108f, 512f, .62f, .08f + .06f * sinf(t * .3f))
         // dew on the pads, catching the light
         for (i in 0 until 8) {
             val x = dew[i * 2]

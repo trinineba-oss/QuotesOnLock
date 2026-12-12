@@ -134,8 +134,8 @@ internal class InkWashScene : SketchScene() {
             k.beginPath(); k.moveTo(x - 14f, y - f); k.quadTo(x - 4f, y - 4f, x, y); k.quadTo(x + 4f, y - 4f, x + 14f, y - f); k.stroke()
         }
         // the vermilion seal
-        k.fs(rgba(178, 34, 30, .88f)); k.fillRect(900f, 2060f, 74f, 74f); k.fs(hex(0xf2ebdb))
-        k.fillRect(912f, 2072f, 22f, 22f); k.fillRect(940f, 2072f, 22f, 50f); k.fillRect(912f, 2100f, 22f, 22f)
+        k.fs(rgba(178, 34, 30, .88f)); k.fillRect(900f, 1830f, 74f, 74f); k.fs(hex(0xf2ebdb))
+        k.fillRect(912f, 1842f, 22f, 22f); k.fillRect(940f, 1842f, 22f, 50f); k.fillRect(912f, 1870f, 22f, 22f)
     }
 }
 

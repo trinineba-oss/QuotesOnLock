@@ -73,7 +73,7 @@ internal class StudyScene : SketchScene() {
         intArrayOf(rgba(90, 140, 200, .8f), rgba(220, 180, 60, .8f), rgba(170, 60, 60, .8f), rgba(190, 220, 210, .5f)).forEachIndexed { i, col -> k.fs(rgba(200, 220, 220, .4f)); k.fillRect(966f + i * 18f, 1140f, 10f, 62f); k.fs(col); k.fillRect(966f + i * 18f, 1176f, 10f, 26f) }
         // fireplace and mantel, set low so the fire shows below the quote card
         k.saved {
-            k.translate(0f, 150f)
+            k.translate(0f, 20f)
             k.fs(hex(0x2a2420)); k.fillRect(40f, 1520f, 500f, 560f); k.fs(k.lin(0f, 1500f, 0f, 2080f, 0f to hex(0x9a8e7e), 1f to hex(0x6a5e52))); k.fillRect(40f, 1520f, 70f, 560f); k.fillRect(470f, 1520f, 70f, 560f); k.fillRect(40f, 1520f, 500f, 70f)
             k.fs(hex(0xa89c8a)); k.fillRect(10f, 1490f, 560f, 34f); k.fs(rgba(0, 0, 0, .3f)); k.fillRect(10f, 1524f, 560f, 10f)
             k.fs(hex(0x0c0806)); k.beginPath(); k.moveTo(130f, 2080f); k.lineTo(130f, 1700f); k.quadTo(290f, 1600f, 450f, 1700f); k.lineTo(450f, 2080f); k.fill()
@@ -124,7 +124,7 @@ internal class StudyScene : SketchScene() {
         k.draw(rm, 0f, 0f)
         // the fire: layered tongues of flame and rising embers
         k.saved {
-            k.translate(0f, 150f); k.beginPath(); k.moveTo(130f, 2080f); k.lineTo(130f, 1700f); k.quadTo(290f, 1600f, 450f, 1700f); k.lineTo(450f, 2080f); k.clip()
+            k.translate(0f, 20f); k.beginPath(); k.moveTo(130f, 2080f); k.lineTo(130f, 1700f); k.quadTo(290f, 1600f, 450f, 1700f); k.lineTo(450f, 2080f); k.clip()
             k.op = Op.LIGHTER
             for (i in 0 until 16) {
                 val x = 190f + i * 14f
@@ -137,11 +137,11 @@ internal class StudyScene : SketchScene() {
         }
         // the fire lights the room, and pipe smoke curls up from the mantel
         val fl = 0.85f + 0.15f * sinf(t * 6.3f) * sinf(t * 2.9f)
-        k.saved { k.op = Op.LIGHTER; glow(k, 290f, 2050f, 900f * fl, rgb(255, 150, 70), 0.24f); glow(k, 290f, 2250f, 400f * fl, rgb(255, 160, 80), 0.16f) }
+        k.saved { k.op = Op.LIGHTER; glow(k, 290f, 1920f, 900f * fl, rgb(255, 150, 70), 0.24f); glow(k, 290f, 2120f, 400f * fl, rgb(255, 160, 80), 0.16f) }
         for (i in 0 until 10) {
             val p = fmod(t * 0.12f + i / 10f, 1f)
             val x = 200f + sinf(p * 6f + t * 0.5f) * 40f * p
-            val y = 1600f - p * 260f
+            val y = 1470f - p * 260f
             k.fs(rgba(200, 200, 190, 0.05f * sinf(PIF * p))); ell(k, x, y, 14f + p * 50f, 10f + p * 24f, p * 2f)
         }
         // the oil lamp's glow, and bubbles rising in the green flask

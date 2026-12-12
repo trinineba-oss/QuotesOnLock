@@ -4,6 +4,8 @@ import android.graphics.Paint
 import kotlin.math.abs
 import kotlin.math.pow
 
+private const val WALL_LIFT = 70f
+
 /**
  * "Himalayan ashram": dawn over a high snow peak, seen from an ashram roof. Over two minutes the sky goes from
  * night to sunrise and back; the snow takes the first light, spindrift streams off the summit, cloud drifts in the
@@ -112,10 +114,11 @@ internal class AshramScene : SketchScene() {
         flags(k, t, 15f, 352f, 285f, 336f, 26f, 18, gust * .9f, 2f)
         // the wall
         k.draw(wall(), 0f, 530f, MW, 140f)
+        k.draw(wall(), 0f, 530f - WALL_LIFT, MW, 140f)
         // brass prayer wheels set into the wall, turning slowly
         for (j in 0 until 4) {
             val x = 34f + j * 77f
-            val y = 588f
+            val y = 588f - WALL_LIFT
             val w2 = 22f
             val h2 = 34f
             val sp = t * (.5f + j * .07f) + j
@@ -137,7 +140,7 @@ internal class AshramScene : SketchScene() {
         }
         // a stick of incense on the ledge, its smoke curling up
         val ix = 124f
-        val iy = 544f
+        val iy = 544f - WALL_LIFT
         k.ss(hex(0x5a2a1a)); k.lw = .8f; k.line(ix - 3f, iy, ix + 2f, iy - 14f)
         k.fs(rgba(255, 120, 60, .7f + .3f * sinf(t * 3f))); k.dot(ix + 2f, iy - 14f, .9f)
         k.saved {
@@ -153,7 +156,7 @@ internal class AshramScene : SketchScene() {
         // butter lamps along the ledge
         for (j in 0 until 5) {
             val x = 46f + j * 52f
-            val y = 546f
+            val y = 546f - WALL_LIFT
             val f = .8f + .12f * sinf(t * 7.1f + j * 1.7f) + .08f * sinf(t * 13.3f + j * 2.9f)
             k.fs(k.rad(x, y - 6f, 0f, 34f * f, 0f to rgba(255, 190, 90, .32f * f), 1f to rgba(255, 170, 70, 0f))); k.fillRect(x - 40f, y - 46f, 80f, 70f)
             k.fs(k.lin(x - 7f, 0f, x + 7f, 0f, 0f to hex(0x7a5420), .4f to hex(0xf0c66a), 1f to hex(0x6a4416)))

@@ -57,7 +57,7 @@ internal class AtticScene : SketchScene() {
         }
         // the desk, set low so the typewriter shows below the quote card
         k.saved {
-            k.translate(0f, 220f)
+            k.translate(0f, 20f)
             k.fs(k.lin(0f, 1720f, 0f, SH, 0f to hex(0x5a3a20), 0.06f to hex(0x3a2412), 1f to hex(0x140a04))); k.fillRect(0f, 1720f, SW, SH - 1720f)
             k.ss(rgba(0, 0, 0, .25f)); k.lw = 2f; for (i in 0 until 12) { val y = 1750f + i * 40f; k.beginPath(); k.moveTo(0f, y); k.bezTo(400f, y + 10f, 700f, y - 10f, SW, y); k.stroke() }
             // the typewriter
@@ -121,7 +121,7 @@ internal class AtticScene : SketchScene() {
         // the page in the typewriter, lifting a little in the draught
         val lift = max(0f, sinf(t * 0.6f)) * 0.06f + sinf(t * 3f) * 0.008f
         k.saved {
-            k.translate(560f, 2020f); k.cv.skew(-lift, 0f); k.fs(hex(0xefe6cf)); k.fillRect(-150f, -300f, 300f, 300f)
+            k.translate(560f, 1820f); k.cv.skew(-lift, 0f); k.fs(hex(0xefe6cf)); k.fillRect(-150f, -300f, 300f, 300f)
             k.fs(rgba(40, 30, 20, .75f))
             lines.forEachIndexed { i, l -> if (l.isNotEmpty()) k.text(l, -120f, -250f + i * 34f, 22f, Paint.Align.LEFT, Typeface.MONOSPACE) }
             val typed = (fmod(t * 3f, 24f)).toInt()
@@ -130,12 +130,12 @@ internal class AtticScene : SketchScene() {
         }
         // the top sheet of the manuscript lifts at its corner
         val cl = max(0f, sinf(t * 0.6f + 0.8f)) * 22f
-        k.fs(hex(0xefe6cf)); k.beginPath(); k.moveTo(830f, 2160f); k.lineTo(1040f, 2160f); k.lineTo(1040f - cl * 0.4f, 2160f - cl); k.lineTo(830f, 2154f); k.closePath(); k.fill()
+        k.fs(hex(0xefe6cf)); k.beginPath(); k.moveTo(830f, 1960f); k.lineTo(1040f, 1960f); k.lineTo(1040f - cl * 0.4f, 1960f - cl); k.lineTo(830f, 1954f); k.closePath(); k.fill()
         // a loose page drifts down from the skylight now and then
         val p = fmod(t, 16f) / 7f
         if (p < 1f) {
             val x = lerp(300f, 900f, p) + sinf(p * 9f) * 60f
-            val y = lerp(950f, 1960f, ease(p))
+            val y = lerp(950f, 1760f, ease(p))
             val a = sinf(p * 7f) * 0.8f
             k.saved { k.translate(x, y); k.rotate(a); k.scale(1f, 0.5f + 0.5f * cosf(p * 8f)); k.fs(rgba(236, 226, 200, .95f)); k.fillRect(-50f, -66f, 100f, 132f) }
         }

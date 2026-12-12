@@ -10,6 +10,8 @@ import kotlin.math.min
 import kotlin.math.pow
 import kotlin.math.sqrt
 
+private const val LOW_LIFT = 65f
+
 /**
  * "Melting hours": an original surreal desert at a low sun, painted in brush strokes. A silver clock hangs over a
  * bare branch like warm wax and drips; a gold clock slumps off a stone slab; a pocket watch spreads into a puddle.
@@ -22,9 +24,9 @@ internal class MeltingHoursScene : SketchScene() {
 
     private val HOR = 372f
     private val SX = 88f
-    private val EY = 566f
+    private val EY = 566f - LOW_LIFT
     private val HX = 252f
-    private val HY = 590f
+    private val HY = 590f - LOW_LIFT
     private val hh = 64f
     private val S = 84f
 
@@ -107,7 +109,7 @@ internal class MeltingHoursScene : SketchScene() {
         k.alpha = 1f
         elephant(k, MW + 50f - fmod(t * 3.6f + 150f, MW + 110f), t)
         picture(R.drawable.mh_obj_top, 200f, 195f)?.let { k.draw(it, 60f, 210f) }
-        picture(R.drawable.mh_obj_low, 275f, 105f)?.let { k.draw(it, 0f, 545f) }
+        picture(R.drawable.mh_obj_low, 275f, 105f)?.let { k.draw(it, 0f, 545f - LOW_LIFT) }
 
         // a pocket watch lying on the sand, slowly spreading into a puddle, its chain trailing
         handsOn(bronze, t * .02f + 2f, t * .24f)?.let { b ->
@@ -275,7 +277,7 @@ internal class MeltingHoursScene : SketchScene() {
         k.ss(rgba(255, 244, 210, .55f)); k.lw = 1.1f
         k.beginPath(); k.moveTo(cx0 - RG + 5f, EY + .5f); k.quadTo(cx0, EY + 2.5f, cx0 + RG - 5f, EY + .5f); k.stroke()
         val tr = fmod(t * .05f, 1f)
-        val tl = sstep(0f, .7f, tr) * max(0f, 640f - gt2[1]) * .9f
+        val tl = sstep(0f, .7f, tr) * max(0f, 640f - LOW_LIFT - gt2[1]) * .9f
         val ta = 1f - sstep(.8f, 1f, tr)
         if (tl > 1f) {
             k.ss(rgba(214, 165, 66, .85f * ta)); k.lw = 1.8f; k.cap = Paint.Cap.ROUND

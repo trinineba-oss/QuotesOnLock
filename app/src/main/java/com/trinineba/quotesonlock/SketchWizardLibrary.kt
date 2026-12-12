@@ -3,6 +3,8 @@ package com.trinineba.quotesonlock
 import kotlin.math.abs
 import kotlin.math.min
 
+private const val DESK_LIFT = 140f
+
 /**
  * "Wizard's library": a tall stone library at night. Floating candles drift and flicker, an owl on the sill turns
  * its head and blinks, potions glow and bubble on the desk, a page of the open spellbook turns, gold sparks rise from
@@ -133,23 +135,26 @@ internal class WizardLibraryScene : SketchScene() {
         }
         shelf(-20f, 290f, 3); shelf(790f, 1100f, 9)
         k.fs(k.lin(0f, 0f, SW, 0f, 0f to rgba(0, 0, 0, .5f), 0.3f to rgba(0, 0, 0, 0f), 0.7f to rgba(0, 0, 0, 0f), 1f to rgba(0, 0, 0, .5f))); k.fillRect(0f, 0f, SW, SH)
-        // desk with the open book and inkpot (the quill and potions move, so they are drawn each frame)
-        k.fs(k.lin(0f, 1960f, 0f, SH, 0f to hex(0x4f321c), 0.08f to hex(0x311e10), 1f to hex(0x130b05))); k.fillRect(0f, 1960f, SW, SH - 1960f)
-        k.ss(rgba(0, 0, 0, .25f)); k.lw = 2f
-        for (i in 0 until 14) { val y = 1990f + i * 26f + r.f() * 10f; val c1 = y + r.f() * 16f - 8f; val c2 = y + r.f() * 16f - 8f; k.beginPath(); k.moveTo(0f, y); k.bezTo(300f, c1, 700f, c2, SW, y); k.stroke() }
-        k.fs(rgba(255, 220, 160, .1f)); k.fillRect(0f, 1960f, SW, 5f)
-        k.fs(rgba(0, 0, 0, .45f)); k.oval(540f, 2150f, 250f, 26f)
-        k.fs(hex(0x5a1e1e)); k.beginPath(); k.moveTo(330f, 2140f); k.lineTo(380f, 1990f); k.lineTo(700f, 1990f); k.lineTo(750f, 2140f); k.closePath(); k.fill()
-        k.fs(rgba(214, 170, 90, .6f)); k.fillRect(338f, 2128f, 404f, 4f)
-        fun page(a: Float, b: Float) {
-            k.fs(k.lin(a, 0f, 540f, 0f, 0f to hex(0xefe3c4), 0.85f to hex(0xe2d3ae), 1f to hex(0xbfae86)))
-            k.beginPath(); k.moveTo(a, 2125f); k.quadTo((a + 540f) / 2f, 2105f, 540f, 2130f); k.lineTo(540f, 1985f); k.quadTo((b + 540f) / 2f, 1965f, b, 1980f); k.closePath(); k.fill()
+        k.saved {
+            k.translate(0f, -DESK_LIFT)
+            // desk with the open book and inkpot (the quill and potions move, so they are drawn each frame)
+            k.fs(k.lin(0f, 1960f, 0f, SH, 0f to hex(0x4f321c), 0.08f to hex(0x311e10), 1f to hex(0x130b05))); k.fillRect(0f, 1960f, SW, SH - 1960f + DESK_LIFT)
+            k.ss(rgba(0, 0, 0, .25f)); k.lw = 2f
+            for (i in 0 until 14) { val y = 1990f + i * 26f + r.f() * 10f; val c1 = y + r.f() * 16f - 8f; val c2 = y + r.f() * 16f - 8f; k.beginPath(); k.moveTo(0f, y); k.bezTo(300f, c1, 700f, c2, SW, y); k.stroke() }
+            k.fs(rgba(255, 220, 160, .1f)); k.fillRect(0f, 1960f, SW, 5f)
+            k.fs(rgba(0, 0, 0, .45f)); k.oval(540f, 2150f, 250f, 26f)
+            k.fs(hex(0x5a1e1e)); k.beginPath(); k.moveTo(330f, 2140f); k.lineTo(380f, 1990f); k.lineTo(700f, 1990f); k.lineTo(750f, 2140f); k.closePath(); k.fill()
+            k.fs(rgba(214, 170, 90, .6f)); k.fillRect(338f, 2128f, 404f, 4f)
+            fun page(a: Float, b: Float) {
+                k.fs(k.lin(a, 0f, 540f, 0f, 0f to hex(0xefe3c4), 0.85f to hex(0xe2d3ae), 1f to hex(0xbfae86)))
+                k.beginPath(); k.moveTo(a, 2125f); k.quadTo((a + 540f) / 2f, 2105f, 540f, 2130f); k.lineTo(540f, 1985f); k.quadTo((b + 540f) / 2f, 1965f, b, 1980f); k.closePath(); k.fill()
+            }
+            page(350f, 395f); page(730f, 685f)
+            k.ss(rgba(70, 50, 30, .45f)); k.lw = 3f; for (i in 0 until 7) { val y = 2010f + i * 16f; k.beginPath(); k.moveTo(410f - i * 4f, y); k.lineTo(520f, y + 3f); k.moveTo(560f, y + 3f); k.lineTo(670f + i * 4f, y); k.stroke() }
+            k.ss(rgba(140, 40, 30, .75f)); k.lw = 2f; k.beginPath(); k.arc(460f, 2004f, 14f, 0f, 7f); k.moveTo(446f, 2004f); k.lineTo(474f, 2004f); k.stroke(); k.fs(rgba(140, 40, 30, .8f)); k.fillRect(420f, 2008f, 8f, 8f)
+            k.fs(hex(0x10131c)); k.oval(830f, 2010f, 36f, 18f); k.fillRect(800f, 1970f, 60f, 40f); k.fs(hex(0x1b2030)); k.oval(830f, 1970f, 30f, 10f)
+            k.fs(rgba(255, 255, 255, .12f)); k.fillRect(806f, 1976f, 6f, 30f)
         }
-        page(350f, 395f); page(730f, 685f)
-        k.ss(rgba(70, 50, 30, .45f)); k.lw = 3f; for (i in 0 until 7) { val y = 2010f + i * 16f; k.beginPath(); k.moveTo(410f - i * 4f, y); k.lineTo(520f, y + 3f); k.moveTo(560f, y + 3f); k.lineTo(670f + i * 4f, y); k.stroke() }
-        k.ss(rgba(140, 40, 30, .75f)); k.lw = 2f; k.beginPath(); k.arc(460f, 2004f, 14f, 0f, 7f); k.moveTo(446f, 2004f); k.lineTo(474f, 2004f); k.stroke(); k.fs(rgba(140, 40, 30, .8f)); k.fillRect(420f, 2008f, 8f, 8f)
-        k.fs(hex(0x10131c)); k.oval(830f, 2010f, 36f, 18f); k.fillRect(800f, 1970f, 60f, 40f); k.fs(hex(0x1b2030)); k.oval(830f, 1970f, 30f, 10f)
-        k.fs(rgba(255, 255, 255, .12f)); k.fillRect(806f, 1976f, 6f, 30f)
     }
 
     private class Candle(val x: Float, val y: Float, val d: Float, val ph: Float, val f: Float, val drips: List<Pair<Float, Float>>)
@@ -260,36 +265,39 @@ internal class WizardLibraryScene : SketchScene() {
             k.alpha = 1f
         }
         owl(k, t)
-        // potions and the quill, which sways a little as if a draught moves it
-        bottle(k, 180f, 2040f, 46f, 120f, hex(0x163020), rgb(110, 255, 150), t, 0f); bottle(k, 270f, 2050f, 30f, 170f, hex(0x24163a), rgb(190, 120, 255), t, 2f); bottle(k, 960f, 2045f, 38f, 100f, hex(0x30160f), rgb(255, 140, 90), t, 4f)
         k.saved {
-            k.translate(830f, 1968f); k.rotate(-0.45f + sinf(t * 0.7f) * 0.025f)
-            k.fs(k.lin(-12f, 0f, 18f, 0f, 0f to hex(0xcfc7b6), 1f to hex(0xf4efe4))); k.beginPath(); k.moveTo(0f, 0f); k.quadTo(-24f, -110f, 6f, -232f); k.quadTo(22f, -110f, 0f, 0f); k.fill()
-            k.ss(rgba(120, 110, 95, .6f)); k.lw = 2f; k.beginPath(); k.moveTo(0f, 0f); k.lineTo(4f, -225f)
-            for (i in 1 until 12) { k.moveTo(2f, -i * 18f); k.lineTo(-10f, -i * 18f + 10f); k.moveTo(3f, -i * 18f); k.lineTo(13f, -i * 18f + 9f) }
-            k.stroke()
-        }
-        // a page turns every twelve seconds
-        val pt = fmod(t, 12f) / 1.8f
-        if (pt < 1f) {
-            val e = 0.5f - 0.5f * cosf(PIF * pt)
-            val ex = 730f - e * 380f
-            val lift = sinf(PIF * e) * 70f
-            k.fs(k.lin(540f, 0f, if (abs(ex - 540f) < 0.5f) 541f else ex, 0f, 0f to hex(0xd8c89f), 1f to (if (e < 0.5f) hex(0xf3e8cc) else hex(0xe4d6b2))))
-            k.beginPath(); k.moveTo(540f, 2130f); k.quadTo((540f + ex) / 2f, 2110f - lift, ex, 2125f - lift * 0.6f)
-            k.lineTo(ex + (if (e < 0.5f) -45f else 45f) * (1f - abs(0.5f - e) * 2f) - (e - 0.5f) * 90f, 1980f - lift * 0.6f); k.quadTo((540f + ex) / 2f, 1965f - lift, 540f, 1985f); k.closePath(); k.fill()
-            k.fs(rgba(0, 0, 0, .12f)); k.fill()
-        }
-        // gold sparks rising from the book, and its glow
-        k.saved {
-            k.op = Op.LIGHTER
-            k.fs(k.rad(540f, 2050f, 10f, 280f, 0f to rgba(255, 215, 140, 0.2f + 0.06f * sinf(t * 0.9f)), 1f to rgba(255, 215, 140, 0f))); k.fillRect(260f, 1780f, 560f, 420f)
-            for (p in sparks) {
-                val q = fmod(p.v + t * 0.07f, 1f)
-                val x = 420f + p.u * 240f + sinf(t * 0.8f + p.ph) * 30f * q
-                val y = 2040f - q * 520f
-                val a = sinf(PIF * q) * (0.5f + 0.5f * sinf(t * 4f + p.ph))
-                k.fs(rgba(255, 220, 140, a)); k.dot(x, y, p.s * (1f - q * 0.5f))
+            k.translate(0f, -DESK_LIFT)
+            // potions and the quill, which sways a little as if a draught moves it
+            bottle(k, 180f, 2040f, 46f, 120f, hex(0x163020), rgb(110, 255, 150), t, 0f); bottle(k, 270f, 2050f, 30f, 170f, hex(0x24163a), rgb(190, 120, 255), t, 2f); bottle(k, 960f, 2045f, 38f, 100f, hex(0x30160f), rgb(255, 140, 90), t, 4f)
+            k.saved {
+                k.translate(830f, 1968f); k.rotate(-0.45f + sinf(t * 0.7f) * 0.025f)
+                k.fs(k.lin(-12f, 0f, 18f, 0f, 0f to hex(0xcfc7b6), 1f to hex(0xf4efe4))); k.beginPath(); k.moveTo(0f, 0f); k.quadTo(-24f, -110f, 6f, -232f); k.quadTo(22f, -110f, 0f, 0f); k.fill()
+                k.ss(rgba(120, 110, 95, .6f)); k.lw = 2f; k.beginPath(); k.moveTo(0f, 0f); k.lineTo(4f, -225f)
+                for (i in 1 until 12) { k.moveTo(2f, -i * 18f); k.lineTo(-10f, -i * 18f + 10f); k.moveTo(3f, -i * 18f); k.lineTo(13f, -i * 18f + 9f) }
+                k.stroke()
+            }
+            // a page turns every twelve seconds
+            val pt = fmod(t, 12f) / 1.8f
+            if (pt < 1f) {
+                val e = 0.5f - 0.5f * cosf(PIF * pt)
+                val ex = 730f - e * 380f
+                val lift = sinf(PIF * e) * 70f
+                k.fs(k.lin(540f, 0f, if (abs(ex - 540f) < 0.5f) 541f else ex, 0f, 0f to hex(0xd8c89f), 1f to (if (e < 0.5f) hex(0xf3e8cc) else hex(0xe4d6b2))))
+                k.beginPath(); k.moveTo(540f, 2130f); k.quadTo((540f + ex) / 2f, 2110f - lift, ex, 2125f - lift * 0.6f)
+                k.lineTo(ex + (if (e < 0.5f) -45f else 45f) * (1f - abs(0.5f - e) * 2f) - (e - 0.5f) * 90f, 1980f - lift * 0.6f); k.quadTo((540f + ex) / 2f, 1965f - lift, 540f, 1985f); k.closePath(); k.fill()
+                k.fs(rgba(0, 0, 0, .12f)); k.fill()
+            }
+            // gold sparks rising from the book, and its glow
+            k.saved {
+                k.op = Op.LIGHTER
+                k.fs(k.rad(540f, 2050f, 10f, 280f, 0f to rgba(255, 215, 140, 0.2f + 0.06f * sinf(t * 0.9f)), 1f to rgba(255, 215, 140, 0f))); k.fillRect(260f, 1780f, 560f, 420f)
+                for (p in sparks) {
+                    val q = fmod(p.v + t * 0.07f, 1f)
+                    val x = 420f + p.u * 240f + sinf(t * 0.8f + p.ph) * 30f * q
+                    val y = 2040f - q * 520f
+                    val a = sinf(PIF * q) * (0.5f + 0.5f * sinf(t * 4f + p.ph))
+                    k.fs(rgba(255, 220, 140, a)); k.dot(x, y, p.s * (1f - q * 0.5f))
+                }
             }
         }
         // light: warm from the candles below, cool from the moon above, darker corners
