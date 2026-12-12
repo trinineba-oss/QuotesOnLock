@@ -270,7 +270,7 @@ internal class WindScene : SketchScene() {
         var vy = 0.08f * sin(x * 0.004f + t * 0.2f)
         for (e in 0..1) {
             val ex = if (e == 0) 300f + sin(t * 0.05f) * 120f else 800f
-            val ey = if (e == 0) 700f else 2150f + cos(t * 0.04f) * 80f
+            val ey = if (e == 0) 700f else 1850f + cos(t * 0.04f) * 80f // the lower eddy stays above the tab bar
             val s = if (e == 0) 1f else -1f
             val dx = x - ex
             val dy = y - ey
