@@ -103,6 +103,9 @@ android {
         unitTests.isReturnDefaultValues = true
         // The opt-in theme sheet (ThemeBarSheetTest) renders real drawables and pictures under Robolectric.
         unitTests.isIncludeAndroidResources = true
+        // Left out of ordinary runs: it starts Robolectric, which downloads Android itself, and does nothing without
+        // THEME_SHEET. Set THEME_SHEET=1 to include it.
+        unitTests.all { if (System.getenv("THEME_SHEET") == null) it.exclude("**/ThemeBarSheetTest*") }
     }
 }
 
