@@ -405,6 +405,10 @@ Music, each played whole and repeated after a short pause:
 - Chopin, Nocturne in E flat major, Op. 9 No. 2: performed by Aaron Dunn for Musopen, *The Complete Chopin Collection* (Internet Archive `musopen-chopin`), CC0; mixed to mono.
 - Beethoven, Piano Sonata No. 14 "Moonlight", Op. 27 No. 2, 1st movement: performed by Paul Pitman for Musopen (Wikimedia Commons), public domain; mixed to mono.
 
+### Soft sounds for taps
+
+The small interface sounds (`ui_*.ogg`: the Save chime, tab tick, switch tinks, copy pop and the chord at the end of setup) are made entirely in code by `tools/ui_sounds_build.py` (soft felt-piano and glass tones, filtered noise). The two page turns for the next quote (`ui_page_a.ogg`, `ui_page_b.ogg`) are real recordings of a book page from Kenney's *RPG Audio* pack (kenney.nl), released as CC0; they were trimmed, softened and levelled for the app. The "magic appear" sound for a new theme (`ui_theme.ogg`) is a recording chosen by the app's author ("Appear magic" by gamestudio, number 384915, as downloaded), trimmed, softened and levelled to match the page turns.
+
 ## About this line, and more context
 
 The "About this line" notes on the quote page (about 70 of the best-loved quotes, in `notes.txt`) are written for the app from standard reference knowledge: when and why each line was written, the author's life at the time, and one way to read it today. Where a familiar line is a looser rendering than the edition named, or its exact wording is hard to trace, the note says so.

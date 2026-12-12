@@ -197,7 +197,9 @@ fun SoundsScreen(prefs: QuotePrefs, onSleep: () -> Unit = {}, onBack: () -> Unit
                                 else SoundCard(s, chosen = inMix, playing = inMix && state.playing, m, click)
                             }
                             card(Modifier.weight(1f)) {
-                                if (!SoundPlayer.toggleLayer(context, s)) {
+                                val added = SoundPlayer.toggleLayer(context, s)
+                                if (added) UiSounds.play(context, if (inMix) UiSounds.Cue.OFF else UiSounds.Cue.ON)
+                                if (!added) {
                                     android.widget.Toast.makeText(context, "A mix can hold three sounds. Take one out first.", android.widget.Toast.LENGTH_SHORT).show()
                                 }
                             }

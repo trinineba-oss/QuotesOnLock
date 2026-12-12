@@ -12,6 +12,7 @@ object QuoteClipboard {
         val text = if (quote.isIdea) quote.fullText() else "\u201C${quote.text}\u201D" + (quote.author?.let { " \u2014 $it" } ?: "")
         val clipboard = app.getSystemService(ClipboardManager::class.java)
         clipboard.setPrimaryClip(ClipData.newPlainText("Quote", text))
+        UiSounds.play(app, UiSounds.Cue.COPY)
         Toast.makeText(app, R.string.quote_copied, Toast.LENGTH_SHORT).show()
     }
 }

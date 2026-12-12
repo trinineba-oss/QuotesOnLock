@@ -155,8 +155,14 @@ internal fun QuoteAction(
 ) {
     val color = (tint ?: MaterialTheme.colorScheme.primary).copy(alpha = if (enabled) 1f else 0.38f)
     val bloom = remember { androidx.compose.animation.core.Animatable(0f) }
+    // A few petals drift out from the button as it blooms, and fade.
+    val petals = remember { androidx.compose.animation.core.Animatable(1f) }
     LaunchedEffect(pulse) {
         if (pulse > 0) {
+            launch {
+                petals.snapTo(0f)
+                petals.animateTo(1f, androidx.compose.animation.core.tween(720, easing = androidx.compose.animation.core.LinearOutSlowInEasing))
+            }
             bloom.snapTo(0f)
             bloom.animateTo(1f, androidx.compose.animation.core.tween(160))
             bloom.animateTo(0f, androidx.compose.animation.core.spring(dampingRatio = 0.4f, stiffness = 300f))
@@ -167,7 +173,19 @@ internal fun QuoteAction(
             modifier = Modifier
                 .size(48.dp)
                 .graphicsLayer { scaleX = 1f + 0.22f * bloom.value; scaleY = 1f + 0.22f * bloom.value }
-                .drawBehind { if (bloom.value > 0f) drawCircle(color.copy(alpha = 0.35f * bloom.value), radius = size.minDimension * (0.5f + 0.35f * bloom.value)) }
+                .drawBehind {
+                    if (bloom.value > 0f) drawCircle(color.copy(alpha = 0.35f * bloom.value), radius = size.minDimension * (0.5f + 0.35f * bloom.value))
+                    val t = petals.value
+                    if (t < 1f) for (i in 0 until 7) {
+                        val a = i / 7f * 2f * Math.PI.toFloat() - Math.PI.toFloat() / 2f
+                        val d = size.minDimension * (0.45f + 0.55f * t)
+                        drawCircle(
+                            color.copy(alpha = 0.9f * (1f - t)),
+                            radius = 3.dp.toPx() * (1f - 0.6f * t),
+                            center = center + androidx.compose.ui.geometry.Offset(kotlin.math.cos(a) * d, kotlin.math.sin(a) * d - 4.dp.toPx() * t),
+                        )
+                    }
+                }
                 .clip(CircleShape)
                 .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.07f))
                 .border(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f), CircleShape)
@@ -568,6 +586,12 @@ internal data class TabItem(@DrawableRes val icon: Int, val label: String)
 internal fun FloatingTabBar(items: List<TabItem>, selected: Int, onSelect: (Int) -> Unit) {
     val view = androidx.compose.ui.platform.LocalView.current
     val shape = RoundedCornerShape(26.dp)
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val pillColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.16f)
+    val pill = remember { androidx.compose.animation.core.Animatable(selected.coerceAtLeast(0).toFloat()) }
+    LaunchedEffect(selected) {
+        if (selected >= 0) pill.animateTo(selected.toFloat(), androidx.compose.animation.core.spring(dampingRatio = 0.7f, stiffness = 380f))
+    }
     Box(
         Modifier.fillMaxWidth()
             .windowInsetsPadding(WindowInsets.navigationBars)
@@ -579,18 +603,37 @@ internal fun FloatingTabBar(items: List<TabItem>, selected: Int, onSelect: (Int)
                 .clip(shape)
                 .background(MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.92f))
                 .border(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f), shape)
+                // The highlight glides to the new tab, with a little overshoot, instead of jumping.
+                .drawBehind {
+                    if (selected < 0 || items.isEmpty()) return@drawBehind
+                    val slot = size.width / items.size
+                    val w = 54.dp.toPx(); val h = 30.dp.toPx()
+                    val cx = slot * (pill.value + 0.5f)
+                    drawRoundRect(
+                        pillColor,
+                        topLeft = androidx.compose.ui.geometry.Offset(cx - w / 2f, size.height / 2f - 24.5.dp.toPx()),
+                        size = androidx.compose.ui.geometry.Size(w, h),
+                        cornerRadius = androidx.compose.ui.geometry.CornerRadius(14.dp.toPx()),
+                    )
+                }
                 .selectableGroup(),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             items.forEachIndexed { i, item ->
                 val on = i == selected
+                val lift by androidx.compose.animation.core.animateFloatAsState(
+                    if (on) 1f else 0f, androidx.compose.animation.core.spring(dampingRatio = 0.45f, stiffness = 500f), label = "lift",
+                )
                 val color by androidx.compose.animation.animateColorAsState(
                     if (on) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant, label = "tab",
                 )
                 Column(
                     Modifier.weight(1f).fillMaxHeight()
                         .selectable(selected = on, role = androidx.compose.ui.semantics.Role.Tab) {
-                            if (!on) view.performHapticFeedback(android.view.HapticFeedbackConstants.CLOCK_TICK)
+                            if (!on) {
+                                view.performHapticFeedback(android.view.HapticFeedbackConstants.CLOCK_TICK)
+                                UiSounds.play(context, UiSounds.Cue.TAB)
+                            }
                             onSelect(i)
                         },
                     horizontalAlignment = Alignment.CenterHorizontally,
@@ -598,9 +641,15 @@ internal fun FloatingTabBar(items: List<TabItem>, selected: Int, onSelect: (Int)
                 ) {
                     Box(
                         Modifier.clip(RoundedCornerShape(14.dp))
-                            .background(if (on) MaterialTheme.colorScheme.primary.copy(alpha = 0.16f) else Color.Transparent)
                             .padding(horizontal = 16.dp, vertical = 4.dp),
-                    ) { Icon(painterResource(item.icon), contentDescription = null, tint = color, modifier = Modifier.size(22.dp)) }
+                    ) {
+                        Icon(
+                            painterResource(item.icon), contentDescription = null, tint = color,
+                            modifier = Modifier.size(22.dp).graphicsLayer {
+                                scaleX = 1f + 0.08f * lift; scaleY = 1f + 0.08f * lift; translationY = -1.dp.toPx() * lift
+                            },
+                        )
+                    }
                     Text(item.label, style = MaterialTheme.typography.labelSmall, color = color, modifier = Modifier.padding(top = 3.dp), maxLines = 1)
                 }
             }
