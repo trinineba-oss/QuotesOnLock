@@ -123,12 +123,12 @@ internal class OmScene : SketchScene() {
             val sn = sinf(t * 2f + i)
             k.fs(rgba(255, 170, 80, .25f + .3f * sn * sn)); k.fillRect(x, y, 1.2f, 1.2f)
         }
-        // the words and the count, quietly below the card
+        // the words and the count, quietly below the card and clear of the app's tab bar
         val fade = min(sstep(0f, .6f, c - a0), 1f - sstep(a1 - .5f, a1, c))
-        k.fs(rgba(250, 220, 160, .75f * fade)); k.text(PH_NAME[p], CX, 575f, 20f, Paint.Align.CENTER, Typeface.SERIF, Typeface.ITALIC)
-        k.fs(rgba(250, 220, 160, .5f * fade)); k.text(ceil(a1 - c).toInt().toString(), CX, 597f, 13f)
+        k.fs(rgba(250, 220, 160, .75f * fade)); k.text(PH_NAME[p], CX, 470f, 20f, Paint.Align.CENTER, Typeface.SERIF, Typeface.ITALIC)
+        k.fs(rgba(250, 220, 160, .5f * fade)); k.text(ceil(a1 - c).toInt().toString(), CX, 492f, 13f)
         val nums = arrayOf("4", "7", "8")
-        for (i in 0 until 3) { k.fs(rgba(250, 220, 160, if (i == p) .7f else .22f)); k.text(nums[i], CX - 18f + i * 18f, 622f, 11f) }
+        for (i in 0 until 3) { k.fs(rgba(250, 220, 160, if (i == p) .7f else .22f)); k.text(nums[i], CX - 18f + i * 18f, 517f, 11f) }
     }
 
     /** Deep red ground with a fine grain. */

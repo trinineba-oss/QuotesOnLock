@@ -11,12 +11,18 @@ import kotlin.math.min
  * Shared bits for the motion wallpapers designed as 300 x 650 phone mockups (Melting hours, Night drive, Terminal
  * glow, the Green Bartender). Those scenes draw in mockup units: the design space is exactly 3.6 times larger, so
  * each one scales by [MOCK] and keeps the mockup's numbers. Everything that moves is a function of the time alone.
+ *
+ * The tab bar rule: the app's floating tab bar covers roughly the bottom 13% of the screen (mockup y > 565 on a
+ * 300 x 650 phone). Keep anything meant to be read or noticed (words, numbers, a focal object) above [BAR_SAFE_Y]
+ * and give the bottom of every scene only ground, floor, water or texture.
  */
 
 /** Design units per mockup unit (1080 / 300 = 2340 / 650). */
 internal const val MOCK = 3.6f
 internal const val MW = 300f
 internal const val MH = 650f
+/** Lowest mockup y for text and focal objects, so the tab bar never covers them. */
+internal const val BAR_SAFE_Y = 530f
 
 /** Smooth step from 0 at [a] to 1 at [b]. */
 internal fun sstep(a: Float, b: Float, x: Float): Float {

@@ -135,10 +135,12 @@ internal class NightDriveScene : SketchScene() {
         // inside the car
         k.draw(cabin(), 0f, 0f, MW, MH)
         k.saved {
-            k.beginPath(); k.rect(39f, 604f, 60f, 13f); k.clip()
+            // The station scrolls on a head-up display in the windscreen, just above the dashboard, so the app's
+            // floating tab bar (over the dashboard) never hides it.
+            k.beginPath(); k.rect(30f, 516f, 74f, 13f); k.clip()
             val ro = fmod(t * 12f, radioW)
-            k.fs(rgba(120, 220, 230, .25f)); k.text(radio + radio, 41f - ro, 613.4f, 7.5f, Paint.Align.LEFT, Typeface.MONOSPACE)
-            k.fs(rgba(130, 230, 240, .75f)); k.text(radio + radio, 41f - ro, 613f, 7.5f, Paint.Align.LEFT, Typeface.MONOSPACE)
+            k.fs(rgba(120, 220, 230, .18f)); k.text(radio + radio, 32f - ro, 525.4f, 7.5f, Paint.Align.LEFT, Typeface.MONOSPACE)
+            k.fs(rgba(130, 230, 240, .6f)); k.text(radio + radio, 32f - ro, 525f, 7.5f, Paint.Align.LEFT, Typeface.MONOSPACE)
         }
         // needles: speed holds steady, revs flicker a little
         val nd0 = PIF * .75f + PIF * 1.5f * (.52f + .01f * sinf(t * .3f))

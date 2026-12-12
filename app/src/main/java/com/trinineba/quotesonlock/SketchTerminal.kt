@@ -135,7 +135,8 @@ internal class TerminalScene : SketchScene() {
             k.fs(rgba(2, 10, 6, a * .6f)); k.dot(GX, GY, GR * .62f)
             logo(k, GX, GY, 44f, a * .75f, false)
         }
-        val y0 = 563f
+        // Above the app's floating tab bar, which covers roughly the bottom sixth of the screen.
+        val y0 = 468f
         val lh = 15f
         for ((r, row) in rows.withIndex()) {
             val cmd = row.startsWith("$")
