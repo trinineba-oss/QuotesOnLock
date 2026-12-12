@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
@@ -197,10 +196,10 @@ private fun GroupRow(name: String, themes: List<AppTheme>, open: Boolean, onTogg
  */
 @Composable
 private fun ThemePreview(t: AppTheme, onTryOn: (() -> Unit)?, onUse: () -> Unit, onClose: () -> Unit) {
-    androidx.compose.ui.window.Dialog(onDismissRequest = onClose, properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
+    FullScreenDialog(onDismissRequest = onClose) { bars ->
         // Clear of the status bar and the phone's own buttons or gesture bar: the picture takes what height is left.
         Column(
-            Modifier.fillMaxSize().background(Color(0xFF0C0E1C)).systemBarsPadding(),
+            Modifier.fillMaxSize().background(Color(0xFF0C0E1C)).padding(bars),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             val pic = themePicture(t)
@@ -226,7 +225,7 @@ private fun ThemePreview(t: AppTheme, onTryOn: (() -> Unit)?, onUse: () -> Unit,
                 }
             }
             Column(
-                Modifier.fillMaxWidth().padding(start = 22.dp, end = 22.dp, top = 8.dp, bottom = 16.dp),
+                Modifier.fillMaxWidth().padding(start = 22.dp, end = 22.dp, top = 8.dp, bottom = 20.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 Text(t.label, fontFamily = BookSerif, fontSize = 24.sp, color = Color.White)

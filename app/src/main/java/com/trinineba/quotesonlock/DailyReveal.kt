@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -30,8 +29,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogProperties
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.time.LocalDate
@@ -80,7 +77,7 @@ fun DailyRevealOverlay(quote: Quote, onDone: () -> Unit) {
         delay(1400)
         onDone()
     } }
-    Dialog(onDismissRequest = onDone, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
+    FullScreenDialog(onDismissRequest = onDone) { bars ->
         Box(
             Modifier.fillMaxSize()
                 .graphicsLayer { alpha = scrim.value }
@@ -88,7 +85,7 @@ fun DailyRevealOverlay(quote: Quote, onDone: () -> Unit) {
                 .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.97f))
                 .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClickLabel = "Skip", onClick = onDone),
         ) {
-            TextButton(onClick = onDone, modifier = Modifier.align(Alignment.TopEnd).systemBarsPadding().padding(8.dp)) { Text("Skip") }
+            TextButton(onClick = onDone, modifier = Modifier.align(Alignment.TopEnd).padding(bars).padding(8.dp)) { Text("Skip") }
             Column(
                 Modifier.align(Alignment.Center).fillMaxWidth().padding(horizontal = 32.dp),
                 verticalArrangement = Arrangement.spacedBy(18.dp),
