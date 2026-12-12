@@ -101,6 +101,8 @@ android {
     testOptions {
         // Plain JVM tests: Android calls that sneak in return defaults instead of throwing.
         unitTests.isReturnDefaultValues = true
+        // The opt-in theme sheet (ThemeBarSheetTest) renders real drawables and pictures under Robolectric.
+        unitTests.isIncludeAndroidResources = true
     }
 }
 
@@ -118,4 +120,8 @@ dependencies {
     implementation("androidx.compose.material3:material3")
 
     testImplementation("junit:junit:4.13.2")
+    // Only for the opt-in theme sheet (ThemeBarSheetTest): renders every theme with the tab bar outlined.
+    testImplementation("org.robolectric:robolectric:4.14.1")
+    testImplementation("androidx.compose.ui:ui-test-junit4")
+    debugImplementation("androidx.compose.ui:ui-test-manifest")
 }
