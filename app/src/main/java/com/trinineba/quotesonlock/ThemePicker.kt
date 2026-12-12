@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
@@ -196,11 +197,22 @@ private fun GroupRow(name: String, themes: List<AppTheme>, open: Boolean, onTogg
  */
 @Composable
 private fun ThemePreview(t: AppTheme, onTryOn: (() -> Unit)?, onUse: () -> Unit, onClose: () -> Unit) {
-    androidx.compose.ui.window.Dialog(onDismissRequest = onClose, properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)) {
-        Box(Modifier.fillMaxSize().background(Color(0xFF0C0E1C))) {
+    androidx.compose.ui.window.Dialog(onDismissRequest = onClose, properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
+        // Clear of the status bar and the phone's own buttons or gesture bar: the picture takes what height is left.
+        Column(
+            Modifier.fillMaxSize().background(Color(0xFF0C0E1C)).systemBarsPadding(),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
             val pic = themePicture(t)
+            Box(Modifier.fillMaxWidth().padding(top = 10.dp, end = 14.dp), contentAlignment = Alignment.CenterEnd) {
+                Box(
+                    Modifier.size(44.dp).clip(androidx.compose.foundation.shape.CircleShape)
+                        .background(Color(0x66000000)).clickable(onClickLabel = "Close", onClick = onClose),
+                    contentAlignment = Alignment.Center,
+                ) { Text("✕", color = Color.White, fontSize = 16.sp) }
+            }
             Box(
-                Modifier.align(Alignment.TopCenter).padding(top = 48.dp).fillMaxWidth(0.62f).fillMaxHeight(0.6f)
+                Modifier.weight(1f).fillMaxWidth(0.62f).padding(top = 4.dp, bottom = 8.dp)
                     .clip(RoundedCornerShape(22.dp))
                     .background(Brush.verticalGradient(listOf(Color(0xFFE8E4F4), Color(0xFFCFD6EE)))),
             ) {
@@ -213,13 +225,8 @@ private fun ThemePreview(t: AppTheme, onTryOn: (() -> Unit)?, onUse: () -> Unit,
                     Text("Ralph Waldo Emerson", fontSize = 11.sp, color = Color(0xFFE8D8B0), modifier = Modifier.padding(top = 6.dp))
                 }
             }
-            Box(
-                Modifier.align(Alignment.TopEnd).padding(14.dp).size(44.dp).clip(androidx.compose.foundation.shape.CircleShape)
-                    .background(Color(0x66000000)).clickable(onClickLabel = "Close", onClick = onClose),
-                contentAlignment = Alignment.Center,
-            ) { Text("✕", color = Color.White, fontSize = 16.sp) }
             Column(
-                Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(horizontal = 22.dp, vertical = 26.dp),
+                Modifier.fillMaxWidth().padding(start = 22.dp, end = 22.dp, top = 8.dp, bottom = 16.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 Text(t.label, fontFamily = BookSerif, fontSize = 24.sp, color = Color.White)
