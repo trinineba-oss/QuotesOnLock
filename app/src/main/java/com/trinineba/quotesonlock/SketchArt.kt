@@ -43,6 +43,16 @@ internal object SketchArt {
         AppTheme.ASHRAM -> AshramScene()
         AppTheme.YANTRA -> YantraScene()
         AppTheme.L_BAR -> GreenBartenderScene()
+        AppTheme.NIGHT_TRAIN -> NightTrainScene()
+        AppTheme.LIGHTHOUSE -> LighthouseScene()
+        AppTheme.ORRERY -> OrreryScene()
+        AppTheme.WHALE -> WhaleScene()
+        AppTheme.MORNING -> MorningScene()
+        AppTheme.CRANES -> PaperCranesScene()
+        AppTheme.WORDS -> WordsScene()
+        AppTheme.AFFIRM -> AffirmScene()
+        AppTheme.YOU_ARE -> YouAreScene()
+        AppTheme.IRON_HOUR -> IronHourScene()
         else -> null
     }
 
