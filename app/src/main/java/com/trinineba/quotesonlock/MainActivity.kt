@@ -126,6 +126,20 @@ class MainActivity : ComponentActivity() {
         Motion.refresh(this)
         Pause.refresh(this)
         LockTryOn.refresh(this)
+        StoreUpdates.check(this)
+    }
+
+    // A downloaded update the person put off finishes while the app is out of sight.
+    override fun onStop() {
+        super.onStop()
+        if (StoreUpdate.state.value == StoreUpdate.State.Ready && !isChangingConfigurations) StoreUpdates.finish(this)
+    }
+
+    @Deprecated("Play's in-app update flow still reports through here")
+    @Suppress("DEPRECATION")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        StoreUpdates.onResult(requestCode, resultCode)
     }
 
     companion object {
@@ -1825,7 +1839,19 @@ private fun QuotesScreen(
                 Discovery.choose(u, Discovery.done(prefs), Discovery.todays(prefs))?.also { Discovery.markShown(prefs, it.key, u.day) }
             }
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                if (thing != null) {
+                val update by StoreUpdate.state
+                var updateHidden by remember { mutableStateOf(StoreUpdate.hiddenToday(prefs)) }
+                val updateLater by StoreUpdate.laterThisVisit
+                if (StoreUpdate.shows(update, updateHidden, updateLater)) {
+                    // A waiting update takes this spot while it lasts, then gives it back.
+                    StoreUpdateCard(
+                        update,
+                        onUpdate = { (context as? android.app.Activity)?.let { StoreUpdates.start(it) } },
+                        onLater = { StoreUpdate.hideToday(prefs); updateHidden = true },
+                        onRestart = { (context as? android.app.Activity)?.let { StoreUpdates.finish(it) } },
+                        onRestartLater = { StoreUpdate.laterThisVisit.value = true },
+                    )
+                } else if (thing != null) {
                     NewThingCard(
                         thing,
                         onShow = {

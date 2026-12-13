@@ -112,6 +112,8 @@ android {
 dependencies {
     // Google Play's in-app rating card, in the Play build only (it adds no permissions).
     "playImplementation"("com.google.android.play:review:2.0.2")
+    // In-app updates: Play downloads a newer version in the background (StoreUpdates).
+    "playImplementation"("com.google.android.play:app-update:2.1.0")
     implementation("androidx.core:core-ktx:1.15.0")
     implementation("androidx.activity:activity-compose:1.9.3")
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.7")
