@@ -81,6 +81,7 @@ object Reading {
                 .put("route", p.route).put("index", p.index).put("total", p.total).put("at", p.at))
         }
         prefs.readerRecent = a.toString()
+        Adapt.noteDay(prefs, Adapt.placeKey(place.room, place.item))
         LibraryLinks.here.value = place.route
     }
 

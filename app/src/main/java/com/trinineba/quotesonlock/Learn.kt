@@ -204,11 +204,11 @@ private sealed class LearnView {
 
 /** Discover › Learn: today's lesson, review, browsing, topics and what you have learned. */
 @Composable
-fun LearnScreen(onBack: () -> Unit, onOpenAuthor: (String) -> Unit, onOpenPaths: () -> Unit) {
+fun LearnScreen(onBack: () -> Unit, onOpenAuthor: (String) -> Unit, onOpenPaths: () -> Unit, startTopic: String? = null) {
     val context = LocalContext.current
     val prefs = remember { QuotePrefs(context) }
     val bundled = remember { QuoteRepository(context).bundled() }
-    var view by remember { mutableStateOf<LearnView>(LearnView.Hub) }
+    var view by remember { mutableStateOf<LearnView>(if (startTopic != null) LearnView.TopicPage(startTopic) else LearnView.Hub) }
     var refresh by remember { mutableIntStateOf(0) }
     val toHub: () -> Unit = { view = LearnView.Hub; refresh++ }
     when (val v = view) {
@@ -590,6 +590,7 @@ private fun TopicScreen(title: String, prefs: QuotePrefs, bundled: List<Quote>, 
     var at by rememberSaveable(title) { mutableIntStateOf(Learn.topicStep(prefs, title).coerceAtMost(topic.steps.size - 1)) }
     var opened by remember { mutableStateOf<Quote?>(null) }
     var refresh by remember { mutableIntStateOf(0) }
+    androidx.compose.runtime.LaunchedEffect(title) { if (topic.course) Adapt.noteDay(prefs, "course:$title") }
     opened?.let { q -> QuotePageSheet(quote = q, onDismiss = { opened = null }, onOpenAuthor = { opened = null; onOpenAuthor(it) }) }
     if (walking) {
         BackHandler { walking = false; refresh++ }

@@ -268,6 +268,8 @@ fun FindScreen(
     var results by remember { mutableStateOf(FindResults()) }
     var searchedFor by remember { mutableStateOf("") }
     var recent by remember { mutableStateOf(RecentSearches.all(prefs)) }
+    val hourNow = remember { java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY) }
+    val toTry = remember { Explore.pick(Explore.opened(prefs), hourNow, AppMode.simple(prefs)) }
     var opened by remember { mutableStateOf<Quote?>(null) }
     // On a wide screen: the essay title or letter id open in the right-hand pane.
     var paneEssay by rememberSaveable { mutableStateOf<String?>(null) }
@@ -325,6 +327,7 @@ fun FindScreen(
                             recent = recent,
                             onClearRecent = { RecentSearches.clear(prefs); recent = emptyList() },
                             onPick = { query = it }, onOpenPage = onOpenPage,
+                            things = toTry, onRoute = onRoute,
                         )
                     } else {
                         findResults(
@@ -363,7 +366,10 @@ fun FindScreen(
 }
 
 /** Before typing: a few things to try, and the ways in by subject, author and feeling. */
-private fun LazyListScope.findSuggestions(recent: List<String>, onClearRecent: () -> Unit, onPick: (String) -> Unit, onOpenPage: (String) -> Unit) {
+private fun LazyListScope.findSuggestions(
+    recent: List<String>, onClearRecent: () -> Unit, onPick: (String) -> Unit, onOpenPage: (String) -> Unit,
+    things: List<TryThing> = emptyList(), onRoute: (String) -> Unit = {},
+) {
     if (recent.isNotEmpty()) {
         item(key = "f-recent") {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -377,10 +383,20 @@ private fun LazyListScope.findSuggestions(recent: List<String>, onClearRecent: (
             }
         }
     }
-    item(key = "f-try") { FindLabel("TRY") }
+    // Things not opened yet, for this time of day; each drops off once it has been opened from anywhere.
+    if (things.isNotEmpty()) {
+        item(key = "f-things") { FindLabel("THINGS TO TRY") }
+        item(key = "f-things-rows") {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                things.forEach { t -> FindRow(t.title, t.subtitle) { onRoute(t.route) } }
+            }
+        }
+    }
+    item(key = "f-try") { FindLabel(if (things.isEmpty()) "TRY" else "OR SEARCH FOR") }
     item(key = "f-try-chips") {
+        val cal = remember { java.util.Calendar.getInstance() }
         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            listOf("grief", "the sea", "hope", "stars", "Seneca", "Carnival", "friendship", "how a plane flies").forEach { s ->
+            Explore.words(cal.get(java.util.Calendar.HOUR_OF_DAY), cal.get(java.util.Calendar.MONTH)).forEach { s ->
                 FindChip(s, false) { onPick(s) }
             }
         }

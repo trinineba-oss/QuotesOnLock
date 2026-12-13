@@ -49,17 +49,19 @@ import kotlinx.coroutines.delay
 object ThemeGroups {
     val groups: List<Pair<String, List<AppTheme>>> by lazy {
         val listed = listOf(
-            "Night skies" to listOf(AppTheme.STARRY, AppTheme.AURORA, AppTheme.SPACE, AppTheme.LANTERNS),
-            "Water" to listOf(AppTheme.WATER, AppTheme.RAIN, AppTheme.RAIN_NIGHT, AppTheme.NOOK, AppTheme.DROP, AppTheme.JELLY, AppTheme.SEA),
+            "Night skies" to listOf(AppTheme.STARRY, AppTheme.AURORA, AppTheme.SPACE, AppTheme.LANTERNS, AppTheme.NIGHT_DRIVE, AppTheme.NIGHT_TRAIN, AppTheme.ORRERY),
+            "Water" to listOf(AppTheme.WATER, AppTheme.RAIN, AppTheme.RAIN_NIGHT, AppTheme.NOOK, AppTheme.DROP, AppTheme.JELLY, AppTheme.SEA, AppTheme.LIGHTHOUSE, AppTheme.WHALE),
             "Nature" to listOf(AppTheme.BUTTERFLY, AppTheme.PINKFLIES, AppTheme.FIREFLIES, AppTheme.BAMBOO, AppTheme.BLOSSOM, AppTheme.MOUNTAINS, AppTheme.LEAVES),
-            "Art & quiet" to listOf(AppTheme.CLOUDS, AppTheme.L_KISS, AppTheme.ZEN, AppTheme.CANDLE, AppTheme.BOOK, AppTheme.VITRUVIAN),
+            "Art & quiet" to listOf(AppTheme.CLOUDS, AppTheme.MELTING, AppTheme.L_KISS, AppTheme.ZEN, AppTheme.CANDLE, AppTheme.BOOK, AppTheme.VITRUVIAN, AppTheme.MORNING, AppTheme.CRANES),
             "Prints & drawings" to listOf(AppTheme.ONE_LINE, AppTheme.INK_WASH, AppTheme.WOODBLOCK, AppTheme.WOODCUT, AppTheme.ENGRAVING, AppTheme.CYANOTYPE, AppTheme.RISO, AppTheme.WIND, AppTheme.MANUSCRIPT),
-            "Light & glow" to listOf(AppTheme.LIGHTBOX, AppTheme.GLASS, AppTheme.PUPPETS, AppTheme.NEON, AppTheme.DECO, AppTheme.SUNSET, AppTheme.FIREFLY_SHAPES),
+            "Light & glow" to listOf(AppTheme.LIGHTBOX, AppTheme.GLASS, AppTheme.PUPPETS, AppTheme.NEON, AppTheme.DECO, AppTheme.SUNSET, AppTheme.FIREFLY_SHAPES, AppTheme.TERMINAL, AppTheme.L_BAR),
+            "Motivation" to listOf(AppTheme.WORDS, AppTheme.AFFIRM, AppTheme.YOU_ARE, AppTheme.IRON_HOUR),
+            "Yoga & stillness" to listOf(AppTheme.OM, AppTheme.CHAKRA, AppTheme.LOTUS, AppTheme.ASHRAM, AppTheme.YANTRA),
             "Literary" to listOf(AppTheme.BOOKSHOP, AppTheme.ATTIC, AppTheme.STUDY, AppTheme.MOORS, AppTheme.SECRET_GARDEN, AppTheme.RABBIT_HOLE, AppTheme.WIZARD),
             "Evey" to listOf(AppTheme.EVEY),
             "Plain" to listOf(AppTheme.CLASSIC, AppTheme.BLACK),
             "Painted" to listOf(AppTheme.P_TETONS, AppTheme.P_MAROON, AppTheme.P_BIGSUR, AppTheme.P_MONUMENT, AppTheme.P_LAKEDUSK, AppTheme.P_AUTUMN, AppTheme.P_SNOW, AppTheme.P_SUNFLOWERS, AppTheme.P_PLAINS),
-            "Living paintings" to listOf(AppTheme.LAVENDER, AppTheme.SNOW, AppTheme.WAVES, AppTheme.L_BLOSSOM, AppTheme.L_LANTERNS, AppTheme.L_MEADOW, AppTheme.L_CANDLE, AppTheme.L_SPACE, AppTheme.L_BAR),
+            "Living paintings" to listOf(AppTheme.LAVENDER, AppTheme.SNOW, AppTheme.WAVES, AppTheme.L_BLOSSOM, AppTheme.L_LANTERNS, AppTheme.L_MEADOW, AppTheme.L_CANDLE, AppTheme.L_SPACE),
         )
         val rest = AppTheme.entries.filter { t -> listed.none { t in it.second } }
         (if (rest.isEmpty()) listed else listed + ("More" to rest)).filter { it.second.isNotEmpty() }
@@ -77,10 +79,10 @@ object ThemeGroups {
     /** A name for the picks row and three themes that suit the hour, leaving out [skip] (the current and recent ones). */
     fun forNow(hour: Int, skip: Collection<AppTheme>): Pair<String, List<AppTheme>> {
         val (name, list) = when (hour) {
-            in 5..10 -> "This morning" to listOf(AppTheme.BLOSSOM, AppTheme.MOUNTAINS, AppTheme.SECRET_GARDEN, AppTheme.INK_WASH, AppTheme.P_SUNFLOWERS)
+            in 5..10 -> "This morning" to listOf(AppTheme.BLOSSOM, AppTheme.MOUNTAINS, AppTheme.SECRET_GARDEN, AppTheme.INK_WASH, AppTheme.P_SUNFLOWERS, AppTheme.MORNING, AppTheme.IRON_HOUR)
             in 11..16 -> "This afternoon" to listOf(AppTheme.WATER, AppTheme.BUTTERFLY, AppTheme.CYANOTYPE, AppTheme.ONE_LINE, AppTheme.P_BIGSUR)
             in 17..20 -> "This evening" to listOf(AppTheme.BOOKSHOP, AppTheme.CANDLE, AppTheme.LANTERNS, AppTheme.ATTIC, AppTheme.SUNSET)
-            else -> "Tonight" to listOf(AppTheme.EVEY, AppTheme.ZEN, AppTheme.NOOK, AppTheme.RAIN_NIGHT, AppTheme.STARRY)
+            else -> "Tonight" to listOf(AppTheme.EVEY, AppTheme.NIGHT_DRIVE, AppTheme.ZEN, AppTheme.NOOK, AppTheme.RAIN_NIGHT, AppTheme.STARRY)
         }
         return name to list.filter { it !in skip }.take(3)
     }
@@ -195,11 +197,22 @@ private fun GroupRow(name: String, themes: List<AppTheme>, open: Boolean, onTogg
  */
 @Composable
 private fun ThemePreview(t: AppTheme, onTryOn: (() -> Unit)?, onUse: () -> Unit, onClose: () -> Unit) {
-    androidx.compose.ui.window.Dialog(onDismissRequest = onClose, properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)) {
-        Box(Modifier.fillMaxSize().background(Color(0xFF0C0E1C))) {
+    FullScreenDialog(onDismissRequest = onClose) { bars ->
+        // Clear of the status bar and the phone's own buttons or gesture bar: the picture takes what height is left.
+        Column(
+            Modifier.fillMaxSize().background(Color(0xFF0C0E1C)).padding(bars),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
             val pic = themePicture(t)
+            Box(Modifier.fillMaxWidth().padding(top = 10.dp, end = 14.dp), contentAlignment = Alignment.CenterEnd) {
+                Box(
+                    Modifier.size(44.dp).clip(androidx.compose.foundation.shape.CircleShape)
+                        .background(Color(0x66000000)).clickable(onClickLabel = "Close", onClick = onClose),
+                    contentAlignment = Alignment.Center,
+                ) { Text("✕", color = Color.White, fontSize = 16.sp) }
+            }
             Box(
-                Modifier.align(Alignment.TopCenter).padding(top = 48.dp).fillMaxWidth(0.62f).fillMaxHeight(0.6f)
+                Modifier.weight(1f).fillMaxWidth(0.62f).padding(top = 4.dp, bottom = 8.dp)
                     .clip(RoundedCornerShape(22.dp))
                     .background(Brush.verticalGradient(listOf(Color(0xFFE8E4F4), Color(0xFFCFD6EE)))),
             ) {
@@ -212,13 +225,8 @@ private fun ThemePreview(t: AppTheme, onTryOn: (() -> Unit)?, onUse: () -> Unit,
                     Text("Ralph Waldo Emerson", fontSize = 11.sp, color = Color(0xFFE8D8B0), modifier = Modifier.padding(top = 6.dp))
                 }
             }
-            Box(
-                Modifier.align(Alignment.TopEnd).padding(14.dp).size(44.dp).clip(androidx.compose.foundation.shape.CircleShape)
-                    .background(Color(0x66000000)).clickable(onClickLabel = "Close", onClick = onClose),
-                contentAlignment = Alignment.Center,
-            ) { Text("✕", color = Color.White, fontSize = 16.sp) }
             Column(
-                Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(horizontal = 22.dp, vertical = 26.dp),
+                Modifier.fillMaxWidth().padding(start = 22.dp, end = 22.dp, top = 8.dp, bottom = 20.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 Text(t.label, fontFamily = BookSerif, fontSize = 24.sp, color = Color.White)

@@ -1,7 +1,6 @@
 package com.trinineba.quotesonlock
 
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
@@ -48,7 +47,7 @@ class PageCurlState internal constructor(internal val layer: GraphicsLayer) {
         progress.snapTo(0f)
         change()
         try {
-            progress.animateTo(1f, tween(640, easing = FastOutSlowInEasing))
+            progress.animateTo(1f, tween(Moves.ENTER * 2, easing = Moves.ease))
         } finally {
             turning = false
         }

@@ -34,7 +34,35 @@ internal object SketchArt {
         AppTheme.SECRET_GARDEN -> SecretGardenScene()
         AppTheme.WIZARD -> WizardLibraryScene()
         AppTheme.EVEY -> EveyScene()
+        AppTheme.MELTING -> MeltingHoursScene()
+        AppTheme.NIGHT_DRIVE -> NightDriveScene()
+        AppTheme.TERMINAL -> TerminalScene()
+        AppTheme.CHAKRA -> ChakraScene()
+        AppTheme.LOTUS -> LotusScene()
+        AppTheme.OM -> OmScene()
+        AppTheme.ASHRAM -> AshramScene()
+        AppTheme.YANTRA -> YantraScene()
+        AppTheme.L_BAR -> GreenBartenderScene()
+        AppTheme.NIGHT_TRAIN -> NightTrainScene()
+        AppTheme.LIGHTHOUSE -> LighthouseScene()
+        AppTheme.ORRERY -> OrreryScene()
+        AppTheme.WHALE -> WhaleScene()
+        AppTheme.MORNING -> MorningScene()
+        AppTheme.CRANES -> PaperCranesScene()
+        AppTheme.WORDS -> WordsScene()
+        AppTheme.AFFIRM -> AffirmScene()
+        AppTheme.YOU_ARE -> YouAreScene()
+        AppTheme.IRON_HOUR -> IronHourScene()
         else -> null
+    }
+
+    /** The app's resources, for scenes that lay down shipped pictures. */
+    @Volatile var res: android.content.res.Resources? = null
+        private set
+
+    /** Remembers the app's resources (cheap; only the first call stores anything). */
+    fun attach(context: android.content.Context) {
+        if (res == null) res = context.applicationContext.resources
     }
 
     private val live = LinkedHashMap<AppTheme, SketchScene>()

@@ -110,6 +110,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.togetherWith
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
@@ -127,8 +128,23 @@ class MainActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         Motion.refresh(this)
+        Moves.still.value = Moves.animationsOff(this)
         Pause.refresh(this)
         LockTryOn.refresh(this)
+        StoreUpdates.check(this)
+    }
+
+    // A downloaded update the person put off finishes while the app is out of sight.
+    override fun onStop() {
+        super.onStop()
+        if (StoreUpdate.state.value == StoreUpdate.State.Ready && !isChangingConfigurations) StoreUpdates.finish(this)
+    }
+
+    @Deprecated("Play's in-app update flow still reports through here")
+    @Suppress("DEPRECATION")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        StoreUpdates.onResult(requestCode, resultCode)
     }
 
     companion object {
@@ -194,6 +210,7 @@ class MainActivity : ComponentActivity() {
         TimeOfDay.load(prefs)
         NightLight.load(prefs)
         Motion.refresh(this)
+        Moves.still.value = Moves.animationsOff(this)
         Pause.refresh(this)
         LockTryOn.refresh(this)
         Rating.noteFirstOpen(this)
@@ -215,27 +232,29 @@ class MainActivity : ComponentActivity() {
                 }
             }
             QuotesTheme(if (byTime) TimeOfDay.theme(hour) else theme, animate, cardOpacity, auroraIntensity, cardSoftness, motionSpeed) {
-                QuotesScreen(
-                    prefs = prefs,
-                    repo = QuoteRepository(this, prefs),
-                    theme = theme,
-                    animate = animate,
-                    onTheme = { theme = it },
-                    onAnimate = { animate = it },
-                    cardOpacity = cardOpacity,
-                    onCardOpacity = { cardOpacity = it },
-                    cardSoftness = cardSoftness,
-                    onCardSoftness = { cardSoftness = it },
-                    motionSpeed = motionSpeed,
-                    onMotionSpeed = { motionSpeed = it },
-                    auroraIntensity = auroraIntensity,
-                    onAuroraIntensity = { auroraIntensity = it },
-                    openUpdates = openUpdates,
-                    learnRequest = learnRequests.intValue,
-                    worryRequest = worryRequests.intValue,
-                    toolRequest = toolRequests.value,
-                    affirmRequest = affirmRequests.intValue,
-                )
+                Box(with(ScreenMotion) { Modifier.fillMaxSize().screenChange() }) {
+                    QuotesScreen(
+                        prefs = prefs,
+                        repo = QuoteRepository(this@MainActivity, prefs),
+                        theme = theme,
+                        animate = animate,
+                        onTheme = { theme = it },
+                        onAnimate = { animate = it },
+                        cardOpacity = cardOpacity,
+                        onCardOpacity = { cardOpacity = it },
+                        cardSoftness = cardSoftness,
+                        onCardSoftness = { cardSoftness = it },
+                        motionSpeed = motionSpeed,
+                        onMotionSpeed = { motionSpeed = it },
+                        auroraIntensity = auroraIntensity,
+                        onAuroraIntensity = { auroraIntensity = it },
+                        openUpdates = openUpdates,
+                        learnRequest = learnRequests.intValue,
+                        worryRequest = worryRequests.intValue,
+                        toolRequest = toolRequests.value,
+                        affirmRequest = affirmRequests.intValue,
+                    )
+                }
                 WordSheetHost()
             }
         }
@@ -441,6 +460,7 @@ private fun QuotesScreen(
     var lastTool by remember { mutableStateOf<String?>(null) }
     var toolSince by remember { mutableStateOf(0L) }
     LaunchedEffect(tool) {
+        tool?.let { Explore.noteOpened(prefs, "tool:$it") }
         val now = System.currentTimeMillis()
         val t = tool
         if (t != null) {
@@ -501,6 +521,13 @@ private fun QuotesScreen(
     }
     // Open pages of the quote browser, innermost last; empty means the main screen.
     var browse by rememberSaveable(stateSaver = androidx.compose.runtime.saveable.listSaver<List<String>, String>(save = { it }, restore = { it })) { mutableStateOf(emptyList<String>()) }
+    LaunchedEffect(browse) { browse.lastOrNull()?.let { Explore.noteOpened(prefs, "browse:$it") } }
+    // Opening a tool, a book or a page under Settings rises into place; going back settles down. Tabs don't move.
+    ScreenChange(
+        key = tool?.let { "tool:$it" } ?: browse.lastOrNull()?.let { "browse:${browse.size}:$it" } ?: "page:${page.name}",
+        // A tool sits over everything; below it, each page opened from Discover or Settings is one step deeper.
+        depth = (if (tool != null) 100 else 0) + browse.size + (if (page in TABS) 0 else 1),
+    )
     // The question under the home quote; its switch is in Notes & journal, so read it again on coming back.
     val reflectOn = remember(page, browse) { prefs.reflectPrompt }
     val libraryRequest by LibraryLinks.open.collectAsState()
@@ -1061,9 +1088,10 @@ private fun QuotesScreen(
                 val words = remember { Animatable(0f) }
                 LaunchedEffect(Unit) {
                     UiSounds.play(context, UiSounds.Cue.FINISH)
-                    launch { glow.animateTo(1f, tween(1600, easing = androidx.compose.animation.core.LinearOutSlowInEasing)) }
-                    kotlinx.coroutines.delay(250)
-                    words.animateTo(1f, tween(900))
+                    if (Moves.still.value) { glow.snapTo(1f); words.snapTo(1f); return@LaunchedEffect }
+                    launch { glow.animateTo(1f, tween(Moves.ENTER * 5, easing = Moves.ease)) }
+                    kotlinx.coroutines.delay(Moves.QUICK.toLong())
+                    words.animateTo(1f, tween(Moves.ENTER * 3, easing = Moves.ease))
                 }
                 val gold = Color(0xFFF0C46A)
                 SoftCard(
@@ -1342,6 +1370,17 @@ private fun QuotesScreen(
         )
         return
     }
+    browse.lastOrNull()?.takeIf { it.startsWith("learncourse:") }?.let { route ->
+        androidx.compose.runtime.key(route) {
+            LearnScreen(
+                onBack = { browse = browse.dropLast(1) },
+                onOpenAuthor = { browse = browse + BrowsePage.author(it) },
+                onOpenPaths = { browse = browse + "paths" },
+                startTopic = route.removePrefix("learncourse:"),
+            )
+        }
+        return
+    }
     browse.lastOrNull()?.takeIf { it.startsWith("trail:") }?.let { route ->
         val r = route.removePrefix("trail:")
         androidx.compose.runtime.key(r) {
@@ -1612,14 +1651,27 @@ private fun QuotesScreen(
             // Swiping the card: it follows the finger, and past the threshold flies off and the next
             // (left) or previous (right) quote slides in from the other side.
             val swipe = remember { Animatable(0f) }
-            // Next and Previous turn the card like a book page, with a recorded page-turn sound.
+            var savePulse by remember { mutableIntStateOf(0) }
+            val cardView = androidx.compose.ui.platform.LocalView.current
+            // A new quote that didn't come by swiping (Next, the morning's quote, Show on Today) fades in and rises a little.
+            val swiped = remember { booleanArrayOf(false) }
+            var lastText by rememberSaveable { mutableStateOf(current?.text) }
+            val arrive = remember(current?.text) {
+                val play = current?.text != lastText && !swiped[0] && !Moves.still.value
+                lastText = current?.text
+                swiped[0] = false
+                Animatable(if (play) 0f else 1f)
+            }
+            LaunchedEffect(arrive) { arrive.animateTo(1f, Moves.enter()) }
+            // Next and Previous turn the card like a book page, with a recorded page-turn sound. The turn is the
+            // arrival, so the fade-and-rise above steps aside for it (as it does for a swipe).
             val curl = rememberPageCurl()
             fun turnPage(forward: Boolean) {
                 UiSounds.play(context, UiSounds.Cue.PAGE)
+                if (Moves.still.value) { if (forward) nextQuote() else previousQuote(); return }
+                swiped[0] = true
                 scope.launch { curl.turn(forward) { if (forward) nextQuote() else previousQuote() } }
             }
-            var savePulse by remember { mutableIntStateOf(0) }
-            val cardView = androidx.compose.ui.platform.LocalView.current
             // A short drag (about a fingertip) or a quick flick of any length changes the quote.
             val threshold = with(LocalDensity.current) { 36.dp.toPx() }
             val flick = with(LocalDensity.current) { 350.dp.toPx() } // per second
@@ -1647,6 +1699,7 @@ private fun QuotesScreen(
                                     prefs.raw.edit().putInt("swipes", prefs.raw.getInt("swipes", 0) + 1).apply()
                                     UiSounds.play(context, UiSounds.Cue.PAGE)
                                     swipe.animateTo(-width, tween(150))
+                                    swiped[0] = true
                                     nextQuote()
                                     swipe.snapTo(width * 0.5f)
                                     swipe.animateTo(0f, tween(220))
@@ -1656,6 +1709,7 @@ private fun QuotesScreen(
                                     prefs.raw.edit().putInt("swipes", prefs.raw.getInt("swipes", 0) + 1).apply()
                                     UiSounds.play(context, UiSounds.Cue.PAGE)
                                     swipe.animateTo(width, tween(150))
+                                    swiped[0] = true
                                     previousQuote()
                                     swipe.snapTo(-width * 0.5f)
                                     swipe.animateTo(0f, tween(220))
@@ -1684,7 +1738,7 @@ private fun QuotesScreen(
                         paper = androidx.compose.ui.graphics.lerp(MaterialTheme.colorScheme.surfaceContainerHighest, MaterialTheme.colorScheme.onSurface, 0.12f),
                     ),
             ) {
-                Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Column(Modifier.padding(18.dp).graphicsLayer { alpha = arrive.value; translationY = (1f - arrive.value) * 8.dp.toPx() }, verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     val quote = current
                     if (quote == null) {
                         Text(
@@ -1859,7 +1913,56 @@ private fun QuotesScreen(
                 Discovery.choose(u, Discovery.done(prefs), Discovery.todays(prefs))?.also { Discovery.markShown(prefs, it.key, u.day) }
             }
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                if (thing != null) {
+                val update by StoreUpdate.state
+                var updateHidden by remember { mutableStateOf(StoreUpdate.hiddenToday(prefs)) }
+                val updateLater by StoreUpdate.laterThisVisit
+                // The Play build's one-time What's new card, for a build that has notes and has not been dismissed.
+                var whatsNew by remember {
+                    mutableStateOf(
+                        if (BuildConfig.UPDATES) null else WhatsNew.notesFor(BuildConfig.VERSION_CODE.toLong())?.takeIf {
+                            WhatsNew.shows(BuildConfig.VERSION_CODE.toLong(), WhatsNew.seenBuild(WhatsNew.seen(prefs), prefs.welcomeDone, BuildConfig.VERSION_CODE.toLong()), true)
+                        },
+                    )
+                }
+                // Whichever card holds this spot fades out when it's dismissed, and what's below slides up into its place.
+                // The last notes and new thing are kept so a card can still draw itself while it fades.
+                val keptNotes = remember { arrayOfNulls<WhatsNew.Notes>(1) }
+                val keptThing = remember { arrayOfNulls<NewThing>(1) }
+                whatsNew?.let { keptNotes[0] = it }
+                thing?.let { keptThing[0] = it }
+                val slot = when {
+                    StoreUpdate.shows(update, updateHidden, updateLater) -> "update"
+                    whatsNew != null -> "whatsnew"
+                    thing != null -> "thing:" + thing.key
+                    simple -> "day"
+                    else -> ""
+                }
+                androidx.compose.animation.AnimatedContent(
+                    targetState = slot,
+                    transitionSpec = {
+                        (androidx.compose.animation.fadeIn(Moves.enter()) togetherWith androidx.compose.animation.fadeOut(Moves.quick()))
+                            .using(androidx.compose.animation.SizeTransform(clip = false) { _, _ -> Moves.enter() })
+                    },
+                    contentAlignment = Alignment.TopCenter,
+                    label = "home-new",
+                ) { shown ->
+                if (shown == "update") {
+                    // A waiting update takes this spot while it lasts, then gives it back.
+                    StoreUpdateCard(
+                        update,
+                        onUpdate = { (context as? android.app.Activity)?.let { StoreUpdates.start(it) } },
+                        onLater = { StoreUpdate.hideToday(prefs); updateHidden = true },
+                        onRestart = { (context as? android.app.Activity)?.let { StoreUpdates.finish(it) } },
+                        onRestartLater = { StoreUpdate.laterThisVisit.value = true },
+                    )
+                } else if (shown == "whatsnew") {
+                    WhatsNewCard(
+                        keptNotes[0]!!,
+                        onShow = { WhatsNew.markSeen(prefs, BuildConfig.VERSION_CODE.toLong()); whatsNew = null; page = Page.TOOLBOX; tool = "help:features" },
+                        onDismiss = { WhatsNew.markSeen(prefs, BuildConfig.VERSION_CODE.toLong()); whatsNew = null },
+                    )
+                } else if (shown.startsWith("thing:")) {
+                    val thing = keptThing[0]!!
                     NewThingCard(
                         thing,
                         onShow = {
@@ -1874,8 +1977,9 @@ private fun QuotesScreen(
                         },
                         onNotNow = { Discovery.answer(prefs, thing.key); answered++ },
                     )
-                } else if (simple) {
+                } else if (shown == "day") {
                     DayLine(prefs, onAffirm = { page = Page.TOOLBOX; tool = "affirm:today" }, onOnThisDay = { LibraryLinks.open.value = "onthisday" })
+                }
                 }
             }
         }
@@ -1905,7 +2009,14 @@ private fun QuotesScreen(
         item(key = "ds-m3") { MoodCard("🌧", "I'm going through something", "Gentle words, a breathing space", Color(0xFF7A4A6A)) { page = Page.TOOLBOX } }
         item(key = "ds-read") {
             val essay = remember { AppMode.ofTheDay(runCatching { Essays.all(context) }.getOrDefault(emptyList()), java.util.Calendar.getInstance().get(java.util.Calendar.DAY_OF_YEAR)) }
-            if (essay != null) Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            // Partway through something come back to on two or more days: the same card offers to carry on.
+            val carry = remember(page, browse) {
+                if (Adapt.on(prefs)) Adapt.choose(Adapt.candidates(context, prefs), Adapt.days(prefs), Discovery.today()) else null
+            }
+            if (carry != null) Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                DiscoverLabel("Carry on")
+                CarryOnCard(carry, essay?.title, onOpen = { browse = listOf(carry.route) }, onEssay = { essay?.let { browse = listOf("essays:" + it.title) } })
+            } else if (essay != null) Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 DiscoverLabel("To read today")
                 SoftCard(Modifier.fillMaxWidth(), onClick = { browse = listOf("essays:" + essay.title) }) {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -2101,6 +2212,21 @@ private fun QuotesScreen(
                 if (simple) "Simple keeps the essentials on each page. The rest is one tap behind More." else "Every page shows all it has. Simple keeps only the essentials.",
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+            if (simple) {
+                var adapt by remember { mutableStateOf(Adapt.on(prefs)) }
+                SoftCard(Modifier.fillMaxWidth().padding(top = 4.dp)) {
+                    Row(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f).padding(end = 12.dp)) {
+                            Text("Let Simple adapt to what I use", style = MaterialTheme.typography.bodyLarge)
+                            Text(
+                                "Discover can offer to carry on where you left off, and Haven's suggestion leans on what has helped. Nothing is added to the pages.",
+                                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                        Switch(checked = adapt, onCheckedChange = { adapt = it; Adapt.setOn(prefs, it) })
+                    }
+                }
+            }
         }
     }
 
@@ -3197,7 +3323,7 @@ private fun QuotesScreen(
         item(key = "ts-now") {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 DiscoverLabel("For right now")
-                ListenNowCard { guideBack = null; tool = it }
+                ListenNowCard(adapt = Adapt.on(prefs)) { guideBack = null; tool = it }
             }
         }
         item(key = "ts-tiles") {
@@ -3332,7 +3458,10 @@ private fun QuotesScreen(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-                downloadProgress?.let { LinearProgressIndicator(progress = { it }, modifier = Modifier.fillMaxWidth()) }
+                downloadProgress?.let { target ->
+                    val shown by androidx.compose.animation.core.animateFloatAsState(target, Moves.enter(), label = "download")
+                    LinearProgressIndicator(progress = { shown }, modifier = Modifier.fillMaxWidth())
+                }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     if (release != null && release.build > currentBuild) {
                         Button(onClick = { installUpdate(release) }, enabled = !updateBusy) {
@@ -3487,17 +3616,10 @@ private fun QuotesScreen(
             }
         },
     ) { innerPadding ->
-        // A new page fades in and rises a few dp into place, so a tab switch feels like turning to it, not a cut.
-        val arrive = remember { Animatable(1f) }
-        LaunchedEffect(page) {
-            arrive.snapTo(0f)
-            arrive.animateTo(1f, tween(280, easing = androidx.compose.animation.core.LinearOutSlowInEasing))
-        }
         LazyColumn(
             state = listState,
             // The list runs under the floating tab bar and stops just clear of it.
-            modifier = Modifier.fillMaxSize().padding(top = innerPadding.calculateTopPadding())
-                .graphicsLayer { alpha = 0.25f + 0.75f * arrive.value; translationY = 10.dp.toPx() * (1f - arrive.value) },
+            modifier = Modifier.fillMaxSize().padding(top = innerPadding.calculateTopPadding()),
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 16.dp + innerPadding.calculateBottomPadding()),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
@@ -3571,12 +3693,12 @@ private fun ThemeWash(
     LaunchedEffect(target) {
         if (target == shown) return@LaunchedEffect
         val themeChanged = target.first != shown.first
-        previous = if (themeChanged) shown else null
+        previous = if (themeChanged && !Moves.still.value) shown else null
         shown = target
-        if (themeChanged) {
+        if (themeChanged && !Moves.still.value) {
             try {
                 wash.snapTo(0f)
-                wash.animateTo(1f, tween(1000, easing = androidx.compose.animation.core.FastOutSlowInEasing))
+                wash.animateTo(1f, tween(Moves.ENTER * 3, easing = Moves.ease))
             } finally {
                 previous = null
             }

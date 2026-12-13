@@ -61,6 +61,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -149,43 +152,28 @@ internal fun QuoteAction(
     label: String,
     enabled: Boolean = true,
     tint: Color? = null,
-    /** Each time this goes up, the button blooms: the icon swells and settles, with a soft glow behind it. */
+    /** Each time this goes up, the button gives a small press: it dips and comes back, confirming the tap. */
     pulse: Int = 0,
     onClick: () -> Unit,
 ) {
-    val color = (tint ?: MaterialTheme.colorScheme.primary).copy(alpha = if (enabled) 1f else 0.38f)
+    val color by androidx.compose.animation.animateColorAsState(
+        (tint ?: MaterialTheme.colorScheme.primary).copy(alpha = if (enabled) 1f else 0.38f), Moves.quick(), label = "action",
+    )
     val bloom = remember { androidx.compose.animation.core.Animatable(0f) }
-    // A few petals drift out from the button as it blooms, and fade.
-    val petals = remember { androidx.compose.animation.core.Animatable(1f) }
     LaunchedEffect(pulse) {
         if (pulse > 0) {
-            launch {
-                petals.snapTo(0f)
-                petals.animateTo(1f, androidx.compose.animation.core.tween(720, easing = androidx.compose.animation.core.LinearOutSlowInEasing))
-            }
             bloom.snapTo(0f)
-            bloom.animateTo(1f, androidx.compose.animation.core.tween(160))
-            bloom.animateTo(0f, androidx.compose.animation.core.spring(dampingRatio = 0.4f, stiffness = 300f))
+            if (!Moves.still.value) {
+                bloom.animateTo(1f, androidx.compose.animation.core.tween(Moves.QUICK / 2, easing = Moves.ease))
+                bloom.animateTo(0f, Moves.quick())
+            }
         }
     }
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Box(
             modifier = Modifier
                 .size(48.dp)
-                .graphicsLayer { scaleX = 1f + 0.22f * bloom.value; scaleY = 1f + 0.22f * bloom.value }
-                .drawBehind {
-                    if (bloom.value > 0f) drawCircle(color.copy(alpha = 0.35f * bloom.value), radius = size.minDimension * (0.5f + 0.35f * bloom.value))
-                    val t = petals.value
-                    if (t < 1f) for (i in 0 until 7) {
-                        val a = i / 7f * 2f * Math.PI.toFloat() - Math.PI.toFloat() / 2f
-                        val d = size.minDimension * (0.45f + 0.55f * t)
-                        drawCircle(
-                            color.copy(alpha = 0.9f * (1f - t)),
-                            radius = 3.dp.toPx() * (1f - 0.6f * t),
-                            center = center + androidx.compose.ui.geometry.Offset(kotlin.math.cos(a) * d, kotlin.math.sin(a) * d - 4.dp.toPx() * t),
-                        )
-                    }
-                }
+                .graphicsLayer { scaleX = 1f - 0.1f * bloom.value; scaleY = 1f - 0.1f * bloom.value }
                 .clip(CircleShape)
                 .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.07f))
                 .border(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f), CircleShape)
@@ -351,6 +339,24 @@ internal fun themePicture(option: AppTheme): Int? = when (option) {
     AppTheme.SECRET_GARDEN -> R.drawable.secretgarden_frame
     AppTheme.WIZARD -> R.drawable.wizard_frame
     AppTheme.EVEY -> R.drawable.evey_frame
+    AppTheme.MELTING -> R.drawable.melting_frame
+    AppTheme.NIGHT_DRIVE -> R.drawable.night_drive_frame
+    AppTheme.NIGHT_TRAIN -> R.drawable.night_train_frame
+    AppTheme.LIGHTHOUSE -> R.drawable.lighthouse_frame
+    AppTheme.ORRERY -> R.drawable.orrery_frame
+    AppTheme.WHALE -> R.drawable.whale_frame
+    AppTheme.MORNING -> R.drawable.morning_frame
+    AppTheme.CRANES -> R.drawable.cranes_frame
+    AppTheme.WORDS -> R.drawable.words_frame
+    AppTheme.AFFIRM -> R.drawable.affirm_frame
+    AppTheme.YOU_ARE -> R.drawable.you_are_frame
+    AppTheme.IRON_HOUR -> R.drawable.iron_hour_frame
+    AppTheme.TERMINAL -> R.drawable.terminal_frame
+    AppTheme.CHAKRA -> R.drawable.chakra_frame
+    AppTheme.LOTUS -> R.drawable.lotus_frame
+    AppTheme.OM -> R.drawable.om_frame
+    AppTheme.ASHRAM -> R.drawable.ashram_frame
+    AppTheme.YANTRA -> R.drawable.yantra_frame
     AppTheme.SNOW -> R.drawable.snow_frame
     AppTheme.CANDLE -> R.drawable.candle_frame
     AppTheme.FIREFLIES -> R.drawable.fireflies_frame
@@ -579,70 +585,66 @@ internal fun FloatingTabBar(items: List<TabItem>, selected: Int, onSelect: (Int)
     val view = androidx.compose.ui.platform.LocalView.current
     val shape = RoundedCornerShape(26.dp)
     val context = androidx.compose.ui.platform.LocalContext.current
-    val pillColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.16f)
-    val pill = remember { androidx.compose.animation.core.Animatable(selected.coerceAtLeast(0).toFloat()) }
-    LaunchedEffect(selected) {
-        if (selected >= 0) pill.animateTo(selected.toFloat(), androidx.compose.animation.core.spring(dampingRatio = 0.7f, stiffness = 380f))
-    }
     Box(
         Modifier.fillMaxWidth()
             .windowInsetsPadding(WindowInsets.navigationBars)
             .padding(start = 14.dp, end = 14.dp, bottom = 10.dp, top = 4.dp),
     ) {
-        Row(
+        // One highlight for the whole bar: it slides to the tab you tap instead of jumping.
+        var barAt by remember { mutableStateOf(androidx.compose.ui.geometry.Offset.Zero) }
+        val pills = remember { androidx.compose.runtime.mutableStateMapOf<Int, androidx.compose.ui.geometry.Rect>() }
+        val target = pills[selected]
+        val slide = remember { androidx.compose.animation.core.Animatable(-1f) }
+        LaunchedEffect(target?.left) {
+            val left = target?.left ?: return@LaunchedEffect
+            if (slide.value < 0f || Moves.still.value) slide.snapTo(left) else slide.animateTo(left, Moves.enter())
+        }
+        val density = androidx.compose.ui.platform.LocalDensity.current
+        Box(
             Modifier.fillMaxWidth().height(66.dp)
                 .shadow(10.dp, shape, ambientColor = Color.Black.copy(alpha = 0.4f), spotColor = Color.Black.copy(alpha = 0.4f))
                 .clip(shape)
                 .background(MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.92f))
                 .border(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f), shape)
-                // The highlight glides to the new tab, with a little overshoot, instead of jumping.
-                .drawBehind {
-                    if (selected < 0 || items.isEmpty()) return@drawBehind
-                    val slot = size.width / items.size
-                    val w = 54.dp.toPx(); val h = 30.dp.toPx()
-                    val cx = slot * (pill.value + 0.5f)
-                    drawRoundRect(
-                        pillColor,
-                        topLeft = androidx.compose.ui.geometry.Offset(cx - w / 2f, size.height / 2f - 24.5.dp.toPx()),
-                        size = androidx.compose.ui.geometry.Size(w, h),
-                        cornerRadius = androidx.compose.ui.geometry.CornerRadius(14.dp.toPx()),
+                .onGloballyPositioned { barAt = it.positionInRoot() },
+        ) {
+            if (target != null && slide.value >= 0f) {
+                with(density) {
+                    Box(
+                        Modifier
+                            .offset { androidx.compose.ui.unit.IntOffset((slide.value - barAt.x).toInt(), (target.top - barAt.y).toInt()) }
+                            .size(target.width.toDp(), target.height.toDp())
+                            .clip(RoundedCornerShape(14.dp))
+                            .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.16f)),
                     )
                 }
-                .selectableGroup(),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            items.forEachIndexed { i, item ->
-                val on = i == selected
-                val lift by androidx.compose.animation.core.animateFloatAsState(
-                    if (on) 1f else 0f, androidx.compose.animation.core.spring(dampingRatio = 0.45f, stiffness = 500f), label = "lift",
-                )
-                val color by androidx.compose.animation.animateColorAsState(
-                    if (on) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant, label = "tab",
-                )
-                Column(
-                    Modifier.weight(1f).fillMaxHeight()
-                        .selectable(selected = on, role = androidx.compose.ui.semantics.Role.Tab) {
-                            if (!on) {
-                                view.performHapticFeedback(android.view.HapticFeedbackConstants.CLOCK_TICK)
-                                UiSounds.play(context, UiSounds.Cue.TAB)
-                            }
-                            onSelect(i)
-                        },
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center,
-                ) {
-                    Box(
-                        Modifier.clip(RoundedCornerShape(14.dp))
-                            .padding(horizontal = 16.dp, vertical = 4.dp),
-                    ) {
-                        Icon(
-                            painterResource(item.icon), contentDescription = null, tint = color,
-                            modifier = Modifier.size(22.dp).graphicsLayer {
-                                scaleX = 1f + 0.08f * lift; scaleY = 1f + 0.08f * lift; translationY = -1.dp.toPx() * lift
+            }
+            Row(Modifier.fillMaxSize().selectableGroup(), verticalAlignment = Alignment.CenterVertically) {
+                items.forEachIndexed { i, item ->
+                    val on = i == selected
+                    val color by androidx.compose.animation.animateColorAsState(
+                        if (on) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant, Moves.enter(), label = "tab",
+                    )
+                    Column(
+                        Modifier.weight(1f).fillMaxHeight()
+                            .selectable(selected = on, role = androidx.compose.ui.semantics.Role.Tab) {
+                                if (!on) {
+                                    view.performHapticFeedback(android.view.HapticFeedbackConstants.CLOCK_TICK)
+                                    UiSounds.play(context, UiSounds.Cue.TAB)
+                                }
+                                onSelect(i)
                             },
-                        )
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Center,
+                    ) {
+                        Box(
+                            Modifier.onGloballyPositioned { c ->
+                                val at = c.positionInRoot()
+                                pills[i] = androidx.compose.ui.geometry.Rect(at, androidx.compose.ui.geometry.Size(c.size.width.toFloat(), c.size.height.toFloat()))
+                            }.padding(horizontal = 16.dp, vertical = 4.dp),
+                        ) { Icon(painterResource(item.icon), contentDescription = null, tint = color, modifier = Modifier.size(22.dp)) }
+                        Text(item.label, style = MaterialTheme.typography.labelSmall, color = color, modifier = Modifier.padding(top = 3.dp), maxLines = 1)
                     }
-                    Text(item.label, style = MaterialTheme.typography.labelSmall, color = color, modifier = Modifier.padding(top = 3.dp), maxLines = 1)
                 }
             }
         }

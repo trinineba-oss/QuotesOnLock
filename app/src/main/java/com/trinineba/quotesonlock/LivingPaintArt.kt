@@ -52,7 +52,6 @@ internal object LivingPaintArt {
         AppTheme.L_MEADOW -> R.drawable.living_meadow
         AppTheme.L_CANDLE -> R.drawable.living_candle
         AppTheme.L_SPACE -> R.drawable.living_space
-        AppTheme.L_BAR -> R.drawable.living_bar
         AppTheme.L_KISS -> R.drawable.living_kiss
         else -> null
     }
@@ -161,7 +160,6 @@ internal object LivingPaintArt {
             AppTheme.L_MEADOW -> meadow(canvas, b, w, h, t)
             AppTheme.L_SPACE -> { plain(canvas, b); stars(canvas, w, h, t) }
             AppTheme.L_CANDLE -> { plain(canvas, b); candle(canvas, b, t) }
-            AppTheme.L_BAR -> bar(canvas, b, w, h, t)
             AppTheme.L_KISS -> kiss(context, canvas, b, w, h, t)
             else -> waves(canvas, b, w, h, t)
         }
@@ -532,95 +530,6 @@ internal object LivingPaintArt {
         c.drawOval(rect, flamePaint)
     }
 
-    // ---- the bar at night: a slow pan along the bar, lamps that breathe, glints on the glass, dust in the light --
-
-    /** The two pendant lamps (as a share of the picture's width and height). */
-    private val barLamps = floatArrayOf(0.125f, 0.172f, 0.557f, 0.112f)
-
-    /** Bright points on bottles and glasses where light catches, now and then. */
-    private val barGlints = floatArrayOf(
-        0.364f, 0.504f, 0.300f, 0.513f, 0.304f, 0.571f, 0.137f, 0.576f, 0.893f, 0.538f, 0.352f, 0.568f, 0.020f, 0.533f,
-        0.205f, 0.299f, 0.362f, 0.451f, 0.850f, 0.539f, 0.894f, 0.568f, 0.827f, 0.569f, 0.227f, 0.423f, 0.162f, 0.491f,
-        0.981f, 0.538f, 0.444f, 0.557f, 0.305f, 0.198f, 0.756f, 0.210f, 0.595f, 0.248f, 0.975f, 0.411f, 0.976f, 0.466f,
-        0.263f, 0.537f, 0.162f, 0.539f, 0.131f, 0.166f, 0.020f, 0.194f, 0.968f, 0.276f,
-    )
-
-    /** Dust: which lamp each mote drifts under, where in its light, and how it wanders. */
-    private val barDust = Random(21).let { r -> List(70) { floatArrayOf(r.nextInt(2).toFloat(), r.nextFloat(), r.nextFloat(), r.nextFloat() * 50f, 0.3f + r.nextFloat() * 0.7f) } }
-
-    private fun bar(c: Canvas, b: Bitmap, w: Float, h: Float, t: Float) {
-        // The picture fills the height and pans slowly from the lamps and shelves to the bartender and back,
-        // about two and a half minutes there and back, easing at each end.
-        sc = h / b.height * (1.03f + 0.012f * sin(2 * PI * t / 47.0).toFloat())
-        val bw = b.width * sc
-        val bh = b.height * sc
-        val pan = 0.5f - 0.5f * cos(2 * PI * t / 150.0).toFloat()
-        ox = if (bw > w) -(bw - w) * pan else (w - bw) / 2f
-        oy = (h - bh) / 2f
-        plain(c, b)
-        // the lamps breathe: a warm halo that swells and dims, never in step with each other
-        for (i in 0 until 2) {
-            val lx = ox + barLamps[i * 2] * bw
-            val ly = oy + barLamps[i * 2 + 1] * bh
-            val breath = 0.72f + 0.2f * (0.5f + 0.5f * noise(t * 0.25f, 30 + i)) + 0.08f * noise(t * 3.1f, 40 + i)
-            val r = bh * 0.15f * (0.92f + 0.12f * breath)
-            // light adds to the picture rather than painting over it, so it glows
-            lightPaint.xfermode = addLight
-            lightPaint.shader = RadialGradient(lx, ly, r,
-                intArrayOf(argb(0.55f * breath, 255, 180, 90), argb(0.2f * breath, 230, 140, 60), argb(0f, 200, 120, 50)),
-                floatArrayOf(0f, 0.3f, 1f), Shader.TileMode.CLAMP)
-            c.drawCircle(lx, ly, r, lightPaint)
-            // a soft cone of light falling below it
-            val cr = bh * 0.3f
-            lightPaint.shader = RadialGradient(lx, ly + cr * 0.55f, cr,
-                intArrayOf(argb(0.12f * breath, 255, 180, 100), argb(0f, 255, 180, 100)), null, Shader.TileMode.CLAMP)
-            c.save(); c.scale(0.6f, 1f, lx, ly)
-            c.drawCircle(lx, ly + cr * 0.55f, cr, lightPaint)
-            c.restore()
-        }
-        lightPaint.shader = null
-        lightPaint.xfermode = null
-        val d = dot ?: return
-        // glints: now and then the light catches a bottle or a glass, flares softly and fades
-        val n = barGlints.size / 2
-        for (i in 0 until n) {
-            val phase = ((t * 0.07f + i * 0.618f) % 1f + 1f) % 1f
-            if (phase > 0.05f) continue
-            val k = sin(PI.toFloat() * phase / 0.05f)
-            val gx = ox + barGlints[i * 2] * bw
-            val gy = oy + barGlints[i * 2 + 1] * bh
-            if (gx < -20f || gx > w + 20f) continue
-            val r = 7f * s * (0.6f + 0.6f * k)
-            paint.alpha = (0.8f * k * 255).toInt()
-            rect.set(gx - r, gy - r, gx + r, gy + r)
-            c.drawBitmap(d, null, rect, paint)
-            fill.color = argb(0.55f * k, 255, 236, 200)
-            fill.strokeWidth = 1.2f * s
-            c.drawLine(gx - r * 1.9f, gy, gx + r * 1.9f, gy, fill)
-            c.drawLine(gx, gy - r * 1.4f, gx, gy + r * 1.4f, fill)
-        }
-        // dust drifting slowly in the lamplight, brightest near the lamps
-        for (m in barDust) {
-            val li = m[0].toInt()
-            val lx = barLamps[li * 2]
-            val ly = barLamps[li * 2 + 1]
-            val seed = m[3]
-            val u = m[1] + 0.05f * noise(t * 0.05f + seed, 50)
-            val v = ((m[2] + t * 0.004f * m[4]) % 1f)
-            val px = lx + (u - 0.5f) * 0.26f * (0.3f + v)
-            val py = ly + 0.03f + v * 0.42f + 0.01f * noise(t * 0.08f + seed, 51)
-            val x = ox + px * bw
-            val y = oy + py * bh
-            if (x < -10f || x > w + 10f) continue
-            val glow = (1f - 0.75f * v).coerceIn(0f, 1f) * (0.6f + 0.4f * noise(t * 0.6f + seed, 52))
-            dustPaint.alpha = (1.3f * glow * (0.5f + 0.5f * m[4]) * 255).toInt().coerceIn(0, 255)
-            val r = (2f + 2.6f * m[4]) * s
-            rect.set(x - r, y - r, x + r, y + r)
-            c.drawBitmap(d, null, rect, dustPaint)
-        }
-        paint.alpha = 255
-    }
-
     // The Kiss: where the gold is (a warm colour, its alpha the amount of gold), and the gold flecks that glint.
     private var kissGold: Bitmap? = null
     private val kissMatrix = android.graphics.Matrix()
@@ -680,12 +589,6 @@ internal object LivingPaintArt {
             c.drawLine(gx, gy - r * 2.2f, gx, gy + r * 2.2f, fill)
         }
         paint.alpha = 255
-    }
-
-    private val addLight = PorterDuffXfermode(PorterDuff.Mode.ADD)
-    private val dustPaint = Paint(Paint.FILTER_BITMAP_FLAG).apply {
-        xfermode = PorterDuffXfermode(PorterDuff.Mode.ADD)
-        colorFilter = android.graphics.PorterDuffColorFilter(0xFFFFD9A0.toInt(), PorterDuff.Mode.MULTIPLY)
     }
 
     private fun argb(a: Float, r: Int, g: Int, b: Int): Int = ((a.coerceIn(0f, 1f) * 255).toInt() shl 24) or (r shl 16) or (g shl 8) or b

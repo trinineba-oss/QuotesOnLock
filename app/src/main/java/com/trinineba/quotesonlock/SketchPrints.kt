@@ -637,9 +637,9 @@ internal class EngravingScene : SketchScene() {
         }
         // the plate mark, a ruled border and an empty cartouche for the title
         k.ss(hex(0x21180f)); k.lw = 3f; k.strokeRect(60f, 60f, SW - 120f, SH - 120f); k.lw = 1f; k.strokeRect(48f, 48f, SW - 96f, SH - 96f)
-        k.fs(hex(0xf2e9d5)); k.beginPath(); k.ellipse(540f, 2180f, 200f, 50f, 0f, 0f, 7f); k.fill(); k.lw = 2f; k.stroke()
-        k.beginPath(); k.ellipse(540f, 2180f, 186f, 40f, 0f, 0f, 7f); k.stroke()
-        k.fs(rgba(33, 24, 15, .6f)); k.fillRect(440f, 2176f, 200f, 6f)
+        k.fs(hex(0xf2e9d5)); k.beginPath(); k.ellipse(540f, 1880f, 200f, 50f, 0f, 0f, 7f); k.fill(); k.lw = 2f; k.stroke()
+        k.beginPath(); k.ellipse(540f, 1880f, 186f, 40f, 0f, 0f, 7f); k.stroke()
+        k.fs(rgba(33, 24, 15, .6f)); k.fillRect(440f, 1876f, 200f, 6f)
     }
 
     private companion object {

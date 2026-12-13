@@ -283,7 +283,7 @@ internal class GardenScene : SketchScene() {
         }
         k.fs(rgba(110, 150, 90, .85f))
         for (e in arrayOf(floatArrayOf(300f, 400f, 0.8f), floatArrayOf(470f, 330f, -0.4f), floatArrayOf(180f, 460f, 2.2f))) ell(k, e[0], e[1], 40f, 14f, e[2])
-        // cosmos at the foot: stems, feathery leaves, open flowers
+        // cosmos at the foot (their heads kept above the tab bar): stems, feathery leaves, open flowers
         for (f in FLOWERS) {
             val x = f[0]; val y = f[1]
             k.ss(hex(0x5f8a5a)); k.lw = 7f; k.beginPath(); k.moveTo(x + 30f, SH + 20f); k.quadTo(x - 20f, y + 140f, x, y); k.stroke()
@@ -442,10 +442,10 @@ internal class GardenScene : SketchScene() {
         /** Pixels per wing unit in the sharp wing pictures. */
         const val WING_PX = 160f
         val FLOWERS = arrayOf(
-            floatArrayOf(230f, 2060f, 70f, 0xf8c6d8.toFloat()), floatArrayOf(520f, 2130f, 84f, 0xffffff.toFloat()), floatArrayOf(840f, 2040f, 76f, 0xf39bbd.toFloat()),
-            floatArrayOf(980f, 2190f, 60f, 0xf8c6d8.toFloat()), floatArrayOf(90f, 2210f, 58f, 0xf39bbd.toFloat()),
+            floatArrayOf(230f, 1880f, 70f, 0xf8c6d8.toFloat()), floatArrayOf(520f, 1930f, 84f, 0xffffff.toFloat()), floatArrayOf(840f, 1860f, 76f, 0xf39bbd.toFloat()),
+            floatArrayOf(980f, 1990f, 60f, 0xf8c6d8.toFloat()), floatArrayOf(90f, 2010f, 58f, 0xf39bbd.toFloat()),
         )
         /** Where butterflies come to rest: the white cosmos, and a blossom on the branch. */
-        val PERCH = floatArrayOf(520f, 2130f, 372f, 440f)
+        val PERCH = floatArrayOf(520f, 1930f, 372f, 440f)
     }
 }

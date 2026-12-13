@@ -101,12 +101,19 @@ android {
     testOptions {
         // Plain JVM tests: Android calls that sneak in return defaults instead of throwing.
         unitTests.isReturnDefaultValues = true
+        // The opt-in theme sheet (ThemeBarSheetTest) renders real drawables and pictures under Robolectric.
+        unitTests.isIncludeAndroidResources = true
+        // Left out of ordinary runs: it starts Robolectric, which downloads Android itself, and does nothing without
+        // THEME_SHEET. Set THEME_SHEET=1 to include it.
+        unitTests.all { if (System.getenv("THEME_SHEET") == null) it.exclude("**/ThemeBarSheetTest*") }
     }
 }
 
 dependencies {
     // Google Play's in-app rating card, in the Play build only (it adds no permissions).
     "playImplementation"("com.google.android.play:review:2.0.2")
+    // In-app updates: Play downloads a newer version in the background (StoreUpdates).
+    "playImplementation"("com.google.android.play:app-update:2.1.0")
     implementation("androidx.core:core-ktx:1.15.0")
     implementation("androidx.activity:activity-compose:1.9.3")
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.7")
@@ -118,4 +125,8 @@ dependencies {
     implementation("androidx.compose.material3:material3")
 
     testImplementation("junit:junit:4.13.2")
+    // Only for the opt-in theme sheet (ThemeBarSheetTest): renders every theme with the tab bar outlined.
+    testImplementation("org.robolectric:robolectric:4.14.1")
+    testImplementation("androidx.compose.ui:ui-test-junit4")
+    debugImplementation("androidx.compose.ui:ui-test-manifest")
 }

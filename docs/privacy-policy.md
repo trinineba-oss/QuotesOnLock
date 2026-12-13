@@ -1,6 +1,6 @@
 # Quotes on Lock: privacy policy
 
-*Last updated: 2 December 2026*
+*Last updated: 12 December 2026*
 
 Quotes on Lock is a reading and quiet-moments app: quotes on your lock screen, books and essays to read, and calm tools such as breathing, sounds and guided sessions. It is built to keep everything on your phone.
 
@@ -21,9 +21,10 @@ To work, the app keeps these on your phone only, in its private storage:
 - your settings (theme, schedule, which authors and themes are on);
 - the quotes you save as favourites, your collections and your own quotes;
 - notes, journal entries and reflections you write;
-- what you write in Solace's tools (worries put down for later, your lifeline letter, thought records);
+- what you write in Haven's tools (worries put down for later, your lifeline letter, thought records);
 - a short private record of which calm tools you used and whether they helped, shown back to you as "What helps you" (over the last 30 days);
 - your reading places and bookmarks;
+- a short private record of which parts of the app you have opened, which days in the last two weeks you came back to something you're partway through, and how often you visit in the morning or evening, so the app can offer to carry on where you left off and suggest things you haven't tried yet;
 - your last few searches, so you can repeat them (you can clear them in search).
 
 None of this leaves the phone unless you choose to:
@@ -55,7 +56,7 @@ The app is not directed at children under 13.
 
 ## Not a medical service
 
-Solace offers gentle companions for hard moments. It is not a replacement for care from people who know you or from a professional, and it is not an emergency service.
+Haven offers gentle companions for hard moments. It is not a replacement for care from people who know you or from a professional, and it is not an emergency service.
 
 ## Changes and contact
 

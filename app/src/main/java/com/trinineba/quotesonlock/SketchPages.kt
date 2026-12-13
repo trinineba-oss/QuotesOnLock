@@ -158,7 +158,7 @@ internal class ManuscriptScene : SketchScene() {
         val r2 = Rnd(5)
         var y = 1600f
         var row = 0
-        while (y < 2140f) {
+        while (y < 1960f) { // the script stops above the tab bar
             var x = if (y < 1720f) 370f else 230f
             k.fs(if (row == 4) rgba(170, 40, 30, .8f) else rgba(40, 30, 25, .6f))
             while (x < 850f) { val w = 26f + r2.f() * 80f; k.fillRect(x, y, min(w, 860f - x), 8f); x += w + 14f }

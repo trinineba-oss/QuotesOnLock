@@ -12,7 +12,9 @@ import kotlin.math.sqrt
 internal class SecretGardenScene : SketchScene() {
     override val still = 10f
 
-    // the door sits low in the wall, below where the quote card goes
+    // the door sits low in the wall, below where the quote card goes; the whole garden is lifted by [LIFT] so the
+    // lawn and what stands on it clear the tab bar
+    private val LIFT = 110f
     private val dx0 = 390f
     private val dx1 = 690f
     private val dy0 = 1520f
@@ -152,21 +154,21 @@ internal class SecretGardenScene : SketchScene() {
         }
         // a watering can and a spade, left by the path
         k.saved {
-            k.translate(210f, 2150f); k.fs(hex(0x5a7a7a)); k.beginPath(); k.moveTo(-70f, 70f); k.lineTo(-60f, -40f); k.lineTo(60f, -40f); k.lineTo(70f, 70f); k.closePath(); k.fill(); k.fs(hex(0x6e9090)); k.fillRect(-60f, -46f, 120f, 12f)
+            k.translate(210f, 2030f); k.fs(hex(0x5a7a7a)); k.beginPath(); k.moveTo(-70f, 70f); k.lineTo(-60f, -40f); k.lineTo(60f, -40f); k.lineTo(70f, 70f); k.closePath(); k.fill(); k.fs(hex(0x6e9090)); k.fillRect(-60f, -46f, 120f, 12f)
             k.ss(hex(0x5a7a7a)); k.lw = 10f; k.beginPath(); k.arc(0f, -40f, 46f, PIF, 0f); k.stroke(); k.lw = 14f; k.line(60f, 40f, 150f, -50f); k.fs(hex(0x4a6a6a)); ell(k, 156f, -56f, 20f, 10f, -0.8f)
             k.fs(rgba(255, 255, 255, .18f)); k.fillRect(-48f, -30f, 12f, 90f); k.fs(rgba(0, 0, 0, .2f)); k.oval(10f, 74f, 90f, 12f)
         }
         k.saved {
-            k.translate(900f, 2080f); k.rotate(0.12f); k.fs(hex(0x7a5a3a)); k.fillRect(-7f, -300f, 14f, 230f)
+            k.translate(900f, 2050f); k.rotate(0.12f); k.fs(hex(0x7a5a3a)); k.fillRect(-7f, -300f, 14f, 230f)
             k.ss(hex(0x7a5a3a)); k.lw = 10f; k.beginPath(); k.moveTo(-26f, -310f); k.lineTo(26f, -310f); k.moveTo(-20f, -310f); k.lineTo(-7f, -290f); k.moveTo(20f, -310f); k.lineTo(7f, -290f); k.stroke()
             k.fs(hex(0x8a8e90)); k.beginPath(); k.moveTo(-36f, -80f); k.lineTo(36f, -80f); k.lineTo(32f, 20f); k.quadTo(0f, 50f, -32f, 20f); k.closePath(); k.fill()
             k.fs(rgba(255, 255, 255, .25f)); k.fillRect(-28f, -74f, 8f, 80f); k.fs(hex(0x5a3a24)); k.oval(0f, 22f, 26f, 10f)
         }
         // a stone sundial on the lawn
-        k.fs(rgba(0, 0, 0, .2f)); k.oval(780f, 2300f, 70f, 12f); k.fs(hex(0xb8ac98)); k.fillRect(730f, 2280f, 100f, 20f)
-        k.beginPath(); k.moveTo(752f, 2280f); k.quadTo(764f, 2200f, 750f, 2140f); k.lineTo(810f, 2140f); k.quadTo(796f, 2200f, 808f, 2280f); k.fill()
-        k.fs(hex(0xcfc4b0)); k.oval(780f, 2136f, 64f, 16f); k.fs(hex(0x9a8a5a)); k.beginPath(); k.moveTo(768f, 2136f); k.lineTo(792f, 2136f); k.lineTo(770f, 2104f); k.fill()
-        k.fs(rgba(60, 50, 30, .5f)); for (i in 0 until 12) { val a = i / 12f * 6.28f; k.fillRect(780f + cosf(a) * 52f, 2136f + sinf(a) * 12f, 2f, 2f) }
+        k.fs(rgba(0, 0, 0, .2f)); k.oval(780f, 2110f, 70f, 12f); k.fs(hex(0xb8ac98)); k.fillRect(730f, 2090f, 100f, 20f)
+        k.beginPath(); k.moveTo(752f, 2090f); k.quadTo(764f, 2010f, 750f, 1950f); k.lineTo(810f, 1950f); k.quadTo(796f, 2010f, 808f, 2090f); k.fill()
+        k.fs(hex(0xcfc4b0)); k.oval(780f, 1946f, 64f, 16f); k.fs(hex(0x9a8a5a)); k.beginPath(); k.moveTo(768f, 1946f); k.lineTo(792f, 1946f); k.lineTo(770f, 1914f); k.fill()
+        k.fs(rgba(60, 50, 30, .5f)); for (i in 0 until 12) { val a = i / 12f * 6.28f; k.fillRect(780f + cosf(a) * 52f, 1946f + sinf(a) * 12f, 2f, 2f) }
     }
 
     private val spots = floatArrayOf(200f, 330f, 470f, 760f, 900f)
@@ -179,61 +181,66 @@ internal class SecretGardenScene : SketchScene() {
         val q = fmod(t, 24f)
         val open = if (q < 7f) ease(q / 7f) else if (q < 17f) 1f else 1f - ease((q - 17f) / 7f)
         val amt = open * 0.82f
-        k.fs(hex(0x2a1a10)); k.fillRect(dx0, dy0, dx1 - dx0, dy1 - dy0)
+        // the lawn carries on below the lifted garden
+        k.fs(hex(0x3a6a2a)); k.fillRect(0f, SH - LIFT - 2f, SW, LIFT + 2f)
         k.saved {
-            doorPath(k, dx0, dx1, dy0, dy1); k.clip(); k.alpha = 0.25f + 0.75f * min(1f, open * 2f); k.draw(bl, 0f, 0f); k.alpha = 1f
-            // sunlight pouring through the opening
-            k.op = Op.LIGHTER; glow(k, 540f, 1720f, 420f, rgb(255, 240, 200), 0.35f * open)
-        }
-        // the door itself, hinged on the left, turning towards us as it opens
-        val dw = (dx1 - dx0) * (1f - amt)
-        val skew = 50f * amt
-        k.saved {
-            doorPath(k, dx0, dx1, dy0, dy1); k.clip()
-            k.beginPath(); k.moveTo(dx0, dy1); k.lineTo(dx0, dy0 + 120f); k.quadTo(dx0 + dw * 0.1f, dy0 - 10f - skew, dx0 + dw * 0.5f, dy0 - skew * 0.6f); k.quadTo(dx0 + dw * 0.95f, dy0 - skew * 0.2f + 20f, dx0 + dw, dy0 + 160f - skew); k.lineTo(dx0 + dw, dy1 + skew * 0.6f); k.closePath()
-            k.fs(k.lin(dx0, 0f, dx0 + max1(dw), 0f, 0f to hex(0x3a5a4a), 1f to (if (amt > 0.1f) hex(0x22382e) else hex(0x4a6a58)))); k.fill()
-            k.ss(rgba(0, 0, 0, .35f)); k.lw = 3f; for (i in 1 until 6) { val x = dx0 + dw * i / 6f; k.line(x, dy0, x, dy1 + skew * 0.6f * i / 6f) }
-            k.fs(hex(0x1a1a18)); for (y in floatArrayOf(dy0 + 170f, dy1 - 110f)) k.fillRect(dx0, y, dw * 0.8f, 16f)
-            k.ss(hex(0x1a1a18)); k.lw = 6f; k.beginPath(); k.arc(dx0 + dw * 0.85f, (dy0 + dy1) / 2f + 40f, 22f * (1f - amt * 0.6f), 0f, 7f); k.stroke()
-        }
-        k.draw(fr, 0f, 0f)
-        // sunlight spilling out of the open door across the path
-        if (open > 0.05f) k.saved {
-            k.op = Op.LIGHTER; k.fs(k.lin(0f, dy1, 0f, SH, 0f to rgba(255, 240, 190, 0.3f * open), 1f to rgba(255, 240, 190, 0f)))
-            k.beginPath(); k.moveTo(dx0 + (dx1 - dx0) * (1f - amt), dy1); k.lineTo(dx1, dy1); k.lineTo(dx1 + 260f, SH); k.lineTo(dx0 + (dx1 - dx0) * (1f - amt) - 60f, SH); k.closePath(); k.fill()
-        }
-        // ivy stirring in the breeze
-        for (l in ivy) {
-            val sw = sinf(t * 1.4f + l.x * 0.02f + l.y * 0.01f) * 0.25f
-            k.fs(rgbaf(60f + l.v * 60f, 120f + l.v * 70f, 50f + l.v * 30f, .9f)); leaf(k, l.x, l.y, l.s, l.a + sw)
-        }
-        robin(k, t)
-        // bees working the climbing roses
-        val bx0 = floatArrayOf(120f, 230f, 820f, 950f, 300f)
-        val by0 = floatArrayOf(1200f, 900f, 1050f, 1350f, 1420f)
-        for (i in 0 until 5) {
-            val bx = bx0[i] + sinf(t * (1.1f + i * 0.2f) + i) * 60f + sinf(t * 7f + i) * 6f
-            val by = by0[i] + sinf(t * (1.7f + i * 0.1f) + i * 2f) * 40f + cosf(t * 9f + i) * 5f
-            val wf = abs(sinf(t * 40f + i))
-            k.fs(rgba(255, 255, 255, .7f)); k.beginPath(); k.ellipse(bx - 3f, by - 8f, 6f, 3f + wf * 3f, -0.4f, 0f, 7f); k.ellipse(bx + 3f, by - 8f, 6f, 3f + wf * 3f, 0.4f, 0f, 7f); k.fill()
-            k.fs(hex(0xe8b030)); k.oval(bx, by, 10f, 7f); k.fs(hex(0x2a2018)); k.fillRect(bx - 3f, by - 7f, 3f, 14f); k.fillRect(bx + 3f, by - 6f, 3f, 12f)
-        }
-        // butterflies flitting about the garden
-        val fx = floatArrayOf(160f, 860f, 300f, 760f)
-        val fy = floatArrayOf(1060f, 980f, 2120f, 2200f)
-        for (i in 0 until 4) {
-            val bx = fx[i] + sinf(t * 0.37f + i * 2f) * 140f + sinf(t * 1.3f + i) * 30f
-            val by = fy[i] + cosf(t * 0.29f + i) * 90f + sinf(t * 1.7f + i * 3f) * 25f
-            val fl = abs(sinf(t * 11f + i * 1.3f))
-            val col = bflyCols[i]
+            k.translate(0f, -LIFT)
+            k.fs(hex(0x2a1a10)); k.fillRect(dx0, dy0, dx1 - dx0, dy1 - dy0)
             k.saved {
-                k.translate(bx, by); k.rotate(sinf(t * 0.8f + i) * 0.4f)
-                for (sd in floatArrayOf(-1f, 1f)) k.saved {
-                    k.scale(sd * (0.25f + 0.75f * fl), 1f)
-                    k.fs(col); ell(k, 12f, -8f, 14f, 11f, -0.5f); ell(k, 9f, 8f, 9f, 8f, 0.4f)
-                    k.fs(rgba(40, 30, 20, .5f)); k.dot(16f, -10f, 3f)
+                doorPath(k, dx0, dx1, dy0, dy1); k.clip(); k.alpha = 0.25f + 0.75f * min(1f, open * 2f); k.draw(bl, 0f, 0f); k.alpha = 1f
+                // sunlight pouring through the opening
+                k.op = Op.LIGHTER; glow(k, 540f, 1720f, 420f, rgb(255, 240, 200), 0.35f * open)
+            }
+            // the door itself, hinged on the left, turning towards us as it opens
+            val dw = (dx1 - dx0) * (1f - amt)
+            val skew = 50f * amt
+            k.saved {
+                doorPath(k, dx0, dx1, dy0, dy1); k.clip()
+                k.beginPath(); k.moveTo(dx0, dy1); k.lineTo(dx0, dy0 + 120f); k.quadTo(dx0 + dw * 0.1f, dy0 - 10f - skew, dx0 + dw * 0.5f, dy0 - skew * 0.6f); k.quadTo(dx0 + dw * 0.95f, dy0 - skew * 0.2f + 20f, dx0 + dw, dy0 + 160f - skew); k.lineTo(dx0 + dw, dy1 + skew * 0.6f); k.closePath()
+                k.fs(k.lin(dx0, 0f, dx0 + max1(dw), 0f, 0f to hex(0x3a5a4a), 1f to (if (amt > 0.1f) hex(0x22382e) else hex(0x4a6a58)))); k.fill()
+                k.ss(rgba(0, 0, 0, .35f)); k.lw = 3f; for (i in 1 until 6) { val x = dx0 + dw * i / 6f; k.line(x, dy0, x, dy1 + skew * 0.6f * i / 6f) }
+                k.fs(hex(0x1a1a18)); for (y in floatArrayOf(dy0 + 170f, dy1 - 110f)) k.fillRect(dx0, y, dw * 0.8f, 16f)
+                k.ss(hex(0x1a1a18)); k.lw = 6f; k.beginPath(); k.arc(dx0 + dw * 0.85f, (dy0 + dy1) / 2f + 40f, 22f * (1f - amt * 0.6f), 0f, 7f); k.stroke()
+            }
+            k.draw(fr, 0f, 0f)
+            // sunlight spilling out of the open door across the path
+            if (open > 0.05f) k.saved {
+                k.op = Op.LIGHTER; k.fs(k.lin(0f, dy1, 0f, SH, 0f to rgba(255, 240, 190, 0.3f * open), 1f to rgba(255, 240, 190, 0f)))
+                k.beginPath(); k.moveTo(dx0 + (dx1 - dx0) * (1f - amt), dy1); k.lineTo(dx1, dy1); k.lineTo(dx1 + 260f, SH); k.lineTo(dx0 + (dx1 - dx0) * (1f - amt) - 60f, SH); k.closePath(); k.fill()
+            }
+            // ivy stirring in the breeze
+            for (l in ivy) {
+                val sw = sinf(t * 1.4f + l.x * 0.02f + l.y * 0.01f) * 0.25f
+                k.fs(rgbaf(60f + l.v * 60f, 120f + l.v * 70f, 50f + l.v * 30f, .9f)); leaf(k, l.x, l.y, l.s, l.a + sw)
+            }
+            robin(k, t)
+            // bees working the climbing roses
+            val bx0 = floatArrayOf(120f, 230f, 820f, 950f, 300f)
+            val by0 = floatArrayOf(1200f, 900f, 1050f, 1350f, 1420f)
+            for (i in 0 until 5) {
+                val bx = bx0[i] + sinf(t * (1.1f + i * 0.2f) + i) * 60f + sinf(t * 7f + i) * 6f
+                val by = by0[i] + sinf(t * (1.7f + i * 0.1f) + i * 2f) * 40f + cosf(t * 9f + i) * 5f
+                val wf = abs(sinf(t * 40f + i))
+                k.fs(rgba(255, 255, 255, .7f)); k.beginPath(); k.ellipse(bx - 3f, by - 8f, 6f, 3f + wf * 3f, -0.4f, 0f, 7f); k.ellipse(bx + 3f, by - 8f, 6f, 3f + wf * 3f, 0.4f, 0f, 7f); k.fill()
+                k.fs(hex(0xe8b030)); k.oval(bx, by, 10f, 7f); k.fs(hex(0x2a2018)); k.fillRect(bx - 3f, by - 7f, 3f, 14f); k.fillRect(bx + 3f, by - 6f, 3f, 12f)
+            }
+            // butterflies flitting about the garden
+            val fx = floatArrayOf(160f, 860f, 300f, 760f)
+            val fy = floatArrayOf(1060f, 980f, 1980f, 2040f)
+            for (i in 0 until 4) {
+                val bx = fx[i] + sinf(t * 0.37f + i * 2f) * 140f + sinf(t * 1.3f + i) * 30f
+                val by = fy[i] + cosf(t * 0.29f + i) * 90f + sinf(t * 1.7f + i * 3f) * 25f
+                val fl = abs(sinf(t * 11f + i * 1.3f))
+                val col = bflyCols[i]
+                k.saved {
+                    k.translate(bx, by); k.rotate(sinf(t * 0.8f + i) * 0.4f)
+                    for (sd in floatArrayOf(-1f, 1f)) k.saved {
+                        k.scale(sd * (0.25f + 0.75f * fl), 1f)
+                        k.fs(col); ell(k, 12f, -8f, 14f, 11f, -0.5f); ell(k, 9f, 8f, 9f, 8f, 0.4f)
+                        k.fs(rgba(40, 30, 20, .5f)); k.dot(16f, -10f, 3f)
+                    }
+                    k.fs(hex(0x2a2018)); k.fillRect(-2f, -12f, 4f, 24f)
                 }
-                k.fs(hex(0x2a2018)); k.fillRect(-2f, -12f, 4f, 24f)
             }
         }
         // petals and light drifting down
