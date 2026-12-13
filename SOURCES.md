@@ -590,6 +590,16 @@ Five yoga wallpapers were designed as phone mockups for a tester who practises y
 
 Their card frames (`chakra_frame.webp`, `lotus_frame.webp`, `om_frame.webp`, `ashram_frame.webp`, `yantra_frame.webp`) are crops of the same drawings.
 
+Ten more motion wallpapers were designed as phone mockups for the app and are drawn in code the same way. All are original scenes; the words, affirmations, compliments and workout phrases were written for the app.
+
+- Night train, Lighthouse keeper, Brass orrery and Whale at moonrise: night scenes from a sleeper carriage, a lighthouse lamp room, a study with a brass orrery, and under the sea.
+- Morning pour-over and Paper cranes: a sunny kitchen table with coffee, and folded cranes in front of a curtained window.
+- Motivational words and Affirmations: one word at a time spelled by a swarm of sparks, and one affirmation per breath inside a breathing halo.
+- You are: compliments written in lipstick on a vanity mirror. The handwriting is set in Great Vibes by Robert Leuschke (SIL Open Font License 1.1), bundled as `great_vibes.ttf`.
+- Iron hour: workout phrases in a gym at dawn, set in Bebas Neue by Ryoichi Tsunekawa (SIL Open Font License 1.1), bundled as `bebas_neue.ttf`. Both licences are in `docs/fonts/`.
+
+Their card frames (`night_train_frame.webp`, `lighthouse_frame.webp`, `orrery_frame.webp`, `whale_frame.webp`, `morning_frame.webp`, `cranes_frame.webp`, `words_frame.webp`, `affirm_frame.webp`, `you_are_frame.webp`, `iron_hour_frame.webp`) are crops of the same drawings.
+
 Calm water, Rainy day and Rainy night are made in code too. Calm water is a GPU drawing of a sunrise sky on rippling water; its still pictures (`water.webp`, `water_frame.webp`) are frames of the same drawing. Rainy day and Rainy night draw rain on a window over a view outside, and that view is a picture made for the app, not a photograph: grey hills and houses reflected in still water by day (`rain_scene.webp`, with its fogged copy `rain_fog.webp`) and coloured city lights out of focus at night (`rain_night_scene.webp`, `rain_night_fog.webp`). Their still pictures (`rain_still.webp`, `rain_night_still.webp` and the frames) are rendered from the same maths. They use no outside pictures, so there is nothing to license.
 
 ## Talk to someone
