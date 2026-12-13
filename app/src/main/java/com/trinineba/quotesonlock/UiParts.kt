@@ -61,6 +61,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -149,25 +152,28 @@ internal fun QuoteAction(
     label: String,
     enabled: Boolean = true,
     tint: Color? = null,
-    /** Each time this goes up, the button blooms: the icon swells and settles, with a soft glow behind it. */
+    /** Each time this goes up, the button gives a small press: it dips and comes back, confirming the tap. */
     pulse: Int = 0,
     onClick: () -> Unit,
 ) {
-    val color = (tint ?: MaterialTheme.colorScheme.primary).copy(alpha = if (enabled) 1f else 0.38f)
+    val color by androidx.compose.animation.animateColorAsState(
+        (tint ?: MaterialTheme.colorScheme.primary).copy(alpha = if (enabled) 1f else 0.38f), Moves.quick(), label = "action",
+    )
     val bloom = remember { androidx.compose.animation.core.Animatable(0f) }
     LaunchedEffect(pulse) {
         if (pulse > 0) {
             bloom.snapTo(0f)
-            bloom.animateTo(1f, androidx.compose.animation.core.tween(160))
-            bloom.animateTo(0f, androidx.compose.animation.core.spring(dampingRatio = 0.4f, stiffness = 300f))
+            if (!Moves.still.value) {
+                bloom.animateTo(1f, androidx.compose.animation.core.tween(Moves.QUICK / 2, easing = Moves.ease))
+                bloom.animateTo(0f, Moves.quick())
+            }
         }
     }
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Box(
             modifier = Modifier
                 .size(48.dp)
-                .graphicsLayer { scaleX = 1f + 0.22f * bloom.value; scaleY = 1f + 0.22f * bloom.value }
-                .drawBehind { if (bloom.value > 0f) drawCircle(color.copy(alpha = 0.35f * bloom.value), radius = size.minDimension * (0.5f + 0.35f * bloom.value)) }
+                .graphicsLayer { scaleX = 1f - 0.1f * bloom.value; scaleY = 1f - 0.1f * bloom.value }
                 .clip(CircleShape)
                 .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.07f))
                 .border(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f), CircleShape)
@@ -583,35 +589,58 @@ internal fun FloatingTabBar(items: List<TabItem>, selected: Int, onSelect: (Int)
             .windowInsetsPadding(WindowInsets.navigationBars)
             .padding(start = 14.dp, end = 14.dp, bottom = 10.dp, top = 4.dp),
     ) {
-        Row(
+        // One highlight for the whole bar: it slides to the tab you tap instead of jumping.
+        var barAt by remember { mutableStateOf(androidx.compose.ui.geometry.Offset.Zero) }
+        val pills = remember { androidx.compose.runtime.mutableStateMapOf<Int, androidx.compose.ui.geometry.Rect>() }
+        val target = pills[selected]
+        val slide = remember { androidx.compose.animation.core.Animatable(-1f) }
+        LaunchedEffect(target?.left) {
+            val left = target?.left ?: return@LaunchedEffect
+            if (slide.value < 0f || Moves.still.value) slide.snapTo(left) else slide.animateTo(left, Moves.enter())
+        }
+        val density = androidx.compose.ui.platform.LocalDensity.current
+        Box(
             Modifier.fillMaxWidth().height(66.dp)
                 .shadow(10.dp, shape, ambientColor = Color.Black.copy(alpha = 0.4f), spotColor = Color.Black.copy(alpha = 0.4f))
                 .clip(shape)
                 .background(MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.92f))
                 .border(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f), shape)
-                .selectableGroup(),
-            verticalAlignment = Alignment.CenterVertically,
+                .onGloballyPositioned { barAt = it.positionInRoot() },
         ) {
-            items.forEachIndexed { i, item ->
-                val on = i == selected
-                val color by androidx.compose.animation.animateColorAsState(
-                    if (on) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant, label = "tab",
-                )
-                Column(
-                    Modifier.weight(1f).fillMaxHeight()
-                        .selectable(selected = on, role = androidx.compose.ui.semantics.Role.Tab) {
-                            if (!on) view.performHapticFeedback(android.view.HapticFeedbackConstants.CLOCK_TICK)
-                            onSelect(i)
-                        },
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center,
-                ) {
+            if (target != null && slide.value >= 0f) {
+                with(density) {
                     Box(
-                        Modifier.clip(RoundedCornerShape(14.dp))
-                            .background(if (on) MaterialTheme.colorScheme.primary.copy(alpha = 0.16f) else Color.Transparent)
-                            .padding(horizontal = 16.dp, vertical = 4.dp),
-                    ) { Icon(painterResource(item.icon), contentDescription = null, tint = color, modifier = Modifier.size(22.dp)) }
-                    Text(item.label, style = MaterialTheme.typography.labelSmall, color = color, modifier = Modifier.padding(top = 3.dp), maxLines = 1)
+                        Modifier
+                            .offset { androidx.compose.ui.unit.IntOffset((slide.value - barAt.x).toInt(), (target.top - barAt.y).toInt()) }
+                            .size(target.width.toDp(), target.height.toDp())
+                            .clip(RoundedCornerShape(14.dp))
+                            .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.16f)),
+                    )
+                }
+            }
+            Row(Modifier.fillMaxSize().selectableGroup(), verticalAlignment = Alignment.CenterVertically) {
+                items.forEachIndexed { i, item ->
+                    val on = i == selected
+                    val color by androidx.compose.animation.animateColorAsState(
+                        if (on) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant, Moves.enter(), label = "tab",
+                    )
+                    Column(
+                        Modifier.weight(1f).fillMaxHeight()
+                            .selectable(selected = on, role = androidx.compose.ui.semantics.Role.Tab) {
+                                if (!on) view.performHapticFeedback(android.view.HapticFeedbackConstants.CLOCK_TICK)
+                                onSelect(i)
+                            },
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Center,
+                    ) {
+                        Box(
+                            Modifier.onGloballyPositioned { c ->
+                                val at = c.positionInRoot()
+                                pills[i] = androidx.compose.ui.geometry.Rect(at, androidx.compose.ui.geometry.Size(c.size.width.toFloat(), c.size.height.toFloat()))
+                            }.padding(horizontal = 16.dp, vertical = 4.dp),
+                        ) { Icon(painterResource(item.icon), contentDescription = null, tint = color, modifier = Modifier.size(22.dp)) }
+                        Text(item.label, style = MaterialTheme.typography.labelSmall, color = color, modifier = Modifier.padding(top = 3.dp), maxLines = 1)
+                    }
                 }
             }
         }

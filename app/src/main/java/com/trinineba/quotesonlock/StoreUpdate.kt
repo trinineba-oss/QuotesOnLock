@@ -83,7 +83,10 @@ fun StoreUpdateCard(state: StoreUpdate.State, onUpdate: () -> Unit, onLater: () 
                 is StoreUpdate.State.Downloading -> {
                     Text("Downloading the update…", style = MaterialTheme.typography.titleSmall)
                     Text("Keep reading. It downloads in the background.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    val p = state.progress
+                    // The bar fills smoothly between the store's progress reports instead of stepping.
+                    val p = state.progress?.let { target ->
+                        androidx.compose.animation.core.animateFloatAsState(target, Moves.enter(), label = "download").value
+                    }
                     val bar = Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 6.dp)
                     if (p == null) LinearProgressIndicator(bar, color = accent) else LinearProgressIndicator(progress = { p }, modifier = bar, color = accent)
                 }
