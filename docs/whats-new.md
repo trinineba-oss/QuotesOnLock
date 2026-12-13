@@ -13,3 +13,11 @@ Paste into Play Console › the release › Release notes (500 characters at mos
 • Read aloud: choose the voice, its pace and warmth, and listen to essays
 • Today's quote on your home-screen wallpaper
 </en-US>
+
+## In the app
+
+The Play build also shows these notes once on Today, as a "What's new" card, after an update. To add it for a release:
+
+1. Build and push, so CI gives the build its number (the version code).
+2. Add a `WhatsNew.Notes(build, lines, help)` entry to `WhatsNew.NOTES` in `WhatsNew.kt`. `lines` are two or three short lines from the notes above (the first is the headline) and `help` names the Help article "Show me" opens.
+3. A build with no entry shows no card.

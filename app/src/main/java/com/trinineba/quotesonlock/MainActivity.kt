@@ -1842,6 +1842,14 @@ private fun QuotesScreen(
                 val update by StoreUpdate.state
                 var updateHidden by remember { mutableStateOf(StoreUpdate.hiddenToday(prefs)) }
                 val updateLater by StoreUpdate.laterThisVisit
+                // The Play build's one-time What's new card, for a build that has notes and has not been dismissed.
+                var whatsNew by remember {
+                    mutableStateOf(
+                        if (BuildConfig.UPDATES) null else WhatsNew.notesFor(BuildConfig.VERSION_CODE.toLong())?.takeIf {
+                            WhatsNew.shows(BuildConfig.VERSION_CODE.toLong(), WhatsNew.seenBuild(WhatsNew.seen(prefs), prefs.welcomeDone, BuildConfig.VERSION_CODE.toLong()), true)
+                        },
+                    )
+                }
                 if (StoreUpdate.shows(update, updateHidden, updateLater)) {
                     // A waiting update takes this spot while it lasts, then gives it back.
                     StoreUpdateCard(
@@ -1850,6 +1858,12 @@ private fun QuotesScreen(
                         onLater = { StoreUpdate.hideToday(prefs); updateHidden = true },
                         onRestart = { (context as? android.app.Activity)?.let { StoreUpdates.finish(it) } },
                         onRestartLater = { StoreUpdate.laterThisVisit.value = true },
+                    )
+                } else if (whatsNew != null) {
+                    WhatsNewCard(
+                        whatsNew!!,
+                        onShow = { WhatsNew.markSeen(prefs, BuildConfig.VERSION_CODE.toLong()); whatsNew = null; page = Page.TOOLBOX; tool = "help:features" },
+                        onDismiss = { WhatsNew.markSeen(prefs, BuildConfig.VERSION_CODE.toLong()); whatsNew = null },
                     )
                 } else if (thing != null) {
                     NewThingCard(
