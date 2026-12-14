@@ -35,4 +35,15 @@ class UiMotionTest {
         assertTrue(!action.contains("spring("))
         assertTrue(!action.contains("drawCircle"))
     }
+
+    /** A new quote: the screen dims and comes back, the lines arrive in order, and the author comes after the last line. */
+    @Test fun aNewQuoteTakesTheFocusInOrder() {
+        assertEquals(0f, QuoteFocus.dim(0f), 0.001f)
+        assertEquals(1f, QuoteFocus.dim(400f), 0.001f)
+        assertEquals(0f, QuoteFocus.dim(1100f), 0.001f)
+        assertTrue(QuoteFocus.line(100f, 0) > QuoteFocus.line(100f, 1))
+        assertEquals(0f, QuoteFocus.author(300f, 4), 0.001f)
+        for (lines in 1..20) assertEquals(1f, QuoteFocus.author(QuoteFocus.END, lines), 0.001f)
+        assertEquals(1f, QuoteFocus.settle(300f), 0.001f)
+    }
 }
