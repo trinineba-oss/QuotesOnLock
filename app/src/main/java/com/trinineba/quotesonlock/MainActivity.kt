@@ -112,10 +112,6 @@ import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.graphics.drawscope.clipRect
-import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.util.VelocityTracker
 import androidx.compose.ui.platform.LocalDensity
@@ -350,8 +346,6 @@ private fun QuotesTheme(
                     if (night && pictured) 1f else 0f, androidx.compose.animation.core.tween(2500), label = "night",
                 )
                 if (veil > 0f) Box(Modifier.fillMaxSize().background(Color(NightLight.VEIL).let { it.copy(alpha = it.alpha * veil) }))
-                // While a new quote takes the focus, the picture dims a little around it.
-                Box(Modifier.fillMaxSize().drawBehind { QuoteFocus.dim(QuoteFocus.time.value.value).let { if (it > 0f) drawRect(Color.Black.copy(alpha = 0.3f * it)) } })
                 // A folktale on Today brings its country's colours; the wallpaper returns with the next quote.
                 var lastFolk by remember { mutableStateOf<FolkPalette?>(null) }
                 folk?.let { lastFolk = it }
@@ -1624,21 +1618,16 @@ private fun QuotesScreen(
             val swipe = remember { Animatable(0f) }
             var savePulse by remember { mutableIntStateOf(0) }
             val cardView = androidx.compose.ui.platform.LocalView.current
-            // A new quote takes the focus (see QuoteFocus): the screen dims around it, it settles, its lines come in
-            // one after another and the author arrives last. Not on first opening Today, and not with animations off.
-            // A quote that didn't come by swiping also rises a little; a swipe brings its own slide.
+            // A new quote that didn't come by swiping (Next, the morning's quote, Show on Today) fades in and rises a little.
             val swiped = remember { booleanArrayOf(false) }
             var lastText by rememberSaveable { mutableStateOf(current?.text) }
-            val fromSwipe = remember { booleanArrayOf(false) }
-            val focus = remember(current?.text) {
-                val play = current?.text != lastText && current != null && !Moves.still.value
+            val arrive = remember(current?.text) {
+                val play = current?.text != lastText && !swiped[0] && !Moves.still.value
                 lastText = current?.text
-                fromSwipe[0] = swiped[0]
                 swiped[0] = false
-                Animatable(if (play) 0f else QuoteFocus.END).also { QuoteFocus.time.value = it }
+                Animatable(if (play) 0f else 1f)
             }
-            LaunchedEffect(focus) { focus.animateTo(QuoteFocus.END, tween((QuoteFocus.END - focus.value).toInt(), easing = androidx.compose.animation.core.LinearEasing)) }
-            var quoteLines by remember { mutableIntStateOf(1) }
+            LaunchedEffect(arrive) { arrive.animateTo(1f, Moves.enter()) }
             // A short drag (about a fingertip) or a quick flick of any length changes the quote.
             val threshold = with(LocalDensity.current) { 36.dp.toPx() }
             val flick = with(LocalDensity.current) { 350.dp.toPx() } // per second
@@ -1699,7 +1688,7 @@ private fun QuotesScreen(
                     else Modifier.border(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.4f), CardDefaults.shape)
                 ),
             ) {
-                Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Column(Modifier.padding(18.dp).graphicsLayer { alpha = arrive.value; translationY = (1f - arrive.value) * 8.dp.toPx() }, verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     val quote = current
                     if (quote == null) {
                         Text(
@@ -1743,49 +1732,17 @@ private fun QuotesScreen(
                         val everyReveal = remember(revealMode, quote.text) { revealMode == "every" && DailyReveal.everyQuote(context, prefs) }
                         val reveal = rememberWordReveal(quote.text, quote.shownText.split(' ').size, everyReveal)
                         val revealBase = if (textColor != Color.Unspecified) textColor else androidx.compose.material3.LocalContentColor.current
-                        // A word-by-word reveal brings the words itself, so the line-by-line arrival stands aside for it.
-                        var lineBands by remember { mutableStateOf(emptyList<Pair<Float, Float>>()) }
                         Text(
                             reveal.apply(readingText(quote), revealBase),
                             fontFamily = if (quote.explained) null else family,
                             fontSize = (quoteSize.sizeSp + lift).sp,
                             lineHeight = ((quoteSize.sizeSp + lift) * 1.32f).sp,
                             color = textColor,
-                            onTextLayout = { r ->
-                                quoteLines = r.lineCount
-                                lineBands = (0 until r.lineCount).map { r.getLineTop(it) to r.getLineBottom(it) }
-                            },
-                            modifier = Modifier
-                                .graphicsLayer {
-                                    if (everyReveal) return@graphicsLayer
-                                    val s = QuoteFocus.settle(QuoteFocus.time.value.value)
-                                    val grow = 1f + 0.03f * (1f - s)
-                                    scaleX = grow; scaleY = grow
-                                    if (s < 1f && Build.VERSION.SDK_INT >= 31) {
-                                        val r = 4.dp.toPx() * (1f - s)
-                                        if (r > 0.5f) renderEffect = androidx.compose.ui.graphics.BlurEffect(r, r)
-                                    }
-                                    if (!fromSwipe[0]) translationY = (1f - s) * 8.dp.toPx()
-                                }
-                                .drawWithContent {
-                                    val t = QuoteFocus.time.value.value
-                                    if (everyReveal || t >= QuoteFocus.END || lineBands.isEmpty()) { drawContent(); return@drawWithContent }
-                                    lineBands.forEachIndexed { i, (top, bottom) ->
-                                        val a = QuoteFocus.line(t, i)
-                                        if (a <= 0f) return@forEachIndexed
-                                        val rise = (1f - a) * 6.dp.toPx()
-                                        val paint = androidx.compose.ui.graphics.Paint().apply { alpha = a }
-                                        val band = androidx.compose.ui.geometry.Rect(0f, top, size.width, bottom + 2f)
-                                        drawContext.canvas.saveLayer(band, paint)
-                                        clipRect(0f, top, size.width, bottom + 2f) { translate(top = rise) { this@drawWithContent.drawContent() } }
-                                        drawContext.canvas.restore()
-                                    }
-                                }
-                                .opensQuote { if (reveal.running) reveal.skip() else { quotePage = quote to null } },
+                            modifier = Modifier.opensQuote { if (reveal.running) reveal.skip() else { quotePage = quote to null } },
                         )
                         // The byline, with the read-aloud button at its end.
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Box(Modifier.weight(1f).graphicsLayer { if (!everyReveal) alpha = QuoteFocus.author(QuoteFocus.time.value.value, quoteLines) }) {
+                            Box(Modifier.weight(1f)) {
                                 quote.byline?.let { author ->
                                     val name = authorName(author)
                                     Text(
@@ -1887,7 +1844,7 @@ private fun QuotesScreen(
                 if (swipeCard) "Swipe for the next quote · tap it to open" else "Tap the quote to open it",
                 style = MaterialTheme.typography.labelSmall,
                 color = Color.White.copy(alpha = 0.9f),
-                modifier = with(QuoteFocus) { Modifier.recedes() }.fillMaxWidth().wrapContentWidth()
+                modifier = Modifier.fillMaxWidth().wrapContentWidth()
                     .clip(RoundedCornerShape(12.dp)).background(Color.Black.copy(alpha = 0.35f))
                     .padding(horizontal = 12.dp, vertical = 5.dp),
                 textAlign = androidx.compose.ui.text.style.TextAlign.Center,
@@ -1904,7 +1861,7 @@ private fun QuotesScreen(
                 }
                 Discovery.choose(u, Discovery.done(prefs), Discovery.todays(prefs))?.also { Discovery.markShown(prefs, it.key, u.day) }
             }
-            Column(with(QuoteFocus) { Modifier.recedes() }, verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 val update by StoreUpdate.state
                 var updateHidden by remember { mutableStateOf(StoreUpdate.hiddenToday(prefs)) }
                 val updateLater by StoreUpdate.laterThisVisit
@@ -1976,12 +1933,10 @@ private fun QuotesScreen(
             }
         }
         item(key = "home-tonight") {
-            Box(with(QuoteFocus) { Modifier.recedes() }) {
             if (simple || !remember(tool) { Tonight.merged(context, prefs) }) TonightGuideCard(onAll = { tool = "sleephub" }) { page = Page.TOOLBOX; guideBack = null; tool = it }
-            }
         }
-        if (!simple) item(key = "home-otd") { Box(with(QuoteFocus) { Modifier.recedes() }) { OnThisDayCard { LibraryLinks.open.value = "onthisday" } } }
-        if (!simple && prefs.raw.getBoolean("affirm_today", false)) item(key = "home-affirm") { Box(with(QuoteFocus) { Modifier.recedes() }) { AffirmTodayCard { page = Page.TOOLBOX; tool = "affirm:today" } } }
+        if (!simple) item(key = "home-otd") { OnThisDayCard { LibraryLinks.open.value = "onthisday" } }
+        if (!simple && prefs.raw.getBoolean("affirm_today", false)) item(key = "home-affirm") { AffirmTodayCard { page = Page.TOOLBOX; tool = "affirm:today" } }
         // Room at the end, so the last card scrolls clear of the floating tab bar.
         item(key = "home-end") { Spacer(Modifier.height(28.dp)) }
     }
