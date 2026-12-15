@@ -240,10 +240,12 @@ internal class RisoScene : SketchScene() {
         val pl = pinkPlate()
         val bl = bluePlate()
         k.fs(hex(0xf4eddc)); k.fillRect(0f, 0f, SW, SH)
-        // a new quote: the blue plate slides into perfect register for a moment, then drifts off again
-        val reg = 1f - wakeBell(waking, 0f, 2.6f).let { min(1f, it * 1.6f) }
-        val mx = (sin(t * 0.3f) * 6f + 5f) * reg
-        val my = (cos(t * 0.23f) * 5f - 2f) * reg
+        // a new quote: the blue plate slips further out of register, snaps into place, holds, then drifts off again
+        val out = wakeRamp(waking, 0f, 0.8f)
+        val snap = wakeRamp(waking, 0.8f, 1.0f)
+        val reg = (1f + 2f * out) * (1f - snap) + wakeRamp(waking, 1.9f, 2.6f)
+        val mx = (sin(t * 0.3f) * 6f + 5f) * reg + 22f * out * (1f - snap)
+        val my = (cos(t * 0.23f) * 5f - 2f) * reg - 14f * out * (1f - snap)
         k.saved {
             k.op = Op.MULTIPLY
             k.draw(pl, 0f, 0f, SW, SH); k.draw(bl, mx, my, SW, SH)

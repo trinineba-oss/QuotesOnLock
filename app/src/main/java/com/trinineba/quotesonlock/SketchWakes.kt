@@ -126,12 +126,15 @@ internal fun wakeSweep(k: Sk, u: Float, a: Float, b: Float, x0: Float, x1: Float
     val p = ease((u - a) / (b - a))
     val cx = lerp(x0 - width, x1 + width, p)
     val fade = sinf((u - a) / (b - a) * PIF)
+    val cy = (y0 + y1) / 2f
     k.saved {
         k.beginPath(); k.rect(x0, y0, x1 - x0, y1 - y0); k.clip()
         k.op = Op.LIGHTER
-        val dx = (y1 - y0) * tilt
-        k.fs(k.lin(cx - width, 0f, cx + width, 0f, 0f to hexa(rgb, 0f), 0.5f to hexa(rgb, alpha * fade), 1f to hexa(rgb, 0f)))
-        k.beginPath(); k.moveTo(cx - width + dx, y0); k.lineTo(cx + width + dx, y0); k.lineTo(cx + width - dx, y1); k.lineTo(cx - width - dx, y1); k.closePath(); k.fill()
+        // a band of light leaning by [tilt], soft on both sides
+        k.translate(cx, cy); k.rotate(kotlin.math.atan(tilt))
+        val half = (y1 - y0) * 0.75f
+        k.fs(k.lin(-width, 0f, width, 0f, 0f to hexa(rgb, 0f), 0.5f to hexa(rgb, alpha * fade), 1f to hexa(rgb, 0f)))
+        k.fillRect(-width, -half, 2f * width, 2f * half)
     }
 }
 
@@ -158,14 +161,22 @@ internal fun wakeWash(k: Sk, w: Float, h: Float, rgb: Int, alpha: Float, op: Op 
 }
 
 /** A simple butterfly, wings [open] (0 shut, 1 flat), [s] across, facing up, at the origin. */
-internal fun wakeButterfly(k: Sk, s: Float, open: Float, fore: Int, hind: Int, edge: Int) {
+internal fun wakeButterfly(k: Sk, s: Float, open: Float, fore: Int, hind: Int, edge: Int, veins: Boolean = false) {
     val o = 0.15f + 0.85f * open
     for (side in floatArrayOf(-1f, 1f)) k.saved {
         k.scale(side * o, 1f)
         k.fs(fore); k.beginPath(); k.moveTo(0f, 0f); k.bezTo(s * 0.2f, -s * 0.75f, s * 0.95f, -s * 0.8f, s * 0.9f, -s * 0.2f); k.bezTo(s * 0.8f, s * 0.05f, s * 0.3f, s * 0.05f, 0f, 0f); k.fill()
-        k.ss(edge); k.lw = s * 0.04f; k.stroke()
+        k.ss(edge); k.lw = s * (if (veins) 0.07f else 0.04f); k.stroke()
         k.fs(hind); k.beginPath(); k.moveTo(0f, s * 0.02f); k.bezTo(s * 0.5f, s * 0.05f, s * 0.7f, s * 0.45f, s * 0.35f, s * 0.6f); k.bezTo(s * 0.15f, s * 0.65f, s * 0.05f, s * 0.35f, 0f, s * 0.02f); k.fill()
         k.stroke()
+        if (veins) {
+            // a monarch's dark veins and the white dots along its border
+            k.ss(edge); k.lw = s * 0.022f
+            k.line(0f, 0f, s * 0.82f, -s * 0.52f); k.line(0f, 0f, s * 0.62f, -s * 0.12f); k.line(s * 0.3f, -s * 0.3f, s * 0.55f, -s * 0.62f)
+            k.line(0f, s * 0.02f, s * 0.45f, s * 0.42f); k.line(0f, s * 0.02f, s * 0.28f, s * 0.55f)
+            k.fs(rgba(255, 255, 255, 0.85f))
+            for (i in 0 until 4) k.dot(s * (0.88f - i * 0.03f), -s * (0.3f + i * 0.1f), s * 0.018f)
+        }
     }
     k.fs(edge); k.beginPath(); k.ellipse(0f, s * 0.1f, s * 0.05f, s * 0.38f, 0f, 0f, 2f * PIF); k.fill()
 }
@@ -224,7 +235,7 @@ internal fun cyanotypeWake(k: Sk, u: Float) {
 
 /** Copper engraving: the moon's glitter runs along the water and engraved rings spread from the ship. */
 internal fun engravingWake(k: Sk, u: Float) {
-    wakeRings(k, u, 0.1f, 2.5f, 250f, 1075f, 260f, 0.12f, 0x21180f, 0.85f, 2.2f, n = 4, gap = 0.3f)
+    wakeRings(k, u, 0.1f, 2.5f, 370f, 925f, 260f, 0.12f, 0x21180f, 0.85f, 2.2f, n = 4, gap = 0.3f)
     val pts = FloatArray(16) { i -> if (i % 2 == 0) 380f + (i / 2) * 70f + (i % 4) * 9f else 1110f + (i / 2) * 26f }
     wakeGlints(k, u, 0.2f, 0.18f, pts, 22f, 0xfff4d8)
 }
@@ -249,7 +260,7 @@ internal fun manuscriptWake(k: Sk, u: Float) {
 
 /** Sunset silhouettes: a flock of birds crosses in front of the sun. */
 internal fun sunsetWake(k: Sk, u: Float) {
-    wakeBirds(k, u, 0.05f, 2.55f, -80f, 1240f, 1160f, 1120f, 9, 26f, rgb(10, 5, 7), seed = 4)
+    wakeBirds(k, u, 0.05f, 2.55f, -80f, 1560f, 1160f, 1480f, 9, 30f, rgb(10, 5, 7), seed = 4)
 }
 
 /** Ink wash: a breath of mist sweeps between the peaks, and the red seal is pressed again. */
@@ -258,11 +269,9 @@ internal fun inkWashWake(k: Sk, u: Float) {
         val p = ease(u / 2.4f)
         val x = lerp(-500f, 1500f, p)
         k.saved {
-            k.blurred(40f) {
-                k.fs(rgba(244, 238, 226, 0.75f * sinf(u / 2.4f * PIF)))
-                k.beginPath(); k.ellipse(x, 980f, 520f, 70f, -0.05f, 0f, 2f * PIF); k.fill()
-                k.beginPath(); k.ellipse(x - 300f, 1100f, 380f, 50f, 0.04f, 0f, 2f * PIF); k.fill()
-            }
+            val a = 0.8f * sinf(u / 2.4f * PIF)
+            softOval(k, x, 980f, 700f, 110f, 0xf4eee2, a)
+            softOval(k, x - 300f, 1100f, 520f, 80f, 0xf4eee2, a * 0.85f)
         }
     }
     val press = wakeBell(u, 1.3f, 2.5f)
@@ -300,7 +309,7 @@ internal fun fireflyShapesWake(k: Sk, u: Float) {
 
 /** Wind lines: a strong gust; long ink strokes race across and curl at their ends. */
 internal fun windWake(k: Sk, u: Float) {
-    wakeGust(k, u, 0f, 2.6f, SW, 180f, 1750f, 30, 0x1c283e, 0.75f, 3.2f, curl = true)
+    wakeGust(k, u, 0f, 2.6f, SW, 180f, 1750f, 30, 0x1c283e, 0.75f, 3.2f)
 }
 
 /** Stained glass: sunlight sweeps across the window, every pane glowing as it passes. */
@@ -363,7 +372,7 @@ internal fun moorsWake(k: Sk, u: Float) {
         val p = ease(u / 2.6f)
         val x = lerp(-600f, 1700f, p)
         k.op = Op.MULTIPLY
-        k.blurred(60f) { k.fs(rgba(70, 60, 90, 0.55f * sinf(u / 2.6f * PIF))); k.beginPath(); k.ellipse(x, 1250f, 520f, 220f, 0.1f, 0f, 2f * PIF); k.fill() }
+        softOval(k, x, 1250f, 720f, 300f, 0x463c5a, 0.6f * sinf(u / 2.6f * PIF))
     }
     wakeGust(k, u, 0.2f, 2.5f, SW, 1500f, 2000f, 14, 0xe6dcf0, 0.35f, 2.5f)
 }
@@ -414,7 +423,7 @@ internal fun secretGardenWake(k: Sk, u: Float) {
     val y = lerp(1600f, 780f, p) - sinf(p * PIF) * 120f
     val f = sinf(u * 30f)
     k.saved {
-        k.translate(x, y); k.scale(1.4f)
+        k.translate(x, y); k.scale(2.2f)
         k.fs(hex(0x6a4a2e)); k.beginPath(); k.ellipse(0f, 0f, 22f, 15f, -0.3f, 0f, 2f * PIF); k.fill()
         k.fs(hex(0xd8582a)); k.beginPath(); k.ellipse(10f, 6f, 11f, 9f, -0.3f, 0f, 2f * PIF); k.fill()
         k.fs(hex(0x6a4a2e)); k.dot(18f, -10f, 10f); k.fs(hex(0x111111)); k.dot(21f, -12f, 2f)
@@ -454,9 +463,14 @@ internal fun lotusWake(k: Sk, u: Float) {
     k.saved {
         k.scale(MOCK)
         val fall = wakeRamp(u, 0.15f, 0.75f)
-        if (u in 0.15f..0.75f) { k.fs(rgba(240, 250, 255, 0.9f)); k.dot(168f, lerp(400f, 452f, fall * fall), 1.6f) }
-        wakeRings(k, u, 0.75f, 2.6f, 168f, 452f, 46f, 0.28f, 0xf8f0ff, 0.6f, 0.7f, n = 3, gap = 0.3f)
-        wakeRings(k, u, 1.1f, 2.6f, 110f, 515f, 34f, 0.3f, 0xf8f0ff, 0.4f, 0.6f, n = 2, gap = 0.3f)
+        if (u in 0.15f..0.75f) {
+            val dy = lerp(380f, 452f, fall * fall)
+            glowAt(k, 168f, dy, 6f, 0xf0faff, 0.5f)
+            k.fs(rgba(245, 252, 255, 1f)); k.beginPath(); k.ellipse(168f, dy, 2.2f, 3.4f, 0f, 0f, 2f * PIF); k.fill()
+        }
+        wakeLight(k, 168f, 452f, 30f, 0xf8f0ff, 0.5f * wakeFlash(u, 0.72f, 1.5f))
+        wakeRings(k, u, 0.75f, 2.6f, 168f, 452f, 60f, 0.28f, 0xffffff, 0.9f, 1.1f, n = 3, gap = 0.3f)
+        wakeRings(k, u, 1.1f, 2.6f, 110f, 515f, 40f, 0.3f, 0xffffff, 0.65f, 0.9f, n = 2, gap = 0.3f)
     }
 }
 
@@ -465,7 +479,8 @@ internal fun omWake(k: Sk, u: Float) {
     k.saved {
         k.scale(MOCK)
         k.op = Op.LIGHTER
-        wakeRings(k, u, 0.1f, 2.5f, 150f, 268f, 150f, 1f, 0xffd890, 0.65f, 1.4f, n = 2, gap = 0.5f)
+        wakeLight(k, 150f, 268f, 70f, 0xffd890, 0.45f * wakeFlash(u, 0.05f, 1.2f))
+        wakeRings(k, u, 0.1f, 2.5f, 150f, 268f, 150f, 1f, 0xffe0a0, 0.95f, 2.4f, n = 3, gap = 0.4f)
     }
 }
 

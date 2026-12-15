@@ -41,7 +41,7 @@ internal object WakeArt {
         AppTheme.RAIN_NIGHT -> ::lightning
         AppTheme.NOOK -> ::nook
         AppTheme.SNOW -> ::snowGust
-        AppTheme.CANDLE -> { k, u, _ -> flames(k, u, floatArrayOf(330f, 1210f, 540f, 1100f, 760f, 1250f)) }
+        AppTheme.CANDLE -> { k, u, _ -> flames(k, u, floatArrayOf(354f, 1700f, 594f, 1610f, 795f, 1780f)) }
         AppTheme.FIREFLIES -> ::firefliesScatter
         AppTheme.LAVENDER -> { k, u, _ -> wakeSweep(k, u, 0f, 2.6f, 0f, SW, 1250f, SH, 0xf0e0ff, 0.22f, 220f, 0.15f); wakeGust(k, u, 0.1f, 2.6f, SW, 1300f, 1900f, 10, 0xf6eeff, 0.3f, 2.5f) }
         AppTheme.CLOUDS -> { k, u, _ -> wakeSweep(k, u, 0f, 2.6f, 0f, SW, 1000f, SH, 0xfff0b0, 0.32f, 240f, 0.3f) }
@@ -49,7 +49,7 @@ internal object WakeArt {
         AppTheme.BAMBOO -> ::bambooBreeze
         AppTheme.ZEN -> ::templeBell
         AppTheme.DROP -> ::newDrop
-        AppTheme.JELLY -> { k, u, _ -> val f = wakeFlash(u, 0.05f, 2.4f, 0.2f); wakeLight(k, 540f, 330f, 520f, 0x6ad8ff, 0.35f * f); wakeLight(k, 540f, 300f, 200f, 0xc8f4ff, 0.45f * f) }
+        AppTheme.JELLY -> { k, u, _ -> val f = wakeFlash(u, 0.05f, 2.4f, 0.2f); wakeLight(k, 540f, 1290f, 520f, 0x6ad8ff, 0.35f * f); wakeLight(k, 540f, 1260f, 200f, 0xc8f4ff, 0.45f * f) }
         AppTheme.BLOSSOM -> { k, u, _ -> petals(k, u, 900f, 300f, intArrayOf(0xFFF8C8D8.toInt(), 0xFFF2A8C0.toInt(), 0xFFFFE4EC.toInt())) }
         AppTheme.MOUNTAINS -> { k, u, _ -> mistDrift(k, u, 1050f, 0xf0ecf6); wakeBirds(k, u, 0.2f, 2.6f, -60f, 640f, 1140f, 520f, 6, 18f, rgb(40, 36, 52), seed = 9) }
         AppTheme.LANTERNS, AppTheme.L_LANTERNS -> { k, u, _ -> newLantern(k, u, 560f, 1880f) }
@@ -57,14 +57,14 @@ internal object WakeArt {
         AppTheme.SEA -> ::fishSchool
         AppTheme.P_TETONS -> ::birdSkims
         AppTheme.P_MAROON -> { k, u, _ -> wakeSweep(k, u, 0f, 2.6f, 0f, SW, 0f, 1300f, 0xffe6b0, 0.35f, 260f, -0.5f) }
-        AppTheme.P_BIGSUR -> { k, u, _ -> spray(k, u, 380f, 1500f) }
+        AppTheme.P_BIGSUR -> { k, u, _ -> spray(k, u, 600f, 1560f) }
         AppTheme.P_MONUMENT -> { k, u, _ -> cloudShadow(k, u, 1150f) }
         AppTheme.P_LAKEDUSK -> ::firstStar
         AppTheme.P_AUTUMN -> { k, u, _ -> leaves(k, u, 560f, 1500f) }
         AppTheme.P_SNOW -> { k, u, _ -> snowPuff(k, u, 700f, 760f) }
         AppTheme.P_SUNFLOWERS -> { k, u, _ -> wakeSweep(k, u, 0f, 2.6f, 0f, SW, 0f, SH, 0xfff0a0, 0.3f, 260f, 0.4f) }
         AppTheme.P_PLAINS -> { k, u, _ -> wakeSweep(k, u, 0f, 2.6f, 0f, SW, 1100f, SH, 0xfff0c0, 0.25f, 200f, 0.1f); wakeGust(k, u, 0.1f, 2.6f, SW, 1250f, 1900f, 10, 0xfff4d8, 0.3f, 2.5f) }
-        AppTheme.L_BLOSSOM -> { k, u, _ -> petals(k, u, 780f, 400f, intArrayOf(0xFFFFFFFF.toInt(), 0xFFF8DCE6.toInt())); wakeRings(k, u, 1.2f, 2.6f, 620f, 1640f, 160f, 0.2f, 0xffffff, 0.55f, 2f) }
+        AppTheme.L_BLOSSOM -> { k, u, _ -> wakeFlurry(k, u, 0f, 2.6f, 780f, 400f, 340f, -900f, 30, 28f, intArrayOf(0xFFF7B8CC.toInt(), 0xFFF29AB6.toInt(), 0xFFFBD3E0.toInt()), seed = 3); wakeRings(k, u, 1.2f, 2.6f, 620f, 1640f, 160f, 0.2f, 0xffffff, 0.55f, 2f) }
         AppTheme.L_MEADOW -> ::butterflyPast
         AppTheme.L_CANDLE -> { k, u, _ -> flames(k, u, floatArrayOf(540f, 1000f)) }
         AppTheme.L_SPACE -> ::starRush
@@ -213,9 +213,9 @@ internal object WakeArt {
         val y = lerp(SH + 40f, 1560f, up)
         k.saved {
             k.op = Op.LIGHTER
-            k.fs(k.lin(0f, y - 30f, 0f, y + 220f, 0f to hexa(0xffffff, 0f), 0.15f to hexa(0xffffff, 0.45f * up), 1f to hexa(0xd8e4f0, 0f)))
+            k.fs(k.lin(0f, y - 30f, 0f, y + 260f, 0f to hexa(0xffffff, 0f), 0.2f to hexa(0xffffff, 0.22f * up), 1f to hexa(0xd8e4f0, 0f)))
             k.beginPath(); k.moveTo(-50f, y); for (i in 0..12) { val x = i * 100f; k.lineTo(x, y + sinf(i * 1.3f + u * 2f) * 22f) }; k.lineTo(SW + 50f, y + 260f); k.lineTo(-50f, y + 260f); k.closePath(); k.fill()
-            k.ss(hexa(0xffffff, 0.6f * up)); k.lw = 4f
+            k.ss(hexa(0xffffff, 0.3f * up)); k.lw = 2f
             k.beginPath(); k.moveTo(-50f, y); for (i in 0..12) { val x = i * 100f; k.lineTo(x, y + sinf(i * 1.3f + u * 2f) * 22f) }; k.stroke()
         }
     }
@@ -236,8 +236,9 @@ internal object WakeArt {
     }
 
     private fun templeBell(k: Sk, u: Float, t: Float) {
-        k.saved { k.op = Op.LIGHTER; wakeRings(k, u, 0f, 2.6f, 540f, 1420f, 520f, 0.5f, 0xffd890, 0.45f, 3f, n = 3, gap = 0.35f) }
-        wakeLight(k, 540f, 1420f, 300f, 0xffd890, 0.25f * wakeFlash(u, 0f, 1.4f))
+        k.saved { k.op = Op.LIGHTER; wakeRings(k, u, 0f, 2.6f, 540f, 890f, 560f, 0.5f, 0xffd890, 0.45f, 3f, n = 3, gap = 0.35f) }
+        wakeLight(k, 540f, 890f, 320f, 0xffd890, 0.25f * wakeFlash(u, 0f, 1.4f))
+        flames(k, u, floatArrayOf(290f, 1200f, 790f, 1200f, 720f, 1835f))
     }
 
     private fun newDrop(k: Sk, u: Float, t: Float) {
@@ -262,10 +263,7 @@ internal object WakeArt {
         if (u >= 2.6f) return
         val p = u / 2.6f
         k.saved {
-            k.blurred(50f) {
-                k.fs(hexa(rgb, 0.4f * sinf(p * PIF)))
-                k.beginPath(); k.ellipse(lerp(-400f, 1500f, ease(p)), y, 560f, 90f, 0f, 0f, 2f * PIF); k.fill()
-            }
+            softOval(k, lerp(-400f, 1500f, ease(p)), y, 760f, 130f, rgb, 0.5f * sinf(p * PIF))
         }
     }
 
@@ -309,15 +307,15 @@ internal object WakeArt {
         if (u >= 2.6f) return
         val p = u / 2.6f
         val x = lerp(-80f, SW + 80f, p)
-        val wy = 1500f
-        wakeBirds(k, u, 0f, 2.6f, -80f, wy - 30f, SW + 80f, wy - 30f, 1, 30f, rgb(30, 30, 34))
+        val wy = 1620f
+        wakeBirds(k, u, 0f, 2.6f, -80f, wy - 45f, SW + 80f, wy - 45f, 1, 52f, rgb(30, 30, 34))
         k.saved {
-            k.ss(rgba(255, 255, 255, 0.45f)); k.lw = 2.5f
+            k.lw = 3.5f
             for (i in 0 until 6) {
-                val rx = x - 120f - i * 110f
+                val rx = x - 150f - i * 130f
                 if (rx < -60f) continue
-                val r = 18f + i * 16f
-                k.ss(rgba(255, 255, 255, 0.45f * (1f - i / 6f))); k.beginPath(); k.ellipse(rx, wy, r, r * 0.18f, 0f, 0f, 2f * PIF); k.stroke()
+                val r = 26f + i * 22f
+                k.ss(rgba(255, 255, 255, 0.55f * (1f - i / 6f))); k.beginPath(); k.ellipse(rx, wy, r, r * 0.18f, 0f, 0f, 2f * PIF); k.stroke()
             }
         }
     }
@@ -342,7 +340,7 @@ internal object WakeArt {
         val p = u / 2.6f
         k.saved {
             k.op = Op.MULTIPLY
-            k.blurred(70f) { k.fs(rgba(90, 70, 80, 0.45f * sinf(p * PIF))); k.beginPath(); k.ellipse(lerp(-700f, 1800f, ease(p)), y, 600f, 320f, 0.1f, 0f, 2f * PIF); k.fill() }
+            softOval(k, lerp(-700f, 1800f, ease(p)), y, 820f, 440f, 0x5a4650, 0.5f * sinf(p * PIF))
         }
     }
 
@@ -350,7 +348,6 @@ internal object WakeArt {
         val a = wakeRamp(u, 0.1f, 0.9f) * (1f - wakeRamp(u, 1.9f, 2.6f))
         wakeGlints(k, u, 0.1f, 0f, floatArrayOf(760f, 360f), 40f, 0xfff8e8)
         wakeLight(k, 760f, 360f, 60f, 0xfff8e8, 0.6f * a)
-        wakeLight(k, 760f, 1620f, 50f, 0xfff8e8, 0.35f * a * (0.7f + 0.3f * sinf(u * 11f)))
     }
 
     private fun snowPuff(k: Sk, u: Float, x: Float, y: Float) {
@@ -363,7 +360,8 @@ internal object WakeArt {
                 k.fs(rgba(255, 255, 255, 0.85f * (1f - q))); k.dot(px, py, 3f + hashI(i) * 6f)
             }
         }
-        k.saved { k.blurred(30f) { k.fs(rgba(255, 255, 255, 0.4f * wakeBell(u, 0.05f, 1.5f))); k.dot(x, y + 60f, 120f) } }
+        softOval(k, x, y + 60f, 260f, 200f, 0xffffff, 0.75f * wakeBell(u, 0.05f, 1.5f))
+        wakeGlints(k, u, 0.3f, 0.22f, floatArrayOf(x - 120f, y + 160f, x + 90f, y + 40f, x - 40f, y + 300f, x + 160f, y + 240f, x - 200f, y + 20f), 26f, 0xffffff)
     }
 
     private fun butterflyPast(k: Sk, u: Float, t: Float) {
@@ -373,7 +371,7 @@ internal object WakeArt {
         val y = 1250f - sinf(q * PIF) * 500f + sinf(q * 14f) * 40f
         k.saved {
             k.translate(x, y); k.rotate(0.9f + sinf(q * 6f) * 0.2f)
-            k.blurred(6f) { wakeButterfly(k, 170f, 0.5f + 0.5f * sinf(u * 22f), rgb(236, 150, 40), rgb(248, 196, 90), rgb(40, 24, 16)) }
+            wakeButterfly(k, 130f, 0.5f + 0.5f * sinf(u * 22f), rgb(214, 112, 26), rgb(240, 160, 58), rgb(26, 16, 12), veins = true)
         }
     }
 
@@ -401,8 +399,8 @@ internal object WakeArt {
         k.saved {
             k.op = Op.LIGHTER; k.cap = Paint.Cap.ROUND
             k.ss(hexa(0xffc870, 0.75f * fade)); k.lw = 5f
-            k.beginPath(); k.arc(540f, 1020f, 470f, -PIF / 2f, -PIF / 2f + 2f * PIF * draw); k.stroke()
-            val side = 760f; var x = 540f - side / 2f; var y = 1170f - side / 2f
+            k.beginPath(); k.arc(540f, 952f, 712f, -PIF / 2f, -PIF / 2f + 2f * PIF * draw); k.stroke()
+            val side = 1150f; var x = 540f - side / 2f; var y = 510f
             var left = side * 4f * draw
             k.beginPath(); k.moveTo(x, y)
             for ((dx, dy) in listOf(1f to 0f, 0f to 1f, -1f to 0f, 0f to -1f)) {

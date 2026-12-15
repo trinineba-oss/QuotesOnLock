@@ -97,8 +97,8 @@ internal class NeonScene : SketchScene() {
         // a new quote: the tubes stutter off one after another, then buzz back on in turn
         val w = waking
         if (w >= 0f) for (i in on.indices) {
-            val off0 = 0.1f + 0.2f * i
-            val on0 = 1.1f + 0.35f * i
+            val off0 = 0.05f + 0.15f * i
+            val on0 = 0.8f + 0.3f * i
             on[i] = when {
                 w < off0 -> on[i]
                 w < off0 + 0.3f -> if (sin(w * 80f + i * 3f) > 0f) 0.12f else 0.9f

@@ -144,8 +144,6 @@ internal class InkWashScene : SketchScene() {
 // ================= Fireflies that gather into shapes =================
 /** Hundreds of fireflies drift out of focus, then gather into a crescent moon, a tree or a butterfly, glow, and scatter. */
 internal class FireflyShapesScene : SketchScene() {
-    override fun wake(k: Sk, u: Float, t: Float) = fireflyShapesWake(k, u)
-
     private val n = 520
 
     private class Fly(val x: Float, val y: Float, val ph: Float, val sp: Float, val depth: Float, val warm: Boolean)
@@ -215,7 +213,8 @@ internal class FireflyShapesScene : SketchScene() {
         k.fs(hex(0x020403)); k.fillRect(0f, 0f, SW, SH)
         k.fs(k.lin(0f, SH * 0.7f, 0f, SH, 0f to rgba(10, 30, 20, 0f), 1f to rgba(10, 30, 20, .5f))); k.fillRect(0f, 0f, SW, SH)
         // a 30-second cycle: wander, gather into a shape, hold and breathe, scatter
-        val cyc = t / 30f
+        // a new quote calls the fireflies together: the cycle runs on to the gathering, while their wander keeps its pace
+        val cyc = warpedToNext(t, 30f, 10.5f, 6f) / 30f
         val which = floor(cyc).toInt() % shapes.size
         val u = fmod(cyc, 1f)
         val gather = if (u < 0.35f) 0f else if (u < 0.55f) ease((u - 0.35f) / 0.2f) else if (u < 0.85f) 1f else 1f - ease((u - 0.85f) / 0.15f)
@@ -616,7 +615,7 @@ internal class LightboxScene : SketchScene() {
         // the lamp behind everything
         k.fs(k.rad(650f, 810f, 20f, 1500f, 0f to hex(0xfff6dc), .3f to hex(0xffcf80), 1f to hex(0xb8621f))); k.fillRect(-100f, -100f, SW + 200f, SH + 200f)
         // a new quote: the box tips a little and the layers slide apart in parallax, then settle
-        val sway = sin(t * 0.21f) * 0.7f + sin(t * 0.13f + 1f) * 0.3f + 4.5f * wakeBell(waking, 0.05f, 2.5f)
+        val sway = sin(t * 0.21f) * 0.7f + sin(t * 0.13f + 1f) * 0.3f + 8f * wakeBell(waking, 0.05f, 2.5f)
         sheets.forEachIndexed { i, l ->
             val dx = sway * l.drift * 0.6f
             val dy = sin(t * 0.17f + i) * l.drift * 0.08f
