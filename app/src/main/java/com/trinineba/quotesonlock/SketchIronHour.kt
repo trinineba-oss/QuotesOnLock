@@ -13,6 +13,8 @@ import kotlin.math.sign
  * bar; under it there are only rubber floor mats.
  */
 internal class IronHourScene : SketchScene() {
+    override fun wake(k: Sk, u: Float, t: Float) = ironHourWake(k, u)
+
     override val still = 2.5f
 
     private val list = listOf(
@@ -36,9 +38,11 @@ internal class IronHourScene : SketchScene() {
     private val small = Pen()
 
     override fun draw(k: Sk, t: Float) {
+        // a new quote: the next phrase slams in on the beat
+        val now = warpedToNext(t, dur, 0f, 1.0f)
         k.saved {
             k.scale(MOCK)
-            paint(k, t)
+            paint(k, now)
         }
     }
 

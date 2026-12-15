@@ -53,9 +53,11 @@ internal class YouAreScene : SketchScene() {
     private val mirror = SPath()
 
     override fun draw(k: Sk, t: Float) {
+        // a new quote: the next compliment is written on the mirror
+        val now = warpedToNext(t, dur, 0f, 2.6f)
         k.saved {
             k.scale(MOCK)
-            paint(k, t)
+            paint(k, now)
         }
     }
 

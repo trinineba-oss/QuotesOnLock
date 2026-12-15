@@ -200,11 +200,13 @@ class QuoteWallpaperService : WallpaperService() {
             checkColors()
             handler.removeCallbacks(frame)
             // Still themes draw only when something changes, plus the few frames of a quote's fade.
-            if (visible && (moving() || fading || starsWaking())) handler.postDelayed(frame, 33)
+            if (visible && (moving() || fading || waking())) handler.postDelayed(frame, 33)
         }
 
         /** The theme's artwork at the current [width] x [height]. */
         private fun drawScene(canvas: Canvas, t: Float) {
+            if (!stillOnly) noticeNewQuote()
+            val wake = wakeU()
             when (theme) {
                 AppTheme.BLACK -> canvas.drawColor(android.graphics.Color.BLACK)
                 AppTheme.AURORA -> drawAurora(canvas, if (moving()) t * 2f * PI.toFloat() / 10f else 1.2f)
@@ -213,7 +215,7 @@ class QuoteWallpaperService : WallpaperService() {
                 AppTheme.BOOKSHOP, AppTheme.ATTIC, AppTheme.MOORS, AppTheme.RABBIT_HOLE, AppTheme.STUDY, AppTheme.SECRET_GARDEN, AppTheme.WIZARD, AppTheme.EVEY, AppTheme.MELTING, AppTheme.NIGHT_DRIVE, AppTheme.TERMINAL, AppTheme.CHAKRA, AppTheme.LOTUS, AppTheme.OM, AppTheme.ASHRAM, AppTheme.YANTRA, AppTheme.L_BAR,
             AppTheme.NIGHT_TRAIN, AppTheme.LIGHTHOUSE, AppTheme.ORRERY, AppTheme.WHALE, AppTheme.MORNING, AppTheme.CRANES, AppTheme.WORDS, AppTheme.AFFIRM, AppTheme.YOU_ARE, AppTheme.IRON_HOUR -> {
                     SketchArt.attach(this@QuoteWallpaperService)
-                    SketchArt.draw(theme, canvas, width.toFloat(), height.toFloat(), if (moving()) t else null)
+                    SketchArt.draw(theme, canvas, width.toFloat(), height.toFloat(), if (moving()) t else null, wake)
                 }
                 AppTheme.WATER -> drawWater(canvas, t)
                 AppTheme.DROP -> drawDrop(canvas, t)
@@ -237,6 +239,8 @@ class QuoteWallpaperService : WallpaperService() {
                 AppTheme.SPACE -> SpaceArt.draw(canvas, width.toFloat(), height.toFloat(), if (moving()) t else 20f, resources.displayMetrics.density, bitmap(R.drawable.nebula))
                 else -> drawStarry(canvas, t * 2f * PI.toFloat() / 6f)
             }
+            // The painted, photographed and shader scenes play their wake on top (the drawn scenes play their own).
+            if (wake >= 0f) WakeArt.draw(theme, canvas, width.toFloat(), height.toFloat(), wake, t, resources.displayMetrics.density)
         }
 
         // ---- landscape -----------------------------------------------------------------------
@@ -326,22 +330,24 @@ class QuoteWallpaperService : WallpaperService() {
             canvas.drawBitmap(b, coverMatrix(b), paint)
         }
 
-        // The stars wake when a new quote appears: straight away if it changes while this is on screen
-        // (a double-tap, the notification or the widget), otherwise the next time it is seen.
-        private var starQuote: String? = null
-        private var starWake = 0L
+        // The scene wakes when a new quote appears (see QuoteWake): straight away if it changes while this is on
+        // screen (a double-tap, the notification or the widget), otherwise the next time it is seen.
+        private var wakeQuote: String? = null
+        private var wakeStart = 0L
 
         private fun noticeNewQuote() {
             val text = prefs.currentText
-            if (starQuote != null && text != starQuote && visible) starWake = SystemClock.uptimeMillis()
-            starQuote = text
+            if (wakeQuote != null && text != wakeQuote && visible) wakeStart = SystemClock.uptimeMillis()
+            wakeQuote = text
         }
 
-        /** Whether the stars are still waking, so frames keep coming. */
-        private fun starsWaking() = theme == AppTheme.STARRY && moving() && StarryStars.progress(starWake) >= 0f
+        /** Seconds into the current wake, or -1: never for a still scene or a still picture. */
+        private fun wakeU(): Float = if (moving()) QuoteWake.progress(wakeStart) else -1f
+
+        /** Whether a wake is still playing, so frames keep coming. */
+        private fun waking() = wakeU() >= 0f
 
         private fun drawStarry(canvas: Canvas, time: Float) {
-            if (!stillOnly) noticeNewQuote()
             val b = bitmap(R.drawable.starry_night)
             if (moving() && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && canvas.isHardwareAccelerated && !swirlFailed) {
                 // A graphics driver that refuses the shader leaves the still painting, never a crash.
@@ -366,7 +372,7 @@ class QuoteWallpaperService : WallpaperService() {
                 shader.setFloatUniform("c0", tx + 0.47f * iw, ty + 0.36f * ih, 0.167f * ih, 0.38f)
                 shader.setFloatUniform("c1", tx + 0.30f * iw, ty + 0.20f * ih, 0.067f * ih, 0.5f)
                 shader.setFloatUniform("c2", tx + 0.62f * iw, ty + 0.12f * ih, 0.061f * ih, 0.5f)
-                val u = StarryStars.progress(starWake)
+                val u = StarryStars.progress(wakeStart)
                 shader.setFloatUniform("stars", StarryStars.uniform(u, tx, ty, iw, ih, width.toFloat()))
                 val p = Paint().apply { this.shader = shader }
                 canvas.drawRect(0f, 0f, width.toFloat(), height.toFloat(), p)

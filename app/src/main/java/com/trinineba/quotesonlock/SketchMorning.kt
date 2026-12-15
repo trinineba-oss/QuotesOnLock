@@ -10,6 +10,8 @@ import kotlin.math.pow
  * mug and notebook sit above the tab bar; below them there is only table.
  */
 internal class MorningScene : SketchScene() {
+    override fun wake(k: Sk, u: Float, t: Float) = morningWake(k, u)
+
     override val still = 20f
 
     private val motes = Array(50) { i -> floatArrayOf(hashD(i * 2.1f), hashD(i * 6.3f), hashD(i * 9.7f)) }

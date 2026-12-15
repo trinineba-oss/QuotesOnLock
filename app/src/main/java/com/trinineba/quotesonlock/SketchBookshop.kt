@@ -11,6 +11,8 @@ import kotlin.math.max
  * then, someone hurrying past under an umbrella.
  */
 internal class BookshopScene : SketchScene() {
+    override fun wake(k: Sk, u: Float, t: Float) = bookshopWake(k, u)
+
     override val still = 4f
 
     private val wx0 = 150f

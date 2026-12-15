@@ -94,6 +94,19 @@ internal class NeonScene : SketchScene() {
         val b1 = if (sin(t * 0.7f) > 0.96f) (if (sin(t * 47f) > 0f) 0 else 1) else 2
         val b2 = if (sin(t * 0.41f + 2f) > 0.985f) 0 else 1
         val on = floatArrayOf(floatArrayOf(0.15f, 0.9f, 1f)[b1], if (b2 == 1) 1f else 0.1f, 1f)
+        // a new quote: the tubes stutter off one after another, then buzz back on in turn
+        val w = waking
+        if (w >= 0f) for (i in on.indices) {
+            val off0 = 0.05f + 0.15f * i
+            val on0 = 0.8f + 0.3f * i
+            on[i] = when {
+                w < off0 -> on[i]
+                w < off0 + 0.3f -> if (sin(w * 80f + i * 3f) > 0f) 0.12f else 0.9f
+                w < on0 -> 0.08f
+                w < on0 + 0.4f -> if (sin(w * 65f + i * 5f) > -0.3f) 1f else 0.1f
+                else -> on[i]
+            }
+        }
         k.fs(bricks); k.fillRect(0f, 0f, SW, 1720f)
         val buzz = if (sin(t * 0.7f) > 0.96f) 0.3f else 1f
         k.fs(k.rad(540f, 870f, 50f, 1000f, 0f to rgba(255, 60, 170, 0.4f * buzz), .6f to rgba(120, 60, 200, 0.15f * buzz), 1f to rgba(0, 0, 0, 0f))); k.fillRect(0f, 0f, SW, 1720f)
@@ -160,7 +173,9 @@ internal class DecoScene : SketchScene() {
         k.saved {
             k.op = Op.LIGHTER
             for ((x0, ph) in listOf(360f to 0f, 720f to 2.2f)) {
-                val a = -PIF / 2 + sin(t * 0.3f + ph) * 0.5f
+                // a new quote: the two searchlights swing in and cross over the tower
+                val cross = wakeBell(waking, 0.05f, 2.5f)
+                val a = lerp(-PIF / 2 + sin(t * 0.3f + ph) * 0.5f, -PIF / 2 + (if (x0 < 540f) 0.42f else -0.42f), cross)
                 val l = 2100f
                 k.fs(k.lin(x0, 1700f, x0 + cos(a) * l, 1700f + sin(a) * l, 0f to rgba(255, 240, 200, .22f), 1f to rgba(255, 240, 200, 0f)))
                 k.beginPath(); k.moveTo(x0, 1700f); k.lineTo(x0 + cos(a - 0.05f) * l, 1700f + sin(a - 0.05f) * l); k.lineTo(x0 + cos(a + 0.05f) * l, 1700f + sin(a + 0.05f) * l); k.closePath(); k.fill()
@@ -221,8 +236,9 @@ internal class DecoScene : SketchScene() {
             val a = PIF + i / 34f * PIF
             val bx = 540f + cos(a) * 710f
             val by = 1150f + sin(a) * 710f
-            val on = (floor(t * 7f).toInt() - i) % 35
-            val b = if (on in 0..8) 1f - on / 9f else 0.15f
+            // a new quote: the chase runs once round the arch, quickly, every bulb flaring as it passes
+            val on = (floor(t * 7f + 70f * wakeRamp(waking, 0f, 2.4f)).toInt() - i) % 35
+            val b = if (on in 0..8) 1f - on / 9f else 0.15f + 0.25f * wakeBell(waking, 0f, 2.6f)
             k.fs(k.rad(bx, by, 0f, 34f, 0f to rgba(255, 242, 205, b), .3f to rgba(255, 200, 110, b * 0.6f), 1f to rgba(255, 200, 110, 0f))); k.fillRect(bx - 34f, by - 34f, 68f, 68f)
         }
         // a stepped (ziggurat) frame with corner fans
@@ -241,6 +257,8 @@ internal class DecoScene : SketchScene() {
 // ================= Sunset silhouettes =================
 /** Palms, a heron and a sailboat black against a tropical sunset, the sky rippling in the water below. */
 internal class SunsetScene : SketchScene() {
+    override fun wake(k: Sk, u: Float, t: Float) = sunsetWake(k, u)
+
     private val blk = hex(0x0a0507)
     private val DROP = 260f
     private val reflection = SlowLayer(0.25f)

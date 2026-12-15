@@ -13,6 +13,8 @@ import kotlin.math.sqrt
  * whitecaps rise on the swell and a gull crosses now and then. The parapet and iron floor sit under the tab bar.
  */
 internal class LighthouseScene : SketchScene() {
+    override fun wake(k: Sk, u: Float, t: Float) = lighthouseWake(k, u)
+
     override val still = 4.5f
 
     private val stars = Array(60) { i -> floatArrayOf(hashD(i * 2.7f) * 300f, 40f + hashD(i * 6.1f) * 300f, .3f + hashI(i) * .7f) }

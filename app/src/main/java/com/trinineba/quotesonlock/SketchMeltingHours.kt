@@ -71,8 +71,8 @@ internal class MeltingHoursScene : SketchScene() {
         return b
     }
 
-    /** Now and then the hands spin backwards for a moment. */
-    private fun back(t: Float) = -TAU * sstep(0f, 1f, (fmod(t, 26f) - 20f) / 3.5f)
+    /** Now and then the hands spin backwards for a moment; a new quote sends them spinning round twice. */
+    private fun back(t: Float) = -TAU * sstep(0f, 1f, (fmod(t, 26f) - 20f) / 3.5f) + 2f * TAU * wakeRamp(waking, 0.05f, 2.4f)
 
     override fun draw(k: Sk, t: Float) {
         k.saved {

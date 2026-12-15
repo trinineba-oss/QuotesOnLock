@@ -26,9 +26,11 @@ internal class OrreryScene : SketchScene() {
     private val arch = SPath()
 
     override fun draw(k: Sk, t: Float) {
+        // a new quote: the planets spin one quick orbit (the Earth's year) and settle back to their pace
+        val now = warped(t, 26.2f)
         k.saved {
             k.scale(MOCK)
-            paint(k, t)
+            paint(k, now)
         }
     }
 

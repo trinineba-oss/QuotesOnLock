@@ -15,6 +15,8 @@ import kotlin.math.sqrt
 // ================= Illuminated manuscript =================
 /** A page with a gilded frame and initial, a vine in the margins, and an arched picture: a tree, a deer and a bird. */
 internal class ManuscriptScene : SketchScene() {
+    override fun wake(k: Sk, u: Float, t: Float) = manuscriptWake(k, u)
+
     private val stars: Array<FloatArray>
     private val flowers: Array<FloatArray>
     init {
@@ -131,7 +133,8 @@ internal class ManuscriptScene : SketchScene() {
                 k.fs(hex(0xfffaf0)); k.dot(540f + cos(a) * r - 4f, 886f + sin(a) * r * 0.75f, 3f)
             }
             // a deer grazing, lifting its head now and then
-            val look = max(0f, sin(t * 0.25f)).pow(4)
+            // a new quote: the deer lifts its head and looks up
+            val look = max(max(0f, sin(t * 0.25f)).pow(4), wakeBell(waking, 0.05f, 2.6f).let { min(1f, it * 1.5f) })
             k.saved {
                 k.translate(700f, 1330f); k.fs(hex(0xc98b4e)); k.ss(ink); k.lw = 3f
                 k.beginPath(); k.ellipse(0f, 0f, 70f, 32f, 0f, 0f, 7f); k.fill(); k.stroke()
@@ -237,8 +240,12 @@ internal class RisoScene : SketchScene() {
         val pl = pinkPlate()
         val bl = bluePlate()
         k.fs(hex(0xf4eddc)); k.fillRect(0f, 0f, SW, SH)
-        val mx = sin(t * 0.3f) * 6f + 5f
-        val my = cos(t * 0.23f) * 5f - 2f
+        // a new quote: the blue plate slips further out of register, snaps into place, holds, then drifts off again
+        val out = wakeRamp(waking, 0f, 0.8f)
+        val snap = wakeRamp(waking, 0.8f, 1.0f)
+        val reg = (1f + 2f * out) * (1f - snap) + wakeRamp(waking, 1.9f, 2.6f)
+        val mx = (sin(t * 0.3f) * 6f + 5f) * reg + 22f * out * (1f - snap)
+        val my = (cos(t * 0.23f) * 5f - 2f) * reg - 14f * out * (1f - snap)
         k.saved {
             k.op = Op.MULTIPLY
             k.draw(pl, 0f, 0f, SW, SH); k.draw(bl, mx, my, SW, SH)

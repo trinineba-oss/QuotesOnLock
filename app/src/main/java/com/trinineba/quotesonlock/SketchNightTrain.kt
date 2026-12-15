@@ -12,6 +12,8 @@ import kotlin.math.sin
  * The table and the seats below it are the only things under the tab bar.
  */
 internal class NightTrainScene : SketchScene() {
+    override fun wake(k: Sk, u: Float, t: Float) = nightTrainWake(k, u)
+
     override val still = 3f
 
     private val x0 = 34f

@@ -1,6 +1,7 @@
 package com.trinineba.quotesonlock
 
 import kotlin.math.abs
+import kotlin.math.max
 import kotlin.math.min
 
 private const val DESK_LIFT = 140f
@@ -234,15 +235,16 @@ internal class WizardLibraryScene : SketchScene() {
                 k.fs(rgba(220, 230, 255, a)); k.dot(x, y, d.s)
             }
         }
-        // floating candles, far ones first and a little dimmer
+        // floating candles, far ones first and a little dimmer; a new quote makes them all flare and bob up together
+        val flare = wakeFlash(waking, 0.05f, 2.4f, 0.2f)
         for (c in candles) {
             val s = c.d
             val x = c.x + sinf(t * 0.23f + c.ph) * 10f
-            val y = c.y + sinf(t * 0.55f + c.ph) * 16f * s
+            val y = c.y + sinf(t * 0.55f + c.ph) * 16f * s - 26f * s * flare
             val w = 34f * s
             val h = 150f * s
             val dim = 0.55f + 0.45f * min(1f, (s - 0.45f) / 0.7f)
-            val fl = 0.85f + 0.15f * sinf(t * 9f + c.f) * sinf(t * 5.3f + c.f * 2f)
+            val fl = 0.85f + 0.15f * sinf(t * 9f + c.f) * sinf(t * 5.3f + c.f * 2f) + 0.75f * flare
             k.saved {
                 k.op = Op.LIGHTER
                 k.fs(k.rad(x, y - h / 2f - 18f * s, 2f, 190f * s * fl, 0f to rgba(255, 190, 100, 0.3f * fl * dim), 0.4f to rgba(255, 160, 70, 0.08f * fl * dim), 1f to rgba(255, 170, 80, 0f)))
@@ -310,9 +312,11 @@ internal class WizardLibraryScene : SketchScene() {
         val ox = 700f
         val oy = 1186f
         val sl = sinf(t * 0.21f)
-        val look = if (sl > 0.8f) min(1f, (sl - 0.8f) * 8f) else 0f
+        val look = max(if (sl > 0.8f) min(1f, (sl - 0.8f) * 8f) else 0f, wakeRamp(waking, 0.2f, 0.7f) * (1f - wakeRamp(waking, 2.0f, 2.5f)))
         val bl = fmod(t, 6.5f)
-        val blink = bl < 0.16f || (bl > 0.3f && bl < 0.42f)
+        // a new quote: the owl turns to look in and blinks, slowly, twice
+        val wl = waking
+        val blink = if (wl >= 0f) (wl > 0.9f && wl < 1.12f) || (wl > 1.35f && wl < 1.55f) else bl < 0.16f || (bl > 0.3f && bl < 0.42f)
         k.fs(k.lin(ox - 50f, 0f, ox + 50f, 0f, 0f to hex(0x16110c), 1f to hex(0x2a1f15))); k.oval(ox, oy - 70f, 52f, 80f)
         k.fs(hex(0x3a2c1d)); k.oval(ox + 4f, oy - 58f, 32f, 56f)
         k.ss(rgba(20, 14, 8, .8f)); k.lw = 2.5f

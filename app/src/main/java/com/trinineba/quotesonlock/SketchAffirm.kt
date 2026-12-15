@@ -32,9 +32,11 @@ internal class AffirmScene : SketchScene() {
     private val blurs = HashMap<Int, BlurMaskFilter>()
 
     override fun draw(k: Sk, t: Float) {
+        // a new quote: the affirmation dissolves and the next one breathes in
+        val now = warpedToNext(t, dur, 0f, 1.6f)
         k.saved {
             k.scale(MOCK)
-            paint(k, t)
+            paint(k, now)
         }
     }
 

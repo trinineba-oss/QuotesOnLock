@@ -12,6 +12,8 @@ import kotlin.math.max
  * moment. Scan lines, a rolling band, a rare glitch. Drawn entirely in code.
  */
 internal class TerminalScene : SketchScene() {
+    override fun wake(k: Sk, u: Float, t: Float) = terminalWake(k, u)
+
     override val still = 30f
 
     private val GX = 150f

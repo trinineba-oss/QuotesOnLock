@@ -9,6 +9,8 @@ import kotlin.math.abs
  * chemistry set on the desk, gaslight in the fog outside and, now and then, a hansom cab going by.
  */
 internal class StudyScene : SketchScene() {
+    override fun wake(k: Sk, u: Float, t: Float) = studyWake(k, u)
+
     override val still = 4f
 
     private val wx0 = 560f

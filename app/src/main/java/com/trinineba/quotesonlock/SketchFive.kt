@@ -38,6 +38,8 @@ internal fun ridgePath(base: Float, amp: Float, seed: Int, freq: Float, x0: Floa
 // ================= Ink wash =================
 /** Grey ink on rice paper: misty peaks, pines on a bluff, mist drifting, a fisherman's boat, geese and one red seal. */
 internal class InkWashScene : SketchScene() {
+    override fun wake(k: Sk, u: Float, t: Float) = inkWashWake(k, u)
+
     private val paper by lazy { Sk.pattern(paperTile(5, true)) }
 
     private fun peak(cx: Float, base: Float, hgt: Float, wid: Float, seed: Int): SPath {
@@ -211,7 +213,8 @@ internal class FireflyShapesScene : SketchScene() {
         k.fs(hex(0x020403)); k.fillRect(0f, 0f, SW, SH)
         k.fs(k.lin(0f, SH * 0.7f, 0f, SH, 0f to rgba(10, 30, 20, 0f), 1f to rgba(10, 30, 20, .5f))); k.fillRect(0f, 0f, SW, SH)
         // a 30-second cycle: wander, gather into a shape, hold and breathe, scatter
-        val cyc = t / 30f
+        // a new quote calls the fireflies together: the cycle runs on to the gathering, while their wander keeps its pace
+        val cyc = warpedToNext(t, 30f, 10.5f, 6f) / 30f
         val which = floor(cyc).toInt() % shapes.size
         val u = fmod(cyc, 1f)
         val gather = if (u < 0.35f) 0f else if (u < 0.55f) ease((u - 0.35f) / 0.2f) else if (u < 0.85f) 1f else 1f - ease((u - 0.85f) / 0.15f)
@@ -252,6 +255,8 @@ internal class FireflyShapesScene : SketchScene() {
 // ================= Wind lines =================
 /** Fine ink streamlines on warm paper, like an old wind chart: strokes run along them, faster where the wind is strong. */
 internal class WindScene : SketchScene() {
+    override fun wake(k: Sk, u: Float, t: Float) = windWake(k, u)
+
     private val paper by lazy { Sk.pattern(paperTile(11, true)) }
     private val seeds: FloatArray
     init {
@@ -331,6 +336,8 @@ internal class WindScene : SketchScene() {
 // ================= Stained glass =================
 /** A leaded window in a dark stone hall: sunlight crosses it, lighting the panes and throwing their colours on the floor. */
 internal class StainedGlassScene : SketchScene() {
+    override fun wake(k: Sk, u: Float, t: Float) = glassWake(k, u)
+
     private val ax = 540f
     private val aw = 640f
     private val top = 320f
@@ -470,6 +477,8 @@ internal class StainedGlassScene : SketchScene() {
 // ================= Woodblock print =================
 /** A woodblock print in the rain: a bokashi sky, flat colour blocks a hair out of register, people crossing a bridge. */
 internal class WoodblockScene : SketchScene() {
+    override fun wake(k: Sk, u: Float, t: Float) = woodblockWake(k, u)
+
     private val paper by lazy { Sk.pattern(paperTile(23, true)) }
     private val rain: Array<FloatArray>
     init {
@@ -605,7 +614,8 @@ internal class LightboxScene : SketchScene() {
         val lamp = 0.92f + 0.05f * sin(t * 0.7f) + 0.02f * sin(t * 3.1f) + 0.01f * sin(t * 7.3f)
         // the lamp behind everything
         k.fs(k.rad(650f, 810f, 20f, 1500f, 0f to hex(0xfff6dc), .3f to hex(0xffcf80), 1f to hex(0xb8621f))); k.fillRect(-100f, -100f, SW + 200f, SH + 200f)
-        val sway = sin(t * 0.21f) * 0.7f + sin(t * 0.13f + 1f) * 0.3f
+        // a new quote: the box tips a little and the layers slide apart in parallax, then settle
+        val sway = sin(t * 0.21f) * 0.7f + sin(t * 0.13f + 1f) * 0.3f + 6f * wakeBell(waking, 0.05f, 2.5f)
         sheets.forEachIndexed { i, l ->
             val dx = sway * l.drift * 0.6f
             val dy = sin(t * 0.17f + i) * l.drift * 0.08f

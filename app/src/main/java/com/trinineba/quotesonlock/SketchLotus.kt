@@ -10,6 +10,8 @@ import kotlin.math.max
  * dragonfly darts across now and then. Drawn entirely in code.
  */
 internal class LotusScene : SketchScene() {
+    override fun wake(k: Sk, u: Float, t: Float) = lotusWake(k, u)
+
     override val still = 22f
 
     private val HOR = 300f

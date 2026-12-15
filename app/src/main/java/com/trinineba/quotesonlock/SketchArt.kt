@@ -82,12 +82,13 @@ internal object SketchArt {
 
     /**
      * Draws [theme] covering a [w] x [h] canvas at [t] seconds, or its still picture when [t] is null.
+     * [wake] is the seconds into a new quote's wake, or -1 (a still picture never wakes).
      * Returns false if the theme isn't one of these.
      */
     @Synchronized
-    fun draw(theme: AppTheme, canvas: Canvas, w: Float, h: Float, t: Float?): Boolean {
+    fun draw(theme: AppTheme, canvas: Canvas, w: Float, h: Float, t: Float?, wake: Float = -1f): Boolean {
         val s = scene(theme) ?: return false
-        s.render(sk, canvas, w, h, t ?: s.still)
+        s.render(sk, canvas, w, h, t ?: s.still, if (t == null) -1f else wake)
         return true
     }
 }

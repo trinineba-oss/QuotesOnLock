@@ -10,6 +10,8 @@ import kotlin.math.min
  * stone house with one lit window.
  */
 internal class MoorsScene : SketchScene() {
+    override fun wake(k: Sk, u: Float, t: Float) = moorsWake(k, u)
+
     override val still = 6f
 
     private fun ridge(base: Float, amp: Float, seed: Int, f: Float): SPath {
