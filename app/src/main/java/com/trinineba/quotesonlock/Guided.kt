@@ -204,10 +204,23 @@ object CalmLog {
     }
 }
 
-/** The check-in at the top of Calm: how are you, and a suggestion of what might help. */
+/** The words under the check-in: a title in the feeling's own wording, and one short line from its set to show. */
+object CheckInWords {
+    /** "For when you feel anxious" becomes "Words for when you feel anxious". */
+    fun title(feeling: Feeling): String = "Words " + feeling.heading.replaceFirstChar { it.lowercase() }
+
+    /** A short quote (not an idea) to show, chosen by [seed]; null when the set has none. */
+    fun pick(lines: List<Quote>, seed: Int): Quote? =
+        lines.filter { !it.isIdea && it.text.length <= 200 }.takeIf { it.isNotEmpty() }?.let { it[Math.floorMod(seed, it.size)] }
+}
+
+/**
+ * The check-in at the top of Calm: how are you, and a suggestion of what might help. Under the suggestions, a
+ * feeling's own hand-picked lines are always one tap away, with one of them shown, picked fresh each time.
+ */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun CheckInCard(onOpen: (String) -> Unit, onWords: (Feeling) -> Unit) {
+fun CheckInCard(onOpen: (String) -> Unit, onWords: (Feeling) -> Unit, linesFor: (Feeling) -> List<Quote>) {
     val context = LocalContext.current
     var feeling by remember { mutableStateOf(CalmLog.feeling) }
     var quiet by remember { mutableStateOf(false) }
@@ -223,7 +236,8 @@ fun CheckInCard(onOpen: (String) -> Unit, onWords: (Feeling) -> Unit) {
             FilterChip(selected = quiet, onClick = { quiet = !quiet; feeling = null; CalmLog.pick(null) }, label = { Text("Just want quiet") })
         }
         if (feeling != null || quiet) {
-            val tools = remember(feeling, quiet) { CalmLog.suggestions(context, feeling) }
+            // The words have their own place below, so they aren't offered twice.
+            val tools = remember(feeling, quiet) { CalmLog.suggestions(context, feeling).filter { it != "words" } }
             val first = tools.first()
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
                 Column(Modifier.weight(1f)) {
@@ -242,6 +256,30 @@ fun CheckInCard(onOpen: (String) -> Unit, onWords: (Feeling) -> Unit) {
                     TextButton(onClick = { if (t == "words") feeling?.let(onWords) else onOpen(t) }) { Text(suggestionName(context, t, feeling)) }
                 }
             }
+            feeling?.let { f -> FeelingWords(f, linesFor) { onWords(f) } }
+        }
+    }
+}
+
+/** "Words for when you feel anxious ›", one line from the set, and how many more there are. A tap anywhere opens the set. */
+@Composable
+private fun FeelingWords(feeling: Feeling, linesFor: (Feeling) -> List<Quote>, onOpen: () -> Unit) {
+    val lines = remember(feeling) { runCatching { linesFor(feeling) }.getOrDefault(emptyList()) }
+    if (lines.isEmpty()) return
+    val shown = remember(feeling) { CheckInWords.pick(lines, kotlin.random.Random.nextInt()) }
+    val accent = MaterialTheme.colorScheme.primary
+    androidx.compose.material3.HorizontalDivider(color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f))
+    Column(
+        Modifier.fillMaxWidth().clickable(onClickLabel = CheckInWords.title(feeling), onClick = onOpen).padding(vertical = 4.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        Text(CheckInWords.title(feeling) + " ›", style = MaterialTheme.typography.titleSmall, color = accent)
+        if (shown != null) {
+            Text(shown.shownText, fontFamily = BookSerif, fontSize = 17.sp, lineHeight = 23.sp)
+            shown.byline?.let { Text("— $it", fontFamily = BookSerif, fontSize = 14.sp, color = accent) }
+            if (lines.size > 1) Text("${lines.size - 1} more ${if (lines.size == 2) "line" else "lines"} ›", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        } else {
+            Text(feeling.intro, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }

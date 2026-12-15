@@ -3247,7 +3247,7 @@ private fun QuotesScreen(
         havenHint()
         // The most important thing on this page, so it's the big first card in both modes.
         item(key = "ts-sos") { SosButton { tool = "sos" } }
-        item(key = "ts-checkin") { CheckInCard(onOpen = { tool = it }, onWords = { browse = listOf(BrowsePage.feeling(it)) }) }
+        item(key = "ts-checkin") { CheckInCard(onOpen = { tool = it }, onWords = { browse = listOf(BrowsePage.feeling(it)) }, linesFor = { Comfort.quotes(context, repo, it) }) }
         item(key = "ts-sleep") { SleepCard { tool = "sleephub" } }
         item(key = "ts-now") {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -3280,7 +3280,7 @@ private fun QuotesScreen(
         item(key = "tb-sos") { SosButton { tool = "sos" } }
         // How are you right now? comes first: one tap leads to what fits the feeling.
         item(key = "tb-checkin") {
-            CheckInCard(onOpen = { tool = it }, onWords = { browse = listOf(BrowsePage.feeling(it)) })
+            CheckInCard(onOpen = { tool = it }, onWords = { browse = listOf(BrowsePage.feeling(it)) }, linesFor = { Comfort.quotes(context, repo, it) })
         }
         // Everything for bedtime is on one page.
         item(key = "tb-sleep") { SleepCard { tool = "sleephub" } }
