@@ -29,6 +29,37 @@ internal abstract class SketchScene {
     protected var waking = -1f
         private set
 
+    private var shift = 0f
+    private var lastWake = -1f
+
+    /**
+     * [t] carried forward by [by] seconds over a wake, smoothly, and kept there afterwards: for a scene whose wake is
+     * its own clock running fast (planets spinning a quick orbit, the next word arriving). Call once per frame.
+     */
+    protected fun warped(t: Float, by: Float): Float {
+        val w = waking
+        if (w < 0f && lastWake >= 0f) shift += by
+        lastWake = w
+        return t + shift + if (w >= 0f) by * ease((w / QuoteWake.SECONDS).coerceIn(0f, 1f)) else 0f
+    }
+
+    private var warpBy = 0f
+
+    /**
+     * Like [warped], for a scene that runs in cycles of [period] seconds: over a wake its clock runs on to the next
+     * moment [at] seconds into a cycle (at least a little ahead), plus [extra], so that moment (the next word, the
+     * next phrase) arrives with the new quote.
+     */
+    protected fun warpedToNext(t: Float, period: Float, at: Float, extra: Float = 0f): Float {
+        val w = waking
+        if (w >= 0f && lastWake < 0f) {
+            var d = at - fmod(t + shift, period)
+            while (d < 0.2f) d += period
+            warpBy = d + extra
+        }
+        return warped(t, warpBy)
+    }
+
     /** Drawn over the scene while a wake plays, [u] seconds in; the default draws nothing. */
     open fun wake(k: Sk, u: Float, t: Float) {}
 

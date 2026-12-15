@@ -179,7 +179,8 @@ internal class SecretGardenScene : SketchScene() {
         val fr = cached("front", SW, SH) { front(it) }
         // the door opens slowly, rests open, then drifts shut again: a 24 second cycle
         val q = fmod(t, 24f)
-        val open = if (q < 7f) ease(q / 7f) else if (q < 17f) 1f else 1f - ease((q - 17f) / 7f)
+        // a new quote: the door swings a little further open, then back
+        val open = min(1f, (if (q < 7f) ease(q / 7f) else if (q < 17f) 1f else 1f - ease((q - 17f) / 7f)) + 0.45f * wakeBell(waking, 0.05f, 2.5f))
         val amt = open * 0.82f
         // the lawn carries on below the lifted garden
         k.fs(hex(0x3a6a2a)); k.fillRect(0f, SH - LIFT - 2f, SW, LIFT + 2f)

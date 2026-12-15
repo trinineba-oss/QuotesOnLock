@@ -107,7 +107,8 @@ internal class AshramScene : SketchScene() {
                 k.beginPath(); k.moveTo(300f, 230f); k.arc(300f, 230f, 300f, a - .03f, a + .03f); k.closePath(); k.fill()
             }
         }
-        val gust = .6f + .4f * sinf(t * .4f) + .2f * sinf(t * 1.3f)
+        // a new quote: a strong gust lifts the flags and the prayer wheels are set spinning
+        val gust = .6f + .4f * sinf(t * .4f) + .2f * sinf(t * 1.3f) + 1.1f * wakeBell(waking, 0f, 2.6f)
         // poles and flag lines
         k.fs(hex(0x2a1e1a)); k.fillRect(14f, 320f, 2.5f, 100f); k.fillRect(284f, 300f, 2.5f, 120f)
         flags(k, t, 15f, 322f, 285f, 302f, 34f, 20, gust, 0f)
@@ -121,7 +122,7 @@ internal class AshramScene : SketchScene() {
             val y = 588f - WALL_LIFT
             val w2 = 22f
             val h2 = 34f
-            val sp = t * (.5f + j * .07f) + j
+            val sp = t * (.5f + j * .07f) + j + 9f * wakeRamp(waking, 0.1f + j * 0.12f, 2.5f)
             k.fs(rgba(0, 0, 0, .45f)); k.fillRect(x - w2 / 2f - 3f, y - 3f, w2 + 6f, h2 + 6f)
             k.fs(k.lin(x - w2 / 2f, 0f, x + w2 / 2f, 0f, 0f to hex(0x5a3a12), .35f to hex(0xe8c06a), .5f to hex(0xfff0c0), .65f to hex(0xd4a24a), 1f to hex(0x4a2e0e)))
             k.fillRect(x - w2 / 2f, y, w2, h2)

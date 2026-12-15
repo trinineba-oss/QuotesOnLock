@@ -21,8 +21,14 @@ jobs:
         env:
           THEME_SHEET: "1"
           WAKE_FRAMES: "1"
+        # Robolectric fetches its Android jars from Maven Central, which sometimes answers "too many requests": try again.
         run: |
-          WAKE_ONLY="$(cat .github/wake-only.txt 2>/dev/null || true)" ./gradlew testGithubFullDebugUnitTest --tests '*ThemeBarSheetTest*' --tests '*WakeFramesTest*'
+          export WAKE_ONLY="$(cat .github/wake-only.txt 2>/dev/null || true)"
+          for i in 1 2 3 4; do
+            ./gradlew testGithubFullDebugUnitTest --tests '*ThemeBarSheetTest*' --tests '*WakeFramesTest*' && exit 0
+            sleep 90
+          done
+          exit 1
       - uses: actions/upload-artifact@v4
         with:
           name: wake-frames

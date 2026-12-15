@@ -40,9 +40,11 @@ internal class WordsScene : SketchScene() {
     private val sub = Pen()
 
     override fun draw(k: Sk, t: Float) {
+        // a new quote: the next word gathers out of the sparks
+        val now = warpedToNext(t, dur, 0f, 1.9f)
         k.saved {
             k.scale(MOCK)
-            paint(k, t)
+            paint(k, now)
         }
     }
 

@@ -317,6 +317,8 @@ internal class PuppetScene : SketchScene() {
         k.fs(rgba(250, 235, 170, .85f)); k.beginPath(); k.arc(860f, 380f, 85f, 0f, 7f); k.fill(); k.lw = 5f; k.stroke(); rosette(k, 860f, 380f, 50f)
         // the crane: dyed hide body with carved lace, a jointed neck, split pins
         val bob = sin(t * 0.7f) * 0.14f
+        // a new quote: the crane spreads its wing and beats it, once big and once small
+        val flap = 0.75f * wakeBell(waking, 0.1f, 1.15f) + 0.4f * wakeBell(waking, 1.05f, 1.9f) + 0.15f * wakeBell(waking, 1.8f, 2.5f)
         k.saved {
             // raised above the quote card, standing on long legs in the water
             k.translate(540f, 1000f)
@@ -324,7 +326,7 @@ internal class PuppetScene : SketchScene() {
             laceRow(k, -150f, -10f, 140f, -50f, 11, 14f); laceRow(k, -120f, 30f, 120f, -5f, 9, 11f); rosette(k, 40f, -50f, 36f)
             // the wing, dyed green, raised a little in time with the head
             k.saved {
-                k.translate(-40f, -50f); k.rotate(-0.2f - bob * 0.6f); k.fs(rgba(40, 105, 70, .82f))
+                k.translate(-40f, -50f); k.rotate(-0.2f - bob * 0.6f + flap); k.fs(rgba(40, 105, 70, .82f))
                 k.beginPath(); k.moveTo(0f, 0f); k.bezTo(-120f, -120f, -300f, -120f, -380f, -20f); k.lineTo(-330f, -10f); k.lineTo(-360f, 20f); k.lineTo(-300f, 20f); k.lineTo(-320f, 50f); k.bezTo(-200f, 60f, -80f, 40f, 0f, 0f); k.fill(); k.ss(ink); k.lw = 6f; k.stroke()
                 for (q in 0 until 6) k.saved {
                     k.op = Op.DST_OUT; k.lw = 6f
@@ -475,7 +477,8 @@ internal class WoodcutScene : SketchScene() {
         k.save(); k.translate(0f, -RAISE)
         val lx = 700f
         val ly = 990f
-        val a = t * 0.35f
+        // a new quote: the beam swings once round, fast, across the viewer
+        val a = t * 0.35f + 2f * PIF * wakeRamp(waking, 0.05f, 2.5f)
         val bx = cos(a)
         val by = sin(a) * 0.32f
         // the beam: the one colour, a soft cone

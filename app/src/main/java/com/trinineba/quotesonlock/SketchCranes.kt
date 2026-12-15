@@ -77,10 +77,14 @@ internal class PaperCranesScene : SketchScene() {
     }
 
     private fun drawCrane(k: Sk, b: Bird, t: Float, shadow: Boolean) {
-        val yaw = b.ph + sinf(t * .22f + b.ph) * .9f + t * .05f; val pitch = .28f
+        // a new quote: every crane turns once round on its thread, beating its wings, one a moment after another
+        val lag = fmod(b.ph * 0.37f, 0.5f)
+        val yaw = b.ph + sinf(t * .22f + b.ph) * .9f + t * .05f + TAU * wakeRamp(waking, lag, 2.1f + lag * 0.5f); val pitch = .28f
         val cyc = 11f; val idx = (floor(t / cyc).toInt() % birds.size + birds.size) % birds.size; val fp = fmod(t, cyc)
         var flap = .32f + sinf(t * .5f + b.ph) * .04f
         if (birds[idx] === b && fp < 2.4f) flap += sinf(fp / 2.4f * TAU - PIF / 2f) * .45f + .45f * sinf(fp / 2.4f * PIF)
+        val wf = waking - lag
+        if (wf in 0f..2f) flap += .5f * sinf(wf / 2f * PIF) * (0.5f + 0.5f * sinf(wf * 7f))
         val cy = cosf(yaw); val sy = sinf(yaw); val cp = cosf(pitch); val sp = sinf(pitch)
         val sway = sinf(t * .6f + b.ph) * 2f
         k.save()
