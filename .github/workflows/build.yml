@@ -20,6 +20,29 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - name: Run tests
         run: ./gradlew testGithubFullDebugUnitTest
+      # Work branch only: render every theme's next-quote moment (in this job, which already holds Robolectric's
+      # jars) and push the clips to the wake-renders branch.
+      - name: Render the next-quote moments
+        if: github.ref_name == 'wake-preview'
+        env:
+          THEME_SHEET: "1"
+          WAKE_FRAMES: "1"
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          export WAKE_ONLY="$(cat .github/wake-only.txt 2>/dev/null || true)"
+          ./gradlew testGithubFullDebugUnitTest --tests '*ThemeBarSheetTest*' --tests '*WakeFramesTest*' || { grep -h -m3 -A2 "Exception" app/build/test-results/testGithubFullDebugUnitTest/*.xml | head -20; exit 1; }
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          mkdir -p out/stills
+          for d in app/build/wake-frames/*/; do
+            [ -e "$d/f000.png" ] || continue
+            ffmpeg -loglevel error -y -framerate 15 -i "$d/f%03d.png" -c:v libx264 -crf 24 -pix_fmt yuv420p "out/$(basename "$d").mp4"
+          done
+          for f in app/build/theme-sheet/*.png; do ffmpeg -loglevel error -y -i "$f" -vf scale=540:-2 -q:v 4 "out/stills/$(basename "$f" .png).jpg"; done
+          cd out
+          git init -q -b wake-renders
+          git add .
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "Renders of ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" wake-renders
       - name: Build release APK (GitHub build, with its updater)
         run: ./gradlew assembleGithubFullRelease
       - uses: actions/upload-artifact@v4

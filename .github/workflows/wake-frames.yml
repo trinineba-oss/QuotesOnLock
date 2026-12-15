@@ -3,8 +3,6 @@ name: Wake frames
 # Preview renders for the next-quote moments: every theme's stills (tab bar outlined) and its wake as frames.
 # Runs only on the wake-preview work branch.
 on:
-  push:
-    branches: [wake-preview]
   workflow_dispatch:
 
 permissions:
