@@ -20,6 +20,21 @@ jobs:
           distribution: temurin
           java-version: 17
       - uses: gradle/actions/setup-gradle@v4
+      # Robolectric's Android jars are large and Maven Central limits how often they may be fetched: keep them,
+      # and let the Build run for the same commit fetch its copy first.
+      - uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-4.14.1
+      - name: Wait for this commit's Build run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 45); do
+            s=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$GITHUB_SHA" --jq '[.workflow_runs[] | select(.name=="Build")][0].status')
+            [ "$s" = "completed" ] && break
+            sleep 20
+          done
       - name: Render
         env:
           THEME_SHEET: "1"
@@ -29,7 +44,7 @@ jobs:
           export WAKE_ONLY="$(cat .github/wake-only.txt 2>/dev/null || true)"
           for i in 1 2 3 4; do
             ./gradlew testGithubFullDebugUnitTest --tests '*ThemeBarSheetTest*' --tests '*WakeFramesTest*' && exit 0
-            sleep 90
+            sleep 120
           done
           exit 1
       # The clips go to their own throwaway branch, wake-renders, so they can be fetched with git.
