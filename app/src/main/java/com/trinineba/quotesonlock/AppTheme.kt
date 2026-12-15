@@ -1039,8 +1039,12 @@ private fun VitruvianBackground(animate: Boolean) {
 @Composable
 private fun StarryBackground(animate: Boolean) {
     Box(Modifier.fillMaxSize().background(Night)) {
-        if (animate && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            SwirlingStarryNight()
+        // A phone whose graphics driver refuses the shader shows the still painting instead.
+        val shader = if (animate && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            remember { runCatching { RuntimeShader(SWIRL_SHADER) }.getOrNull() }
+        } else null
+        if (shader != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            SwirlingStarryNight(shader)
         } else {
             Image(
                 painter = painterResource(R.drawable.starry_night),
@@ -1068,6 +1072,8 @@ private fun StarryBackground(animate: Boolean) {
  * Turns the big vortex and two of the stars gently back and forth and lets the brushstrokes
  * shimmer, in the sky only: [sky] is white where the sky is and black for the cypress, the hills and
  * the village, which stay still. Runs on the GPU and only while it is on screen.
+ * [StarryStars] fills `stars` (x, y, radius, brightness) while the stars wake for a new quote: each
+ * lit star's halo turns a little and its core flares warm.
  */
 internal const val SWIRL_SHADER = """
 uniform shader image;
@@ -1077,6 +1083,7 @@ uniform float k;
 uniform float4 c0;
 uniform float4 c1;
 uniform float4 c2;
+uniform float4 stars[12];
 
 float2 swirl(float2 p, float4 c, float t) {
     float2 d = p - c.xy;
@@ -1091,19 +1098,37 @@ half4 main(float2 p) {
     float2 q = swirl(p, c0, time);
     q = swirl(q, c1, time + 1.3);
     q = swirl(q, c2, time + 2.6);
+    for (int i = 0; i < 12; i++) {
+        float4 s = stars[i];
+        if (s.w > 0.0) {
+            float2 d = q - s.xy;
+            float r = length(d) / (s.z * 1.1);
+            float a = 0.8 * s.w * exp(-r * r);
+            q = s.xy + float2(cos(a) * d.x - sin(a) * d.y, sin(a) * d.x + cos(a) * d.y);
+        }
+    }
     q += float2(sin(p.y * k / 37.0 + time), cos(p.x * k / 41.0 + time)) * (3.0 / k);
     // Move only where both the point and the place it samples from are sky, so no tree or roof is smeared.
     float m = sky.eval(p).r * sky.eval(q).r;
-    return mix(image.eval(p), image.eval(q), m);
+    half4 col = mix(image.eval(p), image.eval(q), m);
+    for (int i = 0; i < 12; i++) {
+        float4 s = stars[i];
+        if (s.w > 0.0) {
+            float2 d = p - s.xy;
+            float d2 = dot(d, d) / (s.z * s.z);
+            float lum = clamp((col.r + col.g + col.b) / 3.0 * 1.6, 0.4, 1.4);
+            col.rgb += half3(0.43, 0.37, 0.16) * (exp(-d2 * 1.2) * s.w * lum) + half3(0.16, 0.15, 0.07) * (exp(-d2 * 0.25) * s.w);
+        }
+    }
+    return half4(clamp(col.rgb, 0.0, 1.0), col.a);
 }
 """
 
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
 @Composable
-private fun SwirlingStarryNight() {
+private fun SwirlingStarryNight(shader: RuntimeShader) {
     val image = ImageBitmap.imageResource(R.drawable.starry_night)
     val mask = ImageBitmap.imageResource(R.drawable.starry_sky)
-    val shader = remember { RuntimeShader(SWIRL_SHADER) }
     val bitmapShader = remember(image) {
         BitmapShader(image.asAndroidBitmap(), Shader.TileMode.CLAMP, Shader.TileMode.CLAMP)
     }
@@ -1111,6 +1136,7 @@ private fun SwirlingStarryNight() {
         BitmapShader(mask.asAndroidBitmap(), Shader.TileMode.CLAMP, Shader.TileMode.CLAMP)
     }
     val time by rememberLoopAngle(6000f)
+    val wake by StarryStars.appWake
     val brush = remember(shader) { ShaderBrush(shader) }
     Canvas(Modifier.fillMaxSize()) {
         val bw = image.width.toFloat()
@@ -1130,7 +1156,11 @@ private fun SwirlingStarryNight() {
         shader.setFloatUniform("c0", tx + 0.47f * iw, 0.36f * ih, 0.167f * ih, 0.38f)
         shader.setFloatUniform("c1", tx + 0.30f * iw, 0.20f * ih, 0.067f * ih, 0.5f)
         shader.setFloatUniform("c2", tx + 0.62f * iw, 0.12f * ih, 0.061f * ih, 0.5f)
+        // A new quote wakes the stars; [time] changing every frame keeps this redrawing meanwhile.
+        val u = StarryStars.progress(wake)
+        shader.setFloatUniform("stars", StarryStars.uniform(u, tx, 0f, iw, ih, size.width))
         drawRect(brush)
+        if (u >= 0f) drawIntoCanvas { StarryStars.drawRings(it.nativeCanvas, u, tx, 0f, iw, ih, size.width) }
     }
 }
 

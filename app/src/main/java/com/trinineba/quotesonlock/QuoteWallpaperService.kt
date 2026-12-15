@@ -52,6 +52,7 @@ class QuoteWallpaperService : WallpaperService() {
         private var height = 0
         private val bitmaps = HashMap<Int, Bitmap>()
         private var swirl: RuntimeShader? = null
+        private var swirlFailed = false
         private val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
         private val frame = Runnable { draw() }
 
@@ -199,7 +200,7 @@ class QuoteWallpaperService : WallpaperService() {
             checkColors()
             handler.removeCallbacks(frame)
             // Still themes draw only when something changes, plus the few frames of a quote's fade.
-            if (visible && (moving() || fading)) handler.postDelayed(frame, 33)
+            if (visible && (moving() || fading || starsWaking())) handler.postDelayed(frame, 33)
         }
 
         /** The theme's artwork at the current [width] x [height]. */
@@ -325,10 +326,27 @@ class QuoteWallpaperService : WallpaperService() {
             canvas.drawBitmap(b, coverMatrix(b), paint)
         }
 
+        // The stars wake when a new quote appears: straight away if it changes while this is on screen
+        // (a double-tap, the notification or the widget), otherwise the next time it is seen.
+        private var starQuote: String? = null
+        private var starWake = 0L
+
+        private fun noticeNewQuote() {
+            val text = prefs.currentText
+            if (starQuote != null && text != starQuote && visible) starWake = SystemClock.uptimeMillis()
+            starQuote = text
+        }
+
+        /** Whether the stars are still waking, so frames keep coming. */
+        private fun starsWaking() = theme == AppTheme.STARRY && moving() && StarryStars.progress(starWake) >= 0f
+
         private fun drawStarry(canvas: Canvas, time: Float) {
+            if (!stillOnly) noticeNewQuote()
             val b = bitmap(R.drawable.starry_night)
-            if (moving() && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && canvas.isHardwareAccelerated) {
-                val shader = swirl ?: RuntimeShader(SWIRL_SHADER).also { swirl = it }
+            if (moving() && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && canvas.isHardwareAccelerated && !swirlFailed) {
+                // A graphics driver that refuses the shader leaves the still painting, never a crash.
+                val shader = swirl ?: runCatching { RuntimeShader(SWIRL_SHADER) }.getOrNull()?.also { swirl = it }
+                if (shader == null) { swirlFailed = true; drawCover(canvas, b); return }
                 val cover = coverMatrix(b)
                 val image = BitmapShader(b, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP).apply { setLocalMatrix(cover) }
                 shader.setInputShader("image", image)
@@ -348,8 +366,11 @@ class QuoteWallpaperService : WallpaperService() {
                 shader.setFloatUniform("c0", tx + 0.47f * iw, ty + 0.36f * ih, 0.167f * ih, 0.38f)
                 shader.setFloatUniform("c1", tx + 0.30f * iw, ty + 0.20f * ih, 0.067f * ih, 0.5f)
                 shader.setFloatUniform("c2", tx + 0.62f * iw, ty + 0.12f * ih, 0.061f * ih, 0.5f)
+                val u = StarryStars.progress(starWake)
+                shader.setFloatUniform("stars", StarryStars.uniform(u, tx, ty, iw, ih, width.toFloat()))
                 val p = Paint().apply { this.shader = shader }
                 canvas.drawRect(0f, 0f, width.toFloat(), height.toFloat(), p)
+                StarryStars.drawRings(canvas, u, tx, ty, iw, ih, width.toFloat())
             } else {
                 drawCover(canvas, b)
             }

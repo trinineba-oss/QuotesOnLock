@@ -694,6 +694,7 @@ private fun QuotesScreen(
         val quote = repo.advance() ?: return
         current = quote
         canGoBack = repo.hasPrevious()
+        StarryStars.wakeInApp()
         if (enabled) QuoteNotifier.show(context, quote)
     }
 
