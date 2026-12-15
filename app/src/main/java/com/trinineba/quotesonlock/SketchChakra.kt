@@ -1,6 +1,7 @@
 package com.trinineba.quotesonlock
 
 import kotlin.math.floor
+import kotlin.math.max
 import kotlin.math.min
 
 /**
@@ -49,6 +50,8 @@ internal class ChakraScene : SketchScene() {
             val up = sstep(i * .66f, i * .66f + .9f, if (c < 7f) c else 7f)
             val down = 1f - sstep(7f + (6 - i) * .55f, 7f + (6 - i) * .55f + 1.4f, c)
             lv[i] = if (c < 7f) up else min(1f, down)
+            // a new quote: all seven lights climb once in a quick rising chain
+            lv[i] = max(lv[i], wakeBell(waking, 0.1f + i * 0.2f, 0.85f + i * 0.2f))
         }
         var top = 0
         for (i in 0 until 7) if (lv[i] > .5f) top = i

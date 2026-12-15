@@ -14,6 +14,8 @@ import kotlin.math.sqrt
  * each wing sharp, soft and as a halo) is painted once; a frame only places those pictures.
  */
 internal class GardenScene : SketchScene() {
+    override fun wake(k: Sk, u: Float, t: Float) = gardenWake(k, u)
+
     override val still = 4f
 
     // ---------- wings ----------

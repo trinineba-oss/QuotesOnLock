@@ -13,6 +13,8 @@ import kotlin.math.min
  * The Om itself is set in Tiro Devanagari Sanskrit and ships as a picture; everything else is drawn in code.
  */
 internal class OmScene : SketchScene() {
+    override fun wake(k: Sk, u: Float, t: Float) = omWake(k, u)
+
     override val still = 22f
 
     private val CX = 150f
@@ -33,7 +35,8 @@ internal class OmScene : SketchScene() {
         k.draw(back(), 0f, 0f, MW, MH)
         val c = fmod(t, 19f)
         val b = if (c < 4f) sstep(0f, 4f, c) else if (c < 11f) 1f else 1f - sstep(11f, 19f, c)
-        val shimmer = if (c >= 4f && c < 11f) .05f * sinf((c - 4f) * 2.2f) else 0f
+        // a new quote: the Om glows up and shimmers (and a ring of light breathes out from it, in [wake])
+        val shimmer = (if (c >= 4f && c < 11f) .05f * sinf((c - 4f) * 2.2f) else 0f) + .12f * wakeBell(waking, 0.05f, 1.6f)
         // a faint mandala, turning slowly
         k.saved { k.translate(CX, CY); k.rotate(t * .012f); k.alpha = .7f + .3f * b; k.draw(mandala(), -150f, -150f, 300f, 300f) }
         // slow rays behind

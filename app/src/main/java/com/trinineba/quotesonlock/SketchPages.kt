@@ -15,6 +15,8 @@ import kotlin.math.sqrt
 // ================= Illuminated manuscript =================
 /** A page with a gilded frame and initial, a vine in the margins, and an arched picture: a tree, a deer and a bird. */
 internal class ManuscriptScene : SketchScene() {
+    override fun wake(k: Sk, u: Float, t: Float) = manuscriptWake(k, u)
+
     private val stars: Array<FloatArray>
     private val flowers: Array<FloatArray>
     init {
@@ -131,7 +133,8 @@ internal class ManuscriptScene : SketchScene() {
                 k.fs(hex(0xfffaf0)); k.dot(540f + cos(a) * r - 4f, 886f + sin(a) * r * 0.75f, 3f)
             }
             // a deer grazing, lifting its head now and then
-            val look = max(0f, sin(t * 0.25f)).pow(4)
+            // a new quote: the deer lifts its head and looks up
+            val look = max(max(0f, sin(t * 0.25f)).pow(4), wakeBell(waking, 0.05f, 2.6f).let { min(1f, it * 1.5f) })
             k.saved {
                 k.translate(700f, 1330f); k.fs(hex(0xc98b4e)); k.ss(ink); k.lw = 3f
                 k.beginPath(); k.ellipse(0f, 0f, 70f, 32f, 0f, 0f, 7f); k.fill(); k.stroke()

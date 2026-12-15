@@ -128,6 +128,15 @@ internal class WhaleScene : SketchScene() {
             k.ss(rgba(210, 240, 250, .55f * (1f - age / 7f))); k.lw = .5f; k.beginPath(); k.arc(bxx, byy, r, 0f, TAU); k.stroke()
             k.fs(rgba(255, 255, 255, .5f * (1f - age / 7f))); k.fillRect(bxx - r * .4f, byy - r * .5f, .6f, .6f)
         }
+        // a new quote: the whale breathes out, a great burst of bubbles rising silver toward the moon
+        if (waking >= 0f) for (i in 0 until 40) {
+            val age = waking - i * .035f; if (age < 0f) continue
+            val fade = 1f - wakeRamp(waking, 1.6f, 2.6f)
+            val bxx = x + 70f - 14f * age + sinf(age * 4f + i) * 4f + (hashI(i + 50) - .5f) * 22f
+            val byy = y - 24f - age * 70f * (0.7f + hashD(i * 5f) * .6f); val r = 1f + hashD(i * 3.3f) * 2.6f + age * .5f
+            k.ss(rgba(220, 245, 255, .75f * fade)); k.lw = .6f; k.beginPath(); k.arc(bxx, byy, r, 0f, TAU); k.stroke()
+            k.fs(rgba(255, 255, 255, .6f * fade)); k.fillRect(bxx - r * .4f, byy - r * .5f, .8f, .8f)
+        }
         whale(k, x - 60f, y - 70f, 92f, t + .7f, 1.3f, .38f, false)
         whale(k, x, y, 212f, t, 0f, 1f, true)
         // a small school drifting the other way

@@ -14,6 +14,8 @@ import kotlin.math.min
  * the wheel, the radio scrolls, the dials glow. The painted sky ships as a picture; the rest is drawn here.
  */
 internal class NightDriveScene : SketchScene() {
+    override fun wake(k: Sk, u: Float, t: Float) = nightDriveWake(k, u)
+
     override val still = 14f
 
     private val HOR = 326f

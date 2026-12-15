@@ -13,6 +13,8 @@ import kotlin.math.sqrt
  * reflection lies in a polished floor below the card, with gold dust rising. Drawn entirely in code.
  */
 internal class YantraScene : SketchScene() {
+    override fun wake(k: Sk, u: Float, t: Float) = yantraWake(k, u)
+
     override val still = 22f
 
     private val CX = 150f

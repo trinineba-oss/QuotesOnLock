@@ -11,6 +11,8 @@ import kotlin.math.max
  * open book, a top hat, a half-painted rose and a jar of orange marmalade drift alongside.
  */
 internal class RabbitHoleScene : SketchScene() {
+    override fun wake(k: Sk, u: Float, t: Float) = rabbitHoleWake(k, u)
+
     override val still = 6f
 
     private val th = 1400f

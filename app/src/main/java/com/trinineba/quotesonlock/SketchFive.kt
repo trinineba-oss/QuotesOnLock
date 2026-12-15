@@ -38,6 +38,8 @@ internal fun ridgePath(base: Float, amp: Float, seed: Int, freq: Float, x0: Floa
 // ================= Ink wash =================
 /** Grey ink on rice paper: misty peaks, pines on a bluff, mist drifting, a fisherman's boat, geese and one red seal. */
 internal class InkWashScene : SketchScene() {
+    override fun wake(k: Sk, u: Float, t: Float) = inkWashWake(k, u)
+
     private val paper by lazy { Sk.pattern(paperTile(5, true)) }
 
     private fun peak(cx: Float, base: Float, hgt: Float, wid: Float, seed: Int): SPath {
@@ -142,6 +144,8 @@ internal class InkWashScene : SketchScene() {
 // ================= Fireflies that gather into shapes =================
 /** Hundreds of fireflies drift out of focus, then gather into a crescent moon, a tree or a butterfly, glow, and scatter. */
 internal class FireflyShapesScene : SketchScene() {
+    override fun wake(k: Sk, u: Float, t: Float) = fireflyShapesWake(k, u)
+
     private val n = 520
 
     private class Fly(val x: Float, val y: Float, val ph: Float, val sp: Float, val depth: Float, val warm: Boolean)
@@ -252,6 +256,8 @@ internal class FireflyShapesScene : SketchScene() {
 // ================= Wind lines =================
 /** Fine ink streamlines on warm paper, like an old wind chart: strokes run along them, faster where the wind is strong. */
 internal class WindScene : SketchScene() {
+    override fun wake(k: Sk, u: Float, t: Float) = windWake(k, u)
+
     private val paper by lazy { Sk.pattern(paperTile(11, true)) }
     private val seeds: FloatArray
     init {
@@ -331,6 +337,8 @@ internal class WindScene : SketchScene() {
 // ================= Stained glass =================
 /** A leaded window in a dark stone hall: sunlight crosses it, lighting the panes and throwing their colours on the floor. */
 internal class StainedGlassScene : SketchScene() {
+    override fun wake(k: Sk, u: Float, t: Float) = glassWake(k, u)
+
     private val ax = 540f
     private val aw = 640f
     private val top = 320f
@@ -470,6 +478,8 @@ internal class StainedGlassScene : SketchScene() {
 // ================= Woodblock print =================
 /** A woodblock print in the rain: a bokashi sky, flat colour blocks a hair out of register, people crossing a bridge. */
 internal class WoodblockScene : SketchScene() {
+    override fun wake(k: Sk, u: Float, t: Float) = woodblockWake(k, u)
+
     private val paper by lazy { Sk.pattern(paperTile(23, true)) }
     private val rain: Array<FloatArray>
     init {

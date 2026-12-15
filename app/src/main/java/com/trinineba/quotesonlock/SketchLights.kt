@@ -257,6 +257,8 @@ internal class DecoScene : SketchScene() {
 // ================= Sunset silhouettes =================
 /** Palms, a heron and a sailboat black against a tropical sunset, the sky rippling in the water below. */
 internal class SunsetScene : SketchScene() {
+    override fun wake(k: Sk, u: Float, t: Float) = sunsetWake(k, u)
+
     private val blk = hex(0x0a0507)
     private val DROP = 260f
     private val reflection = SlowLayer(0.25f)

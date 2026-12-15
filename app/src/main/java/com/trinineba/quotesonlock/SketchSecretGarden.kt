@@ -10,6 +10,8 @@ import kotlin.math.sqrt
  * butterflies, a watering can and spade by the path, a sundial on the lawn and petals drifting down.
  */
 internal class SecretGardenScene : SketchScene() {
+    override fun wake(k: Sk, u: Float, t: Float) = secretGardenWake(k, u)
+
     override val still = 10f
 
     // the door sits low in the wall, below where the quote card goes; the whole garden is lifted by [LIFT] so the

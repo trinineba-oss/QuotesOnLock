@@ -12,6 +12,8 @@ import kotlin.math.min
  * drifting down now and then.
  */
 internal class AtticScene : SketchScene() {
+    override fun wake(k: Sk, u: Float, t: Float) = atticWake(k, u)
+
     override val still = 4f
 
     private val skx = floatArrayOf(300f, 820f, 880f, 240f)

@@ -15,6 +15,8 @@ import kotlin.math.min
  * The room and the neon (with its lettering) ship as pictures; everything that moves is drawn here.
  */
 internal class GreenBartenderScene : SketchScene() {
+    override fun wake(k: Sk, u: Float, t: Float) = barWake(k, u)
+
     override val still = 6f
 
     private val TOP = 558f
@@ -43,7 +45,9 @@ internal class GreenBartenderScene : SketchScene() {
         val slot = floor(t / 17f)
         val fs = slot * 17f + 4f + hash1(slot * 1.7f) * 10f
         val fl = t - fs
-        val gOn = if (fl in 0f..0.6f && sinf((.6f - fl) * 60f) <= .2f) .15f else 1f
+        // a new quote: GREEN stutters off and catches again
+        val wl = waking
+        val gOn = if ((fl in 0f..0.6f && sinf((.6f - fl) * 60f) <= .2f) || (wl in 0.1f..0.95f && sinf(wl * 47f) <= .1f)) .15f else 1f
         val hum = .9f + .06f * sinf(t * 9.7f) + .04f * sinf(t * 23f)
         k.fs(k.rad(150f, 270f, 10f, 170f, 0f to rgba(90, 220, 120, .10f * hum), 1f to rgba(90, 220, 120, 0f))); k.fillRect(0f, 100f, MW, 330f)
         val icon = picture(R.drawable.gb_icon, 145f, 165f)

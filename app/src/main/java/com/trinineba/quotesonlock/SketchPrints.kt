@@ -58,6 +58,8 @@ private fun pts(vararg v: Int): Array<FloatArray> = Array(v.size / 2) { floatArr
 // ================= One line =================
 /** One unbroken ink line drawing a face, a swallow, then a mountain with a river and the sun, flowing from one to the next. */
 internal class OneLineScene : SketchScene() {
+    override fun wake(k: Sk, u: Float, t: Float) = oneLineWake(k, u)
+
     private val paper by lazy { Sk.pattern(paperTile(3, true)) }
     private val n = 900
     private val shapes = listOf(
@@ -111,6 +113,8 @@ internal class OneLineScene : SketchScene() {
 // ================= Cyanotype =================
 /** A sun print: ferns, ginkgo leaves and a dandelion left white on Prussian blue, swaying a little; one seed drifts away. */
 internal class CyanotypeScene : SketchScene() {
+    override fun wake(k: Sk, u: Float, t: Float) = cyanotypeWake(k, u)
+
     private val paper by lazy { Sk.pattern(paperTile(17, false, 1.6f)) }
     private val halo = SlowLayer(0.5f)
     override val still = 9f
@@ -538,6 +542,8 @@ internal class WoodcutScene : SketchScene() {
 // ================= Copper engraving =================
 /** A moonlit sea in swelling engraved lines: a ship, a far lighthouse, clouds drifting, glitter on the water. */
 internal class EngravingScene : SketchScene() {
+    override fun wake(k: Sk, u: Float, t: Float) = engravingWake(k, u)
+
     private val craters: Array<FloatArray>
     init {
         val r = Rnd(83)
