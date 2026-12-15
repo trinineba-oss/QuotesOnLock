@@ -615,7 +615,7 @@ internal class LightboxScene : SketchScene() {
         // the lamp behind everything
         k.fs(k.rad(650f, 810f, 20f, 1500f, 0f to hex(0xfff6dc), .3f to hex(0xffcf80), 1f to hex(0xb8621f))); k.fillRect(-100f, -100f, SW + 200f, SH + 200f)
         // a new quote: the box tips a little and the layers slide apart in parallax, then settle
-        val sway = sin(t * 0.21f) * 0.7f + sin(t * 0.13f + 1f) * 0.3f + 8f * wakeBell(waking, 0.05f, 2.5f)
+        val sway = sin(t * 0.21f) * 0.7f + sin(t * 0.13f + 1f) * 0.3f + 6f * wakeBell(waking, 0.05f, 2.5f)
         sheets.forEachIndexed { i, l ->
             val dx = sway * l.drift * 0.6f
             val dy = sin(t * 0.17f + i) * l.drift * 0.08f

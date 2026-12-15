@@ -127,14 +127,22 @@ internal fun wakeSweep(k: Sk, u: Float, a: Float, b: Float, x0: Float, x1: Float
     val cx = lerp(x0 - width, x1 + width, p)
     val fade = sinf((u - a) / (b - a) * PIF)
     val cy = (y0 + y1) / 2f
+    val h = y1 - y0
     k.saved {
         k.beginPath(); k.rect(x0, y0, x1 - x0, y1 - y0); k.clip()
         k.op = Op.LIGHTER
-        // a band of light leaning by [tilt], soft on both sides
+        // a band of light leaning by [tilt], soft on both sides and fading in and out along its length, so that
+        // it has no hard edge anywhere: laid down in thin slices, each as strong as its place along the band
         k.translate(cx, cy); k.rotate(kotlin.math.atan(tilt))
-        val half = (y1 - y0) * 0.75f
-        k.fs(k.lin(-width, 0f, width, 0f, 0f to hexa(rgb, 0f), 0.5f to hexa(rgb, alpha * fade), 1f to hexa(rgb, 0f)))
-        k.fillRect(-width, -half, 2f * width, 2f * half)
+        val slices = 28
+        val sh = h / slices
+        for (i in 0 until slices) {
+            val v = (i + 0.5f) / slices
+            val win = sinf(v * PIF).let { it * it }
+            if (win < 0.01f) continue
+            k.fs(k.lin(-width, 0f, width, 0f, 0f to hexa(rgb, 0f), 0.5f to hexa(rgb, alpha * fade * win), 1f to hexa(rgb, 0f)))
+            k.fillRect(-width, -h / 2f + i * sh, 2f * width, sh)
+        }
     }
 }
 
@@ -235,7 +243,7 @@ internal fun cyanotypeWake(k: Sk, u: Float) {
 
 /** Copper engraving: the moon's glitter runs along the water and engraved rings spread from the ship. */
 internal fun engravingWake(k: Sk, u: Float) {
-    wakeRings(k, u, 0.1f, 2.5f, 370f, 925f, 260f, 0.12f, 0x21180f, 0.85f, 2.2f, n = 4, gap = 0.3f)
+    wakeRings(k, u, 0.1f, 2.5f, 360f, 1090f, 300f, 0.12f, 0xf6efdc, 0.9f, 4f, n = 4, gap = 0.3f)
     val pts = FloatArray(16) { i -> if (i % 2 == 0) 380f + (i / 2) * 70f + (i % 4) * 9f else 1110f + (i / 2) * 26f }
     wakeGlints(k, u, 0.2f, 0.18f, pts, 22f, 0xfff4d8)
 }
@@ -371,8 +379,7 @@ internal fun moorsWake(k: Sk, u: Float) {
     if (u < 2.6f) k.saved {
         val p = ease(u / 2.6f)
         val x = lerp(-600f, 1700f, p)
-        k.op = Op.MULTIPLY
-        softOval(k, x, 1250f, 720f, 300f, 0x463c5a, 0.6f * sinf(u / 2.6f * PIF))
+        softOval(k, x, 1250f, 720f, 300f, 0x1e1628, 0.45f * sinf(u / 2.6f * PIF))
     }
     wakeGust(k, u, 0.2f, 2.5f, SW, 1500f, 2000f, 14, 0xe6dcf0, 0.35f, 2.5f)
 }

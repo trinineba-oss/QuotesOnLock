@@ -308,7 +308,7 @@ internal object WakeArt {
         val p = u / 2.6f
         val x = lerp(-80f, SW + 80f, p)
         val wy = 1620f
-        wakeBirds(k, u, 0f, 2.6f, -80f, wy - 45f, SW + 80f, wy - 45f, 1, 52f, rgb(30, 30, 34))
+        wakeBirds(k, u, 0f, 2.6f, -80f, wy - 45f, SW + 80f, wy - 45f, 1, 52f, rgb(246, 244, 238))
         k.saved {
             k.lw = 3.5f
             for (i in 0 until 6) {
@@ -339,8 +339,7 @@ internal object WakeArt {
         if (u >= 2.6f) return
         val p = u / 2.6f
         k.saved {
-            k.op = Op.MULTIPLY
-            softOval(k, lerp(-700f, 1800f, ease(p)), y, 820f, 440f, 0x5a4650, 0.5f * sinf(p * PIF))
+            softOval(k, lerp(-700f, 1800f, ease(p)), y, 820f, 440f, 0x2a1e24, 0.38f * sinf(p * PIF))
         }
     }
 
@@ -371,7 +370,7 @@ internal object WakeArt {
         val y = 1250f - sinf(q * PIF) * 500f + sinf(q * 14f) * 40f
         k.saved {
             k.translate(x, y); k.rotate(0.9f + sinf(q * 6f) * 0.2f)
-            wakeButterfly(k, 130f, 0.5f + 0.5f * sinf(u * 22f), rgb(214, 112, 26), rgb(240, 160, 58), rgb(26, 16, 12), veins = true)
+            wakeButterfly(k, 105f, 0.5f + 0.5f * sinf(u * 22f), rgb(214, 112, 26), rgb(240, 160, 58), rgb(26, 16, 12), veins = true)
         }
     }
 
