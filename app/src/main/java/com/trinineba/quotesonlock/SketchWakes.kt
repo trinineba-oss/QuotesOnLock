@@ -243,7 +243,9 @@ internal fun cyanotypeWake(k: Sk, u: Float) {
 
 /** Copper engraving: the moon's glitter runs along the water and engraved rings spread from the ship. */
 internal fun engravingWake(k: Sk, u: Float) {
-    wakeRings(k, u, 0.1f, 2.5f, 360f, 1090f, 300f, 0.12f, 0xf6efdc, 0.9f, 4f, n = 4, gap = 0.3f)
+    // engraved ripples round the hull: a dark cut with a pale line beside it, so they read on the hatched sea
+    wakeRings(k, u, 0.1f, 2.5f, 350f, 1078f, 300f, 0.14f, 0x21180f, 1f, 7f, n = 4, gap = 0.3f)
+    wakeRings(k, u, 0.1f, 2.5f, 350f, 1084f, 300f, 0.14f, 0xfbf5e6, 1f, 4f, n = 4, gap = 0.3f)
     val pts = FloatArray(16) { i -> if (i % 2 == 0) 380f + (i / 2) * 70f + (i % 4) * 9f else 1110f + (i / 2) * 26f }
     wakeGlints(k, u, 0.2f, 0.18f, pts, 22f, 0xfff4d8)
 }
