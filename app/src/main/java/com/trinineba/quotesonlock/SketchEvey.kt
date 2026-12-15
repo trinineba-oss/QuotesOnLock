@@ -233,6 +233,9 @@ internal class EveyScene : SketchScene() {
     }
 
     /** Her eyes, [open] from 0 (asleep) to 1. Drawn live so she can blink. */
+    /** How strongly her eyes judge you (0 to 1), during a new quote's wake. */
+    private var judge = 0f
+
     private fun eyes(k: Sk, open: Float) {
         for ((ex, ey, s) in listOf(Triple(363f, 1975f, -1f), Triple(447f, 1972f, 1f))) {
             if (open < .08f) {
@@ -250,6 +253,14 @@ internal class EveyScene : SketchScene() {
                     k.fs(rgba(255, 255, 255, .85f)); ell(k, ex - 4f, ey - 5f, 4f, 3f)
                 }
                 k.ss(hex(0x2a1c16)); k.lw = 2.6f; k.stroke(eye)
+                if (judge > 0f) {
+                    // a flat, heavy upper lid, lower toward her nose: the look
+                    k.ss(rgba(42, 28, 22, judge)); k.lw = 4.5f; k.cap = Paint.Cap.ROUND
+                    k.line(ex - 20f, ey - up * .55f - s * 3f, ex + 20f, ey - up * .55f + s * 3f)
+                    k.ss(rgba(120, 95, 75, .6f * judge)); k.lw = 3f
+                    k.line(ex - 18f, ey - 19f - s * 4f, ex + 18f, ey - 19f + s * 4f)
+                    k.cap = Paint.Cap.BUTT
+                }
                 k.ss(rgba(170, 90, 80, .45f)); k.lw = 2f; k.beginPath(); k.moveTo(ex - 12f, ey + 9f); k.quadTo(ex, ey + 13f, ex + 12f, ey + 8f); k.stroke()
                 k.ss(rgba(120, 95, 75, .5f)); k.beginPath(); k.moveTo(ex - 18f, ey - 12f); k.quadTo(ex, ey - 22f, ex + 18f, ey - 12f); k.stroke()
             }
@@ -261,15 +272,27 @@ internal class EveyScene : SketchScene() {
         val q = fmod(t, 60f)
         fun win(a: Float, b: Float) = if (q < a || q > b) 0f else sinf(PIF * (q - a) / (b - a))
         val wig = win(18f, 21f)
-        val huffU = if (q in 21f..23.5f) (q - 21f) / 2.5f else -1f
+        var huffU = if (q in 21f..23.5f) (q - 21f) / 2.5f else -1f
+        // A new quote wakes her: one eye opens half-lidded, she looks straight at you, unimpressed, and huffs.
+        val w = waking
+        if (w >= 0f) huffU = if (w in 1.05f..2.55f) (w - 1.05f) / 1.5f else -1f
         val huffBreath = when {
             huffU < 0f -> 0f
             huffU < .45f -> .05f * ease(huffU / .45f)
             else -> .05f * (1f - ease(min1((huffU - .45f) / .25f)))
         }
-        val lift = ease(clampf((q - 46f) / 1.2f, 0f, 1f)) * (1f - ease(clampf((q - 51f) / 1.5f, 0f, 1f)))
+        var lift = ease(clampf((q - 46f) / 1.2f, 0f, 1f)) * (1f - ease(clampf((q - 51f) / 1.5f, 0f, 1f)))
         var open = clampf((q - 40f) / .5f, 0f, 1f) * (1f - clampf((q - 54f) / .6f, 0f, 1f))
         if (open > 0f) { val bl = fmod(q, 3.7f); if (bl < .2f) open *= 1f - sinf(PIF * bl / .2f) } // a blink now and then
+        if (w >= 0f) {
+            // the head rises just enough to look at you, and the eye stays half shut: a long, flat look
+            val look = wakeRamp(w, 0.1f, 0.55f) * (1f - wakeRamp(w, 2.0f, 2.6f))
+            lift = max(lift, 0.32f * look)
+            open = max(open, 0.48f * wakeRamp(w, 0.15f, 0.5f) * (1f - wakeRamp(w, 2.15f, 2.5f)))
+            judge = wakeRamp(w, 0.35f, 0.7f) * (1f - wakeRamp(w, 2.1f, 2.4f))
+        } else {
+            judge = 0f
+        }
         val wag = if (lift > 0f) sinf(t * 9f) * .3f * lift else wig * sinf(t * 11f) * .12f
         val br = 1f + 0.018f * sinf(t * 1.25f) + huffBreath
         val earFlick = pow(max(0f, sinf(t * 0.7f)), 40) * .25f + wig * sinf(t * 13f) * .06f + (if (huffU in .45f..1f) sinf(PIF * (huffU - .45f) / .55f) * .12f else 0f)
@@ -328,7 +351,7 @@ internal class EveyScene : SketchScene() {
         evey(k, t)
         // three little z's drifting up, while she sleeps
         val q = fmod(t, 60f)
-        if (q < 38f || q > 57f) {
+        if ((q < 38f || q > 57f) && waking < 0f) {
         k.ss(rgba(255, 245, 225, 1f)); k.lw = 4f; k.cap = Paint.Cap.ROUND
         for (i in 0 until 3) {
             val p = fmod(t * 0.18f + i / 3f, 1f)

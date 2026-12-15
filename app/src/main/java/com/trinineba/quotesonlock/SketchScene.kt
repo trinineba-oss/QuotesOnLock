@@ -22,6 +22,17 @@ internal abstract class SketchScene {
     abstract fun draw(k: Sk, t: Float)
 
     /**
+     * Seconds into the scene's wake for a new quote (see [QuoteWake]), or -1 when none is playing. Set before each
+     * [draw], so a scene can change itself for the moment (an eye opening, a flame bowing) as well as drawing on top
+     * of itself in [wake].
+     */
+    protected var waking = -1f
+        private set
+
+    /** Drawn over the scene while a wake plays, [u] seconds in; the default draws nothing. */
+    open fun wake(k: Sk, u: Float, t: Float) {}
+
+    /**
      * A layer named [name], [w] x [h] units, painted by [body] the first time it is needed (and again only if the
      * screen's resolution changes a lot). [factor] is its resolution relative to the screen: soft layers can be smaller.
      */
@@ -54,15 +65,18 @@ internal abstract class SketchScene {
         layers.remove(name)
     }
 
-    /** Draws the scene at [t] seconds, covering a [w] x [h] canvas. */
-    fun render(k: Sk, canvas: Canvas, w: Float, h: Float, t: Float) {
+    /** Draws the scene at [t] seconds, covering a [w] x [h] canvas, [wakeU] seconds into a wake (or -1 for none). */
+    fun render(k: Sk, canvas: Canvas, w: Float, h: Float, t: Float, wakeU: Float = -1f) {
         val s = max(w / SW, h / SH)
         px = s
         k.reset(canvas)
         canvas.save()
         canvas.translate((w - SW * s) / 2f, (h - SH * s) / 2f)
         canvas.scale(s, s)
+        waking = wakeU
         draw(k, t)
+        if (wakeU >= 0f) k.saved { wake(k, wakeU, t) }
+        waking = -1f
         canvas.restore()
     }
 }

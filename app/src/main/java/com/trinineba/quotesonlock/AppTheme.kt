@@ -797,6 +797,35 @@ private fun Typography.map(headings: (TextStyle) -> TextStyle, all: (TextStyle) 
 /** Draws the theme's background behind the whole app. */
 @Composable
 fun ThemedBackground(theme: AppTheme, animate: Boolean, auroraIntensity: Float = 1f) {
+    ThemeArtwork(theme, animate, auroraIntensity)
+    // A new quote wakes the painted, photographed and shader scenes (the drawn ones wake themselves).
+    if (animate && WakeArt.has(theme)) WakeOverlay(theme)
+}
+
+/** Plays [theme]'s wake (see [QuoteWake]) over its artwork each time the app shows a new quote. */
+@Composable
+private fun WakeOverlay(theme: AppTheme) {
+    val start by QuoteWake.appStart
+    val u = remember { mutableFloatStateOf(-1f) }
+    val clock = remember { mutableFloatStateOf(0f) }
+    LaunchedEffect(start) {
+        if (start == 0L) return@LaunchedEffect
+        val began = withFrameNanos { it }
+        while (true) {
+            val p = withFrameNanos { now -> clock.floatValue = (now - began) / 1e9f; QuoteWake.progress(start) }
+            u.floatValue = p
+            if (p < 0f) break
+        }
+    }
+    if (u.floatValue < 0f) return
+    Canvas(Modifier.fillMaxSize()) {
+        val w = u.floatValue
+        drawIntoCanvas { WakeArt.draw(theme, it.nativeCanvas, size.width, size.height, w, clock.floatValue, density) }
+    }
+}
+
+@Composable
+private fun ThemeArtwork(theme: AppTheme, animate: Boolean, auroraIntensity: Float) {
     when (theme) {
         AppTheme.CLASSIC -> Unit
         AppTheme.BLACK -> Box(Modifier.fillMaxSize().background(Color.Black))
@@ -979,9 +1008,12 @@ private fun SketchBackground(theme: AppTheme, animate: Boolean) {
     // A loop of 2π·1000 ms makes the value plain seconds.
     val time: State<Float> = if (animate) rememberLoopAngle(2000f * PI.toFloat()) else remember(theme) { mutableFloatStateOf(SketchArt.stillTime(theme)) }
     SketchArt.attach(androidx.compose.ui.platform.LocalContext.current)
+    // A new quote wakes the scene; the moving clock keeps it redrawing meanwhile.
+    val wake by QuoteWake.appStart
     Canvas(Modifier.fillMaxSize()) {
         val t = time.value
-        drawIntoCanvas { SketchArt.draw(theme, it.nativeCanvas, size.width, size.height, t) }
+        val u = if (animate) QuoteWake.progress(wake) else -1f
+        drawIntoCanvas { SketchArt.draw(theme, it.nativeCanvas, size.width, size.height, t, u) }
     }
 }
 
@@ -1136,7 +1168,7 @@ private fun SwirlingStarryNight(shader: RuntimeShader) {
         BitmapShader(mask.asAndroidBitmap(), Shader.TileMode.CLAMP, Shader.TileMode.CLAMP)
     }
     val time by rememberLoopAngle(6000f)
-    val wake by StarryStars.appWake
+    val wake by QuoteWake.appStart
     val brush = remember(shader) { ShaderBrush(shader) }
     Canvas(Modifier.fillMaxSize()) {
         val bw = image.width.toFloat()

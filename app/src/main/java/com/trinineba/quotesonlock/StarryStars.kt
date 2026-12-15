@@ -4,7 +4,6 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.RectF
 import android.os.SystemClock
-import androidx.compose.runtime.mutableLongStateOf
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.pow
@@ -35,12 +34,6 @@ internal object StarryStars {
 
     /** How long the whole wake lasts, in seconds. */
     const val SECONDS = 2.5f
-
-    /** When the app last showed a new quote (uptime ms), or 0. Read by the in-app background. */
-    val appWake = mutableLongStateOf(0L)
-
-    /** The app's Next (button or swipe): wake the stars behind the Today screen. */
-    fun wakeInApp() { appWake.longValue = SystemClock.uptimeMillis() }
 
     /** Seconds into the wake at [now] for a wake that started at [start], or -1 when none is running. */
     fun progress(start: Long, now: Long = SystemClock.uptimeMillis()): Float {
