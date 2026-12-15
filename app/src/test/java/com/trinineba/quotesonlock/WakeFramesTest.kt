@@ -38,7 +38,7 @@ class WakeFramesTest {
 
     @Test fun renderEachThemesWake() {
         assumeTrue(System.getenv("WAKE_FRAMES") != null)
-        val only = System.getenv("WAKE_ONLY")?.split(',')?.map { it.trim() }?.filter { it.isNotEmpty() }?.toSet()
+        val only = System.getenv("WAKE_ONLY")?.split(',')?.map { it.trim() }?.filter { it.isNotEmpty() }?.toSet()?.takeIf { it.isNotEmpty() }
         val fps = (System.getenv("WAKE_FPS") ?: "15").toInt()
         val out = File("build/wake-frames").apply { mkdirs() }
         SketchArt.attach(compose.activity)
