@@ -3745,6 +3745,102 @@ private fun QuotesScreen(
         }
     }
 
+    /**
+     * Haven: the check-in first, then the three things most reached for (Breathe, Sounds, Tonight), a way to help that
+     * is always in sight, and everything else behind one "More in Haven" row.
+     */
+    fun LazyListScope.havenPage() {
+        tabHeader("Haven")
+        havenHint()
+        item(key = "h-checkin") {
+            CheckInCard(onOpen = { tool = it }, onWords = { browse = listOf(BrowsePage.feeling(it)) }, linesFor = { Comfort.quotes(context, repo, it) })
+        }
+        if (prefs.raw.getBoolean("affirm_today", false)) item(key = "h-affirm") { AffirmTodayCard { tool = "affirm:today" } }
+        item(key = "h-three") {
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                TileCard(Tile(R.drawable.ic_air, "Breathe", "1 to 5 minutes") { tool = "breathe" }, Modifier.weight(1f))
+                TileCard(Tile(R.drawable.ic_graphic_eq, "Sounds", "Rain, sea, fire") { tool = "sounds" }, Modifier.weight(1f))
+                TileCard(Tile(R.drawable.ic_bedtime, "Tonight", "Wind down") { tool = "sleephub" }, Modifier.weight(1f))
+            }
+        }
+        item(key = "h-playing") {
+            val sound by SoundPlayer.state.collectAsState()
+            sound.sound?.takeIf { !sound.forBreathe }?.let { _ ->
+                ToolRow(
+                    if (sound.playing) R.drawable.ic_pause else R.drawable.ic_play_arrow,
+                    SoundMix.label(sound.layers),
+                    if (sound.playing) "Playing · tap for sounds" else "Paused · tap for sounds",
+                ) { tool = "sounds" }
+            }
+        }
+        // Always in sight: it opens "It's too much right now" first, which breathes with you and offers a person to talk to.
+        item(key = "h-help") { NeedHelpCard { tool = "sos" } }
+        item(key = "h-more") {
+            val n = remember { runCatching { Guides.all(context).size }.getOrDefault(0) }
+            MoreRow("More in Haven", if (solaceMore) "Hide" else "$n guided sessions · rituals · words to stand on · from the wise · worry time · slow looking · my lifeline") { solaceMore = !solaceMore }
+        }
+        if (solaceMore) {
+            item(key = "h-listen") {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Box(Modifier.weight(1f)) { LibraryLabel("Listen now") }
+                        Text(
+                            "All ${remember { runCatching { Guides.all(context).size }.getOrDefault(0) }} ›",
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.clip(RoundedCornerShape(8.dp)).clickable(onClickLabel = "All guided sessions") { guideBack = null; tool = "guided" }.padding(4.dp),
+                        )
+                    }
+                    ListenNowCard { guideBack = null; tool = it }
+                    GuidedNeedShelf { guideBack = null; tool = it }
+                }
+            }
+            item(key = "h-rituals") {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    LibraryLabel("Rituals")
+                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        TileCard(Tile(R.drawable.ic_sunny, "Open the day", "A line, breaths, an affirmation, an intention") { tool = "ritual:morning" }, Modifier.weight(1f))
+                        TileCard(Tile(R.drawable.ic_bedtime, "Close the day", "A sound, a look back, an affirmation, sleep") { tool = "ritual:evening" }, Modifier.weight(1f))
+                    }
+                }
+            }
+            item(key = "h-words") {
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    TileCard(Tile(R.drawable.ic_format_quote, "Words to stand on", "Affirmations") { tool = "affirm" }, Modifier.weight(1f))
+                    TileCard(Tile(R.drawable.ic_edit, "Unstuck", "When you can't start") { tool = "unstuck" }, Modifier.weight(1f))
+                }
+            }
+            item(key = "h-wise") {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    LibraryLabel("From the wise")
+                    PracticesShelf { guideBack = null; tool = it }
+                }
+            }
+            item(key = "h-quick") {
+                val n = remember(page, tool) { Worries.all(prefs).size }
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    LibraryLabel("Quick tools")
+                    QuickToolsShelf(n) { tool = it }
+                }
+            }
+            item(key = "h-look") {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    LibraryLabel("Slow looking")
+                    LookingShelf { tool = "look:$it" }
+                }
+            }
+            item(key = "h-lifeline") { ToolRow(R.drawable.ic_volunteer_activism, "My lifeline", "A letter to yourself, kept thoughts, what helps") { tool = "lifeline" } }
+            item(key = "h-helps") { WhatHelpsCard() }
+        }
+        item(key = "h-note") {
+            Text(
+                "These are gentle companions, not a replacement for care from people who know you or from a professional.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+
     fun LazyListScope.aboutPage() {
         // The Play build is kept up to date by Google Play; it just shows its version.
         if (!BuildConfig.UPDATES) item(key = "a-version") {
@@ -3946,7 +4042,7 @@ private fun QuotesScreen(
                 Page.SCHEDULE -> schedulePage()
                 Page.FAVORITES -> favoritesPage()
                 Page.MINE -> minePage()
-                Page.TOOLBOX -> toolboxPage()
+                Page.TOOLBOX -> havenPage()
                 Page.ABOUT -> aboutPage()
             }
         }

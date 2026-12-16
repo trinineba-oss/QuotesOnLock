@@ -174,6 +174,26 @@ fun SosScreen(onBack: () -> Unit, onTool: (String) -> Unit) {
     }
 }
 
+/** Haven's way to help, always in sight: one quiet card that opens "It's too much right now". */
+@Composable
+fun NeedHelpCard(onClick: () -> Unit) {
+    val shape = RoundedCornerShape(18.dp)
+    Row(
+        Modifier.fillMaxWidth().clip(shape)
+            .background(MaterialTheme.colorScheme.surfaceContainerHighest)
+            .border(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.3f), shape)
+            .clickable(onClickLabel = "Get help now", onClick = onClick)
+            .padding(horizontal = 16.dp, vertical = 14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text("Need help now?", style = MaterialTheme.typography.titleSmall)
+            Text("Breathe with me, or talk to someone by text. Free and private.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        Text("›", fontSize = 20.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
+
 /** The plain button at the top of Calm. */
 @Composable
 fun SosButton(onClick: () -> Unit) {

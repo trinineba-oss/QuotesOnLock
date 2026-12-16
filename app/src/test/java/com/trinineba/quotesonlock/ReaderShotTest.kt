@@ -30,6 +30,7 @@ class ReaderShotTest {
         prefs.animateBackground = false
         prefs.homeHintSince = System.currentTimeMillis()
         prefs.updateCheck = false
+        prefs.calmStill = true
         prefs.revealMode = "off"
         prefs.currentText = "Our strength grows out of our weakness."
         prefs.currentAuthor = "Ralph Waldo Emerson, Essays: First Series"
