@@ -74,20 +74,17 @@ internal object Attribution {
         level(quote, runCatching { QuoteContext.has(context, quote) }.getOrDefault(false), noteFor(context, quote))
 }
 
-/** The quote page's "Source" tab: how the line is backed, in plain words. */
+/** How the line is backed, in plain words, under "About this line" on the quote page. */
 @Composable
-fun SourceNote(quote: Quote) {
+fun SourceText(quote: Quote) {
     val context = LocalContext.current
     val level = remember(quote.text) { Attribution.levelOf(context, quote) } ?: return
     val note = remember(quote.text) { Attribution.noteFor(context, quote) }
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text(level.label.uppercase(), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary, letterSpacing = 1.5.sp)
-        val body = when (level) {
-            SourceLevel.TEXT -> "We found this line in a public-domain edition of ${quote.author ?: "the author"}'s work. Context shows the passage around it and names the edition."
-            SourceLevel.WORK -> "The byline names where it comes from: ${quote.author}."
-            SourceLevel.NAME_ONLY -> "This line is widely credited to ${quote.author ?: "its author"}, and nothing we know of says otherwise, but we haven't yet traced it to a book, letter or recorded talk. We are working through these one by one."
-            SourceLevel.PARAPHRASE, SourceLevel.DOUBTFUL -> note?.text.orEmpty()
-        }
-        Text(body, style = MaterialTheme.typography.bodyMedium)
+    val body = when (level) {
+        SourceLevel.TEXT -> "Traced to a public-domain edition of the work. The passage above is taken from it."
+        SourceLevel.WORK -> "The byline names where it comes from: ${quote.author}."
+        SourceLevel.NAME_ONLY -> "This line is widely credited to ${quote.author ?: "its author"}, and nothing we know of says otherwise, but we haven't yet traced it to a book, letter or recorded talk. We are working through these one by one."
+        SourceLevel.PARAPHRASE, SourceLevel.DOUBTFUL -> note?.text.orEmpty()
     }
+    Text(body, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
 }

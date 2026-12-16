@@ -34,10 +34,46 @@ class ReaderShotTest {
         prefs.raw.edit().putBoolean("ritual_on_today", false).putString("reader_thread", System.getenv("READER_THREAD") ?: "all").apply()
         val activity = Robolectric.buildActivity(MainActivity::class.java).setup().get()
         repeat(20) { shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofMillis(200)) }
-        val root = activity.window.decorView
-        val bmp = Bitmap.createBitmap(root.width, root.height, Bitmap.Config.ARGB_8888)
-        root.draw(Canvas(bmp))
+        val looper = shadowOf(Looper.getMainLooper())
+        fun idle(ms: Long = 1500) { repeat((ms / 100).toInt()) { looper.idleFor(java.time.Duration.ofMillis(100)) } }
         val out = File("build/reader-shot").apply { mkdirs() }
-        FileOutputStream(File(out, (System.getenv("READER_NAME") ?: "today") + ".png")).use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        val name = System.getenv("READER_NAME") ?: "today"
+        fun shot(file: String) {
+            // Every window on screen (the activity, then any sheet or dialog above it), drawn in order.
+            val g = Class.forName("android.view.WindowManagerGlobal")
+            val inst = g.getMethod("getInstance").invoke(null)
+            val f = g.getDeclaredField("mViews").apply { isAccessible = true }
+            @Suppress("UNCHECKED_CAST") val views = (f.get(inst) as List<android.view.View>).toList()
+            val root = activity.window.decorView
+            val bmp = Bitmap.createBitmap(root.width, root.height, Bitmap.Config.ARGB_8888)
+            val c = Canvas(bmp)
+            views.forEach { v -> if (v.width > 0) v.draw(c) }
+            FileOutputStream(File(out, "$file.png")).use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        }
+        fun touch(action: Int, x: Float, y: Float, target: android.view.View, t: Long) {
+            val e = android.view.MotionEvent.obtain(0, t, action, x, y, 0)
+            target.dispatchTouchEvent(e); e.recycle()
+        }
+        shot(name)
+        if (System.getenv("READER_OPEN") != null) {
+            val root = activity.window.decorView
+            val d = root.width / 411f
+            touch(android.view.MotionEvent.ACTION_DOWN, 120 * d, 360 * d, root, 0)
+            touch(android.view.MotionEvent.ACTION_UP, 120 * d, 360 * d, root, 50)
+            idle(2500)
+            shot("$name-page")
+            val g = Class.forName("android.view.WindowManagerGlobal")
+            val inst = g.getMethod("getInstance").invoke(null)
+            val f = g.getDeclaredField("mViews").apply { isAccessible = true }
+            @Suppress("UNCHECKED_CAST") val sheet = (f.get(inst) as List<android.view.View>).last()
+            for (round in 1..3) {
+                var t = 1000L * round
+                touch(android.view.MotionEvent.ACTION_DOWN, 200 * d, 780 * d, sheet, t)
+                for (i in 1..30) { t += 16; touch(android.view.MotionEvent.ACTION_MOVE, 200 * d, (780 - i * 20) * d, sheet, t); looper.idleFor(java.time.Duration.ofMillis(16)) }
+                touch(android.view.MotionEvent.ACTION_UP, 200 * d, 180 * d, sheet, t + 16)
+                idle(1500)
+                shot("$name-page$round")
+            }
+        }
     }
 }
