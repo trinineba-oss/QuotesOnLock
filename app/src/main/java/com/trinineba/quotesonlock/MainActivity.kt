@@ -1768,7 +1768,7 @@ private fun QuotesScreen(
                     }
                     current = q
                     canGoBack = repo.hasPrevious()
-                    QuoteWake.wakeInApp()
+                    QuoteWake.onReaderNext()
                     view.performHapticFeedback(android.view.HapticFeedbackConstants.CLOCK_TICK)
                     if (enabled) QuoteNotifier.show(context, q)
                     prefs.raw.edit().putInt("swipes", prefs.raw.getInt("swipes", 0) + 1).apply()

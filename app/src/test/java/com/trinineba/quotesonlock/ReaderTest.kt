@@ -63,3 +63,12 @@ class ReaderTest {
         assertTrue(main.contains("if (page == Page.HOME) {\n            TodayReader("))
     }
 }
+
+class ReaderWakeTest {
+    @org.junit.Test fun theThemeWakesOnEveryThirdQuoteNotEach() {
+        org.junit.Assert.assertFalse(QuoteWake.due(1))
+        org.junit.Assert.assertFalse(QuoteWake.due(2))
+        org.junit.Assert.assertTrue(QuoteWake.due(3))
+        org.junit.Assert.assertEquals(3, QuoteWake.EVERY)
+    }
+}

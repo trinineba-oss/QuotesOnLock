@@ -19,6 +19,19 @@ internal object QuoteWake {
     /** The app's Next (button or swipe): the theme behind the Today screen wakes. */
     fun wakeInApp() { appStart.longValue = SystemClock.uptimeMillis() }
 
+    /** How many new quotes pass between wakes in the reader, so reading many in a row stays calm. */
+    const val EVERY = 3
+    private var sinceWake = 0
+
+    /** Whether the [count]th new quote since the last wake should wake the theme (every [EVERY]th does). */
+    fun due(count: Int): Boolean = count >= EVERY
+
+    /** A new quote in the reader: the theme wakes on every [EVERY]th one, not each swipe. */
+    fun onReaderNext() {
+        sinceWake++
+        if (due(sinceWake)) { sinceWake = 0; wakeInApp() }
+    }
+
     /** Seconds into the wake at [now] for a wake that started at [start], or -1 when none is running. */
     fun progress(start: Long, now: Long = SystemClock.uptimeMillis(), seconds: Float = SECONDS): Float {
         if (start == 0L) return -1f
