@@ -107,6 +107,8 @@ android {
         // THEME_SHEET. Set THEME_SHEET=1 to include it.
         unitTests.all { if (System.getenv("THEME_SHEET") == null) it.exclude("**/ThemeBarSheetTest*") }
         if (System.getenv("READER_SHOT") == null) unitTests.all { it.exclude("**/ReaderShotTest*") }
+        // The opt-in wake frames (WAKE_FRAMES=1) too: Robolectric fetches its runtime before the test can skip itself.
+        if (System.getenv("WAKE_FRAMES") == null) unitTests.all { it.exclude("**/WakeFramesTest*") }
     }
 }
 
