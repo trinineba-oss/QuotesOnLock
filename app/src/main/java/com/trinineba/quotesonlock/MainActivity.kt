@@ -1442,7 +1442,7 @@ private fun QuotesScreen(
 
     fun up(): Page = if (page == Page.THEMES && appearanceFromTab) lastTab else parentOf(page, lastTab)
     BackHandler(enabled = page != Page.HOME) { page = up() }
-    BackHandler(enabled = simple && ((page == Page.DISCOVER && discoverMore) || (page == Page.TOOLBOX && solaceMore) || (page == Page.SETTINGS && settingsMore))) {
+    BackHandler(enabled = ((page == Page.DISCOVER && discoverMore) || (page == Page.TOOLBOX && solaceMore) || (page == Page.SETTINGS && settingsMore))) {
         when (page) { Page.DISCOVER -> discoverMore = false; Page.TOOLBOX -> solaceMore = false; else -> settingsMore = false }
     }
     // Leaving a page shown in full folds it back to its simple form.
@@ -2332,6 +2332,103 @@ private fun QuotesScreen(
             )
         }
     }
+    /**
+     * Library: Discover and Yours in one place. Search, then what is yours, then what you are part-way through, then
+     * four ways to explore, with the rest one tap behind "Books, lessons and more".
+     */
+    fun LazyListScope.libraryPage() {
+        tabHeader("Library")
+        item(key = "l-search") {
+            SoftCard(Modifier.fillMaxWidth(), onClick = { browse = listOf("find") }) {
+                Row(Modifier.padding(start = 18.dp, end = 10.dp).heightIn(min = 52.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Icon(painterResource(R.drawable.ic_search), contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text("Search quotes, authors, feelings", style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(start = 12.dp).weight(1f))
+                }
+            }
+        }
+        if (!prefs.raw.getBoolean("start_seen", false)) item(key = "l-start") { StartHereCard { browse = listOf("start") } }
+
+        // Yours.
+        item(key = "l-yours") { LibraryLabel("Yours") }
+        item(key = "l-fav") {
+            ToolRow(
+                R.drawable.ic_favorite_border,
+                "Saved",
+                if (favorites.isEmpty()) "Tap Save on any quote to keep it here"
+                else "${favorites.size} saved" + if (favoritesOnly) " · playing on the lock screen" else "",
+            ) { favFilter = null; page = Page.FAVORITES }
+        }
+        if (collections.isNotEmpty()) item(key = "l-coll") {
+            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                collections.forEach { name ->
+                    val n = favInfo.values.count { name in it.collections }
+                    androidx.compose.material3.AssistChip(onClick = { favFilter = name; page = Page.FAVORITES }, label = { Text("$name · $n") })
+                }
+            }
+        }
+        item(key = "l-notes") {
+            val n = remember(page, browse) { noteCount(context) }
+            ToolRow(R.drawable.ic_edit_note, "Notes and journal", if (n == 0) "Your thoughts, lists and reflections" else "$n note" + if (n == 1) "" else "s") { browse = listOf("notes") }
+        }
+        item(key = "l-mine") {
+            ToolRow(R.drawable.ic_edit, "My lines", if (custom.isEmpty()) "Add lines of your own" else "${custom.size} added") { page = Page.MINE }
+        }
+        val pages = prefs.readerBookmarks.size
+        if (pages > 0) item(key = "l-pages") {
+            ToolRow(R.drawable.ic_bookmark, "Saved pages", "$pages page" + (if (pages == 1) "" else "s") + " marked in books") { browse = listOf("library") }
+        }
+
+        // Keep reading: what you are part-way through.
+        item(key = "l-resume") {
+            val resume = remember(page, browse) {
+                buildList {
+                    val places = Reading.recent(prefs)
+                    places.take(2).forEach { p ->
+                        add(Triple(p.title, p.subtitle + if (p.total > 1) " · ${p.index + 1} of ${p.total}" else "", p.route))
+                    }
+                    if (places.none { it.room == "letters" }) {
+                        val letters = runCatching { Letters.groups(context).flatMap { it.letters } }.getOrDefault(emptyList())
+                        prefs.lastLetter?.let { id -> letters.firstOrNull { it.id == id && id !in prefs.lettersRead } }?.let { l ->
+                            add(Triple(l.title, "Van Gogh's letters · ${l.minutes} min", "letters:" + l.id))
+                        }
+                    }
+                    prefs.lastPath?.takeIf { it !in prefs.pathsDone }?.let { add(Triple(it, "Reading path", "paths:$it")) }
+                }
+            }
+            if (resume.isNotEmpty()) Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                LibraryLabel("Keep reading")
+                resume.forEach { (t, m, route) -> ResumeRow(t, m) { browse = listOf(route) } }
+            }
+        }
+
+        // Explore: four ways in, and the rest behind one row.
+        item(key = "l-explore") { LibraryLabel("Explore") }
+        item(key = "l-authors") { ToolRow(R.drawable.ic_format_quote, "Authors", "%,d voices, with a page for each".format(remember { repo.bundled().mapNotNull { if (it.isIdea) null else authorName(it.author) }.distinct().size })) { browse = listOf(BrowsePage.SEARCH) } }
+        item(key = "l-ideas") { ToolRow(R.drawable.ic_psychology, "Great ideas", "%,d ideas that changed how people think".format(remember { repo.bundled().count { it.category?.group == QuoteGroup.IDEAS && it.category != Category.IDEA_THINGS } })) { browse = listOf(BrowsePage.group(QuoteGroup.IDEAS)) } }
+        item(key = "l-myths") { ToolRow(R.drawable.ic_quote, "Myths and folktales", "%,d stories from around the world".format(remember { repo.bundled().count { it.category?.group == QuoteGroup.MYTHS || it.category?.group == QuoteGroup.FOLKLORE } })) { browse = listOf("myths") } }
+        item(key = "l-essays") { ToolRow(R.drawable.ic_edit_note, "Essays", "Short reads: many voices, one question") { browse = listOf("essays") } }
+        item(key = "l-more") {
+            MoreRow("Books, lessons and more", if (discoverMore) "Hide" else "Whole books · Reading paths · Today's lesson · How things work · Trails · Who read whom · On this day") { discoverMore = !discoverMore }
+        }
+        if (discoverMore) {
+            item(key = "l-books") { ToolRow(R.drawable.ic_menu_book, "Whole books and letters", "Free to read, with your place kept") { browse = listOf("library") } }
+            item(key = "l-paths") { ToolRow(R.drawable.ic_explore, "Reading paths", "Short guided journeys, a few minutes a day") { browse = listOf("paths") } }
+            item(key = "l-lesson") { ToolRow(R.drawable.ic_today, "Today's lesson", if (Learn.todayDone(prefs)) "Done for today · see the course" else "One idea in two minutes") { browse = listOf("learn") } }
+            item(key = "l-things") { ToolRow(R.drawable.ic_settings, "How things work", "%,d everyday things, explained".format(remember { repo.bundled().count { it.category == Category.IDEA_THINGS } })) { browse = listOf("things") } }
+            item(key = "l-trails") { ToolRow(R.drawable.ic_hub, "Curiosity trails", "Hop from idea to idea · ${remember { Trails.all(context).size }} trails") { browse = listOf("trails") } }
+            item(key = "l-who") { ToolRow(R.drawable.ic_visibility, "Who read whom", "Who influenced whom, writer to writer") { browse = listOf("connections") } }
+            item(key = "l-otd") { ToolRow(R.drawable.ic_today, "On this day", "Born, died and happened on this date") { LibraryLinks.open.value = "onthisday" } }
+        }
+        if (prefs.raw.getBoolean("start_seen", false)) item(key = "l-start-link") {
+            Text(
+                "Not sure where to begin? Start here ›",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.clip(RoundedCornerShape(10.dp)).clickable { browse = listOf("start") }.padding(horizontal = 4.dp, vertical = 8.dp),
+            )
+        }
+    }
+
     fun LazyListScope.yoursPage() {
         tabHeader("Yours")
         // A kind welcome while it's empty, instead of bare rows.
@@ -3820,12 +3917,11 @@ private fun QuotesScreen(
                 FloatingTabBar(
                     listOf(
                         TabItem(R.drawable.ic_today, "Today"),
-                        TabItem(R.drawable.ic_explore, "Discover"),
-                        TabItem(R.drawable.ic_favorite_border, "Yours"),
+                        TabItem(R.drawable.ic_menu_book, "Library"),
                         TabItem(R.drawable.ic_spa, "Haven"),
                     ),
-                    selected = listOf(Page.HOME, Page.DISCOVER, Page.YOURS, Page.TOOLBOX).indexOf(page),
-                ) { i -> listOf(Page.HOME, Page.DISCOVER, Page.YOURS, Page.TOOLBOX)[i].let { page = it; lastTab = it } }
+                    selected = listOf(Page.HOME, Page.DISCOVER, Page.TOOLBOX).indexOf(if (page == Page.YOURS) Page.DISCOVER else page),
+                ) { i -> listOf(Page.HOME, Page.DISCOVER, Page.TOOLBOX)[i].let { page = it; lastTab = it } }
             }
         },
     ) { innerPadding ->
@@ -3843,8 +3939,7 @@ private fun QuotesScreen(
             if (page !in TABS) header()
             when (page) {
                 Page.HOME -> homePage()
-                Page.DISCOVER -> discoverPage()
-                Page.YOURS -> yoursPage()
+                Page.DISCOVER, Page.YOURS -> libraryPage()
                 Page.SETTINGS -> settingsPage()
                 Page.QUOTES -> quotesPage()
                 Page.THEMES -> themesPage()
@@ -3861,7 +3956,7 @@ private fun QuotesScreen(
 /** The pages reachable from the home screen's tiles. */
 private enum class Page(val title: String) {
     HOME("Today"),
-    DISCOVER("Discover"),
+    DISCOVER("Library"),
     YOURS("Yours"),
     TOOLBOX("Haven"),
     SETTINGS("Settings"),
@@ -3873,15 +3968,21 @@ private enum class Page(val title: String) {
     ABOUT(if (BuildConfig.UPDATES) "About, backup & updates" else "About & backup"),
 }
 
-/** The four places along the bottom bar. */
+/** The places along the bottom bar (Yours now lives inside Library, and is kept so old links still land there). */
 private val TABS = setOf(Page.HOME, Page.DISCOVER, Page.YOURS, Page.TOOLBOX)
 
 /** Where Back goes from [page]: settings pages to Settings, your things to Yours, Settings to the tab it was opened from. */
 private fun parentOf(page: Page, lastTab: Page): Page = when (page) {
     Page.QUOTES, Page.THEMES, Page.SCHEDULE, Page.ABOUT -> Page.SETTINGS
-    Page.FAVORITES, Page.MINE -> Page.YOURS
+    Page.FAVORITES, Page.MINE -> Page.DISCOVER
     Page.SETTINGS -> lastTab
     else -> Page.HOME
+}
+
+/** A section label on Library: sentence case, quiet. */
+@Composable
+private fun LibraryLabel(text: String) {
+    Text(text, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 8.dp))
 }
 
 /** A section label on Discover. */

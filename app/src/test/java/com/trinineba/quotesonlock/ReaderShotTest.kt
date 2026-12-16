@@ -29,9 +29,11 @@ class ReaderShotTest {
         prefs.theme = AppTheme.P_TETONS
         prefs.animateBackground = false
         prefs.homeHintSince = System.currentTimeMillis()
+        prefs.updateCheck = false
+        prefs.revealMode = "off"
         prefs.currentText = "Our strength grows out of our weakness."
         prefs.currentAuthor = "Ralph Waldo Emerson, Essays: First Series"
-        prefs.raw.edit().putBoolean("ritual_on_today", false).putString("reader_thread", System.getenv("READER_THREAD") ?: "all").apply()
+        prefs.raw.edit().putBoolean("start_seen", System.getenv("READER_FRESH") == null).putBoolean("ritual_on_today", false).putString("reader_thread", System.getenv("READER_THREAD") ?: "all").apply()
         val activity = Robolectric.buildActivity(MainActivity::class.java).setup().get()
         repeat(20) { shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofMillis(200)) }
         val looper = shadowOf(Looper.getMainLooper())
@@ -55,6 +57,23 @@ class ReaderShotTest {
             target.dispatchTouchEvent(e); e.recycle()
         }
         shot(name)
+        // READER_TAPS="x,y;x,y" (dp): taps in order, a picture after each ("up" scrolls the screen up instead).
+        System.getenv("READER_TAPS")?.split(';')?.forEachIndexed { i, step ->
+            val root = activity.window.decorView
+            val d = root.width / 411f
+            if (step == "up") {
+                var t = 5000L + i * 1000
+                touch(android.view.MotionEvent.ACTION_DOWN, 200 * d, 760 * d, root, t)
+                for (k in 1..30) { t += 16; touch(android.view.MotionEvent.ACTION_MOVE, 200 * d, (760 - k * 18) * d, root, t); looper.idleFor(java.time.Duration.ofMillis(16)) }
+                touch(android.view.MotionEvent.ACTION_UP, 200 * d, 220 * d, root, t + 16)
+            } else {
+                val (x, y) = step.split(',').map { it.trim().toFloat() * d }
+                touch(android.view.MotionEvent.ACTION_DOWN, x, y, root, 5000L + i * 1000)
+                touch(android.view.MotionEvent.ACTION_UP, x, y, root, 5050L + i * 1000)
+            }
+            idle(2000)
+            shot("$name-$i")
+        }
         if (System.getenv("READER_OPEN") != null) {
             val root = activity.window.decorView
             val d = root.width / 411f
