@@ -286,6 +286,30 @@ class QuoteRepository(
         return next
     }
 
+    /** The last [n] quotes shown before the current one, oldest first: the reader on Today scrolls back through them. */
+    fun recent(n: Int): List<Quote> = history().takeLast(n).map { full(it) }
+
+    /**
+     * The quote that would come after [after] in the usual rotation, without showing it: the reader on Today lays it
+     * out ahead of time. Shown for real with [show] once the person reaches it. Follows the same rules as [advance]
+     * (a playlist in order, the mix of ideas and myths, no repeats in a pass).
+     */
+    fun peekNext(after: Quote?): Quote? {
+        if (prefs.favoritesOnly && prefs.playlistInOrder) {
+            val list = playlist()
+            if (list.isNotEmpty()) {
+                val at = list.indexOfFirst { it.text == after?.text }
+                return list[(at + 1).mod(list.size)]
+            }
+        }
+        val all = pool()
+        val pool = QuoteData.mixedPick(all, prefs.ideasMix, prefs.mythsMix, kotlin.random.Random.nextFloat())
+        val pick = QuoteData.next(all, pool, prefs.seen, after?.text, after?.author, prefs.allowRepeats) ?: return null
+        // A pass that started over is kept, so the next peek doesn't start it over again.
+        if (pick.seen.size < prefs.seen.size) prefs.seen = pick.seen - QuoteData.key(pick.quote)
+        return pick.quote
+    }
+
     /** Makes [quote] the current quote (e.g. picked from the quote browser), keeping it in history. */
     fun show(quote: Quote): Quote {
         if (prefs.currentText == quote.text) return quote

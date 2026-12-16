@@ -112,6 +112,8 @@ import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.util.VelocityTracker
 import androidx.compose.ui.platform.LocalDensity
@@ -228,7 +230,8 @@ class MainActivity : ComponentActivity() {
                     kotlinx.coroutines.delay(60_000)
                 }
             }
-            QuotesTheme(if (byTime) TimeOfDay.theme(hour) else theme, animate, cardOpacity, auroraIntensity, cardSoftness, motionSpeed) {
+            // With "Change the picture with each quote" on, the reader's chosen picture shows instead of your own theme.
+            QuotesTheme(ReaderPicture.override.value ?: if (byTime) TimeOfDay.theme(hour) else theme, animate, cardOpacity, auroraIntensity, cardSoftness, motionSpeed) {
                 Box(with(ScreenMotion) { Modifier.fillMaxSize().screenChange() }) {
                     QuotesScreen(
                         prefs = prefs,
@@ -1571,6 +1574,266 @@ private fun QuotesScreen(
         }
     }
 
+    /** A small round button for the reader's top bar. */
+    @Composable
+    fun RoundIcon(icon: Int, label: String, onClick: () -> Unit) {
+        Box(
+            Modifier.size(40.dp).clip(CircleShape).background(Color(0xFF0E121C).copy(alpha = 0.45f)).clickable(onClickLabel = label, onClick = onClick),
+            contentAlignment = Alignment.Center,
+        ) { Icon(painterResource(icon), contentDescription = label, tint = Color.White, modifier = Modifier.size(20.dp)) }
+    }
+
+    /** One quote on its own screen: the card in the calm part of the picture, and Save, Listen, Share and More at the side. */
+    @Composable
+    fun ReaderQuote(quote: Quote, initial: Boolean, barSpace: androidx.compose.ui.unit.Dp) {
+        val family = fontFamilyOf(quoteFont)
+        val textColor = quoteColor?.takeIf { Folk.shown.value == null }?.let { Color(it) } ?: Color.Unspecified
+        val len = quote.text.length
+        val lift = when {
+            quote.explained -> 0
+            len <= 50 -> 8
+            len <= 100 -> 5
+            len <= 220 -> 2
+            len <= 400 -> 1
+            else -> 0
+        }
+        // "Reveal every quote": each new quote comes up word by word; a tap shows it all at once.
+        val everyReveal = remember(revealMode, quote.text) { revealMode == "every" && !initial && DailyReveal.everyQuote(context, prefs) }
+        val reveal = rememberWordReveal(quote.text, quote.shownText.split(' ').size, everyReveal)
+        val revealBase = if (textColor != Color.Unspecified) textColor else androidx.compose.material3.LocalContentColor.current
+        val saved = favorites.any { it.text == quote.text }
+        val railView = androidx.compose.ui.platform.LocalView.current
+        Box(
+            Modifier.fillMaxSize().windowInsetsPadding(androidx.compose.foundation.layout.WindowInsets.statusBars)
+                .padding(top = 60.dp, bottom = barSpace + 56.dp, start = 16.dp, end = 12.dp),
+        ) {
+            SoftCard(
+                modifier = Modifier.align(Alignment.CenterStart).padding(end = 60.dp).fillMaxWidth().then(
+                    if (theme == AppTheme.CLASSIC || cardSoftness >= 0.03f) Modifier
+                    else Modifier.border(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.4f), CardDefaults.shape),
+                ),
+            ) {
+                Column(
+                    Modifier.verticalScroll(androidx.compose.foundation.rememberScrollState()).padding(18.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    quote.title?.let { title ->
+                        val kind = quote.category
+                        Text(
+                            (kind?.group?.title ?: "Great ideas") + (kind?.label?.let { " · $it" } ?: ""),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.primary,
+                        )
+                        Text(title, fontFamily = family, fontWeight = FontWeight.SemiBold, fontSize = (quoteSize.sizeSp + 5).sp, color = textColor)
+                    }
+                    Text(
+                        reveal.apply(readingText(quote), revealBase),
+                        fontFamily = if (quote.explained) null else family,
+                        fontSize = (quoteSize.sizeSp + lift).sp,
+                        lineHeight = ((quoteSize.sizeSp + lift) * 1.32f).sp,
+                        color = textColor,
+                        modifier = Modifier.opensQuote { if (reveal.running) reveal.skip() else quotePage = quote to null },
+                    )
+                    quote.byline?.let { author ->
+                        val name = authorName(author)
+                        Text(
+                            if (name != null) "— $author ›" else "— $author",
+                            fontFamily = family,
+                            fontSize = (quoteSize.sizeSp * 0.9f).sp,
+                            color = if (quoteColor == null && theme != AppTheme.CLASSIC) MaterialTheme.colorScheme.primary else textColor,
+                            modifier = if (name != null) Modifier.clickable(onClickLabel = "All quotes by $name") { browse = listOf(BrowsePage.author(name)) } else Modifier,
+                        )
+                    }
+                    Folk.paletteFor(quote)?.let { FolkChip(it) }
+                    if (quote.isIdea) {
+                        Text(
+                            if (quote.explained) "Written for the app" else "Explanation written for the app",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+            }
+            Column(Modifier.align(Alignment.CenterEnd), verticalArrangement = Arrangement.spacedBy(14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                RailButton(if (saved) R.drawable.ic_favorite else R.drawable.ic_favorite_border, if (saved) "Saved" else "Save", tint = if (saved) Color(0xFFE0566B) else null) {
+                    toggleFavorite(quote)
+                    if (!saved) railView.performHapticFeedback(
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) android.view.HapticFeedbackConstants.CONFIRM else android.view.HapticFeedbackConstants.KEYBOARD_TAP,
+                    )
+                }
+                val speaking by QuoteVoice.speaking.collectAsState()
+                val reading = speaking == quote.text
+                RailButton(if (reading) R.drawable.ic_stop else R.drawable.ic_volume_up, if (reading) "Stop" else "Listen") { QuoteVoice.toggle(context, quote) }
+                Box {
+                    var sharing by remember { mutableStateOf(false) }
+                    RailButton(R.drawable.ic_share, "Share") { sharing = true }
+                    androidx.compose.material3.DropdownMenu(expanded = sharing, onDismissRequest = { sharing = false }) {
+                        androidx.compose.material3.DropdownMenuItem(text = { Text("Share as a picture") }, onClick = { sharing = false; QuoteShare.share(context, quote) })
+                        androidx.compose.material3.DropdownMenuItem(text = { Text("Share as a story (tall)") }, onClick = { sharing = false; QuoteShare.share(context, quote, story = true) })
+                        androidx.compose.material3.DropdownMenuItem(text = { Text("Share as text") }, onClick = { sharing = false; shareText(context, quote) })
+                    }
+                }
+                Box {
+                    var more by remember { mutableStateOf(false) }
+                    RailButton(R.drawable.ic_more_horiz, "More") { more = true }
+                    androidx.compose.material3.DropdownMenu(expanded = more, onDismissRequest = { more = false }) {
+                        androidx.compose.material3.DropdownMenuItem(text = { Text("Open the quote page") }, onClick = { more = false; quotePage = quote to null })
+                        if (QuoteContext.has(context, quote)) androidx.compose.material3.DropdownMenuItem(text = { Text("Read it in context") }, onClick = { more = false; quotePage = quote to "Context" })
+                        androidx.compose.material3.DropdownMenuItem(text = { Text("Copy text") }, onClick = { more = false; QuoteClipboard.copy(context, quote) })
+                    }
+                }
+            }
+        }
+    }
+
+    /** The one quiet line on Today: an update, what's new, a pause, a blocked lock screen, or the ritual of the hour. */
+    @Composable
+    fun ReaderQuietLine() {
+        val update by StoreUpdate.state
+        var updateHidden by remember { mutableStateOf(StoreUpdate.hiddenToday(prefs)) }
+        val updateLater by StoreUpdate.laterThisVisit
+        var whatsNew by remember {
+            mutableStateOf(
+                if (BuildConfig.UPDATES) null else WhatsNew.notesFor(BuildConfig.VERSION_CODE.toLong())?.takeIf {
+                    WhatsNew.shows(BuildConfig.VERSION_CODE.toLong(), WhatsNew.seenBuild(WhatsNew.seen(prefs), prefs.welcomeDone, BuildConfig.VERSION_CODE.toLong()), true)
+                },
+            )
+        }
+        // Only a lock screen that was turned on and is being blocked is worth a line; turning it off was a choice.
+        val blocked = enabled && remember(tool, page) { !androidx.core.app.NotificationManagerCompat.from(context).areNotificationsEnabled() }
+        val hour = remember(tool) { java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY) }
+        val ritual = remember(tool, hour) {
+            Rituals.forHour(hour)?.takeIf { Rituals.onToday(prefs) && !Rituals.doneToday(prefs, it) && !Rituals.skippedToday(prefs, it) }
+        }
+        val tonight = remember(tool, hour) { Tonight.guide(context, hour) != null }
+        val activity = context as? android.app.Activity
+        when (Reader.line(StoreUpdate.shows(update, updateHidden, updateLater), whatsNew != null, pausedUntil != 0L, blocked, ritual, tonight)) {
+            Reader.Line.UPDATE -> when (val u = update) {
+                is StoreUpdate.State.Downloading -> ReaderLine("Downloading the update" + (u.progress?.let { " · ${(it * 100).toInt()}%" } ?: "…"), null) {}
+                StoreUpdate.State.Ready -> ReaderLine("The update is ready", "Restart") { activity?.let { StoreUpdates.finish(it) } }
+                else -> ReaderLine("An update is ready", "Update") { activity?.let { StoreUpdates.start(it) } }
+            }
+            Reader.Line.WHATS_NEW -> ReaderLine("New in this version", "Show me") {
+                WhatsNew.markSeen(prefs, BuildConfig.VERSION_CODE.toLong()); whatsNew = null; page = Page.TOOLBOX; tool = "help:features"
+            }
+            Reader.Line.PAUSED -> ReaderLine(Pause.label(pausedUntil), "Resume") { Pause.resume(context) }
+            Reader.Line.LOCK_OFF -> ReaderLine("Quotes can't reach your lock screen", "Fix") { tool = "help:lockoff" }
+            Reader.Line.TONIGHT -> ReaderLine("Tonight", "Wind down") { tool = "sleephub" }
+            Reader.Line.MORNING -> ReaderLine(RitualKind.MORNING.title, "Begin") { tool = "ritual:morning" }
+            Reader.Line.EVENING -> ReaderLine(RitualKind.EVENING.title, "Begin") { tool = "ritual:evening" }
+            null -> {}
+        }
+        // An update put off for the day stays off the line; the next check brings it back.
+        LaunchedEffect(Unit) { updateHidden = StoreUpdate.hiddenToday(prefs) }
+    }
+
+    /**
+     * Today: the endless reader. One quote per screen over the picture; swipe up for another, as many as you like,
+     * and down to go back. The quote you stop on is the one on the lock screen, and the schedule carries on from it.
+     * What it reads (everything, saved, an author, a subject or a feeling) is chosen from the pill at the top.
+     */
+    @Composable
+    fun TodayReader(barSpace: androidx.compose.ui.unit.Dp) {
+        var thread by remember { mutableStateOf(Reader.thread(prefs)) }
+        var choosing by remember { mutableStateOf(false) }
+        // The quotes laid out: the recent ones behind, the current one, and one ahead.
+        fun build(from: Quote?): Pair<List<Quote>, Int> {
+            val here = listOfNotNull(from)
+            val back = repo.recent(Reader.BACK).filter { b -> here.none { it.text == b.text } }
+            val held = (back + here).map { it.text }.toSet()
+            val ahead = Reader.next(thread, repo, context, from, held)?.takeIf { it.text !in held }
+            return (back + here + listOfNotNull(ahead)) to back.size
+        }
+        val first = remember { build(current) }
+        var pages by remember { mutableStateOf(first.first) }
+        val pager = androidx.compose.foundation.pager.rememberPagerState(initialPage = first.second) { pages.size }
+        val settledAt = remember { intArrayOf(first.second) }
+        val view = androidx.compose.ui.platform.LocalView.current
+        // Reaching a quote: it becomes the current one (on the lock screen too), the picture wakes, and one more is
+        // laid out ahead, so there is always another.
+        LaunchedEffect(pager) {
+            androidx.compose.runtime.snapshotFlow { pager.settledPage }.collect { i ->
+                val q = pages.getOrNull(i) ?: return@collect
+                if (i == settledAt[0]) return@collect
+                val back = i < settledAt[0]
+                val steps = kotlin.math.abs(i - settledAt[0])
+                settledAt[0] = i
+                if (q.text != current?.text) {
+                    if (back) {
+                        var left = steps
+                        while (left-- > 0 && repo.current()?.text != q.text) repo.previous()
+                        if (repo.current()?.text != q.text) repo.show(q)
+                    } else {
+                        repo.show(q)
+                    }
+                    current = q
+                    canGoBack = repo.hasPrevious()
+                    QuoteWake.wakeInApp()
+                    view.performHapticFeedback(android.view.HapticFeedbackConstants.CLOCK_TICK)
+                    if (enabled) QuoteNotifier.show(context, q)
+                    prefs.raw.edit().putInt("swipes", prefs.raw.getInt("swipes", 0) + 1).apply()
+                    if (Reader.pictureEach(prefs)) ReaderPicture.another(ReaderPicture.override.value ?: theme)?.let { ReaderPicture.override.value = it }
+                }
+                if (i == pages.lastIndex) {
+                    val held = pages.takeLast(Reader.BACK).map { it.text }.toSet()
+                    Reader.next(thread, repo, context, q, held)?.let { pages = pages + it }
+                }
+            }
+        }
+        // A quote that changed elsewhere (the notification, the widget, Show on Today): the reader starts again from it.
+        LaunchedEffect(current?.text) {
+            val c = current ?: return@LaunchedEffect
+            if (pages.getOrNull(pager.settledPage)?.text == c.text) return@LaunchedEffect
+            val (list, at) = build(c)
+            pages = list
+            settledAt[0] = at
+            pager.scrollToPage(at)
+        }
+        fun choose(t: ReadingThread) {
+            choosing = false
+            thread = t
+            Reader.setThread(prefs, t)
+            // The next quote comes from the new thread, and the reader moves to it.
+            val at = pager.settledPage
+            val keep = pages.take(at + 1)
+            val ahead = Reader.next(t, repo, context, keep.lastOrNull(), keep.takeLast(Reader.BACK).map { it.text }.toSet())
+            pages = keep + listOfNotNull(ahead)
+            if (ahead != null) scope.launch { pager.animateScrollToPage(at + 1) }
+        }
+
+        Box(Modifier.fillMaxSize()) {
+            if (pages.isEmpty()) {
+                Text(
+                    if (poolEmpty) "No quotes available. Turn on a quote type in Quotes & authors, or add your own." else "No quotes here yet.",
+                    color = Color.White,
+                    modifier = Modifier.align(Alignment.Center).padding(32.dp),
+                )
+            }
+            androidx.compose.foundation.pager.VerticalPager(
+                state = pager,
+                modifier = Modifier.fillMaxSize(),
+                beyondViewportPageCount = 1,
+                key = { i -> pages.getOrNull(i)?.let { "$i·${it.text.hashCode()}" } ?: i },
+            ) { i ->
+                pages.getOrNull(i)?.let { q -> ReaderQuote(q, initial = i == first.second, barSpace = barSpace) }
+            }
+            // The top: what you're reading, search and settings.
+            Row(
+                Modifier.fillMaxWidth().windowInsetsPadding(androidx.compose.foundation.layout.WindowInsets.statusBars).padding(horizontal = 16.dp, vertical = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Spacer(Modifier.width(96.dp))
+                Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { ReaderPill(thread) { choosing = true } }
+                RoundIcon(R.drawable.ic_search, "Search everything") { browse = listOf("find") }
+                Spacer(Modifier.width(8.dp))
+                RoundIcon(R.drawable.ic_settings, "Settings") { lastTab = Page.HOME; appearanceFromTab = false; page = Page.SETTINGS }
+            }
+            // At most one quiet line, just above the tab bar.
+            Box(Modifier.align(Alignment.BottomCenter).padding(bottom = barSpace + 10.dp)) { ReaderQuietLine() }
+        }
+        if (choosing) ReaderThreadSheet(thread, repo, onPick = { choose(it) }, onDismiss = { choosing = false })
+    }
+
     fun LazyListScope.homePage() {
         tabHeader("Today")
         // The first days: one small tip at a time.
@@ -1999,6 +2262,8 @@ private fun QuotesScreen(
         }
         // New here? A card until "Start here" has been opened once; after that, a small link at the end of the page.
         if (!prefs.raw.getBoolean("start_seen", false)) item(key = "d-start") { StartHereCard { browse = listOf("start") } }
+        // On this day lives here now, not on Today.
+        item(key = "d-otd") { OnThisDayCard { LibraryLinks.open.value = "onthisday" } }
         item(key = "d-resume") {
             // Continue: the latest place in each Library room, a reading path in progress, and today's lesson if not yet done.
             val resume = remember(page, browse) {
@@ -2555,6 +2820,22 @@ private fun QuotesScreen(
                         Spacer(Modifier.width(8.dp))
                         Text("Try ${theme.label} on my lock screen")
                     }
+                }
+            }
+        }
+        item(key = "ap-each") {
+            SettingsCard("On Today") {
+                var each by remember { mutableStateOf(Reader.pictureEach(prefs)) }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text("Change the picture with each quote")
+                        Text(
+                            "Each new quote on Today brings another picture. Your own theme stays on the lock screen and comes back when this is off.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    Switch(checked = each, onCheckedChange = { each = it; Reader.setPictureEach(prefs, it) })
                 }
             }
         }
@@ -3283,6 +3564,8 @@ private fun QuotesScreen(
         item(key = "tb-checkin") {
             CheckInCard(onOpen = { tool = it }, onWords = { browse = listOf(BrowsePage.feeling(it)) }, linesFor = { Comfort.quotes(context, repo, it) })
         }
+        // The affirmation of the day lives here now, not on Today.
+        if (prefs.raw.getBoolean("affirm_today", false)) item(key = "tb-affirm") { AffirmTodayCard { tool = "affirm:today" } }
         // Everything for bedtime is on one page.
         item(key = "tb-sleep") { SleepCard { tool = "sleephub" } }
         // Guided sessions, read aloud: one picked for the moment, then the rest by need.
@@ -3546,6 +3829,10 @@ private fun QuotesScreen(
             }
         },
     ) { innerPadding ->
+        if (page == Page.HOME) {
+            TodayReader(innerPadding.calculateBottomPadding())
+            return@Scaffold
+        }
         LazyColumn(
             state = listState,
             // The list runs under the floating tab bar and stops just clear of it.

@@ -106,6 +106,7 @@ android {
         // Left out of ordinary runs: it starts Robolectric, which downloads Android itself, and does nothing without
         // THEME_SHEET. Set THEME_SHEET=1 to include it.
         unitTests.all { if (System.getenv("THEME_SHEET") == null) it.exclude("**/ThemeBarSheetTest*") }
+        if (System.getenv("READER_SHOT") == null) unitTests.all { it.exclude("**/ReaderShotTest*") }
     }
 }
 
