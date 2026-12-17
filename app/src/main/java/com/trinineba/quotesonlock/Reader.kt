@@ -90,11 +90,23 @@ object Reader {
     fun setThread(prefs: QuotePrefs, thread: ReadingThread) = prefs.raw.edit().putString(KEY, thread.key).apply()
 
     /** "Change the picture with each quote" (Appearance): off by default, so your one theme stays. */
-    fun pictureEach(prefs: QuotePrefs): Boolean = prefs.raw.getBoolean(PICTURE_KEY, false)
-    fun setPictureEach(prefs: QuotePrefs, on: Boolean) {
-        prefs.raw.edit().putBoolean(PICTURE_KEY, on).apply()
-        if (!on) ReaderPicture.override.value = null
+    /** What sits behind quotes on Today: the theme (quieted), a new picture with each quote, or a plain page. */
+    const val THEME = "theme"
+    const val EACH = "each"
+    const val PLAIN = "plain"
+    private const val BACKDROP_KEY = "reader_backdrop"
+
+    fun backdrop(prefs: QuotePrefs): String =
+        prefs.raw.getString(BACKDROP_KEY, null)?.takeIf { it in listOf(THEME, EACH, PLAIN) }
+            ?: if (prefs.raw.getBoolean(PICTURE_KEY, false)) EACH else THEME
+
+    fun setBackdrop(prefs: QuotePrefs, value: String) {
+        prefs.raw.edit().putString(BACKDROP_KEY, value).putBoolean(PICTURE_KEY, value == EACH).apply()
+        if (value != EACH) ReaderPicture.override.value = null
     }
+
+    fun pictureEach(prefs: QuotePrefs): Boolean = backdrop(prefs) == EACH
+    fun setPictureEach(prefs: QuotePrefs, on: Boolean) = setBackdrop(prefs, if (on) EACH else THEME)
 
     /** The quotes a thread reads from, or null for All (which follows the usual rotation). */
     fun lines(thread: ReadingThread, repo: QuoteRepository, context: Context): List<Quote>? = when (thread) {
@@ -161,8 +173,7 @@ object ReaderPicture {
 internal fun ReaderPill(thread: ReadingThread, onClick: () -> Unit) {
     Row(
         Modifier.clip(RoundedCornerShape(20.dp))
-            .background(Color(0xFF0E121C).copy(alpha = 0.55f))
-            .border(1.dp, Color.White.copy(alpha = 0.14f), RoundedCornerShape(20.dp))
+            .background(Color.White.copy(alpha = 0.1f))
             .clickable(onClickLabel = "Choose what to read", onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -246,7 +257,7 @@ private fun SheetRow(title: String, detail: String?, selected: Boolean, onClick:
 internal fun ReaderLine(text: String, action: String?, onClick: () -> Unit) {
     Row(
         Modifier.clip(RoundedCornerShape(16.dp))
-            .background(Color(0xFF0E121C).copy(alpha = 0.45f))
+            .background(QuietRoom.DEEP.copy(alpha = 0.18f))
             .clickable(onClickLabel = action ?: text, onClick = onClick)
             .padding(horizontal = 14.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -263,10 +274,36 @@ internal fun RailButton(icon: Int, label: String, tint: Color? = null, onClick: 
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Box(
             Modifier.size(44.dp).clip(RoundedCornerShape(22.dp))
-                .background(Color(0xFF0E121C).copy(alpha = 0.45f))
                 .clickable(onClickLabel = label, onClick = onClick),
             contentAlignment = Alignment.Center,
-        ) { Icon(painterResource(icon), contentDescription = label, tint = tint ?: Color.White, modifier = Modifier.size(22.dp)) }
-        Text(label, fontSize = 10.sp, color = Color.White.copy(alpha = 0.85f), modifier = Modifier.padding(top = 3.dp))
+        ) { Icon(painterResource(icon), contentDescription = label, tint = tint ?: QuietRoom.INK.copy(alpha = 0.82f), modifier = Modifier.size(22.dp)) }
+        Text(label, fontSize = 10.sp, color = QuietRoom.INK.copy(alpha = 0.7f), style = androidx.compose.ui.text.TextStyle(shadow = QuietRoom.SHADOW))
     }
+}
+
+/**
+ * The quiet room: the look of the reshaped app. The picture is the room you read in, not something happening in it:
+ * on Today it sits under a soft dark wash and moves slowly; off Today it becomes a deep, blurred, still tint.
+ */
+object QuietRoom {
+    /** Light ink for words set on the picture, and the gold of bylines. */
+    val INK = Color(0xFFECE7DF)
+    val GOLD = Color(0xFFD9BD86)
+    /** The deep tone the picture sinks into, and the plain page. */
+    val DEEP = Color(0xFF101318)
+    val PAGE = Color(0xFF15171C)
+    /** Off Today: how far the picture blurs (dp) and darkens. */
+    const val BLUR = 28f
+    const val DIM = 0.62f
+    /** Moving themes move at this share of their speed. */
+    const val PACE = 0.6f
+    /** A soft shadow under light words, for the bright parts of a picture. */
+    val SHADOW = androidx.compose.ui.graphics.Shadow(Color.Black.copy(alpha = 0.55f), androidx.compose.ui.geometry.Offset(0f, 2f), 14f)
+    /** On Today: lighter at the top, deeper where the quote and the bar sit. */
+    val wash = androidx.compose.ui.graphics.Brush.verticalGradient(
+        0f to DEEP.copy(alpha = 0.5f),
+        0.4f to DEEP.copy(alpha = 0.5f),
+        0.75f to DEEP.copy(alpha = 0.74f),
+        1f to DEEP.copy(alpha = 0.92f),
+    )
 }

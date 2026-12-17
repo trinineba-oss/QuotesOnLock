@@ -331,7 +331,7 @@ private fun QuotesTheme(
     }
     val night = nightLight && nightNow
     MaterialTheme(colorScheme = shownColors, typography = shownTheme.typography(appTypography())) {
-        CompositionLocalProvider(LocalMotionSpeed provides motionSpeed * (if (night) NightLight.SLOW else 1f), LocalCardSoftness provides cardSoftness) {
+        CompositionLocalProvider(LocalMotionSpeed provides motionSpeed * QuietRoom.PACE * (if (night) NightLight.SLOW else 1f), LocalCardSoftness provides cardSoftness) {
             Box(Modifier.fillMaxSize()) {
                 // Off Today, the picture steps back (dimmed and softened) so whatever is on top of it reads easily.
                 val recede by Backdrop.recede
@@ -340,10 +340,10 @@ private fun QuotesTheme(
                     if (recede && pictured) 1f else 0f, androidx.compose.animation.core.tween(600), label = "recede",
                 )
                 androidx.compose.animation.Crossfade(
-                    targetState = shownTheme to shownAnimate,
+                    targetState = shownTheme to (shownAnimate && !recede),
                     animationSpec = androidx.compose.animation.core.tween(900),
                     label = "background",
-                    modifier = if (amount > 0f) Modifier.blur((8 * amount).dp, androidx.compose.ui.draw.BlurredEdgeTreatment.Rectangle) else Modifier,
+                    modifier = if (amount > 0f) Modifier.blur((QuietRoom.BLUR * amount).dp, androidx.compose.ui.draw.BlurredEdgeTreatment.Rectangle) else Modifier,
                 ) { (t, a) -> ThemedBackground(t, a, auroraIntensity) }
                 val veil by androidx.compose.animation.core.animateFloatAsState(
                     if (night && pictured) 1f else 0f, androidx.compose.animation.core.tween(2500), label = "night",
@@ -359,7 +359,7 @@ private fun QuotesTheme(
                 ) { lastFolk?.let { FolkBackdrop(it, shownAnimate) } }
                 if (amount > 0f) {
                     val light = ThemeGroups.light(shownTheme)
-                    Box(Modifier.fillMaxSize().background((if (light) Color.White else Color.Black).copy(alpha = (if (light) 0.5f else 0.5f) * amount)))
+                    Box(Modifier.fillMaxSize().background((if (light) Color.White else QuietRoom.DEEP).copy(alpha = (if (light) 0.6f else QuietRoom.DIM) * amount)))
                 }
                 content()
             }
@@ -1578,9 +1578,9 @@ private fun QuotesScreen(
     @Composable
     fun RoundIcon(icon: Int, label: String, onClick: () -> Unit) {
         Box(
-            Modifier.size(40.dp).clip(CircleShape).background(Color(0xFF0E121C).copy(alpha = 0.45f)).clickable(onClickLabel = label, onClick = onClick),
+            Modifier.size(44.dp).clip(CircleShape).clickable(onClickLabel = label, onClick = onClick),
             contentAlignment = Alignment.Center,
-        ) { Icon(painterResource(icon), contentDescription = label, tint = Color.White, modifier = Modifier.size(20.dp)) }
+        ) { Icon(painterResource(icon), contentDescription = label, tint = QuietRoom.INK.copy(alpha = 0.82f), modifier = Modifier.size(20.dp)) }
     }
 
     /** One quote on its own screen: the card in the calm part of the picture, and Save, Listen, Share and More at the side. */
@@ -1607,22 +1607,22 @@ private fun QuotesScreen(
             Modifier.fillMaxSize().windowInsetsPadding(androidx.compose.foundation.layout.WindowInsets.statusBars)
                 .padding(top = 60.dp, bottom = barSpace + 56.dp, start = 16.dp, end = 12.dp),
         ) {
-            SoftCard(
-                modifier = Modifier.align(Alignment.CenterStart).padding(end = 60.dp).fillMaxWidth().then(
-                    if (theme == AppTheme.CLASSIC || cardSoftness >= 0.03f) Modifier
-                    else Modifier.border(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.4f), CardDefaults.shape),
-                ),
+            // The quiet room: no card, the quote set straight on the softened picture in light ink.
+            androidx.compose.runtime.CompositionLocalProvider(
+                androidx.compose.material3.LocalContentColor provides QuietRoom.INK,
+                androidx.compose.material3.LocalTextStyle provides androidx.compose.material3.LocalTextStyle.current.copy(shadow = QuietRoom.SHADOW),
             ) {
                 Column(
-                    Modifier.verticalScroll(androidx.compose.foundation.rememberScrollState()).padding(18.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                    Modifier.align(Alignment.CenterStart).padding(end = 52.dp).fillMaxWidth()
+                        .verticalScroll(androidx.compose.foundation.rememberScrollState()).padding(horizontal = 12.dp, vertical = 18.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     quote.title?.let { title ->
                         val kind = quote.category
                         Text(
                             (kind?.group?.title ?: "Great ideas") + (kind?.label?.let { " · $it" } ?: ""),
                             style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.primary,
+                            color = QuietRoom.GOLD,
                         )
                         Text(title, fontFamily = family, fontWeight = FontWeight.SemiBold, fontSize = (quoteSize.sizeSp + 5).sp, color = textColor)
                     }
@@ -1640,7 +1640,7 @@ private fun QuotesScreen(
                             if (name != null) "— $author ›" else "— $author",
                             fontFamily = family,
                             fontSize = (quoteSize.sizeSp * 0.9f).sp,
-                            color = if (quoteColor == null && theme != AppTheme.CLASSIC) MaterialTheme.colorScheme.primary else textColor,
+                            color = if (quoteColor == null) QuietRoom.GOLD else textColor,
                             modifier = if (name != null) Modifier.clickable(onClickLabel = "All quotes by $name") { browse = listOf(BrowsePage.author(name)) } else Modifier,
                         )
                     }
@@ -1649,7 +1649,7 @@ private fun QuotesScreen(
                         Text(
                             if (quote.explained) "Written for the app" else "Explanation written for the app",
                             style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            color = QuietRoom.INK.copy(alpha = 0.7f),
                         )
                     }
                 }
@@ -1802,6 +1802,9 @@ private fun QuotesScreen(
         }
 
         Box(Modifier.fillMaxSize()) {
+            val plainPage = Reader.backdrop(prefs) == Reader.PLAIN
+            if (plainPage) Box(Modifier.fillMaxSize().background(QuietRoom.PAGE))
+            else Box(Modifier.fillMaxSize().background(QuietRoom.wash))
             if (pages.isEmpty()) {
                 Text(
                     if (poolEmpty) "No quotes available. Turn on a quote type in Quotes & authors, or add your own." else "No quotes here yet.",
@@ -2348,15 +2351,22 @@ private fun QuotesScreen(
         }
         if (!prefs.raw.getBoolean("start_seen", false)) item(key = "l-start") { StartHereCard { browse = listOf("start") } }
 
-        // Yours.
+        // Yours, in one panel.
         item(key = "l-yours") { LibraryLabel("Yours") }
-        item(key = "l-fav") {
-            ToolRow(
-                R.drawable.ic_favorite_border,
-                "Saved",
-                if (favorites.isEmpty()) "Tap Save on any quote to keep it here"
-                else "${favorites.size} saved" + if (favoritesOnly) " · playing on the lock screen" else "",
-            ) { favFilter = null; page = Page.FAVORITES }
+        item(key = "l-yours-rows") {
+            val n = remember(page, browse) { noteCount(context) }
+            val marked = prefs.readerBookmarks.size
+            RowPanel {
+                PanelRow(
+                    R.drawable.ic_favorite_border, "Saved",
+                    if (favorites.isEmpty()) "Tap Save on any quote to keep it here"
+                    else "${favorites.size} saved" + (if (collections.isNotEmpty()) " · ${collections.size} collection" + (if (collections.size == 1) "" else "s") else "") + if (favoritesOnly) " · on the lock screen" else "",
+                    first = true,
+                ) { favFilter = null; page = Page.FAVORITES }
+                PanelRow(R.drawable.ic_edit_note, "Notes and journal", if (n == 0) "Your thoughts, lists and reflections" else "$n note" + if (n == 1) "" else "s") { browse = listOf("notes") }
+                PanelRow(R.drawable.ic_edit, "My lines", if (custom.isEmpty()) "Add lines of your own" else "${custom.size} added") { page = Page.MINE }
+                if (marked > 0) PanelRow(R.drawable.ic_bookmark, "Saved pages", "$marked page" + (if (marked == 1) "" else "s") + " marked in books") { browse = listOf("library") }
+            }
         }
         if (collections.isNotEmpty()) item(key = "l-coll") {
             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -2365,17 +2375,6 @@ private fun QuotesScreen(
                     androidx.compose.material3.AssistChip(onClick = { favFilter = name; page = Page.FAVORITES }, label = { Text("$name · $n") })
                 }
             }
-        }
-        item(key = "l-notes") {
-            val n = remember(page, browse) { noteCount(context) }
-            ToolRow(R.drawable.ic_edit_note, "Notes and journal", if (n == 0) "Your thoughts, lists and reflections" else "$n note" + if (n == 1) "" else "s") { browse = listOf("notes") }
-        }
-        item(key = "l-mine") {
-            ToolRow(R.drawable.ic_edit, "My lines", if (custom.isEmpty()) "Add lines of your own" else "${custom.size} added") { page = Page.MINE }
-        }
-        val pages = prefs.readerBookmarks.size
-        if (pages > 0) item(key = "l-pages") {
-            ToolRow(R.drawable.ic_bookmark, "Saved pages", "$pages page" + (if (pages == 1) "" else "s") + " marked in books") { browse = listOf("library") }
         }
 
         // Keep reading: what you are part-way through.
@@ -2397,27 +2396,32 @@ private fun QuotesScreen(
             }
             if (resume.isNotEmpty()) Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 LibraryLabel("Keep reading")
-                resume.forEach { (t, m, route) -> ResumeRow(t, m) { browse = listOf(route) } }
+                RowPanel { resume.forEachIndexed { i, (t, m, route) -> PanelRow(R.drawable.ic_menu_book, t, m, first = i == 0) { browse = listOf(route) } } }
             }
         }
 
         // Explore: four ways in, and the rest behind one row.
         item(key = "l-explore") { LibraryLabel("Explore") }
-        item(key = "l-authors") { ToolRow(R.drawable.ic_format_quote, "Authors", "%,d voices, with a page for each".format(remember { repo.bundled().mapNotNull { if (it.isIdea) null else authorName(it.author) }.distinct().size })) { browse = listOf(BrowsePage.SEARCH) } }
-        item(key = "l-ideas") { ToolRow(R.drawable.ic_psychology, "Great ideas", "%,d ideas that changed how people think".format(remember { repo.bundled().count { it.category?.group == QuoteGroup.IDEAS && it.category != Category.IDEA_THINGS } })) { browse = listOf(BrowsePage.group(QuoteGroup.IDEAS)) } }
-        item(key = "l-myths") { ToolRow(R.drawable.ic_quote, "Myths and folktales", "%,d stories from around the world".format(remember { repo.bundled().count { it.category?.group == QuoteGroup.MYTHS || it.category?.group == QuoteGroup.FOLKLORE } })) { browse = listOf("myths") } }
-        item(key = "l-essays") { ToolRow(R.drawable.ic_edit_note, "Essays", "Short reads: many voices, one question") { browse = listOf("essays") } }
-        item(key = "l-more") {
-            MoreRow("Books, lessons and more", if (discoverMore) "Hide" else "Whole books · Reading paths · Today's lesson · How things work · Trails · Who read whom · On this day") { discoverMore = !discoverMore }
-        }
-        if (discoverMore) {
-            item(key = "l-books") { ToolRow(R.drawable.ic_menu_book, "Whole books and letters", "Free to read, with your place kept") { browse = listOf("library") } }
-            item(key = "l-paths") { ToolRow(R.drawable.ic_explore, "Reading paths", "Short guided journeys, a few minutes a day") { browse = listOf("paths") } }
-            item(key = "l-lesson") { ToolRow(R.drawable.ic_today, "Today's lesson", if (Learn.todayDone(prefs)) "Done for today · see the course" else "One idea in two minutes") { browse = listOf("learn") } }
-            item(key = "l-things") { ToolRow(R.drawable.ic_settings, "How things work", "%,d everyday things, explained".format(remember { repo.bundled().count { it.category == Category.IDEA_THINGS } })) { browse = listOf("things") } }
-            item(key = "l-trails") { ToolRow(R.drawable.ic_hub, "Curiosity trails", "Hop from idea to idea · ${remember { Trails.all(context).size }} trails") { browse = listOf("trails") } }
-            item(key = "l-who") { ToolRow(R.drawable.ic_visibility, "Who read whom", "Who influenced whom, writer to writer") { browse = listOf("connections") } }
-            item(key = "l-otd") { ToolRow(R.drawable.ic_today, "On this day", "Born, died and happened on this date") { LibraryLinks.open.value = "onthisday" } }
+        item(key = "l-explore-rows") {
+            val authors = remember { repo.bundled().mapNotNull { if (it.isIdea) null else authorName(it.author) }.distinct().size }
+            val ideas = remember { repo.bundled().count { it.category?.group == QuoteGroup.IDEAS && it.category != Category.IDEA_THINGS } }
+            val myths = remember { repo.bundled().count { it.category?.group == QuoteGroup.MYTHS || it.category?.group == QuoteGroup.FOLKLORE } }
+            RowPanel {
+                PanelRow(R.drawable.ic_format_quote, "Authors", "%,d voices, with a page for each".format(authors), first = true) { browse = listOf(BrowsePage.SEARCH) }
+                PanelRow(R.drawable.ic_psychology, "Great ideas", "%,d ideas that changed how people think".format(ideas)) { browse = listOf(BrowsePage.group(QuoteGroup.IDEAS)) }
+                PanelRow(R.drawable.ic_quote, "Myths and folktales", "%,d stories from around the world".format(myths)) { browse = listOf("myths") }
+                PanelRow(R.drawable.ic_edit_note, "Essays", "Short reads: many voices, one question") { browse = listOf("essays") }
+                PanelRow(R.drawable.ic_more_horiz, if (discoverMore) "Fewer" else "Books, lessons and more", if (discoverMore) "Hide the rest" else "Whole books, reading paths, today's lesson, trails, On this day") { discoverMore = !discoverMore }
+                if (discoverMore) {
+                    PanelRow(R.drawable.ic_menu_book, "Whole books and letters", "Free to read, with your place kept") { browse = listOf("library") }
+                    PanelRow(R.drawable.ic_explore, "Reading paths", "Short guided journeys, a few minutes a day") { browse = listOf("paths") }
+                    PanelRow(R.drawable.ic_today, "Today's lesson", if (Learn.todayDone(prefs)) "Done for today · see the course" else "One idea in two minutes") { browse = listOf("learn") }
+                    PanelRow(R.drawable.ic_settings, "How things work", "%,d everyday things, explained".format(remember { repo.bundled().count { it.category == Category.IDEA_THINGS } })) { browse = listOf("things") }
+                    PanelRow(R.drawable.ic_hub, "Curiosity trails", "Hop from idea to idea · ${remember { Trails.all(context).size }} trails") { browse = listOf("trails") }
+                    PanelRow(R.drawable.ic_visibility, "Who read whom", "Who influenced whom, writer to writer") { browse = listOf("connections") }
+                    PanelRow(R.drawable.ic_schedule, "On this day", "Born, died and happened on this date") { LibraryLinks.open.value = "onthisday" }
+                }
+            }
         }
         if (prefs.raw.getBoolean("start_seen", false)) item(key = "l-start-link") {
             Text(
@@ -2921,18 +2925,25 @@ private fun QuotesScreen(
             }
         }
         item(key = "ap-each") {
-            SettingsCard("On Today") {
-                var each by remember { mutableStateOf(Reader.pictureEach(prefs)) }
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Column(Modifier.weight(1f)) {
-                        Text("Change the picture with each quote")
-                        Text(
-                            "Each new quote on Today brings another picture. Your own theme stays on the lock screen and comes back when this is off.",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
+            SettingsCard("Behind quotes on Today") {
+                var chosen by remember { mutableStateOf(Reader.backdrop(prefs)) }
+                listOf(
+                    Reader.THEME to ("Your theme" to "Your picture, softened and still, so the quote comes first."),
+                    Reader.EACH to ("A new picture with each quote" to "Each new quote brings another of the app's pictures. Your own theme stays on the lock screen."),
+                    Reader.PLAIN to ("A plain page" to "No picture at all: the quote on a quiet dark page."),
+                ).forEach { (key, words) ->
+                    Row(
+                        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp))
+                            .selectable(selected = chosen == key, role = androidx.compose.ui.semantics.Role.RadioButton) { chosen = key; Reader.setBackdrop(prefs, key) }
+                            .padding(vertical = 6.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        androidx.compose.material3.RadioButton(selected = chosen == key, onClick = null)
+                        Column(Modifier.padding(start = 12.dp).weight(1f)) {
+                            Text(words.first)
+                            Text(words.second, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
                     }
-                    Switch(checked = each, onCheckedChange = { each = it; Reader.setPictureEach(prefs, it) })
                 }
             }
         }
@@ -3777,7 +3788,9 @@ private fun QuotesScreen(
         item(key = "h-help") { NeedHelpCard { tool = "sos" } }
         item(key = "h-more") {
             val n = remember { runCatching { Guides.all(context).size }.getOrDefault(0) }
-            MoreRow("More in Haven", if (solaceMore) "Hide" else "$n guided sessions · rituals · words to stand on · from the wise · worry time · slow looking · my lifeline") { solaceMore = !solaceMore }
+            RowPanel {
+                PanelRow(R.drawable.ic_spa, if (solaceMore) "Less" else "More in Haven", if (solaceMore) "Hide the rest" else "$n guided sessions, rituals, worry time, slow looking, my lifeline", first = true) { solaceMore = !solaceMore }
+            }
         }
         if (solaceMore) {
             item(key = "h-listen") {

@@ -293,8 +293,8 @@ internal fun SettingsCard(title: String, content: @Composable ColumnScope.() -> 
     SoftCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(
-                title.uppercase(),
-                style = MaterialTheme.typography.labelLarge,
+                title,
+                style = MaterialTheme.typography.titleSmall,
                 color = MaterialTheme.colorScheme.primary,
             )
             content()
@@ -674,5 +674,32 @@ internal fun MoreRow(title: String, subtitle: String, onClick: () -> Unit) {
     ) {
         Text("$title ›", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
         Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
+
+/** Rows that belong together, in one quiet panel with hairlines between them instead of a card each. */
+@Composable
+internal fun RowPanel(content: @Composable ColumnScope.() -> Unit) {
+    Column(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.55f))
+            .padding(horizontal = 14.dp),
+        content = content,
+    )
+}
+
+/** One row in a [RowPanel]: a line icon, a title and what it is, and a chevron. [first] has no hairline above. */
+@Composable
+internal fun PanelRow(@DrawableRes icon: Int, title: String, subtitle: String, first: Boolean = false, onClick: () -> Unit) {
+    if (!first) androidx.compose.material3.HorizontalDivider(color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f))
+    Row(
+        Modifier.fillMaxWidth().heightIn(min = 56.dp).clickable(onClickLabel = title, onClick = onClick).padding(vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(painterResource(icon), contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(20.dp))
+        Column(Modifier.padding(start = 14.dp).weight(1f)) {
+            Text(title, style = MaterialTheme.typography.bodyLarge)
+            Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        Text("›", fontSize = 18.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
