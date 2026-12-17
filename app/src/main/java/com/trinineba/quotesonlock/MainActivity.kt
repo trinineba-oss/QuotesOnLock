@@ -2928,11 +2928,11 @@ private fun QuotesScreen(
         }
         if (prefs.raw.getBoolean("affirm_today", false)) item(key = "h-affirm") { AffirmTodayCard { tool = "affirm:today" } }
         item(key = "h-three") {
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                TileCard(Tile(R.drawable.ic_air, "Breathe", "1 to 5 minutes") { tool = "breathe" }, Modifier.weight(1f))
-                TileCard(Tile(R.drawable.ic_graphic_eq, "Sounds", "Rain, sea, fire") { tool = "sounds" }, Modifier.weight(1f))
-                TileCard(Tile(R.drawable.ic_bedtime, "Tonight", "Wind down") { tool = "sleephub" }, Modifier.weight(1f))
-            }
+            TileRow(
+                Tile(R.drawable.ic_air, "Breathe", "1 to 5 minutes") { tool = "breathe" },
+                Tile(R.drawable.ic_graphic_eq, "Sounds", "Rain, sea, fire") { tool = "sounds" },
+                Tile(R.drawable.ic_bedtime, "Tonight", "Wind down") { tool = "sleephub" },
+            )
         }
         item(key = "h-playing") {
             val sound by SoundPlayer.state.collectAsState()
@@ -2971,17 +2971,17 @@ private fun QuotesScreen(
             item(key = "h-rituals") {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     LibraryLabel("Rituals")
-                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        TileCard(Tile(R.drawable.ic_sunny, "Open the day", "A line, breaths, an affirmation, an intention") { tool = "ritual:morning" }, Modifier.weight(1f))
-                        TileCard(Tile(R.drawable.ic_bedtime, "Close the day", "A sound, a look back, an affirmation, sleep") { tool = "ritual:evening" }, Modifier.weight(1f))
-                    }
+                    TileRow(
+                        Tile(R.drawable.ic_sunny, "Open the day", "A line, breaths, an affirmation, an intention") { tool = "ritual:morning" },
+                        Tile(R.drawable.ic_bedtime, "Close the day", "A sound, a look back, an affirmation, sleep") { tool = "ritual:evening" },
+                    )
                 }
             }
             item(key = "h-words") {
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    TileCard(Tile(R.drawable.ic_format_quote, "Words to stand on", "Affirmations") { tool = "affirm" }, Modifier.weight(1f))
-                    TileCard(Tile(R.drawable.ic_edit, "Unstuck", "When you can't start") { tool = "unstuck" }, Modifier.weight(1f))
-                }
+                TileRow(
+                    Tile(R.drawable.ic_format_quote, "Words to stand on", "Affirmations") { tool = "affirm" },
+                    Tile(R.drawable.ic_edit, "Unstuck", "When you can't start") { tool = "unstuck" },
+                )
             }
             item(key = "h-wise") {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {

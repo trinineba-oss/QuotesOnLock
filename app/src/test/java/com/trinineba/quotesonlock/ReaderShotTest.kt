@@ -35,6 +35,8 @@ class ReaderShotTest {
         prefs.currentText = "Our strength grows out of our weakness."
         prefs.currentAuthor = "Ralph Waldo Emerson, Essays: First Series"
         prefs.raw.edit().putString("reader_backdrop", System.getenv("READER_BACKDROP") ?: "theme").putBoolean("start_seen", System.getenv("READER_FRESH") == null).putBoolean("ritual_on_today", false).putString("reader_thread", System.getenv("READER_THREAD") ?: "all").apply()
+        // READER_FONT=2 draws with the phone's text size turned up, to check large text.
+        System.getenv("READER_FONT")?.toFloatOrNull()?.let { org.robolectric.RuntimeEnvironment.setFontScale(it) }
         val activity = Robolectric.buildActivity(MainActivity::class.java).setup().get()
         repeat(20) { shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofMillis(200)) }
         val looper = shadowOf(Looper.getMainLooper())

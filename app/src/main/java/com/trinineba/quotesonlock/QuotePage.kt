@@ -1,5 +1,6 @@
 package com.trinineba.quotesonlock
 
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -42,7 +43,7 @@ import androidx.compose.ui.unit.sp
  * its words and your own note in tabs, and every action along the bottom. It opens from Today, from any
  * list and from Favourites, so a quote always behaves the same way.
  */
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 fun QuotePageSheet(
     quote: Quote,
@@ -105,7 +106,8 @@ fun QuotePageSheet(
             }
             quote.brief?.let { Text("In brief: $it", style = MaterialTheme.typography.bodyMedium) }
             quote.more?.let { MoreAbout(quote.text, it) }
-            Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), horizontalArrangement = Arrangement.SpaceAround) {
+            // Wraps onto a second line at large text sizes instead of squeezing the labels.
+            FlowRow(Modifier.fillMaxWidth().padding(vertical = 4.dp), horizontalArrangement = Arrangement.SpaceAround, verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 QuoteAction(
                     if (saved) R.drawable.ic_favorite else R.drawable.ic_favorite_border,
                     if (saved) "Saved" else "Save",

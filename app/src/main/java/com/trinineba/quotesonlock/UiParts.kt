@@ -186,7 +186,8 @@ internal fun QuoteAction(
             color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = if (enabled) 1f else 0.5f),
             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
             maxLines = 2,
-            modifier = Modifier.padding(top = 4.dp).widthIn(max = 64.dp),
+            // Wider when the phone's text is turned up, so a word never breaks in the middle.
+            modifier = Modifier.padding(top = 4.dp).widthIn(max = 64.dp * androidx.compose.ui.platform.LocalDensity.current.fontScale.coerceAtLeast(1f)),
         )
     }
 }
@@ -708,4 +709,17 @@ internal fun PanelRow(@DrawableRes icon: Int, title: String, subtitle: String, f
 @Composable
 internal fun CloseGlyph(color: Color = MaterialTheme.colorScheme.onSurfaceVariant, label: String = "Close") {
     Icon(painterResource(R.drawable.ic_close), contentDescription = label, tint = color, modifier = Modifier.size(18.dp))
+}
+
+/**
+ * Tiles side by side, or, when the phone's text is turned up so far that a short word would break across lines,
+ * full-width rows one under another.
+ */
+@Composable
+internal fun TileRow(vararg tiles: Tile) {
+    if (androidx.compose.ui.platform.LocalDensity.current.fontScale >= 1.3f) {
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { tiles.forEach { TileCard(it, Modifier.fillMaxWidth(), wide = true) } }
+    } else {
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { tiles.forEach { TileCard(it, Modifier.weight(1f)) } }
+    }
 }

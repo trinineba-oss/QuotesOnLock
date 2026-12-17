@@ -294,13 +294,15 @@ fun BreatheScreen(repo: QuoteRepository, onBack: () -> Unit) {
             )
         }
         item {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            // The minutes and the vibrate switch share a line, and the switch moves under them at large text sizes.
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.Center) {
                 listOf(1, 3, 5).forEach { m ->
                     FilterChip(selected = m == minutes, onClick = { if (!running) minutes = m }, label = { Text("$m min") })
                 }
-                Spacer(Modifier.weight(1f))
-                Text("Vibrate", style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(end = 6.dp))
-                Switch(checked = vibrate, onCheckedChange = { vibrate = it })
+                Row(Modifier.weight(1f), horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically) {
+                    Text("Vibrate", style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(end = 6.dp))
+                    Switch(checked = vibrate, onCheckedChange = { vibrate = it })
+                }
             }
         }
         item {
