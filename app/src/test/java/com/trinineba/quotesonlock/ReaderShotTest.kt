@@ -25,7 +25,7 @@ class ReaderShotTest {
         val context = ApplicationProvider.getApplicationContext<android.content.Context>()
         androidx.work.WorkManager.initialize(context, androidx.work.Configuration.Builder().setExecutor(java.util.concurrent.Executors.newSingleThreadExecutor()).build())
         val prefs = QuotePrefs(context)
-        prefs.welcomeDone = true
+        prefs.welcomeDone = System.getenv("READER_WELCOME") == null
         prefs.theme = AppTheme.P_TETONS
         prefs.animateBackground = false
         prefs.homeHintSince = System.currentTimeMillis()

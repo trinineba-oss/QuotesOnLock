@@ -27,19 +27,25 @@ class AppModeTest {
         assertEquals(listOf("Today", "Discover", "Haven", "Settings"), AppMode.addedByEverything.map { it.first })
     }
 
-    @Test fun simplePagesKeepAWayToEverything() {
-        // Each simple page reaches its full form, and the full Settings offers the switch back.
-        listOf("discoverMore = true", "solaceMore = true", "settingsMore = true", "item(key = \"s-mode\") { ModeSwitch() }", "item(key = \"ss-mode\") { ModeSwitch() }")
-            .forEach { assertTrue(it, main.contains(it)) }
-        // Every way out of the welcome applies the choice.
-        assertEquals(2, Regex("setSimple\\(welcomeSimple\\)").findAll(main).count())
-        // Safety stays in sight in Simple: the too-much button and a person to talk to.
-        val simpleSolace = main.substringAfter("fun LazyListScope.simpleToolboxPage()").substringBefore("fun LazyListScope.toolboxPage()")
-        assertTrue(simpleSolace.contains("tool = \"sos\""))
-        assertTrue(simpleSolace.contains("TalkCard()"))
-        // The too-much card is the big one in both modes, and sleep has one way in.
-        assertTrue(simpleSolace.contains("SosButton"))
-        assertTrue(simpleSolace.contains("tool = \"sleephub\""))
+    @Test fun simpleModeHasRetiredAndNothingIsLost() {
+        // Everyone gets the one app; anyone who had Simple on lands in it.
+        assertTrue(main.contains("var simple by remember { AppMode.set(prefs, false); mutableStateOf(false) }"))
+        val settings = main.substringAfter("fun LazyListScope.settingsPage()").substringBefore("fun LazyListScope.quotesPage()")
+        assertFalse(settings.contains("ModeSwitch"))
+        // Help stays in sight on Haven, above everything folded away.
+        val haven = main.substringAfter("fun LazyListScope.havenPage()").substringBefore("fun LazyListScope.aboutPage()")
+        assertTrue(haven.contains("NeedHelpCard { tool = \"sos\" }"))
+        assertTrue(haven.indexOf("NeedHelpCard") < haven.indexOf("if (solaceMore)"))
+        // Both ways out of the welcome go through begin(), which applies both choices.
+        assertEquals(2, Regex("begin \\{").findAll(main).count())
+        assertTrue(main.contains("prefs.intervalMinutes = welcomeOften"))
+    }
+
+    @Test fun setupOffersAFewPicturesForEachMoodAndThreePaces() {
+        Setup.moods.forEach { (mood, picks) -> assertTrue(mood, picks.size in 2..3) }
+        assertEquals(listOf(1440L, 360L, 60L), Setup.often.map { it.first })
+        assertEquals("once a day", Setup.oftenWords(1440))
+        assertEquals("every 6 hours", Setup.oftenWords(360))
     }
 
     @Test fun pauseOnlyWhereThereIsSomethingToPause() {

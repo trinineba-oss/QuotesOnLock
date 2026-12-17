@@ -578,14 +578,15 @@ private fun QuotesScreen(
     var welcome by rememberSaveable { mutableStateOf(!prefs.welcomeDone) }
     // The end of setup: the chosen look with the first quote on it, and one warm line (the peak-end rule).
     var finale by rememberSaveable { mutableStateOf(false) }
-    // Simple or Everything: how much each page shows. Settled once, before the welcome (see AppMode).
-    var simple by remember { AppMode.settle(prefs); mutableStateOf(AppMode.simple(prefs)) }
+    // Simple mode has retired: the reshaped app is one calm app for everyone. Anyone who had Simple on lands here.
+    var simple by remember { AppMode.set(prefs, false); mutableStateOf(false) }
     // In Simple, "More" on a page shows that page in full until you leave it.
     var discoverMore by rememberSaveable { mutableStateOf(false) }
     var solaceMore by rememberSaveable { mutableStateOf(false) }
     var settingsMore by rememberSaveable { mutableStateOf(false) }
     var askEverything by remember { mutableStateOf(false) }
-    var welcomeSimple by rememberSaveable { mutableStateOf(true) }
+    var welcomeMood by rememberSaveable { mutableStateOf(Setup.moods.first().first) }
+    var welcomeOften by rememberSaveable { mutableStateOf(Setup.often.first().first) }
     fun setSimple(on: Boolean) {
         AppMode.set(prefs, on); simple = on
         discoverMore = false; solaceMore = false; settingsMore = false
@@ -942,13 +943,13 @@ private fun QuotesScreen(
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 item(key = "w-title") {
-                    Text("Welcome to Quotes on Lock", style = MaterialTheme.typography.headlineMedium, modifier = Modifier.padding(top = 8.dp))
+                    Text("Welcome", fontFamily = BookSerif, fontSize = 34.sp, modifier = Modifier.padding(top = 24.dp))
                 }
                 // The closed test: a thank-you to the first people trying the app, and a way to say what they think.
                 if (BuildConfig.TESTING) item(key = "w-thanks") {
                     SoftCard(Modifier.fillMaxWidth()) {
                         Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Text("THANK YOU FOR TESTING", style = MaterialTheme.typography.labelSmall, letterSpacing = 1.4.sp, color = MaterialTheme.colorScheme.primary)
+                            Text("Thank you for testing", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
                             Text("You're one of the very first", fontFamily = BookSerif, fontSize = 22.sp)
                             Text(
                                 "Thank you for giving Quotes on Lock your time before anyone else. Explore as you like, keep it for " +
@@ -960,111 +961,82 @@ private fun QuotesScreen(
                         }
                     }
                 }
-                item(key = "w-quote") {
-                    SoftCard(Modifier.fillMaxWidth()) {
-                        Column(Modifier.padding(18.dp)) {
-                            Text("“Life is indeed a strange gift, and its privileges are most mysterious.”", fontFamily = fontFamilyOf(quoteFont), fontSize = (quoteSize.sizeSp + 1).sp)
-                            Text(
-                                "— William Hazlitt",
-                                fontFamily = fontFamilyOf(quoteFont),
-                                fontSize = (quoteSize.sizeSp * 0.85f).sp,
-                                color = MaterialTheme.colorScheme.primary,
-                                modifier = Modifier.padding(top = 8.dp),
-                            )
-                        }
-                    }
-                }
-                item(key = "w-lock") {
-                    WelcomeStep(R.drawable.ic_lock, "Quotes on your lock screen", "A quiet card that changes on your schedule. Android needs your permission to show it.") {
-                        if (enabled) {
-                            Text("✓ Showing on your lock screen", style = MaterialTheme.typography.bodyMedium, color = Color(0xFF7FD69B))
-                        } else {
-                            OutlinedButton(onClick = { onToggle(true) }) { Text("Allow") }
-                        }
-                    }
-                }
-                item(key = "w-who") {
-                    val quoteCount = remember { repo.bundled().size }
-                    val modernOn = Category.MODERN.all { it in categories }
-                    WelcomeStep(
-                        R.drawable.ic_format_quote,
-                        "Choose who you read",
-                        "%,d quotes from writers, poets, thinkers and scriptures. Turn any of them on or off later in Quotes & authors.".format(quoteCount),
-                    ) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Column(Modifier.weight(1f)) {
-                                Text("Modern authors", style = MaterialTheme.typography.bodyMedium)
-                                Text("Short excerpts from writers still in copyright", style = MaterialTheme.typography.bodySmall)
-                            }
-                            Switch(checked = modernOn, onCheckedChange = { setCategories(Category.MODERN, it) })
-                        }
-                    }
+                item(key = "w-intro") {
+                    Text(
+                        "A quote on your lock screen, and as many as you like in the app. Two choices and you're in.",
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                 }
                 item(key = "w-look") {
-                    // Three looks, so the first choice is easy (Hick's law); the rest wait in Appearance.
-                    val picks = remember { listOf(AppTheme.INK_WASH, AppTheme.BOOKSHOP, AppTheme.EVEY) }
-                    WelcomeStep(R.drawable.ic_palette, "Pick a look to start", "Three to begin with, for the app, the lock-screen card and the widgets.") {
-                        picks.chunked(3).forEach { row ->
-                            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                row.forEach { option ->
-                                    Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-                                        LockThemeTile(option, selected = theme == option, modifier = Modifier.fillMaxWidth()) {
-                                            prefs.theme = option
-                                            onTheme(option)
-                                            refreshNotification()
-                                        }
-                                        Text(
-                                            option.label, style = MaterialTheme.typography.labelSmall, maxLines = 2, minLines = 2,
-                                            textAlign = androidx.compose.ui.text.style.TextAlign.Center, lineHeight = 13.sp,
-                                            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
-                                            color = if (theme == option) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-                                            modifier = Modifier.padding(top = 3.dp),
-                                        )
-                                    }
-                                }
-                                repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
+                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Text("A picture to read in", fontFamily = BookSerif, fontSize = 22.sp, modifier = Modifier.padding(top = 8.dp))
+                        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Setup.moods.forEach { (mood, _) ->
+                                FilterChip(selected = welcomeMood == mood, onClick = { welcomeMood = mood }, label = { Text(mood) })
                             }
                         }
-                        Text("There are %d when you want more, in Appearance.".format(AppTheme.entries.size), style = MaterialTheme.typography.bodySmall)
+                        val picks = Setup.moods.first { it.first == welcomeMood }.second
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            picks.forEach { option ->
+                                Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+                                    LockThemeTile(option, selected = theme == option, modifier = Modifier.fillMaxWidth()) {
+                                        prefs.theme = option
+                                        onTheme(option)
+                                        refreshNotification()
+                                    }
+                                    Text(
+                                        option.label, style = MaterialTheme.typography.labelSmall, maxLines = 2, minLines = 2,
+                                        textAlign = androidx.compose.ui.text.style.TextAlign.Center, lineHeight = 13.sp,
+                                        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                                        color = if (theme == option) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                                        modifier = Modifier.padding(top = 3.dp),
+                                    )
+                                }
+                            }
+                            repeat(3 - picks.size) { Spacer(Modifier.weight(1f)) }
+                        }
+                        Text("All %d are in Settings, under Picture.".format(AppTheme.entries.size), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
-                // The GitHub note about "Install unknown apps" now waits for the first update, in About.
-                item(key = "w-mode") {
-                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Text("How would you like it?", fontFamily = BookSerif, fontSize = 22.sp, modifier = Modifier.padding(top = 6.dp))
-                        Text("You can change this any time in Settings.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        ModeChoice(
-                            "Keep it simple", "A quote on your lock screen, a few to save, and a calm corner for hard moments.",
-                            selected = welcomeSimple,
-                        ) { welcomeSimple = true }
-                        ModeChoice(
-                            "Show me everything", "The whole library, essays, learning, rituals, the sound mixer and every setting.",
-                            selected = !welcomeSimple,
-                        ) { welcomeSimple = false }
+                item(key = "w-often") {
+                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text("A new quote on your lock screen", fontFamily = BookSerif, fontSize = 22.sp, modifier = Modifier.padding(top = 12.dp))
+                        Setup.often.forEach { (minutes, words) ->
+                            Row(
+                                Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp))
+                                    .selectable(selected = welcomeOften == minutes, role = androidx.compose.ui.semantics.Role.RadioButton) { welcomeOften = minutes }
+                                    .padding(vertical = 8.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                androidx.compose.material3.RadioButton(selected = welcomeOften == minutes, onClick = null)
+                                Column(Modifier.padding(start = 12.dp)) {
+                                    Text(words.first)
+                                    Text(words.second, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                }
+                            }
+                        }
+                        Text(
+                            if (enabled) "Showing on your lock screen." else "Android will ask to let the app show it. You can turn it off any time in Settings.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
                     }
                 }
                 item(key = "w-start") {
-                    Button(
-                        onClick = {
-                            setSimple(welcomeSimple)
-                            prefs.welcomeDone = true
-                            welcome = false
-                            if (current == null) nextQuote()
-                            page = Page.HOME
-                            finale = true
-                        },
-                        modifier = Modifier.fillMaxWidth().height(52.dp),
-                    ) { Text("Start reading") }
-                    TextButton(
-                        onClick = {
-                            setSimple(welcomeSimple)
-                            prefs.welcomeDone = true
-                            welcome = false
-                            if (current == null) nextQuote()
-                            tool = "help:around"
-                        },
-                        modifier = Modifier.fillMaxWidth(),
-                    ) { Text("Show me around first") }
+                    fun begin(then: () -> Unit) {
+                        interval = welcomeOften
+                        prefs.intervalMinutes = welcomeOften
+                        if (!enabled) onToggle(true) else QuoteScheduler.schedule(context, welcomeOften)
+                        prefs.welcomeDone = true
+                        welcome = false
+                        if (current == null) nextQuote()
+                        then()
+                    }
+                    Column(Modifier.padding(top = 12.dp)) {
+                        Button(onClick = { begin { page = Page.HOME; finale = true } }, modifier = Modifier.fillMaxWidth().height(52.dp)) { Text("Begin") }
+                        TextButton(onClick = { begin { tool = "help:around" } }, modifier = Modifier.fillMaxWidth()) { Text("Show me around first") }
+                    }
                 }
             }
         }
@@ -1527,49 +1499,23 @@ private fun QuotesScreen(
     @OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
     fun LazyListScope.tabHeader(title: String) {
         item(key = "tab-header-$title") {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(title, style = MaterialTheme.typography.headlineMedium, modifier = Modifier.weight(1f))
-                // Search everything, from any tab. Discover has its own search bar, so not twice there.
-                if (page != Page.DISCOVER) Box(
-                    modifier = Modifier
-                        .size(44.dp)
-                        .clip(CircleShape)
-                        .background(MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.7f))
-                        .combinedClickable(
-                            onClickLabel = "Search everything",
-                            onLongClick = { android.widget.Toast.makeText(context, "Search everything", android.widget.Toast.LENGTH_SHORT).show() },
-                        ) { browse = listOf("find") },
-                    contentAlignment = Alignment.Center,
-                ) { Icon(painterResource(R.drawable.ic_search), contentDescription = "Search", tint = MaterialTheme.colorScheme.primary) }
-                if (page != Page.DISCOVER) Spacer(Modifier.width(8.dp))
-                // Appearance, one tap away (Everything mode; Simple keeps it in Settings → Picture).
-                // On Solace it chooses Solace's own scene. A long press says what it does.
-                val solace = page == Page.TOOLBOX
-                if (!simple) Box(
-                    modifier = Modifier
-                        .size(44.dp)
-                        .clip(CircleShape)
-                        .background(MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.7f))
-                        .combinedClickable(
-                            onClickLabel = if (solace) "Haven's scene" else "Appearance",
-                            onLongClick = { android.widget.Toast.makeText(context, if (solace) "Change Haven's scene" else "Change the look", android.widget.Toast.LENGTH_SHORT).show() },
-                        ) {
-                            if (solace) solaceScene = true else { lastTab = page; appearanceFromTab = true; page = Page.THEMES }
-                        },
-                    contentAlignment = Alignment.Center,
-                ) { Icon(painterResource(R.drawable.ic_palette), contentDescription = if (solace) "Haven's scene" else "Appearance", tint = MaterialTheme.colorScheme.primary) }
-                if (!simple) Spacer(Modifier.width(8.dp))
+            // Quiet line buttons: search (Library has its own bar), Haven's scene on Haven, and Settings.
+            @Composable
+            fun HeaderButton(icon: Int, label: String, onClick: () -> Unit) {
                 Box(
-                    modifier = Modifier
-                        .size(44.dp)
-                        .clip(CircleShape)
-                        .background(MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.7f))
-                        .combinedClickable(
-                            onClickLabel = "Settings",
-                            onLongClick = { android.widget.Toast.makeText(context, "Settings", android.widget.Toast.LENGTH_SHORT).show() },
-                        ) { lastTab = page; appearanceFromTab = false; page = Page.SETTINGS },
+                    Modifier.size(44.dp).clip(CircleShape).combinedClickable(
+                        onClickLabel = label,
+                        onLongClick = { android.widget.Toast.makeText(context, label, android.widget.Toast.LENGTH_SHORT).show() },
+                        onClick = onClick,
+                    ),
                     contentAlignment = Alignment.Center,
-                ) { Icon(painterResource(R.drawable.ic_settings), contentDescription = "Settings", tint = MaterialTheme.colorScheme.primary) }
+                ) { Icon(painterResource(icon), contentDescription = label, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(22.dp)) }
+            }
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(title, fontFamily = BookSerif, fontSize = 32.sp, modifier = Modifier.weight(1f))
+                if (page != Page.DISCOVER) HeaderButton(R.drawable.ic_search, "Search everything") { browse = listOf("find") }
+                if (page == Page.TOOLBOX) HeaderButton(R.drawable.ic_palette, "Haven's scene") { solaceScene = true }
+                HeaderButton(R.drawable.ic_settings, "Settings") { lastTab = page; appearanceFromTab = false; page = Page.SETTINGS }
             }
         }
     }
@@ -2590,47 +2536,49 @@ private fun QuotesScreen(
     }
 
     fun LazyListScope.settingsPage() {
-        if (simple && !settingsMore) return simpleSettingsPage()
+        // The lock screen first, with its switch and pause, as it's what the app is for.
         item(key = "s-lock") {
             SoftCard(Modifier.fillMaxWidth(), onClick = { page = Page.SCHEDULE }) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(painterResource(R.drawable.ic_lock), contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(26.dp))
+                        Icon(painterResource(R.drawable.ic_lock), contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(20.dp))
                         Column(Modifier.weight(1f).padding(start = 14.dp)) {
-                            Text("Lock screen & daily quote", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                            Text("Lock screen", style = MaterialTheme.typography.bodyLarge)
                             Text(
-                                (if (enabled) "On · every " + (INTERVALS.firstOrNull { it.first == interval }?.second?.lowercase() ?: "$interval min") else "Off") + " · today's quote, schedule",
+                                if (enabled) "A new quote " + Setup.oftenWords(interval) + " · schedule, today's quote" else "Off",
                                 style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }
                         Switch(checked = enabled, onCheckedChange = { onToggle(it) })
                     }
-                    // Pause only makes sense once there's something running to pause.
                     val pausedUntil by Pause.until.collectAsState()
                     if (enabled || pausedUntil != 0L) PauseLine()
                 }
             }
         }
-        item(key = "s-quotes") {
+        item(key = "s-groups") {
+            fun appearance(tab: Int) { prefs.raw.edit().putInt("ap_tab", tab).apply(); appearanceFromTab = false; page = Page.THEMES }
             val typeCount = Category.entries.count { it != Category.CUSTOM && countOf(it) > 0 }
             val onCount = Category.entries.count { it in categories && countOf(it) > 0 }
-            ToolRow(R.drawable.ic_format_quote, "Quotes & authors", (if (onCount == typeCount) "Every kind of quote on" else "$onCount of $typeCount kinds of quote on") +
-                (if (Category.MODERN.all { it in categories }) " · modern authors too" else " · modern authors off") + " · ideas and myths mixed in") { page = Page.QUOTES }
+            RowPanel {
+                PanelRow(R.drawable.ic_palette, "Picture", theme.label + " · what sits behind quotes, wallpaper, widgets", first = true) { appearance(0) }
+                PanelRow(R.drawable.ic_format_quote, "Reading", (if (onCount == typeCount) "Every kind of quote" else "$onCount of $typeCount kinds of quote") + " · authors, ideas and myths") { page = Page.QUOTES }
+                PanelRow(R.drawable.ic_edit, "Text and card", quoteFont.label + " · size, colour, how the card looks") { appearance(1) }
+                PanelRow(R.drawable.ic_volume_up, "Sounds and voice", "How the reading voice sounds") { appearance(3) }
+                PanelRow(R.drawable.ic_favorite_border, "Your data", "Back up and restore what you've saved and written") { page = Page.ABOUT }
+            }
         }
-        item(key = "s-look") {
-            ToolRow(R.drawable.ic_palette, "Appearance & reading voice", theme.label + " · " + quoteFont.label + " · wallpaper, widgets, how the reading voice sounds") { page = Page.THEMES }
+        item(key = "s-help") {
+            RowPanel {
+                PanelRow(R.drawable.ic_help, "Help", "Search help, common questions, the lock screen step by step", first = true) { tool = "help" }
+                PanelRow(
+                    R.drawable.ic_info,
+                    "About",
+                    latest?.takeIf { it.build > currentBuild }?.let { "Update available: build ${it.build}" } ?: "Sources, updates, feedback",
+                ) { page = Page.ABOUT }
+            }
         }
-        item(key = "s-guide") {
-            ToolRow(R.drawable.ic_help, "Help", "Search help, common questions, the lock screen step by step") { tool = "help" }
-        }
-        item(key = "s-about") {
-            ToolRow(
-                R.drawable.ic_info,
-                Page.ABOUT.title,
-                latest?.takeIf { it.build > currentBuild }?.let { "Update available: build ${it.build}" } ?: "Sources, backup and restore, feedback",
-            ) { page = Page.ABOUT }
-        }
-        item(key = "s-mode") { ModeSwitch() }
     }
 
     fun LazyListScope.quotesPage() {
@@ -2813,6 +2761,7 @@ private fun QuotesScreen(
 
     // Appearance: which tab is open and whether the pinned preview shows (both remembered).
     var apTab by remember { mutableIntStateOf(prefs.raw.getInt("ap_tab", 0).coerceIn(0, 3)) }
+    LaunchedEffect(page) { if (page == Page.THEMES) apTab = prefs.raw.getInt("ap_tab", apTab).coerceIn(0, 3) }
     var apPreview by remember { mutableStateOf(prefs.raw.getBoolean("ap_preview", true)) }
 
     /** The pinned preview: the theme's picture with the card and quote as they'll look; the lock screen on that tab. */
