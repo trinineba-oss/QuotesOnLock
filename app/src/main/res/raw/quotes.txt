@@ -14727,8 +14727,20 @@ psalms|And the earth was without form, and void; and darkness was upon the face 
 ecclesiastes|Naked came I out of my mother’s womb, and naked shall I return thither: the LORD gave, and the LORD hath taken away; blessed be the name of the LORD.|Book of Job|death,sacred
 ecclesiastes|Man that is born of a woman is of few days and full of trouble. He cometh forth like a flower, and is cut down: he fleeth also as a shadow, and continueth not.|Book of Job|death,time
 ecclesiastes|I returned, and saw under the sun, that the race is not to the swift, nor the battle to the strong, neither yet bread to the wise, nor yet riches to men of understanding, nor yet favour to men of skill; but time and chance happeneth to them all.|Ecclesiastes|wisdom,time
+ecclesiastes|And if one prevail against him, two shall withstand him; and a threefold cord is not quickly broken.|Ecclesiastes|friendship,love
 psalms|O death, where is thy sting? O grave, where is thy victory?|1 Corinthians|death,hope
 psalms|I have fought a good fight, I have finished my course, I have kept the faith|2 Timothy|courage,journey
+psalms|My son, hear the instruction of thy father, and forsake not the law of thy mother.|Proverbs|wisdom
+psalms|Children’s children are the crown of old men; and the glory of children are their fathers.|Proverbs|love
+psalms|Train up a child in the way he should go: and when he is old, he will not depart from it.|Proverbs|youth
+psalms|The just man walketh in his integrity: his children are blessed after him.|Proverbs|
+psalms|This is the day which the LORD hath made; we will rejoice and be glad in it.|Psalms|joy,sacred
+psalms|Lo, children are an heritage of the LORD: and the fruit of the womb is his reward.|Psalms|sacred
+psalms|Remember ye not the former things, neither consider the things of old. Behold, I will do a new thing; now it shall spring forth; shall ye not know it?|Isaiah|hope,time
+psalms|The LORD watch between me and thee, when we are absent one from another.|Genesis|friendship,love
+psalms|She openeth her mouth with wisdom; and in her tongue is the law of kindness.|Proverbs|wisdom
+psalms|Her children arise up, and call her blessed; her husband also, and he praiseth her. Many daughters have done virtuously, but thou excellest them all.|Proverbs|love
+psalms|As one whom his mother comforteth, so will I comfort you.|Isaiah|love,hope
 hopkins|Elected Silence, sing to me\nAnd beat upon my whorled ear,\nPipe me to pastures still and be\nThe music that I care to hear.\nShape nothing, lips; be lovely-dumb:\nIt is the shut, the curfew sent\nFrom there where all surrenders come\nWhich only makes you eloquent.|Gerard Manley Hopkins, The Habit of Perfection|sacred,solitude
 hopkins|This seeing the sick endears them to us, us too it endears.\nMy tongue had taught thee comfort, touch had quenched thy tears,\nThy tears that touched my heart, child, Felix, poor Felix Randal;|Gerard Manley Hopkins, Felix Randal|love,death
 warpoets|Above all, this book is not concerned with Poetry.\nThe subject of it is War, and the pity of War.\nThe Poetry is in the pity.|Wilfred Owen, Preface to Poems|death,art,suffering
