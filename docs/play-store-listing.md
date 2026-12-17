@@ -10,7 +10,7 @@ Quotes on Lock
 
 A quiet line on your lock screen each day, with living paintings and calm tools.
 
-## Full description (4,000 characters at most; this is 3560)
+## Full description (4,000 characters at most; this is 3690)
 
 Quotes on Lock puts a beautiful line on your lock screen every day, and gives you a quiet place to go when the day is loud.
 
@@ -21,7 +21,7 @@ A NEW LINE, WHEREVER YOU LOOK
 • A daily quote and an optional morning affirmation
 • Home-screen widgets, large and small
 • A live wallpaper with the day's quote on your painting of choice
-• Swipe through quotes, save the ones that stay with you, and make collections of your own
+• In the app, swipe up for the next quote for as long as you like, save the ones that stay with you, and make collections of your own
 
 THEMES THAT MOVE
 76 themes to set the mood. Van Gogh's Starry Night gently swirling. Northern lights rippling across the sky. A jellyfish drifting through the deep. Rain on the window. Living paintings where wind runs through a lavender field, snow falls under the moon and a candle flickers on the table. Or keep it still, with nine oil-painted landscapes. Themes can follow the time of day, from dawn to starry night.
@@ -49,8 +49,8 @@ Haven is not a medical service or an emergency service. It is a companion, not a
 SMART SEARCH
 Search the way you think: "something for when I can't sleep", "letting go", "courage". Search understands word forms, forgives typos and finds lines close in meaning.
 
-SIMPLE, OR EVERYTHING
-Start simple: each page shows the essentials, and everything else is one tap away. Switch to Everything whenever you like. Help is built in and searchable, and can show you what else the app can do.
+QUIET BY DESIGN
+Three places, and nothing shouting: Today to read, Library to explore and keep what you love, Haven for harder days. Quotes sit on a softened picture, or on a plain page if you prefer. Tap any quote for one page with its context, its author and more like it. Help is built in and searchable.
 
 MADE TO BE YOURS
 • Choose the font, size, colour and how the card looks
@@ -71,4 +71,4 @@ Take a breath. Find a line. Carry it with you.
 | `feature_graphic_1024x500.png` | Feature graphic | 1024 × 500, no transparency |
 | `screenshot_1.png` … `screenshot_8.png` | Phone screenshots, in this order | 1080 × 1920 (9:16) |
 
-Screenshot captions: 1 A quiet line on your lock screen · 2 Van Gogh's sky, gently swirling · 3 Discover: essays, courses and curiosity trails · 4 Haven: a gentle place for harder days · 5 20 guided sessions: calm, sleep and hard moments, read aloud · 6 Tales from around the world, in their country's colours · 7 Search the way you think, typos and all · 8 76 themes: paintings, living scenes and fonts to make it yours. Rendered from the app on 12 December 2026. The phone screens are rendered from the app itself; no quotes from authors still in copyright appear in them.
+Screenshot captions: 1 A quiet line on your lock screen · 2 Van Gogh's sky, gently swirling · 3 Library: essays, courses and curiosity trails · 4 Haven: a gentle place for harder days · 5 20 guided sessions: calm, sleep and hard moments, read aloud · 6 Tales from around the world, in their country's colours · 7 Search the way you think, typos and all · 8 76 themes: paintings, living scenes and fonts to make it yours. Rendered from the app on 12 December 2026. The phone screens are rendered from the app itself; no quotes from authors still in copyright appear in them.

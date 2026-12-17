@@ -126,6 +126,21 @@ Each section shows only when it has something, as the tabs do now.
 - **Cleanup:** the pages the reshape replaced (the old Today stack, Discover, Yours, the Simple pages and the mode
   switch) leave the code.
 
+**Where stage 6 stands:**
+
+- Done:
+  - cleanup;
+  - the crash check (runs with every build);
+  - help rewritten for Today, Library and Haven;
+  - sentence-case labels everywhere, emoji removed, a line close icon with a spoken name;
+  - large text: rendered at 2× and fixed where words broke (Haven tiles, quote page actions, Breathe);
+  - older and low-memory phones start with a still picture;
+  - What's new notes and the Play description.
+- Still to do:
+  - new Play screenshots (the current ones show the old screens);
+  - a real older phone;
+  - colour gradients (none found in the chrome; the picture wash is a single-colour shade).
+
 ## Added after stage 5
 
 In order of importance; the first three come before Play.

@@ -2,17 +2,23 @@
 
 Paste into Play Console › the release › Release notes (500 characters at most per language).
 
-## This update (since build 360)
+## This update (the new shape)
 
 <en-US>
-• Haven (once Solace): 20 guided sessions read aloud, new sounds and a Sleep page
-• Simple or Everything: start with the essentials, switch any time
-• Help you can search, and "What else can it do?"
-• Carry on where you left off, and new things to try each day
-• New reading: essays, short courses, curiosity trails, dialogues, 40 myths and folktales, 90 great ideas
-• Read aloud: choose the voice, its pace and warmth, and listen to essays
-• Today's quote on your home-screen wallpaper
+• A calmer look: quotes sit on a quiet, softened picture, or a plain page if you prefer
+• Today is an endless reader: swipe up for the next quote, as many as you like
+• Tap a quote for one page with its context, its author and more like it
+• Three places: Today, Library (search, your saved lines and notes, everything to read) and Haven
+• A shorter setup: pick a picture and how often, and you're in
+• Easier with large text, and lighter on older phones
 </en-US>
+
+For the in-app card (`WhatsNew.Notes`), once CI gives the release its build number:
+
+- "A calmer Quotes on Lock"
+- "Swipe up on Today for the next quote, for as long as you like."
+- "Saved lines and notes now live in Library."
+- help: `around`
 
 ## In the app
 
