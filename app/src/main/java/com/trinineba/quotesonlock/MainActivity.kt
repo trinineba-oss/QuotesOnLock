@@ -2256,9 +2256,11 @@ private fun QuotesScreen(
                             },
                         )
                     }
-                    // What moving themes do in battery saver, and when the phone's animations are off.
+                    // What moving themes do in battery saver, when the phone's animations are off, and on an older phone.
                     val choiceVersion by Motion.choices.collectAsState()
-                    listOf(Motion.Hold.BATTERY_SAVER to "In battery saver", Motion.Hold.ANIMATIONS_OFF to "With animations off").forEach { (mode, label) ->
+                    val older = remember { Motion.olderPhone(context) }
+                    (listOf(Motion.Hold.BATTERY_SAVER to "In battery saver", Motion.Hold.ANIMATIONS_OFF to "With animations off") +
+                        (if (older) listOf(Motion.Hold.OLDER_PHONE to "On this phone") else emptyList())).forEach { (mode, label) ->
                         val current = remember(choiceVersion) { Motion.choice(context, mode) }
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(label, style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
