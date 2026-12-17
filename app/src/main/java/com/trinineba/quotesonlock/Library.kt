@@ -255,7 +255,7 @@ fun BookScreen(bookId: String, onBack: () -> Unit, onOpenEssay: (String) -> Unit
             item {
                 Column(
                     Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp))
-                        .background(androidx.compose.ui.graphics.Brush.linearGradient(listOf(Color(book.tint).copy(alpha = 0.35f), MaterialTheme.colorScheme.surfaceContainerHigh)))
+                        .background(MaterialTheme.colorScheme.surfaceContainerHigh).background(Color(book.tint).copy(alpha = 0.18f))
                         .border(1.dp, Color(book.tint).copy(alpha = 0.5f), RoundedCornerShape(16.dp))
                         .clickable(onClickLabel = "Read the guide") { guide = true }.padding(14.dp),
                 ) {

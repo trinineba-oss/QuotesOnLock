@@ -135,11 +135,11 @@ Each section shows only when it has something, as the tabs do now.
   - sentence-case labels everywhere, emoji removed, a line close icon with a spoken name;
   - large text: rendered at 2× and fixed where words broke (Haven tiles, quote page actions, Breathe);
   - older and low-memory phones start with a still picture;
-  - What's new notes and the Play description.
+  - What's new notes and the Play description;
+  - colour gradients on cards replaced with flat colours (dark scrims under text and the breathing glows stay).
 - Still to do:
   - new Play screenshots (the current ones show the old screens);
-  - a real older phone;
-  - colour gradients (none found in the chrome; the picture wash is a single-colour shade).
+  - a real older phone.
 
 ## Added after stage 5
 

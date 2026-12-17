@@ -128,7 +128,7 @@ object Unstuck {
 fun UnstuckCard(onClick: () -> Unit) {
     Column(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp))
-            .background(Brush.linearGradient(listOf(Color(0xFFB0703A), Color(0xFF7A3F5C))))
+            .background(Color(0xFF8C5A48))
             .clickable(onClickLabel = "Get unstuck", onClick = onClick).padding(horizontal = 16.dp, vertical = 14.dp),
     ) {
         Text("Stuck on something you're making? ›", color = Color.White, fontFamily = BookSerif, fontSize = 18.sp)
@@ -289,7 +289,7 @@ private fun LineCard(text: String, by: String) {
 private fun TryCard(text: String, why: String, onStart: (Int) -> Unit) {
     Column(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp))
-            .background(Brush.linearGradient(listOf(Color(0xFF2E4A3E), Color(0xFF24384A)))).padding(16.dp),
+            .background(Color(0xFF29413F)).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Text("Try this now", color = Color(0xFFBFE3CF), style = MaterialTheme.typography.labelMedium)

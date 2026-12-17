@@ -545,11 +545,8 @@ internal fun JourneyCard(title: String, subtitle: String, tint: Color, modifier:
     ) {
         Box(
             Modifier
-                .background(
-                    androidx.compose.ui.graphics.Brush.linearGradient(
-                        listOf(tint.copy(alpha = 0.55f), MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.85f)),
-                    ),
-                )
+                .background(MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.85f))
+                .background(tint.copy(alpha = 0.3f))
                 .heightIn(min = 76.dp)
                 .padding(16.dp),
         ) {

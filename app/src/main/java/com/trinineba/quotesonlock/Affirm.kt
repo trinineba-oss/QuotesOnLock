@@ -217,7 +217,7 @@ class AffirmWorker(context: Context, params: WorkerParameters) : Worker(context,
 fun AffirmCard(onClick: () -> Unit) {
     Column(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp))
-            .background(Brush.linearGradient(listOf(Color(0xFFC08A3A), Color(0xFF8A4A6A))))
+            .background(Color(0xFF8C5A48))
             .clickable(onClickLabel = "Open Words to stand on", onClick = onClick).padding(horizontal = 16.dp, vertical = 14.dp),
     ) {
         Text("Words to stand on ›", color = Color.White, fontFamily = BookSerif, fontSize = 18.sp)

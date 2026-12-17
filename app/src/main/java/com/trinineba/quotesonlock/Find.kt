@@ -749,7 +749,7 @@ private fun SomethingToRead(onBack: () -> Unit, onGo: (String) -> Unit, onOpenAu
 internal fun JourneyTile(title: String, subtitle: String, tint: Color, modifier: Modifier = Modifier, onClick: () -> Unit) {
     Column(
         modifier.height(84.dp).clip(RoundedCornerShape(16.dp))
-            .background(androidx.compose.ui.graphics.Brush.linearGradient(listOf(tint.copy(alpha = 0.55f), MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.85f))))
+            .background(MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.85f)).background(tint.copy(alpha = 0.3f))
             .clickable(onClickLabel = "Open $title", onClick = onClick).padding(horizontal = 12.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
@@ -763,7 +763,7 @@ internal fun JourneyTile(title: String, subtitle: String, tint: Color, modifier:
 internal fun StartHereCard(onClick: () -> Unit) {
     Column(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp))
-            .background(androidx.compose.ui.graphics.Brush.linearGradient(listOf(Gold.copy(alpha = 0.22f), Color(0xFF2B4C8C).copy(alpha = 0.5f))))
+            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
             .border(1.dp, Gold.copy(alpha = 0.4f), RoundedCornerShape(18.dp))
             .clickable(onClickLabel = "Start here", onClick = onClick).padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(3.dp),

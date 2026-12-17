@@ -85,7 +85,7 @@ fun TodayTipCard(prefs: QuotePrefs, onOpenGuide: () -> Unit) {
     val shape = RoundedCornerShape(16.dp)
     Column(
         Modifier.fillMaxWidth().clip(shape)
-            .background(Brush.linearGradient(listOf(GuideGold.copy(alpha = 0.22f), Color(0xFF2B4C8C).copy(alpha = 0.55f))))
+            .background(Color(0xFF1F2A44).copy(alpha = 0.92f))
             .border(1.dp, GuideGold.copy(alpha = 0.45f), shape)
             .padding(start = 14.dp, top = 10.dp, bottom = 6.dp, end = 4.dp),
     ) {

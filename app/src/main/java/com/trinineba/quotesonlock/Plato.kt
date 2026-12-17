@@ -191,7 +191,7 @@ fun PlatoScreen(onBack: () -> Unit, onOpenAuthor: (String) -> Unit, start: Strin
                     val accent = PAccent
                     Column(
                         Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp))
-                            .background(androidx.compose.ui.graphics.Brush.linearGradient(listOf(accent.copy(alpha = 0.22f), MaterialTheme.colorScheme.surfaceContainerHigh)))
+                            .background(MaterialTheme.colorScheme.surfaceContainerHigh).background(accent.copy(alpha = 0.12f))
                             .border(1.dp, accent.copy(alpha = 0.4f), RoundedCornerShape(16.dp))
                             .clickable(onClickLabel = "Read the introduction to ${d.title}") { reading = d.title }.padding(14.dp),
                         verticalArrangement = Arrangement.spacedBy(3.dp),
