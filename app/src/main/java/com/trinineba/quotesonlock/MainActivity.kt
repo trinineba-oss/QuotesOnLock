@@ -548,6 +548,7 @@ private fun QuotesScreen(
     }
     LaunchedEffect(toolRequest) {
         val (name, _) = toolRequest ?: return@LaunchedEffect
+        if (name.startsWith("route:")) return@LaunchedEffect // handled below, once routes are known
         quotePage = null
         browse = emptyList()
         if (name == "today") { tool = null; page = Page.HOME } else { page = Page.TOOLBOX; tool = name }
@@ -1097,6 +1098,12 @@ private fun QuotesScreen(
             "url" -> runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(FEEDBACK_URL))) }
             "help" -> tool = r
         }
+    }
+
+    // A shortcut may also ask for any place in the app by its route ("route:page:settings", "route:browse:essays").
+    LaunchedEffect(toolRequest) {
+        val name = toolRequest?.first ?: return@LaunchedEffect
+        if (name.startsWith("route:")) { quotePage = null; goRoute(name.removePrefix("route:")) }
     }
 
     // The toolbox's tools open full screen, over the page.
