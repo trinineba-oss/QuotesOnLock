@@ -49,8 +49,8 @@ class AppModeTest {
     }
 
     @Test fun pauseOnlyWhereThereIsSomethingToPause() {
-        // Pause lives inside the lock-screen card, shown while it's on (or already paused), never as its own row.
+        // Pause lives inside Settings' lock-screen card, shown while it's on (or already paused), never as its own row.
         assertTrue(!main.contains("PauseRow()"))
-        assertEquals(2, Regex("if \\(enabled \\|\\| pausedUntil != 0L\\) PauseLine\\(\\)").findAll(main).count())
+        assertEquals(1, Regex("if \\(enabled \\|\\| pausedUntil != 0L\\) PauseLine\\(\\)").findAll(main).count())
     }
 }
