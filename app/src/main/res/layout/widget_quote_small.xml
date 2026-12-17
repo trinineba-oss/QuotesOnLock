@@ -13,6 +13,14 @@
         android:importantForAccessibility="no"
         android:scaleType="centerCrop" />
 
+    <ImageView
+        android:id="@+id/widget_wash"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:src="@drawable/widget_wash"
+        android:scaleType="fitXY" />
+
     <LinearLayout
         android:id="@+id/widget_card"
         android:layout_width="match_parent"
@@ -31,7 +39,7 @@
             android:layout_height="wrap_content"
             android:ellipsize="end"
             android:fontFamily="serif"
-            android:textColor="#FFFFFFFF"
+            android:textColor="#FFECE7DF"
             android:text="“Life is indeed a strange gift, and its privileges are most mysterious.”"
             android:textSize="15sp" />
 
@@ -44,7 +52,7 @@
             android:fontFamily="serif"
             android:maxLines="1"
             android:text="— William Hazlitt"
-                android:textColor="#FFC8B8FF"
+                android:textColor="#FFD9BD86"
             android:textSize="11sp" />
     </LinearLayout>
 </FrameLayout>

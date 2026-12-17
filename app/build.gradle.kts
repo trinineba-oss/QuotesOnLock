@@ -109,6 +109,7 @@ android {
         if (System.getenv("READER_SHOT") == null) unitTests.all { it.exclude("**/ReaderShotTest*") }
         // The opt-in wake frames (WAKE_FRAMES=1) too: Robolectric fetches its runtime before the test can skip itself.
         if (System.getenv("WAKE_FRAMES") == null) unitTests.all { it.exclude("**/WakeFramesTest*") }
+        if (System.getenv("WIDGET_SHOT") == null) unitTests.all { it.exclude("**/WidgetShotTest*") }
     }
 }
 

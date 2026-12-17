@@ -99,7 +99,15 @@ object QuoteWidgets {
         ids.forEach { id -> manager.updateAppWidget(id, views(context, manager, id, prefs, repo, small)) }
     }
 
-    private fun views(
+    // The quiet room's colours (QuietRoom in Reader.kt), as Ints for RemoteViews.
+    private const val QUIET_INK = 0xFFECE7DF.toInt()
+    private const val QUIET_GOLD = 0xFFD9BD86.toInt()
+    private const val QUIET_ICON = 0xD1ECE7DF.toInt()
+    private const val QUIET_DEEP = 0xFF101318.toInt()
+    private const val QUIET_PAGE = 0xFF15171C.toInt()
+    private const val QUIET_SHADE = 0.32f
+
+    internal fun views(
         context: Context,
         manager: AppWidgetManager,
         id: Int,
@@ -113,25 +121,25 @@ object QuoteWidgets {
         val style = prefs.style
         val classic = theme.cardColor == null
 
-        // Picture and card. Classic has no picture: a plain dark card.
+        // The quiet room, as in the app: the picture under an even shade that deepens toward the words, cream text and
+        // a gold name. Classic has no picture: a plain dark page.
         val picture = widgetPicture(theme)
         if (picture != null) {
             views.setImageViewResource(R.id.widget_art, picture)
             views.setViewVisibility(R.id.widget_art, View.VISIBLE)
+            views.setViewVisibility(R.id.widget_wash, View.VISIBLE)
         } else {
             views.setViewVisibility(R.id.widget_art, View.GONE)
+            views.setViewVisibility(R.id.widget_wash, View.GONE)
         }
-        val cardBase = theme.cardColor ?: 0xFF1E1C26.toInt()
-        // The card is lighter than on the lock screen so the picture shows through, as in the app.
-        val opacity = if (classic) 0.92f else (prefs.cardOpacity * 0.75f).coerceIn(0f, 0.85f)
-        val tint = ((opacity * 255).toInt() shl 24) or (cardBase and 0x00FFFFFF)
+        val tint = if (classic) QUIET_PAGE else (((QUIET_SHADE * 255).toInt() shl 24) or (QUIET_DEEP and 0x00FFFFFF))
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             views.setColorStateList(R.id.widget_card, "setBackgroundTintList", ColorStateList.valueOf(tint))
         } else {
             views.setInt(R.id.widget_card, "setBackgroundColor", tint)
         }
-        val textColor = style.color ?: theme.notificationText ?: 0xFFFFFFFF.toInt()
-        val accent = style.color ?: theme.notificationAuthor ?: 0xFFC8B8FF.toInt()
+        val textColor = style.color ?: QUIET_INK
+        val accent = QUIET_GOLD
         views.setTextColor(R.id.widget_text, textColor)
         views.setTextColor(R.id.widget_author, accent)
 
@@ -165,9 +173,10 @@ object QuoteWidgets {
         if (!small) {
             val favorite = quote != null && repo.isFavorite(quote)
             views.setImageViewResource(R.id.widget_fav, if (favorite) R.drawable.ic_favorite else R.drawable.ic_favorite_border)
-            views.setInt(R.id.widget_fav, "setColorFilter", if (favorite) 0xFFE0566B.toInt() else accent)
-            views.setInt(R.id.widget_next, "setColorFilter", accent)
-            val buttonTint = ((0x26) shl 24) or (accent and 0x00FFFFFF)
+            // Plain icons, as on Today: no circles behind them.
+            views.setInt(R.id.widget_fav, "setColorFilter", if (favorite) 0xFFE0566B.toInt() else QUIET_ICON)
+            views.setInt(R.id.widget_next, "setColorFilter", QUIET_ICON)
+            val buttonTint = 0
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                 views.setColorStateList(R.id.widget_fav, "setBackgroundTintList", ColorStateList.valueOf(buttonTint))
                 views.setColorStateList(R.id.widget_next, "setBackgroundTintList", ColorStateList.valueOf(buttonTint))

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The quiet room's shade over a widget's picture: light at the top, deepest under the words. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <corners android:radius="22dp" />
+    <gradient
+        android:angle="270"
+        android:startColor="#00101318"
+        android:centerColor="#40101318"
+        android:endColor="#B3101318" />
+</shape>
