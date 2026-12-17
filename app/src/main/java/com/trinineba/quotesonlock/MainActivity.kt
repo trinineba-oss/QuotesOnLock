@@ -1500,6 +1500,7 @@ private fun QuotesScreen(
     }
 
     /** One quote on its own screen: the card in the calm part of the picture, and Save, Listen, Share and More at the side. */
+    @OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
     @Composable
     fun ReaderQuote(quote: Quote, initial: Boolean, barSpace: androidx.compose.ui.unit.Dp) {
         val family = fontFamilyOf(quoteFont)
@@ -1548,7 +1549,17 @@ private fun QuotesScreen(
                         fontSize = (quoteSize.sizeSp + lift).sp,
                         lineHeight = ((quoteSize.sizeSp + lift) * 1.32f).sp,
                         color = textColor,
-                        modifier = Modifier.opensQuote { if (reveal.running) reveal.skip() else quotePage = quote to null },
+                        // A tap opens the quote page; a long press keeps the quote and asks which collections it goes in.
+                        modifier = Modifier.combinedClickable(
+                            onClickLabel = "Open this quote",
+                            onLongClickLabel = "Save to a collection",
+                            onClick = { if (reveal.running) reveal.skip() else quotePage = quote to null },
+                            onLongClick = {
+                                railView.performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS)
+                                if (!saved) toggleFavorite(quote)
+                                listsFor = quote
+                            },
+                        ),
                     )
                     quote.byline?.let { author ->
                         val name = authorName(author)
@@ -1666,6 +1677,11 @@ private fun QuotesScreen(
         val pager = androidx.compose.foundation.pager.rememberPagerState(initialPage = first.second) { pages.size }
         val settledAt = remember { intArrayOf(first.second) }
         val view = androidx.compose.ui.platform.LocalView.current
+        // A first-time reader is shown, once, that there is always another quote below.
+        var hint by remember { mutableStateOf(prefs.raw.getInt("swipes", 0) == 0) }
+        // A gentle stopping point: after a long run of quotes in one sitting, one quiet card, then reading carries on.
+        var run by rememberSaveable { mutableIntStateOf(0) }
+        var pauseCard by remember { mutableStateOf(false) }
         // Reaching a quote: it becomes the current one (on the lock screen too), the picture wakes, and one more is
         // laid out ahead, so there is always another.
         LaunchedEffect(pager) {
@@ -1689,6 +1705,13 @@ private fun QuotesScreen(
                     view.performHapticFeedback(android.view.HapticFeedbackConstants.CLOCK_TICK)
                     if (enabled) QuoteNotifier.show(context, q)
                     prefs.raw.edit().putInt("swipes", prefs.raw.getInt("swipes", 0) + 1).apply()
+                    hint = false
+                    if (!back) {
+                        run++
+                        pauseCard = run == Reader.LONG_RUN
+                    } else {
+                        pauseCard = false
+                    }
                     if (Reader.pictureEach(prefs)) ReaderPicture.another(ReaderPicture.override.value ?: theme)?.let { ReaderPicture.override.value = it }
                 }
                 if (i == pages.lastIndex) {
@@ -1748,8 +1771,21 @@ private fun QuotesScreen(
                 Spacer(Modifier.width(8.dp))
                 RoundIcon(R.drawable.ic_settings, "Settings") { lastTab = Page.HOME; appearanceFromTab = false; page = Page.SETTINGS }
             }
-            // At most one quiet line, just above the tab bar.
-            Box(Modifier.align(Alignment.BottomCenter).padding(bottom = barSpace + 10.dp)) { ReaderQuietLine() }
+            // At most one quiet line, just above the tab bar; the stopping card or the first-time hint above it.
+            Column(Modifier.align(Alignment.BottomCenter).padding(bottom = barSpace + 10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                if (pauseCard) {
+                    pages.getOrNull(pager.settledPage)?.let { q ->
+                        ReaderPauseCard(
+                            saved = favorites.any { it.text == q.text },
+                            onKeep = { if (favorites.none { it.text == q.text }) toggleFavorite(q); pauseCard = false },
+                            onRead = { pauseCard = false },
+                        )
+                    }
+                } else if (hint && pages.size > 1) {
+                    ReaderSwipeHint()
+                }
+                ReaderQuietLine()
+            }
         }
         if (choosing) ReaderThreadSheet(thread, repo, onPick = { choose(it) }, onDismiss = { choosing = false })
     }

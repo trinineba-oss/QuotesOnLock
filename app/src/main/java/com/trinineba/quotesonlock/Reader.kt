@@ -1,5 +1,9 @@
 package com.trinineba.quotesonlock
 
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.draw.rotate
+import androidx.compose.material3.TextButton
 import android.content.Context
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -142,6 +146,9 @@ object Reader {
      * The one quiet line under the quote on Today, in order of what matters most: an update waiting, what's new, quotes
      * paused, quotes not reaching the lock screen, then the ritual or wind-down of the hour. Null: nothing to say.
      */
+    /** Quotes read in one sitting before the gentle stopping card. */
+    const val LONG_RUN = 30
+
     enum class Line { UPDATE, WHATS_NEW, PAUSED, LOCK_OFF, MORNING, EVENING, TONIGHT }
 
     fun line(update: Boolean, whatsNew: Boolean, paused: Boolean, lockOff: Boolean, ritual: RitualKind?, tonight: Boolean): Line? = when {
@@ -305,4 +312,51 @@ object QuietRoom {
         0.75f to DEEP.copy(alpha = 0.74f),
         1f to DEEP.copy(alpha = 0.92f),
     )
+}
+
+
+/** The first-time hint on Today, fading in after a moment: there is always another quote below. */
+@Composable
+internal fun ReaderSwipeHint() {
+    var shown by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { shown = true }
+    val a by androidx.compose.animation.core.animateFloatAsState(
+        if (shown) 1f else 0f,
+        if (Moves.still.value) androidx.compose.animation.core.snap() else androidx.compose.animation.core.tween(600, delayMillis = 1000, easing = Moves.ease),
+        label = "hint",
+    )
+    Row(
+        Modifier.padding(bottom = 10.dp).graphicsLayer { alpha = a },
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(
+            painterResource(R.drawable.ic_arrow_back), contentDescription = null, tint = QuietRoom.INK.copy(alpha = 0.75f),
+            modifier = Modifier.size(16.dp).rotate(90f),
+        )
+        Text(
+            "Swipe up for the next quote",
+            style = MaterialTheme.typography.labelLarge.copy(shadow = QuietRoom.SHADOW),
+            color = QuietRoom.INK.copy(alpha = 0.85f),
+            modifier = Modifier.padding(start = 6.dp),
+        )
+    }
+}
+
+/** After a long run of quotes: one quiet card offering to keep this one, then reading carries on. */
+@Composable
+internal fun ReaderPauseCard(saved: Boolean, onKeep: () -> Unit, onRead: () -> Unit) {
+    Column(
+        Modifier.padding(horizontal = 24.dp).padding(bottom = 10.dp).fillMaxWidth().clip(RoundedCornerShape(16.dp))
+            .background(QuietRoom.DEEP.copy(alpha = 0.72f)).padding(horizontal = 16.dp, vertical = 12.dp),
+    ) {
+        Text("That's a lot of lines today", style = MaterialTheme.typography.titleSmall, color = QuietRoom.INK)
+        Text(
+            if (saved) "This one is kept. Take it with you, or read on." else "Is this one worth keeping before you go on?",
+            style = MaterialTheme.typography.bodySmall, color = QuietRoom.INK.copy(alpha = 0.75f),
+        )
+        Row(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.End) {
+            if (!saved) TextButton(onClick = onKeep) { Text("Keep this one", color = QuietRoom.GOLD) }
+            TextButton(onClick = onRead) { Text("Keep reading", color = QuietRoom.INK.copy(alpha = 0.85f)) }
+        }
+    }
 }

@@ -221,6 +221,7 @@ object CheckInWords {
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun CheckInCard(onOpen: (String) -> Unit, onWords: (Feeling) -> Unit, linesFor: (Feeling) -> List<Quote>) {
+    val tapView = androidx.compose.ui.platform.LocalView.current
     val context = LocalContext.current
     var feeling by remember { mutableStateOf(CalmLog.feeling) }
     var quiet by remember { mutableStateOf(false) }
@@ -229,11 +230,11 @@ fun CheckInCard(onOpen: (String) -> Unit, onWords: (Feeling) -> Unit, linesFor: 
             Feeling.entries.forEach { f ->
                 FilterChip(
                     selected = f == feeling,
-                    onClick = { feeling = if (feeling == f) null else f; quiet = false; CalmLog.pick(feeling) },
+                    onClick = { tapView.performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY); feeling = if (feeling == f) null else f; quiet = false; CalmLog.pick(feeling) },
                     label = { Text(f.label) },
                 )
             }
-            FilterChip(selected = quiet, onClick = { quiet = !quiet; feeling = null; CalmLog.pick(null) }, label = { Text("Just want quiet") })
+            FilterChip(selected = quiet, onClick = { tapView.performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY); quiet = !quiet; feeling = null; CalmLog.pick(null) }, label = { Text("Just want quiet") })
         }
         if (feeling != null || quiet) {
             // The words have their own place below, so they aren't offered twice.
