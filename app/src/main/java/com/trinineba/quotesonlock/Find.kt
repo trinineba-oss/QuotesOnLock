@@ -744,19 +744,6 @@ private fun SomethingToRead(onBack: () -> Unit, onGo: (String) -> Unit, onOpenAu
 }
 
 /** The four places along the bottom, in a minute. */
-/** A compact journey tile for Discover's grid. */
-@Composable
-internal fun JourneyTile(title: String, subtitle: String, tint: Color, modifier: Modifier = Modifier, onClick: () -> Unit) {
-    Column(
-        modifier.height(84.dp).clip(RoundedCornerShape(16.dp))
-            .background(MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.85f)).background(tint.copy(alpha = 0.3f))
-            .clickable(onClickLabel = "Open $title", onClick = onClick).padding(horizontal = 12.dp, vertical = 10.dp),
-        verticalArrangement = Arrangement.spacedBy(2.dp),
-    ) {
-        Text(title, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
-        Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
-    }
-}
 
 /** Discover's "Start here" card. */
 @Composable
@@ -774,17 +761,6 @@ internal fun StartHereCard(onClick: () -> Unit) {
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-    }
-}
-
-@Composable
-internal fun ResumeRow(title: String, meta: String, onClick: () -> Unit) {
-    Column(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh)
-            .clickable(onClickLabel = "Continue $title", onClick = onClick).padding(horizontal = 14.dp, vertical = 10.dp),
-    ) {
-        Text(title, fontFamily = BookSerif, fontSize = 15.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-        Text(meta, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 

@@ -128,15 +128,6 @@ class QuoteRepository(
         return at < 0
     }
 
-    /** When each favourite was saved (only known for those saved since this was recorded), by [QuoteData.wordsKey]. */
-    fun favoriteSavedTimes(): Map<String, Long> {
-        val array = favoritesArray()
-        return (0 until array.length()).mapNotNull { i ->
-            val o = array.getJSONObject(i)
-            o.optLong("saved", 0L).takeIf { it > 0 }?.let { QuoteData.wordsKey(o.optString("text")) to it }
-        }.toMap()
-    }
-
     /** Your note on a favourite, and the collections it belongs to. */
     class FavoriteInfo(val note: String, val collections: List<String>)
 

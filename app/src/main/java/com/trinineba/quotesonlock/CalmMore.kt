@@ -194,26 +194,6 @@ fun NeedHelpCard(onClick: () -> Unit) {
     }
 }
 
-/** The plain button at the top of Calm. */
-@Composable
-fun SosButton(onClick: () -> Unit) {
-    val shape = RoundedCornerShape(22.dp)
-    Box(
-        Modifier.fillMaxWidth().height(150.dp).clip(shape)
-            .clickable(onClickLabel = "Breathe now", onClick = onClick),
-    ) {
-        androidx.compose.foundation.Image(
-            painterResource(R.drawable.paint_bigsur_frame), contentDescription = null,
-            contentScale = androidx.compose.ui.layout.ContentScale.Crop, modifier = Modifier.fillMaxSize(),
-        )
-        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0f to Color.Transparent, 1f to Color.Black.copy(alpha = 0.8f))))
-        Column(Modifier.align(Alignment.BottomStart).padding(16.dp)) {
-            Text("It's too much right now", color = Color.White, fontFamily = BookSerif, fontSize = 25.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Medium)
-            Text("One tap. Breathe with me.", color = Color.White.copy(alpha = 0.88f), style = MaterialTheme.typography.bodySmall)
-        }
-    }
-}
-
 // ---------------------------------------------------------------------------------------------
 // Slow looking: a few quiet minutes with one painting of a nature scene.
 // ---------------------------------------------------------------------------------------------
@@ -264,31 +244,6 @@ object Looking {
         "sunflowers" -> R.drawable.look_sunflowers
         "autumnriver" -> R.drawable.look_autumnriver
         else -> R.drawable.look_monument
-    }
-}
-
-/** Calm's "Slow looking" rows: a small picture, the title and where it is. */
-@Composable
-fun LookingRows(onOpen: (String) -> Unit) {
-    val context = LocalContext.current
-    val scenes = remember { runCatching { Looking.all(context) }.getOrDefault(emptyList()) }
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        scenes.forEach { s ->
-            Row(
-                Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh)
-                    .clickable(onClickLabel = "Look at ${s.title}") { onOpen(s.key) }.padding(8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Image(
-                    painterResource(Looking.image(s.key)), contentDescription = null, contentScale = ContentScale.Crop,
-                    modifier = Modifier.width(72.dp).height(54.dp).clip(RoundedCornerShape(10.dp)),
-                )
-                Column(Modifier.padding(start = 12.dp).weight(1f)) {
-                    Text(s.title, style = MaterialTheme.typography.titleSmall)
-                    Text("${s.place} · ${s.minutes} min", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-            }
-        }
     }
 }
 

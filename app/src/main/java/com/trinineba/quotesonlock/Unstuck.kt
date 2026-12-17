@@ -123,19 +123,6 @@ object Unstuck {
     }
 }
 
-/** The card on Calm, under the SOS button. */
-@Composable
-fun UnstuckCard(onClick: () -> Unit) {
-    Column(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp))
-            .background(Color(0xFF8C5A48))
-            .clickable(onClickLabel = "Get unstuck", onClick = onClick).padding(horizontal = 16.dp, vertical = 14.dp),
-    ) {
-        Text("Stuck on something you're making? ›", color = Color.White, fontFamily = BookSerif, fontSize = 18.sp)
-        Text("Writing, drawing, music, anything. Ten minutes to get moving again.", color = Color.White.copy(alpha = 0.88f), style = MaterialTheme.typography.bodySmall)
-    }
-}
-
 private enum class Stage { PICK, BLOCK, DECK, TIMER, DONE }
 
 /**

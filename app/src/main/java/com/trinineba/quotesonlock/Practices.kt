@@ -205,24 +205,6 @@ object Practices {
     fun byKey(key: String): Practice? = all.firstOrNull { it.key == key }
 }
 
-/** The practices, as a row of cards on the Calm page. */
-@Composable
-fun PracticeRow(onOpen: (String) -> Unit) {
-    LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        items(Practices.all.size, key = { Practices.all[it].key }) { i ->
-            val p = Practices.all[i]
-            SoftCard(onClick = { onOpen("practice:" + p.key) }, modifier = Modifier.width(150.dp).height(108.dp)) {
-                Column(Modifier.padding(14.dp)) {
-                    Text(p.title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
-                    Text(p.subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2)
-                    Spacer(Modifier.weight(1f))
-                    Text("About ${p.minutes} min", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
-                }
-            }
-        }
-    }
-}
-
 @Composable
 fun PracticeScreen(practice: Practice, repo: QuoteRepository, today: Quote?, onBack: () -> Unit, onFinished: () -> Unit) {
     val context = LocalContext.current

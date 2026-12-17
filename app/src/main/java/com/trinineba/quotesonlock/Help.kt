@@ -495,34 +495,3 @@ internal fun helpTopicFor(pageName: String): String = when (pageName) {
     "DISCOVER" -> "topic:discover"
     else -> "topic:today"
 }
-
-/**
- * Today's small lock-screen line: on and showing (green dot; tap for the schedule), off (amber, Turn on), or on but
- * blocked by the phone (amber, Fix opens the help for it).
- */
-@Composable
-fun LockStatusLine(on: Boolean, blocked: Boolean, every: String, onOpen: () -> Unit, onTurnOn: () -> Unit, onFix: () -> Unit) {
-    val ok = on && !blocked
-    val dot = if (ok) androidx.compose.ui.graphics.Color(0xFF7FC98C) else androidx.compose.ui.graphics.Color(0xFFE0A060)
-    val shape = RoundedCornerShape(18.dp)
-    Row(
-        Modifier.clip(shape).background(MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.85f))
-            .clickable(onClickLabel = if (ok) "Lock screen settings" else if (on) "Fix the lock screen quote" else "Turn on the lock screen quote") {
-                if (ok) onOpen() else if (on) onFix() else onTurnOn()
-            }
-            .padding(start = 12.dp, end = 12.dp, top = 6.dp, bottom = 6.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        Box(Modifier.size(8.dp).clip(CircleShape).background(dot))
-        Text(
-            when {
-                ok -> "On your lock screen · every $every"
-                on -> "Your phone is hiding the lock-screen quote"
-                else -> "Not on your lock screen"
-            },
-            style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurface,
-        )
-        if (!ok) Text(if (on) "Fix" else "Turn on", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)
-    }
-}

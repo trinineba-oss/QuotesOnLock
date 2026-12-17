@@ -149,7 +149,6 @@ object GuidePlays {
     fun setTonightOn(context: Context, on: Boolean) = QuotePrefs(context).raw.edit().putBoolean("guide_tonight", on).apply()
     private fun nightKey(): Int = Calendar.getInstance().apply { add(Calendar.HOUR_OF_DAY, -6) }.get(Calendar.DAY_OF_YEAR)
     fun hiddenTonight(context: Context) = QuotePrefs(context).raw.getInt("guide_tonight_hidden", -1) == nightKey()
-    fun hideTonight(context: Context) = QuotePrefs(context).raw.edit().putInt("guide_tonight_hidden", nightKey()).apply()
 }
 
 /** How a session's minutes read on a card. */
@@ -339,48 +338,6 @@ private fun lastPlayedLine(l: GuidePlays.Last): String {
     return whenText + if (l.long) " · long version" else " · short version"
 }
 
-/** Today, in the evening: a small card offering a sleep session. */
-@Composable
-fun TonightGuideCard(onAll: () -> Unit = {}, onPlay: (String) -> Unit) {
-    val context = LocalContext.current
-    val hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY)
-    var hidden by remember { mutableStateOf(GuidePlays.hiddenTonight(context)) }
-    if (!(hour >= 21 || hour < 4) || hidden || !GuidePlays.tonightOn(context)) return
-    val guides = remember { runCatching { Guides.all(context) }.getOrDefault(emptyList()) }
-    val g = guides.firstOrNull { it.key == (if (hour < 4) "backtosleep" else "countdown") } ?: return
-    SoftCard(onClick = { onPlay("guideplay:" + g.key) }, modifier = Modifier.fillMaxWidth()) {
-      Column {
-        Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Image(painterResource(GuideShelf.art(g.key)), contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.size(46.dp).clip(RoundedCornerShape(12.dp)))
-            Column(Modifier.weight(1f)) {
-                Text(g.title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
-                Text(
-                    "Tonight · ${g.shortMinutes} min, read aloud ${GuideShelf.soundLine(g).replace("with ", "over ")}",
-                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            PlayDisc(38, filled = true, onClick = { onPlay("guideplay:" + g.key) }, label = "Play ${g.title}")
-            Box(
-                Modifier.size(32.dp).clip(CircleShape).clickable(onClickLabel = "Hide for tonight") { GuidePlays.hideTonight(context); hidden = true },
-                contentAlignment = Alignment.Center,
-            ) { CloseGlyph() }
-        }
-        Box(Modifier.padding(end = 6.dp, bottom = 4.dp)) { AllSleepLink(onAll) }
-      }
-    }
-}
-
-@Composable
-private fun AllSleepLink(onAll: () -> Unit) {
-    Row(Modifier.fillMaxWidth()) {
-        Spacer(Modifier.weight(1f))
-        Text(
-            "All sleep options ›", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.clip(RoundedCornerShape(8.dp)).clickable(onClickLabel = "Open the Sleep page", onClick = onAll).padding(horizontal = 8.dp, vertical = 6.dp),
-        )
-    }
-}
-
 /**
  * Late in the evening, Close the day and the bedtime session are one card on Today rather than two: the ritual
  * first (ticked once done), then the session, then its sound fading away. ✕ folds both away for the night.
@@ -397,56 +354,6 @@ object Tonight {
     fun merged(context: Context, prefs: QuotePrefs, hour: Int = Calendar.getInstance().get(Calendar.HOUR_OF_DAY)): Boolean =
         Rituals.onToday(prefs) && Rituals.forHour(hour) == RitualKind.EVENING &&
             !Rituals.skippedToday(prefs, RitualKind.EVENING) && guide(context, hour) != null
-}
-
-@Composable
-fun TonightCard(prefs: QuotePrefs, refresh: Any?, onRitual: () -> Unit, onPlay: (String) -> Unit, onHidden: () -> Unit, onAll: () -> Unit = {}) {
-    val context = LocalContext.current
-    val g = remember(refresh) { Tonight.guide(context) } ?: return
-    val done = remember(refresh) { Rituals.doneToday(prefs, RitualKind.EVENING) }
-    val steps = remember(refresh) { Rituals.steps(prefs, RitualKind.EVENING).filter { it.second && it.first != RitualStep.SLEEP }.map { it.first } }
-    SoftCard(Modifier.fillMaxWidth()) {
-        Column(Modifier.padding(start = 16.dp, end = 6.dp, top = 10.dp, bottom = 12.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    "Tonight",
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.primary, modifier = Modifier.weight(1f),
-                )
-                Box(
-                    Modifier.size(36.dp).clip(CircleShape).clickable(onClickLabel = "Hide for tonight") {
-                        Rituals.skipToday(prefs, RitualKind.EVENING); GuidePlays.hideTonight(context); onHidden()
-                    },
-                    contentAlignment = Alignment.Center,
-                ) { CloseGlyph() }
-            }
-            @Composable
-            fun Step(mark: String, filled: Color?, title: String, note: String, label: String?, onClick: (() -> Unit)?) {
-                Row(
-                    Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp))
-                        .then(if (onClick != null) Modifier.clickable(onClickLabel = label, onClick = onClick) else Modifier)
-                        .padding(vertical = 7.dp, horizontal = 2.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
-                ) {
-                    Box(
-                        Modifier.size(26.dp).clip(CircleShape).background(filled ?: MaterialTheme.colorScheme.surfaceContainerHighest),
-                        contentAlignment = Alignment.Center,
-                    ) { Text(mark, fontSize = 12.sp, color = if (filled != null) Color(0xFF1A1408) else MaterialTheme.colorScheme.onSurfaceVariant) }
-                    Column(Modifier.weight(1f)) {
-                        Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = if (onClick != null && filled != null) FontWeight.SemiBold else FontWeight.Normal)
-                        Text(note, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
-                }
-            }
-            val gold = MaterialTheme.colorScheme.primary
-            if (done) Step("✓", Color(0xFF7FC98C), "Close the day", "Done", null, null)
-            else Step("1", gold, "Close the day", if (steps.isEmpty()) "Straight to sleep" else "About ${Rituals.minutes(steps)} min · a look back, then rest", "Begin Close the day", onRitual)
-            Step("▶", if (done) gold else null, g.title, "${g.shortMinutes} min, read aloud ${GuideShelf.soundLine(g)}", "Play ${g.title}") { onPlay("guideplay:" + g.key) }
-            if (g.sound != null) Step("☾", null, "Then ${g.sound.label.lowercase()} until you sleep", "It fades out slowly on its own", null, null)
-            AllSleepLink(onAll)
-        }
-    }
 }
 
 /** The sessions on the Sleep page, in the order you'd reach for them. */
@@ -482,15 +389,6 @@ private fun PictureCard(art: Int, label: String, title: String, line: String, sm
             }
         }
     }
-}
-
-/** Solace: one way into everything for bedtime. */
-@Composable
-fun SleepCard(onOpen: () -> Unit) {
-    PictureCard(
-        R.drawable.paint_lakedusk_frame, "Sleep", "Ready for bed?",
-        "Wind down, a sleep session, sounds that fade", null, height = 116, onClick = onOpen,
-    )
 }
 
 /**

@@ -210,11 +210,6 @@ object Rituals {
 
     fun doneToday(prefs: QuotePrefs, kind: RitualKind): Boolean = today(kind) in days(prefs, kind)
 
-    /** "Not today": the card folds into a small link until the next morning or evening. */
-    fun skipToday(prefs: QuotePrefs, kind: RitualKind) {
-        prefs.raw.edit().putLong("ritual_skip_${kind.key}", today(kind)).apply()
-    }
-
     fun skippedToday(prefs: QuotePrefs, kind: RitualKind): Boolean = prefs.raw.getLong("ritual_skip_${kind.key}", Long.MIN_VALUE) == today(kind)
 
     fun onToday(prefs: QuotePrefs): Boolean = prefs.raw.getBoolean("ritual_on_today", true)
@@ -344,50 +339,6 @@ class RitualWorker(context: Context, params: WorkerParameters) : Worker(context,
 
 // ---------------------------------------------------------------------------------------------------------------
 // On Today: the ritual of the hour, as a card with Begin, or as a small line once it is done or put off.
-
-@Composable
-fun RitualTodayCard(prefs: QuotePrefs, refresh: Any?, onBegin: (RitualKind) -> Unit, onEdit: (RitualKind) -> Unit) {
-    var tick by remember { mutableIntStateOf(0) }
-    val kind = remember(refresh, tick) { Rituals.forHour(Calendar.getInstance().get(Calendar.HOUR_OF_DAY)) }
-    if (kind == null || !Rituals.onToday(prefs)) return
-    val done = remember(refresh, tick, kind) { Rituals.doneToday(prefs, kind) }
-    val skipped = remember(refresh, tick, kind) { Rituals.skippedToday(prefs, kind) }
-    val steps = remember(refresh, tick, kind) { Rituals.steps(prefs, kind).filter { it.second }.map { it.first } }
-    if (done || skipped) {
-        Row(
-            Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable(onClickLabel = kind.title) { onBegin(kind) }.padding(vertical = 6.dp, horizontal = 4.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            Icon(painterResource(kind.icon), contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(16.dp))
-            Text(
-                if (done) kind.doneLine + " ✓" else kind.title,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-        return
-    }
-    SoftCard(Modifier.fillMaxWidth()) {
-        Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 4.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Box(
-                    Modifier.size(40.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primary.copy(alpha = 0.15f)),
-                    contentAlignment = Alignment.Center,
-                ) { Icon(painterResource(kind.icon), contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp)) }
-                Column(Modifier.weight(1f)) {
-                    Text(kind.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-                    Text(Rituals.summary(kind, steps), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-                Button(onClick = { onBegin(kind) }) { Text("Begin") }
-            }
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                TextButton(onClick = { onEdit(kind) }) { Text("Steps") }
-                TextButton(onClick = { Rituals.skipToday(prefs, kind); tick++ }) { Text("Not today") }
-            }
-        }
-    }
-}
 
 // ---------------------------------------------------------------------------------------------------------------
 // The ritual itself: one step at a time over the theme, with a thin progress line and a way out at the top.

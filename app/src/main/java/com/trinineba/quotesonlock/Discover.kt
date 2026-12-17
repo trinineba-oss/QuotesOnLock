@@ -102,17 +102,6 @@ object QuoteNotes {
         if (quote.explained) null else runCatching { all(context)[QuoteContext.key(quote.text)] }.getOrNull()
 }
 
-/** The note shown in the quote page's About tab. */
-@Composable
-fun AboutNote(note: String) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text("About this line", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
-        note.split("\n\n").forEach { p ->
-            Text(p, style = MaterialTheme.typography.bodyMedium, lineHeight = 22.sp)
-        }
-    }
-}
-
 /** The surrounding passage, the quote highlighted and its source named (in the Context sheet and the quote page). */
 @Composable
 fun ContextPassage(quote: Quote) {
@@ -160,16 +149,6 @@ fun ContextSheet(quote: Quote, onDismiss: () -> Unit) {
     }
 }
 
-/** The home card's "Context" button: shown only for quotes whose passage is available. */
-@Composable
-fun ContextAction(quote: Quote?) {
-    val context = LocalContext.current
-    var open by remember { mutableStateOf(false) }
-    val available = remember(quote?.text) { quote != null && QuoteContext.has(context, quote) }
-    QuoteAction(R.drawable.ic_menu_book, "Context", enabled = available) { open = true }
-    if (open && quote != null) ContextSheet(quote) { open = false }
-}
-
 /** The same, as a small icon in quote lists (nothing is shown when no passage is available). */
 @Composable
 fun ContextListAction(quote: Quote) {
@@ -197,16 +176,6 @@ internal fun ShareMenu(quote: Quote, expanded: Boolean, onDismiss: () -> Unit) {
         DropdownMenuItem(text = { Text("Share as a picture") }, onClick = { onDismiss(); QuoteShare.share(context, quote) })
         DropdownMenuItem(text = { Text("Share as a story (tall)") }, onClick = { onDismiss(); QuoteShare.share(context, quote, story = true) })
         DropdownMenuItem(text = { Text("Share as text") }, onClick = { onDismiss(); shareText(context, quote) })
-    }
-}
-
-/** The home card's "Share" button, which offers copying, a picture or plain text. */
-@Composable
-fun ShareAction(quote: Quote?) {
-    var open by remember { mutableStateOf(false) }
-    Box {
-        QuoteAction(R.drawable.ic_share, "Share", enabled = quote != null) { open = true }
-        if (quote != null) ShareMenu(quote, open) { open = false }
     }
 }
 

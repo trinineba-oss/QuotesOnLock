@@ -122,27 +122,6 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 
 internal const val FEEDBACK_URL = "https://github.com/trinineba-oss/QuotesOnLock/issues/new"
 
-/** One step of the first-launch welcome: an icon, a title, a line of explanation and its controls. */
-@Composable
-internal fun WelcomeStep(@DrawableRes icon: Int, title: String, body: String, content: @Composable ColumnScope.() -> Unit) {
-    SoftCard(Modifier.fillMaxWidth()) {
-        Row(Modifier.padding(16.dp)) {
-            Box(
-                modifier = Modifier
-                    .size(36.dp)
-                    .clip(CircleShape)
-                    .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.15f)),
-                contentAlignment = Alignment.Center,
-            ) { Icon(painterResource(icon), contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp)) }
-            Column(Modifier.padding(start = 14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
-                Text(body, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                content()
-            }
-        }
-    }
-}
-
 internal class Tile(@DrawableRes val icon: Int, val title: String, val subtitle: String, val onClick: () -> Unit)
 
 /** A round icon button with a small label underneath, for the actions under the home quote. */
@@ -276,17 +255,6 @@ internal fun FoldingCard(
 @Composable
 internal fun FoldWord(folded: Boolean) {
     Text(if (folded) "Show ⌄" else "Hide ⌃", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
-}
-
-/** A small tile: a title and an optional short line, in the same card style as everything else. */
-@Composable
-internal fun MiniTile(title: String, subtitle: String?, modifier: Modifier, onClick: () -> Unit) {
-    SoftCard(onClick = onClick, modifier = modifier.heightIn(min = 72.dp)) {
-        Column(Modifier.padding(12.dp)) {
-            Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, maxLines = 2)
-            if (subtitle != null) Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
-        }
-    }
 }
 
 @Composable
@@ -534,30 +502,6 @@ internal fun ColorSwatch(label: String, color: Color?, selected: Boolean, onClic
     }
 }
 
-/** A large card for one of Discover's journeys, tinted with its own colour. */
-@Composable
-internal fun JourneyCard(title: String, subtitle: String, tint: Color, modifier: Modifier = Modifier.fillMaxWidth(), onClick: () -> Unit) {
-    androidx.compose.material3.Surface(
-        onClick = onClick,
-        shape = RoundedCornerShape(18.dp),
-        color = Color.Transparent,
-        modifier = modifier,
-    ) {
-        Box(
-            Modifier
-                .background(MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.85f))
-                .background(tint.copy(alpha = 0.3f))
-                .heightIn(min = 76.dp)
-                .padding(16.dp),
-        ) {
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(title, style = MaterialTheme.typography.titleMedium, fontFamily = BookSerif, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold)
-                Text(subtitle, style = MaterialTheme.typography.bodySmall)
-            }
-        }
-    }
-}
-
 /** The round back arrow at the top of inner pages. */
 @Composable
 internal fun BackArrow(onBack: () -> Unit) {
@@ -642,36 +586,6 @@ internal fun FloatingTabBar(items: List<TabItem>, selected: Int, onSelect: (Int)
                 }
             }
         }
-    }
-}
-
-/** One of the two choices at welcome: Keep it simple or Show me everything. */
-@Composable
-internal fun ModeChoice(title: String, body: String, selected: Boolean, onClick: () -> Unit) {
-    val shape = RoundedCornerShape(18.dp)
-    Column(
-        Modifier.fillMaxWidth().clip(shape)
-            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
-            .border(1.5.dp, if (selected) MaterialTheme.colorScheme.primary else Color.Transparent, shape)
-            .selectable(selected = selected, role = androidx.compose.ui.semantics.Role.RadioButton, onClick = onClick)
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
-    ) {
-        Text(title, fontFamily = BookSerif, fontSize = 21.sp)
-        Text(body, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-    }
-}
-
-/** "More to explore ›", "All tools ›": the way from a simple page to the whole of it. */
-@Composable
-internal fun MoreRow(title: String, subtitle: String, onClick: () -> Unit) {
-    Column(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh)
-            .clickable(onClickLabel = title, onClick = onClick).padding(vertical = 13.dp, horizontal = 16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Text("$title ›", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
-        Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 

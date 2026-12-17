@@ -117,26 +117,9 @@ object Discovery {
         return day to raw.substringAfter('|')
     }
 
-    fun markShown(prefs: QuotePrefs, key: String, day: Long = today()) {
-        prefs.raw.edit().putString(TODAY, "$day|$key").apply()
-    }
-
     /** "Show me" and "Not now" both answer a card: it isn't offered again. */
     fun answer(prefs: QuotePrefs, key: String) {
         prefs.raw.edit().putString(DONE, (done(prefs) + key).joinToString(",")).apply()
-    }
-
-    /** Notes a visit to Today, so mornings and evenings of use can be counted. */
-    fun noteVisit(prefs: QuotePrefs, hour: Int = Calendar.getInstance().get(Calendar.HOUR_OF_DAY), day: Long = today()) {
-        val key = when {
-            hour in 5..10 -> MORNINGS
-            hour >= 19 || hour < 3 -> EVENINGS
-            else -> return
-        }
-        val d = if (key == EVENINGS && hour < 3) day - 1 else day
-        val old = prefs.raw.getString(key, null)
-        val new = Rituals.addDay(old, d, keep = 30)
-        if (new != old) prefs.raw.edit().putString(key, new).apply()
     }
 
     fun visits(prefs: QuotePrefs, key: String): Int = prefs.raw.getString(key, null).orEmpty().split(',').count { it.isNotEmpty() }
@@ -169,72 +152,6 @@ object Discovery {
 
     fun hideToday(prefs: QuotePrefs, slot: String, day: Long = today()) {
         prefs.raw.edit().putString(HIDDEN, "$day:$slot").apply()
-    }
-}
-
-/** The "One new thing" card. */
-@Composable
-fun NewThingCard(thing: NewThing, onShow: () -> Unit, onNotNow: () -> Unit) {
-    val accent = MaterialTheme.colorScheme.primary
-    val shape = RoundedCornerShape(16.dp)
-    Column(
-        Modifier.fillMaxWidth().clip(shape).background(MaterialTheme.colorScheme.surfaceContainerHighest).background(accent.copy(alpha = 0.06f))
-            .border(1.dp, accent.copy(alpha = 0.45f), shape).padding(start = 14.dp, end = 14.dp, top = 12.dp, bottom = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
-    ) {
-        Text("One new thing", style = MaterialTheme.typography.labelSmall, color = accent)
-        Text(thing.title, fontFamily = BookSerif, fontSize = 19.sp)
-        Text(thing.body, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 4.dp)) {
-            Button(onClick = onShow) { Text(thing.button) }
-            TextButton(onClick = onNotNow) { Text("Not now", color = MaterialTheme.colorScheme.onSurfaceVariant) }
-        }
-    }
-}
-
-/**
- * Simple mode's one line under the quote: a word to stand on in the morning, On this day in the afternoon.
- * Tapping opens it; ✕ hides it until tomorrow.
- */
-@Composable
-fun DayLine(prefs: QuotePrefs, onAffirm: () -> Unit, onOnThisDay: () -> Unit) {
-    val context = LocalContext.current
-    val cal = Calendar.getInstance()
-    val slot = Discovery.slot(cal.get(Calendar.HOUR_OF_DAY)) ?: return
-    var hidden by remember(slot) { mutableStateOf(Discovery.hiddenToday(prefs, slot)) }
-    if (hidden) return
-    val day = OnThisDay.key(cal)
-    val found: Triple<String, String, String>? = remember(slot, day) {
-        when (slot) {
-            "affirm" -> runCatching { Affirm.today(context) }.getOrNull()?.let {
-                Triple("Words to stand on", "“" + Affirm.shown(it.text) + "”", it.by)
-            }
-            else -> runCatching { OnThisDay.on(context, cal) }.getOrDefault(emptyList()).let { e ->
-                e.firstOrNull()?.let { f ->
-                    Triple("On this day · " + OnThisDay.label(cal), "${f.yearLabel}: ${f.title}", if (e.size > 1) "and ${e.size - 1} more today" else "")
-                }
-            }
-        }
-    }
-    val line = found ?: return
-    val accent = MaterialTheme.colorScheme.primary
-    val label = line.first
-    Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surfaceContainerHighest)
-            .clickable(onClickLabel = "Open $label") { if (slot == "affirm") onAffirm() else onOnThisDay() }
-            .padding(start = 14.dp, top = 10.dp, bottom = 10.dp, end = 2.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(label, style = MaterialTheme.typography.labelSmall, color = accent, maxLines = 1)
-            Text(line.second, style = MaterialTheme.typography.bodyMedium, maxLines = 3, overflow = TextOverflow.Ellipsis)
-            if (line.third.isNotEmpty()) Text(line.third, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
-        Text("›", color = accent, fontSize = 18.sp, modifier = Modifier.padding(horizontal = 6.dp))
-        Box(
-            Modifier.size(36.dp).clip(CircleShape).clickable(onClickLabel = "Hide until tomorrow") { Discovery.hideToday(prefs, slot); hidden = true },
-            contentAlignment = Alignment.Center,
-        ) { CloseGlyph() }
     }
 }
 
@@ -322,7 +239,6 @@ object Adapt {
     private const val NOW = "adapt_now"
 
     fun on(prefs: QuotePrefs): Boolean = prefs.raw.getBoolean(ON, true)
-    fun setOn(prefs: QuotePrefs, on: Boolean) = prefs.raw.edit().putBoolean(ON, on).apply()
 
     fun days(prefs: QuotePrefs): Map<String, List<Long>> = runCatching {
         val o = org.json.JSONObject(prefs.raw.getString(DAYS, "{}") ?: "{}")
@@ -404,28 +320,5 @@ object Adapt {
         if (offered(prefs)?.first != key) prefs.raw.edit().putString(NOW, "$key|$day").apply()
     }
 
-    fun clearOffered(prefs: QuotePrefs) = prefs.raw.edit().putString(NOW, null).apply()
-
     fun timesLine(n: Int, hour: Int): String = (if (n == 1) "Helped you once lately" else if (n == 2) "Helped you twice lately" else "Helped you $n times lately") + " · your " + part(hour)
-}
-
-/** Discover's daily card when there's something to carry on: what it is, where you are, and today's essay below. */
-@Composable
-fun CarryOnCard(c: CarryOn, essayTitle: String?, onOpen: () -> Unit, onEssay: () -> Unit) {
-    val accent = MaterialTheme.colorScheme.primary
-    SoftCard(Modifier.fillMaxWidth(), onClick = onOpen) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text("${c.kind.replaceFirstChar { it.uppercase() }} · ${c.at} of ${c.total}", style = MaterialTheme.typography.labelSmall, color = accent, maxLines = 1)
-            Text(c.title, fontFamily = BookSerif, fontSize = 22.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
-            if (c.subtitle.isNotEmpty()) Text(c.subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
-            androidx.compose.material3.LinearProgressIndicator(
-                progress = { (c.at.toFloat() / c.total).coerceIn(0f, 1f) },
-                modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
-            )
-            if (essayTitle != null) Text(
-                "Or today's essay: $essayTitle ›", style = MaterialTheme.typography.labelLarge, color = accent,
-                modifier = Modifier.padding(top = 4.dp).clip(RoundedCornerShape(8.dp)).clickable(onClickLabel = "Open today's essay", onClick = onEssay).padding(vertical = 6.dp),
-            )
-        }
-    }
 }

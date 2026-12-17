@@ -55,28 +55,3 @@ object WhatsNew {
         prefs.raw.edit().putLong(SEEN, build).apply()
     }
 }
-
-/** The What's new card: a line or two of what changed, and "Show me" to see it. */
-@Composable
-fun WhatsNewCard(notes: WhatsNew.Notes, onShow: () -> Unit, onDismiss: () -> Unit) {
-    val accent = MaterialTheme.colorScheme.primary
-    val shape = RoundedCornerShape(16.dp)
-    Box(
-        Modifier.fillMaxWidth().clip(shape).background(MaterialTheme.colorScheme.surfaceContainerHighest).background(accent.copy(alpha = 0.06f))
-            .border(1.dp, accent.copy(alpha = 0.45f), shape),
-    ) {
-        Column(Modifier.fillMaxWidth().padding(start = 14.dp, end = 14.dp, top = 12.dp, bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-            Text("New", style = MaterialTheme.typography.labelSmall, color = accent)
-            Text(notes.lines.firstOrNull().orEmpty(), style = MaterialTheme.typography.titleSmall)
-            notes.lines.drop(1).forEach { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
-            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 4.dp)) {
-                Button(onClick = onShow) { Text("Show me") }
-                TextButton(onClick = onDismiss) { Text("Not now", color = MaterialTheme.colorScheme.onSurfaceVariant) }
-            }
-        }
-        Box(
-            Modifier.align(Alignment.TopEnd).padding(4.dp).size(36.dp).clip(CircleShape).clickable(onClickLabel = "Hide What's new", onClick = onDismiss),
-            contentAlignment = Alignment.Center,
-        ) { CloseGlyph() }
-    }
-}

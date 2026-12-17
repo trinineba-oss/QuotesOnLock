@@ -313,26 +313,6 @@ private fun suggestionWhy(tool: String): String = when (tool) {
     else -> ""
 }
 
-/** The guided sessions, as a row of cards on the Calm page. */
-@Composable
-fun GuideRow(onOpen: (String) -> Unit) {
-    val context = LocalContext.current
-    val guides = remember { Guides.all(context) }
-    LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        items(guides.size, key = { guides[it].key }) { i ->
-            val g = guides[i]
-            SoftCard(onClick = { onOpen("guide:" + g.key) }, modifier = Modifier.width(150.dp).height(108.dp)) {
-                Column(Modifier.padding(14.dp)) {
-                    Text(g.title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
-                    Text(g.subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2)
-                    Spacer(Modifier.weight(1f))
-                    Text("${g.shortMinutes} or ${g.longMinutes} min", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
-                }
-            }
-        }
-    }
-}
-
 /** The sounds offered under a guided session or Wind down. */
 private val UNDER = listOf(Soundscape.RAIN, Soundscape.TENT, Soundscape.WAVES, Soundscape.STREAM, Soundscape.BIRDS, Soundscape.WIND, Soundscape.FIRE, Soundscape.FOREST, Soundscape.BOWL, Soundscape.BROWN)
 

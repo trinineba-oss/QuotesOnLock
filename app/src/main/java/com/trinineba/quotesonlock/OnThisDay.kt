@@ -62,23 +62,6 @@ object OnThisDay {
     fun label(cal: Calendar): String = "${cal.get(Calendar.DAY_OF_MONTH)} " + cal.getDisplayName(Calendar.MONTH, Calendar.LONG, Locale.UK)
 }
 
-/** The small card on Today, under the quote: the day's first entry, and how many more there are. */
-@Composable
-fun OnThisDayCard(onOpen: () -> Unit) {
-    val context = LocalContext.current
-    // Worked out afresh each time Today is shown, so the card turns over at midnight.
-    val today = Calendar.getInstance()
-    val day = OnThisDay.key(today)
-    val entries = remember(day) { runCatching { OnThisDay.on(context, today) }.getOrDefault(emptyList()) }
-    val first = entries.firstOrNull() ?: return
-    val accent = MaterialTheme.colorScheme.primary
-    FoldingCard("On this day · ${OnThisDay.label(today)}", "fold_otd", "${first.yearLabel}: ${first.title}", "Open On this day", onOpen) {
-        Text("${first.yearLabel}: ${first.title}", fontFamily = BookSerif, fontSize = 17.sp)
-        Text(first.text, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 3, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
-        Text(if (entries.size > 1) "And ${entries.size - 1} more ›" else "More ›", style = MaterialTheme.typography.labelLarge, color = accent)
-    }
-}
-
 /** The whole day: every entry, with its author's page and its idea; ‹ and › move a day at a time. */
 @Composable
 fun OnThisDayScreen(onBack: () -> Unit, onOpenAuthor: (String) -> Unit) {

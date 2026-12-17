@@ -212,19 +212,6 @@ class AffirmWorker(context: Context, params: WorkerParameters) : Worker(context,
     }
 }
 
-/** The card in Solace, under Unstuck. */
-@Composable
-fun AffirmCard(onClick: () -> Unit) {
-    Column(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp))
-            .background(Color(0xFF8C5A48))
-            .clickable(onClickLabel = "Open Words to stand on", onClick = onClick).padding(horizontal = 16.dp, vertical = 14.dp),
-    ) {
-        Text("Words to stand on ›", color = Color.White, fontFamily = BookSerif, fontSize = 18.sp)
-        Text("Affirmations from people who lived them. Say one, keep one, make your own.", color = Color.White.copy(alpha = 0.88f), style = MaterialTheme.typography.bodySmall)
-    }
-}
-
 /** The optional line on Today. */
 @Composable
 fun AffirmTodayCard(onOpen: () -> Unit) {

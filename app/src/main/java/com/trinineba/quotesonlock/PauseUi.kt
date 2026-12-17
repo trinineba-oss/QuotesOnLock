@@ -111,27 +111,3 @@ fun PauseSheet(onDismiss: () -> Unit) {
         }
     }
 }
-
-/** Today, while paused: one small line under the title, with Resume. */
-@Composable
-fun TodayPauseLine(until: Long) {
-    val context = LocalContext.current
-    val accent = MaterialTheme.colorScheme.primary
-    val shape = RoundedCornerShape(18.dp)
-    Row(
-        Modifier.clip(shape).background(MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.88f))
-            .border(1.dp, accent.copy(alpha = 0.4f), shape)
-            .padding(start = 12.dp, end = 4.dp, top = 4.dp, bottom = 4.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        Icon(painterResource(R.drawable.ic_pause), contentDescription = null, tint = accent, modifier = Modifier.size(16.dp))
-        Text(Pause.label(until), style = MaterialTheme.typography.labelLarge, color = accent)
-        Button(
-            onClick = { Pause.resume(context) },
-            contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 14.dp),
-            modifier = Modifier.height(32.dp),
-            colors = ButtonDefaults.buttonColors(),
-        ) { Text("Resume", fontSize = 13.sp) }
-    }
-}

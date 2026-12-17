@@ -584,13 +584,8 @@ private fun QuotesScreen(
     // In Simple, "More" on a page shows that page in full until you leave it.
     var discoverMore by rememberSaveable { mutableStateOf(false) }
     var solaceMore by rememberSaveable { mutableStateOf(false) }
-    var settingsMore by rememberSaveable { mutableStateOf(false) }
     var welcomeMood by rememberSaveable { mutableStateOf(Setup.moods.first().first) }
     var welcomeOften by rememberSaveable { mutableStateOf(Setup.often.first().first) }
-    fun setSimple(on: Boolean) {
-        AppMode.set(prefs, on); simple = on
-        discoverMore = false; solaceMore = false; settingsMore = false
-    }
     var widgetTheme by remember { mutableStateOf(prefs.widgetTheme) }
     var lastBackup by remember { mutableStateOf(prefs.lastBackup) }
     var backupStatus by remember { mutableStateOf<String?>(null) }
@@ -751,13 +746,6 @@ private fun QuotesScreen(
             downloadProgress = null
             updateBusy = false
         }
-    }
-
-    fun previousQuote() {
-        val quote = repo.previous() ?: return
-        current = quote
-        canGoBack = repo.hasPrevious()
-        if (enabled) QuoteNotifier.show(context, quote)
     }
 
     fun toggleCategory(category: Category, on: Boolean) {
@@ -1420,14 +1408,13 @@ private fun QuotesScreen(
 
     fun up(): Page = if (page == Page.THEMES && appearanceFromTab) lastTab else parentOf(page, lastTab)
     BackHandler(enabled = page != Page.HOME) { page = up() }
-    BackHandler(enabled = ((page == Page.DISCOVER && discoverMore) || (page == Page.TOOLBOX && solaceMore) || (page == Page.SETTINGS && settingsMore))) {
-        when (page) { Page.DISCOVER -> discoverMore = false; Page.TOOLBOX -> solaceMore = false; else -> settingsMore = false }
+    BackHandler(enabled = ((page == Page.DISCOVER && discoverMore) || (page == Page.TOOLBOX && solaceMore))) {
+        if (page == Page.DISCOVER) discoverMore = false else solaceMore = false
     }
-    // Leaving a page shown in full folds it back to its simple form.
+    // Leaving Library or Haven folds its "more" back up.
     LaunchedEffect(page) {
         if (page != Page.DISCOVER) discoverMore = false
         if (page != Page.TOOLBOX) solaceMore = false
-        if (page !in setOf(Page.SETTINGS, Page.QUOTES, Page.THEMES, Page.SCHEDULE, Page.ABOUT)) settingsMore = false
     }
 
     fun LazyListScope.header() {
@@ -1643,7 +1630,8 @@ private fun QuotesScreen(
                 else -> ReaderLine("An update is ready", "Update") { activity?.let { StoreUpdates.start(it) } }
             }
             Reader.Line.WHATS_NEW -> ReaderLine("New in this version", "Show me") {
-                WhatsNew.markSeen(prefs, BuildConfig.VERSION_CODE.toLong()); whatsNew = null; page = Page.TOOLBOX; tool = "help:features"
+                val help = whatsNew?.help?.takeIf { it.isNotBlank() } ?: "features"
+                WhatsNew.markSeen(prefs, BuildConfig.VERSION_CODE.toLong()); whatsNew = null; tool = "help:$help"
             }
             Reader.Line.PAUSED -> ReaderLine(Pause.label(pausedUntil), "Resume") { Pause.resume(context) }
             Reader.Line.LOCK_OFF -> ReaderLine("Quotes can't reach your lock screen", "Fix") { tool = "help:lockoff" }
@@ -3254,12 +3242,6 @@ private fun parentOf(page: Page, lastTab: Page): Page = when (page) {
 @Composable
 private fun LibraryLabel(text: String) {
     Text(text, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 8.dp))
-}
-
-/** A section label on Discover. */
-@Composable
-private fun DiscoverLabel(text: String) {
-    Text(text, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
 }
 
 /** Where closed-test testers meet and leave feedback. */

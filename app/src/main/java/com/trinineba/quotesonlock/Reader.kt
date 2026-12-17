@@ -106,7 +106,6 @@ object Reader {
     }
 
     fun pictureEach(prefs: QuotePrefs): Boolean = backdrop(prefs) == EACH
-    fun setPictureEach(prefs: QuotePrefs, on: Boolean) = setBackdrop(prefs, if (on) EACH else THEME)
 
     /** The quotes a thread reads from, or null for All (which follows the usual rotation). */
     fun lines(thread: ReadingThread, repo: QuoteRepository, context: Context): List<Quote>? = when (thread) {

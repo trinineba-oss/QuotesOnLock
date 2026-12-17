@@ -75,41 +75,6 @@ object TodayTips {
     fun turnOff(prefs: QuotePrefs) = prefs.raw.edit().putBoolean("tips_off", true).apply()
 }
 
-/** The tip card on Today. ✕ hides it until the app next opens (then the next tip shows). */
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-fun TodayTipCard(prefs: QuotePrefs, onOpenGuide: () -> Unit) {
-    var index by remember { mutableIntStateOf(TodayTips.current(prefs)) }
-    var hidden by remember { mutableStateOf(false) }
-    if (hidden || index < 0) return
-    val shape = RoundedCornerShape(16.dp)
-    Column(
-        Modifier.fillMaxWidth().clip(shape)
-            .background(Color(0xFF1F2A44).copy(alpha = 0.92f))
-            .border(1.dp, GuideGold.copy(alpha = 0.45f), shape)
-            .padding(start = 14.dp, top = 10.dp, bottom = 6.dp, end = 4.dp),
-    ) {
-        Row(verticalAlignment = Alignment.Top) {
-            Text(
-                buildAnnotatedString {
-                    withStyle(SpanStyle(color = GuideGold, fontWeight = FontWeight.SemiBold)) { append("Tip ${index + 1} of ${TodayTips.all.size} · ") }
-                    append(TodayTips.all[index])
-                },
-                style = MaterialTheme.typography.bodyMedium, color = Color.White, modifier = Modifier.weight(1f).padding(top = 2.dp),
-            )
-            Box(Modifier.clip(CircleShape).clickable(onClickLabel = "Dismiss this tip") { TodayTips.advance(prefs); hidden = true }.padding(horizontal = 10.dp, vertical = 4.dp)) {
-                CloseGlyph(Color.White.copy(alpha = 0.8f), "Dismiss this tip")
-            }
-        }
-        // The buttons wrap onto a second line at large text sizes, so none is pushed off the card.
-        FlowRow(verticalArrangement = Arrangement.Center) {
-            if (index < TodayTips.all.size - 1) TextButton(onClick = { TodayTips.advance(prefs); index = TodayTips.current(prefs) }) { Text("Next tip", color = GuideGold) }
-            TextButton(onClick = onOpenGuide) { Text("Open help ›", color = GuideGold) }
-            TextButton(onClick = { TodayTips.turnOff(prefs); hidden = true }) { Text("Turn off tips", color = Color.White.copy(alpha = 0.7f), fontSize = 12.sp) }
-        }
-    }
-}
-
 /** Opens this app's pages in the phone's own settings. */
 object PhoneSettings {
     fun notifications(context: android.content.Context) {
