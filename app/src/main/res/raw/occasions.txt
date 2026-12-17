@@ -1,0 +1,172 @@
+# Quotes for special occasions: occasion|the opening (or any run) of a quote's words in quotes.txt.
+# Matching ignores case, spacing and punctuation, and each line must find exactly one quote (see OccasionsTest).
+# Occasions: birthday, wedding (and anniversary), baby, graduation (and new beginnings), newyear, retirement,
+# farewell (moving and goodbyes), getwell, mother (Mother's Day), father (Father's Day). A quote may sit on several.
+
+birthday|This is the day which the LORD hath made
+birthday|Grow old along with me
+birthday|In growing old we become more foolish
+birthday|Man is a born child, his power is the power of growth
+birthday|Happy he who in youth was young
+birthday|As many kinds of wreaths
+birthday|We judge of a man's wisdom by his hope
+birthday|Seeing it is the privilege of the mind to rescue itself from old age
+birthday|One need only grow old to become gentler
+birthday|I have always been regretting that I was not as wise as the day I was born
+birthday|To know how to grow old is the master work of wisdom
+birthday|Great joy has in it the sense of immortality
+birthday|To live is to be slowly born
+birthday|I think that the heart does not grow old
+birthday|Man is born to live, not to prepare for life
+birthday|We are not born perfect
+birthday|We can be born thus more than once
+birthday|The man who views the world at fifty
+birthday|So teach us to number our days
+
+wedding|Let me not to the marriage of true minds
+wedding|Intreat me not to leave thee
+wedding|Set me as a seal upon thine heart
+wedding|Rise up, my love, my fair one, and come away. For, lo
+wedding|Charity suffereth long
+wedding|How do I love thee
+wedding|Two are better than one
+wedding|And if one prevail against him, two shall withstand him
+wedding|But let there be spaces in your togetherness
+wedding|Love one another, but make not a bond of love
+wedding|May heaven grant you in all things your heart
+wedding|Good-Nature and Evenness of Temper
+wedding|Marriage: so call I the will of the twain
+wedding|As long as there are eyes that reflect
+wedding|In marriage you are not sacrificing yourself
+wedding|Grow old along with me
+wedding|Yes, Deborah, we are now growing old
+
+baby|Lo, children are an heritage of the LORD
+baby|Your children are not your children
+baby|You are the bows
+baby|The song that lies silent in the heart of a mother
+baby|Every child comes with the message
+baby|Love children especially
+baby|Methought I saw something deeper
+baby|Where children are, there is the golden age
+baby|The fascination of children lies in this
+baby|an infant should be heir
+baby|The great man is he who does not lose his child's heart
+baby|Give a little love to a child
+baby|Children are the ones who know how to love
+baby|I have a child, a lovely one
+baby|The baby understands that its mother loves it
+baby|Do not say, "It is morning,"
+baby|The LORD bless thee, and keep thee
+baby|Train up a child in the way he should go
+
+graduation|Let us, then, be up and doing
+graduation|The beginning is the most important part of the work
+graduation|If he is indeed wise
+graduation|Vague and nebulous is the beginning of all things
+graduation|Love the art which you have learned
+graduation|In seed-time learn
+graduation|There are twenty ways of going to a point
+graduation|I am always doing what I cannot do yet
+graduation|The beginning is perhaps more difficult than anything else
+graduation|Life ought to be a continual education
+graduation|Every limit is a beginning as well as an ending
+graduation|Learning acquired in youth
+graduation|The youth you are living is a force
+graduation|I'm not afraid of storms, for I'm learning how to sail my ship
+graduation|You keep on learning and learning
+graduation|When you learn, teach, when you get, give
+graduation|If the young commenced where we left off
+graduation|Two roads diverged in a yellow wood
+graduation|If you can talk with crowds and keep your virtue
+
+newyear|Ring out, wild bells
+newyear|Ring in the valiant man and free
+newyear|The years teach much which the days never know
+newyear|To the attentive eye, each moment of the year
+newyear|Today is victory over yourself of yesterday
+newyear|The mind changes without ceasing
+newyear|Fifteen minutes a day
+newyear|Creation does not merely take place once in the beginning
+newyear|Do not say, "It is morning,"
+newyear|Remember ye not the former things
+newyear|They are new every morning
+newyear|To every thing there is a season
+
+retirement|Remember then that there ever remains for you retirement
+retirement|When the work is done
+retirement|We must humour our minds and grant them rest
+retirement|Leisure in its activity is work
+retirement|For solitude sometimes is best society
+retirement|I love to walk at my ease
+retirement|Youth is the time to study wisdom; old age is the time to practise it
+retirement|He who will not give himself leisure to be thirsty
+retirement|Yet it is in our idleness
+retirement|At gate and courtyard
+retirement|I cannot rest from travel
+retirement|Now that I have leisure and peace of mind
+retirement|To be happy in old age
+retirement|Yes, Deborah, we are now growing old
+
+farewell|The LORD watch between me and thee
+farewell|Good night, good night. Parting is such sweet sorrow
+farewell|Faithless is he that says farewell when the road darkens
+farewell|We should meet each morning as from foreign countries
+farewell|Afoot and light-hearted I take to the open road
+farewell|He is dear to me indeed who can call back the wanderer to his home
+farewell|The home is the abiding place
+farewell|Throw your dreams into space like a kite
+farewell|Perhaps home is not a place but simply an irrevocable condition
+farewell|Home is the place where, when you have to go there
+farewell|Two roads diverged in a yellow wood
+farewell|The LORD bless thee, and keep thee
+farewell|Lives of great men all remind us
+
+getwell|Illness is a long lane, but I see you at the end of it
+getwell|Your health will grow stronger
+getwell|But for one's health as you say, it is very necessary to work in the garden
+getwell|Time can mend a deal of things
+getwell|Life grows a twilight softly stealing
+getwell|Ah, heavy grief! but patience makes more light
+getwell|So God preserve us all friends long
+getwell|Look to your health
+getwell|Health is the greatest of gifts
+getwell|Nothing makes one as healthy as happiness
+getwell|It's the relationship that heals
+getwell|Healing is impossible in loneliness
+getwell|So hope for a great sea-change
+getwell|And if sickness come against thy power
+getwell|A merry heart doeth good like a medicine
+getwell|Afoot and light-hearted I take to the open road
+
+mother|The song that lies silent in the heart of a mother
+mother|Long were you a dream in your mother's sleep
+mother|The silent night has the beauty of the mother
+mother|Mother's love is peace
+mother|Oh, there is an enduring tenderness in the love of a mother
+mother|Evening, thou that bringest
+mother|The baby understands that its mother loves it
+mother|My son, hear the instruction of thy father, and forsake not the law of thy mother
+mother|Her children arise up, and call her blessed
+mother|She openeth her mouth with wisdom
+mother|As one whom his mother comforteth
+mother|Mother o' mine
+mother|A mother loves not her son because she is told
+mother|For we think back through our mothers
+mother|of love that was always there, warm like sunshine in May
+mother|I loved my aunt threefold
+
+father|Since I have been a father, I have come to understand God
+father|I believe that what we become depends on what our fathers teach us
+father|My father always used to say
+father|The noblest heritage
+father|Like as a father pitieth his children
+father|Telemachus threw his arms about his father
+father|knows his father near
+father|Old father, old artificer
+father|My son, hear the instruction of thy father
+father|Children’s children are the crown of old men
+father|The just man walketh in his integrity
+father|Train up a child in the way he should go
+father|If you can talk with crowds and keep your virtue
+father|The dotted line my father's ashplant made
