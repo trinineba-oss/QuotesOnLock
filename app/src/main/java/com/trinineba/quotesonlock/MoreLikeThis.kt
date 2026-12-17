@@ -147,7 +147,7 @@ fun MoreLikeThisSheet(start: Quote, onDismiss: () -> Unit, onFavoritesChanged: (
             Modifier.fillMaxWidth().padding(horizontal = 18.dp).padding(bottom = 28.dp).verticalScroll(scroll),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Text("MORE LIKE THIS", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary, letterSpacing = 1.2.sp)
+            Text("More like this", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
             if (trail.size > 1 || showStart) {
                 // The way you have come: tap a step to go back to it.
                 if (trail.size > 1) Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -196,7 +196,7 @@ fun MoreLikeThisSheet(start: Quote, onDismiss: () -> Unit, onFavoritesChanged: (
                         }
                     }
                 }
-                Text("AND THESE SPEAK TO IT", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary, letterSpacing = 1.2.sp)
+                Text("And these speak to it", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
             }
             if (found.isEmpty()) {
                 Text("No close matches for this one.", color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -247,7 +247,7 @@ fun MoreLikeThisRow(quote: Quote, onFavoritesChanged: () -> Unit = {}) {
     val found = remember(quote.text) { MoreLikeThis.of(context, quote) }
     var opened by remember { mutableStateOf<Quote?>(null) }
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text("MORE LIKE THIS", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary, letterSpacing = 1.2.sp)
+        Text("More like this", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             found.forEach { match ->
                 MatchCard(match, Modifier.width(230.dp), lines = 5) { opened = match }
@@ -287,7 +287,7 @@ fun EchoNote(quote: Quote, favorites: List<Quote>, onReflect: (Quote, Quote) -> 
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(Modifier.padding(horizontal = 12.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(heading.uppercase(), style = MaterialTheme.typography.labelSmall, letterSpacing = 0.6.sp, color = MaterialTheme.colorScheme.tertiary)
+            Text(heading, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.tertiary)
             Text(cardText(echo), fontFamily = BookSerif, fontSize = 14.sp, lineHeight = 20.sp, maxLines = 4, overflow = TextOverflow.Ellipsis)
             echo.byline?.let { Text("— $it", fontFamily = BookSerif, fontSize = 12.sp, color = MaterialTheme.colorScheme.primary, maxLines = 1, overflow = TextOverflow.Ellipsis) }
         }

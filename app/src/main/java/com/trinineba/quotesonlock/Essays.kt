@@ -327,7 +327,7 @@ internal fun EssayScreen(
             item { BackArrow(onBack) }
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text("ESSAY", style = MaterialTheme.typography.labelMedium, color = tint, letterSpacing = 1.2.sp)
+                    Text("Essay", style = MaterialTheme.typography.labelMedium, color = tint)
                     Text(essay.title, fontFamily = BookSerif, fontSize = 28.sp, lineHeight = 34.sp)
                     Text(
                         "${essay.minutes} min · ${voices.size} voices · written for the app",

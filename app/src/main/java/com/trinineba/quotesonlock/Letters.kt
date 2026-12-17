@@ -161,10 +161,9 @@ fun LettersScreen(onBack: () -> Unit, onOpenAuthor: (String) -> Unit, start: Str
         groups.forEach { g ->
             item(key = "g-" + g.title) {
                 Text(
-                    (g.title + if (g.years.isNotEmpty()) " · " + g.years else "").uppercase(),
+                    (g.title + if (g.years.isNotEmpty()) " · " + g.years else ""),
                     style = MaterialTheme.typography.labelMedium,
                     color = Gold,
-                    letterSpacing = 1.2.sp,
                     modifier = Modifier.padding(top = 6.dp),
                 )
             }
@@ -253,7 +252,7 @@ internal fun LetterScreen(all: List<Letter>, index: Int, prefs: QuotePrefs, onGo
             item { BackArrow(onBack) }
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text(letter.heading.uppercase(), style = MaterialTheme.typography.labelMedium, color = Gold, letterSpacing = 1.2.sp)
+                    Text(letter.heading, style = MaterialTheme.typography.labelMedium, color = Gold)
                     Text(letter.title, fontFamily = BookSerif, fontSize = 26.sp, lineHeight = 32.sp)
                     Text(
                         "${letter.minutes} min · ${Letters.sourceName(letter.source)}",

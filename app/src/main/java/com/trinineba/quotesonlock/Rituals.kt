@@ -439,10 +439,9 @@ fun RitualScreen(
                 TextButton(onClick = { close() }) { Text("Close") }
             }
             Text(
-                (step?.title ?: kind.title).uppercase(),
+                (step?.title ?: kind.title),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.primary,
-                letterSpacing = 3.sp,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
             )

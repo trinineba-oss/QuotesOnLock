@@ -172,7 +172,7 @@ fun UnstuckScreen(prefs: QuotePrefs, onBack: () -> Unit, onTool: (String) -> Uni
             }
             data.blocks.forEach { b ->
                 item(key = "b-${b.key}") {
-                    ChoiceCard(b.emoji, b.name, b.feels) { blockKey = b.key; tryIndex = 0; stage = Stage.BLOCK }
+                    ChoiceCard(b.name, b.feels) { blockKey = b.key; tryIndex = 0; stage = Stage.BLOCK }
                 }
             }
             item { MediumChips(medium, label = "I'm making:") { setMedium(it) } }
@@ -225,10 +225,10 @@ fun UnstuckScreen(prefs: QuotePrefs, onBack: () -> Unit, onTool: (String) -> Uni
                         OutlinedButton(onClick = { card = Unstuck.prompt(data, medium, card) }) { Text("↻ Another") }
                     }
                 }
-                item { Text("MORE FOR THE BLANK PAGE", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary, letterSpacing = 1.2.sp) }
-                item { ChoiceCard("✍️", "Morning pages", "Three pages, first thing, about anything") { onTool("practice:pages") } }
+                item { Text("More for the blank page", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary) }
+                item { ChoiceCard("Morning pages", "Three pages, first thing, about anything") { onTool("practice:pages") } }
                 item {
-                    Looking.all(context).firstOrNull()?.let { sc -> ChoiceCard("🔍", "Slow looking", "A few quiet minutes with one painting") { onTool("look:${sc.key}") } }
+                    Looking.all(context).firstOrNull()?.let { sc -> ChoiceCard("Slow looking", "A few quiet minutes with one painting") { onTool("look:${sc.key}") } }
                 }
             }
         }
@@ -253,13 +253,12 @@ fun UnstuckScreen(prefs: QuotePrefs, onBack: () -> Unit, onTool: (String) -> Uni
 }
 
 @Composable
-private fun ChoiceCard(emoji: String, title: String, sub: String, onClick: () -> Unit) {
+private fun ChoiceCard(title: String, sub: String, onClick: () -> Unit) {
     Row(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh)
             .clickable(onClickLabel = title, onClick = onClick).padding(horizontal = 14.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(emoji, fontSize = 22.sp, modifier = Modifier.padding(end = 12.dp))
         Column(Modifier.weight(1f)) {
             Text(title, style = MaterialTheme.typography.titleMedium)
             Text(sub, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -293,7 +292,7 @@ private fun TryCard(text: String, why: String, onStart: (Int) -> Unit) {
             .background(Brush.linearGradient(listOf(Color(0xFF2E4A3E), Color(0xFF24384A)))).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        Text("TRY THIS NOW", color = Color(0xFFBFE3CF), style = MaterialTheme.typography.labelMedium, letterSpacing = 1.2.sp)
+        Text("Try this now", color = Color(0xFFBFE3CF), style = MaterialTheme.typography.labelMedium)
         Text(text, color = Color.White, fontFamily = BookSerif, fontSize = 19.sp, lineHeight = 26.sp)
         Text(why, color = Color.White.copy(alpha = 0.8f), style = MaterialTheme.typography.bodySmall)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -387,7 +386,6 @@ private fun DoneStage(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
-            Text("🌱", fontSize = 44.sp)
             Text("You made something.", fontFamily = BookSerif, fontSize = 26.sp, modifier = Modifier.padding(top = 8.dp))
             Text(
                 "That's the whole job today. Tomorrow it will be a little easier to begin.",

@@ -339,7 +339,7 @@ private fun Stat(value: String, label: String, modifier: Modifier) {
 
 @Composable
 private fun LearnLabel(text: String) {
-    Text(text.uppercase(), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary, letterSpacing = 1.2.sp)
+    Text(text, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
 }
 
 /** The idea or myth itself, as on its page: title, words, originator. */
@@ -360,7 +360,7 @@ private fun Takeaway(text: String) {
         Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.primary.copy(alpha = 0.10f)).padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        Text("TAKEAWAY", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary, letterSpacing = 1.2.sp)
+        Text("Takeaway", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
         Text(text, style = MaterialTheme.typography.bodyMedium, lineHeight = 21.sp)
     }
 }
@@ -555,7 +555,7 @@ private fun FeedScreen(prefs: QuotePrefs, bundled: List<Quote>, onBack: () -> Un
                 ) {
                     Text(
                         (if (q.isIdea) q.category?.label ?: "" else "Quote") + (q.era?.let { " · $it" } ?: ""),
-                        style = MaterialTheme.typography.labelMedium, letterSpacing = 1.2.sp, color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f),
+                        style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f),
                     )
                     q.title?.let { Text(it, fontFamily = BookSerif, fontSize = 26.sp, color = MaterialTheme.colorScheme.onPrimaryContainer) }
                     Text(
@@ -566,7 +566,7 @@ private fun FeedScreen(prefs: QuotePrefs, bundled: List<Quote>, onBack: () -> Un
                     q.byline?.let { Text("— $it", fontFamily = BookSerif, fontSize = 14.sp, color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.85f)) }
                     Spacer(Modifier.weight(1f))
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        TextButton(onClick = { repo.toggleFavorite(q); savedTick++ }) { Text(if (saved) "♥ Saved" else "♡ Save") }
+                        TextButton(onClick = { repo.toggleFavorite(q); savedTick++ }) { Text(if (saved) "Saved" else "Save") }
                         TextButton(onClick = { listsFor = q }) { Text("+ Collection") }
                         if (q.title in lessonRefs) TextButton(onClick = { onLearn(q.title!!) }) { Text("Learn this ›") }
                     }
@@ -636,9 +636,9 @@ private fun TopicScreen(title: String, prefs: QuotePrefs, bundled: List<Quote>, 
             SoftCard(Modifier.fillMaxWidth(), onClick = { if (q != null) opened = q }) {
                 Column(Modifier.padding(horizontal = 14.dp, vertical = 11.dp)) {
                     Text(
-                        (if (q?.isIdea == true) (when (q.category?.group) { QuoteGroup.MYTHS -> "MYTH · "; QuoteGroup.FOLKLORE -> "TALE · "; else -> "IDEA · " }) + (q.category?.label ?: "").uppercase()
-                        else "QUOTE · " + (authorName(q?.byline) ?: "").uppercase()),
-                        style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary, letterSpacing = 1.sp,
+                        (if (q?.isIdea == true) (when (q.category?.group) { QuoteGroup.MYTHS -> "Myth · "; QuoteGroup.FOLKLORE -> "Tale · "; else -> "Idea · " }) + (q.category?.label ?: "")
+                        else "Quote · " + (authorName(q?.byline) ?: "")),
+                        style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary,
                     )
                     Text(
                         (q?.title ?: q?.shownText ?: step.ref) + if (step.isIdea && (progress[step.ref]?.box ?: 0) > 0) "  ✓" else "",

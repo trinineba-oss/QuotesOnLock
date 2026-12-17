@@ -264,14 +264,14 @@ fun AffirmScreen(prefs: QuotePrefs, onBack: () -> Unit, onFinished: () -> Unit, 
                 Text("Each line was first said by someone who needed it too.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             sets.forEach { s ->
-                item(key = "s-${s.key}") { NeedCard(s.emoji, s.name, s.forWhat) { setKey = s.key; index = 0; stage = AffirmStage.LINES } }
+                item(key = "s-${s.key}") { NeedCard(s.name, s.forWhat) { setKey = s.key; index = 0; stage = AffirmStage.LINES } }
             }
             item(key = "s-mine") {
-                NeedCard("💛", "My own", if (mine.isEmpty()) "the ones you keep or write" else "the ones you've kept or written · ${mine.size}") {
+                NeedCard("My own", if (mine.isEmpty()) "the ones you keep or write" else "the ones you've kept or written · ${mine.size}") {
                     if (mine.isEmpty()) { sayText = ""; sayBy = ""; stage = AffirmStage.WRITE } else { setKey = "mine"; index = 0; stage = AffirmStage.LINES }
                 }
             }
-            item { TextButton(onClick = { sayText = ""; sayBy = ""; stage = AffirmStage.WRITE }) { Text("✎ Write my own") } }
+            item { TextButton(onClick = { sayText = ""; sayBy = ""; stage = AffirmStage.WRITE }) { Text("Write my own") } }
             item { AffirmSettings(prefs, askNotifications) }
         }
 
@@ -300,9 +300,9 @@ fun AffirmScreen(prefs: QuotePrefs, onBack: () -> Unit, onFinished: () -> Unit, 
                         val isKept = remember(refresh, a.text) { a.text in Affirm.kept(prefs) }
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                             Button(onClick = { sayText = a.text; sayBy = a.by; stage = AffirmStage.SAY }) { Text("▶ Say it with me") }
-                            if (a.by != "Written by you") OutlinedButton(onClick = { Affirm.toggleKeep(prefs, a.text); refresh++ }) { Text(if (isKept) "♥ Kept" else "♡ Keep") }
+                            if (a.by != "Written by you") OutlinedButton(onClick = { Affirm.toggleKeep(prefs, a.text); refresh++ }) { Text(if (isKept) "Kept" else "Keep") }
                         }
-                        TextButton(onClick = { sayText = a.text; sayBy = a.by; stage = AffirmStage.WRITE }) { Text("✎ Make it mine") }
+                        TextButton(onClick = { sayText = a.text; sayBy = a.by; stage = AffirmStage.WRITE }) { Text("Make it mine") }
                     }
                 }
                 item {
@@ -344,13 +344,12 @@ fun AffirmScreen(prefs: QuotePrefs, onBack: () -> Unit, onFinished: () -> Unit, 
 }
 
 @Composable
-private fun NeedCard(emoji: String, title: String, sub: String, onClick: () -> Unit) {
+private fun NeedCard(title: String, sub: String, onClick: () -> Unit) {
     Row(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh)
             .clickable(onClickLabel = title, onClick = onClick).padding(horizontal = 14.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(emoji, fontSize = 22.sp, modifier = Modifier.padding(end = 12.dp))
         Column(Modifier.weight(1f)) {
             Text(title, style = MaterialTheme.typography.titleMedium)
             Text(sub, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -367,7 +366,7 @@ private fun AffirmSettings(prefs: QuotePrefs, askNotifications: () -> Unit) {
     var minute by remember { mutableIntStateOf(Affirm.morningMinute(prefs)) }
     var onToday by remember { mutableStateOf(prefs.raw.getBoolean("affirm_today", false)) }
     Column(verticalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(top = 8.dp)) {
-        Text("USE MY AFFIRMATIONS", style = MaterialTheme.typography.labelMedium, letterSpacing = 1.2.sp, color = MaterialTheme.colorScheme.primary)
+        Text("Use my affirmations", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
         SwitchRow("Show on the lock screen", "The ones you write join your own quotes, in with the rest", lock) { lock = it; Affirm.setOnLock(prefs, it) }
         SwitchRow("A morning affirmation", if (hour >= 0) String.format(Locale.US, "A quiet notification at %d:%02d", hour, minute) else "A quiet notification with today's line", hour >= 0) { on ->
             hour = if (on) 7 else -1; minute = 30
@@ -439,7 +438,6 @@ private fun SayWithMe(text: String, by: String, onDone: () -> Unit) {
             verticalArrangement = Arrangement.Center,
         ) {
             if (finished) {
-                Text("🌱", fontSize = 40.sp)
                 Text("Carry it with you today.", fontFamily = BookSerif, fontSize = 22.sp, modifier = Modifier.padding(top = 8.dp, bottom = 18.dp))
             } else {
                 Text(

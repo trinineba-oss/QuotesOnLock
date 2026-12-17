@@ -279,16 +279,17 @@ fun NotesScreen(onBack: () -> Unit, onOpenAuthor: (String) -> Unit) {
 
 @Composable
 private fun NotesLabel(text: String) {
-    Text(text.uppercase(), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary, letterSpacing = 1.2.sp)
+    Text(text, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
 }
 
 @Composable
 private fun NoteCard(note: Note, bundled: List<Quote>, onClick: () -> Unit) {
     SoftCard(Modifier.fillMaxWidth(), onClick = onClick) {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            if (note.isReflection) NotesLabel("Reflection · " + DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(note.id)))
+            if (note.isReflection) NotesLabel((if (note.pinned) "Pinned · " else "") + "Reflection · " + DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(note.id)))
+            else if (note.pinned) NotesLabel("Pinned")
             Text(
-                (if (note.pinned) "📌 " else "") + note.title.ifBlank { note.body.lineSequence().firstOrNull { it.isNotBlank() }?.take(40) ?: "Untitled" },
+                note.title.ifBlank { note.body.lineSequence().firstOrNull { it.isNotBlank() }?.take(40) ?: "Untitled" },
                 fontWeight = FontWeight.SemiBold,
                 maxLines = if (note.isReflection) 2 else 1,
                 overflow = TextOverflow.Ellipsis,
@@ -406,8 +407,8 @@ private fun NoteEditor(id: Long, prefs: QuotePrefs, bundled: List<Quote>, onBack
                             containerColor = MaterialTheme.colorScheme.primary,
                             contentColor = MaterialTheme.colorScheme.onPrimary,
                         ) else ButtonDefaults.textButtonColors(),
-                    ) { Text(if (reading) "📖 Reading" else "📖 Read") }
-                    TextButton(onClick = { picking = false }) { Text(if (reading || !landscape) "❝ Add" else "❝ Add a quote") }
+                    ) { Text(if (reading) "Reading" else "Read") }
+                    TextButton(onClick = { picking = false }) { Text(if (reading || !landscape) "Add" else "Add a quote") }
                     if (!reading) TextButton(onClick = { picking = true }) { Text("Add an idea") }
                     TextButton(onClick = {
                         val t = body.text
@@ -436,7 +437,7 @@ private fun NoteEditor(id: Long, prefs: QuotePrefs, bundled: List<Quote>, onBack
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         BackArrow(leave)
                         Box(Modifier.weight(1f))
-                        TextButton(onClick = { pinned = !pinned; persist() }) { Text(if (pinned) "📌 Pinned" else "Pin") }
+                        TextButton(onClick = { pinned = !pinned; persist() }) { Text(if (pinned) "Pinned" else "Pin") }
                         TextButton(onClick = { confirmDelete = true }) { Text("Delete") }
                         TextButton(onClick = leave) { Text("Done") }
                     }
@@ -501,7 +502,7 @@ private fun NoteEditor(id: Long, prefs: QuotePrefs, bundled: List<Quote>, onBack
                                     q.byline?.let { Text("— $it ›", fontFamily = BookSerif, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary) }
                                 }
                             }
-                            TextButton(onClick = { refs = refs - ref; persist() }) { Text("✕") }
+                            TextButton(onClick = { refs = refs - ref; persist() }) { CloseGlyph(label = "Remove") }
                         }
                     }
                 }
@@ -578,7 +579,7 @@ private fun NoteReader(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("Reading", style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
                 if (source == "mix" || source.startsWith("subject:")) TextButton(onClick = { seed = System.currentTimeMillis() }) { Text("Shuffle") }
-                TextButton(onClick = onClose) { Text("✕") }
+                TextButton(onClick = onClose) { CloseGlyph() }
             }
             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 FilterChip(selected = source == "mix", onClick = { source = "mix" }, label = { Text("Mix") })
@@ -593,7 +594,7 @@ private fun NoteReader(
                         }
                     }
                 }
-                FilterChip(selected = source == "search", onClick = { source = "search" }, label = { Text("🔍 Search") })
+                FilterChip(selected = source == "search", onClick = { source = "search" }, label = { Text("Search") })
             }
             if (source == "search") {
                 OutlinedTextField(

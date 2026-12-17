@@ -382,10 +382,9 @@ internal fun MoreAbout(key: String, more: String, color: Color = Color.Unspecifi
     var open by rememberSaveable(key) { mutableStateOf(false) }
     Column {
         Text(
-            if (open) "LESS ‹" else label,
+            if (open) "Less" else label,
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.primary,
-            letterSpacing = 1.2.sp,
             modifier = Modifier.clickable(onClickLabel = if (open) "Hide the fuller explanation" else "Show a fuller explanation") { open = !open }
                 .padding(vertical = 4.dp),
         )

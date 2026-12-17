@@ -143,7 +143,7 @@ fun ReadingPathsScreen(onBack: () -> Unit, onOpenAuthor: (String) -> Unit, start
 
 @Composable
 private fun SectionLabel(text: String) {
-    Text(text.uppercase(), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary, letterSpacing = 1.2.sp)
+    Text(text, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
 }
 
 @Composable

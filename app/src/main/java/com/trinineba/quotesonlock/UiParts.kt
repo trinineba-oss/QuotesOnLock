@@ -248,7 +248,7 @@ internal fun FoldingCard(
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(label.uppercase(), style = MaterialTheme.typography.labelSmall, letterSpacing = 1.2.sp, color = accent, maxLines = 1)
+            Text(label, style = MaterialTheme.typography.labelSmall, color = accent, maxLines = 1)
             if (folded && teaser != null) {
                 Text(
                     "  ·  $teaser",
@@ -702,4 +702,10 @@ internal fun PanelRow(@DrawableRes icon: Int, title: String, subtitle: String, f
         }
         Text("›", fontSize = 18.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
+}
+
+/** The one close mark: a line icon TalkBack reads by [label], instead of a typed ✕. */
+@Composable
+internal fun CloseGlyph(color: Color = MaterialTheme.colorScheme.onSurfaceVariant, label: String = "Close") {
+    Icon(painterResource(R.drawable.ic_close), contentDescription = label, tint = color, modifier = Modifier.size(18.dp))
 }

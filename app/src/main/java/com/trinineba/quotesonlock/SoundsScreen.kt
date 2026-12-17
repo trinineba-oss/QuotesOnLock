@@ -153,7 +153,7 @@ fun SoundsScreen(prefs: QuotePrefs, onSleep: () -> Unit = {}, onBack: () -> Unit
                                     SoundPlayer.toggleLayer(context, layer.sound)
                                 },
                                 contentAlignment = Alignment.Center,
-                            ) { Text("✕", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                            ) { CloseGlyph() }
                         }
                     }
                     Row(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.End) {
@@ -176,7 +176,7 @@ fun SoundsScreen(prefs: QuotePrefs, onSleep: () -> Unit = {}, onBack: () -> Unit
                         }
                         SoftCard(Modifier.fillMaxWidth()) {
                             Text(
-                                "🎧 Binaural beats only work with headphones: each ear hears a slightly different tone.",
+                                "Binaural beats only work with headphones: each ear hears a slightly different tone.",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.padding(horizontal = 12.dp, vertical = 9.dp),
@@ -226,7 +226,7 @@ fun SoundsScreen(prefs: QuotePrefs, onSleep: () -> Unit = {}, onBack: () -> Unit
                                     saved = saved.filterIndexed { j, _ -> j != i }; prefs.savedMixes = saved
                                 },
                                 contentAlignment = Alignment.Center,
-                            ) { Text("✕", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                            ) { CloseGlyph() }
                         }
                     }
                 }

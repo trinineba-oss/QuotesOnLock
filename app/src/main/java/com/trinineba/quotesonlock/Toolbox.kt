@@ -532,7 +532,7 @@ fun LifelineScreen(prefs: QuotePrefs, repo: QuoteRepository, onBack: () -> Unit)
 private fun SettingsBlock(title: String, content: @Composable () -> Unit) {
     SoftCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text(title.uppercase(), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+            Text(title, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
             content()
         }
     }

@@ -97,10 +97,9 @@ fun TodayTipCard(prefs: QuotePrefs, onOpenGuide: () -> Unit) {
                 },
                 style = MaterialTheme.typography.bodyMedium, color = Color.White, modifier = Modifier.weight(1f).padding(top = 2.dp),
             )
-            Text(
-                "✕", color = Color.White.copy(alpha = 0.8f), fontSize = 16.sp,
-                modifier = Modifier.clip(CircleShape).clickable(onClickLabel = "Dismiss this tip") { TodayTips.advance(prefs); hidden = true }.padding(horizontal = 10.dp, vertical = 2.dp),
-            )
+            Box(Modifier.clip(CircleShape).clickable(onClickLabel = "Dismiss this tip") { TodayTips.advance(prefs); hidden = true }.padding(horizontal = 10.dp, vertical = 4.dp)) {
+                CloseGlyph(Color.White.copy(alpha = 0.8f), "Dismiss this tip")
+            }
         }
         // The buttons wrap onto a second line at large text sizes, so none is pushed off the card.
         FlowRow(verticalArrangement = Arrangement.Center) {

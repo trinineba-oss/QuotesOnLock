@@ -130,7 +130,7 @@ private val Soft: Color @Composable get() = MaterialTheme.colorScheme.onSurfaceV
 
 @Composable
 private fun Label(text: String, modifier: Modifier = Modifier) {
-    Text(text.uppercase(), style = MaterialTheme.typography.labelMedium, letterSpacing = 1.2.sp, color = Accent, modifier = modifier)
+    Text(text, style = MaterialTheme.typography.labelMedium, color = Accent, modifier = modifier)
 }
 
 /** The notebooks: what he studied, as a grid of themes, and today's page. */
@@ -268,7 +268,7 @@ private fun LeoPage(
             items(h.paras) { p ->
                 when {
                     p == "…" -> Text("…", fontFamily = BookSerif, fontSize = 18.sp, color = Soft)
-                    Leonardo.isHeading(p) -> Text(p, style = MaterialTheme.typography.labelMedium, letterSpacing = 1.sp, color = accent)
+                    Leonardo.isHeading(p) -> Text(p, style = MaterialTheme.typography.labelMedium, color = accent)
                     else -> {
                         val lines = remember(p) { Leonardo.linesIn(bundled, p) }
                         val text = remember(p, lines, accent) {

@@ -92,7 +92,7 @@ object Trails {
 
 @Composable
 private fun TrailLabel(text: String, modifier: Modifier = Modifier) {
-    Text(text.uppercase(), style = MaterialTheme.typography.labelMedium, letterSpacing = 1.2.sp, color = MaterialTheme.colorScheme.primary, modifier = modifier)
+    Text(text, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary, modifier = modifier)
 }
 
 /** A card for a step: the idea's title and the sentence that leads to it. */

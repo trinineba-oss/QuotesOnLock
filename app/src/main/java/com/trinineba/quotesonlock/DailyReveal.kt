@@ -92,10 +92,9 @@ fun DailyRevealOverlay(quote: Quote, onDone: () -> Unit) {
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Text(
-                    "TODAY",
+                    "Today",
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.primary,
-                    letterSpacing = 3.sp,
                     modifier = Modifier.graphicsLayer { alpha = (shown.value * 2f).coerceAtMost(1f) },
                 )
                 quote.title?.let { Text(it, style = MaterialTheme.typography.titleLarge, fontFamily = BookSerif, textAlign = TextAlign.Center) }

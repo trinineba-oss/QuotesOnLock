@@ -96,7 +96,7 @@ fun HowThingsScreen(onBack: () -> Unit, onOpenAuthor: (String) -> Unit, start: S
         sections.forEach { section ->
             item(key = "s-" + section.title) {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(section.title.uppercase(), style = MaterialTheme.typography.labelMedium, color = Color(section.tint), letterSpacing = 1.2.sp)
+                    Text(section.title, style = MaterialTheme.typography.labelMedium, color = Color(section.tint))
                     LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         items(section.things, key = { it.ref }) { t ->
                             val done = t.ref in checked

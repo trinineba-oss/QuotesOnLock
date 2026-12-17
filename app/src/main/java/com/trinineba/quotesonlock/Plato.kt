@@ -129,7 +129,7 @@ private val PSoft: Color @Composable get() = MaterialTheme.colorScheme.onSurface
 
 @Composable
 private fun PLabel(text: String, modifier: Modifier = Modifier) {
-    Text(text.uppercase(), style = MaterialTheme.typography.labelMedium, letterSpacing = 1.2.sp, color = PAccent, modifier = modifier)
+    Text(text, style = MaterialTheme.typography.labelMedium, color = PAccent, modifier = modifier)
 }
 
 @Composable
@@ -304,7 +304,7 @@ private fun PlatoSceneScreen(s: PlatoScene, list: List<PlatoScene>, onGo: (Plato
                     }
                 }
                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    turn?.let { Text(it.first, style = MaterialTheme.typography.labelMedium, letterSpacing = 1.2.sp, color = accent) }
+                    turn?.let { Text(it.first, style = MaterialTheme.typography.labelMedium, color = accent) }
                     Text(text, fontFamily = BookSerif, fontSize = readerSize(17f), lineHeight = readerSize(27f))
                 }
             }

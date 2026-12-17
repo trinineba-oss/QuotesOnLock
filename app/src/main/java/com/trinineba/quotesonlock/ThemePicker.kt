@@ -159,7 +159,7 @@ private fun TileStrip(items: List<AppTheme?>, selected: AppTheme?, sameAs: AppTh
 @Composable
 private fun GroupLabel(name: String, count: Int, rows: Boolean) {
     Row(Modifier.fillMaxWidth().padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text(name.uppercase(), style = MaterialTheme.typography.labelSmall, letterSpacing = 1.2.sp, color = MaterialTheme.colorScheme.primary, modifier = Modifier.weight(1f))
+        Text(name, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary, modifier = Modifier.weight(1f))
         if (rows && count > 3) Text("$count ›", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
@@ -209,7 +209,7 @@ private fun ThemePreview(t: AppTheme, onTryOn: (() -> Unit)?, onUse: () -> Unit,
                     Modifier.size(44.dp).clip(androidx.compose.foundation.shape.CircleShape)
                         .background(Color(0x66000000)).clickable(onClickLabel = "Close", onClick = onClose),
                     contentAlignment = Alignment.Center,
-                ) { Text("✕", color = Color.White, fontSize = 16.sp) }
+                ) { CloseGlyph(Color.White) }
             }
             Box(
                 Modifier.weight(1f).fillMaxWidth(0.62f).padding(top = 4.dp, bottom = 8.dp)

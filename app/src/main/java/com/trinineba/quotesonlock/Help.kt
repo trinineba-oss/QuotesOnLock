@@ -410,7 +410,7 @@ private fun LockSwitchRow(on: Boolean, onLock: (Boolean) -> Unit) {
 
 @Composable
 private fun HelpKind(text: String) {
-    Text(text, style = MaterialTheme.typography.labelSmall, letterSpacing = 1.sp, color = MaterialTheme.colorScheme.primary)
+    Text(text, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
 }
 
 @Composable
@@ -429,7 +429,7 @@ private fun FeaturesEntry(title: String, summary: String, onClick: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(Modifier.size(32.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primary.copy(alpha = 0.18f)), contentAlignment = Alignment.Center) {
-            Text("✦", color = MaterialTheme.colorScheme.primary, fontSize = 15.sp)
+            Icon(painterResource(R.drawable.ic_explore), contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp))
         }
         Column(Modifier.weight(1f).padding(start = 12.dp)) {
             Text(title, style = MaterialTheme.typography.bodyLarge)

@@ -1,5 +1,8 @@
 package com.trinineba.quotesonlock
 
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Icon
+import androidx.compose.ui.res.painterResource
 import android.content.Context
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
@@ -183,7 +186,7 @@ fun LibraryScreen(onBack: () -> Unit, onOpen: (String) -> Unit) {
                     Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable(onClickLabel = "Open $label") { onOpen(route) }.padding(vertical = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text("★", color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(end = 10.dp))
+                    Icon(painterResource(R.drawable.ic_bookmark), contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(end = 10.dp).size(18.dp))
                     Text(label, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f), maxLines = 2, overflow = TextOverflow.Ellipsis)
                 }
             }
@@ -193,7 +196,7 @@ fun LibraryScreen(onBack: () -> Unit, onOpen: (String) -> Unit) {
 
 @Composable
 private fun LibLabel(text: String) {
-    Text(text.uppercase(), style = MaterialTheme.typography.labelMedium, letterSpacing = 1.2.sp, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 6.dp))
+    Text(text, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 6.dp))
 }
 
 /** Bookmarks as (key, label, route), resolved against the rooms' contents. */
@@ -244,7 +247,7 @@ fun BookScreen(bookId: String, onBack: () -> Unit, onOpenEssay: (String) -> Unit
     ToolScreen(book.title, onBack) {
         item {
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text("${book.author} · ${book.translation}".uppercase(), style = MaterialTheme.typography.labelMedium, letterSpacing = 1.2.sp, color = MaterialTheme.colorScheme.primary)
+                Text("${book.author} · ${book.translation}", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
                 book.intro.forEach { Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
             }
         }
@@ -331,7 +334,7 @@ private fun BookChapterScreen(book: Book, index: Int, onGo: (Int) -> Unit, onBac
                 item { BackArrow(onBack) }
                 item {
                     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Text(book.title.uppercase(), style = MaterialTheme.typography.labelMedium, letterSpacing = 1.2.sp, color = MaterialTheme.colorScheme.primary)
+                        Text(book.title, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
                         Text(c.title, fontFamily = BookSerif, fontSize = 24.sp, lineHeight = 30.sp)
                     }
                 }

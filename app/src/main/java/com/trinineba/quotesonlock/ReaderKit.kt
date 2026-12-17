@@ -171,11 +171,11 @@ fun PassageSelection(source: String, bookTitle: String, content: @Composable () 
                     TextButton(onClick = {
                         selected(copy)?.let { message = if (Reading.savePassage(context, it, source)) "Saved. It's in Yours › Saved quotes" else "Already saved" }
                         menu = null
-                    }) { Text("♡ Save") }
+                    }) { Text("Save") }
                     TextButton(onClick = {
                         selected(copy)?.let { Reading.notePassage(context, it, source, bookTitle); message = "Added to Notes" }
                         menu = null
-                    }) { Text("✎ Note") }
+                    }) { Text("Note") }
                     TextButton(onClick = { copy(); message = "Copied"; menu = null }) { Text("Copy") }
                     TextButton(onClick = { selected(copy)?.let { Reading.sharePassage(context, it, source) }; menu = null }) { Text("Share") }
                 }

@@ -1473,7 +1473,7 @@ private fun QuotesScreen(
                 Box(
                     Modifier.size(48.dp).clickable(onClickLabel = "Close the hint") { shown = false },
                     contentAlignment = Alignment.Center,
-                ) { Text("✕", color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                ) { CloseGlyph() }
             }
         }
     }
@@ -1954,7 +1954,7 @@ private fun QuotesScreen(
                 SoftCard(Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text("HOW OFTEN", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary, modifier = Modifier.weight(1f))
+                            Text("How often", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary, modifier = Modifier.weight(1f))
                             Box(
                                 Modifier.size(32.dp).clip(CircleShape).clickable(onClickLabel = if (why) "Hide the explanation" else "What this means") { why = !why },
                                 contentAlignment = Alignment.Center,
@@ -2121,8 +2121,8 @@ private fun QuotesScreen(
             Column(Modifier.fillMaxWidth().padding(start = 12.dp, end = 4.dp, bottom = 12.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        ("Preview · " + (if (lock) "Lock screen · " else "") + shown.label).uppercase(),
-                        style = MaterialTheme.typography.labelSmall.copy(shadow = shade), color = label, letterSpacing = 1.2.sp,
+                        ("Preview · " + (if (lock) "Lock screen · " else "") + shown.label),
+                        style = MaterialTheme.typography.labelSmall.copy(shadow = shade), color = label,
                         maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f),
                     )
                     IconButton(onClick = onHide, modifier = Modifier.size(36.dp)) {
@@ -2503,7 +2503,7 @@ private fun QuotesScreen(
                         }
                     }
                     Text("Move it if it overlaps your clock or notifications.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    Text("ON THE HOME SCREEN", style = MaterialTheme.typography.labelSmall, letterSpacing = 1.2.sp, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 6.dp))
+                    Text("On the home screen", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 6.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         listOf("top" to "Quote at the top", "none" to "Picture only").forEach { (v, label) ->
                             FilterChip(selected = wallpaperHome == v, onClick = { wallpaperHome = v; prefs.wallpaperHome = v }, label = { Text(label) })
@@ -2518,7 +2518,7 @@ private fun QuotesScreen(
                     }
                 }
                 if (theme.motionLabel != null || prefs.lockTheme?.motionLabel != null) {
-                    Text("MOVING PICTURE", style = MaterialTheme.typography.labelSmall, letterSpacing = 1.2.sp, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 6.dp))
+                    Text("Moving picture", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 6.dp))
                     Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         listOf("all" to "Everywhere", "lock" to "Lock screen only", "still" to "Still").forEach { (v, label) ->
                             FilterChip(selected = wallpaperMotion == v, onClick = { wallpaperMotion = v; prefs.wallpaperMotion = v }, label = { Text(label) })
@@ -3257,7 +3257,7 @@ private fun LibraryLabel(text: String) {
 /** A section label on Discover. */
 @Composable
 private fun DiscoverLabel(text: String) {
-    Text(text.uppercase(), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary, letterSpacing = 1.2.sp)
+    Text(text, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
 }
 
 /** Where closed-test testers meet and leave feedback. */
