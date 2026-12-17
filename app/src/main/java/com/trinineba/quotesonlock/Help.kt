@@ -67,7 +67,7 @@ sealed class HelpPart {
     class Toggle(val which: String) : HelpPart()
     class Go(val label: String, val route: String) : HelpPart()
     class Head(val text: String) : HelpPart()
-    /** A row that opens a feature and says where it lives; [whereSimple] when Simple puts it elsewhere. */
+    /** A row that opens a feature and says where it lives ([whereSimple] is kept for older help files; Simple has retired). */
     class Feature(val name: String, val line: String, val route: String, val where: String, val whereSimple: String) : HelpPart()
 }
 
@@ -110,8 +110,7 @@ class HelpResults(val settings: List<HelpSetting> = emptyList(), val articles: L
 object Help {
     val topics = listOf(
         HelpTopic("today", "Today", "Your quote"),
-        HelpTopic("discover", "Discover", "Read & explore"),
-        HelpTopic("yours", "Yours", "What you keep"),
+        HelpTopic("discover", "Library", "Read, explore, keep"),
         HelpTopic("solace", "Haven", "Calm & sleep"),
         HelpTopic("lock", "Lock screen", "& widgets"),
         HelpTopic("settings", "Settings", "& backup"),
@@ -304,7 +303,6 @@ private fun LazyListScope.helpArticle(
     item(key = "ha-title-" + a.key) { Text(a.title, fontFamily = BookSerif, fontSize = 25.sp, lineHeight = 31.sp) }
     item(key = "ha-body-" + a.key) {
         val context = LocalContext.current
-        val simple = remember { AppMode.simple(QuotePrefs(context)) }
         var phone by rememberSaveable(a.key) { mutableStateOf(a.parts.filterIsInstance<HelpPart.Phone>().firstOrNull()?.phone) }
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             var phonesShown = false
@@ -329,7 +327,7 @@ private fun LazyListScope.helpArticle(
                     }
                     is HelpPart.Go -> Unit
                     is HelpPart.Head -> HelpLabel(p.text)
-                    is HelpPart.Feature -> FeatureRow(p, simple) { if (p.route.startsWith("help:")) open(p.route.removePrefix("help:")) else onRoute(p.route) }
+                    is HelpPart.Feature -> FeatureRow(p) { if (p.route.startsWith("help:")) open(p.route.removePrefix("help:")) else onRoute(p.route) }
                 }
             }
             if (buttons.isNotEmpty()) FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -417,7 +415,7 @@ private fun HelpKind(text: String) {
 
 @Composable
 internal fun HelpLabel(text: String) {
-    Text(text.uppercase(), style = MaterialTheme.typography.labelMedium, letterSpacing = 1.4.sp, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 6.dp))
+    Text(text, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 6.dp))
 }
 
 /** "What else can it do?" on Help home: an invitation, edged in the accent colour. */
@@ -443,7 +441,7 @@ private fun FeaturesEntry(title: String, summary: String, onClick: () -> Unit) {
 
 /** One feature in "What else can it do?": its name, what it's for, and where it lives in this mode. */
 @Composable
-private fun FeatureRow(f: HelpPart.Feature, simple: Boolean, onClick: () -> Unit) {
+private fun FeatureRow(f: HelpPart.Feature, onClick: () -> Unit) {
     Row(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh)
             .clickable(onClickLabel = "Open " + f.name, onClick = onClick).padding(horizontal = 14.dp, vertical = 10.dp),
@@ -453,7 +451,7 @@ private fun FeatureRow(f: HelpPart.Feature, simple: Boolean, onClick: () -> Unit
             Text(f.name, style = MaterialTheme.typography.bodyLarge)
             Text(f.line, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Text(
-                (if (simple) f.whereSimple else f.where).uppercase(),
+                f.where,
                 style = MaterialTheme.typography.labelSmall, letterSpacing = 0.6.sp, color = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.padding(top = 3.dp),
             )
@@ -492,7 +490,7 @@ internal fun helpTopicFor(pageName: String): String = when (pageName) {
     "SCHEDULE" -> "topic:lock"
     "THEMES", "SETTINGS", "ABOUT" -> "topic:settings"
     "QUOTES" -> "who"
-    "FAVORITES", "MINE", "YOURS" -> "topic:yours"
+    "FAVORITES", "MINE", "YOURS" -> "topic:discover"
     "TOOLBOX" -> "topic:solace"
     "DISCOVER" -> "topic:discover"
     else -> "topic:today"

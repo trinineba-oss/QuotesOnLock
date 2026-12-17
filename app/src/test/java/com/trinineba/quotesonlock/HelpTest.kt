@@ -83,11 +83,13 @@ class HelpTest {
         val a = book.article(Help.FEATURES)!!
         val rows = a.parts.filterIsInstance<HelpPart.Feature>()
         assertTrue(rows.size >= 20)
-        assertEquals(5, a.parts.filterIsInstance<HelpPart.Head>().size)
-        // Every row says where it lives, in both modes.
-        rows.forEach { assertTrue(it.name, it.where.isNotBlank() && it.whereSimple.isNotBlank() && it.line.isNotBlank()) }
-        assertTrue(rows.any { it.where != it.whereSimple })
+        // Today, Library, Haven and your phone.
+        assertEquals(listOf("Today", "Library", "Haven", "Your phone"), a.parts.filterIsInstance<HelpPart.Head>().map { it.text })
+        // Every row says where it lives.
+        rows.forEach { assertTrue(it.name, it.where.isNotBlank() && it.line.isNotBlank()) }
+        // Nothing points at places that have gone.
+        rows.forEach { r -> listOf("Discover", "Yours", "Simple", "All tools").forEach { gone -> assertTrue("${r.name}: $gone", gone !in r.where) } }
         listOf("what can it do", "features", "what else").forEach { q -> assertEquals(q, Help.FEATURES, Help.search(book, q).articles.first().key) }
-        assertTrue(book.article("modes")!!.related.contains(Help.FEATURES))
+        assertTrue(book.article("around")!!.related.contains("quote"))
     }
 }

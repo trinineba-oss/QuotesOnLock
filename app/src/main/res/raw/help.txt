@@ -9,7 +9,7 @@
 #   SW|lock         the lock-screen switch, right in the article
 #   GO|label|route  a button that opens the place
 #   H|text          a heading inside an article
-#   F|name|line|route|where|where in Simple   a row that opens a feature, saying where it lives (Simple: optional)
+#   F|name|line|route|where   a row that opens a feature, saying where it lives
 #   R|key,key       related articles
 # T|title|where|route|search words|switch     a setting, found by search (switch: lock, or empty)
 #
@@ -40,7 +40,7 @@ R|often,widget,playlist
 
 A|lockon|lock|Put a quote on your lock screen|Turn it on and choose how often it changes|start enable switch on notification permission allow
 SW|lock
-N|Turn on the switch above (or Settings › Lock screen & daily quote).
+N|Turn on the switch above (or the Lock screen switch at the top of Settings).
 N|Allow notifications when Android asks. The quote is a quiet notification: it never buzzes or makes a sound.
 N|Choose how often it changes in Settings › Lock screen & daily quote.
 GO|Lock screen & daily quote|page:schedule
@@ -61,7 +61,7 @@ GO|Lock screen & daily quote|page:schedule
 R|often,pause
 
 A|playlist|lock|A playlist of your favourites on the lock screen|Only the quotes you saved, in order or shuffled|playlist favourites favorites collection cycle loop saved only
-N|Save some quotes first: tap ♡ on any quote.
+N|Save some quotes first: tap Save beside any quote.
 N|Open Settings › Lock screen & daily quote › Lock-screen playlist.
 N|Turn on "Play my saved quotes", choose From (all favourites or one collection) and the Order.
 P|It changes as often as the rest of the lock screen.
@@ -69,150 +69,154 @@ GO|Lock screen & daily quote|page:schedule
 R|favourites,often
 
 A|widget|lock|Add the quote widget|Today's quote on your home screen|widget home screen homescreen large small
-N|Open Appearance (the palette button) › Lock screen.
+N|Open Settings › Picture, then the Lock screen tab.
 N|Under Widget, tap Add large (with a heart and next) or Add small.
 P|Or long-press an empty spot on your home screen, tap Widgets, and find Quotes on Lock. The widget keeps changing even when the lock-screen quote is off.
-GO|Appearance › Lock screen|appearance:2
+GO|Settings › Picture › Lock screen|appearance:2
 R|wallpaper,locktheme
 
 A|wallpaper|lock|Live wallpaper with today's quote|Today's quote behind your apps and on the lock screen|live wallpaper background home screen lock moving double tap battery
-N|Open Appearance › Lock screen.
+N|Open Settings › Picture, then the Lock screen tab.
 N|Under Live wallpaper, tap Set and confirm.
 P|"Show the quote on the wallpaper" turns the words on or off. If they cover your clock or notifications, move them Higher, Middle or Lower.
 P|Behind your apps the quote sits smaller, near the top, so app icons don't cover it. Choose "Picture only" to keep the home screen clear.
 P|Double-tap an empty spot of the home screen for the next quote. "Lock screen only" keeps the picture still behind your apps, which saves battery.
 P|Some phones (Samsung and Xiaomi among them) only show a live wallpaper on the home screen; the lock-screen card still works there.
-GO|Appearance › Lock screen|appearance:2
+GO|Settings › Picture › Lock screen|appearance:2
 R|widget,locktheme
 
 A|locktheme|lock|A different theme on the lock screen|Separate pictures for the lock screen, widget and Haven|lock screen theme picture different separate widget solace haven scene
 P|The app, the lock screen, the widget and Haven can each have their own picture.
-N|Open Appearance › Lock screen.
+N|Open Settings › Picture, then the Lock screen tab.
 N|Under "Where it shows", tap the lock screen, the widget or Haven and pick a theme.
-GO|Appearance › Lock screen|appearance:2
+GO|Settings › Picture › Lock screen|appearance:2
 R|look,wallpaper
 
 # ---------- Today ----------
 
-A|features|today|What else can it do?|What you might not have found yet, page by page|what can features more hidden everything tour else extra discover find out explore all things
-P|Simple mode keeps each page quiet, but nothing is taken away. All of this works in Simple too. Tap one to open it.
+A|features|today|What else can it do?|What you might not have found yet, place by place|what can features more hidden everything tour else extra discover find out explore all things
+P|Tap one to open it.
 H|Today
-F|Open the day · Close the day|Two quiet minutes, morning and evening|tool:ritual:morning|Today and Haven › Rituals|Haven › All tools › Rituals
-F|Hear it read aloud|Any quote, in the voice you choose|help:listen|Today › ⋯ More › Read aloud
-F|Share as a picture|Square, or story-sized for Instagram|help:share|Today › ⋯ More
-H|Discover
-F|Today's lesson|One idea in two minutes, and short courses|browse:learn|Discover › Learn|Discover › More to explore › Learn
-F|Reading paths|Short guided journeys, a few minutes a day|browse:paths|Discover › Read|Discover › More to explore › Read
-F|Library|Whole books and letters, free to read|browse:library|Discover › Read|Discover › More to explore › Read
-F|Essays|Short reads: many voices, one question|browse:essays|Discover › Read|Discover › To read today
-F|Myths & tales|Stories from around the world|browse:myths|Discover › Read|Discover › More to explore › Read
-F|Curiosity trails|Hop from idea to idea|browse:trails|Discover › Learn|Discover › More to explore › Learn
-F|On this day|Who was born, who died, what happened|browse:onthisday|Today, below the quote|Today, some afternoons
-F|Who read whom|Which writers shaped which|browse:connections|Discover › People|Discover › More to explore › People
-H|Yours
-F|Collections|Group the quotes you save|page:favorites|Yours › Saved quotes
-F|My own quotes|Lines you love, or your own words|page:mine|Yours › My own quotes
-F|Notes & journal|Notes on quotes, and a journal|browse:notes|Yours › Notes & journal
+F|Choose what to read|All quotes, your saved ones, an author, a subject or a feeling|help:reader|Today › the pill at the top
+F|Hear it read aloud|Any quote, in the voice you choose|help:listen|Today › Listen
+F|Share as a picture|Square, or story-sized for Instagram|help:share|Today › Share
+F|Open the day · Close the day|Two quiet minutes, morning and evening|tool:ritual:morning|The line at the bottom of Today, and Haven › More in Haven
+H|Library
+F|Today's lesson|One idea in two minutes, and short courses|browse:learn|Library › Books, lessons and more
+F|Reading paths|Short guided journeys, a few minutes a day|browse:paths|Library › Books, lessons and more
+F|Whole books and letters|Free to read, with your place kept|browse:library|Library › Books, lessons and more
+F|Essays|Short reads: many voices, one question|browse:essays|Library › Explore
+F|Myths and folktales|Stories from around the world|browse:myths|Library › Explore
+F|Curiosity trails|Hop from idea to idea|browse:trails|Library › Books, lessons and more
+F|On this day|Who was born, who died, what happened|browse:onthisday|Library › Books, lessons and more
+F|Who read whom|Which writers shaped which|browse:connections|Library › Books, lessons and more
+F|Collections|Group the quotes you save|page:favorites|Library › Saved
+F|My own quotes|Lines you love, or your own words|page:mine|Library › My lines
+F|Notes & journal|Notes on quotes, and a journal|browse:notes|Library › Notes and journal
 H|Haven
-F|Guided sessions|Calm, sleep and hard moments, read aloud|tool:guided|Haven › Listen now|Haven › All tools
-F|Sleep|Sessions, wind-down and sounds, on one page|tool:sleephub|Haven, and Today in the evening
-F|Put the worry down|Write it down, look at it later|tool:worry|Haven › Quick tools|Haven › All tools › Quick tools
-F|Unstuck|When you can't start|tool:unstuck|Haven › All tools
-F|Words to stand on|Affirmations from real lines|tool:affirm|Haven › All tools
-F|My lifeline|A letter to yourself, for a hard day|tool:lifeline|Haven, near the end|Haven › All tools
+F|Guided sessions|Calm, sleep and hard moments, read aloud|tool:guided|Haven › More in Haven
+F|Sleep|Sessions, wind-down and sounds, on one page|tool:sleephub|Haven › Tonight, and Today in the evening
+F|Put the worry down|Write it down, look at it later|tool:worry|Haven › More in Haven › Quick tools
+F|Unstuck|When you can't start|tool:unstuck|Haven › More in Haven
+F|Words to stand on|Affirmations from real lines|tool:affirm|Haven › More in Haven
+F|My lifeline|A letter to yourself, for a hard day|tool:lifeline|Haven › More in Haven
 H|Your phone
-F|A playlist on the lock screen|Only the quotes you saved, in turn|help:playlist|Settings › Lock screen & daily quote
+F|A playlist on the lock screen|Only the quotes you saved, in turn|help:playlist|Settings › Lock screen
 F|Quote widget|Today's quote on your home screen|help:widget|Your home screen
 F|Live wallpaper|Today's quote behind your apps|help:wallpaper|Your phone's wallpaper settings
-F|Paintings that follow the time of day|Dawn, day, dusk and night|help:timeofday|Appearance › Theme
-R|modes,around,quote
+F|Paintings that follow the time of day|Dawn, day, dusk and night|help:timeofday|Settings › Picture
+R|around,quote,reader
 
-A|around|today|Find your way around|Four places along the bottom, three buttons at the top|tabs bottom bar navigation menu buttons top where
-P|Along the bottom: Today (your quote for now), Discover (everything to read and explore), Yours (what you keep) and Haven (calm, sleep and gentle words for a feeling).
-P|At the top of every tab, three round buttons: search everything, Appearance (the palette), and Settings (the gear). On Haven, the palette changes Haven's own scene.
+A|around|today|Find your way around|Three places along the bottom, settings at the top|tabs bottom bar navigation menu buttons top where discover yours simple everything mode missing gone
+P|Along the bottom: Today (quotes, one at a time, for as long as you like), Library (what you keep, and everything to read and explore) and Haven (calm, sleep and gentle words for a feeling).
+P|At the top: search everything, and the gear for Settings. On Haven, the palette changes Haven's own scene.
+P|If you knew the app before: Discover and Yours are now together in Library, and there is no longer a Simple mode. Nothing was taken away.
 R|quote,search,look
 
-A|quote|today|Everything a quote can do|Swipe, open, save, hear, share|swipe save heart favourite share copy context author page more like this reflect next previous
-N|Swipe the card left for the next quote, right to go back.
-N|Tap the words to open the quote's page: where it comes from, what it means, and your note.
-N|Tap the name to meet the author.
-N|Tap the speaker to hear it read aloud, and ♡ to keep it in Yours.
-N|⋯ More shares it as a picture or as text, copies it, or opens it in context.
-P|Swiping can be turned off in Appearance › Card & text › "Swipe the card to change quotes".
-R|listen,share,favourites
+A|reader|today|Read as many as you like|Swipe up for another, down to go back|swipe up down next previous binge more endless reader pill thread author subject feeling saved collection
+N|Swipe up for another quote, down to go back. There's no limit.
+N|Tap the pill at the top to choose what you read: all quotes, your saved ones (or one collection), an author, a subject or a feeling.
+P|The quote you stop on is the one on your lock screen, and the schedule carries on from there.
+P|What sits behind quotes is in Settings › Picture, under "Behind quotes on Today": your theme, a new picture with each quote, or a plain page.
+R|quote,who,look
 
-A|listen|today|Hear a quote read aloud|The speaker, and changing the voice|read aloud voice speak speech tts speaker listen audio speed pitch
-P|Tap the speaker beside any quote. The words light up as they're read.
-N|To change the voice, its speed or pitch, open Appearance › Voice.
-P|Guided sessions in Haven use a recorded voice kept in the app; that is in Appearance › Voice too.
-GO|Appearance › Voice|appearance:3
+A|quote|today|Everything a quote can do|Open, save, hear, share|save heart favourite share copy context author page more like this reflect
+N|Tap the words to open the quote's page: the passage around it, where it comes from, the author, more like this, a question to sit with, and your note.
+N|Tap the name to meet the author.
+N|Beside the quote: Save keeps it in Library › Saved, Listen reads it aloud, and Share sends it on.
+N|More opens the quote's page, reads it in context, or copies the text.
+R|reader,listen,share,favourites
+
+A|listen|today|Hear a quote read aloud|Listen, and changing the voice|read aloud voice speak speech tts speaker listen audio speed pitch
+P|Tap Listen beside any quote. The words light up as they're read.
+N|To change the voice, its speed or pitch, open Settings › Sounds and voice.
+P|Guided sessions in Haven use a recorded voice kept in the app; that is in Sounds and voice too.
+GO|Sounds and voice|appearance:3
 R|quote,guided
 
 A|share|today|Share a quote as a picture|A picture, a story-sized picture, or text|share picture image instagram story whatsapp send copy text
-N|Tap ⋯ More under the quote (or Share on its page).
-N|Choose Share as a picture, Share as a story (tall) for Instagram Stories or WhatsApp Status, or Copy text.
-P|Pictures use the theme, font and card you chose in Appearance.
+N|Tap Share beside the quote (or Share on its page).
+N|Choose Share as a picture, Share as a story (tall) for Instagram Stories or WhatsApp Status, or Share as text.
+P|Pictures use the theme, font and card you chose in Settings.
 R|quote,look
 
-A|rituals|today|Open the day and Close the day|A short morning and evening ritual on Today|ritual morning evening routine close the day open the day night bedtime intention
-P|In the morning (5 to 10) and the evening (7 pm on), Today shows a card with a short ritual: a line, breaths, an affirmation, a look back. Begin starts it, Steps changes what's in it, and Not today folds it away.
-P|Late in the evening it joins the bedtime session in one Tonight card.
+A|rituals|today|Open the day and Close the day|A short morning and evening ritual|ritual morning evening routine close the day open the day night bedtime intention
+P|In the morning and the evening, the line at the bottom of Today offers a short ritual: a line, breaths, an affirmation, a look back. Both are also in Haven › More in Haven › Rituals.
+P|Late in the evening the line offers Tonight, which gathers everything for bedtime.
 GO|Close the day steps|tool:ritualedit:evening
 GO|Open the day steps|tool:ritualedit:morning
 R|sleep,guided
 
-# ---------- Discover ----------
+# ---------- Library ----------
 
 A|search|discover|Search everything|Words, feelings, authors, and help too|search find look up typo spelling feeling
-P|The search button at the top of every tab looks through quotes, essays, letters, ideas, authors, help and settings.
+P|The search at the top of Library, Haven and Today looks through quotes, essays, letters, ideas, authors, help and settings.
 P|It understands feelings ("can't sleep", "letting go") and forgives spelling mistakes ("Neitzsche").
 GO|Search|browse:find
 R|start,who
 
 A|start|discover|Not sure where to begin|Start here asks what you're in the mood for|begin start where new recommend mood suggestion
-P|Discover › Start here asks what you're in the mood for: two minutes, something to read, a subject to be guided through, how things work, or help with something you're going through. Then it takes you there.
+P|Library › Start here asks what you're in the mood for: two minutes, something to read, a subject to be guided through, how things work, or help with something you're going through. Then it takes you there.
 GO|Start here|browse:start
 R|search,around
 
 A|who|discover|Choose which writers and kinds of quote you see|Turn writers, types, ideas and myths on or off|authors writers modern types categories filter turn off hide remove myths folklore ideas mix fewer
-N|Open Settings › Quotes & authors.
+N|Open Settings › Reading.
 N|Turn any kind of quote, or any writer, on or off. "Find an author or theme" narrows the list.
 P|Under How often, Great ideas and Myths & folklore can come up Less, Usual or More.
 GO|Quotes & authors|page:quotes
 R|often,mine
 
-# ---------- Yours ----------
-
-A|favourites|yours|Save quotes and make collections|♡ Save keeps a quote; ☆ Save page keeps a page of a book|favourites favorites save saved heart keep collection group list folder note bookmark page
-N|Tap ♡ Save on any quote to keep it in Yours › Saved quotes.
-N|In Saved quotes, tap Collections on a quote to put it in one ("Work", "Read again").
+A|favourites|discover|Save quotes and make collections|Save keeps a quote; ☆ Save page keeps a page of a book|favourites favorites save saved heart keep collection group list folder note bookmark page yours
+N|Tap Save beside any quote to keep it in Library › Saved.
+N|In Saved, tap Collections on a quote to put it in one ("Work", "Read again"). Your collections show as chips under Saved, and Today's pill can read from one.
 N|Add a note to say why it matters to you.
 GO|Saved quotes|page:favorites
 R|playlist,backup
 
-A|backup|yours|Back up your favourites|One small file, kept wherever you choose|backup back up save restore export import file transfer new phone drive move
-N|Open Settings › About (near the end).
+A|backup|settings|Back up your favourites|One small file, kept wherever you choose|backup back up save restore export import file transfer new phone drive move
+N|Open Settings › Your data.
 N|Under Backup & restore, tap Save backup file and choose where to keep it (Downloads, Drive…).
 N|On a new phone, tap Restore… and pick the file. Favourites and your own quotes are added; nothing is overwritten.
 GO|Backup & restore|page:about
 R|favourites,mine
 
-A|mine|yours|Add quotes of your own|Lines you love, or your own words|own custom add write my quotes personal
-N|Open Yours › My own quotes.
+A|mine|discover|Add quotes of your own|Lines you love, or your own words|own custom add write my quotes personal lines
+N|Open Library › My lines.
 N|Write the line and, if you like, who said it. Then tap Add.
-P|Your own quotes can come up on the lock screen too: they're one of the kinds in Settings › Quotes & authors.
+P|Your own quotes can come up on the lock screen too: they're one of the kinds in Settings › Reading.
 GO|My own quotes|page:mine
 R|favourites,who
 
-A|notes|yours|Notes and journal|Your notebook, and notes on quotes|notes journal notebook write diary reflect reflection
-P|Yours › Notes & journal is your notebook: thoughts, lists and answers to Reflect. A quote's page has Note and Journal for writing about that line.
+A|notes|discover|Notes and journal|Your notebook, and notes on quotes|notes journal notebook write diary reflect reflection
+P|Library › Notes and journal is your notebook: thoughts, lists and answers to questions. A quote's page has a question to sit with and a note of your own.
 GO|Notes & journal|browse:notes
 R|favourites
 
 # ---------- Haven ----------
 
 A|sleep|solace|Help with sleep|One Sleep page: sessions, wind-down and sounds that fade|sleep timer sounds rain night fall asleep fade stop after insomnia noise bed bedtime wind down
-P|Haven › Sleep gathers everything for bedtime in the order you'd use it: tonight's session, Close the day, Wind down, the sleep sessions, and sounds that fade away. The Tonight card on Today and the "Can't sleep" feeling lead there too.
+P|Haven › Tonight gathers everything for bedtime in the order you'd use it: tonight's session, Close the day, Wind down, the sleep sessions, and sounds that fade away. The evening line on Today and the "Can't sleep" feeling lead there too.
 GO|Sleep|tool:sleephub
 N|Open Haven › Sounds and play a scene, or tap up to three sounds to mix your own.
 N|Under "Stop after", pick how long. The sound fades out slowly at the end.
@@ -222,13 +226,13 @@ GO|Sounds|tool:sounds
 R|guided,rituals
 
 A|guided|solace|Guided sessions read aloud|Short or long, with a sound under them|guided meditation session read aloud listen relax sleep body scan voice
-P|Haven › Listen now has sessions read aloud in a calm voice: for sleep, worry, kindness, the body and the morning. Each comes short or long, with a gentle sound under it.
+P|Haven › More in Haven › Listen now has sessions read aloud in a calm voice: for sleep, worry, kindness, the body and the morning. Each comes short or long, with a gentle sound under it.
 P|"All" shows every session by what it's for.
 GO|All guided sessions|tool:guided
 R|sleep,toomuch
 
 A|toomuch|solace|When it's too much|One breath with you, and people to talk to|sos panic anxiety crisis help emergency overwhelmed suicide talk someone hotline
-P|At the top of Haven, "It's too much right now" breathes with you, one step at a time. You can also long-press the app's icon and choose Too much.
+P|On Haven, "Need help now?" opens "It's too much right now", which breathes with you, one step at a time. You can also long-press the app's icon and choose Too much.
 P|Talk to someone lists free, confidential lines you can text, chat with or call. Haven is a companion, not a medical or emergency service.
 GO|It's too much right now|tool:sos
 R|breathe,guided
@@ -241,35 +245,26 @@ R|toomuch,sleep
 
 # ---------- Settings & backup ----------
 
-A|look|settings|Change the picture, font or card|Appearance: theme, card & text, lock screen, voice|appearance look theme picture painting background wallpaper font text size colour color card opacity dark
-N|Tap the palette button at the top of any tab (or Settings › Appearance).
-N|Theme picks the picture. Card & text sets the card, the font, its size and colour.
+A|look|settings|Change the picture, font or card|Settings › Picture, and Text and card|appearance look theme picture painting background wallpaper font text size colour color card opacity dark plain page
+N|Open Settings › Picture. Theme picks the picture, and "Behind quotes on Today" chooses your theme, a new picture with each quote, or a plain page.
+N|Settings › Text and card sets the font, its size and colour.
 N|Lock screen gives the lock screen, widget and Haven their own themes. Voice sets how quotes are read.
 P|A small preview stays at the top while you change things.
-GO|Appearance|page:appearance
+GO|Picture|page:appearance
 R|timeofday,locktheme
 
 A|timeofday|settings|Paintings that follow the time of day|Dawn, day, dusk and night, and dimming at night|time of day dawn dusk night dim darker random surprise change automatically
-N|Open Appearance › Theme.
+N|Open Settings › Picture.
 N|Under "Changing on its own": Follow the time of day, Dim at night, or a Random theme each day.
-GO|Appearance › Theme|appearance:0
+GO|Settings › Picture|appearance:0
 R|look
 
 A|pause|settings|Pause everything for a while|Quiet the lock screen and reminders|pause quiet stop break silence rest snooze holiday off
 N|Open Settings. While the lock screen is on, its card has a Pause button under the switch.
 N|Choose for 1 hour, until tomorrow, or until you turn it back on.
-P|Sounds keep playing and nothing is lost. Resume, on Today or in Settings, brings everything back.
+P|Sounds keep playing and nothing is lost. Resume, on the line at the bottom of Today or in Settings, brings everything back.
 GO|Settings|page:settings
 R|lockon,daily
-
-A|modes|settings|Simple or Everything|How much each page shows|simple everything mode advanced basic less more too much cluttered busy hide show all missing where gone
-P|Simple keeps the essentials on each page: the quote on Today; search and three ways to begin on Discover; one suggestion, Breathe and Sounds on Haven; and the main settings.
-P|Nothing is removed. In Simple, "More to explore" on Discover, "All tools" on Haven and "More settings" in Settings show the whole page.
-N|Open Settings and scroll to the bottom.
-N|Under "How much the app shows", choose Simple or Everything. Everything lists what will appear before it changes.
-P|Your quotes, favourites and settings stay exactly as they are in both.
-GO|Settings|page:settings
-R|features,around,look
 
 A|feedback|settings|Send us a note|A typo, an idea, or something that didn't work|feedback contact email bug problem typo idea suggestion report
 P|Found a typo in a quote, have an idea, or something didn't work? Send us a note: it opens a short form in your browser.
@@ -285,23 +280,22 @@ T|Lock-screen playlist|Settings › Lock screen & daily quote|page:schedule|play
 T|A quote each day|Settings › Lock screen & daily quote|page:schedule|daily reminder notification morning time|
 T|Reveal quotes word by word|Settings › Lock screen & daily quote|page:schedule|reveal word animation|
 T|Pause Quotes on Lock|Settings › Lock screen card|page:settings|pause quiet rest stop snooze|
-T|Quotes & authors|Settings › Quotes & authors|page:quotes|writers authors modern types categories myths ideas folklore|
-T|Theme|Appearance › Theme|appearance:0|theme picture painting background|
-T|Follow the time of day|Appearance › Theme|appearance:0|time day dawn dusk night|
-T|Dim at night|Appearance › Theme|appearance:0|dim dark night darker|
-T|Random theme|Appearance › Theme|appearance:0|random surprise|
-T|Card opacity and soft edge|Appearance › Card & text|appearance:1|card opacity transparent see through soft edge|
-T|Font, size and colour|Appearance › Card & text|appearance:1|font text size bigger smaller colour color typeface|
-T|Swipe the card to change quotes|Appearance › Card & text|appearance:1|swipe gesture card|
-T|Lock screen theme|Appearance › Lock screen|appearance:2|lock screen theme picture|
-T|Haven's scene|Appearance › Lock screen|appearance:2|solace scene picture|
-T|Live wallpaper|Appearance › Lock screen|appearance:2|live wallpaper background|
-T|Widget|Appearance › Lock screen|appearance:2|widget home screen|
-T|Read-aloud voice|Appearance › Voice|appearance:3|voice speech read aloud speaker speed pitch recorded|
-T|Backup & restore|Settings › About|page:about|backup back up save restore export import file|
+T|Quotes & authors|Settings › Reading|page:quotes|writers authors modern types categories myths ideas folklore|
+T|Theme|Settings › Picture|appearance:0|theme picture painting background|
+T|Follow the time of day|Settings › Picture|appearance:0|time day dawn dusk night|
+T|Dim at night|Settings › Picture|appearance:0|dim dark night darker|
+T|Random theme|Settings › Picture|appearance:0|random surprise|
+T|Card opacity and soft edge|Settings › Text and card|appearance:1|card opacity transparent see through soft edge|
+T|Font, size and colour|Settings › Text and card|appearance:1|font text size bigger smaller colour color typeface|
+T|Lock screen theme|Settings › Picture › Lock screen|appearance:2|lock screen theme picture|
+T|Haven's scene|Settings › Picture › Lock screen|appearance:2|solace scene picture|
+T|Live wallpaper|Settings › Picture › Lock screen|appearance:2|live wallpaper background|
+T|Widget|Settings › Picture › Lock screen|appearance:2|widget home screen|
+T|Read-aloud voice|Settings › Sounds and voice|appearance:3|voice speech read aloud speaker speed pitch recorded|
+T|Backup & restore|Settings › Your data|page:about|backup back up save restore export import file|
 T|Send feedback|Settings › About|url:feedback|feedback contact bug idea typo|
-T|How much the app shows|Settings|page:settings|simple everything mode advanced basic less more|
+T|Behind quotes on Today|Settings › Picture|appearance:0|plain page picture each quote background behind reader|
 T|Sleep timer|Haven › Sounds|tool:sounds|sleep timer stop after sounds|
 T|Sleep page|Haven › Sleep|tool:sleephub|sleep bed bedtime night insomnia wind down|
-T|Wallpaper on the home screen|Appearance › Lock screen|appearance:2|home screen wallpaper double tap next battery picture only|
+T|Wallpaper on the home screen|Settings › Picture › Lock screen|appearance:2|home screen wallpaper double tap next battery picture only|
 T|Ritual steps|Haven › Rituals|tool:ritualedit:evening|ritual steps morning evening|
