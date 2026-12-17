@@ -141,6 +141,20 @@ Each section shows only when it has something, as the tabs do now.
   - new Play screenshots (the current ones show the old screens);
   - a real older phone.
 
+## Paused here (17 December 2026)
+
+The polish batch is in: widgets in the quiet-room look, a first-time swipe hint, a gentle stopping card after 30
+quotes, long-press to save into a collection, a tick on Haven's mood chips, and the old screens' leftover code
+removed (about 800 lines). The lock screen line is a system notification, so its colours stay with the phone.
+
+When work resumes, in order:
+
+1. Smaller download: compress the sounds (57 of 64 MB) or deliver them separately.
+2. A curated theme shelf of 20–25, with the rest behind "All themes".
+3. New Play screenshots, rendered from the app.
+4. A real older phone; the owner decisions (crisis numbers first); the closed test.
+5. Stage 7: decide whether to merge.
+
 ## Added after stage 5
 
 In order of importance; the first three come before Play.
