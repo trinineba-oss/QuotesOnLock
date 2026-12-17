@@ -123,6 +123,28 @@ Each section shows only when it has something, as the tabs do now.
   - update the help (`help.txt` mentions tabs, Simple, Discover and Yours 37 times);
   - update the Play listing screenshots and description;
   - write the What's new notes.
+- **Cleanup:** the pages the reshape replaced (the old Today stack, Discover, Yours, the Simple pages and the mode
+  switch) leave the code.
+
+## Added after stage 5
+
+In order of importance; the first three come before Play.
+
+1. **A smaller download.** The app is about 64 MB, 57 MB of it sounds. Re-encode them (Opus), or deliver them with Play
+   Asset Delivery when Sounds is first opened.
+2. **The lock-screen card and widgets in the quiet room look:** light ink, a gold byline, no boxes, so what people see
+   most matches the app.
+3. **Owner decisions before Play,** above all the crisis numbers (see "Still open" below).
+4. **The closed test** (12 testers, 14 days) starts as soon as `reshape` is adopted, so it runs alongside the last checks.
+5. **A curated theme shelf:** 20 to 25 shown first; the busiest and the near-duplicates hidden rather than deleted.
+6. **Older phones:** below Android 12 (no blur) or on low-memory phones, the still picture by default.
+7. **A first-run hint on Today,** once: "Swipe up for another · tap to go deeper".
+8. **Long-press a quote** to save it straight to a collection.
+9. **Haptics** per `docs/motion.md`: a light tick per quote (in), a firmer one on Save, none in Haven.
+10. **A gentle stopping point:** after about 30 quotes in a row, one quiet line offering to save one to take with you.
+    No streaks or scores.
+11. **Accessibility as a release blocker:** 49 unlabelled images and buttons, 63 fixed heights that can clip large text.
+12. **Play's pre-launch report** and a reader speed check on a low-end phone.
 
 ## Stage 7: decide
 
