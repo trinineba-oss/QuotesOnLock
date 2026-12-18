@@ -1,0 +1,143 @@
+package com.trinineba.quotesonlock
+
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+
+/**
+ * "Send to someone": the quote as a picture with an optional "For [name]" line above it, or as words, through
+ * Android's share sheet. The preview redraws as the name is typed.
+ */
+@Composable
+internal fun SendToSomeoneDialog(quote: Quote, onDismiss: () -> Unit) {
+    val context = LocalContext.current
+    var name by rememberSaveable { mutableStateOf("") }
+    val prefs = remember { QuotePrefs(context) }
+    val preview = remember(name) { QuoteShare.render(context, quote, prefs, forName = name).asImageBitmap() }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("Send to someone", fontFamily = BookSerif) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Image(preview, contentDescription = "The picture you'll send", modifier = Modifier.fillMaxWidth().heightIn(max = 300.dp).clip(RoundedCornerShape(10.dp)))
+                OutlinedTextField(
+                    value = name,
+                    onValueChange = { name = it.take(40) },
+                    singleLine = true,
+                    label = { Text("For (optional)") },
+                    placeholder = { Text("Their name") },
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+        },
+        confirmButton = { TextButton(onClick = { onDismiss(); QuoteShare.share(context, quote, forName = name) }) { Text("Send picture") } },
+        dismissButton = { TextButton(onClick = { onDismiss(); sendWords(context, quote, name) }) { Text("Send words") } },
+    )
+}
+
+private fun sendWords(context: android.content.Context, quote: Quote, name: String) {
+    val words = (if (quote.isIdea) quote.fullText() else "“${quote.text}”" + (quote.byline?.let { " — $it" } ?: ""))
+    val text = Occasions.forLine(name)?.let { "$it\n\n$words" } ?: words
+    val send = android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain").putExtra(android.content.Intent.EXTRA_TEXT, text)
+    context.startActivity(android.content.Intent.createChooser(send, "Send to someone").addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
+}
+
+/** Library › For an occasion: the ten occasions, each with its count. */
+@Composable
+internal fun OccasionsScreen(repo: QuoteRepository, onBack: () -> Unit, onOpen: (Occasion) -> Unit) {
+    val context = LocalContext.current
+    val shelves = remember { Occasions.shelves(context, repo.bundled()) }
+    ToolScreen("For an occasion", onBack) {
+        item {
+            Text(
+                "Lines chosen for the days that matter. Read them, or send one with a name above it.",
+                style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        item {
+            RowPanel {
+                Occasion.entries.forEachIndexed { i, o ->
+                    if (i > 0) HorizontalDivider(color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f))
+                    Row(
+                        Modifier.fillMaxWidth().clickable(onClickLabel = "Open ${o.label}") { onOpen(o) }.padding(horizontal = 16.dp, vertical = 14.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(o.label, fontFamily = BookSerif, fontSize = 17.sp, modifier = Modifier.weight(1f))
+                        Text("${shelves[o].orEmpty().size}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** One occasion's shelf: read it on Today, or send any line. */
+@Composable
+internal fun OccasionShelfScreen(occasion: Occasion, repo: QuoteRepository, onBack: () -> Unit, onReadOnToday: () -> Unit) {
+    val context = LocalContext.current
+    val quotes = remember(occasion) { Occasions.shelves(context, repo.bundled())[occasion].orEmpty() }
+    var sending by remember { mutableStateOf<Quote?>(null) }
+    ToolScreen(occasion.label, onBack) {
+        item {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text("${quotes.size} lines", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
+                TextButton(onClick = onReadOnToday) { Text("Read on Today") }
+            }
+        }
+        quotes.forEach { q ->
+            item(key = q.text.hashCode()) {
+                SoftCard(Modifier.fillMaxWidth()) {
+                    Column(Modifier.padding(start = 16.dp, end = 8.dp, top = 14.dp, bottom = 4.dp)) {
+                        Text(q.shownText, fontFamily = BookSerif, fontSize = 17.sp, lineHeight = 25.sp, maxLines = 8, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(end = 8.dp))
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(q.byline.orEmpty(), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+                            TextButton(onClick = { sending = q }) { Text("Send") }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    sending?.let { q -> SendToSomeoneDialog(q) { sending = null } }
+}
+
+/** On the day itself, a quiet pill under the reading pill: "Lines for Father's Day". */
+@Composable
+internal fun OccasionTodayPill(occasion: Occasion, onClick: () -> Unit) {
+    Row(
+        Modifier.clip(RoundedCornerShape(16.dp)).background(QuietRoom.GOLD.copy(alpha = 0.16f))
+            .clickable(onClickLabel = "Read lines for ${occasion.label}", onClick = onClick)
+            .padding(horizontal = 14.dp, vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text("Lines for ${occasion.label}", color = QuietRoom.GOLD, style = MaterialTheme.typography.labelLarge, maxLines = 1)
+    }
+}
+

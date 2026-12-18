@@ -58,6 +58,7 @@ sealed class ReadingThread(val key: String) {
     data class Author(val name: String) : ReadingThread("author:$name")
     data class Topic(val subject: Subject) : ReadingThread("subject:${subject.key}")
     data class Mood(val feeling: Feeling) : ReadingThread("feeling:${feeling.key}")
+    data class Special(val occasion: Occasion) : ReadingThread("occasion:${occasion.key}")
 
     /** What the pill at the top of Today says. */
     val label: String
@@ -67,6 +68,7 @@ sealed class ReadingThread(val key: String) {
             is Author -> name
             is Topic -> subject.label
             is Mood -> feeling.label
+            is Special -> occasion.label
         }
 
     companion object {
@@ -77,6 +79,7 @@ sealed class ReadingThread(val key: String) {
             key.startsWith("author:") -> Author(key.removePrefix("author:"))
             key.startsWith("subject:") -> Subject.fromKey(key.removePrefix("subject:"))?.let { Topic(it) } ?: All
             key.startsWith("feeling:") -> Feeling.fromKey(key.removePrefix("feeling:"))?.let { Mood(it) } ?: All
+            key.startsWith("occasion:") -> Occasion.fromKey(key.removePrefix("occasion:"))?.let { Special(it) } ?: All
             else -> All
         }
     }
@@ -118,6 +121,7 @@ object Reader {
         is ReadingThread.Author -> (repo.custom() + repo.bundled()).filter { authorName(it.author) == thread.name }
         is ReadingThread.Topic -> repo.bundled().filter { thread.subject.key in it.subjects }
         is ReadingThread.Mood -> Comfort.quotes(context, repo, thread.feeling)
+        is ReadingThread.Special -> Occasions.shelves(context, repo.bundled())[thread.occasion].orEmpty()
     }
 
     /**
@@ -225,6 +229,12 @@ internal fun ReaderThreadSheet(
             if (saved > 0) SheetRow("Saved", "$saved", current == ReadingThread.Saved(null)) { onPick(ReadingThread.Saved(null)) }
             collections.forEach { c -> SheetRow(c, null, current == ReadingThread.Saved(c)) { onPick(ReadingThread.Saved(c)) } }
             SheetRow("An author…", (current as? ReadingThread.Author)?.name, current is ReadingThread.Author) { choosingAuthor = true }
+            Text("An occasion", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 10.dp))
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Occasion.entries.forEach { o ->
+                    FilterChip(selected = current == ReadingThread.Special(o), onClick = { onPick(ReadingThread.Special(o)) }, label = { Text(o.label) })
+                }
+            }
             Text("A subject", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 10.dp))
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Subject.entries.forEach { s ->

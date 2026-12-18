@@ -1186,6 +1186,16 @@ private fun QuotesScreen(
         return
     }
 
+    browse.lastOrNull()?.takeIf { it.startsWith("occasion:") }?.let { r ->
+        val occasion = Occasion.fromKey(r.removePrefix("occasion:"))
+        if (occasion == null) { browse = browse.dropLast(1); return }
+        OccasionShelfScreen(occasion, repo, onBack = { browse = browse.dropLast(1) }, onReadOnToday = {
+            Reader.setThread(prefs, ReadingThread.Special(occasion))
+            browse = emptyList()
+            page = Page.HOME
+        })
+        return
+    }
     when (browse.lastOrNull()) {
         "dialogues" -> {
             DialoguesScreen(onBack = { browse = browse.dropLast(1) }, onOpenAuthor = { browse = browse + BrowsePage.author(it) })
@@ -1251,6 +1261,10 @@ private fun QuotesScreen(
         }
         "letters" -> {
             LettersScreen(onBack = { browse = browse.dropLast(1) }, onOpenAuthor = { browse = browse + BrowsePage.author(it) })
+            return
+        }
+        "occasions" -> {
+            OccasionsScreen(repo, onBack = { browse = browse.dropLast(1) }, onOpen = { browse = browse + "occasion:${it.key}" })
             return
         }
         "library" -> {
@@ -1593,12 +1607,15 @@ private fun QuotesScreen(
                 RailButton(if (reading) R.drawable.ic_stop else R.drawable.ic_volume_up, if (reading) "Stop" else "Listen") { QuoteVoice.toggle(context, quote) }
                 Box {
                     var sharing by remember { mutableStateOf(false) }
+                    var sendingTo by remember { mutableStateOf(false) }
                     RailButton(R.drawable.ic_share, "Share") { sharing = true }
                     androidx.compose.material3.DropdownMenu(expanded = sharing, onDismissRequest = { sharing = false }) {
                         androidx.compose.material3.DropdownMenuItem(text = { Text("Share as a picture") }, onClick = { sharing = false; QuoteShare.share(context, quote) })
                         androidx.compose.material3.DropdownMenuItem(text = { Text("Share as a story (tall)") }, onClick = { sharing = false; QuoteShare.share(context, quote, story = true) })
                         androidx.compose.material3.DropdownMenuItem(text = { Text("Share as text") }, onClick = { sharing = false; shareText(context, quote) })
+                        androidx.compose.material3.DropdownMenuItem(text = { Text("Send to someone…") }, onClick = { sharing = false; sendingTo = true })
                     }
+                    if (sendingTo) SendToSomeoneDialog(quote) { sendingTo = false }
                 }
                 Box {
                     var more by remember { mutableStateOf(false) }
@@ -1766,7 +1783,13 @@ private fun QuotesScreen(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Spacer(Modifier.width(96.dp))
-                Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { ReaderPill(thread) { choosing = true } }
+                Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        ReaderPill(thread) { choosing = true }
+                        val day = remember { Occasions.today(OccasionDay.date()) }
+                        if (day != null && thread != ReadingThread.Special(day)) OccasionTodayPill(day) { choose(ReadingThread.Special(day)) }
+                    }
+                }
                 RoundIcon(R.drawable.ic_search, "Search everything") { browse = listOf("find") }
                 Spacer(Modifier.width(8.dp))
                 RoundIcon(R.drawable.ic_settings, "Settings") { lastTab = Page.HOME; appearanceFromTab = false; page = Page.SETTINGS }
@@ -1868,6 +1891,7 @@ private fun QuotesScreen(
                 PanelRow(R.drawable.ic_psychology, "Great ideas", "%,d ideas that changed how people think".format(ideas)) { browse = listOf(BrowsePage.group(QuoteGroup.IDEAS)) }
                 PanelRow(R.drawable.ic_quote, "Myths and folktales", "%,d stories from around the world".format(myths)) { browse = listOf("myths") }
                 PanelRow(R.drawable.ic_edit_note, "Essays", "Short reads: many voices, one question") { browse = listOf("essays") }
+                PanelRow(R.drawable.ic_volunteer_activism, "For an occasion", "Birthdays, weddings, get well and more") { browse = listOf("occasions") }
                 PanelRow(R.drawable.ic_more_horiz, if (discoverMore) "Fewer" else "Books, lessons and more", if (discoverMore) "Hide the rest" else "Whole books, reading paths, today's lesson, trails, On this day") { discoverMore = !discoverMore }
                 if (discoverMore) {
                     PanelRow(R.drawable.ic_menu_book, "Whole books and letters", "Free to read, with your place kept") { browse = listOf("library") }

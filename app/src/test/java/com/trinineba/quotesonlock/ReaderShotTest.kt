@@ -37,6 +37,8 @@ class ReaderShotTest {
         prefs.raw.edit().putString("reader_backdrop", System.getenv("READER_BACKDROP") ?: "theme").putBoolean("start_seen", System.getenv("READER_FRESH") == null).putBoolean("ritual_on_today", false).putString("reader_thread", System.getenv("READER_THREAD") ?: "all").apply()
         // READER_FONT=2 draws with the phone's text size turned up, to check large text.
         System.getenv("READER_FONT")?.toFloatOrNull()?.let { org.robolectric.RuntimeEnvironment.setFontScale(it) }
+        // READER_DAY=2027-06-20 draws Today as if it were that day (for the occasion pill).
+        OccasionDay.override = System.getenv("READER_DAY")?.let { java.time.LocalDate.parse(it) }
         val activity = Robolectric.buildActivity(MainActivity::class.java).setup().get()
         repeat(20) { shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofMillis(200)) }
         val looper = shadowOf(Looper.getMainLooper())
@@ -60,6 +62,11 @@ class ReaderShotTest {
             target.dispatchTouchEvent(e); e.recycle()
         }
         shot(name)
+        // READER_CARD="Maya": also save the picture "Send to someone" makes, with that name above the quote.
+        System.getenv("READER_CARD")?.let { who ->
+            val q = Quote("Illness is a long lane, but I see you at the end of it, and shall mend my pace as well as possible.", "John Keats, Letter to Fanny Brawne, 1820")
+            FileOutputStream(File(out, "$name-card.png")).use { QuoteShare.render(context, q, prefs, forName = who).compress(Bitmap.CompressFormat.PNG, 100, it) }
+        }
         // READER_TAPS="x,y;x,y" (dp): taps in order, a picture after each ("up" scrolls the screen up instead).
         System.getenv("READER_TAPS")?.split(';')?.forEachIndexed { i, step ->
             val root = activity.window.decorView

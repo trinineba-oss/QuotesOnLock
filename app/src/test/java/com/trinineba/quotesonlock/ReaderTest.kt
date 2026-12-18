@@ -17,10 +17,12 @@ class ReaderTest {
             ReadingThread.Author("Rumi"),
             ReadingThread.Topic(Subject.entries.first()),
             ReadingThread.Mood(Feeling.ANXIOUS),
+            ReadingThread.Special(Occasion.BIRTHDAY),
         )
         threads.forEach { assertEquals(it, ReadingThread.parse(it.key)) }
         assertEquals(ReadingThread.All, ReadingThread.parse(null))
         assertEquals(ReadingThread.All, ReadingThread.parse("feeling:nonsense"))
+        assertEquals(ReadingThread.All, ReadingThread.parse("occasion:nonsense"))
     }
 
     @Test fun thePillSaysWhatYouAreReading() {
@@ -28,6 +30,7 @@ class ReaderTest {
         assertEquals("Saved", ReadingThread.Saved(null).label)
         assertEquals("Rumi", ReadingThread.Author("Rumi").label)
         assertEquals("Anxious", ReadingThread.Mood(Feeling.ANXIOUS).label)
+        assertEquals("Father's Day", ReadingThread.Special(Occasion.FATHER).label)
     }
 
     @Test fun theNextLineIsNewWhileThereAreNewOnes() {
