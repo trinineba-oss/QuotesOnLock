@@ -584,6 +584,7 @@ internal data class TabItem(@DrawableRes val icon: Int, val label: String)
 internal fun FloatingTabBar(items: List<TabItem>, selected: Int, onSelect: (Int) -> Unit) {
     val view = androidx.compose.ui.platform.LocalView.current
     val shape = RoundedCornerShape(26.dp)
+    val context = androidx.compose.ui.platform.LocalContext.current
     Box(
         Modifier.fillMaxWidth()
             .windowInsetsPadding(WindowInsets.navigationBars)
@@ -627,7 +628,10 @@ internal fun FloatingTabBar(items: List<TabItem>, selected: Int, onSelect: (Int)
                     Column(
                         Modifier.weight(1f).fillMaxHeight()
                             .selectable(selected = on, role = androidx.compose.ui.semantics.Role.Tab) {
-                                if (!on) view.performHapticFeedback(android.view.HapticFeedbackConstants.CLOCK_TICK)
+                                if (!on) {
+                                    view.performHapticFeedback(android.view.HapticFeedbackConstants.CLOCK_TICK)
+                                    UiSounds.play(context, UiSounds.Cue.TAB)
+                                }
                                 onSelect(i)
                             },
                         horizontalAlignment = Alignment.CenterHorizontally,

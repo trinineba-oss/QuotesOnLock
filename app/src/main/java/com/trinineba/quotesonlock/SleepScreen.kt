@@ -59,6 +59,7 @@ object SleepDim {
  */
 @Composable
 fun SleepScreen(repo: QuoteRepository, onBack: () -> Unit) {
+    HushUiSounds()
     BackHandler(onBack = onBack)
     val context = LocalContext.current
     val quote = remember { repo.current() }

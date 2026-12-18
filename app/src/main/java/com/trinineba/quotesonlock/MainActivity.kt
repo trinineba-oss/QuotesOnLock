@@ -103,6 +103,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
@@ -336,10 +339,8 @@ private fun QuotesTheme(
                 val amount by androidx.compose.animation.core.animateFloatAsState(
                     if (recede && pictured) 1f else 0f, androidx.compose.animation.core.tween(600), label = "recede",
                 )
-                androidx.compose.animation.Crossfade(
-                    targetState = shownTheme to shownAnimate,
-                    animationSpec = androidx.compose.animation.core.tween(900),
-                    label = "background",
+                ThemeWash(
+                    shownTheme to shownAnimate,
                     modifier = if (amount > 0f) Modifier.blur((8 * amount).dp, androidx.compose.ui.draw.BlurredEdgeTreatment.Rectangle) else Modifier,
                 ) { (t, a) -> ThemedBackground(t, a, auroraIntensity) }
                 val veil by androidx.compose.animation.core.animateFloatAsState(
@@ -403,6 +404,7 @@ private fun QuotesScreen(
     affirmRequest: Int = 0,
 ) {
     val context = LocalContext.current
+    LaunchedEffect(Unit) { UiSounds.warm(context) }
     var enabled by remember { mutableStateOf(prefs.enabled) }
     var interval by remember { mutableStateOf(prefs.intervalMinutes) }
     var allowRepeats by remember { mutableStateOf(prefs.allowRepeats) }
@@ -1083,9 +1085,42 @@ private fun QuotesScreen(
                         }
                     }
                 }
-                SoftCard(Modifier.fillMaxWidth()) {
+                // The welcome ends warmly: a soft chord, a gold glow opening behind the card and the words arriving one by one.
+                val glow = remember { Animatable(0f) }
+                val words = remember { Animatable(0f) }
+                LaunchedEffect(Unit) {
+                    UiSounds.play(context, UiSounds.Cue.FINISH)
+                    if (Moves.still.value) { glow.snapTo(1f); words.snapTo(1f); return@LaunchedEffect }
+                    launch { glow.animateTo(1f, tween(Moves.ENTER * 5, easing = Moves.ease)) }
+                    kotlinx.coroutines.delay(Moves.QUICK.toLong())
+                    words.animateTo(1f, tween(Moves.ENTER * 3, easing = Moves.ease))
+                }
+                val gold = Color(0xFFF0C46A)
+                SoftCard(
+                    Modifier.fillMaxWidth().drawBehind {
+                        val g = glow.value
+                        if (g > 0f) drawCircle(
+                            androidx.compose.ui.graphics.Brush.radialGradient(
+                                listOf(gold.copy(alpha = 0.32f * g), Color.Transparent),
+                                center = center, radius = size.maxDimension * (0.2f + 0.7f * g),
+                            ),
+                            radius = size.maxDimension * (0.2f + 0.7f * g),
+                        )
+                    },
+                ) {
                     Column(Modifier.padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Text("This is yours now.", fontFamily = BookSerif, fontSize = 24.sp, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+                        val line = "This is yours now.".split(' ')
+                        val ink = MaterialTheme.colorScheme.onSurface
+                        Text(
+                            androidx.compose.ui.text.buildAnnotatedString {
+                                line.forEachIndexed { i, w ->
+                                    val a = (words.value * line.size - i).coerceIn(0f, 1f)
+                                    withStyle(androidx.compose.ui.text.SpanStyle(color = ink.copy(alpha = a))) { append(w) }
+                                    if (i < line.lastIndex) append(' ')
+                                }
+                            },
+                            fontFamily = BookSerif, fontSize = 24.sp, textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                        )
                         Text(
                             (if (enabled) "It's on your lock screen too. " else "") + "A new line arrives every morning. Tap it any time to see where it comes from.",
                             style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -1647,6 +1682,15 @@ private fun QuotesScreen(
                 Animatable(if (play) 0f else 1f)
             }
             LaunchedEffect(arrive) { arrive.animateTo(1f, Moves.enter()) }
+            // Next and Previous turn the card like a book page, with a recorded page-turn sound. The turn is the
+            // arrival, so the fade-and-rise above steps aside for it (as it does for a swipe).
+            val curl = rememberPageCurl()
+            fun turnPage(forward: Boolean) {
+                UiSounds.play(context, UiSounds.Cue.PAGE)
+                if (Moves.still.value) { if (forward) nextQuote() else previousQuote(); return }
+                swiped[0] = true
+                scope.launch { curl.turn(forward) { if (forward) nextQuote() else previousQuote() } }
+            }
             // A short drag (about a fingertip) or a quick flick of any length changes the quote.
             val threshold = with(LocalDensity.current) { 36.dp.toPx() }
             val flick = with(LocalDensity.current) { 350.dp.toPx() } // per second
@@ -1672,6 +1716,7 @@ private fun QuotesScreen(
                                 left -> {
                                     cardView.performHapticFeedback(android.view.HapticFeedbackConstants.CLOCK_TICK)
                                     prefs.raw.edit().putInt("swipes", prefs.raw.getInt("swipes", 0) + 1).apply()
+                                    UiSounds.play(context, UiSounds.Cue.PAGE)
                                     swipe.animateTo(-width, tween(150))
                                     swiped[0] = true
                                     nextQuote()
@@ -1681,6 +1726,7 @@ private fun QuotesScreen(
                                 right && canGoBack -> {
                                     cardView.performHapticFeedback(android.view.HapticFeedbackConstants.CLOCK_TICK)
                                     prefs.raw.edit().putInt("swipes", prefs.raw.getInt("swipes", 0) + 1).apply()
+                                    UiSounds.play(context, UiSounds.Cue.PAGE)
                                     swipe.animateTo(width, tween(150))
                                     swiped[0] = true
                                     previousQuote()
@@ -1705,7 +1751,11 @@ private fun QuotesScreen(
                     // The thin outline suits a solid card; a soft edge fades out, so it has none.
                 if (theme == AppTheme.CLASSIC || cardSoftness >= 0.03f) Modifier
                     else Modifier.border(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.4f), CardDefaults.shape)
-                ),
+                )
+                    .pageCurl(
+                        curl, corner = 12.dp,
+                        paper = androidx.compose.ui.graphics.lerp(MaterialTheme.colorScheme.surfaceContainerHighest, MaterialTheme.colorScheme.onSurface, 0.12f),
+                    ),
             ) {
                 Column(Modifier.padding(18.dp).graphicsLayer { alpha = arrive.value; translationY = (1f - arrive.value) * 8.dp.toPx() }, verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     val quote = current
@@ -1798,8 +1848,8 @@ private fun QuotesScreen(
                     Row(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.SpaceAround) {
                         // Without swiping, the card keeps its own Previous and Next.
                         if (!swipeCard) {
-                            QuoteAction(R.drawable.ic_arrow_back, "Previous", enabled = canGoBack) { previousQuote() }
-                            QuoteAction(R.drawable.ic_arrow_forward, "Next") { nextQuote() }
+                            QuoteAction(R.drawable.ic_arrow_back, "Previous", enabled = canGoBack) { turnPage(forward = false) }
+                            QuoteAction(R.drawable.ic_arrow_forward, "Next") { turnPage(forward = true) }
                         }
                         QuoteAction(
                             if (favorite) R.drawable.ic_favorite else R.drawable.ic_favorite_border,
@@ -1811,6 +1861,7 @@ private fun QuotesScreen(
                             quote?.let {
                                 val saving = !favorite
                                 toggleFavorite(it)
+                                UiSounds.play(context, if (saving) UiSounds.Cue.SAVE else UiSounds.Cue.UNSAVE)
                                 if (saving) {
                                     savePulse++
                                     cardView.performHapticFeedback(
@@ -1822,7 +1873,7 @@ private fun QuotesScreen(
                         }
                         // Simple keeps three actions: Save, Next and More.
                         if (!simple) MoreLikeThisAction(quote) { refreshFavorites() }
-                        else if (swipeCard) QuoteAction(R.drawable.ic_arrow_forward, "Next") { nextQuote() }
+                        else if (swipeCard) QuoteAction(R.drawable.ic_arrow_forward, "Next") { turnPage(forward = true) }
                         Box {
                             QuoteAction(R.drawable.ic_more_horiz, "More", enabled = quote != null) { cardMenu = true }
                             if (quote != null) androidx.compose.material3.DropdownMenu(expanded = cardMenu, onDismissRequest = { cardMenu = false }) {
@@ -2274,6 +2325,26 @@ private fun QuotesScreen(
         }
         item(key = "s-look") {
             ToolRow(R.drawable.ic_palette, "Appearance & reading voice", theme.label + " · " + quoteFont.label + " · wallpaper, widgets, how the reading voice sounds") { page = Page.THEMES }
+        }
+        item(key = "s-sounds") {
+            var soft by remember { mutableStateOf(prefs.softSounds) }
+            SoftCard(Modifier.fillMaxWidth()) {
+                Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Icon(painterResource(R.drawable.ic_graphic_eq), contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(26.dp))
+                    Column(Modifier.weight(1f).padding(start = 14.dp, end = 8.dp)) {
+                        Text("Soft sounds", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                        Text(
+                            "A chime when you save, a page turn for the next quote, quiet taps. Silent when your phone is on silent or Do Not Disturb, and after 10 pm only the Save chime plays.",
+                            style = MaterialTheme.typography.bodySmall,
+                        )
+                    }
+                    Switch(checked = soft, onCheckedChange = {
+                        soft = it
+                        prefs.softSounds = it
+                        if (it) UiSounds.play(context, UiSounds.Cue.ON)
+                    })
+                }
+            }
         }
         item(key = "s-guide") {
             ToolRow(R.drawable.ic_help, "Help", "Search help, common questions, the lock screen step by step") { tool = "help" }
@@ -3626,3 +3697,58 @@ private fun DiscoverLabel(text: String) {
 
 /** Where closed-test testers meet and leave feedback. */
 internal const val TESTERS_GROUP = "https://groups.google.com/g/quotes-on-lock-testers"
+
+
+/**
+ * A new theme washes out over the old one in a widening, soft-edged circle from the lower middle of the screen, where
+ * the theme was chosen, instead of a flat crossfade. Turning motion on or off swaps the picture without the wash.
+ */
+@Composable
+private fun ThemeWash(
+    target: Pair<AppTheme, Boolean>,
+    modifier: Modifier = Modifier,
+    content: @Composable (Pair<AppTheme, Boolean>) -> Unit,
+) {
+    var shown by remember { mutableStateOf(target) }
+    var previous by remember { mutableStateOf<Pair<AppTheme, Boolean>?>(null) }
+    val wash = remember { Animatable(1f) }
+    LaunchedEffect(target) {
+        if (target == shown) return@LaunchedEffect
+        val themeChanged = target.first != shown.first
+        previous = if (themeChanged && !Moves.still.value) shown else null
+        shown = target
+        if (themeChanged && !Moves.still.value) {
+            try {
+                wash.snapTo(0f)
+                wash.animateTo(1f, tween(Moves.ENTER * 3, easing = Moves.ease))
+            } finally {
+                previous = null
+            }
+        }
+    }
+    Box(modifier.fillMaxSize()) {
+        val before = previous
+        if (before != null) androidx.compose.runtime.key(before) { content(before) }
+        androidx.compose.runtime.key(shown) {
+            Box(
+                Modifier.fillMaxSize()
+                    .graphicsLayer { if (before != null) compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.Offscreen }
+                    .drawWithContent {
+                        drawContent()
+                        if (before != null) {
+                            val centre = androidx.compose.ui.geometry.Offset(size.width / 2f, size.height * 0.62f)
+                            val far = kotlin.math.hypot(size.width, size.height)
+                            val r = (far * 1.15f * wash.value).coerceAtLeast(1f)
+                            drawRect(
+                                androidx.compose.ui.graphics.Brush.radialGradient(
+                                    0f to Color.Black, 0.82f to Color.Black, 1f to Color.Transparent,
+                                    center = centre, radius = r,
+                                ),
+                                blendMode = androidx.compose.ui.graphics.BlendMode.DstIn,
+                            )
+                        }
+                    },
+            ) { content(shown) }
+        }
+    }
+}

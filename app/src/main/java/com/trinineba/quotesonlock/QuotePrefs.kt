@@ -103,6 +103,11 @@ class QuotePrefs(context: Context) {
             editor.apply()
         }
 
+    /** Soft sounds for taps (save, next quote, tabs, switches). On by default; silent whenever the phone is. */
+    var softSounds: Boolean
+        get() = prefs.getBoolean("soft_sounds", true)
+        set(value) = prefs.edit().putBoolean("soft_sounds", value).apply()
+
     /** Whether the Starry Night swirls / northern lights move while the app is open. */
     var animateBackground: Boolean
         get() = prefs.getBoolean("animate_background", true)
