@@ -115,7 +115,7 @@ internal object QuoteArt {
         softness: Float = 0f,
         /** The text as shown, if not just [text] in quotation marks (a great idea brings its title and explanation). */
         body: String? = null,
-    ) {
+    ): Float {
         val dark = !theme.isLight
         val textColor = style.color ?: theme.notificationText ?: Color.WHITE
         val authorColor = style.color ?: theme.notificationAuthor ?: Color.WHITE
@@ -179,6 +179,7 @@ internal object QuoteArt {
             it.draw(canvas)
         }
         canvas.restore()
+        return card.top
     }
 
     /**

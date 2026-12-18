@@ -37,12 +37,31 @@ object Occasions {
 
     /** The quotes on each shelf, in the file's order. A pick that finds no quote, or more than one, is left out. */
     fun shelves(picks: List<Pair<Occasion, String>>, quotes: List<Quote>): Map<Occasion, List<Quote>> {
-        val keyed = quotes.map { QuoteData.wordsKey(it.text) to it }
+        // Plain quotes only: a great idea can quote the same words, which would make a pick ambiguous.
+        val keyed = quotes.filter { !it.isIdea }.map { QuoteData.wordsKey(it.text) to it }
         return picks
             .mapNotNull { (occasion, words) -> keyed.filter { it.first.contains(words) }.singleOrNull()?.let { occasion to it.second } }
             .groupBy({ it.first }, { it.second })
             .mapValues { (_, list) -> list.distinct() }
     }
+
+    /**
+     * The occasion that falls on [date], if any: New Year (31 December and 1 January), Mother's Day (the second
+     * Sunday of May) and Father's Day (the third Sunday of June), as in Trinidad and Tobago, the US and Canada.
+     */
+    fun today(date: java.time.LocalDate): Occasion? {
+        fun nthSunday(month: Int, n: Int) = java.time.LocalDate.of(date.year, month, 1)
+            .with(java.time.temporal.TemporalAdjusters.dayOfWeekInMonth(n, java.time.DayOfWeek.SUNDAY))
+        return when {
+            (date.monthValue == 12 && date.dayOfMonth == 31) || (date.monthValue == 1 && date.dayOfMonth == 1) -> Occasion.NEW_YEAR
+            date == nthSunday(5, 2) -> Occasion.MOTHER
+            date == nthSunday(6, 3) -> Occasion.FATHER
+            else -> null
+        }
+    }
+
+    /** What a sent picture or message says above the quote, from the name typed in (blank: nothing). */
+    fun forLine(name: String?): String? = name?.trim()?.takeIf { it.isNotEmpty() }?.let { "For $it" }
 
     @Volatile private var cache: Map<Occasion, List<Quote>>? = null
 
@@ -53,4 +72,10 @@ object Occasions {
             quotes,
         ).also { cache = it }
     }
+}
+
+/** Today's date for the occasion pill; a render or test can set [override] to see a given day. */
+object OccasionDay {
+    @Volatile var override: java.time.LocalDate? = null
+    fun date(): java.time.LocalDate = override ?: java.time.LocalDate.now()
 }

@@ -22,16 +22,16 @@ object QuoteShare {
     private const val STORY_HEIGHT = 1920
 
     /** Shares the quote as a 4:5 picture, or as a tall 9:16 story picture when [story]. */
-    fun share(context: Context, quote: Quote, story: Boolean = false) {
+    fun share(context: Context, quote: Quote, story: Boolean = false, forName: String? = null) {
         val appContext = context.applicationContext
-        val bitmap = render(appContext, quote, QuotePrefs(appContext), story)
+        val bitmap = render(appContext, quote, QuotePrefs(appContext), story, forName)
         val dir = File(appContext.cacheDir, "shared").apply { mkdirs() }
         dir.listFiles()?.forEach { it.delete() }
         val file = File(dir, "quote-${System.currentTimeMillis()}.png")
         file.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
         bitmap.recycle()
         val uri = FileProvider.getUriForFile(appContext, "${appContext.packageName}.updates", file)
-        val text = quote.fullText()
+        val text = Occasions.forLine(forName)?.let { "$it\n\n${quote.fullText()}" } ?: quote.fullText()
         val send = Intent(Intent.ACTION_SEND)
             .setType("image/png")
             .putExtra(Intent.EXTRA_STREAM, uri)
@@ -42,7 +42,7 @@ object QuoteShare {
     }
 
     /** A 4:5 picture (or 9:16 with [story]): the app theme's artwork, the quote card at the chosen opacity, and a small credit. */
-    fun render(context: Context, quote: Quote, prefs: QuotePrefs, story: Boolean = false): Bitmap {
+    fun render(context: Context, quote: Quote, prefs: QuotePrefs, story: Boolean = false, forName: String? = null): Bitmap {
         QuoteTypefaces.init(context)
         val height = if (story) STORY_HEIGHT else HEIGHT
         val bitmap = Bitmap.createBitmap(WIDTH, height, Bitmap.Config.ARGB_8888)
@@ -83,11 +83,30 @@ object QuoteShare {
                 Paint().apply { shader = LinearGradient(0f, 0f, 0f, h, 0xFF1B2440.toInt(), 0xFF0B0F1E.toInt(), Shader.TileMode.CLAMP) },
             )
         }
-        QuoteArt.drawQuoteCard(
+        val cardTop = QuoteArt.drawQuoteCard(
             canvas, WIDTH, height, density, density, theme, prefs.style,
             quote.text, quote.byline, prefs.cardOpacity.coerceAtLeast(0.55f), 0.5f, prefs.cardSoftness,
             body = if (quote.isIdea) quote.fullText(withByline = false) else null,
         )
+        // Sent to someone: their name above the quote, quietly, in the book face.
+        Occasions.forLine(forName)?.let { line ->
+            val p = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                textSize = 20f * density
+                textAlign = Paint.Align.CENTER
+                typeface = QuoteTypefaces.of(QuoteFont.SERIF)
+                color = if (theme.isLight) 0xFF3C2A20.toInt() else 0xFFD9BD86.toInt()
+                if (!theme.isLight) setShadowLayer(4f * density, 0f, 1f * density, 0xCC000000.toInt())
+            }
+            // On a small plate in the card's colour, just above the card, so it reads on any picture.
+            val base = max(52f * density, cardTop - 20f * density)
+            val half = p.measureText(line) / 2f + 16f * density
+            val plate = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                color = ((prefs.cardOpacity.coerceAtLeast(0.55f) * 255).toInt() shl 24) or ((theme.cardColor ?: 0xFF000000.toInt()) and 0x00FFFFFF)
+            }
+            canvas.drawRoundRect(android.graphics.RectF(w / 2f - half, base - 26f * density, w / 2f + half, base + 10f * density), 14f * density, 14f * density, plate)
+            p.clearShadowLayer()
+            canvas.drawText(line, w / 2f, base, p)
+        }
         val credit = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             textSize = 11f * density
             textAlign = Paint.Align.CENTER

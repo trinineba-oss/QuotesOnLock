@@ -439,6 +439,7 @@ private fun QuotesScreen(
     // The quote page (a tap on a quote), with the tab it opens on.
     var quotePage by remember { mutableStateOf<Pair<Quote, String?>?>(null) }
     var cardMenu by remember { mutableStateOf(false) }
+    var sendingTo by remember { mutableStateOf<Quote?>(null) }
     val pausedUntil by Pause.until.collectAsState()
     // The tab Settings was opened from, so Back returns there.
     var lastTab by rememberSaveable { mutableStateOf(Page.HOME) }
@@ -1217,6 +1218,16 @@ private fun QuotesScreen(
         return
     }
 
+    browse.lastOrNull()?.takeIf { it.startsWith("occasion:") }?.let { r ->
+        val occasion = Occasion.fromKey(r.removePrefix("occasion:"))
+        if (occasion == null) { browse = browse.dropLast(1); return }
+        OccasionShelfScreen(occasion, repo, onBack = { browse = browse.dropLast(1) }, onShow = { q ->
+            current = repo.show(q)
+            browse = emptyList()
+            page = Page.HOME
+        })
+        return
+    }
     when (browse.lastOrNull()) {
         "dialogues" -> {
             DialoguesScreen(onBack = { browse = browse.dropLast(1) }, onOpenAuthor = { browse = browse + BrowsePage.author(it) })
@@ -1282,6 +1293,10 @@ private fun QuotesScreen(
         }
         "letters" -> {
             LettersScreen(onBack = { browse = browse.dropLast(1) }, onOpenAuthor = { browse = browse + BrowsePage.author(it) })
+            return
+        }
+        "occasions" -> {
+            OccasionsScreen(repo, onBack = { browse = browse.dropLast(1) }, onOpen = { browse = browse + "occasion:${it.key}" })
             return
         }
         "library" -> {
@@ -1589,6 +1604,9 @@ private fun QuotesScreen(
                     onFix = { tool = "help:lockoff" },
                 )
             }
+            Occasions.today(OccasionDay.date())?.let { day ->
+                item(key = "home-occasion") { OccasionTodayPill(day) { browse = listOf("occasion:${day.key}") } }
+            }
             if (!simple && TodayTips.current(prefs) >= 0) item(key = "home-tip") { TodayTipCard(prefs) { tool = "help" } }
         }
         // The ritual of the hour: Open the day in the morning, Close the day in the evening. Late at night it and
@@ -1816,7 +1834,9 @@ private fun QuotesScreen(
                                 androidx.compose.material3.DropdownMenuItem(text = { Text("Share as a picture") }, onClick = { cardMenu = false; QuoteShare.share(context, quote) })
                                 androidx.compose.material3.DropdownMenuItem(text = { Text("Share as a story (tall)") }, onClick = { cardMenu = false; QuoteShare.share(context, quote, story = true) })
                                 androidx.compose.material3.DropdownMenuItem(text = { Text("Share as text") }, onClick = { cardMenu = false; shareText(context, quote) })
+                                androidx.compose.material3.DropdownMenuItem(text = { Text("Send to someone…") }, onClick = { cardMenu = false; sendingTo = quote })
                             }
+                            sendingTo?.let { q -> SendToSomeoneDialog(q) { sendingTo = null } }
                         }
                     }
                     // A quiet question to think with, inside the card where it reads easily; writing stays on the phone.
@@ -2049,6 +2069,7 @@ private fun QuotesScreen(
         item(key = "d-library") { ToolRow(R.drawable.ic_menu_book, "Library", "Whole books and letters, free to read") { browse = listOf("library") } }
         item(key = "d-essays") { ToolRow(R.drawable.ic_edit_note, "Essays", "Short reads: many voices, one question") { browse = listOf("essays") } }
         item(key = "d-paths") { ToolRow(R.drawable.ic_explore, "Reading paths", "Short guided journeys, a few minutes a day") { browse = listOf("paths") } }
+        item(key = "d-occasions") { ToolRow(R.drawable.ic_volunteer_activism, "For an occasion", "Birthdays, weddings, get well and more") { browse = listOf("occasions") } }
         item(key = "d-myths") { ToolRow(R.drawable.ic_quote, "Myths & tales", "%,d stories from around the world".format(remember { repo.bundled().count { it.category?.group == QuoteGroup.MYTHS || it.category?.group == QuoteGroup.FOLKLORE } })) { browse = listOf("myths") } }
         item(key = "d-learn") { DiscoverLabel("Learn") }
         item(key = "d-lesson") { ToolRow(R.drawable.ic_today, "Today's lesson", "One idea in two minutes") { browse = listOf("learn") } }
