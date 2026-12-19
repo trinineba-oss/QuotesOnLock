@@ -75,22 +75,22 @@ internal fun OccasionsScreen(repo: QuoteRepository, onBack: () -> Unit, onOpen: 
     val context = LocalContext.current
     val shelves = remember { Occasions.shelves(context, repo.bundled()) }
     ToolScreen("For an occasion", onBack) {
-        item {
-            Text(
-                "Lines chosen for the days that matter. Show them on Today, or send one with a name above it.",
-                style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-        item {
-            SoftCard(Modifier.fillMaxWidth()) {
-                Occasion.entries.forEachIndexed { i, o ->
-                    if (i > 0) HorizontalDivider(color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f))
-                    Row(
-                        Modifier.fillMaxWidth().clickable(onClickLabel = "Open ${o.label}") { onOpen(o) }.padding(horizontal = 16.dp, vertical = 14.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Text(o.label, fontFamily = BookSerif, fontSize = 17.sp, modifier = Modifier.weight(1f))
-                        Text("${shelves[o].orEmpty().size}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        // For someone (a birthday, a loss), then the year's days in calendar order.
+        listOf("For someone" to Occasion.entries.filterNot { it.ofTheYear }, "Through the year" to Occasion.entries.filter { it.ofTheYear }).forEach { (title, group) ->
+            item(key = title) {
+                Text(title, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 8.dp))
+            }
+            item(key = "$title-rows") {
+                SoftCard(Modifier.fillMaxWidth()) {
+                    group.forEachIndexed { i, o ->
+                        if (i > 0) HorizontalDivider(color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f))
+                        Row(
+                            Modifier.fillMaxWidth().clickable(onClickLabel = "Open ${o.label}") { onOpen(o) }.padding(horizontal = 16.dp, vertical = 14.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Text(o.label, fontFamily = BookSerif, fontSize = 17.sp, modifier = Modifier.weight(1f))
+                            Text("${shelves[o].orEmpty().size}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
                     }
                 }
             }
@@ -126,7 +126,7 @@ internal fun OccasionShelfScreen(occasion: Occasion, repo: QuoteRepository, onBa
     sending?.let { q -> SendToSomeoneDialog(q) { sending = null } }
 }
 
-/** On the day itself, a small line on Today: "It's Father's Day  Lines for today". */
+/** On the day itself, a small line on Today: "Christmas  Lines for today". */
 @Composable
 internal fun OccasionTodayPill(occasion: Occasion, onClick: () -> Unit) {
     Row(
@@ -135,7 +135,7 @@ internal fun OccasionTodayPill(occasion: Occasion, onClick: () -> Unit) {
             .padding(horizontal = 12.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text("It's ${occasion.label}", color = MaterialTheme.colorScheme.onSurface, style = MaterialTheme.typography.labelLarge, maxLines = 1)
+        Text(occasion.label, color = MaterialTheme.colorScheme.onSurface, style = MaterialTheme.typography.labelLarge, maxLines = 1)
         Text("  Lines for today", color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelLarge, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold, maxLines = 1)
     }
 }

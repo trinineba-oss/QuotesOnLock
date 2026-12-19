@@ -51,6 +51,21 @@ class OccasionsTest {
         assertEquals(Occasion.FATHER, on("2026-06-21"))
         assertEquals(null, on("2027-05-16"))
         assertEquals(null, on("2027-01-02"))
+        assertEquals(Occasion.CHRISTMAS, on("2026-12-24"))
+        assertEquals(Occasion.CHRISTMAS, on("2026-12-25"))
+        assertEquals(null, on("2026-12-26"))
+        // Carnival Monday and Tuesday: 8 and 9 February 2027 (Easter is 28 March), 28 and 29 February 2028.
+        assertEquals(Occasion.CARNIVAL, on("2027-02-08"))
+        assertEquals(Occasion.CARNIVAL, on("2027-02-09"))
+        assertEquals(null, on("2027-02-10"))
+        assertEquals(Occasion.CARNIVAL, on("2028-02-29"))
+        assertEquals(Occasion.EID, on("2027-03-09"))
+        assertEquals(Occasion.DIVALI, on("2027-10-29"))
+    }
+
+    @Test fun easterIsRight() {
+        listOf("2024-03-31", "2025-04-20", "2026-04-05", "2027-03-28", "2028-04-16", "2029-04-01", "2030-04-21")
+            .forEach { assertEquals(java.time.LocalDate.parse(it), Occasions.easter(it.take(4).toInt())) }
     }
 
     @Test fun theNameLine() {

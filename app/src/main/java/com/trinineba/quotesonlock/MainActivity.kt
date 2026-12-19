@@ -2069,7 +2069,7 @@ private fun QuotesScreen(
         item(key = "d-library") { ToolRow(R.drawable.ic_menu_book, "Library", "Whole books and letters, free to read") { browse = listOf("library") } }
         item(key = "d-essays") { ToolRow(R.drawable.ic_edit_note, "Essays", "Short reads: many voices, one question") { browse = listOf("essays") } }
         item(key = "d-paths") { ToolRow(R.drawable.ic_explore, "Reading paths", "Short guided journeys, a few minutes a day") { browse = listOf("paths") } }
-        item(key = "d-occasions") { ToolRow(R.drawable.ic_volunteer_activism, "For an occasion", "Birthdays, weddings, get well and more") { browse = listOf("occasions") } }
+        item(key = "d-occasions") { ToolRow(R.drawable.ic_volunteer_activism, "For an occasion", "Birthdays, Christmas, Divali, Eid and more") { browse = listOf("occasions") } }
         item(key = "d-myths") { ToolRow(R.drawable.ic_quote, "Myths & tales", "%,d stories from around the world".format(remember { repo.bundled().count { it.category?.group == QuoteGroup.MYTHS || it.category?.group == QuoteGroup.FOLKLORE } })) { browse = listOf("myths") } }
         item(key = "d-learn") { DiscoverLabel("Learn") }
         item(key = "d-lesson") { ToolRow(R.drawable.ic_today, "Today's lesson", "One idea in two minutes") { browse = listOf("learn") } }
