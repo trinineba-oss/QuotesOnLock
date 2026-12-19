@@ -1891,7 +1891,7 @@ private fun QuotesScreen(
                 PanelRow(R.drawable.ic_psychology, "Great ideas", "%,d ideas that changed how people think".format(ideas)) { browse = listOf(BrowsePage.group(QuoteGroup.IDEAS)) }
                 PanelRow(R.drawable.ic_quote, "Myths and folktales", "%,d stories from around the world".format(myths)) { browse = listOf("myths") }
                 PanelRow(R.drawable.ic_edit_note, "Essays", "Short reads: many voices, one question") { browse = listOf("essays") }
-                PanelRow(R.drawable.ic_volunteer_activism, "For an occasion", "Birthdays, weddings, get well and more") { browse = listOf("occasions") }
+                PanelRow(R.drawable.ic_volunteer_activism, "For an occasion", "Birthdays, Christmas, Divali, Eid and more") { browse = listOf("occasions") }
                 PanelRow(R.drawable.ic_more_horiz, if (discoverMore) "Fewer" else "Books, lessons and more", if (discoverMore) "Hide the rest" else "Whole books, reading paths, today's lesson, trails, On this day") { discoverMore = !discoverMore }
                 if (discoverMore) {
                     PanelRow(R.drawable.ic_menu_book, "Whole books and letters", "Free to read, with your place kept") { browse = listOf("library") }

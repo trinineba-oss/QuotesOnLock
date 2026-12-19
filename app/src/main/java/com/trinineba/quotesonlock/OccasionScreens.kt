@@ -75,22 +75,22 @@ internal fun OccasionsScreen(repo: QuoteRepository, onBack: () -> Unit, onOpen: 
     val context = LocalContext.current
     val shelves = remember { Occasions.shelves(context, repo.bundled()) }
     ToolScreen("For an occasion", onBack) {
-        item {
-            Text(
-                "Lines chosen for the days that matter. Read them, or send one with a name above it.",
-                style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-        item {
-            RowPanel {
-                Occasion.entries.forEachIndexed { i, o ->
-                    if (i > 0) HorizontalDivider(color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f))
-                    Row(
-                        Modifier.fillMaxWidth().clickable(onClickLabel = "Open ${o.label}") { onOpen(o) }.padding(horizontal = 16.dp, vertical = 14.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Text(o.label, fontFamily = BookSerif, fontSize = 17.sp, modifier = Modifier.weight(1f))
-                        Text("${shelves[o].orEmpty().size}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        // For someone (a birthday, a loss), then the year's days in calendar order.
+        listOf("For someone" to Occasion.entries.filterNot { it.ofTheYear }, "Through the year" to Occasion.entries.filter { it.ofTheYear }).forEach { (title, group) ->
+            item(key = title) {
+                Text(title, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 8.dp))
+            }
+            item(key = "$title-rows") {
+                RowPanel {
+                    group.forEachIndexed { i, o ->
+                        if (i > 0) HorizontalDivider(color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f))
+                        Row(
+                            Modifier.fillMaxWidth().clickable(onClickLabel = "Open ${o.label}") { onOpen(o) }.padding(horizontal = 16.dp, vertical = 14.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Text(o.label, fontFamily = BookSerif, fontSize = 17.sp, modifier = Modifier.weight(1f))
+                            Text("${shelves[o].orEmpty().size}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
                     }
                 }
             }

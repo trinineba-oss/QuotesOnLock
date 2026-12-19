@@ -1,7 +1,8 @@
 # Quotes for special occasions: occasion|the opening (or any run) of a quote's words in quotes.txt.
 # Matching ignores case, spacing and punctuation, and each line must find exactly one quote (see OccasionsTest).
 # Occasions: birthday, wedding (and anniversary), baby, graduation (and new beginnings), newyear, retirement,
-# farewell (moving and goodbyes), getwell, mother (Mother's Day), father (Father's Day). A quote may sit on several.
+# farewell (moving and goodbyes), getwell, mother (Mother's Day), father (Father's Day), christmas, divali, eid
+# (Eid al-Fitr), carnival, sympathy (loss and consolation). A quote may sit on several.
 
 birthday|This is the day which the LORD hath made
 birthday|Grow old along with me
@@ -170,3 +171,90 @@ father|The just man walketh in his integrity
 father|Train up a child in the way he should go
 father|If you can talk with crowds and keep your virtue
 father|The dotted line my father's ashplant made
+
+christmas|And the angel said unto them, Fear not
+christmas|Glory to God in the highest
+christmas|For unto us a child is born
+christmas|When they saw the star, they rejoiced
+christmas|I heard the bells on Christmas Day
+christmas|Then pealed the bells more loud and deep
+christmas|In the bleak mid-winter
+christmas|What can I give Him
+christmas|I will honour Christmas in my heart
+christmas|It is good to be children sometimes, and never better than at Christmas
+christmas|A kind, forgiving, charitable, pleasant time
+christmas|And it was always said of him, that he knew how to keep Christmas well
+christmas|Christmas Eve, and twelve of the clock
+christmas|eternal poetry of the Christmas night
+christmas|Never did Christmas board display
+christmas|like a bright, warm, happy room at Christmastide
+
+divali|Lead me from the unreal to the real
+divali|The sun does not shine there, nor the moon
+divali|Light, my light, the world-filling light
+divali|God loves man's lamp lights better than his own great stars
+divali|Thank the flame for its light
+divali|Darkness travels towards light
+divali|Lamps burn in every house, O blind one
+divali|Mine eyes must perform the ceremony of the lamps of love
+divali|Steadfast a lamp burns sheltered from the wind
+divali|As the kindled flame
+divali|I come, and go, and come. When Righteousness
+divali|Rains pour down without water, and the rivers are streams of light
+divali|Thus smoke forgets its natural pungency
+divali|like a light within the body
+
+eid|Allah desireth for you ease
+eid|The Night of Power is better than a thousand months
+eid|And when My servants question thee concerning Me
+eid|Therefore remember Me, I will remember you
+eid|If ye give thanks, I will give you more
+eid|And if ye would count the favour of Allah
+eid|And feed with food the needy wretch
+eid|Ye will not attain unto piety until ye spend of that which ye love
+eid|The likeness of those who spend their wealth in Allah's way
+eid|We have created you male and female, and have made you nations and tribes
+eid|But lo! with hardship goeth ease
+eid|Verily in the remembrance of Allah do hearts find rest
+eid|walk upon the earth modestly, and when the foolish ones address them answer: Peace
+eid|Repel the evil deed with one which is better
+
+carnival|on those days of Carnival
+carnival|I should only believe in a God that would know how to dance
+carnival|And lost be the day to us in which a measure hath not been danced
+carnival|one must still have chaos in one, to give birth to a dancing star
+carnival|It is the music in our conscience, the dance in our spirit
+carnival|Not by wrath, but by laughter, do we slay
+carnival|And makes the very hills to dance with joy
+carnival|Dance, my heart! dance to-day with joy
+carnival|Give him a mask, and he will tell you the truth
+carnival|Thou hast turned for me my mourning into dancing
+carnival|a time to mourn, and a time to dance
+carnival|Praise him with the timbrel and dance
+carnival|Then I commended mirth
+carnival|Go thy way, eat thy bread with joy
+carnival|Energy is Eternal Delight
+carnival|I should like to keep these simple joys inviolate
+
+sympathy|Blessed are they that mourn: for they shall be comforted
+sympathy|He healeth the broken in heart
+sympathy|The LORD is nigh unto them that are of a broken heart
+sympathy|Peace I leave with you
+sympathy|To appoint unto them that mourn in Zion
+sympathy|weeping may endure for a night, but joy cometh in the morning
+sympathy|that ye sorrow not, even as others which have no hope
+sympathy|Who say, when a misfortune striketh them
+sympathy|But ah! thou soul at peace
+sympathy|Peace, my heart, let the time for the parting be sweet
+sympathy|you are weeping for that which has been your delight
+sympathy|Give sorrow words
+sympathy|You cannot now realize that you will ever feel better
+sympathy|The memory of your dear father, instead of an agony
+sympathy|Our dead are never dead to us until we have forgotten them
+sympathy|The sorrow for the dead is the only sorrow from which we refuse to be divorced
+sympathy|But O for the touch of a vanish
+sympathy|Let not the eyes be dry when we have lost a friend
+sympathy|To me, the thought of my dead friends is sweet and appealing
+sympathy|so ought her memory living and dwelling with us
+sympathy|Yet if you should forget me for a while
+sympathy|'Tis better to have loved and lost

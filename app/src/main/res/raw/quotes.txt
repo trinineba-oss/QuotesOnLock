@@ -1400,6 +1400,8 @@ nietzsche|Do not will anything beyond your power: there is a bad falseness in th
 nietzsche|In solitude there groweth what any one bringeth into it—also the brute in one’s nature.|Friedrich Nietzsche, Thus Spake Zarathustra|solitude
 nietzsche|Courage, however, and adventure, and delight in the uncertain, in the unattempted—courage seemeth to me the entire primitive history of man.|Friedrich Nietzsche, Thus Spake Zarathustra|courage,joy
 nietzsche|Joy, however, doth not want heirs, it doth not want children,—joy wanteth itself, it wanteth eternity, it wanteth recurrence, it wanteth everything eternally-like-itself.|Friedrich Nietzsche, Thus Spake Zarathustra|time,joy,youth
+nietzsche|I should only believe in a God that would know how to dance.|Friedrich Nietzsche, Thus Spake Zarathustra|sacred,joy
+nietzsche|And lost be the day to us in which a measure hath not been danced. And false be every truth which hath not had laughter along with it!|Friedrich Nietzsche, Thus Spake Zarathustra|joy,truth
 dostoevsky|Above all, don’t lie to yourself. The man who lies to himself and listens to his own lie comes to such a pass that he cannot distinguish the truth within him, or around him, and so loses all respect for himself and for others.|Fyodor Dostoevsky, The Brothers Karamazov|truth
 dostoevsky|I am sorry I can say nothing more consoling to you, for love in action is a harsh and dreadful thing compared with love in dreams.|Fyodor Dostoevsky, The Brothers Karamazov|love,dreams,existential
 dostoevsky|One can love one’s neighbors in the abstract, or even at a distance, but at close quarters it’s almost impossible.|Fyodor Dostoevsky, The Brothers Karamazov|love
@@ -7045,6 +7047,9 @@ victorians|We are not sure of sorrow,\nAnd joy was never sure;\nTo-day will die 
 victorians|Pale, beyond porch and portal,\nCrowned with calm leaves, she stands\nWho gathers all things mortal\nWith cold immortal hands;|Algernon Charles Swinburne, The Garden of Proserpine|death
 victorians|I am tired of tears and laughter,\nAnd men that laugh and weep;\nOf what may come hereafter\nFor men that sow to reap:\nI am weary of days and hours,\nBlown buds of barren flowers,\nDesires and dreams and powers\nAnd everything but sleep.|Algernon Charles Swinburne, The Garden of Proserpine|suffering,joy,dreams
 victorians|Thou hast conquered, O pale Galilean; the world has grown grey from thy breath;\nWe have drunken of things Lethean, and fed on the fullness of death.|Algernon Charles Swinburne, Hymn to Proserpine|death
+victorians|I heard the bells on Christmas Day\nTheir old, familiar carols play,\nAnd wild and sweet\nThe words repeat\nOf peace on earth, good-will to men!|Henry Wadsworth Longfellow, Christmas Bells|joy,hope
+victorians|Then pealed the bells more loud and deep:\n"God is not dead; nor doth he sleep!\nThe Wrong shall fail,\nThe Right prevail,\nWith peace on earth, good-will to men!"|Henry Wadsworth Longfellow, Christmas Bells|hope,sacred
+victorians|And the stately ships go on\nTo their haven under the hill;\nBut O for the touch of a vanish’d hand,\nAnd the sound of a voice that is still!|Alfred, Lord Tennyson, Break, Break, Break|death,memory
 romantics|I met a traveller from an antique land\nWho said: Two vast and trunkless legs of stone\nStand in the desert. Near them, on the sand,\nHalf sunk, a shattered visage lies, whose frown,\nAnd wrinkled lip, and sneer of cold command,\nTell that its sculptor well those passions read\nWhich yet survive, stamped on these lifeless things,\nThe hand that mocked them, and the heart that fed:|Percy Bysshe Shelley, Ozymandias|love,art,truth
 romantics|And on the pedestal these words appear:\n"My name is Ozymandias, King of Kings;\nLook on my Works, ye Mighty, and despair!"\nNothing beside remains. Round the decay\nOf that colossal Wreck, boundless and bare\nThe lone and level sands stretch far away.|Percy Bysshe Shelley, Ozymandias|society,suffering,work
 romantics|O wild West Wind, thou breath of Autumn's being,\nThou, from whose unseen presence the leaves dead\nAre driven, like ghosts from an enchanter fleeing,|Percy Bysshe Shelley, Ode to the West Wind|nature,death
@@ -7375,6 +7380,7 @@ georgeeliot|Life has lost its perfection: it has been maimed; and until the woun
 georgeeliot|It is only a poor sort of happiness that could ever come by caring very much about our own narrow pleasures.|George Eliot, Romola|joy
 georgeeliot|The world seems to me well supplied with what is genuinely ridiculous: wit and humour may play as harmlessly or beneficently round the changing facets of egoism, absurdity, and vice, as the sunshine over the rippling sea or the dewy meadows.|George Eliot, Impressions of Theophrastus Such|nature
 georgeeliot|I say that the strongest principle of growth lies in human choice.|George Eliot, Daniel Deronda|truth
+georgeeliot|Our dead are never dead to us until we have forgotten them.|George Eliot, Adam Bede|death,memory
 hugo|The supreme happiness of life consists in the conviction that one is loved; loved for one’s own sake—let us say rather, loved in spite of one’s self; this conviction the blind man possesses.|Victor Hugo, Les Misérables (tr. Isabel F. Hapgood)|love,joy,self
 hugo|Jean Valjean, my brother, you no longer belong to evil, but to good. It is your soul that I buy from you; I withdraw it from black thoughts and the spirit of perdition, and I give it to God.|Victor Hugo, Les Misérables (tr. Isabel F. Hapgood)|sacred
 hugo|What a grand thing it is to be loved! What a far grander thing it is to love! The heart becomes heroic, by dint of passion.|Victor Hugo, Les Misérables (tr. Isabel F. Hapgood)|love
@@ -10415,6 +10421,7 @@ plutarch|For the sensible make their life pleasanter and more endurable by mitig
 plutarch|And so, if we fall into any real trouble or evil, we ought to get cheerfulness and ease of mind from the consideration of the actual blessings that are still left to us, mitigating outward trouble by private happiness.|Plutarch, On Exile (tr. A. R. Shilleto)|joy
 plutarch|But although one soil is more suitable to a plant than another, and it thrives and grows better on such a soil, yet no situation can rob a man of his happiness or virtue or sense.|Plutarch, On Exile (tr. A. R. Shilleto)|wisdom,joy
 plutarch|And just as, if there were no sun, we should have perpetual night for all the stars, as Heraclitus says, so man for all his senses, if he had no mind or reason, would be little better than the beasts.|Plutarch, On Fortune (tr. A. R. Shilleto)|
+plutarch|But as she gave us the greatest pleasure in embracing her and even in seeing and hearing her, so ought her memory living and dwelling with us to give us more, aye, many times more, joy than grief.|Plutarch, Consolatory Letter to His Wife (tr. A. R. Shilleto)|memory,love,death
 virgil|Resume your courage and dismiss your care,\nAn hour will come, with pleasure to relate\nYour sorrows past, as benefits of Fate.|Virgil, Aeneid (tr. John Dryden)|courage,suffering,joy
 virgil|Endure the hardships of your present state;\nLive, and reserve yourselves for better fate.|Virgil, Aeneid (tr. John Dryden)|courage,society
 virgil|Tho’ plung’d by Fortune’s pow’r in misery,\n’Tis not in Fortune’s pow’r to make me lie.|Virgil, Aeneid (tr. John Dryden)|suffering,truth
@@ -10711,6 +10718,7 @@ dickens|It is one of the easiest achievements in life to offend your family when
 dickens|It was the best of times, it was the worst of times, it was the age of wisdom, it was the age of foolishness, it was the epoch of belief, it was the epoch of incredulity, it was the season of Light, it was the season of Darkness, it was the spring of hope, it was the winter of despair, we had everything before us, we had nothing before us.|Charles Dickens, A Tale of Two Cities|nature,time,hope
 dickens|A wonderful fact to reflect upon, that every human creature is constituted to be that profound secret and mystery to every other.|Charles Dickens, A Tale of Two Cities|
 dickens|It is a far, far better thing that I do, than I have ever done; it is a far, far better rest that I go to than I have ever known.|Charles Dickens, A Tale of Two Cities|
+dickens|And it was always said of him, that he knew how to keep Christmas well, if any man alive possessed the knowledge. May that be truly said of us, and all of us! And so, as Tiny Tim observed, God bless Us, Every One!|Charles Dickens, A Christmas Carol|joy,friendship
 stendhal|A novel is a mirror which goes out on a highway. Sometimes it reflects the azure of the heavens, sometimes the mire of the pools of mud on the way.|Stendhal, The Red and the Black (tr. Horace B. Samuel)|books,sacred
 stendhal|The boredom of matrimonial life makes love fade away inevitably, when love has preceded the marriage.|Stendhal, The Red and the Black (tr. Horace B. Samuel)|love
 stendhal|Courage is the only resource of a human being who has fallen into this last abyss of unhappiness.|Stendhal, The Red and the Black (tr. Horace B. Samuel)|courage
@@ -12920,6 +12928,8 @@ lincoln|The dogmas of the quiet past are inadequate to the stormy present. The o
 lincoln|Let us have faith that right makes might, and in that faith let us to the end dare to do our duty as we understand it.|Abraham Lincoln|courage
 lincoln|Those who deny freedom to others deserve it not for themselves; and, under the rule of a just God, cannot long retain it.|Abraham Lincoln|freedom,sacred
 lincoln|Determine that the thing can and shall be done, and then we shall find the way.|Abraham Lincoln|
+lincoln|You cannot now realize that you will ever feel better. Is not this so? And yet it is a mistake. You are sure to be happy again.|Abraham Lincoln, letter to Fanny McCullough, 1862|suffering,hope
+lincoln|The memory of your dear father, instead of an agony, will yet be a sad, sweet feeling in your heart, of a purer and holier sort than you have known before.|Abraham Lincoln, letter to Fanny McCullough, 1862|memory,death
 wollstonecraft|Independence I have long considered as the grand blessing of life, the basis of every virtue; and independence I will ever secure by contracting my wants, though I were to live on a barren heath.|Mary Wollstonecraft, A Vindication of the Rights of Woman|freedom,wisdom
 wollstonecraft|But one power should not be thrown down to exalt another—for all power intoxicates weak man; and its abuse proves, that the more equality there is established among men, the more virtue and happiness will reign in society.|Mary Wollstonecraft, A Vindication of the Rights of Woman|society,wisdom,joy
 wollstonecraft|The mind will ever be unstable that has only prejudices to rest on, and the current will run with destructive fury when there are no barriers to break its force.|Mary Wollstonecraft, A Vindication of the Rights of Woman|
@@ -12969,6 +12979,7 @@ rossetti|Better by far you should forget and smile\nThan that you should remembe
 rossetti|Does the road wind up-hill all the way?\nYes, to the very end.\nWill the day's journey take the whole long day?\nFrom morn to night, my friend.|Christina Rossetti, Up-Hill|journey,friendship
 rossetti|Shall I find comfort, travel-sore and weak?\nOf labor you shall find the sum.\nWill there be beds for me and all who seek?\nYea, beds for all who come.|Christina Rossetti, Up-Hill|hope,work,journey
 rossetti|What can I give Him,\nPoor as I am?\nIf I were a shepherd\nI would bring a lamb,\nIf I were a wise man\nI would do my part,—\nYet what I can I give Him,\nGive my heart.|Christina Rossetti, A Christmas Carol|wisdom
+rossetti|In the bleak mid-winter\nFrosty wind made moan,\nEarth stood hard as iron,\nWater like a stone;\nSnow had fallen, snow on snow,\nSnow on snow,\nIn the bleak mid-winter\nLong ago.|Christina Rossetti, A Christmas Carol|nature,time
 mirabai|Mine is the Lifter of the Mountain, Gopal,\nand no one else:\nhe who wears the crown of peacock feathers,\nhe alone is my beloved.|Mirabai (tr. Claude)|love,nature
 mirabai|I have found, I have found the jewel of the Name,\na wealth that no spending can lessen\nand no thief can steal;\nday by day it only grows.|Mirabai (tr. Claude)|society
 mirabai|I am mad with love, and no one knows my pain.\nOnly the wounded know the wound,\nonly the jeweller knows the jewel.|Mirabai (tr. Claude)|suffering,truth,love
@@ -13790,6 +13801,7 @@ irving|Not a royal monument but bears some proof how false and fugitive is the h
 irving|Society has acquired a more enlightened and elegant tone, but it has lost many of its strong local peculiarities, its homebred feelings, its honest fireside delights.|Washington Irving, The Sketch-Book|truth,sacred,joy
 irving|Never did Christmas board display a more goodly and gracious assemblage of countenances; those who were not handsome were at least happy, and happiness is a rare improver of your hard-favored visage.|Washington Irving, The Sketch-Book|joy
 irving|It is kept alive by pride and the fear of shame; and thus the dread of real evil is overcome by the superior dread of an evil which exists but in the imagination.|Washington Irving, The Sketch-Book|art,courage,dreams
+irving|The sorrow for the dead is the only sorrow from which we refuse to be divorced. Every other wound we seek to heal, every other affliction to forget; but this wound we consider it a duty to keep open, this affliction we cherish and brood over in solitude.|Washington Irving, The Sketch-Book|death,memory,love
 cooper|The uproar which had so lately echoed through the vaults of the forest was gone, leaving the rush of the waters to swell and sink on the currents of the air, in the unmingled sweetness of nature.|James Fenimore Cooper, The Last of the Mohicans|nature
 cooper|All that pertained to nature was sweet, or simply grand; while those parts which depended on the temper and movements of man were lively and playful.|James Fenimore Cooper, The Last of the Mohicans|
 cooper|And, believe me, the blessing of a just and aged man has virtue in the sight of Heaven.|James Fenimore Cooper, The Last of the Mohicans|wisdom,sacred
@@ -14075,6 +14087,11 @@ quran|And there may spring from you a nation who invite to goodness, and enjoin 
 quran|Successful indeed are the believers Who are humble in their prayers, And who shun vain conversation, And who are payers of the poor-due; And who guard their modesty - Save from their wives or the (slaves) that their right hands possess, for then they are not blameworthy, But whoso craveth beyond that, such are transgressors - And who are shepherds of their pledge and their covenant, And who pay heed to their prayers. These are the heirs Who will inherit paradise. There they will abide.|The Qur'an (23:1–11)|sacred,freedom
 quran|O ye who believe! Observe your duty to Allah. And let every soul look to that which it sendeth on before for the morrow. And observe your duty to Allah. Lo! Allah is Informed of what ye do. And be not ye as those who forgot Allah, therefor He caused them to forget their souls. Such are the evil-doers.|The Qur'an (59:18–19)|wisdom,memory
 quran|Help ye one another unto righteousness and pious duty. Help not one another unto sin and transgression, but keep your duty to Allah.|The Qur'an (5:2)|
+quran|Allah desireth for you ease; He desireth not hardship for you; and (He desireth) that ye should complete the period, and that ye should magnify Allah for having guided you, and that peradventure ye may be thankful.|The Qur'an (2:185)|sacred,joy
+quran|The Night of Power is better than a thousand months. The angels and the Spirit descend therein, by the permission of their Lord, with all decrees. (The night is) Peace until the rising of the dawn.|The Qur'an (97:3–5)|sacred,hope
+quran|Therefore remember Me, I will remember you. Give thanks to Me, and reject not Me.|The Qur'an (2:152)|sacred
+quran|And if ye would count the favour of Allah ye cannot reckon it. Lo! Allah is indeed Forgiving, Merciful.|The Qur'an (16:18)|sacred,joy
+quran|But ah! thou soul at peace! Return unto thy Lord, content in His good pleasure! Enter thou among My bondmen! Enter thou My Garden!|The Qur'an (89:27–30)|death,hope
 darwin|There is grandeur in this view of life, with its several powers, having been originally breathed into a few forms or into one; and that, whilst this planet has gone cycling on according to the fixed law of gravity, from so simple a beginning endless forms most beautiful and most wonderful have been, and are being, evolved.|Charles Darwin, On the Origin of Species|
 darwin|It is interesting to contemplate an entangled bank, clothed with many plants of many kinds, with birds singing on the bushes, with various insects flitting about, and with worms crawling through the damp earth, and to reflect that these elaborately constructed forms, so different from each other, and dependent on each other in so complex a manner, have all been produced by laws acting around us.|Charles Darwin, On the Origin of Species|
 darwin|It has often and confidently been asserted, that man’s origin can never be known: but ignorance more frequently begets confidence than does knowledge: it is those who know little, and not those who know much, who so positively assert that this or that problem will never be solved by science.|Charles Darwin, The Descent of Man|
@@ -14728,6 +14745,8 @@ ecclesiastes|Naked came I out of my mother’s womb, and naked shall I return th
 ecclesiastes|Man that is born of a woman is of few days and full of trouble. He cometh forth like a flower, and is cut down: he fleeth also as a shadow, and continueth not.|Book of Job|death,time
 ecclesiastes|I returned, and saw under the sun, that the race is not to the swift, nor the battle to the strong, neither yet bread to the wise, nor yet riches to men of understanding, nor yet favour to men of skill; but time and chance happeneth to them all.|Ecclesiastes|wisdom,time
 ecclesiastes|And if one prevail against him, two shall withstand him; and a threefold cord is not quickly broken.|Ecclesiastes|friendship,love
+ecclesiastes|Then I commended mirth, because a man hath no better thing under the sun, than to eat, and to drink, and to be merry: for that shall abide with him of his labour the days of his life, which God giveth him under the sun.|Ecclesiastes|joy,work
+ecclesiastes|Go thy way, eat thy bread with joy, and drink thy wine with a merry heart; for God now accepteth thy works.|Ecclesiastes|joy
 psalms|O death, where is thy sting? O grave, where is thy victory?|1 Corinthians|death,hope
 psalms|I have fought a good fight, I have finished my course, I have kept the faith|2 Timothy|courage,journey
 psalms|My son, hear the instruction of thy father, and forsake not the law of thy mother.|Proverbs|wisdom
@@ -14741,6 +14760,15 @@ psalms|The LORD watch between me and thee, when we are absent one from another.|
 psalms|She openeth her mouth with wisdom; and in her tongue is the law of kindness.|Proverbs|wisdom
 psalms|Her children arise up, and call her blessed; her husband also, and he praiseth her. Many daughters have done virtuously, but thou excellest them all.|Proverbs|love
 psalms|As one whom his mother comforteth, so will I comfort you.|Isaiah|love,hope
+psalms|And the angel said unto them, Fear not: for, behold, I bring you good tidings of great joy, which shall be to all people. For unto you is born this day in the city of David a Saviour, which is Christ the Lord.|Luke|joy,sacred
+psalms|Glory to God in the highest, and on earth peace, good will toward men.|Luke|sacred,joy
+psalms|For unto us a child is born, unto us a son is given: and the government shall be upon his shoulder: and his name shall be called Wonderful, Counsellor, The mighty God, The everlasting Father, The Prince of Peace.|Isaiah|sacred,hope
+psalms|When they saw the star, they rejoiced with exceeding great joy.|Matthew|joy,sacred
+psalms|Praise him with the timbrel and dance: praise him with stringed instruments and organs.|Psalms|joy,art
+psalms|He healeth the broken in heart, and bindeth up their wounds.|Psalms|suffering,hope
+psalms|Peace I leave with you, my peace I give unto you: not as the world giveth, give I unto you. Let not your heart be troubled, neither let it be afraid.|John|hope,sacred
+psalms|To appoint unto them that mourn in Zion, to give unto them beauty for ashes, the oil of joy for mourning, the garment of praise for the spirit of heaviness.|Isaiah|suffering,hope
+psalms|But I would not have you to be ignorant, brethren, concerning them which are asleep, that ye sorrow not, even as others which have no hope.|1 Thessalonians|death,hope
 hopkins|Elected Silence, sing to me\nAnd beat upon my whorled ear,\nPipe me to pastures still and be\nThe music that I care to hear.\nShape nothing, lips; be lovely-dumb:\nIt is the shut, the curfew sent\nFrom there where all surrenders come\nWhich only makes you eloquent.|Gerard Manley Hopkins, The Habit of Perfection|sacred,solitude
 hopkins|This seeing the sick endears them to us, us too it endears.\nMy tongue had taught thee comfort, touch had quenched thy tears,\nThy tears that touched my heart, child, Felix, poor Felix Randal;|Gerard Manley Hopkins, Felix Randal|love,death
 warpoets|Above all, this book is not concerned with Poetry.\nThe subject of it is War, and the pity of War.\nThe Poetry is in the pity.|Wilfred Owen, Preface to Poems|death,art,suffering
@@ -14768,6 +14796,10 @@ stoic|Rufus used to say, If you have leisure to praise me, what I say is naught.
 stoic|A person said to Rufus when Galba was murdered: Is the world now governed by Providence? But Rufus replied: Did I ever incidentally form an argument from Galba that the world is governed by Providence?|Musonius Rufus (in Epictetus, Discourses, tr. George Long)|sacred,wisdom
 stoic|Live each day as if your last.|Musonius Rufus (tr. E. Vernon Arnold)|time,death
 stoic|Nothing is more pleasurable than temperance.|Musonius Rufus (tr. E. Vernon Arnold)|joy,wisdom
+stoic|Let not the eyes be dry when we have lost a friend, nor let them overflow. We may weep, but we must not wail.|Seneca, Letters to Lucilius (tr. Richard Gummere)|friendship,suffering
+stoic|Let us see to it that the recollection of those whom we have lost becomes a pleasant memory to us.|Seneca, Letters to Lucilius (tr. Richard Gummere)|memory,death
+stoic|To me, the thought of my dead friends is sweet and appealing. For I have had them as if I should one day lose them; I have lost them as if I have them still.|Seneca, Letters to Lucilius (tr. Richard Gummere)|friendship,death,memory
+stoic|Let us greedily enjoy our friends, because we do not know how long this privilege will be ours.|Seneca, Letters to Lucilius (tr. Richard Gummere)|friendship,time
 creative|Nothing dies harder than a bad idea. And few ideas are worse than the ones we have about art.|Julia Cameron, The Artist's Way|art,truth
 creative|Anger is meant to be acted on. It is not meant to be acted out.|Julia Cameron, The Artist's Way|courage,self
 creative|Growth is an erratic forward movement: two steps forward, one step back. Remember that and be very gentle with yourself.|Julia Cameron, The Artist's Way|hope,self
