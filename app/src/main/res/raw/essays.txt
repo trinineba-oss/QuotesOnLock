@@ -1065,3 +1065,77 @@ Q|Thou that hast given so much to me,\nGive one thing more, a grateful heart.
 P|A grateful heart is the gift that makes every other gift visible. Without it, the good things in a life pass by unnoticed; with it, even an ordinary morning becomes something given. The Persian poet Saadi reminds us that it is not a matter of saying the words.
 Q|Render thanks each moment from thy heart, for gratitude is not the work of the tongue alone.
 P|Gratitude, then, is not a debt to be paid off but a way of seeing. It does not require that life be easy, only that we look at it long enough to see what is there.
+E|What music does|Nietzsche, Shakespeare, Sun Tzu, John Cage, Gibran, Tagore, Einstein, Dickinson and the blues|7A5A9C|
+P|Nietzsche was rarely a man for simple statements, but on music he could be blunt. Among the short, sharp sayings that open Twilight of the Idols is one that needs no explaining at all.
+Q|Without music life would be a mistake.
+P|It is worth asking why. Music does not feed us or shelter us, and it vanishes the moment it is made. Yet no human culture has ever been found without it. Flutes carved from bird bone and mammoth ivory, found in caves in Germany, are around forty thousand years old: older than farming, older than writing. Whatever music does for us, we have wanted it done for a very long time.
+P|Shakespeare opens Twelfth Night with a duke who is sick with love, asking for more music, and hoping in the same breath that too much of it will cure him.
+Q|If music be the food of love, play on,\nGive me excess of it; that, surfeiting,\nThe appetite may sicken and so die.
+P|Orsino wants music to do two things at once: to feed a feeling and to wear it out. That is close to how many of us still use it, playing the sad song over and over after a parting until, one day, it has done its work. Music lets a feeling run its course in a few minutes when it might otherwise take weeks.
+P|Part of the wonder is how little it is made from. Sun Tzu, writing about war of all things, reached for music as his example of how a few simple elements can give endless variety.
+Q|There are not more than five musical notes, yet the combinations of these five give rise to more melodies than can ever be heard.
+P|Five notes in the old Chinese scale, twelve in the Western one, and from so little comes everything from a lullaby to a symphony. John Cage, who spent his life testing what music could be made of, reduced it further still, to just two things.
+Q|The material of music is sound and silence. Integrating these is composing.
+P|The silence matters as much as the sound. A rest in a score is not an absence but a held breath, and the meaning of a phrase often lives in the gap before the next one. In India the tradition goes further: each raga belongs to its own time of day or season, so that the right music marks the hour as well as the mood.
+I|Ragas of the Hours
+P|Music is also one of the ways we learned to do things together. In West African traditions, and in the work songs, spirituals and calypsos that grew from them in the Americas, a leader sings and the group answers. No one owns the song. It lives in the exchange.
+I|Call and Response
+P|Gibran, in The Prophet, used the strings of an instrument to describe how people can be close without disappearing into one another.
+Q|Sing and dance together and be joyous, but let each one of you be alone, even as the strings of a lute are alone though they quiver with the same music.
+P|Every string sounds its own note, and the chord is made from their difference. Tagore, who wrote more than two thousand songs, turned the image round: a string only makes music when it is held taut, and its freedom is found inside that tension, not in escaping it.
+Q|When the harp is truly strung, when there is not the slightest laxity in the strength of the bond, then only does music result; and the string transcending itself in its melody finds at every chord its true freedom.
+P|Musicians know that with their hands. Einstein, who played the violin all his life and took it with him on his travels, said that music was not a pastime beside his thinking but part of how he thought.
+Q|If I were not a physicist, I would probably be a musician. I often think in music. I live my daydreams in music. I see my life in terms of music.
+P|And then there is the strangest gift of all: the way music can carry sorrow and make it bearable. The blues bends a note a little flat of where the scale would put it, and that small ache is the sound of a long history of hardship turned into something you can sing, and even dance to.
+I|The Blue Note
+P|Emily Dickinson, who grew up on the hymns of her church and wrote most of her poems in their rhythms, reached for music when she wanted to describe what lies beyond what we can see.
+Q|This world is not conclusion;\nA sequel stands beyond,\nInvisible, as music,\nBut positive, as sound.
+P|Invisible, but positive. That may be the best description of music there is: nothing you can hold, and yet nothing more certain while it is playing. Perhaps that is why Nietzsche thought life without it would be a mistake. Music proves, every time it is played, that something unseen can be entirely real.
+E|Patience|Tolstoy, Kafka, Franklin, Aesop, Rilke, Sa'di, Hopkins, Milton and Rimbaud on waiting well|5E7A4C|Nature as teacher
+P|In War and Peace, the old general Kutuzov, newly given command against Napoleon, tells Prince Andrew what really wins wars. He is thinking of an earlier campaign against the Turks, where waiting had done what attacks could not.
+Q|But believe me, my dear boy, there is nothing stronger than those two: patience and time, they will do it all.
+P|It was not a popular view. Kutuzov's own officers thought him idle, even senile, and Tolstoy plainly enjoys letting the slow old man be proved right while everyone else's clever plans fall apart. Patience, in the novel, is not doing nothing. It is refusing to act before the moment is ready.
+P|Kafka, who was not a patient man in his own life, went further. In the short aphorisms he wrote one winter in the Bohemian village of Zürau, he suggested that impatience might lie behind every mistake we make.
+Q|All human errors are impatience, a premature breaking-off of method, a seeming pegging-down of a seeming thing.
+P|A premature breaking-off of method: the letter abandoned after a paragraph, the friendship given up after one difficult evening, the conclusion jumped to because waiting for the facts was uncomfortable. Much of what goes wrong in a life goes wrong because we could not bear not knowing yet.
+P|Benjamin Franklin, in the voice of Poor Richard, the homely almanac-maker he invented, gave the same thought a more cheerful form. Patience, for him, was the hidden strength of small things repeated.
+Q|Constant dropping wears away stones; and by diligence and patience the mouse ate in two the cable; and little strokes fell great oaks.
+P|Aesop had told the story long before, in the race that the hare should have won.
+I|The Hare and the Tortoise
+P|Rilke learned patience by watching a sculptor. As a young poet he went to Paris to write a book about Auguste Rodin, and later worked for a time as his secretary. What struck him most was not Rodin's genius but its slowness, the way the old man worked on a figure for years as calmly as nature grows a tree.
+Q|And, indeed, it is an underlying patience in Rodin which renders him so great, a silent, superior forbearance resembling the wonderful patience and kindness of Nature that begins creation with a trifle in order to proceed silently and steadily toward abundant consummation.
+P|None of the honest writers pretend that patience is easy. The Persian poet Sa'di, in his Gulistan, admits plainly that it tastes bitter, and promises only that what it grows is sweet.
+Q|Sit not sad because that Time a fitful aspect weareth; Patience is most bitter, yet most sweet the fruit it beareth.
+P|Gerard Manley Hopkins goes further. In one of the dark sonnets he wrote in Dublin near the end of his life, he sees that to ask for patience is to ask for the very hardships that teach it.
+Q|Patience, hard thing! the hard thing but to pray,\nBut bid for, Patience is! Patience who asks\nWants war, wants wounds; weary his times, his tasks;\nTo do without, take tosses, and obey.
+P|Wants war, wants wounds. Patience is not learned in easy times. Milton found that out when he went blind in his early forties, with the great poem he had always meant to write still unwritten. In the sonnet he wrote about it he protests at first, and then lets Patience answer him.
+Q|When I consider how my light is spent\nEre half my days in this dark world and wide,\nAnd that one talent which is death to hide\nLodged with me useless, though my soul more bent\nTo serve therewith my Maker, and present\nMy true account, lest He, returning, chide;\n'Doth God exact day labour, light denied?'\nI fondly ask. But Patience, to prevent\nThat murmur, soon replies, 'God doth not need\nEither man's work or his own gifts. Who best\nBear his mild yoke, they serve Him best. His state\nIs kingly: thousands at his bidding speed,\nAnd post o'er land and ocean without rest;\nThey also serve who only stand and wait.'
+P|He went on to compose Paradise Lost in his head, line by line, and dictate it to whoever could take it down, over years. Rimbaud, the least patient poet who ever lived, who wrote everything he would ever write before he was twenty-one, still closed A Season in Hell with patience as a kind of weapon.
+Q|And at dawn, armed with an ardent patience, we shall enter the splendid cities.
+P|An ardent patience. Not resignation, and not waiting with folded hands, but a fire that burns steadily instead of flaring. That is what all these voices describe in the end: the patience of the general, the sculptor and the gardener, which is not the opposite of wanting something, but the way of wanting it that is most likely to get there.
+E|Bows and arrows|Blake, Homer, Tolstoy, Kafka, Dostoevsky, Gibran, Marcus Aurelius, Whitman and Tagore on parents and children|B0704E|Love in many forms
+P|William Blake's poem about a baby being born is nothing like a greeting card. It is called Infant Sorrow, and it begins with noise.
+Q|My mother groaned, my father wept:\nInto the dangerous world I leapt,\nHelpless, naked, piping loud,\nLike a fiend hid in a cloud.
+P|It is a more honest picture than most. A child arrives in a world already full of feeling, its parents' pain and fear and love, and from the very first moment it is struggling as well as being held. Every family begins in that tangle.
+P|Homer knew it nearly three thousand years ago. In the Iliad the Trojan hero Hector comes home from the fighting for a moment to see his wife and his baby son, and the child screams at the sight of his father's great helmet with its nodding plume. Hector laughs, takes the helmet off, and lifts the boy in his arms.
+I|Hector and His Son
+P|It is one of the most tender moments in all of literature, and it is tender because of what surrounds it. We know that Hector will die and that the city will fall. A parent's love, Homer seems to say, is not a shelter from the world but something offered in the middle of it.
+P|In the twentieth century psychologists found plainer words for the same thing. John Bowlby and Mary Ainsworth showed that what a small child needs most is not a perfect parent but a safe base: someone to go out from, and come back to.
+I|Attachment
+P|Tolstoy reached for exactly that when everything else had failed him. In A Confession, describing the crisis that brought him close to suicide, he finds one thing he cannot doubt.
+Q|I could not be such a fledgling fallen from its nest as I felt myself to be. Or, granting that I be such, lying on my back crying in the high grass, even then I cry because I know that a mother has borne me within her, has hatched me, warmed me, fed me, and loved me.
+P|Being loved first, before we could earn it, is the ground many people stand on for the rest of their lives. When it was missing, or went wrong, that is felt for a lifetime too. Kafka's Letter to His Father, a hundred handwritten pages that he wrote at thirty-six and never sent, is one of the saddest documents of family life ever written. It begins with a question his father had asked him.
+Q|You asked me once recently why I claim to be afraid of you. As usual, I did not know how to answer you, partly precisely because of the fear I have of you, partly because the reasons for this fear involve too many details for me to hold them even halfway together in speech. And if I try here to answer you in writing, it will still be very incomplete, because even in writing the fear and its consequences hamper me before you, and because the sheer size of the subject goes far beyond my memory and my understanding.
+P|In Dostoevsky's The Idiot, Prince Myshkin, who spent his years in Switzerland among the village children, says something parents may not want to hear.
+Q|One can tell a child everything, anything. I have often been struck by the fact that parents know their children so little.
+P|Part of the trouble is that children are not ours in the way we sometimes think. Gibran's prophet says so to a woman holding a baby to her breast.
+Q|Your children are not your children. They are the sons and daughters of Life’s longing for itself.
+P|And then, in one of the great images of the book, he tells parents what they are for.
+Q|You are the bows from which your children as living arrows are sent forth.
+P|A bow does not travel with the arrow. Its work is to be strong, to bend, and then to let go. Marcus Aurelius, who lost several of his children when they were small, knew how hard that letting go can be, and kept a hard lesson from Epictetus close to make himself love them honestly.
+Q|Epictetus said that, when you kiss your child, you should whisper within yourself: "To-morrow perhaps he may die." "Ill-omened words!" say you. "The words have no evil omen," says he, "but simply indicate an act of Nature. Is it of evil omen to say the corn is reaped?"
+P|It sounds cold, but it is the opposite. To remember that a child is not guaranteed is to kiss them as if it mattered, because it does. And children repay the favour by teaching their parents to look again. In Song of Myself, Whitman is stopped by the simplest question in the world.
+Q|A child said What is the grass? fetching it to me with full hands;\nHow could I answer the child? I do not know what it is any more than he.
+P|He goes on for pages trying to answer it, and never quite does. That may be the truest picture of being a parent: a small person hands you something, and you find you do not know what it is. Tagore saw in every new child a kind of verdict on the world, and it was a hopeful one.
+Q|Every child comes with the message that God is not yet discouraged of man.
+P|Every child arrives to the groaning and the weeping of Blake's poem, and every child is also that message. The work of the bow is to hold both, and then, when the time comes, to let the arrow fly.

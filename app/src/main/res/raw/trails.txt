@@ -196,3 +196,32 @@ S|Deliberate Rest|They often worked only a few focused hours a day, then walked,
 S|The Default Mode|Rest isn't empty: when we stop concentrating, a brain network becomes active that helps us remember and imagine.
 S|Wintering|And some rest is not chosen. Katherine May suggests we meet life's winters the way animals and trees do: by slowing down to repair.
 S|Four Thousand Weeks|Underneath it all is a plain fact: we will never get everything done, and accepting that lets us choose what matters.
+R|moon|Who lives on the Moon?|Chang'e, a rabbit in two lands, Hina and her bark cloth, the face we can't help seeing, phases and eclipses|6A6E9C
+S|Chang'e Flies to the Moon|Look up on a clear night and people have always seen someone there. In China it is Chang'e, who drank the elixir of immortality and floated away from the earth.
+S|The Jade Rabbit|Chang'e is not alone in her cold palace. A rabbit lives there too, and an old Buddhist tale explains how it got there: by offering the only thing it had.
+S|The Rabbit in the Moon|On the other side of the world, the Aztecs saw a rabbit in the Moon as well, and told almost the same story: a starving god, a rabbit that offered itself, and a place in the sky as its reward.
+S|Hina Goes to the Moon|In Polynesia the figure is a woman again: Hina, worn out by endless work and a thankless family, who took her canoe to the Moon to find some peace.
+S|Pareidolia|Why does everyone see someone up there? Our minds are built to find faces and figures in any pattern of light and dark, and the Moon's dark plains make a perfect one.
+S|The Phases of the Moon|Those dark plains are old seas of hardened lava, and the Moon always turns the same side towards us. What changes through the month is how much of its sunlit half we can see.
+S|Eclipses|And now and then the Sun, the Earth and the Moon line up exactly. The Moon covers the Sun, or turns red in the Earth's shadow, and almost every culture with a Moon story has an eclipse story too.
+R|forest|Who looks after the forest?|Papa Bois, the sea otter, Humboldt, wolves coming home, the honourable harvest and the seventh generation|3E7A4A
+S|Papa Bois|In the forests of Trinidad and Tobago someone is always watching: Papa Bois, the old keeper of the woods, who protects the animals and leads greedy hunters astray.
+S|Keystone Species|Ecologists found that forests and seas really do have keepers, though not the kind in stories. Take away one animal, like the sea otter, and a whole living system can come apart.
+S|The Web of Life|Two centuries earlier, travelling through South America, Alexander von Humboldt had seen how everything is joined: forests, rain, soil and people. He even warned that cutting down forests changes the climate.
+S|Rewilding|If everything is connected, putting one missing piece back can heal a great deal. Rewilders return wolves, beavers and bison, and then step back to let the land mend itself.
+S|The Honourable Harvest|Most of us will never reintroduce a wolf. The botanist Robin Wall Kimmerer offers a smaller rule, learned from Indigenous teaching, for anyone who takes from the land: take only what is given, and give something back.
+S|The Seventh Generation|And the Haudenosaunee ask a longer question of every choice: what will it mean for the people seven generations from now? Papa Bois, it turns out, was thinking the same way.
+R|deep|What lives in the deep?|Mama Dlo, Sedna, the selkies, the salt of the sea, life around volcanic vents and creatures that make their own light|2A6A8E
+S|Mama Dlo|In Trinidad and Tobago the rivers have a mother: Mama Dlo, half woman and half great snake, who punishes anyone who harms the waters or what lives in them.
+S|Sedna of the Sea|Far to the north, the Inuit tell of another mother of the waters. From Sedna's fingers came the seals and the whales, and hunters must keep faith with her, or she holds the animals back.
+S|The Selkie's Skin|In the islands of Scotland and Ireland, the creatures of the sea were almost people: seals who could slip off their skins and dance on the shore, and who always, in the end, went home to the water.
+S|Why the Sea Is Salty|The stories make the sea a living mother. Science tells a slower story about why it tastes of salt: rivers carrying the land, grain by grain, into the ocean for hundreds of millions of years.
+S|Deep Ocean Vents|Below the reach of sunlight, the deep sea was long thought to be nearly empty. In 1977 a small submarine found whole communities living around volcanic vents, fed by chemistry instead of the Sun.
+S|Bioluminescence|And down there in the dark, much of the life makes its own light, to find a mate, lure prey or hide. The deep is not black to those who live in it; it glitters, just as the old stories said the sea was full of life.
+R|music|Why does music move us?|The Dagda's harp, ragas for every hour, call and response, the blue note, jazz and the rests between the notes|7A5A9C
+S|The Dagda's Harp|An Irish god had a harp with three tunes: one to make you weep, one to make you laugh, and one to send you to sleep. People everywhere have felt that music reaches straight into our moods.
+S|Ragas of the Hours|Indian classical music takes that seriously. Each raga has its own mood and belongs to its own time of day or season, so the right music fits the hour as well as the heart.
+S|Call and Response|Music also moves us because we make it together. In West African traditions, and in the work songs, gospel and calypso that grew from them, one voice calls and everyone answers.
+S|The Blue Note|From those same roots came the blues and its best-known sound: a note bent a little flat, carrying longing and humour at once. It is how sorrow learned to sing.
+S|Improvisation|Jazz took the blues and added freedom: musicians making the music up together on the spot, listening hard, and turning mistakes into discoveries.
+S|The Music of Silence|And every one of them knows the last secret: the notes only mean something because of the spaces between them. The pause before the answer is part of the song.

@@ -31,6 +31,7 @@ S|Velcro|Velcro|🪝
 S|Glass|Glass|🪟
 S|The Mechanical Clock|Clock|🕰️
 S|Candles|Candle|🕯️
+S|The Lightning Rod|Lightning rods|⚡
 G|Plumbing|2F7FA8
 S|The Flushing Toilet|The flush|🚽
 S|Water Towers|Water towers|🗼
@@ -144,3 +145,12 @@ S|Recycling Aluminium|Recycling cans|♻️
 S|Earthquakes|Earthquakes|🌋
 S|Hydroelectric Power|Hydropower|🏞️
 S|Why the Sea Is Salty|Salty sea|🌊
+S|Volcanoes|Volcanoes|🌋
+G|Music and sound|8E5A9C
+S|The Steelpan|Steelpan|🎶
+S|Guitar Strings|Guitar strings|🎸
+S|The Piano|Piano|🎹
+S|The Loudspeaker|Loudspeakers|🔊
+S|The Microphone|Microphones|🎤
+S|Echoes|Echoes|📣
+S|Why Your Recorded Voice Sounds Strange|Your recorded voice|🎙️
