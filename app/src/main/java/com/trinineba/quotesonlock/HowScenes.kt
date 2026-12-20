@@ -104,6 +104,23 @@ object HowScenes {
             "Email" to HowConnected.email,
             "Encryption" to HowConnected.encryption,
             "Search Engines" to HowConnected.searchEngines,
+            "How a Plane Flies" to HowTravel.plane,
+            "Bicycle Balance" to HowTravel.bicycle,
+            "The Lift" to HowTravel.lift,
+            "The Helicopter" to HowTravel.helicopter,
+            "The Hot-Air Balloon" to HowTravel.balloon,
+            "Bridges" to HowTravel.bridges,
+            "How Trains Stay on the Rails" to HowTravel.trains,
+            "Sailing Against the Wind" to HowTravel.sailing,
+            "Seatbelts" to HowTravel.seatbelts,
+            "The Gearbox" to HowTravel.gearbox,
+            "Anti-lock Brakes" to HowTravel.abs,
+            "The Differential" to HowTravel.differential,
+            "The Turbocharger" to HowTravel.turbo,
+            "The Catalytic Converter" to HowTravel.catalytic,
+            "Tyres and Grip" to HowTravel.tyres,
+            "The Electric Car" to HowTravel.electricCar,
+            "The Hybrid Car" to HowTravel.hybrid,
             // END
         )
     }
