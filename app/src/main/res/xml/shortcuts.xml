@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Long-press the app icon: the calm tools in one step, and today's quote. -->
+<!-- Long-press the app icon: the calm tools in one step, the ritual of the hour, and today's quote. -->
 <shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
     <shortcut
         android:shortcutId="sos"
@@ -25,6 +25,19 @@
             android:targetPackage="com.trinineba.quotesonlock"
             android:targetClass="com.trinineba.quotesonlock.MainActivity">
             <extra android:name="open_tool" android:value="breathe" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="ritual"
+        android:enabled="true"
+        android:icon="@drawable/shortcut_ritual"
+        android:shortcutShortLabel="@string/shortcut_ritual"
+        android:shortcutLongLabel="@string/shortcut_ritual_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.trinineba.quotesonlock"
+            android:targetClass="com.trinineba.quotesonlock.MainActivity">
+            <extra android:name="open_tool" android:value="ritual:now" />
         </intent>
     </shortcut>
     <shortcut

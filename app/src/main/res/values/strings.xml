@@ -17,6 +17,8 @@
     <string name="shortcut_sos_short">Too much</string>
     <string name="shortcut_sos_long">It\'s too much right now</string>
     <string name="shortcut_breathe">Breathe</string>
+    <string name="shortcut_ritual">Ritual</string>
+    <string name="shortcut_ritual_long">Today\'s ritual</string>
     <string name="shortcut_sounds">Sounds</string>
     <string name="shortcut_sounds_long">Calm sounds</string>
     <string name="shortcut_today">Today</string>

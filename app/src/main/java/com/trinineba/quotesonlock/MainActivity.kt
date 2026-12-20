@@ -165,7 +165,9 @@ class MainActivity : ComponentActivity() {
     /** The tool a shortcut or the quick settings tile asked for, with a count so the same one can be asked again. */
     private val toolRequests = androidx.compose.runtime.mutableStateOf<Pair<String, Int>?>(null)
     private fun askTool(intent: Intent?) {
-        val t = intent?.getStringExtra(EXTRA_OPEN_TOOL) ?: return
+        val asked = intent?.getStringExtra(EXTRA_OPEN_TOOL) ?: return
+        // The ritual shortcut asks for "the ritual of the hour".
+        val t = if (asked == "ritual:now") "ritual:" + Rituals.now(java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)).key else asked
         toolRequests.value = t to ((toolRequests.value?.second ?: 0) + 1)
     }
 
