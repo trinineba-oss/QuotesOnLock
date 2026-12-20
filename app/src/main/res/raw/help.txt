@@ -100,7 +100,7 @@ H|Today
 F|Choose what to read|All quotes, your saved ones, an author, a subject or a feeling|help:reader|Today › the pill at the top
 F|Hear it read aloud|Any quote, in the voice you choose|help:listen|Today › Listen
 F|Share as a picture|Square, or story-sized for Instagram|help:share|Today › Share
-F|Open the day · Close the day|Two quiet minutes, morning and evening|tool:ritual:morning|The line at the bottom of Today, and Haven › More in Haven
+F|Open the day · A midday pause · Close the day|A few quiet minutes, morning, midday and evening|tool:ritual:morning|The line at the bottom of Today, and Haven › More in Haven
 H|Library
 F|Today's lesson|One idea in two minutes, and short courses|browse:learn|Library › Books, lessons and more
 F|Reading paths|Short guided journeys, a few minutes a day|browse:paths|Library › Books, lessons and more
@@ -160,11 +160,12 @@ N|Choose Share as a picture, Share as a story (tall) for Instagram Stories or Wh
 P|Pictures use the theme, font and card you chose in Settings.
 R|quote,look
 
-A|rituals|today|Open the day and Close the day|A short morning and evening ritual|ritual morning evening routine close the day open the day night bedtime intention
-P|In the morning and the evening, the line at the bottom of Today offers a short ritual: a line, breaths, an affirmation, a look back. Both are also in Haven › More in Haven › Rituals.
+A|rituals|today|Open the day, a midday pause and Close the day|A short morning, midday and evening ritual|ritual morning midday lunch afternoon evening routine close the day open the day pause night bedtime intention
+P|In the morning (5 to 10), at midday (11 to 3) and in the evening (7 pm on), the line at the bottom of Today offers a short ritual: a line, breaths, an affirmation, a look back. The midday pause brings back the morning's intention, so the afternoon can lean towards it. All three are also in Haven › More in Haven › Rituals.
 P|Late in the evening the line offers Tonight, which gathers everything for bedtime.
 GO|Close the day steps|tool:ritualedit:evening
 GO|Open the day steps|tool:ritualedit:morning
+GO|Midday pause steps|tool:ritualedit:midday
 R|sleep,guided
 
 # ---------- Library ----------

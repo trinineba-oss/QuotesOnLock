@@ -153,7 +153,7 @@ object Reader {
     /** Quotes read in one sitting before the gentle stopping card. */
     const val LONG_RUN = 30
 
-    enum class Line { UPDATE, WHATS_NEW, PAUSED, LOCK_OFF, MORNING, EVENING, TONIGHT }
+    enum class Line { UPDATE, WHATS_NEW, PAUSED, LOCK_OFF, MORNING, MIDDAY, EVENING, TONIGHT }
 
     fun line(update: Boolean, whatsNew: Boolean, paused: Boolean, lockOff: Boolean, ritual: RitualKind?, tonight: Boolean): Line? = when {
         update -> Line.UPDATE
@@ -162,6 +162,7 @@ object Reader {
         lockOff -> Line.LOCK_OFF
         tonight -> Line.TONIGHT
         ritual == RitualKind.MORNING -> Line.MORNING
+        ritual == RitualKind.MIDDAY -> Line.MIDDAY
         ritual == RitualKind.EVENING -> Line.EVENING
         else -> null
     }

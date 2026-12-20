@@ -1665,6 +1665,7 @@ private fun QuotesScreen(
             Reader.Line.LOCK_OFF -> ReaderLine("Quotes can't reach your lock screen", "Fix") { tool = "help:lockoff" }
             Reader.Line.TONIGHT -> ReaderLine("Tonight", "Wind down") { tool = "sleephub" }
             Reader.Line.MORNING -> ReaderLine(RitualKind.MORNING.title, "Begin") { tool = "ritual:morning" }
+            Reader.Line.MIDDAY -> ReaderLine(RitualKind.MIDDAY.title, "Begin") { tool = "ritual:midday" }
             Reader.Line.EVENING -> ReaderLine(RitualKind.EVENING.title, "Begin") { tool = "ritual:evening" }
             null -> {}
         }
@@ -3024,6 +3025,9 @@ private fun QuotesScreen(
                     TileRow(
                         Tile(R.drawable.ic_sunny, "Open the day", "A line, breaths, an affirmation, an intention") { tool = "ritual:morning" },
                         Tile(R.drawable.ic_bedtime, "Close the day", "A sound, a look back, an affirmation, sleep") { tool = "ritual:evening" },
+                    )
+                    TileRow(
+                        Tile(R.drawable.ic_spa, "A midday pause", "A line, breaths, back to what matters") { tool = "ritual:midday" },
                     )
                 }
             }

@@ -6,12 +6,13 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Open the day and Close the day: their hours, their steps and the quiet marks they leave. */
+/** Open the day, the midday pause and Close the day: their hours, their steps and the quiet marks they leave. */
 class RitualsTest {
     @Test fun eachPartOfTheDayHasItsRitual() {
         assertEquals(RitualKind.MORNING, Rituals.forHour(5))
         assertEquals(RitualKind.MORNING, Rituals.forHour(10))
-        assertNull(Rituals.forHour(11))
+        assertEquals(RitualKind.MIDDAY, Rituals.forHour(11))
+        assertEquals(RitualKind.MIDDAY, Rituals.forHour(14))
         assertNull(Rituals.forHour(15))
         assertEquals(RitualKind.EVENING, Rituals.forHour(19))
         assertEquals(RitualKind.EVENING, Rituals.forHour(23))

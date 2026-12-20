@@ -91,6 +91,7 @@ import java.util.concurrent.TimeUnit
  */
 enum class RitualKind(val key: String, val title: String, @DrawableRes val icon: Int, val doneLine: String) {
     MORNING("morning", "Open the day", R.drawable.ic_sunny, "The day is open"),
+    MIDDAY("midday", "A midday pause", R.drawable.ic_spa, "Back to the day"),
     EVENING("evening", "Close the day", R.drawable.ic_bedtime, "The day is closed");
 
     companion object {
@@ -122,6 +123,14 @@ enum class RitualStep(
     BIG_DAY("bignerves", RitualKind.MORNING, "Before something big", "For a day with an exam, a talk or a hard call", 120, false, "guide:bignerves"),
     WALK("walking", RitualKind.MORNING, "A slow walk", "Step by step, read aloud, about 3 minutes", 180, false, "guide:walking"),
 
+    MIDLINE("midline", RitualKind.MIDDAY, "A line for the afternoon", "A steadying line, read slowly", 45, true),
+    MID_BREATHS("midbreaths", RitualKind.MIDDAY, "Three slow breaths", "About half a minute, with soft vibrations", 45, true),
+    CHECKIN("checkin", RitualKind.MIDDAY, "Back to what matters", "This morning's intention, or one for the afternoon", 60, true),
+    MID_SPACE("breathingspace", RitualKind.MIDDAY, "Breathing space", "A short pause in three steps, about 3 minutes", 180, false, "guide:breathing"),
+    MID_SENSES("midsenses", RitualKind.MIDDAY, "Five senses", "Arrive where you are, about 2 minutes", 120, false, "guide:senses"),
+    MID_WALK("midwalk", RitualKind.MIDDAY, "A slow walk", "Step by step, read aloud, about 3 minutes", 180, false, "guide:walking"),
+    MID_WAVE("midwave", RitualKind.MIDDAY, "Riding the wave", "When a strong feeling has built up", 180, false, "guide:wave"),
+
     SOUND("sound", RitualKind.EVENING, "Tonight's sound", "Starts softly and fades out as you sleep", 30, true),
     LOOKBACK("lookback", RitualKind.EVENING, "Look back kindly", "One good thing, and Seneca's question if you like", 150, true),
     WORRY("worry", RitualKind.EVENING, "Put the worry down", "Write it down for tomorrow's worry time", 90, false, "worry"),
@@ -148,9 +157,10 @@ object Rituals {
     /** Where to pick up a ritual after one of its steps opened another tool: (ritual key, step index). */
     val resume = mutableStateOf<Pair<String, Int>?>(null)
 
-    /** The ritual offered at [hour]: mornings from 5 to 11, evenings from 7 pm until 3 am. */
+    /** The ritual offered at [hour]: mornings from 5 to 11, middays from 11 to 3, evenings from 7 pm until 3 am. */
     fun forHour(hour: Int): RitualKind? = when {
         hour in 5..10 -> RitualKind.MORNING
+        hour in 11..14 -> RitualKind.MIDDAY
         hour >= 19 || hour < 3 -> RitualKind.EVENING
         else -> null
     }
@@ -259,6 +269,14 @@ object Rituals {
         return lines[Math.floorMod(day * 31, lines.size.toLong()).toInt()]
     }
 
+    /** The midday line: a steadying line from the work and overwhelm comfort sets, the same all midday. */
+    fun middayLine(context: Context, repo: QuoteRepository, day: Long): Quote? {
+        val lines = (Comfort.quotes(context, repo, Feeling.WORK) + Comfort.quotes(context, repo, Feeling.OVERWHELMED))
+            .filter { !it.isIdea && it.text.length in 20..260 }.distinctBy { it.text }
+        if (lines.isEmpty()) return null
+        return lines[Math.floorMod(day * 7, lines.size.toLong()).toInt()]
+    }
+
     /** Tonight's line: a quiet line for the night from the comfort lines, the same all evening. */
     fun nightLine(context: Context, repo: QuoteRepository, day: Long): Quote? {
         val lines = Comfort.quotes(context, repo, Feeling.SLEEP).filter { !it.isIdea && it.text.length in 20..260 }
@@ -270,6 +288,7 @@ object Rituals {
 
     fun nudgeOptions(kind: RitualKind): List<Int> = when (kind) {
         RitualKind.MORNING -> listOf(7 * 60, 8 * 60, 9 * 60)
+        RitualKind.MIDDAY -> listOf(12 * 60, 12 * 60 + 30, 13 * 60)
         RitualKind.EVENING -> listOf(21 * 60, 21 * 60 + 30, 22 * 60)
     }
 
@@ -311,7 +330,7 @@ object Rituals {
         if (Pause.active(app)) return
         if (doneToday(QuotePrefs(app), kind)) return
         val channel = NotificationChannel("rituals", "Rituals", NotificationManager.IMPORTANCE_DEFAULT).apply {
-            description = "A quiet reminder that your morning or evening ritual is ready, at the time you chose"
+            description = "A quiet reminder that your morning, midday or evening ritual is ready, at the time you chose"
         }
         app.getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
         val open = PendingIntent.getActivity(
@@ -322,6 +341,7 @@ object Rituals {
         )
         val text = when (kind) {
             RitualKind.MORNING -> "A few quiet minutes to begin, whenever you're ready."
+            RitualKind.MIDDAY -> "A few quiet minutes in the middle of the day, whenever you're ready."
             RitualKind.EVENING -> "Your evening is ready, whenever you are."
         }
         val notification = NotificationCompat.Builder(app, "rituals")
@@ -414,6 +434,10 @@ fun RitualScreen(
                         val line = remember { today ?: repo.current() }
                         if (line == null) LaunchedEffect(Unit) { next() } else LineStep(line, "ritual:line", slow = false) { next() }
                     }
+                    step == RitualStep.MIDLINE -> {
+                        val line = remember { Rituals.middayLine(context, repo, Rituals.today(kind)) ?: today }
+                        if (line == null) LaunchedEffect(Unit) { next() } else LineStep(line, "ritual:midday", slow = true) { next() }
+                    }
                     step == RitualStep.NIGHTLINE -> {
                         val line = remember { Rituals.nightLine(context, repo, Rituals.today(kind)) ?: today }
                         if (line == null) LaunchedEffect(Unit) { next() } else LineStep(line, "ritual:night", slow = true) { next() }
@@ -422,9 +446,10 @@ fun RitualScreen(
                         val line = remember { Rituals.affirmation(context, kind, Rituals.today(kind)) }
                         if (line == null) LaunchedEffect(Unit) { next() } else AffirmStep(prefs, line, "ritual:affirm") { next() }
                     }
-                    step == RitualStep.BREATHS -> BreathStep(sigh = false) { next() }
+                    step == RitualStep.BREATHS || step == RitualStep.MID_BREATHS -> BreathStep(sigh = false) { next() }
                     step == RitualStep.SIGHS -> BreathStep(sigh = true) { next() }
                     step == RitualStep.INTENTION -> IntentionStep(prefs) { next() }
+                    step == RitualStep.CHECKIN -> CheckInStep(prefs) { next() }
                     step == RitualStep.LOOKBACK -> LookBackStep(prefs) { next() }
                     step == RitualStep.SOUND -> SoundStep(prefs) { next() }
                     else -> LaunchedEffect(step) { next() }
@@ -581,22 +606,48 @@ private fun BreathStep(sigh: Boolean, next: () -> Unit) {
     }
 }
 
+/** Midday: this morning's intention, to keep or change; with none yet, one for the afternoon. */
 @Composable
-private fun IntentionStep(prefs: QuotePrefs, next: () -> Unit) {
+private fun CheckInStep(prefs: QuotePrefs, next: () -> Unit) {
+    val kept = remember { Rituals.intention(prefs) }
+    var changing by rememberSaveable { mutableStateOf(false) }
+    if (kept == null || changing) {
+        IntentionStep(prefs, question = if (kept == null) "What matters this afternoon?" else "What matters now?", next = next)
+        return
+    }
+    StepFrame(
+        footer = {
+            TextButton(onClick = { changing = true }) { Text("Change it") }
+            Button(onClick = next, modifier = Modifier.weight(1f)) { Text("Still mine") }
+        },
+    ) {
+        Text("This morning you chose", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+        Text(kept, fontFamily = BookSerif, fontSize = 24.sp, textAlign = TextAlign.Center)
+        Text(
+            "Whatever the morning has been, the afternoon can still lean towards it.",
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+        )
+    }
+}
+
+@Composable
+private fun IntentionStep(prefs: QuotePrefs, question: String = "What matters today?", next: () -> Unit) {
     var text by rememberSaveable { mutableStateOf(Rituals.intention(prefs).orEmpty()) }
     StepFrame(
         footer = {
             TextButton(onClick = next) { Text("Skip") }
             Button(onClick = {
                 if (text.isNotBlank()) {
-                    if (text.trim() != Rituals.intention(prefs)) Journal.add(prefs, null, "What matters today?", text)
+                    if (text.trim() != Rituals.intention(prefs)) Journal.add(prefs, null, question, text)
                     Rituals.setIntention(prefs, text)
                 }
                 next()
             }, modifier = Modifier.weight(1f)) { Text("Keep it") }
         },
     ) {
-        Text("What matters today?", fontFamily = BookSerif, fontSize = 24.sp, textAlign = TextAlign.Center)
+        Text(question, fontFamily = BookSerif, fontSize = 24.sp, textAlign = TextAlign.Center)
         Text(
             "One line is plenty. This evening you can look back on it.",
             style = MaterialTheme.typography.bodyMedium,
@@ -729,7 +780,11 @@ private fun FinishStep(kind: RitualKind, onEdit: () -> Unit, onDone: () -> Unit)
         ) {
             Text(kind.doneLine + ".", fontFamily = BookSerif, fontSize = 28.sp, textAlign = TextAlign.Center)
             Text(
-                if (kind == RitualKind.MORNING) "Go gently." else "Rest well.",
+                when (kind) {
+                    RitualKind.MORNING -> "Go gently."
+                    RitualKind.MIDDAY -> "Carry on gently."
+                    RitualKind.EVENING -> "Rest well."
+                },
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
@@ -792,7 +847,7 @@ fun RitualEditScreen(kind: RitualKind, onBack: () -> Unit, askNotifications: () 
                 Column(Modifier.weight(1f)) {
                     Text("Offer it on Today", style = MaterialTheme.typography.titleSmall)
                     Text(
-                        "Mornings from 5 to 11, evenings from 7 pm. It's always in Haven too.",
+                        "Mornings from 5 to 11, middays from 11 to 3, evenings from 7 pm. It's always in Haven too.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -802,7 +857,7 @@ fun RitualEditScreen(kind: RitualKind, onBack: () -> Unit, askNotifications: () 
         }
         item {
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text(if (kind == RitualKind.MORNING) "A morning nudge" else "An evening nudge", style = MaterialTheme.typography.titleSmall)
+                Text(when (kind) { RitualKind.MORNING -> "A morning nudge"; RitualKind.MIDDAY -> "A midday nudge"; RitualKind.EVENING -> "An evening nudge" }, style = MaterialTheme.typography.titleSmall)
                 Text(
                     "One quiet notification at the time you choose, and none on a day you've already done it.",
                     style = MaterialTheme.typography.bodySmall,

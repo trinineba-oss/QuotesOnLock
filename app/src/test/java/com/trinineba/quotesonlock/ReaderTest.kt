@@ -52,6 +52,7 @@ class ReaderTest {
         assertEquals(Reader.Line.PAUSED, Reader.line(false, false, true, true, null, true))
         assertEquals(Reader.Line.TONIGHT, Reader.line(false, false, false, false, RitualKind.EVENING, true))
         assertEquals(Reader.Line.MORNING, Reader.line(false, false, false, false, RitualKind.MORNING, false))
+        assertEquals(Reader.Line.MIDDAY, Reader.line(false, false, false, false, RitualKind.MIDDAY, false))
         assertNull(Reader.line(false, false, false, false, null, false))
     }
 
