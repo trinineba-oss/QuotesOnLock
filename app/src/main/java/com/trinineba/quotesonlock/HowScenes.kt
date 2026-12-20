@@ -11,7 +11,7 @@ import kotlin.math.sin
  * Each draws itself in over about 1.6 seconds, then loops, and returns which of the diagram's steps it is
  * showing (-1 while it draws in). The part doing the work at each step turns the accent colour.
  */
-private const val PF = PI.toFloat()
+internal const val PF = PI.toFloat()
 
 object HowScenes {
     val all: Map<String, HowScene> by lazy {
@@ -19,8 +19,21 @@ object HowScenes {
             "The Loudspeaker" to loudspeaker,
             "Echoes" to echoes,
             "The Lightning Rod" to lightningRod,
+            "The Steelpan" to HowSound.steelpan,
+            "Guitar Strings" to HowSound.guitar,
+            "The Piano" to HowSound.piano,
+            "The Microphone" to HowSound.microphone,
+            "Why Your Recorded Voice Sounds Strange" to HowSound.recordedVoice,
+            "The Microwave Oven" to HowKitchen.microwave,
+            "The Refrigerator" to HowKitchen.fridge,
+            "Popcorn" to HowKitchen.popcorn,
+            "The Electric Kettle" to HowKitchen.kettle,
+            "The Toaster" to HowKitchen.toaster,
         )
     }
+
+    /** Seconds into the current step (see [stepOf]). */
+    internal fun inStep(t: Float, start: Float, each: Float): Float = if (t < start) 0f else (t - start) % each
 
     /** Seconds into the loop after the draw-in, and the step it is on, for a loop of [n] steps of [each] seconds. */
     internal fun stepOf(t: Float, start: Float, each: Float, n: Int): Int = if (t < start) -1 else (((t - start) / each).toInt() % n)
@@ -199,5 +212,46 @@ object HowScenes {
             arrow(140f, 178f, 172f, 176f, acc, a)
         }
         step
+    }
+}
+
+internal fun lerpF(a: Float, b: Float, t: Float) = a + (b - a) * t
+
+/** Points zigzagging [n] times from ([x0], [y0]) to ([x1], [y1]), [amp] to each side. */
+internal fun zig(x0: Float, y0: Float, x1: Float, y1: Float, n: Int, amp: Float): List<androidx.compose.ui.geometry.Offset> {
+    val dx = x1 - x0; val dy = y1 - y0
+    val len = kotlin.math.hypot(dx, dy).coerceAtLeast(0.001f)
+    val nx = -dy / len; val ny = dx / len
+    return List(n * 2 + 1) { i ->
+        val f = i / (n * 2f)
+        val side = if (i == 0 || i == n * 2) 0f else if (i % 2 == 1) amp else -amp
+        androidx.compose.ui.geometry.Offset(x0 + dx * f + nx * side, y0 + dy * f + ny * side)
+    }
+}
+
+/** A sine wave from [x0] to [x1] around [y], [cycles] waves long, shifted by [phase] (in waves). */
+internal fun sineLine(x0: Float, x1: Float, y: Float, amp: Float, cycles: Float, phase: Float, n: Int = 40) =
+    List(n + 1) { i -> val f = i / n.toFloat(); androidx.compose.ui.geometry.Offset(lerpF(x0, x1, f), y + amp * sin((f * cycles + phase) * 2 * PF)) }
+
+/** A flickering flame [h] tall standing on ([x], [y]). */
+internal fun HandPen.flame(x: Float, y: Float, h: Float, t: Float, k: Int, col: androidx.compose.ui.graphics.Color = acc, alpha: Float = 1f) {
+    val f = 1f + 0.18f * sin(t * 11f + k * 1.7f)
+    val hh = h * f
+    line(pts(x - 6f, y, x - 7f, y - hh * .45f, x + sin(t * 9f + k) * 2.5f, y - hh, x + 7f, y - hh * .45f, x + 6f, y, x - 6f, y), col, w = 1.6f, alpha = alpha, k = k * 3)
+}
+
+/** A small music note (a filled head and a stem with a flag). */
+internal fun HandPen.musicNote(x: Float, y: Float, col: androidx.compose.ui.graphics.Color = acc, alpha: Float = 1f) {
+    dot(x, y, 3.6f, col, alpha)
+    line(x + 3.2f, y, x + 3.2f, y - 15f, x + 9f, y - 10f, col = col, w = 1.6f, alpha = alpha, single = true)
+}
+
+/** A water molecule: a big oxygen and two small hydrogens, turned to [a] radians. */
+internal fun HandPen.molecule(x: Float, y: Float, a: Float, col: androidx.compose.ui.graphics.Color = ink, alpha: Float = 1f) {
+    line(arc(x, y, 6f, n = 14), col, w = 1.5f, alpha = alpha, single = true)
+    for (side in listOf(-1f, 1f)) {
+        val b = a + side * 0.9f
+        val hx = x + kotlin.math.cos(b) * 10f; val hy = y + sin(b) * 10f
+        line(arc(hx, hy, 3.4f, n = 10), col, w = 1.3f, alpha = alpha, single = true)
     }
 }

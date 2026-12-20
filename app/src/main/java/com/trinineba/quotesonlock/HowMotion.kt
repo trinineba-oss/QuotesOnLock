@@ -210,7 +210,7 @@ internal fun seg(t: Float, a: Float, b: Float): Float = ez((t - a) / (b - a))
  * (for pictures of it in tests).
  */
 @Composable
-fun HowMotionView(ref: String, scene: HowScene, steps: List<String>, at: Float? = null) {
+fun HowMotionView(ref: String, scene: HowScene, steps: List<String>, caption: String = "", at: Float? = null) {
     var t by remember(ref) { mutableFloatStateOf(at ?: 0f) }
     var paused by remember(ref) { mutableStateOf(false) }
     var step by remember(ref) { mutableIntStateOf(-1) }
@@ -242,15 +242,16 @@ fun HowMotionView(ref: String, scene: HowScene, steps: List<String>, at: Float? 
             }
             val shown = if (steps.isEmpty()) -1 else step.coerceAtMost(steps.size - 1)
             Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp).heightIn(min = 44.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                Box(
+                if (steps.isNotEmpty() || step < 0) Box(
                     Modifier.padding(top = 1.dp).size(22.dp).clip(CircleShape).border(1.5.dp, acc, CircleShape),
                     contentAlignment = Alignment.Center,
                 ) { Text(if (shown < 0) "·" else "${shown + 1}", color = acc, fontSize = 12.sp) }
                 Text(
                     when {
                         paused -> "Paused · tap the drawing to carry on"
-                        shown < 0 -> "Watch how it works"
-                        else -> steps[shown]
+                        shown >= 0 -> steps[shown]
+                        steps.isEmpty() && caption.isNotBlank() && step >= 0 -> caption
+                        else -> "Watch how it works"
                     },
                     style = MaterialTheme.typography.bodyMedium, color = ink,
                 )
