@@ -142,6 +142,23 @@ object HowScenes {
             "Nuclear Power" to HowSky.nuclear,
             "Recycling Aluminium" to HowSky.aluminium,
             "Why the Sea Is Salty" to HowSky.seaSalty,
+            "How Soap Cleans" to HowHome2.soap,
+            "The LED Bulb" to HowHome2.ledBulb,
+            "Electricity at the Socket" to HowHome2.socket,
+            "The Vacuum Cleaner" to HowHome2.vacuum,
+            "The Mirror" to HowHome2.mirror,
+            "The Washing Machine" to HowHome2.washingMachine,
+            "Velcro" to HowHome2.velcro,
+            "Glass" to HowHome2.glass,
+            "Candles" to HowHome2.candle,
+            "Water Towers" to HowHome2.waterTower,
+            "Home Water Tanks and Pumps" to HowHome2.homePump,
+            "The Tap" to HowHome2.tap,
+            "Drain Traps and Vents" to HowHome2.drainTrap,
+            "The Water Heater" to HowHome2.waterHeater,
+            "The Septic Tank" to HowHome2.septic,
+            "Water Hammer" to HowHome2.waterHammer,
+            "Clean Tap Water" to HowHome2.cleanWater,
             // END
         )
     }
