@@ -151,6 +151,15 @@ class HandPen internal constructor(
         ds.drawCircle(col, r * s, Offset(x * s, y * s), alpha = alpha.coerceIn(0f, 1f))
     }
 
+    /** A flat filled shape through [pts] (no wobble), for lit sides and water. */
+    fun fill(pts: List<Offset>, col: Color = acc, alpha: Float = 1f) {
+        if (alpha <= 0.003f || pts.size < 3) return
+        val path = Path()
+        pts.forEachIndexed { i, p -> if (i == 0) path.moveTo(p.x * s, p.y * s) else path.lineTo(p.x * s, p.y * s) }
+        path.close()
+        ds.drawPath(path, col, alpha = alpha.coerceIn(0f, 1f))
+    }
+
     fun wash(col: Color, alpha: Float) {
         if (alpha > 0.003f) ds.drawRect(col, alpha = alpha.coerceIn(0f, 1f))
     }
