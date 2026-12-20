@@ -132,7 +132,7 @@ enum class RitualStep(
     MID_WAVE("midwave", RitualKind.MIDDAY, "Riding the wave", "When a strong feeling has built up", 180, false, "guide:wave"),
 
     SOUND("sound", RitualKind.EVENING, "Tonight's sound", "Starts softly and fades out as you sleep", 30, true),
-    LOOKBACK("lookback", RitualKind.EVENING, "Look back kindly", "One good thing, and Seneca's question if you like", 150, true),
+    LOOKBACK("lookback", RitualKind.EVENING, "Look back kindly", "One good thing, and Seneca's question if you like; on Sundays, the week", 150, true),
     WORRY("worry", RitualKind.EVENING, "Put the worry down", "Write it down for tomorrow's worry time", 90, false, "worry"),
     SIGHS("sighs", RitualKind.EVENING, "Three long sighs", "A double breath in, a long breath out", 40, false),
     THANKS("thanks", RitualKind.EVENING, "Thank you", "A guided few minutes of gratitude", 240, false, "guide:gratitude"),
@@ -171,7 +171,7 @@ object Rituals {
 
     fun today(kind: RitualKind): Long {
         val hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY)
-        return dayOf(kind, LocalDate.now().toEpochDay(), hour)
+        return dayOf(kind, OccasionDay.date().toEpochDay(), hour)
     }
 
     // --- Steps: which are on, in what order. Stored as "key:1,key:0,...". ---
@@ -221,7 +221,31 @@ object Rituals {
 
     fun markDone(prefs: QuotePrefs, kind: RitualKind) {
         val key = "ritual_done_${kind.key}"
-        prefs.raw.edit().putString(key, addDay(prefs.raw.getString(key, null), today(kind))).apply()
+        val first = firstDay(prefs, kind) ?: today(kind)
+        prefs.raw.edit().putString(key, addDay(prefs.raw.getString(key, null), today(kind)))
+            .putLong("ritual_first_${kind.key}", first).apply()
+    }
+
+    /** The first day this ritual was finished, kept apart from the marks so it outlives them. */
+    fun firstDay(prefs: QuotePrefs, kind: RitualKind): Long? =
+        prefs.raw.getLong("ritual_first_${kind.key}", Long.MIN_VALUE).takeIf { it != Long.MIN_VALUE } ?: days(prefs, kind).minOrNull()
+
+    /** Whole years since [first] when [day] falls on its date again, else 0. A 29 February keeps its own day. */
+    fun yearsOn(first: Long, day: Long): Int {
+        val a = LocalDate.ofEpochDay(first)
+        val b = LocalDate.ofEpochDay(day)
+        return if (b.year > a.year && a.monthValue == b.monthValue && a.dayOfMonth == b.dayOfMonth) b.year - a.year else 0
+    }
+
+    /** The finish line on the day a ritual comes round again: once a year, never a count of days. */
+    fun anniversaryLine(kind: RitualKind, years: Int): String? {
+        if (years <= 0) return null
+        val ago = when (years) { 1 -> "A year"; 2 -> "Two years"; 3 -> "Three years"; else -> "$years years" }
+        return "$ago ago today you first " + when (kind) {
+            RitualKind.MORNING -> "opened the day here."
+            RitualKind.MIDDAY -> "paused here at midday."
+            RitualKind.EVENING -> "closed the day here."
+        }
     }
 
     fun doneToday(prefs: QuotePrefs, kind: RitualKind): Boolean = today(kind) in days(prefs, kind)
@@ -250,6 +274,73 @@ object Rituals {
     fun setIntention(prefs: QuotePrefs, text: String) {
         prefs.raw.edit().putString("ritual_intention", "${today(RitualKind.MORNING)}|${text.trim()}").apply()
     }
+
+    // --- Sundays: the evening looks back over the week. ---
+
+    /** The questions an intention is saved under, morning or midday. */
+    val INTENTION_QUESTIONS = setOf("What matters today?", "What matters this afternoon?", "What matters now?")
+    const val CLOSING = "Closing the day"
+    const val GOOD = "One good thing from today"
+    const val WEEK = "Looking back on the week"
+
+    fun isSunday(day: Long): Boolean = LocalDate.ofEpochDay(day).dayOfWeek == java.time.DayOfWeek.SUNDAY
+
+    /** The week's intentions and good things, oldest first, from notes written in the seven days before [now]. */
+    fun week(notes: List<Note>, now: Long): Pair<List<String>, List<String>> {
+        val recent = notes.filter { it.isReflection && it.id in (now - 7 * 24 * 3600_000L)..now }.sortedBy { it.id }
+        val intentions = recent.filter { it.title in INTENTION_QUESTIONS }.map { it.body.trim() }.filter { it.isNotEmpty() }.distinct()
+        val good = recent.filter { it.title == CLOSING }.mapNotNull { n ->
+            n.body.split("\n\n").firstOrNull { it.startsWith(GOOD + "\n") }?.substringAfter('\n')?.trim()?.takeIf { it.isNotEmpty() }
+        }
+        return intentions to good
+    }
+
+    // --- The year's days: a line for the day, and a word at the end. ---
+
+    /** The holiday today falls on, if any (birthdays and the like belong to someone else's day, not the calendar's). */
+    fun holiday(date: LocalDate = OccasionDay.date()): Occasion? = Occasions.today(date)?.takeIf { it.ofTheYear }
+
+    /** A line from the holiday's shelf, a different one for the morning, the midday and the evening. */
+    fun holidayLine(context: Context, repo: QuoteRepository, occasion: Occasion, kind: RitualKind, day: Long): Quote? {
+        val shelf = Occasions.shelves(context, repo.bundled())[occasion].orEmpty().filter { it.text.length in 20..260 }
+        if (shelf.isEmpty()) return null
+        return shelf[Math.floorMod(day * 3 + kind.ordinal, shelf.size.toLong()).toInt()]
+    }
+
+    fun greeting(occasion: Occasion): String? = when (occasion) {
+        Occasion.NEW_YEAR -> "Happy New Year."
+        Occasion.CARNIVAL -> "Happy Carnival."
+        Occasion.EID -> "Eid Mubarak."
+        Occasion.MOTHER -> "Happy Mother's Day."
+        Occasion.FATHER -> "Happy Father's Day."
+        Occasion.DIVALI -> "Happy Divali."
+        Occasion.CHRISTMAS -> "Merry Christmas."
+        else -> null
+    }
+
+    // --- A singing bowl, if chosen: one soft ring as a ritual begins and as it ends. ---
+
+    fun bowl(prefs: QuotePrefs): Boolean = prefs.raw.getBoolean("ritual_bowl", false)
+
+    fun setBowl(prefs: QuotePrefs, on: Boolean) {
+        prefs.raw.edit().putBoolean("ritual_bowl", on).apply()
+    }
+
+    /** One ring, quietly, and not at all while the phone is on silent or vibrate. */
+    fun ring(context: Context) {
+        val audio = context.getSystemService(android.media.AudioManager::class.java)
+        if (audio != null && audio.ringerMode != android.media.AudioManager.RINGER_MODE_NORMAL) return
+        runCatching {
+            android.media.MediaPlayer.create(context.applicationContext, R.raw.snd_bowl_ring)?.apply {
+                setVolume(0.6f, 0.6f)
+                setOnCompletionListener { it.release() }
+                start()
+            }
+        }
+    }
+
+    /** The ritual a shortcut opens: the one of the hour; in the afternoon the midday pause, in the small hours the evening. */
+    fun now(hour: Int): RitualKind = forHour(hour) ?: if (hour in 15..18) RitualKind.MIDDAY else RitualKind.EVENING
 
     // --- Tonight's sound. ---
 
@@ -435,6 +526,8 @@ fun RitualScreen(
         Rituals.resume.value = null
         mutableIntStateOf(back)
     }
+    val holiday = remember { Rituals.holiday() }
+    LaunchedEffect(Unit) { if (index == 0 && Rituals.bowl(prefs)) Rituals.ring(context) }
     fun close() { QuoteVoice.stop(); onClose() }
     fun next() { QuoteVoice.stop(); index++ }
     BackHandler { close() }
@@ -464,8 +557,11 @@ fun RitualScreen(
                 }
                 TextButton(onClick = { close() }) { Text("Close") }
             }
+            val lineStep = step == RitualStep.LINE || step == RitualStep.MIDLINE || step == RitualStep.NIGHTLINE
             Text(
-                (step?.title ?: kind.title).uppercase(),
+                (if (holiday != null && lineStep) "A line for ${holiday.label}"
+                else if (step == RitualStep.LOOKBACK && Rituals.isSunday(Rituals.today(kind))) "Look back on the week"
+                else (step?.title ?: kind.title)).uppercase(),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.primary,
                 letterSpacing = 3.sp,
@@ -474,22 +570,23 @@ fun RitualScreen(
             )
             Box(Modifier.weight(1f).fillMaxWidth()) {
                 val tool = step?.tool
-                if (step == null) FinishStep(kind, onEdit = { QuoteVoice.stop(); onEdit() }, onDone = { close() }) else when {
+                val forDay = remember(step) { holiday?.let { Rituals.holidayLine(context, repo, it, kind, Rituals.today(kind)) } }
+                if (step == null) FinishStep(kind, holiday, prefs, onEdit = { QuoteVoice.stop(); onEdit() }, onDone = { close() }) else when {
                     tool != null -> ToolStep(step, next = { next() }) {
                         Rituals.resume.value = kind.key to index + 1
                         QuoteVoice.stop()
                         onOpenTool(tool)
                     }
                     step == RitualStep.LINE -> {
-                        val line = remember { today ?: repo.current() }
+                        val line = remember { forDay ?: today ?: repo.current() }
                         if (line == null) LaunchedEffect(Unit) { next() } else LineStep(line, "ritual:line", slow = false) { next() }
                     }
                     step == RitualStep.MIDLINE -> {
-                        val line = remember { Rituals.middayLine(context, repo, Rituals.today(kind)) ?: today }
+                        val line = remember { forDay ?: Rituals.middayLine(context, repo, Rituals.today(kind)) ?: today }
                         if (line == null) LaunchedEffect(Unit) { next() } else LineStep(line, "ritual:midday", slow = true) { next() }
                     }
                     step == RitualStep.NIGHTLINE -> {
-                        val line = remember { Rituals.nightLine(context, repo, Rituals.today(kind)) ?: today }
+                        val line = remember { forDay ?: Rituals.nightLine(context, repo, Rituals.today(kind)) ?: today }
                         if (line == null) LaunchedEffect(Unit) { next() } else LineStep(line, "ritual:night", slow = true) { next() }
                     }
                     step == RitualStep.AFFIRM || step == RitualStep.NIGHT_AFFIRM -> {
@@ -500,6 +597,7 @@ fun RitualScreen(
                     step == RitualStep.SIGHS -> BreathStep(sigh = true) { next() }
                     step == RitualStep.INTENTION -> IntentionStep(prefs) { next() }
                     step == RitualStep.CHECKIN -> CheckInStep(prefs) { next() }
+                    step == RitualStep.LOOKBACK && Rituals.isSunday(Rituals.today(kind)) -> WeekStep(prefs) { next() }
                     step == RitualStep.LOOKBACK -> LookBackStep(prefs) { next() }
                     step == RitualStep.SOUND -> SoundStep(prefs) { next() }
                     else -> LaunchedEffect(step) { next() }
@@ -724,10 +822,10 @@ private fun LookBackStep(prefs: QuotePrefs, next: () -> Unit) {
         footer = {
             TextButton(onClick = next) { Text("Skip") }
             Button(onClick = {
-                val text = listOf("One good thing from today" to good, "What would I do differently tomorrow?" to differently)
+                val text = listOf(Rituals.GOOD to good, "What would I do differently tomorrow?" to differently)
                     .filter { it.second.isNotBlank() }
                     .joinToString("\n\n") { it.first + "\n" + it.second.trim() }
-                if (text.isNotBlank()) Journal.add(prefs, null, "Closing the day", text)
+                if (text.isNotBlank()) Journal.add(prefs, null, Rituals.CLOSING, text)
                 next()
             }, modifier = Modifier.weight(1f)) { Text("Keep it") }
         },
@@ -760,6 +858,45 @@ private fun LookBackStep(prefs: QuotePrefs, next: () -> Unit) {
         } else {
             TextButton(onClick = { seneca = true }) { Text("+ Seneca's question") }
         }
+    }
+}
+
+/** Sundays: the week's intentions and good things, gathered from the journal, and one thing to carry on. */
+@Composable
+private fun WeekStep(prefs: QuotePrefs, next: () -> Unit) {
+    val (intentions, good) = remember { Rituals.week(Notes.all(prefs), System.currentTimeMillis()) }
+    var carry by rememberSaveable { mutableStateOf("") }
+    val question = "What would you like to carry into the week ahead?"
+    StepFrame(
+        footer = {
+            TextButton(onClick = next) { Text("Skip") }
+            Button(onClick = {
+                if (carry.isNotBlank()) Journal.add(prefs, null, Rituals.WEEK, question + "\n" + carry.trim())
+                next()
+            }, modifier = Modifier.weight(1f)) { Text("Keep it") }
+        },
+    ) {
+        @Composable
+        fun Gathered(heading: String, lines: List<String>) {
+            if (lines.isEmpty()) return
+            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(heading, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+                lines.takeLast(7).forEach { Text("“$it”", fontFamily = BookSerif, fontSize = 17.sp, lineHeight = 23.sp) }
+            }
+        }
+        Text("Your week, looking back", fontFamily = BookSerif, fontSize = 24.sp, textAlign = TextAlign.Center)
+        if (intentions.isEmpty() && good.isEmpty()) {
+            Text(
+                "Nothing was written down this week, and that's alright. A week can be lived without being kept.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
+            )
+        }
+        Gathered("What mattered", intentions)
+        Gathered("Good things", good)
+        Text(question, fontFamily = BookSerif, fontSize = 20.sp, textAlign = TextAlign.Center)
+        OutlinedTextField(value = carry, onValueChange = { carry = it }, modifier = Modifier.fillMaxWidth(), minLines = 2)
     }
 }
 
@@ -811,8 +948,11 @@ private fun ToolStep(step: RitualStep, next: () -> Unit, open: () -> Unit) {
 
 /** The end: one soft glow on the theme and a line of thanks. No confetti, no count. */
 @Composable
-private fun FinishStep(kind: RitualKind, onEdit: () -> Unit, onDone: () -> Unit) {
+private fun FinishStep(kind: RitualKind, holiday: Occasion?, prefs: QuotePrefs, onEdit: () -> Unit, onDone: () -> Unit) {
+    val context = LocalContext.current
     val glow = remember { Animatable(0f) }
+    val years = remember { Rituals.firstDay(prefs, kind)?.let { Rituals.yearsOn(it, Rituals.today(kind)) } ?: 0 }
+    LaunchedEffect(Unit) { if (Rituals.bowl(prefs)) Rituals.ring(context) }
     LaunchedEffect(Unit) { kotlinx.coroutines.withContext(DailyReveal.ownPace) { glow.animateTo(1f, tween(2600, easing = FastOutSlowInEasing)) } }
     val color = MaterialTheme.colorScheme.primary
     Box(Modifier.fillMaxSize()) {
@@ -839,6 +979,12 @@ private fun FinishStep(kind: RitualKind, onEdit: () -> Unit, onDone: () -> Unit)
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
             )
+            holiday?.let(Rituals::greeting)?.let {
+                Text(it, fontFamily = BookSerif, fontSize = 20.sp, color = MaterialTheme.colorScheme.primary, textAlign = TextAlign.Center)
+            }
+            Rituals.anniversaryLine(kind, years)?.let {
+                Text(it, fontFamily = BookSerif, fontStyle = FontStyle.Italic, fontSize = 17.sp, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 8.dp))
+            }
         }
     }
 }
@@ -853,6 +999,7 @@ fun RitualEditScreen(kind: RitualKind, onBack: () -> Unit, askNotifications: () 
     val prefs = remember { QuotePrefs(context) }
     val steps = remember { mutableStateListOf(*Rituals.steps(prefs, kind).toTypedArray()) }
     var onToday by remember { mutableStateOf(Rituals.onToday(prefs)) }
+    var bowl by remember { mutableStateOf(Rituals.bowl(prefs)) }
     var nudge by remember { mutableIntStateOf(Rituals.nudge(prefs, kind)) }
     fun save() = Rituals.saveSteps(prefs, kind, steps.toList())
     fun move(from: Int, to: Int) {
@@ -894,6 +1041,19 @@ fun RitualEditScreen(kind: RitualKind, onBack: () -> Unit, askNotifications: () 
         }
         item {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 8.dp)) {
+                Column(Modifier.weight(1f)) {
+                    Text("A singing bowl", style = MaterialTheme.typography.titleSmall)
+                    Text(
+                        "One soft ring as each ritual begins and as it ends. Quiet while your phone is on silent.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                Switch(checked = bowl, onCheckedChange = { bowl = it; Rituals.setBowl(prefs, it); if (it) Rituals.ring(context) })
+            }
+        }
+        item {
+            Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text("Offer it on Today", style = MaterialTheme.typography.titleSmall)
                     Text(
