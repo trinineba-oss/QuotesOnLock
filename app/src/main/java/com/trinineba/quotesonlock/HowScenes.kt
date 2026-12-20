@@ -40,6 +40,17 @@ object HowScenes {
             "The Heart" to HowWorld.heart,
             "Hydroelectric Power" to HowWorld.hydro,
             "Wind Turbines" to HowWorld.windTurbine,
+            "The Electric Motor" to HowMove.electricMotor,
+            "Why Ships Float" to HowMove.ships,
+            "The Rocket" to HowMove.rocket,
+            "Traffic Lights" to HowMove.trafficLights,
+            "The Compass" to HowMove.compass,
+            "The Car Engine" to HowMove.carEngine,
+            "Hydraulic Brakes" to HowMove.hydraulicBrakes,
+            "Airbags" to HowMove.airbags,
+            "The Touchscreen" to HowMove.touchscreen,
+            "Fibre-Optic Cables" to HowMove.fibre,
+            "Submarines" to HowMove.submarine,
         )
     }
 
