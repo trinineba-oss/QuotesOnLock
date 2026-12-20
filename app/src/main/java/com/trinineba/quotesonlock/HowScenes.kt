@@ -75,6 +75,17 @@ object HowScenes {
             "The Dishwasher" to HowKitchen2.dishwasher,
             "The Vacuum Flask" to HowKitchen2.vacuumFlask,
             "Making Ice Cream" to HowKitchen2.iceCream,
+            "Air Conditioning" to HowCooling.airConditioning,
+            "The Thermostat" to HowCooling.thermostat,
+            "Heat Pumps" to HowCooling.heatPumps,
+            "Inverter Air Conditioners" to HowCooling.inverter,
+            "Humidity and Comfort" to HowCooling.humidity,
+            "Evaporative Coolers" to HowCooling.evaporative,
+            "The Dehumidifier" to HowCooling.dehumidifier,
+            "Ceiling Fans" to HowCooling.ceilingFan,
+            "Insulation" to HowCooling.insulation,
+            "Refrigerants and the Ozone Layer" to HowCooling.refrigerants,
+            "Car Air Conditioning" to HowCooling.carAircon,
         )
     }
 
