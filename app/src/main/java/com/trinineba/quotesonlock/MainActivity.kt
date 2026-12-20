@@ -3331,6 +3331,10 @@ private fun QuotesScreen(
                     TileCard(Tile(R.drawable.ic_sunny, "Open the day", "A line, breaths, an affirmation, an intention") { tool = "ritual:morning" }, Modifier.weight(1f))
                     TileCard(Tile(R.drawable.ic_bedtime, "Close the day", "A sound, a look back, an affirmation, sleep") { tool = "ritual:evening" }, Modifier.weight(1f))
                 }
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    TileCard(Tile(R.drawable.ic_spa, "A midday pause", "A line, breaths, back to what matters") { tool = "ritual:midday" }, Modifier.weight(1f))
+                    Spacer(Modifier.weight(1f))
+                }
             }
         }
         item(key = "tb-all") { DiscoverLabel("All tools") }

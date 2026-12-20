@@ -97,7 +97,7 @@ R|look,wallpaper
 A|features|today|What else can it do?|What you might not have found yet, page by page|what can features more hidden everything tour else extra discover find out explore all things
 P|Simple mode keeps each page quiet, but nothing is taken away. All of this works in Simple too. Tap one to open it.
 H|Today
-F|Open the day · Close the day|Two quiet minutes, morning and evening|tool:ritual:morning|Today and Haven › Rituals|Haven › All tools › Rituals
+F|Open the day · A midday pause · Close the day|A few quiet minutes, morning, midday and evening|tool:ritual:morning|Today and Haven › Rituals|Haven › All tools › Rituals
 F|Hear it read aloud|Any quote, in the voice you choose|help:listen|Today › ⋯ More › Read aloud
 F|Share as a picture|Square, or story-sized for Instagram|help:share|Today › ⋯ More
 H|Discover
@@ -154,11 +154,12 @@ N|Choose Share as a picture, Share as a story (tall) for Instagram Stories or Wh
 P|Pictures use the theme, font and card you chose in Appearance.
 R|quote,look
 
-A|rituals|today|Open the day and Close the day|A short morning and evening ritual on Today|ritual morning evening routine close the day open the day night bedtime intention
-P|In the morning (5 to 10) and the evening (7 pm on), Today shows a card with a short ritual: a line, breaths, an affirmation, a look back. Begin starts it, Steps changes what's in it, and Not today folds it away.
+A|rituals|today|Open the day, a midday pause and Close the day|A short morning, midday and evening ritual on Today|ritual morning midday lunch afternoon evening routine close the day open the day pause night bedtime intention
+P|In the morning (5 to 10), at midday (11 to 3) and in the evening (7 pm on), Today shows a card with a short ritual: a line, breaths, an affirmation, a look back. The midday pause brings back the morning's intention, so the afternoon can lean towards it. Begin starts it, Steps changes what's in it, and Not today folds it away.
 P|Late in the evening it joins the bedtime session in one Tonight card.
 GO|Close the day steps|tool:ritualedit:evening
 GO|Open the day steps|tool:ritualedit:morning
+GO|Midday pause steps|tool:ritualedit:midday
 R|sleep,guided
 
 # ---------- Discover ----------
