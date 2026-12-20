@@ -106,7 +106,7 @@ fun LessonDiagram(ref: String) {
     val scene = HowMotion.of(ref)
     val context = androidx.compose.ui.platform.LocalContext.current
     if (scene != null && remember { Motion.check(context) != Motion.Hold.ANIMATIONS_OFF }) {
-        HowMotionView(ref, scene, (d as? Diagram.Flow)?.steps ?: emptyList())
+        HowMotionView(ref, scene, (d as? Diagram.Flow)?.steps ?: emptyList(), d?.caption ?: "")
         return
     }
     DiagramView(d ?: return, ref)

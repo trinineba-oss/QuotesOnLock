@@ -59,7 +59,7 @@ class HowMotionTest {
                 Box(Modifier.background(Color(0xFF111A28)).padding(8.dp).width(360.dp)) {
                     val scene = HowScenes.all.getValue(ref)
                     val steps = (Diagrams.of(ref) as? Diagram.Flow)?.steps ?: emptyList()
-                    key(ref, at) { HowMotionView(ref, scene, steps, at = at) }
+                    key(ref, at) { HowMotionView(ref, scene, steps, Diagrams.of(ref)?.caption ?: "", at = at) }
                 }
             }
         }
