@@ -118,6 +118,9 @@ enum class RitualStep(
     GENTLE("gentle", RitualKind.MORNING, "A gentle start", "Guided and read aloud, about 4 minutes", 240, false, "guide:morning"),
     WORK("work", RitualKind.MORNING, "The morning's work", "Marcus Aurelius on getting up", 180, false, "practice:morning"),
     PAGES("pages", RitualKind.MORNING, "Morning pages", "Write freely for a few minutes", 300, false, "practice:pages"),
+    SENSES("senses", RitualKind.MORNING, "Five senses", "Arrive where you are, about 2 minutes", 120, false, "guide:senses"),
+    BIG_DAY("bignerves", RitualKind.MORNING, "Before something big", "For a day with an exam, a talk or a hard call", 120, false, "guide:bignerves"),
+    WALK("walking", RitualKind.MORNING, "A slow walk", "Step by step, read aloud, about 3 minutes", 180, false, "guide:walking"),
 
     SOUND("sound", RitualKind.EVENING, "Tonight's sound", "Starts softly and fades out as you sleep", 30, true),
     LOOKBACK("lookback", RitualKind.EVENING, "Look back kindly", "One good thing, and Seneca's question if you like", 150, true),
@@ -126,6 +129,9 @@ enum class RitualStep(
     THANKS("thanks", RitualKind.EVENING, "Thank you", "A guided few minutes of gratitude", 240, false, "guide:gratitude"),
     NIGHT_AFFIRM("nightaffirm", RitualKind.EVENING, "Words to rest on", "An affirmation for the night, said with you", 60, true),
     NIGHTLINE("nightline", RitualKind.EVENING, "Tonight's line", "A quiet line for the night, read slowly", 60, true),
+    TENSION("tension", RitualKind.EVENING, "Let go of tension", "Tense, then release, muscle by muscle", 420, false, "guide:tension"),
+    KIND_WISHES("kindness", RitualKind.EVENING, "Kind wishes", "Loving-kindness, for yourself and others", 300, false, "guide:kindness"),
+    FORGIVE("forgive", RitualKind.EVENING, "Forgive yourself", "For the thing you keep replaying", 180, false, "guide:forgive"),
     GUIDED_SLEEP("intosleep", RitualKind.EVENING, "Into sleep, guided", "A slow wind-down, read aloud", 300, false, "guide:sleep"),
     SLEEP("sleep", RitualKind.EVENING, "Into the dark", "The sleep screen; the sound fades out by itself", 0, true);
 
