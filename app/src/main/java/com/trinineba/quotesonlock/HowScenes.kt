@@ -64,6 +64,17 @@ object HowScenes {
             "Shooting Stars" to HowNature.shootingStars,
             "Goosebumps" to HowNature.goosebumps,
             "Solar Panels" to HowNature.solarPanels,
+            "Bread Rising" to HowKitchen2.breadRising,
+            "The Induction Hob" to HowKitchen2.inductionHob,
+            "The Pressure Cooker" to HowKitchen2.pressureCooker,
+            "Why Onions Make You Cry" to HowKitchen2.onions,
+            "Why Food Browns" to HowKitchen2.foodBrowns,
+            "The Espresso Machine" to HowKitchen2.espresso,
+            "The Rice Cooker" to HowKitchen2.riceCooker,
+            "Non-Stick Pans" to HowKitchen2.nonStick,
+            "The Dishwasher" to HowKitchen2.dishwasher,
+            "The Vacuum Flask" to HowKitchen2.vacuumFlask,
+            "Making Ice Cream" to HowKitchen2.iceCream,
         )
     }
 
