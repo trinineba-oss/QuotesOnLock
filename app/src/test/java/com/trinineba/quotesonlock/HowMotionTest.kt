@@ -30,7 +30,7 @@ import java.io.File
 import java.io.FileOutputStream
 
 /**
- * Every How things work motion picture belongs to a real thing and draws at any moment without failing. With
+ * Every motion picture belongs to a real thing in How things work, or to a Great Idea with a diagram, and draws at any moment without failing. With
  * HOW_SHEET=1 it also saves a strip of frames for each (HOW_SHEET_ONLY="Echoes,The Lightning Rod" for some) in
  * app/build/how-sheet/, to look at.
  */
@@ -43,8 +43,8 @@ class HowMotionTest {
     @Test fun everySceneIsAThing() {
         val context = ApplicationProvider.getApplicationContext<android.content.Context>()
         val things = Things.sections(context).flatMap { s -> s.things.map { it.ref } }.toSet()
-        val missing = HowScenes.all.keys - things
-        assertTrue("Not in How things work: $missing", missing.isEmpty())
+        val missing = HowScenes.all.keys.filter { it !in things && Diagrams.of(it) == null }
+        assertTrue("Not a thing or an idea with a diagram: $missing", missing.isEmpty())
     }
 
     @Test fun everySceneDraws() {

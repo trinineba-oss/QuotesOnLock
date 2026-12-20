@@ -159,6 +159,22 @@ object HowScenes {
             "The Septic Tank" to HowHome2.septic,
             "Water Hammer" to HowHome2.waterHammer,
             "Clean Tap Water" to HowHome2.cleanWater,
+            "Kepler's Laws" to HowIdeas.kepler,
+            "Spacetime Curves" to HowIdeas.spacetime,
+            "Plate Tectonics" to HowIdeas.plates,
+            "The Double-Slit Experiment" to HowIdeas.doubleSlit,
+            "Photosynthesis" to HowIdeas.photosynthesis,
+            "How Stars Shine" to HowIdeas.starsShine,
+            "The Goldilocks Zone" to HowIdeas.goldilocks,
+            "Deep Time" to HowIdeas.deepTime,
+            "The Cosmic Calendar" to HowIdeas.cosmicCalendar,
+            "Eratosthenes Measures the Earth" to HowIdeas.eratosthenes,
+            "Black Holes" to HowIdeas.blackHole,
+            "Heliocentrism" to HowIdeas.heliocentrism,
+            "The Double Helix" to HowIdeas.doubleHelix,
+            "Mass Extinctions" to HowIdeas.massExtinctions,
+            "Entropy" to HowIdeas.entropy,
+            "Homeostasis" to HowIdeas.homeostasis,
             // END
         )
     }
