@@ -86,6 +86,15 @@ object HowScenes {
             "Insulation" to HowCooling.insulation,
             "Refrigerants and the Ozone Layer" to HowCooling.refrigerants,
             "Car Air Conditioning" to HowCooling.carAircon,
+            "GPS" to HowPocket.gps,
+            "Wi-Fi" to HowPocket.wifi,
+            "The Digital Camera" to HowPocket.camera,
+            "Noise-Cancelling Headphones" to HowPocket.noiseCancelling,
+            "The Lithium-Ion Battery" to HowPocket.battery,
+            "Mobile Phone Calls" to HowPocket.mobileCalls,
+            "Fingerprint Sensors" to HowPocket.fingerprint,
+            "The Quartz Watch" to HowPocket.quartzWatch,
+            "The Accelerometer" to HowPocket.accelerometer,
         )
     }
 
