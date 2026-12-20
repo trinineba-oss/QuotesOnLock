@@ -487,6 +487,9 @@ fun RitualScreen(
 /** A step's words in the middle (scrolling if they must), its buttons at the bottom. */
 @Composable
 private fun StepFrame(footer: @Composable RowScope.() -> Unit, content: @Composable ColumnScope.() -> Unit) {
+    // The ritual is drawn straight over the theme, not on a surface, so its words need their colour set here
+    // or the serif headings come out black on a dark picture.
+    androidx.compose.runtime.CompositionLocalProvider(androidx.compose.material3.LocalContentColor provides MaterialTheme.colorScheme.onSurface) {
     Column(Modifier.fillMaxSize()) {
         Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
             Column(
@@ -502,6 +505,7 @@ private fun StepFrame(footer: @Composable RowScope.() -> Unit, content: @Composa
             verticalAlignment = Alignment.CenterVertically,
             content = footer,
         )
+    }
     }
 }
 
