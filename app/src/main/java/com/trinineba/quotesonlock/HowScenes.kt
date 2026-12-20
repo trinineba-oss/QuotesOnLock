@@ -51,6 +51,19 @@ object HowScenes {
             "The Touchscreen" to HowMove.touchscreen,
             "Fibre-Optic Cables" to HowMove.fibre,
             "Submarines" to HowMove.submarine,
+            "Vaccines" to HowNature.vaccines,
+            "How Muscles Pull" to HowNature.muscles,
+            "How Hearing Works" to HowNature.hearing,
+            "Spectacles" to HowNature.spectacles,
+            "How Clouds Form" to HowNature.clouds,
+            "Wind" to HowNature.wind,
+            "Hurricanes" to HowNature.hurricane,
+            "Eclipses" to HowNature.eclipses,
+            "Earthquakes" to HowNature.earthquakes,
+            "Volcanoes" to HowNature.volcano,
+            "Shooting Stars" to HowNature.shootingStars,
+            "Goosebumps" to HowNature.goosebumps,
+            "Solar Panels" to HowNature.solarPanels,
         )
     }
 
