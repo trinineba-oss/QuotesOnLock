@@ -95,6 +95,16 @@ object HowScenes {
             "Fingerprint Sensors" to HowPocket.fingerprint,
             "The Quartz Watch" to HowPocket.quartzWatch,
             "The Accelerometer" to HowPocket.accelerometer,
+            "The Internet" to HowConnected.internet,
+            "Bluetooth" to HowConnected.bluetooth,
+            "QR Codes" to HowConnected.qrCode,
+            "Barcodes" to HowConnected.barcode,
+            "Contactless Payment" to HowConnected.contactless,
+            "Atomic Clocks" to HowConnected.atomicClock,
+            "Email" to HowConnected.email,
+            "Encryption" to HowConnected.encryption,
+            "Search Engines" to HowConnected.searchEngines,
+            // END
         )
     }
 
