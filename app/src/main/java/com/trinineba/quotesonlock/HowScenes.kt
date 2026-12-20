@@ -29,6 +29,17 @@ object HowScenes {
             "Popcorn" to HowKitchen.popcorn,
             "The Electric Kettle" to HowKitchen.kettle,
             "The Toaster" to HowKitchen.toaster,
+            "The Pin Tumbler Lock" to HowHome.lock,
+            "The Mechanical Clock" to HowHome.clock,
+            "Circuit Breakers" to HowHome.breaker,
+            "The Zip" to HowHome.zip,
+            "The Smoke Alarm" to HowHome.smokeAlarm,
+            "The Flushing Toilet" to HowHome.toilet,
+            "The Phases of the Moon" to HowWorld.moonPhases,
+            "Thunder and Lightning" to HowWorld.thunder,
+            "The Heart" to HowWorld.heart,
+            "Hydroelectric Power" to HowWorld.hydro,
+            "Wind Turbines" to HowWorld.windTurbine,
         )
     }
 
