@@ -121,6 +121,18 @@ object HowScenes {
             "Tyres and Grip" to HowTravel.tyres,
             "The Electric Car" to HowTravel.electricCar,
             "The Hybrid Car" to HowTravel.hybrid,
+            "Caffeine" to HowBody.caffeine,
+            "Sunscreen" to HowBody.sunscreen,
+            "How Aspirin Eases Pain" to HowBody.aspirin,
+            "How We See Colour" to HowBody.colour,
+            "Fever" to HowBody.fever,
+            "How Antibiotics Work" to HowBody.antibiotics,
+            "Sore Muscles After Exercise" to HowBody.soreMuscles,
+            "How Wounds Heal" to HowBody.wounds,
+            "Blood Types" to HowBody.bloodTypes,
+            "Hiccups" to HowBody.hiccups,
+            "How Sleep Comes" to HowBody.sleep,
+            "Sneezing" to HowBody.sneezing,
             // END
         )
     }
