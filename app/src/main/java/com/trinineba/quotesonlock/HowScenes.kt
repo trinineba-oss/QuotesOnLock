@@ -133,6 +133,15 @@ object HowScenes {
             "Hiccups" to HowBody.hiccups,
             "How Sleep Comes" to HowBody.sleep,
             "Sneezing" to HowBody.sneezing,
+            "Rainbows" to HowSky.rainbow,
+            "Why the Sky Is Blue" to HowSky.skyBlue,
+            "Tides" to HowSky.tides,
+            "The Seasons" to HowSky.seasons,
+            "Snowflakes" to HowSky.snowflakes,
+            "The Northern Lights" to HowSky.northernLights,
+            "Nuclear Power" to HowSky.nuclear,
+            "Recycling Aluminium" to HowSky.aluminium,
+            "Why the Sea Is Salty" to HowSky.seaSalty,
             // END
         )
     }
