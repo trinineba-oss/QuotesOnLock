@@ -545,7 +545,7 @@ The affirmations are first-person lines already in the collection, word for word
 
 ## Fonts
 
-Quotes and headings are set in Cormorant Garamond (Christian Thalmann) and the interface in Inter (Rasmus Andersson), both under the SIL Open Font License 1.1, bundled as static instances subset to Latin, Greek and Cyrillic.
+Quotes and headings are set in Cormorant Garamond (Christian Thalmann) and the interface in Inter (Rasmus Andersson), both under the SIL Open Font License 1.1, bundled as static instances subset to Latin, Greek and Cyrillic. The handwritten labels in the How things work drawings are set in Caveat (Pablo Impallari), also under the SIL Open Font License 1.1, subset to Latin.
 
 ## The Painted themes
 
