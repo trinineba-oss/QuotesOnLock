@@ -102,8 +102,14 @@ enum class Tone { INK, ACCENT, GOOD, BAD, MUTED }
 /** Shows the diagram for [ref] (an idea or myth's title), if it has one. */
 @Composable
 fun LessonDiagram(ref: String) {
-    val d = Diagrams.of(ref) ?: return
-    DiagramView(d, ref)
+    val d = Diagrams.of(ref)
+    val scene = HowMotion.of(ref)
+    val context = androidx.compose.ui.platform.LocalContext.current
+    if (scene != null && remember { Motion.check(context) != Motion.Hold.ANIMATIONS_OFF }) {
+        HowMotionView(ref, scene, (d as? Diagram.Flow)?.steps ?: emptyList())
+        return
+    }
+    DiagramView(d ?: return, ref)
 }
 
 @Composable

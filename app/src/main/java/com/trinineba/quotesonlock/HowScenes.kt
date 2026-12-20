@@ -1,0 +1,203 @@
+package com.trinineba.quotesonlock
+
+import java.util.Locale
+import kotlin.math.PI
+import kotlin.math.max
+import kotlin.math.min
+import kotlin.math.sin
+
+/*
+ * The hand-drawn motion pictures for How things work, one per thing, on a 332 x 250 canvas (see HowMotion).
+ * Each draws itself in over about 1.6 seconds, then loops, and returns which of the diagram's steps it is
+ * showing (-1 while it draws in). The part doing the work at each step turns the accent colour.
+ */
+private const val PF = PI.toFloat()
+
+object HowScenes {
+    val all: Map<String, HowScene> by lazy {
+        mapOf(
+            "The Loudspeaker" to loudspeaker,
+            "Echoes" to echoes,
+            "The Lightning Rod" to lightningRod,
+        )
+    }
+
+    /** Seconds into the loop after the draw-in, and the step it is on, for a loop of [n] steps of [each] seconds. */
+    internal fun stepOf(t: Float, start: Float, each: Float, n: Int): Int = if (t < start) -1 else (((t - start) / each).toInt() % n)
+
+    // ---- Music and sound ----------------------------------------------------------------------------------
+
+    private val loudspeaker = HowScene { t ->
+        val intro = ez(t / 1.6f)
+        val tt = max(0f, t - 1.6f)
+        fun sig(x: Float) = (sin(x * 2 * PF * 1.1f) * 0.7f + sin(x * 2 * PF * 2.6f) * 0.3f)
+        val d = 7f * sig(tt) * seg(t, 1.6f, 2.2f)
+        val step = stepOf(t, 1.8f, 2.2f, 5)
+        seed = 1
+        // wires, and the signal travelling along them
+        line(8f, 118f, 70f, 118f, frac = intro, w = 1.6f)
+        line(8f, 142f, 70f, 142f, frac = intro, w = 1.6f)
+        if (t > 1.6f) {
+            val wave = (0..20).map { i -> val x = 8f + i * 3.1f; androidx.compose.ui.geometry.Offset(x, 104f - 9f * sig(tt - (70f - x) / 60f)) }
+            line(wave, acc, w = if (step == 0) 2.4f else 1.6f, amp = .8f, alpha = if (step == 0) 1f else .6f)
+        }
+        label("signal", 10f, 92f, if (step == 0) acc else ink, alpha = seg(t, 1.7f, 2.1f))
+        // the magnet, a pot with a pole in the middle
+        line(78f, 82f, 118f, 82f, 118f, 96f, 96f, 96f, 96f, 164f, 118f, 164f, 118f, 178f, 78f, 178f, 78f, 82f, frac = intro)
+        line(100f, 118f, 124f, 118f, 124f, 142f, 100f, 142f, frac = intro, w = 1.6f)
+        hatch(80f, 84f, 14f, 92f, frac = intro)
+        label("magnet", 62f, 204f, if (step == 2) acc else ink, alpha = seg(t, 1.9f, 2.3f))
+        // the coil, which moves with the signal
+        val cx = 126f + d
+        val coilOn = step == 1 || step == 2
+        line((0..10).map { i -> androidx.compose.ui.geometry.Offset(cx + if (i % 2 == 1) 6f else 0f, 110f + i * 4f) }, if (coilOn) acc else ink, w = 2.2f, frac = intro, amp = .8f)
+        label("coil", 128f, 72f, if (coilOn) acc else ink, alpha = seg(t, 2.0f, 2.4f))
+        if (t > 1.6f) arrow(128f, 76f, cx + 3f, 106f, mut, alpha = seg(t, 2.0f, 2.4f) * .8f)
+        if (step == 2) { arrow(cx + 12f, 186f, cx + 30f, 186f, acc); arrow(cx + 8f, 186f, cx - 10f, 186f, acc) }
+        // the cone, moving with the coil
+        val cc = if (step == 3) acc else ink
+        line(cx + 6f, 108f, cx + 70f, 42f, cx + 76f, 38f, frac = intro, col = cc, w = 2.2f)
+        line(cx + 6f, 152f, cx + 70f, 218f, cx + 76f, 222f, frac = intro, col = cc, w = 2.2f)
+        line(arc(cx + 79f, 30f, 8f, PF * .6f, PF * 1.4f, 8), cc, w = 1.4f, frac = intro)
+        line(arc(cx + 79f, 230f, 8f, PF * .6f, PF * 1.4f, 8), cc, w = 1.4f, frac = intro)
+        // the basket, fixed
+        line(118f, 82f, 198f, 26f, frac = intro, col = mut, w = 1.2f)
+        line(118f, 178f, 198f, 234f, frac = intro, col = mut, w = 1.2f)
+        label("cone", 214f, 240f, cc, alpha = seg(t, 2.1f, 2.5f))
+        // the air: pressure fronts leaving the cone
+        if (t > 1.6f) {
+            for (k in 0 until 5) {
+                val age = (tt * 1.1f + k / 5f) % 1f
+                val r = 40f + age * 120f
+                line(arc(140f, 130f, r, -.55f, .55f, 14).filter { it.x > 205f }, if (step == 4) acc else ink, w = 1.6f, alpha = (1f - age) * seg(t, 1.8f, 2.6f) * .9f, amp = 1.2f, single = true, k = k * 9)
+            }
+            label("air → sound", 236f, 40f, if (step == 4) acc else ink, alpha = seg(t, 2.2f, 2.6f))
+        }
+        step
+    }
+
+    private val echoes = HowScene { t ->
+        val intro = ez(t / 1.6f)
+        seed = 2
+        line(6f, 206f, 244f, 206f, frac = intro, w = 1.6f)
+        // a person, hand to mouth
+        line(arc(40f, 128f, 10f), frac = intro)
+        line(40f, 138f, 40f, 176f, 30f, 204f, frac = intro)
+        line(40f, 176f, 50f, 204f, frac = intro)
+        line(40f, 150f, 26f, 166f, frac = intro)
+        line(40f, 150f, 30f, 140f, 34f, 132f, frac = intro)
+        // the cliff
+        line(262f, 206f, 250f, 170f, 258f, 150f, 246f, 120f, 256f, 96f, 250f, 70f, 266f, 46f, 330f, 40f, frac = intro, w = 2.2f)
+        for (i in 0 until 9) line(262f + i * 8f, 52f + (i % 3) * 4f, 262f + i * 8f - 10f, 200f, frac = intro, col = mut, w = 1f, single = true, alpha = .6f, k = i)
+        if (t > 1.4f) {
+            val a = seg(t, 1.4f, 1.9f)
+            arrow(120f, 226f, 52f, 226f, mut, a); arrow(150f, 226f, 244f, 226f, mut, a)
+            label("100 m", 135f, 232f, mut, 18f, a, align = 0)
+        }
+        if (t <= 1.8f) return@HowScene -1
+        // the shout goes out in 1.5 s and comes back by 3 s: 0.6 s slowed down five times
+        val u = (t - 1.8f) % 5f
+        var step = 0
+        if (u < .6f) label("Hey!", 56f, 118f, acc, 22f, 1f - seg(u, .45f, .6f))
+        val go = u / 1.5f
+        val back = (u - 1.5f) / 1.5f
+        if (u >= .2f && u < 1.5f) {
+            step = if (u < .6f) 0 else 1
+            for (k in 0 until 3) {
+                val x = 52f + go * 196f - k * 12f
+                if (x > 50f && x < 250f) line(arc(x - 30f, 128f, 30f, -.6f, .6f, 10), acc, w = 2f, alpha = 1f - k * .28f, single = k > 0, k = k)
+            }
+        }
+        if (u >= 1.4f && u < 1.9f) step = 2
+        if (u >= 1.5f && u < 3f) {
+            if (u >= 1.9f) step = 3
+            for (k in 0 until 3) {
+                val x = 248f - back * 196f + k * 12f
+                if (x > 52f && x < 250f) line(arc(x + 30f, 128f, 30f, PF - .6f, PF + .6f, 10), acc, w = 2f, alpha = (1f - k * .28f) * .75f, single = k > 0, k = k + 5)
+            }
+        }
+        if (u >= 1.4f && u < 1.8f) {
+            line(244f, 98f, 238f, 92f, col = acc, w = 1.6f); line(246f, 128f, 238f, 128f, col = acc, w = 1.6f); line(244f, 158f, 238f, 164f, col = acc, w = 1.6f)
+        }
+        if (u >= 3f) {
+            step = 4
+            val f = 1f - seg(u, 4.2f, 4.9f)
+            label("…hey!", 58f, 104f, acc, 20f, f * .8f)
+            line(arc(30f, 124f, 5f, PF * .6f, PF * 1.5f, 8), acc, w = 1.4f, alpha = f)
+        }
+        // the stopwatch
+        val secs = min(.6f, max(0f, (u - .2f) / 2.8f * .6f))
+        line(arc(100f, 40f, 20f), w = 1.8f); line(100f, 20f, 100f, 14f, w = 1.8f); line(94f, 12f, 106f, 12f, w = 1.8f)
+        val a = -PF / 2 + secs / .6f * PF * 1.6f
+        line(100f, 40f, 100f + kotlin.math.cos(a) * 14f, 40f + sin(a) * 14f, col = acc, w = 2f, single = true)
+        label(String.format(Locale.US, "%.1f s", secs), 128f, 47f, if (step >= 3) acc else ink, 22f)
+        label("slowed down 5×", 128f, 66f, mut, 15f)
+        step
+    }
+
+    // ---- Around the home ----------------------------------------------------------------------------------
+
+    private val lightningRod = HowScene { t ->
+        val intro = ez(t / 1.6f)
+        seed = 3
+        val run = t > 1.8f
+        val u = if (run) (t - 1.8f) % 5.2f else -1f
+        val strike = run && u >= 1f && u < 1.25f
+        if (strike) wash(acc, .18f * (1f - (u - 1f) / .25f))
+        // the cloud, drifting a little
+        val drift = sin(t * .6f) * 3f
+        line(118f + drift, 46f, 218f + drift, 46f, frac = intro)
+        listOf(Triple(132f, 34f, 12f), Triple(156f, 26f, 16f), Triple(184f, 28f, 14f), Triple(206f, 36f, 10f)).forEachIndexed { i, (x, y, r) ->
+            line(arc(x + drift, y + 6f, r, PF * .95f, PF * 2.05f, 12), frac = intro, k = i * 7)
+        }
+        if (run && u < 1f) for (i in 0 until 4) label("−", 140f + i * 20f + drift, 44f, acc, 20f, min(1f, u * 2f))
+        // the house, with a lamp lit inside
+        line(rect(150f, 150f, 120f, 56f), frac = intro)
+        line(140f, 152f, 210f, 110f, 280f, 152f, frac = intro, w = 2.2f)
+        line(rect(176f, 164f, 26f, 22f), frac = intro, w = 1.4f)
+        dot(189f, 175f, 6f, acc, .35f * intro)
+        line(rect(226f, 174f, 18f, 32f), frac = intro, w = 1.4f)
+        line(6f, 206f, 326f, 206f, frac = intro, w = 1.6f)
+        hatch(6f, 208f, 320f, 30f, gap = 12f, alpha = .35f, frac = intro)
+        // the rod, and the conductor down the outside
+        val cond = pts(210f, 86f, 246f, 110f, 282f, 134f, 286f, 140f, 286f, 206f, 286f, 226f)
+        line(210f, 110f, 210f, 80f, frac = intro, w = 2.6f, col = if (run && u >= .9f && u < 1.6f) acc else ink)
+        line(cond, ink, w = 2.2f, frac = intro)
+        if (t > 1.4f) {
+            label("rod", 216f, 92f, alpha = seg(t, 1.4f, 1.8f))
+            label("conductor", 292f, 150f, size = 16f, alpha = seg(t, 1.5f, 1.9f), rot = 90f)
+        }
+        if (!run) return@HowScene -1
+        var step = 0
+        if (u >= 1f && u < 1.5f) step = 1
+        if (u >= .95f && u < 1.35f) {
+            val b = pts(176f + drift, 48f, 190f, 60f, 180f, 64f, 204f, 72f, 196f, 74f, 210f, 80f)
+            line(b, acc, w = 3f, frac = seg(u, .95f, 1.05f), amp = 2.2f)
+            line(b, bright, w = 1.2f, frac = seg(u, .95f, 1.05f), single = true, amp = 2f)
+        }
+        if (u >= 1.3f && u < 2.6f) {
+            step = 2
+            val f = seg(u, 1.3f, 2.5f)
+            line(cond, acc, w = 3.2f, frac = f, alpha = .95f)
+            val h = along(cond, f)
+            dot(h.x, h.y, 4.5f, acc, .9f); dot(h.x, h.y, 10f, acc, .25f)
+        }
+        if (u >= 2.5f && u < 4f) {
+            step = 3
+            val f = seg(u, 2.5f, 3.2f)
+            val fade = 1f - seg(u, 3.4f, 4f)
+            listOf(
+                pts(286f, 226f, 262f, 236f, 240f, 240f), pts(286f, 226f, 276f, 242f), pts(286f, 226f, 300f, 240f, 318f, 244f),
+                pts(286f, 226f, 292f, 246f), pts(262f, 236f, 252f, 246f), pts(300f, 240f, 310f, 248f),
+            ).forEachIndexed { k, r -> line(r, acc, w = 1.8f, frac = f, alpha = fade, k = k * 5) }
+            line(cond.takeLast(2), acc, w = 3f, alpha = fade)
+        }
+        if (u >= 3.8f) {
+            step = 4
+            val a = seg(u, 3.8f, 4.1f) * (1f - seg(u, 5f, 5.2f))
+            label("spared", 96f, 182f, acc, 20f, a)
+            arrow(140f, 178f, 172f, 176f, acc, a)
+        }
+        step
+    }
+}
