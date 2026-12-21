@@ -146,8 +146,7 @@ S|Like the Leaves|Much earlier, on a battlefield in the Iliad, a warrior had com
 S|Ubi Sunt|Medieval poets turned the thought into a refrain: where are they now, all who went before us?
 S|Saudade|And the Portuguese gave the feeling that remains a name of its own, a longing for what is gone that is sweet and sad at once.
 R|machines|Can a machine think?|Turing's question, a test, a Chinese room, a colour-blind scientist, a bat|2E6B6B
-S|Can Machines Think?|In 1950 Alan Turing asked the question directly, and proposed a way to stop arguing about words.
-S|The Turing Test|If a machine can converse so well that we cannot tell it from a person, he said, we should grant it the same benefit of the doubt we give each other.
+S|Can Machines Think?|In 1950 Alan Turing asked the question directly, and proposed a test to stop the arguing about words: if a machine can converse so well that we cannot tell it from a person, we should grant it the same benefit of the doubt we give each other.
 S|The Chinese Room|Thirty years later John Searle replied with a room: a man following rules to answer questions in a language he does not understand. Does he think in Chinese?
 S|What Mary Didn't Know|Searle's room asks whether rules are enough for understanding. Frank Jackson asked whether facts are enough for experience, with a scientist who has never seen red.
 S|What Is It Like to Be a Bat?|Thomas Nagel had sharpened the puzzle with a bat: we can describe its sonar perfectly and still not know what it is like to be one.

@@ -197,7 +197,7 @@ class DiscoverFilesTest {
         val entries = raw("onthisday.txt").useLines { OnThisDay.parse(it) }
         assertEquals("a line did not load", raw("onthisday.txt").readLines().count { it.startsWith("D|") }, entries.size)
         val days = entries.map { it.monthDay }.toSet()
-        assertTrue("too few days covered: ${days.size}", days.size >= 250)
+        assertEquals("a date with nothing on it", 366, days.size)
         entries.forEach { e ->
             val (m, d) = e.monthDay.split('-').map { it.toInt() }
             assertTrue("bad date ${e.monthDay}", m in 1..12 && d in 1..31)
