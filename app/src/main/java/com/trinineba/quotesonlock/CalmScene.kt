@@ -28,7 +28,7 @@ object CalmScene {
     val active = MutableStateFlow(false)
 
     /** The user's wallpaper settings, mirrored here so the theme can react when they change. */
-    data class Settings(val mode: String = "follow", val theme: AppTheme = AppTheme.WATER, val still: Boolean = false)
+    data class Settings(val mode: String = "follow", val theme: AppTheme = AppTheme.HAVEN, val still: Boolean = false)
 
     val settings = MutableStateFlow(Settings())
 
@@ -47,7 +47,7 @@ object CalmScene {
 
     /** The scenes Calm can show when nothing is playing. */
     val choices = listOf(
-        AppTheme.P_TETONS, AppTheme.P_LAKEDUSK, AppTheme.P_SNOW, AppTheme.P_AUTUMN, AppTheme.P_BIGSUR, AppTheme.L_LANTERNS, AppTheme.L_BLOSSOM, AppTheme.L_MEADOW, AppTheme.L_CANDLE, AppTheme.L_SPACE, AppTheme.L_BAR, AppTheme.L_KISS,
+        AppTheme.HAVEN, AppTheme.P_TETONS, AppTheme.P_LAKEDUSK, AppTheme.P_SNOW, AppTheme.P_AUTUMN, AppTheme.P_BIGSUR, AppTheme.L_LANTERNS, AppTheme.L_BLOSSOM, AppTheme.L_MEADOW, AppTheme.L_CANDLE, AppTheme.L_SPACE, AppTheme.L_BAR, AppTheme.L_KISS,
         AppTheme.WATER, AppTheme.DROP, AppTheme.JELLY, AppTheme.SEA, AppTheme.LANTERNS, AppTheme.MOUNTAINS, AppTheme.BLOSSOM, AppTheme.LEAVES, AppTheme.ZEN, AppTheme.WAVES, AppTheme.RAIN, AppTheme.RAIN_NIGHT, AppTheme.NOOK, AppTheme.SNOW, AppTheme.CANDLE,
         AppTheme.FIREFLIES, AppTheme.LAVENDER, AppTheme.CLOUDS, AppTheme.BAMBOO, AppTheme.AURORA, AppTheme.STARRY, AppTheme.SPACE,
         AppTheme.PINKFLIES, AppTheme.BUTTERFLY, AppTheme.ONE_LINE, AppTheme.CYANOTYPE, AppTheme.PUPPETS, AppTheme.NEON, AppTheme.WOODCUT, AppTheme.ENGRAVING, AppTheme.DECO, AppTheme.MANUSCRIPT, AppTheme.RISO, AppTheme.SUNSET, AppTheme.INK_WASH, AppTheme.FIREFLY_SHAPES, AppTheme.WIND, AppTheme.GLASS, AppTheme.WOODBLOCK, AppTheme.LIGHTBOX,

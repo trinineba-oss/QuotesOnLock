@@ -271,7 +271,7 @@ class QuotePrefs(context: Context) {
 
     /** The scene Calm shows when nothing is playing, or always in "fixed" mode. */
     var calmTheme: AppTheme
-        get() = AppTheme.fromKey(prefs.getString("calm_theme", AppTheme.WATER.key)).takeIf { it != AppTheme.CLASSIC } ?: AppTheme.WATER
+        get() = AppTheme.fromKey(prefs.getString("calm_theme", AppTheme.HAVEN.key)).takeIf { it != AppTheme.CLASSIC } ?: AppTheme.HAVEN
         set(value) = prefs.edit().putString("calm_theme", value.key).apply()
 
     /** Keep Calm's wallpaper still instead of gently moving. */

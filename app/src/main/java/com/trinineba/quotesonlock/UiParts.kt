@@ -351,6 +351,7 @@ internal fun themePicture(option: AppTheme): Int? = when (option) {
     AppTheme.AFFIRM -> R.drawable.affirm_frame
     AppTheme.YOU_ARE -> R.drawable.you_are_frame
     AppTheme.IRON_HOUR -> R.drawable.iron_hour_frame
+    AppTheme.HAVEN -> R.drawable.haven_frame
     AppTheme.TERMINAL -> R.drawable.terminal_frame
     AppTheme.CHAKRA -> R.drawable.chakra_frame
     AppTheme.LOTUS -> R.drawable.lotus_frame

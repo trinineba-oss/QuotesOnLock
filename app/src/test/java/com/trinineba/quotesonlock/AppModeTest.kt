@@ -35,11 +35,13 @@ class AppModeTest {
         assertEquals(2, Regex("setSimple\\(welcomeSimple\\)").findAll(main).count())
         // Safety stays in sight in Simple: the too-much button and a person to talk to.
         val simpleSolace = main.substringAfter("fun LazyListScope.simpleToolboxPage()").substringBefore("fun LazyListScope.toolboxPage()")
-        assertTrue(simpleSolace.contains("tool = \"sos\""))
+        val top = main.substringAfter("fun LazyListScope.havenTop()").substringBefore("fun LazyListScope.simpleToolboxPage()")
+        assertTrue(simpleSolace.contains("havenTop()"))
+        assertTrue(main.substringAfter("fun LazyListScope.toolboxPage()").substringBefore("fun LazyListScope.aboutPage()").contains("havenTop()"))
         assertTrue(simpleSolace.contains("TalkCard()"))
-        // The too-much card is the big one in both modes, and sleep has one way in.
-        assertTrue(simpleSolace.contains("SosButton"))
-        assertTrue(simpleSolace.contains("tool = \"sleephub\""))
+        // The too-much card is the first card in both modes, and sleep has one way in (a shortcut).
+        assertTrue(top.contains("HavenSosCard { tool = \"sos\" }"))
+        assertTrue(top.contains("tool = \"sleephub\""))
     }
 
     @Test fun pauseOnlyWhereThereIsSomethingToPause() {

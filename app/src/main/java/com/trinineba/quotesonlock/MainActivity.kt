@@ -113,6 +113,8 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.input.pointer.changedToDown
+import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.ui.input.pointer.util.VelocityTracker
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.sp
@@ -479,6 +481,8 @@ private fun QuotesScreen(
             }
             val was = lastTool
             if (was != null && rateTool == null && CalmLog.rated(was) && now - toolSince >= 60_000L) rateTool = was
+            // Half a minute or more in one of Haven's tools counts as having done it: a light rests on the lake.
+            if (was != null && page == Page.TOOLBOX && !was.startsWith("help") && was != "guide" && now - toolSince >= HavenLake.FINISHED_AFTER_MS) HavenLake.finished(prefs)
             lastTool = null
         }
     }
@@ -583,6 +587,8 @@ private fun QuotesScreen(
     // In Simple, "More" on a page shows that page in full until you leave it.
     var discoverMore by rememberSaveable { mutableStateOf(false) }
     var solaceMore by rememberSaveable { mutableStateOf(false) }
+    // Asks Haven's list to glide down to its tools (the All tools shortcut in Everything).
+    var havenToTools by remember { mutableIntStateOf(0) }
     var settingsMore by rememberSaveable { mutableStateOf(false) }
     var askEverything by remember { mutableStateOf(false) }
     var welcomeSimple by rememberSaveable { mutableStateOf(true) }
@@ -815,8 +821,10 @@ private fun QuotesScreen(
     val onToday = quotePage == null && !welcome && tool == null && browse.isEmpty() && page == Page.HOME
     // Read here, in composition, so a new quote (a swipe redraws only the card) brings or removes its colours.
     val folkNow = if (onToday) Folk.paletteFor(current) else null
+    // Haven's own page keeps its lake clear too; its tools step back from it.
+    val onHaven = quotePage == null && !welcome && tool == null && browse.isEmpty() && page == Page.TOOLBOX
     SideEffect {
-        Backdrop.recede.value = !onToday
+        Backdrop.recede.value = !onToday && !onHaven
         Folk.shown.value = folkNow
     }
     // The day's first look at Today: a short reveal of the quote, skipped with a tap.
@@ -1539,10 +1547,14 @@ private fun QuotesScreen(
 
     /** The title of a tab, with the settings gear. */
     @OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
-    fun LazyListScope.tabHeader(title: String) {
+    fun LazyListScope.tabHeader(title: String, greeting: String? = null) {
         item(key = "tab-header-$title") {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(title, style = MaterialTheme.typography.headlineMedium, modifier = Modifier.weight(1f))
+                if (greeting == null) Text(title, style = MaterialTheme.typography.headlineMedium, modifier = Modifier.weight(1f))
+                else Column(Modifier.weight(1f)) {
+                    Text(title, style = MaterialTheme.typography.headlineMedium)
+                    Text(greeting, fontFamily = BookSerif, fontStyle = androidx.compose.ui.text.font.FontStyle.Italic, fontSize = 17.sp, color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.8f))
+                }
                 // Search everything, from any tab. Discover has its own search bar, so not twice there.
                 if (page != Page.DISCOVER) Box(
                     modifier = Modifier
@@ -3265,94 +3277,20 @@ private fun QuotesScreen(
         }
     }
 
-    /** Simple Solace: Too much right now?, the feelings, one suggestion, Breathe and Sounds, then All tools. */
-    fun LazyListScope.simpleToolboxPage() {
-        tabHeader("Haven")
+    /** The top of Haven in both modes: the greeting over the lake, four shortcuts, then the three cards. */
+    fun LazyListScope.havenTop() {
+        val part = HavenLake.part()
+        tabHeader("Haven", greeting = part.greeting)
         havenHint()
-        // The most important thing on this page, so it's the big first card in both modes.
-        item(key = "ts-sos") { SosButton { tool = "sos" } }
-        item(key = "ts-checkin") { CheckInCard(onOpen = { tool = it }, onWords = { browse = listOf(BrowsePage.feeling(it)) }, linesFor = { Comfort.quotes(context, repo, it) }) }
-        item(key = "ts-sleep") { SleepCard { tool = "sleephub" } }
-        item(key = "ts-now") {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                DiscoverLabel("For right now")
-                ListenNowCard(adapt = Adapt.on(prefs)) { guideBack = null; tool = it }
-            }
+        item(key = "hv-shortcuts") {
+            HavenShortcuts(
+                onBreathe = { tool = "breathe" },
+                onSounds = { tool = "sounds" },
+                onSleep = { tool = "sleephub" },
+                onAll = { if (simple && !solaceMore) solaceMore = true else havenToTools++ },
+            )
         }
-        item(key = "ts-tiles") {
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                TileCard(Tile(R.drawable.ic_air, "Breathe", "1 to 5 minutes") { tool = "breathe" }, Modifier.weight(1f))
-                TileCard(Tile(R.drawable.ic_graphic_eq, "Sounds", "Rain, sea, fire · timer") { tool = "sounds" }, Modifier.weight(1f))
-            }
-        }
-        item(key = "ts-more") {
-            val n = remember { runCatching { Guides.all(context).size }.getOrDefault(0) }
-            MoreRow("All tools", "$n guided sessions, rituals, words, looking, lifeline") { solaceMore = true }
-        }
-        // A person to talk to stays in sight in both modes.
-        item(key = "ts-talk") { TalkCard() }
-        item(key = "ts-end") { Spacer(Modifier.height(28.dp)) }
-    }
-
-    fun LazyListScope.toolboxPage() {
-        if (simple && !solaceMore) return simpleToolboxPage()
-        tabHeader("Haven")
-        havenHint()
-        item(key = "tb-ask") {
-            Text("What would help right now?", style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
-        item(key = "tb-sos") { SosButton { tool = "sos" } }
-        // How are you right now? comes first: one tap leads to what fits the feeling.
-        item(key = "tb-checkin") {
-            CheckInCard(onOpen = { tool = it }, onWords = { browse = listOf(BrowsePage.feeling(it)) }, linesFor = { Comfort.quotes(context, repo, it) })
-        }
-        // Everything for bedtime is on one page.
-        item(key = "tb-sleep") { SleepCard { tool = "sleephub" } }
-        // Guided sessions, read aloud: one picked for the moment, then the rest by need.
-        item(key = "tb-listen") {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Box(Modifier.weight(1f)) { DiscoverLabel("Listen now") }
-                    Text(
-                        "All ${remember { runCatching { Guides.all(context).size }.getOrDefault(0) }} ›",
-                        style = MaterialTheme.typography.labelLarge,
-                        color = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.clip(RoundedCornerShape(8.dp)).clickable(onClickLabel = "All guided sessions") { guideBack = null; tool = "guided" }.padding(4.dp),
-                    )
-                }
-                ListenNowCard { guideBack = null; tool = it }
-                GuidedNeedShelf { guideBack = null; tool = it }
-            }
-        }
-        // A person to talk to, by text first, always in sight.
-        item(key = "tb-talk") { TalkCard() }
-        item(key = "tb-rituals") {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                DiscoverLabel("Rituals")
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    TileCard(Tile(R.drawable.ic_sunny, "Open the day", "A line, breaths, an affirmation, an intention") { tool = "ritual:morning" }, Modifier.weight(1f))
-                    TileCard(Tile(R.drawable.ic_bedtime, "Close the day", "A sound, a look back, an affirmation, sleep") { tool = "ritual:evening" }, Modifier.weight(1f))
-                }
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    TileCard(Tile(R.drawable.ic_spa, "A midday pause", "A line, breaths, back to what matters") { tool = "ritual:midday" }, Modifier.weight(1f))
-                    Spacer(Modifier.weight(1f))
-                }
-            }
-        }
-        item(key = "tb-all") { DiscoverLabel("All tools") }
-        item(key = "tb-main-1") {
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                TileCard(Tile(R.drawable.ic_format_quote, "Words to stand on", "Affirmations") { tool = "affirm" }, Modifier.weight(1f))
-                TileCard(Tile(R.drawable.ic_air, "Breathe", "1 to 5 minutes") { tool = "breathe" }, Modifier.weight(1f))
-            }
-        }
-        item(key = "tb-main-2") {
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                TileCard(Tile(R.drawable.ic_graphic_eq, "Sounds", "Rain, sea, fire") { tool = "sounds" }, Modifier.weight(1f))
-                TileCard(Tile(R.drawable.ic_edit, "Unstuck", "When you can't start") { tool = "unstuck" }, Modifier.weight(1f))
-            }
-        }
-        item(key = "tb-playing") {
+        item(key = "hv-playing") {
             val sound by SoundPlayer.state.collectAsState()
             sound.sound?.takeIf { !sound.forBreathe }?.let { _ ->
                 ToolRow(
@@ -3362,10 +3300,69 @@ private fun QuotesScreen(
                 ) { tool = "sounds" }
             }
         }
+        // Room for the lake: the cards start a little over a third of the way down.
+        item(key = "hv-lake") {
+            val h = androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp
+            Spacer(Modifier.height((h * 0.36f - 250f).coerceIn(0f, 120f).dp))
+        }
+        // The most important thing on this page, so it's the first card in both modes.
+        item(key = "hv-sos") { HavenSosCard { tool = "sos" } }
+        item(key = "hv-hour") { HavenHourCard(part) { guideBack = null; tool = it } }
+        item(key = "hv-checkin") { CheckInCard(onOpen = { tool = it }, onWords = { browse = listOf(BrowsePage.feeling(it)) }, linesFor = { Comfort.quotes(context, repo, it) }) }
+    }
+
+    /** Simple Haven: the top, one guided session for right now, and a person to talk to. */
+    fun LazyListScope.simpleToolboxPage() {
+        havenTop()
+        item(key = "ts-now") {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                DiscoverLabel("For right now")
+                ListenNowCard(adapt = Adapt.on(prefs)) { guideBack = null; tool = it }
+            }
+        }
+        // A person to talk to stays in sight in both modes.
+        item(key = "ts-talk") { TalkCard() }
+        item(key = "ts-end") { Spacer(Modifier.height(28.dp)) }
+    }
+
+    /** Everything: the top, then four groups (Practices, Tools, Keep, and a person to talk to). */
+    fun LazyListScope.toolboxPage() {
+        if (simple && !solaceMore) return simpleToolboxPage()
+        val part = HavenLake.part()
+        havenTop()
+        item(key = "tb-practices") { HavenGroupTitle("Practices") }
+        // Guided sessions, read aloud, by need.
+        item(key = "tb-listen") {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Box(Modifier.weight(1f)) { DiscoverLabel("Guided, read aloud") }
+                    Text(
+                        "All ${remember { runCatching { Guides.all(context).size }.getOrDefault(0) }} ›",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.clip(RoundedCornerShape(8.dp)).clickable(onClickLabel = "All guided sessions") { guideBack = null; tool = "guided" }.padding(4.dp),
+                    )
+                }
+                GuidedNeedShelf { guideBack = null; tool = it }
+            }
+        }
         item(key = "tb-wise") {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 DiscoverLabel("From the wise")
                 PracticesShelf { guideBack = null; tool = it }
+            }
+        }
+        item(key = "tb-rituals") {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                DiscoverLabel("Rituals")
+                RitualTrio(part) { tool = it }
+            }
+        }
+        item(key = "tb-tools") { HavenGroupTitle("Tools") }
+        item(key = "tb-main") {
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                TileCard(Tile(R.drawable.ic_format_quote, "Words to stand on", "Affirmations") { tool = "affirm" }, Modifier.weight(1f))
+                TileCard(Tile(R.drawable.ic_edit, "Unstuck", "When you can't start") { tool = "unstuck" }, Modifier.weight(1f))
             }
         }
         item(key = "tb-quick") {
@@ -3381,8 +3378,11 @@ private fun QuotesScreen(
                 LookingShelf { tool = "look:$it" }
             }
         }
+        item(key = "tb-keep") { HavenGroupTitle("Keep") }
         item(key = "tb-lifeline") { ToolRow(R.drawable.ic_volunteer_activism, "My lifeline", "A letter to yourself, kept thoughts, what helps") { tool = "lifeline" } }
         item(key = "tb-helps") { WhatHelpsCard() }
+        // A person to talk to, by text first, always on the page.
+        item(key = "tb-talk") { TalkCard() }
         item(key = "tb-note") {
             Text(
                 "These are gentle companions, not a replacement for care from people who know you or from a professional.",
@@ -3558,9 +3558,69 @@ private fun QuotesScreen(
     LaunchedEffect(page) { listState.scrollToItem(0) }
     // A new Appearance tab opens at its top, with the preview in view.
     LaunchedEffect(apTab) { if (page == Page.THEMES) listState.scrollToItem(0) }
+    // Haven's lake: it settles while you stay, drifts toward the water inside a tool, keeps a light for each thing
+    // finished today, rings where it is touched, and lifts a little as the page scrolls.
+    val inHaven = page == Page.TOOLBOX
+    LaunchedEffect(Unit) { HavenLake.load(prefs) }
+    LaunchedEffect(inHaven) {
+        if (!inHaven) { HavenLake.settle = 0f; return@LaunchedEffect }
+        val began = android.os.SystemClock.uptimeMillis()
+        while (true) {
+            HavenLake.settle = ((android.os.SystemClock.uptimeMillis() - began) / 1000f / HavenLake.SETTLE_SECONDS).coerceIn(0f, 1f)
+            if (HavenLake.settle >= 1f) break
+            kotlinx.coroutines.delay(1000)
+        }
+    }
+    val into by androidx.compose.animation.core.animateFloatAsState(
+        if (tool != null && tool?.startsWith("ritual") != true) 1f else 0f,
+        if (Moves.still.value) androidx.compose.animation.core.snap() else androidx.compose.animation.core.tween(1400, easing = androidx.compose.animation.core.FastOutSlowInEasing),
+        label = "haven-into",
+    )
+    SideEffect { HavenLake.into = into }
+    // Rest mode: left alone for a minute, Haven's cards fade and only the lake remains; one touch brings them back.
+    val a11y = remember { context.getSystemService(android.view.accessibility.AccessibilityManager::class.java) }
+    var touches by remember { mutableIntStateOf(0) }
+    var resting by remember { mutableStateOf(false) }
+    LaunchedEffect(onHaven, touches) {
+        resting = false
+        if (!onHaven || Moves.still.value || a11y?.isTouchExplorationEnabled == true) return@LaunchedEffect
+        kotlinx.coroutines.delay(HavenLake.REST_AFTER_MS)
+        resting = true
+    }
+    val rest by androidx.compose.animation.core.animateFloatAsState(
+        if (resting && onHaven) 1f else 0f,
+        androidx.compose.animation.core.tween(if (resting) 3500 else 600, easing = androidx.compose.animation.core.FastOutSlowInEasing),
+        label = "haven-rest",
+    )
+    val havenTouch = Modifier.pointerInput(onHaven) {
+        if (!onHaven) return@pointerInput
+        awaitPointerEventScope {
+            while (true) {
+                // the first finger down: wakes Haven (and, while it rests, does nothing else)
+                val down = awaitPointerEvent(androidx.compose.ui.input.pointer.PointerEventPass.Initial).changes.firstOrNull { it.changedToDown() } ?: continue
+                val wasResting = resting
+                touches++
+                if (wasResting) down.consume()
+                // a short tap that nothing else took lands on the water
+                var up: androidx.compose.ui.input.pointer.PointerInputChange? = null
+                var moved = false
+                while (up == null) {
+                    val ev = awaitPointerEvent(androidx.compose.ui.input.pointer.PointerEventPass.Final)
+                    val c = ev.changes.firstOrNull { it.id == down.id } ?: break
+                    if ((c.position - down.position).getDistance() > viewConfiguration.touchSlop) moved = true
+                    if (!c.pressed) up = c
+                }
+                val u = up ?: continue
+                if (!moved && (wasResting || !u.isConsumed) && u.uptimeMillis - down.uptimeMillis < 500 && !Moves.still.value) {
+                    HavenLake.touch(u.position.x / size.width, u.position.y / size.height)
+                }
+            }
+        }
+    }
+    Box(Modifier.fillMaxSize().then(havenTouch)) {
     Scaffold(
         bottomBar = {
-            if (page in TABS) {
+            if (page in TABS) Box(Modifier.graphicsLayer { alpha = 1f - 0.55f * rest }) {
                 FloatingTabBar(
                     listOf(
                         TabItem(R.drawable.ic_today, "Today"),
@@ -3576,7 +3636,7 @@ private fun QuotesScreen(
         LazyColumn(
             state = listState,
             // The list runs under the floating tab bar and stops just clear of it.
-            modifier = Modifier.fillMaxSize().padding(top = innerPadding.calculateTopPadding()),
+            modifier = Modifier.fillMaxSize().padding(top = innerPadding.calculateTopPadding()).graphicsLayer { alpha = 1f - rest },
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 16.dp + innerPadding.calculateBottomPadding()),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
@@ -3594,6 +3654,27 @@ private fun QuotesScreen(
                 Page.TOOLBOX -> toolboxPage()
                 Page.ABOUT -> aboutPage()
             }
+        }
+    }
+    }
+    // The All tools shortcut: glide down until Tools is in view, then settle on it.
+    LaunchedEffect(havenToTools) {
+        if (havenToTools == 0) return@LaunchedEffect
+        repeat(12) {
+            listState.layoutInfo.visibleItemsInfo.firstOrNull { it.key == "tb-tools" }?.let { listState.animateScrollToItem(it.index); return@LaunchedEffect }
+            listState.animateScrollBy(listState.layoutInfo.viewportSize.height * 0.8f)
+        }
+    }
+    // While Haven scrolls, its lake lifts a little, more slowly than the cards.
+    LaunchedEffect(page) {
+        if (page != Page.TOOLBOX) { HavenLake.lift = 0f; return@LaunchedEffect }
+        var top = -1
+        androidx.compose.runtime.snapshotFlow { listState.layoutInfo.visibleItemsInfo.firstOrNull { it.key == "hv-sos" }?.offset ?: Int.MIN_VALUE }.collect { o ->
+            val screen = listState.layoutInfo.viewportSize.height.takeIf { it > 0 } ?: return@collect
+            if (o == Int.MIN_VALUE) { if (listState.firstVisibleItemIndex > 3) HavenLake.lift = 90f; return@collect }
+            if (listState.firstVisibleItemIndex == 0 && listState.firstVisibleItemScrollOffset == 0) top = o
+            if (top < 0) return@collect
+            HavenLake.lift = ((top - o).coerceAtLeast(0) * 0.15f / (screen / MH)).coerceIn(0f, 90f)
         }
     }
 }

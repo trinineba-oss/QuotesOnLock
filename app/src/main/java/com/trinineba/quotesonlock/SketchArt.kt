@@ -53,6 +53,7 @@ internal object SketchArt {
         AppTheme.AFFIRM -> AffirmScene()
         AppTheme.YOU_ARE -> YouAreScene()
         AppTheme.IRON_HOUR -> IronHourScene()
+        AppTheme.HAVEN -> HavenLakeScene()
         else -> null
     }
 

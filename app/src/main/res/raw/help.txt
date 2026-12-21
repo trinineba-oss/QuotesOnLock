@@ -97,7 +97,7 @@ R|look,wallpaper
 A|features|today|What else can it do?|What you might not have found yet, page by page|what can features more hidden everything tour else extra discover find out explore all things
 P|Simple mode keeps each page quiet, but nothing is taken away. All of this works in Simple too. Tap one to open it.
 H|Today
-F|Open the day · A midday pause · Close the day|A few quiet minutes, morning, midday and evening|tool:ritual:morning|Today and Haven › Rituals|Haven › All tools › Rituals
+F|Open the day · A midday pause · Close the day|A few quiet minutes, morning, midday and evening|tool:ritual:morning|Today, and Haven › Practices › Rituals|Haven › All tools › Rituals
 F|Hear it read aloud|Any quote, in the voice you choose|help:listen|Today › ⋯ More › Read aloud
 F|Share as a picture|Square, or story-sized for Instagram|help:share|Today › ⋯ More
 H|Discover
@@ -114,12 +114,12 @@ F|Collections|Group the quotes you save|page:favorites|Yours › Saved quotes
 F|My own quotes|Lines you love, or your own words|page:mine|Yours › My own quotes
 F|Notes & journal|Notes on quotes, and a journal|browse:notes|Yours › Notes & journal
 H|Haven
-F|Guided sessions|Calm, sleep and hard moments, read aloud|tool:guided|Haven › Listen now|Haven › All tools
-F|Sleep|Sessions, wind-down and sounds, on one page|tool:sleephub|Haven, and Today in the evening
-F|Put the worry down|Write it down, look at it later|tool:worry|Haven › Quick tools|Haven › All tools › Quick tools
-F|Unstuck|When you can't start|tool:unstuck|Haven › All tools
-F|Words to stand on|Affirmations from real lines|tool:affirm|Haven › All tools
-F|My lifeline|A letter to yourself, for a hard day|tool:lifeline|Haven, near the end|Haven › All tools
+F|Guided sessions|Calm, sleep and hard moments, read aloud|tool:guided|Haven › Practices|Haven, For right now
+F|Sleep|Sessions, wind-down and sounds, on one page|tool:sleephub|Haven's shortcuts, and Today in the evening
+F|Put the worry down|Write it down, look at it later|tool:worry|Haven › Tools › Quick tools|Haven › All tools › Quick tools
+F|Unstuck|When you can't start|tool:unstuck|Haven › Tools|Haven › All tools
+F|Words to stand on|Affirmations from real lines|tool:affirm|Haven › Tools|Haven › All tools
+F|My lifeline|A letter to yourself, for a hard day|tool:lifeline|Haven › Keep|Haven › All tools
 H|Your phone
 F|A playlist on the lock screen|Only the quotes you saved, in turn|help:playlist|Settings › Lock screen & daily quote
 F|Quote widget|Today's quote on your home screen|help:widget|Your home screen
@@ -212,6 +212,15 @@ R|favourites
 
 # ---------- Haven ----------
 
+A|lake|solace|Haven's lake|A quiet place that follows the time of day|haven lake scene calm settle rest lights water ripple time of day
+P|Haven opens on a still lake. Its light follows the time of day, from dawn to moonlight, and swells on the water about once a breath.
+P|The longer you stay, the quieter it gets: the ripples fade, the mist settles and the light slows a little.
+P|When you spend a while in one of Haven's tools, a small light comes to rest on the water. It stays for the rest of the day.
+P|Leave Haven alone for a minute and the cards fade, so only the lake remains. Touch the screen to bring them back. Tap the water to send out a ring.
+P|The palette button on Haven picks another scene. "Keep it still" there, or turning off animations on your phone, keeps it still.
+GO|Haven's scene|appearance:2
+R|sleep,breathe
+
 A|sleep|solace|Help with sleep|One Sleep page: sessions, wind-down and sounds that fade|sleep timer sounds rain night fall asleep fade stop after insomnia noise bed bedtime wind down
 P|Haven › Sleep gathers everything for bedtime in the order you'd use it: tonight's session, Close the day, Wind down, the sleep sessions, and sounds that fade away. The Tonight card on Today and the "Can't sleep" feeling lead there too.
 GO|Sleep|tool:sleephub
@@ -223,13 +232,13 @@ GO|Sounds|tool:sounds
 R|guided,rituals
 
 A|guided|solace|Guided sessions read aloud|Short or long, with a sound under them|guided meditation session read aloud listen relax sleep body scan voice
-P|Haven › Listen now has sessions read aloud in a calm voice: for sleep, worry, kindness, the body and the morning. Each comes short or long, with a gentle sound under it.
+P|Haven › Practices has sessions read aloud in a calm voice: for sleep, worry, kindness, the body and the morning. Each comes short or long, with a gentle sound under it.
 P|"All" shows every session by what it's for.
 GO|All guided sessions|tool:guided
 R|sleep,toomuch
 
 A|toomuch|solace|When it's too much|One breath with you, and people to talk to|sos panic anxiety crisis help emergency overwhelmed suicide talk someone hotline
-P|At the top of Haven, "It's too much right now" breathes with you, one step at a time. You can also long-press the app's icon and choose Too much.
+P|Near the top of Haven, "It's too much right now" breathes with you, one step at a time. You can also long-press the app's icon and choose Too much.
 P|Talk to someone lists free, confidential lines you can text, chat with or call. Haven is a companion, not a medical or emergency service.
 GO|It's too much right now|tool:sos
 R|breathe,guided
@@ -264,7 +273,7 @@ GO|Settings|page:settings
 R|lockon,daily
 
 A|modes|settings|Simple or Everything|How much each page shows|simple everything mode advanced basic less more too much cluttered busy hide show all missing where gone
-P|Simple keeps the essentials on each page: the quote on Today; search and three ways to begin on Discover; one suggestion, Breathe and Sounds on Haven; and the main settings.
+P|Simple keeps the essentials on each page: the quote on Today; search and three ways to begin on Discover; Breathe, Sounds and Sleep a tap away and one suggestion on Haven; and the main settings.
 P|Nothing is removed. In Simple, "More to explore" on Discover, "All tools" on Haven and "More settings" in Settings show the whole page.
 N|Open Settings and scroll to the bottom.
 N|Under "How much the app shows", choose Simple or Everything. Everything lists what will appear before it changes.
