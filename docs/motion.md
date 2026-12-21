@@ -25,6 +25,30 @@ Use `Moves.quick()` / `Moves.enter()` for every new interface animation (in `UiM
 | Tab bar | One highlight slides to the tab you tap. | enter |
 | Downloads | The update bars fill smoothly between progress reports. | enter |
 | Breathing | The circle grows and shrinks with the breath (Breathe, Rituals). | the breath's own pace |
+| Next / Previous | The quote card turns like a book page, peeling from the corner (`PageCurl.kt`); the fade-and-rise steps aside for it. A swipe keeps its slide. | 2 × enter |
+| New theme | The new picture washes out over the old one in a soft-edged circle from the lower middle (`ThemeWash`). | 3 × enter |
+| End of setup | A gold glow opens behind the card and "This is yours now." arrives word by word. | glow 5 × enter, words 3 × enter |
+
+The longer moves above use the same curve; they are slower only because a page, a whole picture or a welcome is bigger
+than a tap.
+
+## Sounds
+
+Soft sounds (Settings, on by default) pair with the motion they belong to, through `UiSounds` (`UiSounds.kt`):
+
+| Where | Sound |
+| --- | --- |
+| Save / unsave | Two soft felt-piano notes / one low note |
+| Next, Previous, swipe | A recorded book page turn, one of two takes at random |
+| Tab bar | A tiny wooden tick |
+| Haven sound cards | A glass tink on, a lower one off |
+| New theme | "Magic appear" |
+| Copy | A soft pop |
+| End of setup | A warm rolled chord |
+
+They stay silent when the switch is off, the phone is on silent or vibrate, or Do Not Disturb is on; on the sleep
+screen and while breathing (`HushUiSounds()`); and after 10 pm except the Save chime. They play softer while a
+soundscape is playing, on the touch-sounds channel.
 
 ## Haptics (to do)
 
