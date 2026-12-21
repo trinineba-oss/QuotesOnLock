@@ -82,7 +82,7 @@ S|i|Sky Woman
 S|i|The Rainbow Serpent
 S|i|The Descent of Inanna
 S|i|The Churning of the Ocean
-S|i|Anansi and the Sky God's Stories
+S|i|How Anansi Got the Stories
 T|Economics in eight ideas|a course in 8 steps|2E8B74|The handful of ideas behind most talk about money, work and trade, from Adam Smith's pin factory to Schumpeter's creative destruction.|course
 S|i|The Invisible Hand
 S|i|The Division of Labour
