@@ -14,6 +14,9 @@ import kotlin.math.sin
 internal const val PF = PI.toFloat()
 
 object HowScenes {
+    /** The scenes that tell a myth or folktale rather than show how a thing works. */
+    val tales = setOf("Papa Bois", "La Diablesse", "The Soucouyant", "How Anansi Got the Stories", "Persephone and the Seasons")
+
     val all: Map<String, HowScene> by lazy {
         mapOf(
             "The Loudspeaker" to loudspeaker,
@@ -199,6 +202,10 @@ object HowScenes {
             "The Forgetting Curve" to HowIdeas2.forgetting,
             "The Hedonic Treadmill" to HowIdeas2.hedonic,
             "Survivorship Bias" to HowIdeas2.survivorship,
+            "Papa Bois" to HowTales.papaBois,
+            "La Diablesse" to HowTales.diablesse,
+            "The Soucouyant" to HowTales.soucouyant,
+            "How Anansi Got the Stories" to HowTales.anansiStories,
             // END
         )
     }

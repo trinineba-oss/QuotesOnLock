@@ -1261,11 +1261,20 @@ private fun QuotesScreen(
             }
             return
         }
-        "myths" -> {
-            val counts = remember { repo.bundled().groupingBy { it.category?.group }.eachCount() }
-            ToolScreen("Myths & folklore", onBack = { browse = browse.dropLast(1) }) {
-                item { ToolRow(R.drawable.ic_spa, "Mythology", "${counts[QuoteGroup.MYTHS] ?: 0} myths from Greece, the Norse, Egypt, India and more") { browse = browse + BrowsePage.group(QuoteGroup.MYTHS) } }
-                item { ToolRow(R.drawable.ic_menu_book, "Folklore", "${counts[QuoteGroup.FOLKLORE] ?: 0} fables, fairy tales and legends") { browse = browse + BrowsePage.group(QuoteGroup.FOLKLORE) } }
+        "myths", "ideas" -> {
+            androidx.compose.runtime.key(browse.last()) {
+                ShelvesScreen(
+                    myths = browse.last() == "myths",
+                    onBack = { browse = browse.dropLast(1) },
+                    onOpenAuthor = { browse = browse + BrowsePage.author(it) },
+                    onShowOnLock = { quote ->
+                        current = repo.show(quote)
+                        canGoBack = repo.hasPrevious()
+                        if (enabled) QuoteNotifier.show(context, quote)
+                        browse = emptyList()
+                        page = Page.HOME
+                    },
+                )
             }
             return
         }
@@ -2087,7 +2096,7 @@ private fun QuotesScreen(
         item(key = "d-myths") { ToolRow(R.drawable.ic_quote, "Myths & tales", "%,d stories from around the world".format(remember { repo.bundled().count { it.category?.group == QuoteGroup.MYTHS || it.category?.group == QuoteGroup.FOLKLORE } })) { browse = listOf("myths") } }
         item(key = "d-learn") { DiscoverLabel("Learn") }
         item(key = "d-lesson") { ToolRow(R.drawable.ic_today, "Today's lesson", "One idea in two minutes") { browse = listOf("learn") } }
-        item(key = "d-ideas") { ToolRow(R.drawable.ic_psychology, "Great ideas", "%,d ideas that changed how people think".format(remember { repo.bundled().count { it.category?.group == QuoteGroup.IDEAS && it.category != Category.IDEA_THINGS } })) { browse = listOf(BrowsePage.group(QuoteGroup.IDEAS)) } }
+        item(key = "d-ideas") { ToolRow(R.drawable.ic_psychology, "Great ideas", "%,d ideas that changed how people think".format(remember { repo.bundled().count { it.category?.group == QuoteGroup.IDEAS && it.category != Category.IDEA_THINGS } })) { browse = listOf("ideas") } }
         item(key = "d-things") { ToolRow(R.drawable.ic_settings, "How things work", "%,d everyday things, explained".format(remember { repo.bundled().count { it.category == Category.IDEA_THINGS } })) { browse = listOf("things") } }
         item(key = "d-trails") { ToolRow(R.drawable.ic_hub, "Curiosity trails", "Hop from idea to idea · ${remember { Trails.all(context).size }} trails") { browse = listOf("trails") } }
         item(key = "d-people") { DiscoverLabel("People") }

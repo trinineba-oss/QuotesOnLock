@@ -331,6 +331,22 @@ class DiscoverFilesTest {
         }
     }
 
+    @Test fun everyMythStandsOnOnePlaceShelfAndEveryShelfPointsAtMyths() {
+        val myths = raw("ideas.txt").useLines { QuoteData.parseIdeas(it) }
+            .filter { it.category?.group == QuoteGroup.MYTHS || it.category?.group == QuoteGroup.FOLKLORE }.mapNotNull { it.title }
+        val places = raw("shelves.txt").useLines { Shelves.parse(it, "P") }
+        val themes = raw("shelves.txt").useLines { Shelves.parse(it, "T") }
+        val placed = places.flatMap { it.titles }
+        assertEquals("a myth is on two place shelves", placed.size, placed.toSet().size)
+        assertEquals("myths missing from, or unknown to, the place shelves", myths.toSet(), placed.toSet())
+        assertTrue("too few themes", themes.size >= 8)
+        themes.forEach { s ->
+            assertEquals("${s.title}: listed twice", s.titles.size, s.titles.toSet().size)
+            assertTrue("${s.title}: not in the collection: ${s.titles - myths.toSet()}", myths.containsAll(s.titles))
+        }
+        assertTrue("a story marked as a tale has no drawing", HowScenes.tales.all { HowMotion.of(it) != null })
+    }
+
     @Test fun timelineLivesAreSensible() {
         val lines = raw("timeline.txt").readLines().filter { it.isNotBlank() && !it.startsWith("#") }
         assertTrue(lines.size > 250)
