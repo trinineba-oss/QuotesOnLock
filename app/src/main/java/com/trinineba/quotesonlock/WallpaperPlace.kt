@@ -23,10 +23,10 @@ object WallpaperPlace {
         AppTheme.P_PLAINS -> 0.44f
         AppTheme.SECRET_GARDEN, AppTheme.BOOKSHOP, AppTheme.ATTIC -> 0.46f
         AppTheme.CANDLE -> 0.48f
-        AppTheme.CLOUDS -> 0.5f
+        AppTheme.CLOUDS, AppTheme.SEA -> 0.51f
         // a clear band across the middle
         AppTheme.EVEY, AppTheme.WOODBLOCK -> 0.53f
-        AppTheme.STARRY, AppTheme.MANUSCRIPT, AppTheme.STUDY, AppTheme.MORNING -> 0.58f
+        AppTheme.STARRY, AppTheme.STUDY, AppTheme.MORNING -> 0.58f
         AppTheme.AURORA, AppTheme.RISO, AppTheme.FIREFLY_SHAPES, AppTheme.LIGHTBOX, AppTheme.RABBIT_HOLE, AppTheme.SNOW,
         AppTheme.P_SNOW -> 0.6f
         AppTheme.WATER, AppTheme.MOORS, AppTheme.WIZARD, AppTheme.NIGHT_DRIVE, AppTheme.TERMINAL, AppTheme.LAVENDER, AppTheme.L_SPACE,
@@ -34,7 +34,7 @@ object WallpaperPlace {
         AppTheme.MELTING -> 0.64f
         // the subject is in the upper half
         AppTheme.NEON, AppTheme.ASHRAM, AppTheme.MOUNTAINS -> 0.67f
-        AppTheme.CYANOTYPE, AppTheme.ENGRAVING, AppTheme.WAVES -> 0.69f
+        AppTheme.CYANOTYPE, AppTheme.ENGRAVING, AppTheme.WAVES, AppTheme.MANUSCRIPT -> 0.69f
         AppTheme.ONE_LINE, AppTheme.WOODCUT, AppTheme.PUPPETS, AppTheme.ZEN, AppTheme.L_BAR, AppTheme.P_LAKEDUSK -> 0.71f
         AppTheme.P_TETONS, AppTheme.P_MAROON, AppTheme.P_BIGSUR, AppTheme.P_AUTUMN, AppTheme.L_LANTERNS -> 0.73f
         AppTheme.DECO, AppTheme.CHAKRA, AppTheme.LOTUS, AppTheme.YANTRA, AppTheme.WHALE,
@@ -42,8 +42,10 @@ object WallpaperPlace {
         // the subject fills the middle, so the quote sits near the foot
         AppTheme.GLASS, AppTheme.DROP, AppTheme.LANTERNS, AppTheme.L_BLOSSOM, AppTheme.L_MEADOW, AppTheme.VITRUVIAN,
         AppTheme.WORDS, AppTheme.AFFIRM -> 0.8f
-        AppTheme.OM, AppTheme.NOOK, AppTheme.SUNSET, AppTheme.INK_WASH, AppTheme.P_SUNFLOWERS, AppTheme.L_CANDLE, AppTheme.NIGHT_TRAIN,
+        AppTheme.BLOSSOM, AppTheme.OM, AppTheme.NOOK, AppTheme.SUNSET, AppTheme.INK_WASH, AppTheme.P_SUNFLOWERS, AppTheme.L_CANDLE, AppTheme.NIGHT_TRAIN,
         AppTheme.LIGHTHOUSE, AppTheme.ORRERY, AppTheme.CRANES, AppTheme.YOU_ARE, AppTheme.IRON_HOUR -> 0.83f
+        // the figures stand low
+        AppTheme.PAPA_BOIS, AppTheme.LA_DIABLESSE, AppTheme.SOUCOUYANT, AppTheme.DIVALI -> 0.84f
         else -> 0.55f
     }
 

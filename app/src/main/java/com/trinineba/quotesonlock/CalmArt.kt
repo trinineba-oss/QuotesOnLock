@@ -69,14 +69,12 @@ internal object CalmArt {
         vgKey = ""
         zenKey = ""
         bookKey = ""
-        NatureArt.clear()
         LivingPaintArt.clear()
     }
 
     private fun scene(theme: AppTheme, canvas: Canvas, w: Float, h: Float, t: Float, d: Float) {
         when (theme) {
-            AppTheme.CANDLE -> candle(canvas, w, h, t, d)
-            AppTheme.FIREFLIES -> fireflies(canvas, w, h, t, d)
+            AppTheme.CANDLE, AppTheme.FIREFLIES, AppTheme.LANTERNS, AppTheme.LEAVES, AppTheme.BLOSSOM, AppTheme.SEA, AppTheme.MOUNTAINS -> SketchArt.draw(theme, canvas, w, h, t)
             AppTheme.CLOUDS -> clouds(canvas, w, h, t, d)
             AppTheme.SNOW, AppTheme.LAVENDER, AppTheme.WAVES, AppTheme.L_BLOSSOM, AppTheme.L_LANTERNS, AppTheme.L_MEADOW, AppTheme.L_CANDLE, AppTheme.L_SPACE, AppTheme.L_KISS ->
                 if (!LivingPaintArt.draw(appContext, theme, canvas, w, h, t)) canvas.drawColor(fallback(theme))
@@ -85,8 +83,6 @@ internal object CalmArt {
             AppTheme.BOOK -> book(canvas, w, h, t, d)
             AppTheme.P_TETONS, AppTheme.P_MAROON, AppTheme.P_BIGSUR, AppTheme.P_MONUMENT, AppTheme.P_LAKEDUSK, AppTheme.P_AUTUMN, AppTheme.P_SNOW, AppTheme.P_SUNFLOWERS, AppTheme.P_PLAINS ->
                 if (!PaintedArt.draw(appContext, theme, canvas, w, h, t)) canvas.drawColor(fallback(theme))
-            AppTheme.BLOSSOM, AppTheme.MOUNTAINS, AppTheme.LANTERNS, AppTheme.LEAVES, AppTheme.SEA ->
-                if (!NatureArt.draw(appContext, theme, canvas, w, h, t)) canvas.drawColor(fallback(theme))
             else -> Unit
         }
     }

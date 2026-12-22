@@ -54,6 +54,18 @@ internal object SketchArt {
         AppTheme.YOU_ARE -> YouAreScene()
         AppTheme.IRON_HOUR -> IronHourScene()
         AppTheme.HAVEN -> HavenLakeScene()
+        AppTheme.PAPA_BOIS -> PapaBoisScene()
+        AppTheme.LA_DIABLESSE -> DiablesseScene()
+        AppTheme.SOUCOUYANT -> SoucouyantScene()
+        AppTheme.DIVALI -> DivaliScene()
+        AppTheme.NOOK -> NookScene()
+        AppTheme.FIREFLIES -> ForestScene()
+        AppTheme.LANTERNS -> LanternLakeScene()
+        AppTheme.LEAVES -> AutumnWoodScene()
+        AppTheme.CANDLE -> CandleTableScene()
+        AppTheme.BLOSSOM -> BlossomScene()
+        AppTheme.MOUNTAINS -> MistyMountainsScene()
+        AppTheme.SEA -> ReefScene()
         else -> null
     }
 

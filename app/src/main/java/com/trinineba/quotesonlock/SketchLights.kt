@@ -169,6 +169,8 @@ internal class DecoScene : SketchScene() {
         k.fs(k.lin(0f, 0f, 0f, SH, 0f to hex(0x05070d), .6f to hex(0x0c0f1a), 1f to hex(0x070706))); k.fillRect(0f, 0f, SW, SH)
         val p = fmod(t * 0.05f, 1.6f) - 0.3f
         val sh = k.lin(0f, 0f, SW, SH, 0f to hex(0x8a6a2a), max(0f, p - 0.15f) to hex(0xb8913f), min(1f, max(0f, p)) to hex(0xf8e09a), min(1f, max(0f, p + 0.15f)) to hex(0xb8913f), 1f to hex(0x7a5a20))
+        // the skyline stands under the clock
+        k.save(); k.translate(540f, 2150f); k.scale(0.84f); k.translate(-540f, -2150f)
         // two searchlights sweeping the sky from behind the tower
         k.saved {
             k.op = Op.LIGHTER
@@ -241,6 +243,7 @@ internal class DecoScene : SketchScene() {
             val b = if (on in 0..8) 1f - on / 9f else 0.15f + 0.25f * wakeBell(waking, 0f, 2.6f)
             k.fs(k.rad(bx, by, 0f, 34f, 0f to rgba(255, 242, 205, b), .3f to rgba(255, 200, 110, b * 0.6f), 1f to rgba(255, 200, 110, 0f))); k.fillRect(bx - 34f, by - 34f, 68f, 68f)
         }
+        k.restore()
         // a stepped (ziggurat) frame with corner fans
         k.ss(sh); k.lw = 4f; k.strokeRect(50f, 50f, SW - 100f, SH - 100f); k.lw = 1.5f; k.strokeRect(70f, 70f, SW - 140f, SH - 140f)
         for (c in CORNERS) for (kk in 1..4) {

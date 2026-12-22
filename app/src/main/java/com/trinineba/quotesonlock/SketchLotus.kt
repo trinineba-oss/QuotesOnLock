@@ -220,8 +220,7 @@ internal class LotusScene : SketchScene() {
         g.fs(g.lin(0f, HOR, 0f, MH, 0f to hex(0xf1b59a), .12f to hex(0xc98a96), .4f to hex(0x6f5a80), 1f to hex(0x232846)))
         g.fillRect(0f, HOR, MW, MH - HOR)
         g.saved { g.translate(0f, HOR * 2f + 2f); g.scale(1f, -1f); g.alpha = .35f; trees(g, HOR, 6f, rgba(70, 45, 70, 1f), 5) }
-        g.fs(g.lin(SX - 30f, 0f, SX + 30f, 0f, 0f to rgba(255, 230, 190, 0f), .5f to rgba(255, 235, 200, .35f), 1f to rgba(255, 230, 190, 0f)))
-        g.fillRect(SX - 30f, HOR, 60f, 200f)
+        g.saved { g.beginPath(); g.rect(0f, HOR, MW, 260f); g.clip(); softOval(g, SX, HOR, 34f, 210f, 0xffebc8, .5f) }
         for (i in 0 until 90) {
             val p = r.f()
             val y = HOR + 4f + p * p * 330f
@@ -249,11 +248,11 @@ internal class LotusScene : SketchScene() {
         val r = Rnd(23)
         for (i in 0 until 60) {
             val x = r.f() * MW * 2f
-            val y = 20f + r.f() * 20f
-            val rr = 14f + r.f() * 26f
+            val y = 18f + r.f() * 24f
+            val rr = 12f + r.f() * 26f
             m.saved {
                 m.translate(x, y); m.scale(2.8f, .45f)
-                m.fs(m.rad(0f, 0f, 0f, rr, 0f to rgba(255, 236, 230, .16f), 1f to rgba(255, 236, 230, 0f))); m.fillRect(-rr, -rr, rr * 2f, rr * 2f)
+                m.fs(m.rad(0f, 0f, 0f, rr, 0f to rgba(255, 236, 230, .06f), 1f to rgba(255, 236, 230, 0f))); m.fillRect(-rr, -rr, rr * 2f, rr * 2f)
             }
         }
     }

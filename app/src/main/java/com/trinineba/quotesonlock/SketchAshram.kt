@@ -114,8 +114,7 @@ internal class AshramScene : SketchScene() {
         flags(k, t, 15f, 322f, 285f, 302f, 34f, 20, gust, 0f)
         flags(k, t, 15f, 352f, 285f, 336f, 26f, 18, gust * .9f, 2f)
         // the wall
-        k.draw(wall(), 0f, 530f, MW, 140f)
-        k.draw(wall(), 0f, 530f - WALL_LIFT, MW, 140f)
+        k.draw(wall(), 0f, 530f - WALL_LIFT, MW, 210f)
         // brass prayer wheels set into the wall, turning slowly
         for (j in 0 until 4) {
             val x = 34f + j * 77f
@@ -210,11 +209,18 @@ internal class AshramScene : SketchScene() {
         l.fs(hex(0xffffff))
         l.poly(floatArrayOf(166f, 150f, 150f, 172f, 128f, 196f, 96f, 236f, 62f, 268f, 30f, 292f, 70f, 300f, 110f, 270f, 132f, 246f, 150f, 214f, 162f, 186f)); l.fill()
         l.poly(floatArrayOf(182f, 176f, 204f, 200f, 232f, 228f, 220f, 240f, 200f, 222f)); l.fill()
-        for (i in 0 until 26) {
-            val y = 200f + r.f() * 80f
-            val side = if (r.f() < .5f) -1f else 1f
-            val xm = 166f + (y - 150f) * (if (side < 0f) -.85f else .7f) * (.35f + r.f() * .5f)
-            l.poly(floatArrayOf(xm, y, xm + side * (2f + r.f() * 4f), y + 10f + r.f() * 18f, xm + side * (4f + r.f() * 3f), y + 2f)); l.fill()
+        // couloirs: ribbons of snow running down from the crest on the shaded side, narrowing as they fall
+        val ridge = floatArrayOf(166f, 150f, 182f, 176f, 204f, 200f, 232f, 228f, 262f, 250f, 300f, 262f)
+        for (i in 0 until 19) {
+            val u = (i + r.f() * 1.6f) / 21f * 5f
+            val s = u.toInt().coerceAtMost(4)
+            val f = u - s
+            val x = lerp(ridge[s * 2], ridge[s * 2 + 2], f)
+            val y = lerp(ridge[s * 2 + 1], ridge[s * 2 + 3], f)
+            val h = (9f + 62f * r.f().pow(2.2f)) * (1f - i / 34f)
+            val lean = -h * (.1f + r.f() * .22f)
+            l.beginPath(); l.moveTo(x - 2.5f, y); l.lineTo(x + 3.5f, y + 3f)
+            l.quadTo(x + lean * .3f + 2.5f, y + h * .5f, x + lean, y + h); l.quadTo(x + lean * .4f - 1f, y + h * .4f, x - 2.5f, y); l.fill()
         }
         l.op = Op.DST_OUT
         for (i in 0 until 40) {
@@ -241,13 +247,13 @@ internal class AshramScene : SketchScene() {
     }
 
     /** The ashram's roof wall and ledge, with a red-and-gold painted band. */
-    private fun wall(): Layer = cached("wall", MW, 140f, MOCK) { w ->
+    private fun wall(): Layer = cached("wall", MW, 210f, MOCK) { w ->
         val r = Rnd(45)
-        w.fs(w.lin(0f, 0f, 0f, 140f, 0f to hex(0x6a4a3a), 1f to hex(0x2a1b16))); w.fillRect(0f, 20f, MW, 120f)
+        w.fs(w.lin(0f, 0f, 0f, 210f, 0f to hex(0x6a4a3a), 1f to hex(0x2a1b16))); w.fillRect(0f, 20f, MW, 190f)
         w.ss(rgba(20, 10, 8, .5f)); w.lw = .7f
         var y = 24f
         var row = 0
-        while (y < 140f) {
+        while (y < 210f) {
             var x = (row % 2) * 14f - 14f
             while (x < MW) {
                 val bw = 20f + r.f() * 12f

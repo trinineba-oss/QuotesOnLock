@@ -111,7 +111,11 @@ internal object LivingPaintArt {
         BitmapFactory.decodeResource(context.resources, id, bounds)
         var sample = 1
         while (bounds.outWidth / (sample * 2) >= w * 1.1f && bounds.outHeight / (sample * 2) >= h * 1.1f) sample *= 2
-        val b = BitmapFactory.decodeResource(context.resources, id, BitmapFactory.Options().apply { inSampleSize = sample }) ?: return null
+        val raw = BitmapFactory.decodeResource(context.resources, id, BitmapFactory.Options().apply { inSampleSize = sample }) ?: return null
+        // the lift in light and colour is painted in once, so it costs nothing per frame
+        val b = PaintedArt.lift(theme)?.let { f ->
+            Bitmap.createBitmap(raw.width, raw.height, Bitmap.Config.ARGB_8888).also { Canvas(it).drawBitmap(raw, 0f, 0f, Paint().apply { colorFilter = f }); raw.recycle() }
+        } ?: raw
         clear()
         bitmap = b
         if (theme == AppTheme.WAVES) sea = seaLayer(b)
@@ -167,7 +171,7 @@ internal object LivingPaintArt {
         if (sk != shadeKey) {
             shade.shader = LinearGradient(
                 0f, 0f, 0f, h,
-                intArrayOf(0x66000000, 0x00000000, 0x00000000, 0x59000000, 0x99000000.toInt()),
+                PaintedArt.SHADE,
                 floatArrayOf(0f, 0.22f, 0.45f, 0.72f, 1f), Shader.TileMode.CLAMP,
             )
             shadeKey = sk

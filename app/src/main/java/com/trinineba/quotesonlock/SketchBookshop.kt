@@ -56,19 +56,18 @@ internal class BookshopScene : SketchScene() {
     private fun front(f: Sk) {
         r = Rnd(104)
         f.fs(f.lin(0f, 0f, 0f, SH, 0f to hex(0x0b1020), 1f to hex(0x141a2a))); f.fillRect(0f, 0f, SW, SH)
-        run { var y = 0f; var row = 0; while (y < 2000f) { var x = -(row % 2) * 60f; while (x < SW) { f.fs(rgba(90, 60, 60, 0.12f + r.f() * 0.1f)); f.fillRect(x + 3f, y + 3f, 114f, 54f); x += 120f }; y += 60f; row++ } }
-        // an upstairs window, lit, with a curtain half drawn and someone reading
-        f.fs(hex(0xd9a860)); f.fillRect(400f, 40f, 280f, 220f)
-        f.fs(f.rad(540f, 150f, 10f, 200f, 0f to rgba(255, 220, 150, .9f), 1f to rgba(180, 110, 50, .9f))); f.fillRect(400f, 40f, 280f, 220f)
-        f.fs(hex(0x7a2a24)); f.beginPath(); f.moveTo(400f, 40f); f.lineTo(500f, 40f); f.quadTo(470f, 150f, 420f, 260f); f.lineTo(400f, 260f); f.fill()
-        f.fs(rgba(40, 24, 12, .8f)); f.fillRect(600f, 160f, 40f, 100f); f.dot(620f, 150f, 22f)
-        f.fs(hex(0x2a2a30)); f.fillRect(388f, 30f, 304f, 12f); f.fillRect(388f, 258f, 304f, 14f); f.fillRect(535f, 40f, 10f, 220f); f.fillRect(400f, 145f, 280f, 8f)
+        run { var y = 0f; var row = 0; while (y < 2000f) { var x = -(row % 2) * 60f; while (x < SW) { f.fs(rgba(120, 78, 72, 0.16f + r.f() * 0.14f)); f.fillRect(x + 3f, y + 3f, 114f, 54f); x += 120f }; y += 60f; row++ } }
+        // two upstairs windows either side of the clock: one lit, with someone reading, one dark
+        for ((x, lit) in listOf(56f to true, 824f to false)) {
+            f.fs(if (lit) f.rad(x + 100f, 270f, 10f, 190f, 0f to hex(0xffdf9c), 1f to hex(0xb87236)) else f.lin(0f, 120f, 0f, 420f, 0f to hex(0x1c2438), 1f to hex(0x2c3448))); f.fillRect(x, 120f, 200f, 300f)
+            f.fs(if (lit) hex(0x7a2a24) else hex(0x2c2430)); f.beginPath(); f.moveTo(x, 120f); f.lineTo(x + 84f, 120f); f.quadTo(x + 60f, 270f, x + 18f, 420f); f.lineTo(x, 420f); f.fill()
+            if (lit) { f.fs(hex(0x3a2214)); f.dot(x + 142f, 322f, 20f); f.beginPath(); f.moveTo(x + 108f, 420f); f.quadTo(x + 112f, 344f, x + 144f, 344f); f.quadTo(x + 178f, 346f, x + 182f, 420f); f.fill(); f.fs(hex(0xf0e2c0)); f.beginPath(); f.moveTo(x + 84f, 366f); f.lineTo(x + 116f, 376f); f.lineTo(x + 112f, 402f); f.lineTo(x + 80f, 392f); f.fill() }
+            f.fs(hex(0x2e2c34)); f.fillRect(x - 12f, 108f, 224f, 14f); f.fillRect(x - 20f, 418f, 240f, 18f); f.fillRect(x - 12f, 108f, 12f, 320f); f.fillRect(x + 200f, 108f, 12f, 320f); f.fillRect(x + 96f, 120f, 8f, 300f); f.fillRect(x, 262f, 200f, 8f)
+        }
         // painted shop front
-        f.fs(f.lin(0f, 0f, SW, 0f, 0f to hex(0x0f2a22), 0.5f to hex(0x16392e), 1f to hex(0x0f2a22))); f.fillRect(70f, 330f, SW - 140f, 1720f)
-        f.fs(hex(0x0a1c16)); f.fillRect(70f, 330f, SW - 140f, 40f); f.fillRect(70f, 560f, SW - 140f, 30f); f.fillRect(70f, 1980f, SW - 140f, 70f)
-        f.fs(hex(0x123026)); f.fillRect(110f, 400f, SW - 220f, 140f); f.ss(hex(0xc9a55a)); f.lw = 4f; f.strokeRect(124f, 414f, SW - 248f, 112f)
-        f.fs(hex(0xd8b56a)); f.text("Old Books", SW / 2f, 496f, 78f, style = Typeface.BOLD_ITALIC)
-        f.fs(hex(0x0a1c16)); f.fillRect(90f, 1520f, SW - 180f, 470f)
+        f.fs(f.lin(0f, 0f, SW, 0f, 0f to hex(0x17402f), 0.5f to hex(0x22573f), 1f to hex(0x17402f))); f.fillRect(70f, 540f, SW - 140f, 1510f)
+        f.fs(hex(0x0a1c16)); f.fillRect(54f, 526f, SW - 108f, 22f); f.fillRect(70f, 560f, SW - 140f, 30f); f.fillRect(70f, 1980f, SW - 140f, 70f)
+        f.fs(hex(0x123426)); f.fillRect(90f, 1520f, SW - 180f, 470f)
         f.ss(rgba(201, 165, 90, .35f)); f.lw = 3f; for (i in 0 until 3) f.strokeRect(130f + i * 280f, 1580f, 240f, 340f)
         f.clearRect(wx0, wy0, wx1 - wx0, wy1 - wy0)
         f.fs(hex(0x0d241c)); f.fillRect(wx0 - 24f, wy0 - 24f, wx1 - wx0 + 48f, 24f); f.fillRect(wx0 - 24f, wy1, wx1 - wx0 + 48f, 24f); f.fillRect(wx0 - 24f, wy0, 24f, wy1 - wy0); f.fillRect(wx1, wy0, 24f, wy1 - wy0)
@@ -119,6 +118,8 @@ internal class BookshopScene : SketchScene() {
         k.fs(rgba(190, 200, 215, .10f)); k.fillRect(wx0, wy0, wx1 - wx0, wy1 - wy0)
         glassDrops(k, t, wx0, wy0, wx1 - wx0, wy1 - wy0, 8, 120)
         k.draw(f, 0f, 0f)
+        // the name in gold leaf on the glass
+        k.fs(rgba(20, 8, 2, .75f)); k.text("Old Books", 543f, 886f, 116f, style = Typeface.BOLD_ITALIC); k.fs(hex(0xf2cf82)); k.text("Old Books", 540f, 882f, 116f, style = Typeface.BOLD_ITALIC)
         // warm light spilling on the wet street, broken by ripples
         k.saved {
             k.op = Op.LIGHTER

@@ -95,7 +95,9 @@ class WakeFramesTest {
             AppTheme.EVEY, AppTheme.MELTING, AppTheme.NIGHT_DRIVE, AppTheme.TERMINAL, AppTheme.CHAKRA, AppTheme.LOTUS,
             AppTheme.OM, AppTheme.ASHRAM, AppTheme.YANTRA, AppTheme.L_BAR, AppTheme.NIGHT_TRAIN, AppTheme.LIGHTHOUSE,
             AppTheme.ORRERY, AppTheme.WHALE, AppTheme.MORNING, AppTheme.CRANES, AppTheme.WORDS, AppTheme.AFFIRM,
-            AppTheme.YOU_ARE, AppTheme.IRON_HOUR,
+            AppTheme.YOU_ARE, AppTheme.IRON_HOUR, AppTheme.PAPA_BOIS, AppTheme.LA_DIABLESSE, AppTheme.SOUCOUYANT, AppTheme.DIVALI,
+            AppTheme.NOOK, AppTheme.FIREFLIES, AppTheme.LANTERNS, AppTheme.LEAVES, AppTheme.CANDLE, AppTheme.BLOSSOM,
+            AppTheme.MOUNTAINS, AppTheme.SEA,
         )
     }
 }

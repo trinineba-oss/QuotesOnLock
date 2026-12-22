@@ -39,44 +39,30 @@ internal object QuoteArt {
             dot.color = Color.argb((255 * s[3] * flicker).toInt(), 255, 255, 255)
             canvas.drawCircle(s[0] * w, s[1] * h, s[2] * density, dot)
         }
-        val ribbons = listOf(
-            Triple(0xFF46FFAA.toInt(), 0.30f, 0f),
-            Triple(0xFF28D2DC.toInt(), 0.38f, 1.7f),
-            Triple(0xFF965AFF.toInt(), 0.22f, 3.1f),
-        )
-        val fill = Paint(Paint.ANTI_ALIAS_FLAG)
-        val blurRadius = 14f * density
-        if (blur) fill.maskFilter = BlurMaskFilter(blurRadius, BlurMaskFilter.Blur.NORMAL)
-        // Run the ribbons past both edges so the blur doesn't fade them out at the sides.
-        val overshoot = if (blur) blurRadius * 2f else 0f
-        val k = intensity
-        fun alpha(a: Float) = ((a * k).coerceAtMost(1f) * 255).toInt() shl 24
+        // Curtains of light: each ribbon is a row of narrow upright rays, bright at the hem and fading upward, some
+        // taller and brighter than others, so it reads as folds of light and needs no blur.
+        val ribbons = listOf(Triple(0x965AFF, 0.33f, 3.1f), Triple(0x28D2DC, 0.44f, 1.7f), Triple(0x46FFAA, 0.39f, 0f))
+        val ray = Paint().apply { xfermode = android.graphics.PorterDuffXfermode(android.graphics.PorterDuff.Mode.SCREEN) }
+        val at = android.graphics.Matrix()
+        val n = 100
+        val cw = w / n
+        val tau = 2f * PI.toFloat()
         ribbons.forEachIndexed { i, (color, base, phase) ->
-            val amp = h * (0.05f - 0.01f * i) * (0.8f + 0.2f * k)
-            val tail = h * (0.22f - 0.04f * i) * (0.6f + 0.4f * k)
-            val steps = 48
-            fun edge(x: Float): Float {
-                val u = x / w * 2f * PI.toFloat()
-                return h * base + amp * sin(u * (1.1f + 0.5f * i) + phase + t * (1f + 0.3f * i)) +
-                    amp * 0.4f * sin(u * 4.3f - t * 0.8f + phase)
+            val c = color and 0x00FFFFFF
+            val ramp = LinearGradient(0f, 0f, 0f, 1f, intArrayOf(c, c or (0x38 shl 24), c or (0xB0 shl 24), c or (0xE6 shl 24), c), floatArrayOf(0f, 0.45f, 0.86f, 0.94f, 1f), Shader.TileMode.CLAMP)
+            ray.shader = ramp
+            for (j in 0 until n) {
+                val u = (j + 0.5f) / n
+                val fold = u + 0.05f * sin(u * 7f + t * 0.7f + phase)
+                val y = h * (base + 0.05f * sin(fold * tau * (0.8f + 0.25f * i) + phase + t * 0.6f) + 0.018f * sin(fold * tau * 2.6f - t * 0.8f + phase))
+                val stripe = 0.5f + 0.5f * sin(fold * 46f + phase * 3f + 1.6f * sin(fold * 17f + t * 0.5f))
+                val broad = 0.5f + 0.5f * sin(fold * 6.5f + phase + t * 0.35f)
+                val tail = h * (0.17f + 0.12f * broad + 0.05f * stripe) * (0.6f + 0.4f * intensity)
+                at.setScale(1f, tail); at.postTranslate(0f, y - tail)
+                ramp.setLocalMatrix(at)
+                ray.alpha = (255 * ((0.4f + 0.75f * broad) * (0.55f + 0.45f * stripe) * intensity).coerceIn(0f, 1f)).toInt()
+                canvas.drawRect(j * cw, y - tail, (j + 1) * cw + 0.5f, y, ray)
             }
-            val path = Path()
-            for (j in 0..steps) {
-                val x = -overshoot + (w + 2 * overshoot) * j / steps
-                if (j == 0) path.moveTo(x, edge(x) - tail) else path.lineTo(x, edge(x) - tail)
-            }
-            for (j in steps downTo 0) {
-                val x = -overshoot + (w + 2 * overshoot) * j / steps
-                path.lineTo(x, edge(x))
-            }
-            path.close()
-            fill.shader = LinearGradient(
-                0f, h * base - amp - tail, 0f, h * base + amp,
-                intArrayOf(Color.TRANSPARENT, (color and 0x00FFFFFF) or alpha(0.35f), (color and 0x00FFFFFF) or alpha(0.75f)),
-                floatArrayOf(0f, 0.75f, 1f),
-                Shader.TileMode.CLAMP,
-            )
-            canvas.drawPath(path, fill)
         }
         // Darken the lower part, as the app does, so the lights sit in the top of the sky.
         val night = 0xFF040915.toInt()

@@ -240,6 +240,10 @@ object QuoteWidgets {
         AppTheme.YOU_ARE -> R.drawable.you_are_frame
         AppTheme.IRON_HOUR -> R.drawable.iron_hour_frame
         AppTheme.HAVEN -> R.drawable.haven_frame
+        AppTheme.PAPA_BOIS -> R.drawable.papa_bois_frame
+        AppTheme.LA_DIABLESSE -> R.drawable.la_diablesse_frame
+        AppTheme.SOUCOUYANT -> R.drawable.soucouyant_frame
+        AppTheme.DIVALI -> R.drawable.divali_night_frame
         AppTheme.TERMINAL -> R.drawable.terminal_frame
         AppTheme.CHAKRA -> R.drawable.chakra_frame
         AppTheme.LOTUS -> R.drawable.lotus_frame
