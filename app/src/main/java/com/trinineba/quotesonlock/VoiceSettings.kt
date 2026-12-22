@@ -203,8 +203,8 @@ private fun VoiceRow(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(choice.title, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f, fill = false))
                 Text(
-                    if (usesOnline) "ONLINE" else "ON PHONE",
-                    fontSize = 10.sp,
+                    if (usesOnline) "Online" else "On phone",
+                    fontSize = 11.sp,
                     fontWeight = FontWeight.Medium,
                     color = tagFg,
                     modifier = Modifier.padding(start = 6.dp).clip(RoundedCornerShape(8.dp)).background(tagBg).padding(horizontal = 6.dp, vertical = 1.dp),

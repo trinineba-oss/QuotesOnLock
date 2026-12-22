@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -182,7 +181,7 @@ fun NewThingCard(thing: NewThing, onShow: () -> Unit, onNotNow: () -> Unit) {
             .border(1.dp, accent.copy(alpha = 0.45f), shape).padding(start = 14.dp, end = 14.dp, top = 12.dp, bottom = 8.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        Text("ONE NEW THING", style = MaterialTheme.typography.labelSmall, letterSpacing = 1.2.sp, color = accent)
+        Text("One new thing", style = MaterialTheme.typography.labelSmall, color = accent)
         Text(thing.title, fontFamily = BookSerif, fontSize = 19.sp)
         Text(thing.body, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 4.dp)) {
@@ -226,7 +225,7 @@ fun DayLine(prefs: QuotePrefs, onAffirm: () -> Unit, onOnThisDay: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(label.uppercase(), style = MaterialTheme.typography.labelSmall, letterSpacing = 1.2.sp, color = accent, maxLines = 1)
+            Text(label, style = MaterialTheme.typography.labelSmall, color = accent, maxLines = 1)
             Text(line.second, style = MaterialTheme.typography.bodyMedium, maxLines = 3, overflow = TextOverflow.Ellipsis)
             if (line.third.isNotEmpty()) Text(line.third, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
@@ -415,7 +414,7 @@ fun CarryOnCard(c: CarryOn, essayTitle: String?, onOpen: () -> Unit, onEssay: ()
     val accent = MaterialTheme.colorScheme.primary
     SoftCard(Modifier.fillMaxWidth(), onClick = onOpen) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text("${c.kind.uppercase()} · ${c.at} OF ${c.total}", style = MaterialTheme.typography.labelSmall, letterSpacing = 1.2.sp, color = accent, maxLines = 1)
+            Text("${c.kind} · ${c.at} of ${c.total}", style = MaterialTheme.typography.labelSmall, color = accent, maxLines = 1)
             Text(c.title, fontFamily = BookSerif, fontSize = 22.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
             if (c.subtitle.isNotEmpty()) Text(c.subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
             androidx.compose.material3.LinearProgressIndicator(

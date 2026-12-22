@@ -29,7 +29,6 @@ import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -346,7 +345,7 @@ fun AffirmScreen(prefs: QuotePrefs, onBack: () -> Unit, onFinished: () -> Unit, 
 @Composable
 private fun NeedCard(emoji: String, title: String, sub: String, onClick: () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh)
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.8f))
             .clickable(onClickLabel = title, onClick = onClick).padding(horizontal = 14.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -367,7 +366,7 @@ private fun AffirmSettings(prefs: QuotePrefs, askNotifications: () -> Unit) {
     var minute by remember { mutableIntStateOf(Affirm.morningMinute(prefs)) }
     var onToday by remember { mutableStateOf(prefs.raw.getBoolean("affirm_today", false)) }
     Column(verticalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(top = 8.dp)) {
-        Text("USE MY AFFIRMATIONS", style = MaterialTheme.typography.labelMedium, letterSpacing = 1.2.sp, color = MaterialTheme.colorScheme.primary)
+        Text("Use my affirmations", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
         SwitchRow("Show on the lock screen", "The ones you write join your own quotes, in with the rest", lock) { lock = it; Affirm.setOnLock(prefs, it) }
         SwitchRow("A morning affirmation", if (hour >= 0) String.format(Locale.US, "A quiet notification at %d:%02d", hour, minute) else "A quiet notification with today's line", hour >= 0) { on ->
             hour = if (on) 7 else -1; minute = 30
@@ -388,7 +387,7 @@ private fun AffirmSettings(prefs: QuotePrefs, askNotifications: () -> Unit) {
 @Composable
 private fun SwitchRow(title: String, sub: String, on: Boolean, onChange: (Boolean) -> Unit) {
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh)
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.8f))
             .clickable { onChange(!on) }.padding(horizontal = 14.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -432,7 +431,7 @@ private fun SayWithMe(text: String, by: String, onDone: () -> Unit) {
     val pulse = rememberInfiniteTransition(label = "say")
     val s by pulse.animateFloat(0.9f, 1.06f, infiniteRepeatable(tween(3200), RepeatMode.Reverse), label = "s")
     val accent = MaterialTheme.colorScheme.primary
-    Scaffold { padding ->
+    Scaffold(containerColor = roomVeil(), contentColor = MaterialTheme.colorScheme.onBackground) { padding ->
         Column(
             Modifier.fillMaxSize().padding(padding).padding(24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,

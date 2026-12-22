@@ -128,9 +128,7 @@ private val PAccent: Color @Composable get() = MaterialTheme.colorScheme.primary
 private val PSoft: Color @Composable get() = MaterialTheme.colorScheme.onSurfaceVariant
 
 @Composable
-private fun PLabel(text: String, modifier: Modifier = Modifier) {
-    Text(text.uppercase(), style = MaterialTheme.typography.labelMedium, letterSpacing = 1.2.sp, color = PAccent, modifier = modifier)
-}
+private fun PLabel(text: String, modifier: Modifier = Modifier) = RoomLabel(text, modifier)
 
 @Composable
 private fun PNote(label: String, text: String) {
@@ -150,7 +148,7 @@ private fun PNote(label: String, text: String) {
 @Composable
 private fun PCard(title: String, meta: String, sub: String? = null, onClick: () -> Unit) {
     Column(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh)
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.8f))
             .clickable(onClickLabel = "Open $title", onClick = onClick).padding(horizontal = 14.dp, vertical = 11.dp),
         verticalArrangement = Arrangement.spacedBy(3.dp),
     ) {
@@ -191,7 +189,7 @@ fun PlatoScreen(onBack: () -> Unit, onOpenAuthor: (String) -> Unit, start: Strin
                     val accent = PAccent
                     Column(
                         Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp))
-                            .background(androidx.compose.ui.graphics.Brush.linearGradient(listOf(accent.copy(alpha = 0.22f), MaterialTheme.colorScheme.surfaceContainerHigh)))
+                            .background(MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.8f)).background(accent.copy(alpha = 0.12f))
                             .border(1.dp, accent.copy(alpha = 0.4f), RoundedCornerShape(16.dp))
                             .clickable(onClickLabel = "Read the introduction to ${d.title}") { reading = d.title }.padding(14.dp),
                         verticalArrangement = Arrangement.spacedBy(3.dp),
@@ -304,7 +302,7 @@ private fun PlatoSceneScreen(s: PlatoScene, list: List<PlatoScene>, onGo: (Plato
                     }
                 }
                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    turn?.let { Text(it.first, style = MaterialTheme.typography.labelMedium, letterSpacing = 1.2.sp, color = accent) }
+                    turn?.let { Text(it.first, style = MaterialTheme.typography.labelMedium, color = accent) }
                     Text(text, fontFamily = BookSerif, fontSize = readerSize(17f), lineHeight = readerSize(27f))
                 }
             }

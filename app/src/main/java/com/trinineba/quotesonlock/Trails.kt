@@ -91,15 +91,13 @@ object Trails {
 }
 
 @Composable
-private fun TrailLabel(text: String, modifier: Modifier = Modifier) {
-    Text(text.uppercase(), style = MaterialTheme.typography.labelMedium, letterSpacing = 1.2.sp, color = MaterialTheme.colorScheme.primary, modifier = modifier)
-}
+private fun TrailLabel(text: String, modifier: Modifier = Modifier) = RoomLabel(text, modifier)
 
 /** A card for a step: the idea's title and the sentence that leads to it. */
 @Composable
 private fun StepCard(title: String, bridge: String, onClick: () -> Unit) {
     Column(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh)
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.8f))
             .clickable(onClickLabel = "Go to $title", onClick = onClick).padding(horizontal = 14.dp, vertical = 11.dp),
         verticalArrangement = Arrangement.spacedBy(3.dp),
     ) {
@@ -127,7 +125,7 @@ fun WhereNext(quote: Quote, onGo: () -> Unit = {}) {
         TrailLabel("Or follow a trail")
         places.distinctBy { it.first.id }.take(2).forEach { (t, i) ->
             Column(
-                Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Color(t.tint).copy(alpha = 0.35f))
+                Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.72f))
                     .clickable(onClickLabel = "Follow ${t.title}") { onGo(); LibraryLinks.open.value = "trail:${t.id}/0" }
                     .padding(horizontal = 14.dp, vertical = 11.dp),
             ) {
@@ -159,14 +157,14 @@ fun TrailsScreen(onBack: () -> Unit, onOpen: (String) -> Unit) {
             item { TrailLabel("Continue") }
             going.forEach { t ->
                 val at = progress[t.id] ?: 0
-                item(key = "c-${t.id}") { TrailRow(t, "${at + 1} of ${t.stops.size} · ${t.subtitle}", (at + 1f) / t.stops.size) { onOpen("trail:${t.id}/$at") } }
+                item(key = "c-${t.id}") { TrailRow(t, "Stop ${at + 1} of ${t.stops.size}", (at + 1f) / t.stops.size) { onOpen("trail:${t.id}/$at") } }
             }
         }
         item { TrailLabel(if (going.isEmpty()) "Start a trail" else "All trails") }
         trails.forEach { t ->
             val done = (progress[t.id] ?: -1) >= t.stops.size - 1
             item(key = "t-${t.id}") {
-                TrailRow(t, (if (done) "✓ followed · " else "") + "${t.stops.size} stops · about ${t.minutes} min · ${t.subtitle}", null) { onOpen("trail:${t.id}/0") }
+                TrailRow(t, "${t.stops.size} stops · about ${t.minutes} min" + if (done) " · followed" else "", null) { onOpen("trail:${t.id}/0") }
             }
         }
         item { Text("Or tap \"Where next?\" at the end of any great idea.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
@@ -174,23 +172,8 @@ fun TrailsScreen(onBack: () -> Unit, onOpen: (String) -> Unit) {
 }
 
 @Composable
-private fun TrailRow(t: Trail, meta: String, fraction: Float?, onClick: () -> Unit) {
-    Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh)
-            .clickable(onClickLabel = "Open ${t.title}", onClick = onClick),
-    ) {
-        Box(Modifier.width(6.dp).height(76.dp).background(Color(t.tint)))
-        Column(Modifier.padding(horizontal = 12.dp, vertical = 10.dp).weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-            Text(t.title, fontFamily = BookSerif, fontSize = 16.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
-            Text(meta, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
-            fraction?.let { f ->
-                Box(Modifier.fillMaxWidth().height(4.dp).clip(RoundedCornerShape(2.dp)).background(MaterialTheme.colorScheme.outlineVariant)) {
-                    Box(Modifier.fillMaxWidth(f.coerceIn(0.05f, 1f)).height(4.dp).background(MaterialTheme.colorScheme.primary))
-                }
-            }
-        }
-    }
-}
+private fun TrailRow(t: Trail, meta: String, fraction: Float?, onClick: () -> Unit) =
+    RoomCard(t.title, t.subtitle, meta, t.stops.map { it.first }, fraction, onClick = onClick)
 
 /** One trail, one stop at a time: the thread that led here, the idea itself, and the next stop. */
 @Composable

@@ -129,9 +129,7 @@ private val Accent: Color @Composable get() = MaterialTheme.colorScheme.primary
 private val Soft: Color @Composable get() = MaterialTheme.colorScheme.onSurfaceVariant
 
 @Composable
-private fun Label(text: String, modifier: Modifier = Modifier) {
-    Text(text.uppercase(), style = MaterialTheme.typography.labelMedium, letterSpacing = 1.2.sp, color = Accent, modifier = modifier)
-}
+private fun Label(text: String, modifier: Modifier = Modifier) = RoomLabel(text, modifier)
 
 /** The notebooks: what he studied, as a grid of themes, and today's page. */
 @Composable
@@ -161,15 +159,16 @@ fun LeonardoScreen(onBack: () -> Unit, onOpenAuthor: (String) -> Unit, start: St
         }
         item { Label("What he studied") }
         items(book.themes.chunked(2)) { row ->
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(Modifier.height(androidx.compose.foundation.layout.IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 row.forEach { t ->
                     Column(
-                        Modifier.weight(1f).heightIn(min = 82.dp).clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                        Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.8f))
                             .clickable(onClickLabel = "Open ${t.title}") { theme = t.title }.padding(12.dp),
                         verticalArrangement = Arrangement.spacedBy(2.dp),
                     ) {
-                        Text(t.title, style = MaterialTheme.typography.titleSmall)
-                        Text("${t.tagline} · ${t.items.size}", style = MaterialTheme.typography.bodySmall, color = Soft)
+                        Text(t.title, fontFamily = BookSerif, fontSize = 18.sp, lineHeight = 22.sp)
+                        Text(t.tagline, style = MaterialTheme.typography.bodySmall, color = Soft)
+                        Text("${t.items.size} pages", style = MaterialTheme.typography.labelMedium, color = Soft, modifier = Modifier.padding(top = 2.dp))
                     }
                 }
                 if (row.size == 1) Box(Modifier.weight(1f))
@@ -178,7 +177,7 @@ fun LeonardoScreen(onBack: () -> Unit, onOpenAuthor: (String) -> Unit, start: St
         item { Label("Today's page") }
         item {
             Column(
-                Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.8f))
                     .clickable(onClickLabel = "Read ${today.title}") { open = today.id }.padding(14.dp),
             ) {
                 Text(today.title, fontFamily = BookSerif, fontSize = 17.sp)
@@ -200,7 +199,7 @@ private fun LeoThemeScreen(theme: LeoTheme, onOpen: (LeoHighlight) -> Unit, onBa
         item { Text(theme.tagline, style = MaterialTheme.typography.bodyMedium, color = Soft) }
         items(theme.items, key = { it.id }) { h ->
             Column(
-                Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.8f))
                     .clickable(onClickLabel = "Read ${h.title}") { onOpen(h) }.padding(horizontal = 14.dp, vertical = 11.dp),
                 verticalArrangement = Arrangement.spacedBy(3.dp),
             ) {
@@ -268,7 +267,7 @@ private fun LeoPage(
             items(h.paras) { p ->
                 when {
                     p == "…" -> Text("…", fontFamily = BookSerif, fontSize = 18.sp, color = Soft)
-                    Leonardo.isHeading(p) -> Text(p, style = MaterialTheme.typography.labelMedium, letterSpacing = 1.sp, color = accent)
+                    Leonardo.isHeading(p) -> Text(p, style = MaterialTheme.typography.labelMedium, color = accent)
                     else -> {
                         val lines = remember(p) { Leonardo.linesIn(bundled, p) }
                         val text = remember(p, lines, accent) {

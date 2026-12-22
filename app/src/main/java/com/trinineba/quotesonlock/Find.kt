@@ -240,7 +240,6 @@ object Find {
 
 private enum class FindKind(val label: String) { ALL("All"), HELP("Help & settings"), QUOTES("Quotes"), ESSAYS("Essays"), LETTERS("Letters"), LEONARDO("Leonardo"), PLATO("Plato"), IDEAS("Ideas, myths & tales"), THINGS("How things work"), PATHS("Paths"), AUTHORS("Authors") }
 
-private val Gold = Color(0xFFD4A72C)
 
 /**
  * Search everything. On a phone a result opens its own screen (or a quote's page); on a wide screen essays and
@@ -373,7 +372,7 @@ private fun LazyListScope.findSuggestions(
     if (recent.isNotEmpty()) {
         item(key = "f-recent") {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.weight(1f)) { FindLabel("RECENT") }
+                Box(Modifier.weight(1f)) { FindLabel("Recent") }
                 TextButton(onClick = onClearRecent) { Text("Clear") }
             }
         }
@@ -385,14 +384,14 @@ private fun LazyListScope.findSuggestions(
     }
     // Things not opened yet, for this time of day; each drops off once it has been opened from anywhere.
     if (things.isNotEmpty()) {
-        item(key = "f-things") { FindLabel("THINGS TO TRY") }
+        item(key = "f-things") { FindLabel("Things to try") }
         item(key = "f-things-rows") {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 things.forEach { t -> FindRow(t.title, t.subtitle) { onRoute(t.route) } }
             }
         }
     }
-    item(key = "f-try") { FindLabel(if (things.isEmpty()) "TRY" else "OR SEARCH FOR") }
+    item(key = "f-try") { FindLabel(if (things.isEmpty()) "Try" else "Or search for") }
     item(key = "f-try-chips") {
         val cal = remember { java.util.Calendar.getInstance() }
         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -401,7 +400,7 @@ private fun LazyListScope.findSuggestions(
             }
         }
     }
-    item(key = "f-browse") { FindLabel("OR BROWSE") }
+    item(key = "f-browse") { FindLabel("Or browse") }
     item(key = "f-browse-row") {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             FindRow("Subjects and authors A–Z", "Love, time, nature… and every voice in the app") { onOpenPage(BrowsePage.SEARCH) }
@@ -463,11 +462,11 @@ private fun LazyListScope.findResults(
     fun section(k: FindKind, label: String, size: Int, n: Int) {
         item(key = "f-h-$label") {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                FindLabel(label.uppercase(), Modifier.weight(1f))
+                FindLabel(label.replaceFirstChar { it.uppercase() }, Modifier.weight(1f))
                 if (all && size > n) Text(
                     "See all ${"%,d".format(size)} ›",
                     style = MaterialTheme.typography.labelMedium,
-                    color = Gold,
+                    color = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.clickable { onKind(k) }.padding(4.dp),
                 )
             }
@@ -491,7 +490,7 @@ private fun LazyListScope.findResults(
         val extra = r.subjects.map { s -> Triple("Subject: ${s.subject.label}", "${"%,d".format(s.count)} quotes") { onOpenPage(BrowsePage.subject(s.subject)) } } +
             r.feelings.map { f -> Triple("When it's hard: ${f.feeling.label.lowercase()}", "Gentle words, hand-picked") { onOpenPage(BrowsePage.feeling(f.feeling)) } }
         if (extra.isNotEmpty()) {
-            item(key = "f-h-also") { FindLabel("ALSO") }
+            item(key = "f-h-also") { FindLabel("Also") }
             items(extra, key = { "x-" + it.first }) { (t, s, go) -> FindRow(t, s, go) }
         }
     }
@@ -501,7 +500,7 @@ private fun LazyListScope.findResults(
             FindQuote(h.quote, h.viaSubject, q) { onQuote(h.quote) }
         }
         if (all && r.related.isNotEmpty()) {
-            item(key = "f-h-related") { FindLabel("CLOSE IN MEANING") }
+            item(key = "f-h-related") { FindLabel("Close in meaning") }
             items(r.related.take(6), key = { "rel-" + it.text.hashCode() }) { rq -> FindQuote(rq, null, "") { onQuote(rq) } }
         }
         if (!all && r.quotes.size > 300) item(key = "f-q-more") {
@@ -553,23 +552,21 @@ private fun LazyListScope.findResults(
 }
 
 @Composable
-private fun FindLabel(text: String, modifier: Modifier = Modifier) {
-    Text(text, style = MaterialTheme.typography.labelMedium, color = Gold, letterSpacing = 1.2.sp, modifier = modifier.padding(top = 6.dp))
-}
+private fun FindLabel(text: String, modifier: Modifier = Modifier) = RoomLabel(text, modifier)
 
 @Composable
 private fun FindChip(text: String, on: Boolean, onClick: () -> Unit) {
     Box(
         Modifier.clip(RoundedCornerShape(16.dp))
-            .then(if (on) Modifier.background(Gold) else Modifier.border(1.dp, Gold.copy(alpha = 0.5f), RoundedCornerShape(16.dp)))
+            .then(if (on) Modifier.background(MaterialTheme.colorScheme.primary) else Modifier.border(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.5f), RoundedCornerShape(16.dp)))
             .clickable(onClick = onClick).padding(horizontal = 12.dp, vertical = 6.dp),
-    ) { Text(text, style = MaterialTheme.typography.labelLarge, color = if (on) Color(0xFF14204A) else Gold) }
+    ) { Text(text, style = MaterialTheme.typography.labelLarge, color = if (on) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.primary) }
 }
 
 @Composable
 private fun FindRow(title: String, subtitle: String, onClick: () -> Unit) {
     Column(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh)
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.8f))
             .clickable(onClick = onClick).padding(horizontal = 14.dp, vertical = 10.dp),
     ) {
         Text("$title ›", style = MaterialTheme.typography.bodyLarge)
@@ -577,8 +574,9 @@ private fun FindRow(title: String, subtitle: String, onClick: () -> Unit) {
     }
 }
 
-/** The text with every place the query's words appear in gold. */
-private fun marked(text: String, q: String) = androidx.compose.ui.text.buildAnnotatedString {
+/** The text with every place the query's words appear in the accent colour. */
+@Composable
+private fun marked(text: String, q: String) = MaterialTheme.colorScheme.primary.let { accent -> androidx.compose.ui.text.buildAnnotatedString {
     append(text)
     if (q.isNotBlank()) {
         val lower = text.lowercase()
@@ -589,20 +587,20 @@ private fun marked(text: String, q: String) = androidx.compose.ui.text.buildAnno
                 // only where it counts as the word, carried to the word's end ("forgiv" lights all of "forgiveness")
                 val end = Smart.wordEnd(lower, i, h)
                 if (end >= 0 && (i until i + h.length).none { taken[it] }) {
-                    addStyle(androidx.compose.ui.text.SpanStyle(color = Gold), i, end)
+                    addStyle(androidx.compose.ui.text.SpanStyle(color = accent), i, end)
                     for (k in i until end) taken[k] = true
                 }
                 i = lower.indexOf(h, i + h.length)
             }
         }
     }
-}
+} }
 
 @Composable
 private fun FindCard(title: String, meta: String, snippet: String?, q: String, selected: Boolean, onClick: () -> Unit) {
     Column(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh)
-            .then(if (selected) Modifier.border(2.dp, Gold, RoundedCornerShape(14.dp)) else Modifier)
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.8f))
+            .then(if (selected) Modifier.border(2.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(14.dp)) else Modifier)
             .clickable(onClick = onClick).padding(horizontal = 14.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
@@ -617,7 +615,7 @@ private fun FindCard(title: String, meta: String, snippet: String?, q: String, s
 @Composable
 private fun FindQuote(quote: Quote, via: Subject?, q: String, onClick: () -> Unit) {
     Column(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh)
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.8f))
             .clickable(onClick = onClick).padding(horizontal = 14.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
@@ -658,12 +656,12 @@ fun StartHereScreen(
                 )
             }
         }
-        item { MoodCard("☕", "I have two minutes", "One small idea to keep, and a question to check yourself", Color(0xFF2B4C8C)) { onGo("learn") } }
-        item { MoodCard("📖", "I want something to read", "An essay, a letter, a story: five to twenty minutes", Color(0xFF5A6B8C)) { view = "read" } }
-        item { MoodCard("🧭", "Guide me through a subject", "The Stoics, existentialism, the universe, myths of love…", Color(0xFF2E8B74)) { onGo("paths") } }
-        item { MoodCard("💡", "I'm curious how things work", "Rainbows, GPS, the fridge, your body", Color(0xFF8A6A3A)) { onGo("things") } }
-        item { MoodCard("🌧", "I'm going through something", "Gentle words, a breathing space, voices for hard times", Color(0xFF7A4A6A)) { onCalm() } }
-        item { FindLabel("OR JUST SEE WHAT'S HERE") }
+        item { MoodCard("I have two minutes", "One small idea to keep, and a question to check yourself") { onGo("learn") } }
+        item { MoodCard("I want something to read", "An essay, a letter, a story: five to twenty minutes") { view = "read" } }
+        item { MoodCard("Guide me through a subject", "The Stoics, existentialism, the universe, myths of love…") { onGo("paths") } }
+        item { MoodCard("I'm curious how things work", "Rainbows, GPS, the fridge, your body") { onGo("things") } }
+        item { MoodCard("I'm going through something", "Gentle words, a breathing space, voices for hard times") { onCalm() } }
+        item { FindLabel("Need a hand?") }
         item {
             Text(
                 "Help: common questions, every part of the app, and the lock screen step by step ›",
@@ -675,16 +673,15 @@ fun StartHereScreen(
 }
 
 @Composable
-internal fun MoodCard(icon: String, title: String, subtitle: String, tint: Color, onClick: () -> Unit) {
+internal fun MoodCard(title: String, subtitle: String, onClick: () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(tint.copy(alpha = 0.85f))
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.72f))
             .clickable(onClickLabel = title, onClick = onClick).padding(horizontal = 14.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(icon, fontSize = 24.sp, modifier = Modifier.width(36.dp))
-        Column(Modifier.padding(start = 6.dp)) {
-            Text(title, fontFamily = BookSerif, fontSize = 18.sp, color = Color.White)
-            Text(subtitle, style = MaterialTheme.typography.bodySmall, color = Color.White.copy(alpha = 0.88f))
+        Column {
+            Text(title, fontFamily = BookSerif, fontSize = 20.sp)
+            Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }
@@ -718,26 +715,26 @@ private fun SomethingToRead(onBack: () -> Unit, onGo: (String) -> Unit, onOpenAu
             )
         }
         essay?.let { e ->
-            item { FindLabel("AN ESSAY · ${e.minutes} MIN") }
+            item { FindLabel("An essay · ${e.minutes} min") }
             item { FindCard(e.title, "", e.voices, "", false) { onGo("essays:" + e.title) } }
         }
         letter?.let { l ->
-            item { FindLabel("A LETTER · ${l.minutes} MIN") }
+            item { FindLabel("A letter · ${l.minutes} min") }
             item { FindCard(l.title, "Van Gogh to " + l.heading.removePrefix("To ").substringBefore(" ·"), l.note, "", false) { onGo("letters:" + l.id) } }
         }
         tale?.let { t ->
-            item { FindLabel("A STORY") }
+            item { FindLabel("A story") }
             item { FindCard(t.title ?: "", t.category?.label ?: "", t.brief, "", false) { opened = t } }
         }
         path?.let { p ->
-            item { FindLabel("A PATH · ${p.steps.size} STEPS") }
+            item { FindLabel("A path · ${p.steps.size} steps") }
             item { FindCard(p.title, "", p.subtitle, "", false) { onGo("paths:" + p.title) } }
         }
         item {
             Text(
                 "Show me others ›",
                 style = MaterialTheme.typography.labelLarge,
-                color = Gold,
+                color = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.clickable { shift++ }.padding(vertical = 8.dp),
             )
         }
@@ -764,8 +761,8 @@ internal fun JourneyTile(title: String, subtitle: String, tint: Color, modifier:
 internal fun StartHereCard(onClick: () -> Unit) {
     Column(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp))
-            .background(androidx.compose.ui.graphics.Brush.linearGradient(listOf(Gold.copy(alpha = 0.22f), Color(0xFF2B4C8C).copy(alpha = 0.5f))))
-            .border(1.dp, Gold.copy(alpha = 0.4f), RoundedCornerShape(18.dp))
+            .background(MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.8f))
+            .border(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.4f), RoundedCornerShape(18.dp))
             .clickable(onClickLabel = "Start here", onClick = onClick).padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(3.dp),
     ) {

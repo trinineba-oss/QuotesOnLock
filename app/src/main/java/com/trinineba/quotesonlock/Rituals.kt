@@ -35,7 +35,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -561,7 +560,7 @@ fun RitualScreen(
             Text(
                 (if (holiday != null && lineStep) "A line for ${holiday.label}"
                 else if (step == RitualStep.LOOKBACK && Rituals.isSunday(Rituals.today(kind))) "Look back on the week"
-                else (step?.title ?: kind.title)).uppercase(),
+                else (step?.title ?: kind.title)),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.primary,
                 letterSpacing = 3.sp,

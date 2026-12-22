@@ -10,7 +10,6 @@ import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -278,9 +277,7 @@ fun NotesScreen(onBack: () -> Unit, onOpenAuthor: (String) -> Unit) {
 }
 
 @Composable
-private fun NotesLabel(text: String) {
-    Text(text.uppercase(), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary, letterSpacing = 1.2.sp)
-}
+private fun NotesLabel(text: String) = RoomLabel(text)
 
 @Composable
 private fun NoteCard(note: Note, bundled: List<Quote>, onClick: () -> Unit) {

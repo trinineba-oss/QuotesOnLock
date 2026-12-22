@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -225,7 +224,7 @@ fun UnstuckScreen(prefs: QuotePrefs, onBack: () -> Unit, onTool: (String) -> Uni
                         OutlinedButton(onClick = { card = Unstuck.prompt(data, medium, card) }) { Text("↻ Another") }
                     }
                 }
-                item { Text("MORE FOR THE BLANK PAGE", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary, letterSpacing = 1.2.sp) }
+                item { Text("More for the blank page", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary) }
                 item { ChoiceCard("✍️", "Morning pages", "Three pages, first thing, about anything") { onTool("practice:pages") } }
                 item {
                     Looking.all(context).firstOrNull()?.let { sc -> ChoiceCard("🔍", "Slow looking", "A few quiet minutes with one painting") { onTool("look:${sc.key}") } }
@@ -255,7 +254,7 @@ fun UnstuckScreen(prefs: QuotePrefs, onBack: () -> Unit, onTool: (String) -> Uni
 @Composable
 private fun ChoiceCard(emoji: String, title: String, sub: String, onClick: () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh)
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.8f))
             .clickable(onClickLabel = title, onClick = onClick).padding(horizontal = 14.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -278,7 +277,7 @@ private fun MediumChips(medium: String, label: String?, onPick: (String) -> Unit
 @Composable
 private fun LineCard(text: String, by: String) {
     Column(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh).padding(16.dp),
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.8f)).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Text("“$text”", fontFamily = BookSerif, fontSize = 18.sp, lineHeight = 27.sp)
@@ -293,7 +292,7 @@ private fun TryCard(text: String, why: String, onStart: (Int) -> Unit) {
             .background(Brush.linearGradient(listOf(Color(0xFF2E4A3E), Color(0xFF24384A)))).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        Text("TRY THIS NOW", color = Color(0xFFBFE3CF), style = MaterialTheme.typography.labelMedium, letterSpacing = 1.2.sp)
+        Text("Try this now", color = Color(0xFFBFE3CF), style = MaterialTheme.typography.labelMedium)
         Text(text, color = Color.White, fontFamily = BookSerif, fontSize = 19.sp, lineHeight = 26.sp)
         Text(why, color = Color.White.copy(alpha = 0.8f), style = MaterialTheme.typography.bodySmall)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -322,7 +321,7 @@ private fun TimerStage(label: String, task: String, minutes: Int, onStop: () -> 
     }
     val ring = MaterialTheme.colorScheme.primary
     val track = MaterialTheme.colorScheme.surfaceContainerHighest
-    Scaffold { padding ->
+    Scaffold(containerColor = roomVeil(), contentColor = MaterialTheme.colorScheme.onBackground) { padding ->
         Column(
             Modifier.fillMaxSize().padding(padding).padding(24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -381,7 +380,7 @@ private fun DoneStage(
             dismissButton = { TextButton(onClick = { noting = false }) { Text("Cancel") } },
         )
     }
-    Scaffold { padding ->
+    Scaffold(containerColor = roomVeil(), contentColor = MaterialTheme.colorScheme.onBackground) { padding ->
         Column(
             Modifier.fillMaxSize().padding(padding).padding(24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,

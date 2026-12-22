@@ -120,7 +120,6 @@ object Letters {
             .fold(mutableListOf<Triple<Int, Int, Quote>>()) { acc, t -> if (acc.isEmpty() || t.first >= acc.last().second) acc += t; acc }
 }
 
-private val Gold = Color(0xFFD4A72C)
 
 /** The letters, grouped by where he lived, with "Continue" to pick up where you left off. */
 @Composable
@@ -153,31 +152,30 @@ fun LettersScreen(onBack: () -> Unit, onOpenAuthor: (String) -> Unit, start: Str
         last?.let { l ->
             item {
                 Box(
-                    Modifier.clip(RoundedCornerShape(20.dp)).border(1.dp, Gold.copy(alpha = 0.6f), RoundedCornerShape(20.dp))
+                    Modifier.clip(RoundedCornerShape(20.dp)).border(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.6f), RoundedCornerShape(20.dp))
                         .clickable(onClickLabel = "Continue reading") { open = l.id }.padding(horizontal = 14.dp, vertical = 8.dp),
-                ) { Text("Continue: ${l.title}", style = MaterialTheme.typography.labelLarge, color = Gold) }
+                ) { Text("Continue: ${l.title}", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary) }
             }
         }
         groups.forEach { g ->
             item(key = "g-" + g.title) {
                 Text(
-                    (g.title + if (g.years.isNotEmpty()) " · " + g.years else "").uppercase(),
+                    (g.title + if (g.years.isNotEmpty()) " · " + g.years else ""),
                     style = MaterialTheme.typography.labelMedium,
-                    color = Gold,
-                    letterSpacing = 1.2.sp,
+                    color = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.padding(top = 6.dp),
                 )
             }
             g.letters.forEach { l ->
                 item(key = "l-" + l.id) {
                     Column(
-                        Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                        Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.8f))
                             .clickable(onClickLabel = "Read ${l.title}") { open = l.id }.padding(14.dp),
                         verticalArrangement = Arrangement.spacedBy(3.dp),
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(l.title, fontFamily = BookSerif, fontSize = 17.sp, modifier = Modifier.weight(1f))
-                            if (l.id in read) Text("✓", color = Gold, style = MaterialTheme.typography.labelLarge)
+                            if (l.id in read) Text("✓", color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelLarge)
                         }
                         Text(
                             "${l.heading} · ${l.minutes} min",
@@ -253,7 +251,7 @@ internal fun LetterScreen(all: List<Letter>, index: Int, prefs: QuotePrefs, onGo
             item { BackArrow(onBack) }
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text(letter.heading.uppercase(), style = MaterialTheme.typography.labelMedium, color = Gold, letterSpacing = 1.2.sp)
+                    Text(letter.heading, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
                     Text(letter.title, fontFamily = BookSerif, fontSize = 26.sp, lineHeight = 32.sp)
                     Text(
                         "${letter.minutes} min · ${Letters.sourceName(letter.source)}",
@@ -263,8 +261,8 @@ internal fun LetterScreen(all: List<Letter>, index: Int, prefs: QuotePrefs, onGo
                 }
             }
             if (letter.note.isNotEmpty()) item {
-                Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min).clip(RoundedCornerShape(12.dp)).background(Gold.copy(alpha = 0.12f))) {
-                    Box(Modifier.width(3.dp).fillMaxHeight().background(Gold))
+                Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min).clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f))) {
+                    Box(Modifier.width(3.dp).fillMaxHeight().background(MaterialTheme.colorScheme.primary))
                     Text(
                         buildAnnotatedString {
                             pushStyle(SpanStyle(fontWeight = FontWeight.SemiBold)); append("Where he was. "); pop()
@@ -277,14 +275,15 @@ internal fun LetterScreen(all: List<Letter>, index: Int, prefs: QuotePrefs, onGo
             }
             itemsIndexed(letter.paras) { _, para ->
                 val lines = remember(para) { Letters.linesIn(bundled, para) }
-                val text = remember(para, lines) {
+                val accent = MaterialTheme.colorScheme.primary
+                val text = remember(para, lines, accent) {
                     buildAnnotatedString {
                         append(para)
                         lines.forEach { (start, end, q) ->
                             addLink(
                                 LinkAnnotation.Clickable(
                                     tag = "line-${q.id}",
-                                    styles = TextLinkStyles(style = SpanStyle(textDecoration = TextDecoration.Underline, color = Gold)),
+                                    styles = TextLinkStyles(style = SpanStyle(textDecoration = TextDecoration.Underline, color = accent)),
                                     linkInteractionListener = { opened = q },
                                 ),
                                 start, end,

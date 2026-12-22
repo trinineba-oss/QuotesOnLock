@@ -136,7 +136,7 @@ fun IdeaCard(label: String, idea: Quote, onClick: () -> Unit) {
             .clickable(onClickLabel = "Open ${idea.title}", onClick = onClick).padding(horizontal = 14.dp, vertical = 11.dp),
         verticalArrangement = Arrangement.spacedBy(3.dp),
     ) {
-        Text(label.uppercase(), style = MaterialTheme.typography.labelSmall, letterSpacing = 1.2.sp, color = accent)
+        Text(label, style = MaterialTheme.typography.labelSmall, color = accent)
         Text("${idea.title} ›", fontFamily = BookSerif, fontSize = 17.sp)
         idea.brief?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
     }
@@ -169,7 +169,7 @@ fun ReadAtLength(quote: Quote, onGo: () -> Unit = {}) {
             .padding(horizontal = 14.dp, vertical = 11.dp),
         verticalArrangement = Arrangement.spacedBy(3.dp),
     ) {
-        Text("READ IT AT LENGTH", style = MaterialTheme.typography.labelSmall, letterSpacing = 1.2.sp, color = accent)
+        Text("Read it at length", style = MaterialTheme.typography.labelSmall, color = accent)
         Text("${s.label} ›", fontFamily = BookSerif, fontSize = 16.sp)
         Text("In the Library, with its guide", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }

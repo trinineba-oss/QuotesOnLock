@@ -78,7 +78,7 @@ object Shelves {
 
 /** One still frame of the hand-drawn picture for [ref]. */
 @Composable
-private fun SceneStill(ref: String, scene: HowScene, modifier: Modifier, words: Boolean = true) {
+internal fun SceneStill(ref: String, scene: HowScene, modifier: Modifier, words: Boolean = true) {
     val measurer = rememberTextMeasurer()
     val cs = MaterialTheme.colorScheme
     val at = remember(ref) { if (ref in HowScenes.tales) 3.4f else 6f }
@@ -88,7 +88,7 @@ private fun SceneStill(ref: String, scene: HowScene, modifier: Modifier, words: 
 }
 
 /** Lets a row inside the page's 16 dp margins run to both edges of the screen. */
-private fun Modifier.edgeToEdge() = layout { m, c ->
+internal fun Modifier.edgeToEdge() = layout { m, c ->
     val by = 16.dp.roundToPx()
     val p = m.measure(c.copy(minWidth = c.maxWidth + 2 * by, maxWidth = c.maxWidth + 2 * by))
     layout(c.maxWidth, p.height) { p.place(-by, 0) }

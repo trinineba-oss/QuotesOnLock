@@ -81,7 +81,7 @@ fun SourceNote(quote: Quote) {
     val level = remember(quote.text) { Attribution.levelOf(context, quote) } ?: return
     val note = remember(quote.text) { Attribution.noteFor(context, quote) }
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text(level.label.uppercase(), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary, letterSpacing = 1.5.sp)
+        Text(level.label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
         val body = when (level) {
             SourceLevel.TEXT -> "We found this line in a public-domain edition of ${quote.author ?: "the author"}'s work. Context shows the passage around it and names the edition."
             SourceLevel.WORK -> "The byline names where it comes from: ${quote.author}."

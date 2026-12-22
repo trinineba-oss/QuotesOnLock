@@ -158,10 +158,9 @@ private fun Guide.minutesLine() = "$shortMinutes or $longMinutes min"
 @Composable
 private fun NewBadge() {
     Text(
-        "NEW",
+        "New",
         style = MaterialTheme.typography.labelSmall,
-        fontSize = 9.sp,
-        letterSpacing = 1.sp,
+       fontSize = 11.sp,
         fontWeight = FontWeight.Bold,
         color = Color(0xFF2A1C10),
         modifier = Modifier.clip(RoundedCornerShape(6.dp)).background(Color(0xFFE8B878)).padding(horizontal = 5.dp, vertical = 1.dp),
@@ -200,7 +199,7 @@ fun ListenNowCard(adapt: Boolean = false, onOpen: (String) -> Unit) {
         Image(painterResource(GuideShelf.art(g.key)), contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
         Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.2f to Color.Black.copy(alpha = 0.05f), 1f to Color.Black.copy(alpha = 0.82f))))
         Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text("GUIDED · READ ALOUD", style = MaterialTheme.typography.labelSmall.copy(shadow = null), letterSpacing = 1.3.sp, color = Color(0xFFFFE2B4))
+            Text("Guided · read aloud", style = MaterialTheme.typography.labelSmall.copy(shadow = null), color = Color(0xFFFFE2B4))
             if (isNew) NewBadge()
         }
         Row(Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(14.dp), verticalAlignment = Alignment.Bottom) {
@@ -326,7 +325,7 @@ fun GuidedLibraryScreen(onBack: () -> Unit, onOpen: (String) -> Unit) {
 
 @Composable
 private fun GuideHeading(text: String) {
-    Text(text.uppercase(), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary, letterSpacing = 1.2.sp, modifier = Modifier.padding(top = 6.dp))
+    Text(text, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 6.dp))
 }
 
 private fun lastPlayedLine(l: GuidePlays.Last): String {
@@ -410,8 +409,8 @@ fun TonightCard(prefs: QuotePrefs, refresh: Any?, onRitual: () -> Unit, onPlay: 
         Column(Modifier.padding(start = 16.dp, end = 6.dp, top = 10.dp, bottom = 12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    "TONIGHT",
-                    style = MaterialTheme.typography.labelMedium, letterSpacing = 1.4.sp,
+                    "Tonight",
+                    style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.primary, modifier = Modifier.weight(1f),
                 )
                 Box(
@@ -468,7 +467,7 @@ private fun PictureCard(art: Int, label: String, title: String, line: String, sm
         Image(painterResource(art), contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
         Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.15f to Color.Transparent, 1f to Color.Black.copy(alpha = 0.82f))))
         Text(
-            label.uppercase(), style = MaterialTheme.typography.labelSmall, letterSpacing = 1.3.sp, color = Color(0xFFFFE2B4),
+            label, style = MaterialTheme.typography.labelSmall, color = Color(0xFFFFE2B4),
             modifier = Modifier.align(Alignment.TopStart).padding(14.dp),
         )
         Row(Modifier.align(Alignment.BottomStart).padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -522,7 +521,7 @@ fun SleepHubScreen(prefs: QuotePrefs, onBack: () -> Unit, onTool: (String) -> Un
             ToolRow(R.drawable.ic_spa, "Wind down", "A dim screen, slow reading, sounds that fade away") { onTool("winddown") }
         }
         item(key = "sl-label") {
-            Text("SLEEP SESSIONS", style = MaterialTheme.typography.labelMedium, letterSpacing = 1.4.sp, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 6.dp))
+            Text("Sleep sessions", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 6.dp))
         }
         guides.filter { it.key != pick?.key }.forEach { g ->
             item(key = "sl-g-${g.key}") {

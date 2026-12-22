@@ -106,7 +106,7 @@ object QuoteNotes {
 @Composable
 fun AboutNote(note: String) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text("ABOUT THIS LINE", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary, letterSpacing = 1.5.sp)
+        Text("About this line", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
         note.split("\n\n").forEach { p ->
             Text(p, style = MaterialTheme.typography.bodyMedium, lineHeight = 22.sp)
         }
@@ -154,7 +154,7 @@ fun ContextSheet(quote: Quote, onDismiss: () -> Unit) {
             Modifier.fillMaxWidth().padding(horizontal = 20.dp).padding(bottom = 28.dp).verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Text("IN CONTEXT", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary, letterSpacing = 1.2.sp)
+            Text("In context", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
             ContextPassage(quote)
         }
     }
@@ -272,9 +272,8 @@ fun DialoguesScreen(onBack: () -> Unit, onOpenAuthor: (String) -> Unit) {
             item { Voice(d.authorA, d.yearA, d.textA, onOpenAuthor) }
             item {
                 Text(
-                    d.bridge.uppercase(),
+                    d.bridge,
                     style = MaterialTheme.typography.labelMedium,
-                    letterSpacing = 1.5.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.fillMaxWidth(),
                     textAlign = androidx.compose.ui.text.style.TextAlign.Center,
@@ -323,10 +322,9 @@ private fun Voice(author: String, year: String, text: String, onOpenAuthor: (Str
     SoftCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(
-                ((name ?: author) + " · " + year).uppercase(),
+                ((name ?: author) + " · " + year),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.primary,
-                letterSpacing = 1.sp,
                 modifier = if (name != null) Modifier.clickable(onClickLabel = "All quotes by $name") { onOpenAuthor(name) } else Modifier,
             )
             Text("“$text”", fontFamily = BookSerif, fontSize = 18.sp, lineHeight = 26.sp)

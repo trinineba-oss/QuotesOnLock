@@ -176,7 +176,7 @@ fun QuoteBrowser(
         if (q.isEmpty()) authors else authors.filter { it.first.contains(q, ignoreCase = true) }
     }
 
-    Scaffold { innerPadding ->
+    Scaffold(containerColor = roomVeil(), contentColor = MaterialTheme.colorScheme.onBackground) { innerPadding ->
         LazyColumn(
             modifier = Modifier.fillMaxSize().padding(innerPadding),
             contentPadding = PaddingValues(16.dp),
@@ -212,7 +212,7 @@ fun QuoteBrowser(
                             modifier = Modifier.padding(top = 6.dp, bottom = if (it.more == null) 6.dp else 0.dp),
                         )
                         it.more?.let { more ->
-                            Column(Modifier.padding(bottom = 6.dp)) { MoreAbout("bio:$page", more, label = "MORE ABOUT THEIR LIFE ›") }
+                            Column(Modifier.padding(bottom = 6.dp)) { MoreAbout("bio:$page", more, label = "More about their life ›") }
                         }
                     }
                     if (author != null) AuthorInfluences(author) { onOpenPage("influences:$it") }
@@ -270,7 +270,7 @@ fun QuoteBrowser(
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         val groupCounts = remember { repo.bundled().groupingBy { it.category?.group }.eachCount() }
                         val shelves = listOf(QuoteGroup.IDEAS, QuoteGroup.MYTHS, QuoteGroup.FOLKLORE).filter { (groupCounts[it] ?: 0) > 0 }
-                        Text("Discover", style = MaterialTheme.typography.titleMedium)
+                        Text("Explore", style = MaterialTheme.typography.titleMedium)
                         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             SuggestionChip(onClick = { onOpenPage("dialogues") }, label = { Text("Conversations across time") })
                             SuggestionChip(onClick = { onOpenPage("timeline") }, label = { Text("Who was alive together") })
@@ -326,7 +326,7 @@ fun QuoteBrowser(
                 SoftCard(modifier = Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         quote.title?.let { Text(it, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold) }
-                        Text(readingText(quote), modifier = Modifier.opensQuote { opened = quote })
+                        Text(readingText(quote), fontFamily = BookSerif, fontSize = 20.sp, lineHeight = 27.sp, modifier = Modifier.opensQuote { opened = quote })
                         quote.brief?.let { Text("In brief: $it", style = MaterialTheme.typography.bodySmall) }
                         quote.more?.let { MoreAbout(quote.text, it) }
                         if (quote.isIdea) ReadAtLength(quote)
@@ -378,18 +378,17 @@ internal fun ReadAloudButton(quote: Quote) {
 
 /** "More about this ›": a great idea's or myth's fuller explanation, folded away until asked for. */
 @Composable
-internal fun MoreAbout(key: String, more: String, color: Color = Color.Unspecified, label: String = "MORE ABOUT THIS ›") {
+internal fun MoreAbout(key: String, more: String, color: Color = Color.Unspecified, label: String = "More about this ›") {
     var open by rememberSaveable(key) { mutableStateOf(false) }
     Column {
         Text(
-            if (open) "LESS ‹" else label,
-            style = MaterialTheme.typography.labelSmall,
+            if (open) "Less" else label,
+            style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.primary,
-            letterSpacing = 1.2.sp,
             modifier = Modifier.clickable(onClickLabel = if (open) "Hide the fuller explanation" else "Show a fuller explanation") { open = !open }
-                .padding(vertical = 4.dp),
+                .padding(vertical = 8.dp),
         )
-        if (open) Text(more, style = MaterialTheme.typography.bodyMedium, color = color, modifier = Modifier.padding(top = 2.dp))
+        if (open) Text(more, style = MaterialTheme.typography.bodyMedium, lineHeight = 22.sp, color = color, modifier = Modifier.padding(top = 2.dp))
     }
 }
 

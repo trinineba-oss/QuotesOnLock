@@ -63,7 +63,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.Typography
 import androidx.compose.material3.CardDefaults
@@ -296,11 +295,17 @@ private fun QuotesTheme(
             dismissButton = { TextButton(onClick = { Motion.choose(context, hold, "still") }) { Text("Hold still") } },
         )
     }
-    val colors = shownTheme.colorScheme(cardOpacity) ?: when {
+    val colors = (shownTheme.colorScheme(cardOpacity) ?: when {
         Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ->
             if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
         dark -> darkColorScheme()
         else -> lightColorScheme()
+    }).let { c ->
+        // The picture themes set only their card colour; the other panel tones follow it, instead of Material's grey.
+        if (shownTheme == AppTheme.CLASSIC || shownTheme == AppTheme.BLACK) c else {
+            fun tone(by: Float) = androidx.compose.ui.graphics.lerp(c.surface.copy(alpha = 1f), c.onSurface, by)
+            c.copy(surfaceContainerLowest = tone(0f), surfaceContainerLow = tone(0.02f), surfaceContainer = tone(0.04f), surfaceContainerHigh = tone(0.07f))
+        }
     }
     val folk by Folk.shown
     // Over a folktale's colours the card turns a deep shade of them, with their accent, and light text.
@@ -957,7 +962,7 @@ private fun QuotesScreen(
                 if (BuildConfig.TESTING) item(key = "w-thanks") {
                     SoftCard(Modifier.fillMaxWidth()) {
                         Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Text("THANK YOU FOR TESTING", style = MaterialTheme.typography.labelSmall, letterSpacing = 1.4.sp, color = MaterialTheme.colorScheme.primary)
+                            Text("Thank you for testing", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
                             Text("You're one of the very first", fontFamily = BookSerif, fontSize = 22.sp)
                             Text(
                                 "Thank you for giving Quotes on Lock your time before anyone else. Explore as you like, keep it for " +
@@ -1750,10 +1755,9 @@ private fun QuotesScreen(
                                 // Tap the label to see every idea or myth of this type.
                                 val kind = quote.category
                                 Text(
-                                    ((kind?.group?.title ?: "Great ideas") + " · " + (kind?.label ?: "") + if (kind != null) " ›" else "").uppercase(),
+                                    ((kind?.group?.title ?: "Great ideas") + " · " + (kind?.label ?: "") + if (kind != null) " ›" else ""),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = MaterialTheme.colorScheme.primary,
-                                    letterSpacing = 1.2.sp,
                                     modifier = if (kind != null) {
                                         Modifier.clickable(onClickLabel = "All ${kind.label}") { browse = listOf(BrowsePage.category(kind)) }
                                     } else Modifier,
@@ -1805,7 +1809,7 @@ private fun QuotesScreen(
                         Folk.paletteFor(quote)?.let { FolkChip(it) }
                         quote.brief?.let { brief ->
                             HorizontalDivider(color = MaterialTheme.colorScheme.primary.copy(alpha = 0.3f))
-                            Text("IN BRIEF", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary, letterSpacing = 1.2.sp)
+                            Text("In brief", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
                             Text(brief, style = MaterialTheme.typography.bodyMedium, color = textColor)
                         }
                         quote.more?.let { MoreAbout(quote.text, it, textColor) }
@@ -1998,9 +2002,9 @@ private fun QuotesScreen(
             }
         }
         item(key = "ds-begin") { DiscoverLabel("Where would you like to begin?") }
-        item(key = "ds-m1") { MoodCard("☕", "I have two minutes", "One small idea to keep, and a question", Color(0xFF2B4C8C)) { browse = listOf("learn") } }
-        item(key = "ds-m2") { MoodCard("📖", "I want something to read", "Short essays: many voices, one question", Color(0xFF5A6B8C)) { browse = listOf("essays") } }
-        item(key = "ds-m3") { MoodCard("🌧", "I'm going through something", "Gentle words, a breathing space", Color(0xFF7A4A6A)) { page = Page.TOOLBOX } }
+        item(key = "ds-m1") { MoodCard("I have two minutes", "One small idea to keep, and a question") { browse = listOf("learn") } }
+        item(key = "ds-m2") { MoodCard("I want something to read", "Short essays: many voices, one question") { browse = listOf("essays") } }
+        item(key = "ds-m3") { MoodCard("I'm going through something", "Gentle words, a breathing space") { page = Page.TOOLBOX } }
         item(key = "ds-read") {
             val essay = remember { AppMode.ofTheDay(runCatching { Essays.all(context) }.getOrDefault(emptyList()), java.util.Calendar.getInstance().get(java.util.Calendar.DAY_OF_YEAR)) }
             // Partway through something come back to on two or more days: the same card offers to carry on.
@@ -2014,7 +2018,7 @@ private fun QuotesScreen(
                 DiscoverLabel("To read today")
                 SoftCard(Modifier.fillMaxWidth(), onClick = { browse = listOf("essays:" + essay.title) }) {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Text("ESSAY · ${essay.minutes} MIN", style = MaterialTheme.typography.labelSmall, letterSpacing = 1.2.sp, color = MaterialTheme.colorScheme.primary)
+                        Text("Essay · ${essay.minutes} min", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
                         Text(essay.title, fontFamily = BookSerif, fontSize = 22.sp)
                         Text(essay.voices, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
@@ -2091,14 +2095,14 @@ private fun QuotesScreen(
         // Each subtitle says what you get, not what the thing is called.
         item(key = "d-read") { DiscoverLabel("Read") }
         item(key = "d-library") { ToolRow(R.drawable.ic_menu_book, "Library", "Whole books and letters, free to read") { browse = listOf("library") } }
-        item(key = "d-essays") { ToolRow(R.drawable.ic_edit_note, "Essays", "Short reads: many voices, one question") { browse = listOf("essays") } }
+        item(key = "d-essays") { ToolRow(R.drawable.ic_article, "Essays", "Short reads: many voices, one question") { browse = listOf("essays") } }
         item(key = "d-paths") { ToolRow(R.drawable.ic_explore, "Reading paths", "Short guided journeys, a few minutes a day") { browse = listOf("paths") } }
         item(key = "d-occasions") { ToolRow(R.drawable.ic_volunteer_activism, "For an occasion", "Birthdays, Christmas, Divali, Eid and more") { browse = listOf("occasions") } }
-        item(key = "d-myths") { ToolRow(R.drawable.ic_quote, "Myths & tales", "%,d stories from around the world".format(remember { repo.bundled().count { it.category?.group == QuoteGroup.MYTHS || it.category?.group == QuoteGroup.FOLKLORE } })) { browse = listOf("myths") } }
+        item(key = "d-myths") { ToolRow(R.drawable.ic_auto_stories, "Myths & tales", "%,d stories from around the world".format(remember { repo.bundled().count { it.category?.group == QuoteGroup.MYTHS || it.category?.group == QuoteGroup.FOLKLORE } })) { browse = listOf("myths") } }
         item(key = "d-learn") { DiscoverLabel("Learn") }
         item(key = "d-lesson") { ToolRow(R.drawable.ic_today, "Today's lesson", "One idea in two minutes") { browse = listOf("learn") } }
         item(key = "d-ideas") { ToolRow(R.drawable.ic_psychology, "Great ideas", "%,d ideas that changed how people think".format(remember { repo.bundled().count { it.category?.group == QuoteGroup.IDEAS && it.category != Category.IDEA_THINGS } })) { browse = listOf("ideas") } }
-        item(key = "d-things") { ToolRow(R.drawable.ic_settings, "How things work", "%,d everyday things, explained".format(remember { repo.bundled().count { it.category == Category.IDEA_THINGS } })) { browse = listOf("things") } }
+        item(key = "d-things") { ToolRow(R.drawable.ic_lightbulb, "How things work", "%,d everyday things, explained".format(remember { repo.bundled().count { it.category == Category.IDEA_THINGS } })) { browse = listOf("things") } }
         item(key = "d-trails") { ToolRow(R.drawable.ic_hub, "Curiosity trails", "Hop from idea to idea · ${remember { Trails.all(context).size }} trails") { browse = listOf("trails") } }
         item(key = "d-people") { DiscoverLabel("People") }
         item(key = "d-authors") { ToolRow(R.drawable.ic_format_quote, "Authors", "%,d voices, with a page for each".format(remember { repo.bundled().mapNotNull { if (it.isIdea) null else authorName(it.author) }.distinct().size })) { browse = listOf(BrowsePage.SEARCH) } }
@@ -2138,7 +2142,7 @@ private fun QuotesScreen(
             item(key = "y-latest") {
                 SoftCard(Modifier.fillMaxWidth(), onClick = { quotePage = latest to null }) {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Text("LATEST SAVED", style = MaterialTheme.typography.labelSmall, letterSpacing = 1.2.sp, color = MaterialTheme.colorScheme.primary)
+                        Text("Latest saved", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
                         Text("“${latest.text}”", fontFamily = fontFamilyOf(quoteFont), fontSize = 17.sp, lineHeight = 23.sp, maxLines = 4, overflow = TextOverflow.Ellipsis)
                         latest.byline?.let { Text("— $it", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary, maxLines = 1, overflow = TextOverflow.Ellipsis) }
                     }
@@ -2154,7 +2158,7 @@ private fun QuotesScreen(
             ) { favFilter = null; page = Page.FAVORITES }
         }
         if (collections.isNotEmpty()) {
-            item(key = "y-coll-title") { Text("COLLECTIONS", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary, letterSpacing = 1.2.sp) }
+            item(key = "y-coll-title") { Text("Collections", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary) }
             collections.chunked(2).forEachIndexed { i, pair ->
                 item(key = "y-coll-$i") {
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -2351,7 +2355,7 @@ private fun QuotesScreen(
                 SoftCard(Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text("HOW OFTEN", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary, modifier = Modifier.weight(1f))
+                            Text("How often", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary, modifier = Modifier.weight(1f))
                             Box(
                                 Modifier.size(32.dp).clip(CircleShape).clickable(onClickLabel = if (why) "Hide the explanation" else "What this means") { why = !why },
                                 contentAlignment = Alignment.Center,
@@ -2517,8 +2521,8 @@ private fun QuotesScreen(
             Column(Modifier.fillMaxWidth().padding(start = 12.dp, end = 4.dp, bottom = 12.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        ("Preview · " + (if (lock) "Lock screen · " else "") + shown.label).uppercase(),
-                        style = MaterialTheme.typography.labelSmall.copy(shadow = shade), color = label, letterSpacing = 1.2.sp,
+                        ("Preview · " + (if (lock) "Lock screen · " else "") + shown.label),
+                        style = MaterialTheme.typography.labelSmall.copy(shadow = shade), color = label, 
                         maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f),
                     )
                     IconButton(onClick = onHide, modifier = Modifier.size(36.dp)) {
@@ -2825,7 +2829,7 @@ private fun QuotesScreen(
                 }
                 var solaceOpen by rememberSaveable { mutableStateOf(false) }
                 Row(
-                    Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                    Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.8f))
                         .clickable(onClickLabel = if (solaceOpen) "Close" else "Choose Haven's scene") { solaceOpen = !solaceOpen }
                         .padding(horizontal = 14.dp, vertical = 10.dp),
                     verticalAlignment = Alignment.CenterVertically,
@@ -2885,7 +2889,7 @@ private fun QuotesScreen(
                         }
                     }
                     Text("\"Best\" keeps clear of the main part of each picture. Move it if it overlaps your notifications.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    Text("ON THE HOME SCREEN", style = MaterialTheme.typography.labelSmall, letterSpacing = 1.2.sp, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 6.dp))
+                    Text("On the home screen", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 6.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         listOf("top" to "Quote at the top", "none" to "Picture only").forEach { (v, label) ->
                             FilterChip(selected = wallpaperHome == v, onClick = { wallpaperHome = v; prefs.wallpaperHome = v }, label = { Text(label) })
@@ -2900,7 +2904,7 @@ private fun QuotesScreen(
                     }
                 }
                 if (theme.motionLabel != null || prefs.lockTheme?.motionLabel != null) {
-                    Text("MOVING PICTURE", style = MaterialTheme.typography.labelSmall, letterSpacing = 1.2.sp, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 6.dp))
+                    Text("Moving picture", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 6.dp))
                     Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         listOf("all" to "Everywhere", "lock" to "Lock screen only", "still" to "Still").forEach { (v, label) ->
                             FilterChip(selected = wallpaperMotion == v, onClick = { wallpaperMotion = v; prefs.wallpaperMotion = v }, label = { Text(label) })
@@ -3726,9 +3730,7 @@ private fun parentOf(page: Page, lastTab: Page): Page = when (page) {
 
 /** A section label on Discover. */
 @Composable
-private fun DiscoverLabel(text: String) {
-    Text(text.uppercase(), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary, letterSpacing = 1.2.sp)
-}
+private fun DiscoverLabel(text: String) = RoomLabel(text)
 
 /** Where closed-test testers meet and leave feedback. */
 internal const val TESTERS_GROUP = "https://groups.google.com/g/quotes-on-lock-testers"

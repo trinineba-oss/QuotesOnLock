@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -78,7 +77,7 @@ fun StoreUpdateCard(state: StoreUpdate.State, onUpdate: () -> Unit, onLater: () 
             .border(1.dp, accent.copy(alpha = 0.45f), shape),
     ) {
         Column(Modifier.fillMaxWidth().padding(start = 14.dp, end = 14.dp, top = 12.dp, bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-            Text("A NEW VERSION", style = MaterialTheme.typography.labelSmall, letterSpacing = 1.2.sp, color = accent)
+            Text("A new version", style = MaterialTheme.typography.labelSmall, color = accent)
             when (state) {
                 is StoreUpdate.State.Downloading -> {
                     Text("Downloading the update…", style = MaterialTheme.typography.titleSmall)

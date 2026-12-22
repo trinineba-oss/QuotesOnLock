@@ -27,7 +27,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -214,7 +213,7 @@ fun HelpScreen(
         else -> "Help"
     }
     val focus = LocalFocusManager.current
-    Scaffold { padding ->
+    Scaffold(containerColor = roomVeil(), contentColor = MaterialTheme.colorScheme.onBackground) { padding ->
         LazyColumn(
             Modifier.fillMaxSize().padding(padding),
             contentPadding = PaddingValues(16.dp),
@@ -272,7 +271,7 @@ fun HelpScreen(
                                         row.forEach { t ->
                                             Column(
                                                 Modifier.weight(1f).heightIn(min = 64.dp).clip(RoundedCornerShape(14.dp))
-                                                    .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                                                    .background(MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.8f))
                                                     .clickable(onClickLabel = "Help with " + t.title) { open("topic:" + t.key) }
                                                     .padding(12.dp),
                                             ) {
@@ -378,19 +377,19 @@ fun LazyListScope.helpResults(
     items(r.settings.take(settingsCap), key = { "hs-" + it.title }) { s ->
         if (s.toggle == "lock") {
             Row(
-                Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.8f))
                     .clickable(onClickLabel = "Open " + s.where) { onRoute(s.route) }.padding(horizontal = 14.dp, vertical = 10.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column(Modifier.weight(1f)) {
-                    HelpKind("SETTING")
+                    HelpKind("Setting")
                     Text(s.title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
                     Text(if (lockOn) "On · " + s.where else "Off · " + s.where, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 Switch(checked = lockOn, onCheckedChange = onLock)
             }
         } else {
-            HelpRow(s.title, s.where, kind = "SETTING") { onRoute(s.route) }
+            HelpRow(s.title, s.where, kind = "Setting") { onRoute(s.route) }
         }
     }
     items(r.articles.take(articlesCap), key = { "hr-" + it.key }) { a -> HelpRow(a.title, a.summary, kind = "HELP") { onArticle(a.key) } }
@@ -399,7 +398,7 @@ fun LazyListScope.helpResults(
 @Composable
 private fun LockSwitchRow(on: Boolean, onLock: (Boolean) -> Unit) {
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh).padding(horizontal = 14.dp, vertical = 10.dp),
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.8f)).padding(horizontal = 14.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {
@@ -412,13 +411,11 @@ private fun LockSwitchRow(on: Boolean, onLock: (Boolean) -> Unit) {
 
 @Composable
 private fun HelpKind(text: String) {
-    Text(text, style = MaterialTheme.typography.labelSmall, letterSpacing = 1.sp, color = MaterialTheme.colorScheme.primary)
+    Text(text, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
 }
 
 @Composable
-internal fun HelpLabel(text: String) {
-    Text(text.uppercase(), style = MaterialTheme.typography.labelMedium, letterSpacing = 1.4.sp, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 6.dp))
-}
+internal fun HelpLabel(text: String) = RoomLabel(text)
 
 /** "What else can it do?" on Help home: an invitation, edged in the accent colour. */
 @Composable
@@ -426,7 +423,7 @@ private fun FeaturesEntry(title: String, summary: String, onClick: () -> Unit) {
     Row(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp))
             .border(1.5.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(14.dp))
-            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+            .background(MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.8f))
             .clickable(onClick = onClick).padding(horizontal = 14.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -445,7 +442,7 @@ private fun FeaturesEntry(title: String, summary: String, onClick: () -> Unit) {
 @Composable
 private fun FeatureRow(f: HelpPart.Feature, simple: Boolean, onClick: () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh)
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.8f))
             .clickable(onClickLabel = "Open " + f.name, onClick = onClick).padding(horizontal = 14.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -453,7 +450,7 @@ private fun FeatureRow(f: HelpPart.Feature, simple: Boolean, onClick: () -> Unit
             Text(f.name, style = MaterialTheme.typography.bodyLarge)
             Text(f.line, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Text(
-                (if (simple) f.whereSimple else f.where).uppercase(),
+                (if (simple) f.whereSimple else f.where),
                 style = MaterialTheme.typography.labelSmall, letterSpacing = 0.6.sp, color = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.padding(top = 3.dp),
             )
@@ -465,7 +462,7 @@ private fun FeatureRow(f: HelpPart.Feature, simple: Boolean, onClick: () -> Unit
 @Composable
 private fun HelpRow(title: String, subtitle: String?, kind: String? = null, onClick: () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh)
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.8f))
             .clickable(onClick = onClick).padding(horizontal = 14.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {

@@ -115,7 +115,7 @@ internal fun HavenHourCard(part: HavenLake.Part, onOpen: (String) -> Unit) {
     SoftCard(onClick = { onOpen(offer.tool) }, modifier = Modifier.fillMaxWidth()) {
         Row(Modifier.padding(start = 18.dp, end = 14.dp, top = 14.dp, bottom = 16.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text(part.label.uppercase(), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary, letterSpacing = 1.2.sp)
+                Text(part.label, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
                 Spacer(Modifier.height(4.dp))
                 Text(offer.title, fontFamily = BookSerif, fontSize = 23.sp, color = MaterialTheme.colorScheme.onSurface)
                 Text(offer.line, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)

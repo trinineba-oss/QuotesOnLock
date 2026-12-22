@@ -1,5 +1,7 @@
 package com.trinineba.quotesonlock
 
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import android.Manifest
 import android.app.WallpaperManager
 import android.content.ActivityNotFoundException
@@ -67,7 +69,6 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.Typography
 import androidx.compose.material3.CardDefaults
@@ -248,7 +249,7 @@ internal fun FoldingCard(
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(label.uppercase(), style = MaterialTheme.typography.labelSmall, letterSpacing = 1.2.sp, color = accent, maxLines = 1)
+            Text(label, style = MaterialTheme.typography.labelSmall, color = accent, maxLines = 1)
             if (folded && teaser != null) {
                 Text(
                     "  ·  $teaser",
@@ -293,7 +294,7 @@ internal fun SettingsCard(title: String, content: @Composable ColumnScope.() -> 
     SoftCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(
-                title.uppercase(),
+                title,
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.primary,
             )
@@ -434,7 +435,7 @@ internal fun LabeledSlider(
     Row(verticalAlignment = Alignment.CenterVertically) {
         Text(label, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.width(78.dp))
         Slider(value = current, onValueChange = onChange, onValueChangeFinished = onDone, valueRange = range, modifier = Modifier.weight(1f))
-        Text(value, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.width(48.dp), textAlign = TextAlign.End)
+        Text(value, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.width(66.dp), textAlign = TextAlign.End, maxLines = 1, softWrap = false)
     }
 }
 
@@ -680,4 +681,91 @@ internal fun MoreRow(title: String, subtitle: String, onClick: () -> Unit) {
         Text("$title ›", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
         Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
+}
+
+/** Rows that belong together, in one quiet panel with hairlines between them instead of a card each. */
+@Composable
+internal fun RowPanel(content: @Composable ColumnScope.() -> Unit) {
+    Column(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.55f))
+            .padding(horizontal = 14.dp),
+        content = content,
+    )
+}
+
+/** One row in a [RowPanel]: a line icon, a title and what it is, and a chevron. [first] has no hairline above. */
+@Composable
+internal fun PanelRow(@DrawableRes icon: Int, title: String, subtitle: String, first: Boolean = false, onClick: () -> Unit) {
+    if (!first) androidx.compose.material3.HorizontalDivider(color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f))
+    Row(
+        Modifier.fillMaxWidth().heightIn(min = 56.dp).clickable(onClickLabel = title, onClick = onClick).padding(vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(painterResource(icon), contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(20.dp))
+        Column(Modifier.padding(start = 14.dp).weight(1f)) {
+            Text(title, style = MaterialTheme.typography.bodyLarge)
+            Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        Text("›", fontSize = 18.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(start = 10.dp))
+    }
+}
+
+/** The one section heading, in every room: sentence case, quiet, in the theme's accent. */
+@Composable
+internal fun RoomLabel(text: String, modifier: Modifier = Modifier) {
+    Text(text, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary, modifier = modifier.padding(top = 6.dp).semantics { heading() })
+}
+
+/**
+ * The one card for something to read or follow: a title in the book face, what it is, a line of [meta], and at the side
+ * a still from one of the app's own drawings when [refs] (idea titles, in order) has one. [progress] is 0 to 1, or null.
+ */
+@Composable
+internal fun RoomCard(title: String, about: String, meta: String, refs: List<String> = emptyList(), progress: Float? = null, onClickLabel: String = "Open $title", action: (@Composable () -> Unit)? = null, onClick: () -> Unit) {
+    val drawn = remember(refs) { refs.firstOrNull { HowMotion.of(it) != null } }
+    Column(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.72f))
+            .clickable(onClickLabel = onClickLabel, onClick = onClick).padding(horizontal = 16.dp, vertical = 14.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(title, fontFamily = BookSerif, fontSize = 20.sp, lineHeight = 25.sp)
+                Text(about, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            drawn?.let { SceneStill(it, HowMotion.of(it)!!, Modifier.padding(start = 12.dp).width(104.dp), words = false) }
+        }
+        progress?.let { p ->
+            Box(Modifier.fillMaxWidth().height(3.dp).clip(RoundedCornerShape(2.dp)).background(MaterialTheme.colorScheme.outlineVariant)) {
+                Box(Modifier.fillMaxWidth(p.coerceIn(0.04f, 1f)).height(3.dp).background(MaterialTheme.colorScheme.primary))
+            }
+        }
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(meta, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
+            action?.invoke()
+        }
+    }
+}
+
+/** Behind long reading: the picture stays, but dimmed enough that a page of small serif type is easy on the eyes. */
+@Composable
+internal fun readingPaper(): Color = MaterialTheme.colorScheme.surface.copy(alpha = 0.78f)
+
+/** The faint wash behind a room's list, so its first lines and headings read over a bright patch of the picture. */
+@Composable
+internal fun roomVeil(): Color = MaterialTheme.colorScheme.surface.copy(alpha = 0.34f)
+
+/** The filled button, without the soft text shadow the picture themes use: on a solid button it only looks smudged. */
+@Composable
+internal fun Button(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    shape: androidx.compose.ui.graphics.Shape = androidx.compose.material3.ButtonDefaults.shape,
+    colors: androidx.compose.material3.ButtonColors = androidx.compose.material3.ButtonDefaults.buttonColors(),
+    contentPadding: androidx.compose.foundation.layout.PaddingValues = androidx.compose.material3.ButtonDefaults.ContentPadding,
+    content: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit,
+) = androidx.compose.material3.Button(onClick, modifier, enabled, shape, colors, contentPadding = contentPadding) {
+    val row = this
+    androidx.compose.material3.ProvideTextStyle(androidx.compose.ui.text.TextStyle(shadow = androidx.compose.ui.graphics.Shadow.None)) { row.content() }
 }

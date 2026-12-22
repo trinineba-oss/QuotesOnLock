@@ -107,12 +107,12 @@ fun OnThisDayScreen(onBack: () -> Unit, onOpenAuthor: (String) -> Unit) {
         entries.forEach { e ->
             item(key = "e-${e.monthDay}-${e.year}-${e.title}") {
                 Column(
-                    Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh).padding(14.dp),
+                    Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.8f)).padding(14.dp),
                     verticalArrangement = Arrangement.spacedBy(5.dp),
                 ) {
                     Text(
-                        when (e.kind) { "b" -> "BORN · ${e.yearLabel}"; "d" -> "DIED · ${e.yearLabel}"; else -> e.yearLabel },
-                        style = MaterialTheme.typography.labelSmall, letterSpacing = 1.2.sp, color = MaterialTheme.colorScheme.primary,
+                        when (e.kind) { "b" -> "Born · ${e.yearLabel}"; "d" -> "Died · ${e.yearLabel}"; else -> e.yearLabel },
+                        style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary,
                     )
                     Text(e.title, fontFamily = BookSerif, fontSize = 17.sp)
                     Text(e.text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)

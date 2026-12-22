@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -66,7 +65,7 @@ fun WhatsNewCard(notes: WhatsNew.Notes, onShow: () -> Unit, onDismiss: () -> Uni
             .border(1.dp, accent.copy(alpha = 0.45f), shape),
     ) {
         Column(Modifier.fillMaxWidth().padding(start = 14.dp, end = 14.dp, top = 12.dp, bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-            Text("NEW", style = MaterialTheme.typography.labelSmall, letterSpacing = 1.2.sp, color = accent)
+            Text("New", style = MaterialTheme.typography.labelSmall, color = accent)
             Text(notes.lines.firstOrNull().orEmpty(), style = MaterialTheme.typography.titleSmall)
             notes.lines.drop(1).forEach { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 4.dp)) {

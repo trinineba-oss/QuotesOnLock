@@ -127,7 +127,7 @@ fun WordSheetHost() {
             Modifier.fillMaxWidth().padding(horizontal = 20.dp).padding(bottom = 28.dp).verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Text("THE WORD BEHIND THE WORD", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary, letterSpacing = 1.2.sp)
+            Text("The word behind the word", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                 Text(w.original, fontSize = if (w.original.length <= 4) 44.sp else 28.sp, fontFamily = BookSerif)
                 Column {
@@ -197,7 +197,7 @@ fun ThemesScreen(onBack: () -> Unit, onOpenAuthor: (String) -> Unit) {
     val themes = remember { IdeaThemes.all(context) }
     var chosen by rememberSaveable { mutableStateOf(themes.firstOrNull()?.name.orEmpty()) }
     val theme = themes.firstOrNull { it.name == chosen } ?: return
-    Scaffold { inner ->
+    Scaffold(containerColor = roomVeil(), contentColor = MaterialTheme.colorScheme.onBackground) { inner ->
         LazyColumn(
             Modifier.fillMaxSize().padding(inner),
             contentPadding = PaddingValues(16.dp),
@@ -221,9 +221,8 @@ fun ThemesScreen(onBack: () -> Unit, onOpenAuthor: (String) -> Unit) {
             items(theme.voices, key = { theme.name + it.text.hashCode() }) { v ->
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text(
-                        "${v.era} · ${v.place}".uppercase(),
+                        "${v.era} · ${v.place}",
                         style = MaterialTheme.typography.labelSmall,
-                        letterSpacing = 1.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     VoiceCard(v.text, v.byline, onOpenAuthor)
@@ -236,7 +235,7 @@ fun ThemesScreen(onBack: () -> Unit, onOpenAuthor: (String) -> Unit) {
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.35f)),
                 ) {
                     Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Text("HOW THE IDEA CHANGED", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary, letterSpacing = 1.2.sp)
+                        Text("How the idea changed", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
                         Text(theme.note, style = MaterialTheme.typography.bodyMedium, lineHeight = 22.sp)
                         Text("Written for the app", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
@@ -328,10 +327,10 @@ fun AuthorInfluences(author: String, onOpenThread: (Int) -> Unit) {
 private fun InfluenceLine(label: String, names: List<Pair<String, Int>>, onOpenThread: (Int) -> Unit) {
     if (names.isEmpty()) return
     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(label, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 4.dp))
+        Text(label, style = MaterialTheme.typography.bodySmall, modifier = Modifier.align(androidx.compose.ui.Alignment.CenterVertically))
         names.forEach { (name, t) ->
             Surface(onClick = { onOpenThread(t) }, shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)) {
-                Text("$name ›", style = MaterialTheme.typography.labelMedium, modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp))
+                Text("$name ›", style = MaterialTheme.typography.labelMedium, modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp))
             }
         }
     }
@@ -344,7 +343,7 @@ fun InfluencesScreen(start: Int?, onBack: () -> Unit, onOpenAuthor: (String) -> 
     var open by rememberSaveable { mutableStateOf(start ?: -1) }
     val thread = threads.getOrNull(open)
     BackHandler { if (thread != null && start == null) open = -1 else onBack() }
-    Scaffold { inner ->
+    Scaffold(containerColor = roomVeil(), contentColor = MaterialTheme.colorScheme.onBackground) { inner ->
         LazyColumn(
             Modifier.fillMaxSize().padding(inner),
             contentPadding = PaddingValues(16.dp),
@@ -379,9 +378,8 @@ fun InfluencesScreen(start: Int?, onBack: () -> Unit, onOpenAuthor: (String) -> 
                     item(key = "n$i") {
                         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             Text(
-                                "${n.author} · ${n.whenText}".uppercase(),
+                                "${n.author} · ${n.whenText}",
                                 style = MaterialTheme.typography.labelSmall,
-                                letterSpacing = 1.sp,
                                 color = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.clickable(onClickLabel = "All quotes by ${n.author}") { onOpenAuthor(n.author) },
                             )

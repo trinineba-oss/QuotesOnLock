@@ -39,7 +39,6 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -322,7 +321,7 @@ fun LookScreen(scene: LookScene, onBack: () -> Unit, onFinished: () -> Unit) {
 
     val words: @Composable (Modifier) -> Unit = { mod ->
         Column(mod, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text("STEP ${step + 1} OF ${scene.steps.size} · ${label.uppercase()}", color = Color(0xFFF2C94C), style = MaterialTheme.typography.labelSmall, letterSpacing = 1.3.sp)
+            Text("Step ${step + 1} of ${scene.steps.size} · ${label}", color = Color(0xFFF2C94C), style = MaterialTheme.typography.labelSmall)
             Text(text, color = Color.White, fontFamily = BookSerif, fontSize = 18.sp, lineHeight = 27.sp)
             if (last) {
                 Text("“${scene.quote}”", color = Color(0xFFF6E2A0), fontFamily = BookSerif, fontStyle = FontStyle.Italic, fontSize = 15.sp, lineHeight = 22.sp)
@@ -499,11 +498,11 @@ fun WorryScreen(prefs: QuotePrefs, onBack: () -> Unit, onStart: () -> Unit, askN
             }
         }
         if (list.isNotEmpty()) {
-            item { Text("KEPT FOR LATER · ${list.size}", style = MaterialTheme.typography.labelMedium, letterSpacing = 1.2.sp, color = MaterialTheme.colorScheme.primary) }
+            item { Text("Kept for later · ${list.size}", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary) }
             list.forEach { w ->
                 item(key = "w-${w.id}") {
                     Row(
-                        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh).padding(start = 14.dp),
+                        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.8f)).padding(start = 14.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(w.text, fontFamily = BookSerif, fontSize = 15.sp, modifier = Modifier.weight(1f).padding(vertical = 10.dp))
@@ -513,7 +512,7 @@ fun WorryScreen(prefs: QuotePrefs, onBack: () -> Unit, onStart: () -> Unit, askN
             }
             item { Button(onClick = onStart, modifier = Modifier.fillMaxWidth()) { Text("Look at them now") } }
         }
-        item { Text("MY WORRY TIME", style = MaterialTheme.typography.labelMedium, letterSpacing = 1.2.sp, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 8.dp)) }
+        item { Text("My worry time", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 8.dp)) }
         item {
             SettingsCard("A gentle reminder") {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -586,7 +585,7 @@ fun WorryTimeScreen(prefs: QuotePrefs, onBack: () -> Unit) {
         item {
             Text(
                 w.text, fontFamily = BookSerif, fontSize = 19.sp,
-                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh).padding(14.dp),
+                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.8f)).padding(14.dp),
             )
         }
         item {
