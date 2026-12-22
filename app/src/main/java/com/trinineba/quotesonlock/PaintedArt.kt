@@ -44,6 +44,25 @@ object PaintedArt {
         else -> null
     }
 
+    /** The shade that lets text read over a painting: a touch at the top, a little more at the foot. */
+    internal val SHADE = intArrayOf(0x3D000000, 0x00000000, 0x00000000, 0x26000000, 0x66000000)
+
+    /** Lifts a painting that came out dull: a little more light ([gain]) and richer colour ([sat]). */
+    internal fun lift(theme: AppTheme): android.graphics.ColorMatrixColorFilter? {
+        val (gain, sat) = when (theme) {
+            AppTheme.SNOW -> 1.24f to 1.3f
+            AppTheme.P_PLAINS -> 1.16f to 1.22f
+            AppTheme.L_MEADOW, AppTheme.P_TETONS, AppTheme.P_MAROON, AppTheme.P_LAKEDUSK, AppTheme.P_SUNFLOWERS -> 1.08f to 1.14f
+            // pale skies: richer colour only, or the brushwork burns out
+            AppTheme.P_SNOW, AppTheme.P_BIGSUR, AppTheme.P_MONUMENT, AppTheme.P_AUTUMN, AppTheme.L_BLOSSOM -> 1f to 1.25f
+            else -> return null
+        }
+        val m = android.graphics.ColorMatrix().apply { setSaturation(sat) }
+        m.postConcat(android.graphics.ColorMatrix().apply { setScale(gain, gain, gain, 1f) })
+        return android.graphics.ColorMatrixColorFilter(m)
+    }
+
+    private var liftFor: AppTheme? = null
     private var key = ""
     private var bitmap: Bitmap? = null
     private val paint = Paint(Paint.FILTER_BITMAP_FLAG or Paint.ANTI_ALIAS_FLAG)
@@ -76,12 +95,13 @@ object PaintedArt {
         val dy = (h - b.height * cover) / 2f + h * 0.012f * cos(2 * PI * t / 71.0).toFloat()
         matrix.setScale(cover, cover)
         matrix.postTranslate(dx, dy)
+        if (liftFor != theme) { paint.colorFilter = lift(theme); liftFor = theme }
         canvas.drawBitmap(b, matrix, paint)
         val sk = "${w.toInt()}x${h.toInt()}"
         if (sk != shadeKey) {
             shade.shader = LinearGradient(
                 0f, 0f, 0f, h,
-                intArrayOf(0x66000000, 0x00000000, 0x00000000, 0x59000000, 0x99000000.toInt()),
+                SHADE,
                 floatArrayOf(0f, 0.22f, 0.45f, 0.72f, 1f), Shader.TileMode.CLAMP,
             )
             shadeKey = sk

@@ -59,6 +59,7 @@ object ThemeGroups {
             "Night skies" to listOf(AppTheme.STARRY, AppTheme.AURORA, AppTheme.SPACE, AppTheme.LANTERNS, AppTheme.NIGHT_DRIVE, AppTheme.NIGHT_TRAIN, AppTheme.ORRERY),
             "Yoga & stillness" to listOf(AppTheme.OM, AppTheme.CHAKRA, AppTheme.LOTUS, AppTheme.ASHRAM, AppTheme.YANTRA),
             "Literary" to listOf(AppTheme.BOOKSHOP, AppTheme.ATTIC, AppTheme.STUDY, AppTheme.MOORS, AppTheme.SECRET_GARDEN, AppTheme.RABBIT_HOLE, AppTheme.WIZARD),
+            "Caribbean" to listOf(AppTheme.PAPA_BOIS, AppTheme.LA_DIABLESSE, AppTheme.SOUCOUYANT, AppTheme.DIVALI),
             "Evey" to listOf(AppTheme.EVEY),
             "Light & glow" to listOf(AppTheme.LIGHTBOX, AppTheme.GLASS, AppTheme.PUPPETS, AppTheme.NEON, AppTheme.DECO, AppTheme.SUNSET, AppTheme.FIREFLY_SHAPES, AppTheme.TERMINAL, AppTheme.L_BAR),
             "Motivation" to listOf(AppTheme.WORDS, AppTheme.AFFIRM, AppTheme.YOU_ARE, AppTheme.IRON_HOUR),

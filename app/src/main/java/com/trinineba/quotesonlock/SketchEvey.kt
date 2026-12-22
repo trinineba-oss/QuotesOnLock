@@ -44,8 +44,7 @@ internal class EveyScene : SketchScene() {
         // the window, a dusky evening outside
         k.fs(hex(0x5a3a22)); k.fillRect(wx - 30f, wy - 30f, ww + 60f, wh + 70f)
         k.fs(k.lin(0f, wy, 0f, wy + wh, 0f to hex(0x1c2546), .6f to hex(0x5b4a6e), 1f to hex(0xd89a78))); k.fillRect(wx, wy, ww, wh)
-        k.fs(hex(0xfdf3d8)); ell(k, wx + ww * .72f, wy + 140f, 34f, 34f)
-        k.fs(hex(0x2a2f52)); ell(k, wx + ww * .72f + 14f, wy + 130f, 30f, 30f)
+        glow(k, wx + ww * .78f, wy + wh * .56f, 120f, rgb(253, 243, 216), 0.25f); k.fs(hex(0xfdf3d8)); crescent(k, wx + ww * .78f, wy + wh * .56f, 34f)
         k.fs(hex(0x2b2236)); k.beginPath(); k.moveTo(wx, wy + wh)
         run { var x = 0f; while (x <= ww) { k.lineTo(wx + x, wy + wh - 70f - 30f * sinf(x * .03f) - 20f * sinf(x * .11f)); x += 20f } }
         k.lineTo(wx + ww, wy + wh); k.fill()

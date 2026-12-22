@@ -268,6 +268,8 @@ internal class GardenScene : SketchScene() {
         val r = Rnd(31)
         k.ss(hex(0x5a3a3a)); k.cap = android.graphics.Paint.Cap.ROUND
         fun twig(x0: Float, y0: Float, x1: Float, y1: Float, w: Float) { k.lw = w; k.beginPath(); k.moveTo(x0, y0); k.quadTo((x0 + x1) / 2 + 20f, (y0 + y1) / 2 - 30f, x1, y1); k.stroke() }
+        // the branch comes in under the clock
+        k.save(); k.translate(0f, 350f)
         twig(-40f, 160f, 420f, 430f, 26f); twig(150f, 270f, 260f, 520f, 12f); twig(300f, 360f, 520f, 300f, 10f); twig(380f, 420f, 640f, 560f, 9f); twig(60f, 200f, 120f, 40f, 10f)
         k.ss(rgba(255, 220, 220, .25f)); k.lw = 4f; k.beginPath(); k.moveTo(-40f, 150f); k.quadTo(200f, 250f, 410f, 420f); k.stroke()
         // blossoms in clusters, buds, a few leaves
@@ -285,6 +287,7 @@ internal class GardenScene : SketchScene() {
         }
         k.fs(rgba(110, 150, 90, .85f))
         for (e in arrayOf(floatArrayOf(300f, 400f, 0.8f), floatArrayOf(470f, 330f, -0.4f), floatArrayOf(180f, 460f, 2.2f))) ell(k, e[0], e[1], 40f, 14f, e[2])
+        k.restore()
         // cosmos at the foot (their heads kept above the tab bar): stems, feathery leaves, open flowers
         for (f in FLOWERS) {
             val x = f[0]; val y = f[1]
@@ -448,6 +451,6 @@ internal class GardenScene : SketchScene() {
             floatArrayOf(980f, 1990f, 60f, 0xf8c6d8.toFloat()), floatArrayOf(90f, 2010f, 58f, 0xf39bbd.toFloat()),
         )
         /** Where butterflies come to rest: the white cosmos, and a blossom on the branch. */
-        val PERCH = floatArrayOf(520f, 1930f, 372f, 440f)
+        val PERCH = floatArrayOf(520f, 1930f, 372f, 790f)
     }
 }

@@ -50,8 +50,7 @@ internal class OrreryScene : SketchScene() {
             while (x <= 216f) { c.lineTo(x, 318f - 6f * abs(sinf(x * .2f)) - (if (x > 150f && x < 160f) 18f else 0f) - (if (x > 120f && x < 132f) 9f else 0f)); x += 4f }
             c.lineTo(216f, 330f); c.fill()
             c.fs(rgba(255, 245, 220, .8f)); for (i in 0 until 14) c.fillRect(88f + hashD(i * 3.3f) * 124f, 150f + hashD(i * 8.1f) * 90f, .7f, .7f)
-            c.fs(hex(0xf6ead0)); c.dot(116f, 178f, 7f)
-            c.fs(hex(0x2f2350)); c.dot(119f, 176f, 6.4f)
+            glowAt(c, 116f, 180f, 22f, 0xf6ead0, .22f); c.fs(hex(0xf6ead0)); crescent(c, 116f, 180f, 7.5f)
         }
         c.ss(hex(0x0d0a07)); c.lw = 3f; c.line(150f, 84f, 150f, 330f); c.line(84f, 210f, 216f, 210f); c.line(84f, 270f, 216f, 270f)
         c.lw = 6f; c.stroke(archPath())

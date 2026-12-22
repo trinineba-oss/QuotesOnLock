@@ -111,7 +111,7 @@ enum class AppTheme(
         "rainnight", "Rainy night", "Rain on the glass", R.drawable.notif_frame_rain_night, 0xFF141A2A.toInt(),
         0xFFFFFFFF.toInt(), 0xFFFFC27A.toInt(),
     ),
-    /** A window streaming with rain, a cat asleep on the sill, a steaming mug and one warm lamp ([NookArt]). */
+    /** A window streaming with rain, a cat watching it, a steaming mug and one warm lamp ([NookScene]). */
     NOOK(
         "nook", "Reading nook", "Rain, steam and a sleeping cat", R.drawable.notif_frame_nook, 0xFF1A120D.toInt(),
         0xFFFFF2E2.toInt(), 0xFFF3A957.toInt(),
@@ -431,6 +431,26 @@ enum class AppTheme(
         "iron_hour", "Iron hour", "A phrase for every set, on the beat", R.drawable.notif_frame_iron_hour, 0xFF101012.toInt(),
         0xFFEEEAE4.toInt(), 0xFFE8572E.toInt(),
     ),
+    /** The old guardian of the Trinidad forest with his cow horn and a deer beside him, leaves and a blue morpho drifting past. */
+    PAPA_BOIS(
+        "papa_bois", "Papa Bois", "Leaves fall and a morpho drifts by", R.drawable.notif_frame_papa_bois, 0xFF0B2012.toInt(),
+        0xFFEFF7E6.toInt(), 0xFFD8E88A.toInt(),
+    ),
+    /** La Diablesse on the cane road by moonlight, her wide hat low and one cow foot under the lace. */
+    LA_DIABLESSE(
+        "la_diablesse", "La Diablesse", "Cane sways under a full moon", R.drawable.notif_frame_la_diablesse, 0xFF121A38.toInt(),
+        0xFFF0F2FF.toInt(), 0xFFE9B7A0.toInt(),
+    ),
+    /** A village of board houses at nightfall, and the soucouyant crossing over the roofs as a ball of fire. */
+    SOUCOUYANT(
+        "soucouyant", "Soucouyant", "A ball of fire over the village", R.drawable.notif_frame_soucouyant, 0xFF1E1230.toInt(),
+        0xFFFFF0E4.toInt(), 0xFFFFAE70.toInt(),
+    ),
+    /** Divali: bamboo arches of lit deyas, a rangoli, and a mother and child lighting one more. */
+    DIVALI(
+        "divali_night", "Divali night", "Deyas flicker round the rangoli", R.drawable.notif_frame_divali_night, 0xFF1C0E14.toInt(),
+        0xFFFFF3E2.toInt(), 0xFFFFC873.toInt(),
+    ),
     /** Leonardo's Vitruvian Man, from a photograph of the drawing; the circle and square can glow softly, as if by candlelight. */
     VITRUVIAN(
         "vitruvian", "Vitruvian Man", "A slow breath of candlelight", R.drawable.notif_frame_vitruvian, 0xFFF6ECD6.toInt(),
@@ -680,6 +700,10 @@ fun AppTheme.colorScheme(cardOpacity: Float): ColorScheme? = when (this) {
     AppTheme.AFFIRM -> calmScheme(true, 0xFFF6C4B8, 0xFF3A2A48, 0xFFFFF7F0, 0xFFE8D6E4, cardOpacity)
     AppTheme.YOU_ARE -> calmScheme(true, 0xFFF2A7B8, 0xFF4A1E2C, 0xFFFFF2F0, 0xFFF0D0D6, cardOpacity)
     AppTheme.IRON_HOUR -> calmScheme(true, 0xFFE8572E, 0xFF101012, 0xFFEEEAE4, 0xFFC9C2B8, cardOpacity)
+    AppTheme.PAPA_BOIS -> calmScheme(true, 0xFFD8E88A, 0xFF0B2012, 0xFFEFF7E6, 0xFFC6D8BC, cardOpacity)
+    AppTheme.LA_DIABLESSE -> calmScheme(true, 0xFFE9B7A0, 0xFF121A38, 0xFFF0F2FF, 0xFFC9D0EA, cardOpacity)
+    AppTheme.SOUCOUYANT -> calmScheme(true, 0xFFFFAE70, 0xFF1E1230, 0xFFFFF0E4, 0xFFE2CCD0, cardOpacity)
+    AppTheme.DIVALI -> calmScheme(true, 0xFFFFC873, 0xFF1C0E14, 0xFFFFF3E2, 0xFFE6CFBC, cardOpacity)
     AppTheme.NIGHT_DRIVE -> calmScheme(true, 0xFFFFB46A, 0xFF0B1026, 0xFFFFFFFF, 0xFFD6D4E4, cardOpacity)
     AppTheme.TERMINAL -> calmScheme(true, 0xFF6EFFAA, 0xFF020A06, 0xFFE6FFEE, 0xFFA8D8B8, cardOpacity)
     AppTheme.CHAKRA -> calmScheme(true, 0xFFC89CFF, 0xFF0C0A24, 0xFFF4EEFF, 0xFFD2C8EE, cardOpacity)
@@ -766,7 +790,7 @@ fun AppTheme.typography(base: Typography): Typography = when (this) {
     AppTheme.BLACK -> base.map(headings = { it.copy(fontFamily = BookSerif) }, all = { it })
     AppTheme.STARRY, AppTheme.AURORA, AppTheme.SPACE, AppTheme.WATER, AppTheme.RAIN, AppTheme.RAIN_NIGHT, AppTheme.NOOK,
     AppTheme.CYANOTYPE, AppTheme.PUPPETS, AppTheme.NEON, AppTheme.WOODCUT, AppTheme.DECO, AppTheme.SUNSET, AppTheme.FIREFLY_SHAPES, AppTheme.GLASS, AppTheme.LIGHTBOX,
-    AppTheme.BOOKSHOP, AppTheme.ATTIC, AppTheme.MOORS, AppTheme.RABBIT_HOLE, AppTheme.STUDY, AppTheme.WIZARD, AppTheme.EVEY, AppTheme.MELTING, AppTheme.NIGHT_DRIVE, AppTheme.TERMINAL, AppTheme.CHAKRA, AppTheme.LOTUS, AppTheme.OM, AppTheme.ASHRAM, AppTheme.YANTRA, AppTheme.NIGHT_TRAIN, AppTheme.LIGHTHOUSE, AppTheme.ORRERY, AppTheme.WHALE, AppTheme.WORDS, AppTheme.AFFIRM, AppTheme.YOU_ARE, AppTheme.IRON_HOUR,
+    AppTheme.BOOKSHOP, AppTheme.ATTIC, AppTheme.MOORS, AppTheme.RABBIT_HOLE, AppTheme.STUDY, AppTheme.WIZARD, AppTheme.EVEY, AppTheme.MELTING, AppTheme.NIGHT_DRIVE, AppTheme.TERMINAL, AppTheme.CHAKRA, AppTheme.LOTUS, AppTheme.OM, AppTheme.ASHRAM, AppTheme.YANTRA, AppTheme.NIGHT_TRAIN, AppTheme.LIGHTHOUSE, AppTheme.ORRERY, AppTheme.WHALE, AppTheme.WORDS, AppTheme.AFFIRM, AppTheme.YOU_ARE, AppTheme.IRON_HOUR, AppTheme.PAPA_BOIS, AppTheme.LA_DIABLESSE, AppTheme.SOUCOUYANT, AppTheme.DIVALI,
     AppTheme.SNOW, AppTheme.CANDLE, AppTheme.FIREFLIES, AppTheme.LAVENDER, AppTheme.WAVES, AppTheme.DROP, AppTheme.JELLY, AppTheme.MOUNTAINS, AppTheme.LANTERNS, AppTheme.LEAVES, AppTheme.SEA, AppTheme.P_TETONS, AppTheme.P_MAROON, AppTheme.P_BIGSUR, AppTheme.P_MONUMENT, AppTheme.P_LAKEDUSK, AppTheme.P_AUTUMN, AppTheme.P_SNOW, AppTheme.P_SUNFLOWERS, AppTheme.P_PLAINS, AppTheme.L_BLOSSOM, AppTheme.L_LANTERNS, AppTheme.L_MEADOW, AppTheme.L_CANDLE, AppTheme.L_SPACE, AppTheme.L_BAR, AppTheme.L_KISS -> base.map(
         headings = { it.copy(fontFamily = BookSerif) },
         all = { it.copy(shadow = Shadow(Color(0xE6000000), Offset(0f, 2f), 8f)) },
@@ -836,7 +860,7 @@ private fun ThemeArtwork(theme: AppTheme, animate: Boolean, auroraIntensity: Flo
         AppTheme.PINKFLIES -> ButterflyBackground(animate)
         AppTheme.BUTTERFLY, AppTheme.ONE_LINE, AppTheme.CYANOTYPE, AppTheme.PUPPETS, AppTheme.NEON, AppTheme.WOODCUT, AppTheme.ENGRAVING, AppTheme.DECO, AppTheme.MANUSCRIPT, AppTheme.RISO, AppTheme.SUNSET, AppTheme.INK_WASH, AppTheme.FIREFLY_SHAPES, AppTheme.WIND, AppTheme.GLASS, AppTheme.WOODBLOCK, AppTheme.LIGHTBOX,
         AppTheme.BOOKSHOP, AppTheme.ATTIC, AppTheme.MOORS, AppTheme.RABBIT_HOLE, AppTheme.STUDY, AppTheme.SECRET_GARDEN, AppTheme.WIZARD, AppTheme.EVEY, AppTheme.MELTING, AppTheme.NIGHT_DRIVE, AppTheme.TERMINAL, AppTheme.CHAKRA, AppTheme.LOTUS, AppTheme.OM, AppTheme.ASHRAM, AppTheme.YANTRA, AppTheme.L_BAR,
-        AppTheme.NIGHT_TRAIN, AppTheme.LIGHTHOUSE, AppTheme.ORRERY, AppTheme.WHALE, AppTheme.MORNING, AppTheme.CRANES, AppTheme.WORDS, AppTheme.AFFIRM, AppTheme.YOU_ARE, AppTheme.IRON_HOUR -> SketchBackground(theme, animate)
+        AppTheme.NIGHT_TRAIN, AppTheme.LIGHTHOUSE, AppTheme.ORRERY, AppTheme.WHALE, AppTheme.MORNING, AppTheme.CRANES, AppTheme.WORDS, AppTheme.AFFIRM, AppTheme.YOU_ARE, AppTheme.IRON_HOUR, AppTheme.PAPA_BOIS, AppTheme.LA_DIABLESSE, AppTheme.SOUCOUYANT, AppTheme.DIVALI -> SketchBackground(theme, animate)
         AppTheme.SPACE -> SpaceBackground(animate)
         AppTheme.WATER -> WaterBackground(animate)
         AppTheme.DROP -> DropBackground(animate)

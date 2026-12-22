@@ -122,10 +122,9 @@ internal class WordsScene : SketchScene() {
         // the horizon glow swells a little with each new word
         run { val l2 = fmod(t, dur); glowAt(k, 150f, 470f, 230f, 0xffaa64, .1f * sstep(0f, 1.6f, l2) * (1f - sstep(3f, 5f, l2))) }
         // mist drifting between the ridges
-        k.fs(rgba(255, 200, 190, .06f))
         for (i in 0 until 3) {
             val y = 470f + i * 34f; val x = fmod(t * (4f + i * 2f) + i * 90f, 500f) - 150f
-            k.oval(x, y, 140f, 8f); k.oval(x + 260f, y + 6f, 120f, 7f)
+            softOval(k, x, y, 170f, 15f, 0xffc8be, .2f); softOval(k, x + 260f, y + 6f, 150f, 13f, 0xffc8be, .17f)
         }
         // someone on the far ridge, watching the dawn
         k.fs(hex(0x2e1a36)); k.oval(222f, 455f, 2.2f, 2.4f)

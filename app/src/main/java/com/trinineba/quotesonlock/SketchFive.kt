@@ -57,7 +57,7 @@ internal class InkWashScene : SketchScene() {
         }
     }
 
-    private val far = listOf(peak(260f, 1180f, 520f, 300f, 3), peak(720f, 1150f, 690f, 320f, 7), peak(980f, 1220f, 380f, 240f, 11))
+    private val far = listOf(peak(260f, 1180f, 520f, 300f, 3), peak(720f, 1150f, 610f, 320f, 7), peak(980f, 1220f, 380f, 240f, 11))
     private val mid = listOf(peak(120f, 1560f, 420f, 260f, 13), peak(880f, 1600f, 360f, 300f, 17))
     private val pines: List<FloatArray>
     init {
@@ -68,24 +68,28 @@ internal class InkWashScene : SketchScene() {
     override val still = 12f
 
     /** The brush: dark at its edge and light inside (a boneless wash), bled into wet paper, fading into mist below. */
-    private fun wash(c: Sk, p: SPath, tone: Float, blur: Float, edge: Float) {
+    private fun wash(c: Sk, p: SPath, tone: Float, blur: Float, edge: Float, top: Float, foot: Float) {
+        c.saveLayer()
         c.blurred(blur * PREVIEW_BLUR) { c.fs(rgba(20, 20, 22, tone)); c.fill(p) }
         c.saved {
             c.clip(p)
             c.blurred((blur * 0.6f + 2f) * PREVIEW_BLUR) { c.lw = edge; c.ss(rgba(15, 15, 18, tone * 1.6f)); c.stroke(p) }
             c.fs(c.lin(0f, 900f, 0f, 1650f, 0f to rgba(242, 235, 219, 0f), 1f to rgba(242, 235, 219, .75f))); c.fillRect(-100f, 400f, SW + 200f, 1400f)
         }
+        // the foot dissolves into the mist: no wash ends in a line
+        c.op = Op.DST_OUT; c.fs(c.lin(0f, top, 0f, foot, 0f to rgba(0, 0, 0, 0f), .5f to rgba(0, 0, 0, .55f), .8f to rgba(0, 0, 0, .92f), 1f to rgba(0, 0, 0, 1f))); c.fillRect(-200f, top, SW + 400f, 1600f)
+        c.op = Op.OVER; c.restore()
     }
 
     private fun farLayer() = cached("far", SW, SH, 0.5f) { c ->
         // a pale moon, left as paper
-        c.blurred(6f * PREVIEW_BLUR) { c.ss(rgba(30, 30, 30, .12f)); c.lw = 6f; c.beginPath(); c.arc(820f, 420f, 70f, 0f, 7f); c.stroke() }
-        far.forEachIndexed { i, p -> wash(c, p, 0.2f + i * 0.04f, 7f, 18f) }
+        c.blurred(6f * PREVIEW_BLUR) { c.ss(rgba(30, 30, 30, .12f)); c.lw = 6f; c.beginPath(); c.arc(850f, 590f, 66f, 0f, 7f); c.stroke() }
+        far.forEachIndexed { i, p -> wash(c, p, 0.24f + i * 0.05f, 7f, 18f, 860f, 1130f) }
     }
 
     private fun midLayer() = cached("mid", SW, SH, 0.5f) { c ->
-        mid.forEachIndexed { i, p -> wash(c, p, 0.42f + i * 0.08f, 4f, 24f) }
-        wash(c, bluff, 0.55f, 3f, 26f)
+        mid.forEachIndexed { i, p -> wash(c, p, 0.42f + i * 0.08f, 4f, 24f, 1330f, 1540f) }
+        wash(c, bluff, 0.55f, 3f, 26f, 1440f, 1545f)
         // pines on the near left bluff: trunk strokes and dabbed needles
         c.blurred(1.2f * PREVIEW_BLUR) {
             for (pn in pines) {
@@ -136,8 +140,9 @@ internal class InkWashScene : SketchScene() {
             k.beginPath(); k.moveTo(x - 14f, y - f); k.quadTo(x - 4f, y - 4f, x, y); k.quadTo(x + 4f, y - 4f, x + 14f, y - f); k.stroke()
         }
         // the vermilion seal
-        k.fs(rgba(178, 34, 30, .88f)); k.fillRect(900f, 1830f, 74f, 74f); k.fs(hex(0xf2ebdb))
-        k.fillRect(912f, 1842f, 22f, 22f); k.fillRect(940f, 1842f, 22f, 50f); k.fillRect(912f, 1870f, 22f, 22f)
+        k.fs(rgba(178, 34, 30, .88f)); k.beginPath(); k.path.roundRect(898f, 1562f, 78f, 78f, 9f); k.fill()
+        // the character for "mountain", cut white
+        k.ss(hex(0xf2ebdb)); k.lw = 7f; k.cap = Paint.Cap.ROUND; k.line(937f, 1577f, 937f, 1622f); k.line(914f, 1594f, 914f, 1622f); k.line(960f, 1594f, 960f, 1622f); k.line(914f, 1622f, 960f, 1622f); k.cap = Paint.Cap.BUTT
     }
 }
 
@@ -168,8 +173,8 @@ internal class FireflyShapesScene : SketchScene() {
         val edge = ArrayList<FloatArray>()
         for (y in 0 until 585 step 2) for (x in 0 until 270 step 2) if (on(x, y)) {
             val e = !on(x - 3, y) || !on(x + 3, y) || !on(x, y - 3) || !on(x, y + 3)
-            // a little smaller and higher than in the sketch, so the shape forms above the quote card
-            (if (e) edge else inside).add(floatArrayOf(540f + (x * 4f - 540f) * 0.75f, 450f + (y * 4f - 640f) * 0.75f))
+            // a little smaller and higher than in the sketch, so the shape forms between the clock and the quote card
+            (if (e) edge else inside).add(floatArrayOf(540f + (x * 4f - 540f) * 0.66f, 905f + (y * 4f - 1050f) * 0.63f))
         }
         val r2 = Rnd(77)
         return Array(n) {
@@ -209,9 +214,27 @@ internal class FireflyShapesScene : SketchScene() {
     }
     override val still = 18f
 
+    /** The last of the dusk over a meadow: stars, a line of trees, and ground mist. */
+    private fun night() = cached("night", SW, SH, 0.7f) { k ->
+        k.fs(k.lin(0f, 0f, 0f, SH, 0f to hex(0x040a16), 0.45f to hex(0x0a1c2a), 0.72f to hex(0x17383c), 0.8f to hex(0x24504a), 0.86f to hex(0x0e2620), 1f to hex(0x04100c))); k.fillRect(0f, 0f, SW, SH)
+        val r = Rnd(41)
+        for (i in 0 until 170) { val y = r.f() * 1500f; k.fs(rgba(225, 235, 255, (0.15f + r.f() * 0.6f) * (1f - y / 1600f))); k.dot(r.f() * SW, y, 0.8f + r.f() * 1.7f) }
+        for ((b, a, c) in listOf(Triple(1800f, 70f, 0x15353a), Triple(1850f, 100f, 0x0b2326))) {
+            // round crowns of a far wood, each a few overlapping domes
+            k.fs(hex(c)); k.fillRect(0f, b - a * 0.35f, SW, 200f)
+            var x = -40f
+            while (x < SW + 60f) {
+                val h = a * (0.5f + r.f() * 0.8f) * (0.55f + 0.6f * abs(x / 540f - 1f))
+                for (q in 0 until 9) { val u = r.f(); val rr = 10f + r.f() * 17f; k.oval(x + (r.f() - 0.5f) * 84f * (1f - u * 0.7f), b - h * u, rr * 1.25f, rr) }
+                x += 26f + r.f() * 34f
+            }
+        }
+        k.fs(k.lin(0f, 1840f, 0f, SH, 0f to hex(0x0b2326), 0.3f to hex(0x12342c), 1f to hex(0x04100c))); k.fillRect(0f, 1840f, SW, SH)
+        for (i in 0 until 9) fogBank(k, r.f() * SW, 1850f + r.f() * 60f, 420f, 46f, 0x8fc4b4, 0.16f)
+    }
+
     override fun draw(k: Sk, t: Float) {
-        k.fs(hex(0x020403)); k.fillRect(0f, 0f, SW, SH)
-        k.fs(k.lin(0f, SH * 0.7f, 0f, SH, 0f to rgba(10, 30, 20, 0f), 1f to rgba(10, 30, 20, .5f))); k.fillRect(0f, 0f, SW, SH)
+        k.draw(night(), 0f, 0f, SW, SH)
         // a 30-second cycle: wander, gather into a shape, hold and breathe, scatter
         // a new quote calls the fireflies together: the cycle runs on to the gathering, while their wander keeps its pace
         val cyc = warpedToNext(t, 30f, 10.5f, 6f) / 30f
@@ -241,13 +264,20 @@ internal class FireflyShapesScene : SketchScene() {
             }
         }
         // grass tips as dark silhouettes against the faint ground glow
-        k.ss(hex(0x000000)); k.lw = 4f
         val r3 = Rnd(8)
-        for (i in 0 until 90) {
-            val x = r3.f() * SW
-            val h = 60f + r3.f() * 140f
-            val sw = sin(t * 0.8f + i) * 10f
-            k.beginPath(); k.moveTo(x, SH); k.quadTo(x + sw * 0.4f, SH - h * 0.5f, x + sw, SH - h); k.stroke()
+        for (row in 0..2) {
+            k.fs(hex(intArrayOf(0x0c2820, 0x071a14, 0x020b08)[row]))
+            for (i in 0 until 75) {
+                val x = r3.f() * (SW + 40f) - 20f
+                val foot = SH - 130f + row * 80f
+                val h = 90f + r3.f() * 170f
+                val sw = sin(t * 0.8f + i + row) * 10f + (r3.f() - 0.5f) * 90f
+                val w = 4f + r3.f() * 5f
+                k.beginPath(); k.moveTo(x - w, foot + 60f); k.quadTo(x + sw * 0.2f - w * 0.6f, foot - h * 0.5f, x + sw, foot - h); k.quadTo(x + sw * 0.2f + w * 0.8f, foot - h * 0.45f, x + w, foot + 60f); k.fill()
+                // a few in seed
+                if (i % 9 == 0) for (q in 0..5) { k.beginPath(); k.ellipse(x + sw * (1f - q * 0.07f) + (if (q % 2 == 0) 5f else -5f), foot - h * (1f - q * 0.055f), 3.4f, 9f, sw * 0.006f, 0f, 7f); k.fill() }
+            }
+            k.fillRect(0f, SH - 85f + row * 80f, SW, 200f)
         }
     }
 }
@@ -333,147 +363,6 @@ internal class WindScene : SketchScene() {
     }
 }
 
-// ================= Stained glass =================
-/** A leaded window in a dark stone hall: sunlight crosses it, lighting the panes and throwing their colours on the floor. */
-internal class StainedGlassScene : SketchScene() {
-    override fun wake(k: Sk, u: Float, t: Float) = glassWake(k, u)
-
-    private val ax = 540f
-    private val aw = 640f
-    private val top = 320f
-    private val bottom = 1500f
-
-    private class Pane(val xs: FloatArray, val ys: FloatArray, val col: IntArray, val cx: Float, val cy: Float, val tone: Float)
-
-    private val panes = ArrayList<Pane>()
-    init {
-        val cols = 9
-        val rows = 18
-        val r = Rnd(14)
-        val gx = Array(rows + 1) { FloatArray(cols + 1) }
-        val gy = Array(rows + 1) { FloatArray(cols + 1) }
-        for (rr in 0..rows) for (kk in 0..cols) {
-            val edge = kk == 0 || kk == cols || rr == 0 || rr == rows
-            gx[rr][kk] = ax - aw / 2 + kk * aw / cols + (if (edge) 0f else (r.f() - 0.5f) * 40f)
-            gy[rr][kk] = top + rr * (bottom - top) / rows + (if (edge) 0f else (r.f() - 0.5f) * 30f)
-        }
-        for (rr in 0 until rows) for (kk in 0 until cols) {
-            val qx = floatArrayOf(gx[rr][kk], gx[rr][kk + 1], gx[rr + 1][kk + 1], gx[rr + 1][kk])
-            val qy = floatArrayOf(gy[rr][kk], gy[rr][kk + 1], gy[rr + 1][kk + 1], gy[rr + 1][kk])
-            // split each quad in two along a random diagonal so the leading looks hand-cut
-            val tris = if (r.f() < 0.5f) listOf(intArrayOf(0, 1, 2), intArrayOf(0, 2, 3)) else listOf(intArrayOf(0, 1, 3), intArrayOf(1, 2, 3))
-            for (tr in tris) {
-                val xs = FloatArray(3) { qx[tr[it]] }
-                val ys = FloatArray(3) { qy[tr[it]] }
-                val tx = (xs[0] + xs[1] + xs[2]) / 3f
-                val ty = (ys[0] + ys[1] + ys[2]) / 3f
-                panes.add(Pane(xs, ys, motif(tx, ty), tx, ty, 0.85f + r.f() * 0.3f))
-            }
-        }
-    }
-
-    /** A sun over hills, a tree, and a border. */
-    private fun motif(x: Float, y: Float): IntArray {
-        if (abs(x - ax) > aw / 2 - 60f || y > bottom - 60f) return intArrayOf(150, 30, 40)
-        if (hypot(x - ax, y - 640f) < 120f) return intArrayOf(240, 190, 60)
-        if (hypot(x - ax, y - 640f) < 170f) return intArrayOf(230, 140, 50)
-        // the tree and the hilltop sit in the upper window, above where the quote card goes
-        val hill = 1170f - 70f * sin((x - 200f) * 0.01f)
-        if (y > hill) return intArrayOf(60, 120, 70)
-        if (abs(x - ax) < 22f && y > 900f) return intArrayOf(110, 70, 40)
-        if (hypot(x - ax, y - 890f) < 140f) return intArrayOf(70, 150, 80)
-        return if (y < 900f) intArrayOf(40, 80, 160) else intArrayOf(60, 110, 180)
-    }
-
-    private val archPath = SPath().apply { moveTo(ax - aw / 2, bottom); lineTo(ax - aw / 2, top + aw / 2); arc(ax, top + aw / 2, aw / 2, PIF, 0f); lineTo(ax + aw / 2, bottom); close() }
-    private val stone by lazy {
-        Sk.pattern(
-            Sk.tile(512) { k ->
-                val r2 = Rnd(19)
-                k.fs(hex(0x2a2622)); k.fillRect(0f, 0f, 512f, 512f)
-                for (i in 0 until 6000) { val v = (20 + r2.f() * 40).toInt(); k.fs(rgba(v + 20, v + 15, v + 10, .5f)); k.fillRect(r2.f() * 512f, r2.f() * 512f, 2f, 2f) }
-                k.ss(rgba(0, 0, 0, .6f)); k.lw = 4f
-                var y = 0
-                while (y < 512) {
-                    k.line(0f, y.toFloat(), 512f, y.toFloat())
-                    var x = (y / 128 % 2) * 128
-                    while (x < 512) { k.line(x.toFloat(), y.toFloat(), x.toFloat(), y + 128f); x += 256 }
-                    y += 128
-                }
-            },
-        )
-    }
-    private val floorLight = SlowLayer(0.5f)
-    override val still = 9f
-
-    private fun panePath(k: Sk, p: Pane) {
-        k.beginPath(); k.moveTo(p.xs[0], p.ys[0]); k.lineTo(p.xs[1], p.ys[1]); k.lineTo(p.xs[2], p.ys[2]); k.closePath()
-    }
-
-    override fun draw(k: Sk, t: Float) {
-        k.fs(stone); k.fillRect(0f, 0f, SW, SH)
-        k.fs(rgba(0, 0, 0, .35f)); k.fillRect(0f, 0f, SW, SH)
-        // the sun moves slowly across the window: its light is a soft spot sweeping left to right and back
-        val sx = ax + sin(t * 0.06f) * 380f
-        val sy = 820f + cos(t * 0.045f) * 300f
-        fun lit(p: Pane) = max(0f, 1f - hypot(p.cx - sx, p.cy - sy) / 620f)
-        // coloured light thrown onto the floor: the window, squashed and blurred (repainted now and then)
-        val fl = floorLight.get(t) {
-            val l = Sk.layer(SW, SH, min(1f, px) * 0.25f) { q ->
-                q.blurred(22f * PREVIEW_BLUR) {
-                    for (p in panes) {
-                        val lv = lit(p)
-                        if (lv <= 0.05f) continue
-                        q.fs(rgba((p.col[0] * 0.9f).roundToInt(), (p.col[1] * 0.9f).roundToInt(), (p.col[2] * 0.9f).roundToInt(), 0.95f * lv))
-                        q.beginPath()
-                        for (i in 0..2) q.lineTo(ax + (p.xs[i] - ax) * 1.25f + (sx - ax) * -0.35f, 1700f + (p.ys[i] - top) * 0.42f)
-                        q.fill()
-                    }
-                }
-            }
-            l
-        }
-        k.saved { k.op = Op.LIGHTER; k.draw(fl, 0f, 0f, SW, SH) }
-        // the embrasure: a splayed recess round the window
-        k.fs(hex(0x14110e)); k.beginPath(); k.moveTo(ax - aw / 2 - 70f, bottom + 60f); k.lineTo(ax - aw / 2 - 70f, top + aw / 2); k.arc(ax, top + aw / 2, aw / 2 + 70f, PIF, 0f); k.lineTo(ax + aw / 2 + 70f, bottom + 60f); k.closePath(); k.fill()
-        // the glass
-        k.saved {
-            k.clip(archPath)
-            for (p in panes) {
-                val lv = lit(p)
-                val b = (0.28f + 0.95f * lv) * p.tone
-                k.fs(rgbf(min(255f, p.col[0] * b + 30 * lv * lv), min(255f, p.col[1] * b + 30 * lv * lv), min(255f, p.col[2] * b + 30 * lv * lv)))
-                panePath(k, p); k.fill()
-            }
-        }
-        // grisaille: painted brown lines on the sun's rays and the tree's leaves; the lead cames and iron saddle bars
-        k.saved {
-            k.clip(archPath); k.ss(rgba(60, 35, 20, .55f)); k.lw = 3f
-            for (i in 0 until 16) { val a = i / 16f * 6.283f; k.line(ax + cos(a) * 60f, 640f + sin(a) * 60f, ax + cos(a) * 110f, 640f + sin(a) * 110f) }
-            for (i in 0 until 24) { val a = i * 2.4f; val r = 30f + (i * 37) % 110; k.beginPath(); k.ellipse(ax + cos(a) * r * 0.93f, 890f + sin(a) * r * 0.84f, 16f, 7f, a, 0f, 7f); k.stroke() }
-            k.ss(hex(0x100d0b)); k.lw = 5f; k.join = Paint.Join.ROUND
-            for (p in panes) { panePath(k, p); k.stroke() }
-            k.lw = 12f
-            var y = 560f
-            while (y < bottom) { k.line(ax - aw / 2, y, ax + aw / 2, y); y += 240f }
-        }
-        k.lw = 16f; k.ss(hex(0x0c0a08)); k.stroke(archPath)
-        // the sill and floor
-        k.fs(hex(0x3a342d)); k.fillRect(ax - aw / 2 - 90f, bottom + 50f, aw + 180f, 30f)
-        k.fs(k.lin(0f, 1580f, 0f, SH, 0f to rgba(0, 0, 0, 0f), 1f to rgba(0, 0, 0, .6f))); k.fillRect(0f, 1580f, SW, SH)
-        // dust in the beams
-        k.saved {
-            k.op = Op.LIGHTER
-            for (i in 0 until 40) {
-                val f = (i * 0.618f) % 1f
-                val g = (i * 0.755f) % 1f
-                val p = fmod(t / (30f + 20f * g) + f, 1f)
-                k.fs(rgba(255, 230, 180, sin(PIF * p) * 0.5f)); k.dot(ax - 300f + 600f * g + sin(t * 0.3f + i) * 20f, 1550f - p * 700f, 2.2f)
-            }
-        }
-    }
-}
-
 // ================= Woodblock print =================
 /** A woodblock print in the rain: a bokashi sky, flat colour blocks a hair out of register, people crossing a bridge. */
 internal class WoodblockScene : SketchScene() {
@@ -491,11 +380,19 @@ internal class WoodblockScene : SketchScene() {
         moveTo(80f, 1790f); quadTo(540f, 1560f, 1000f, 1790f); lineTo(1000f, 1815f); quadTo(540f, 1590f, 80f, 1815f); close()
         for (i in 0 until 9) { val x = 160f + i * 95f; val y = 1790f - 220f * sin(PIF * (x - 80f) / 920f) + 10f; rect(x - 5f, y, 10f, min(130f, 1760f - y + 60f)) }
     }
-    private val pine = SPath().apply { moveTo(-40f, 2340f); bezTo(60f, 1900f, 20f, 1500f, 140f, 1100f); lineTo(170f, 1110f); bezTo(70f, 1500f, 120f, 1900f, 60f, 2340f); close() }
+    // an old pine leaning in from the left: a bent trunk, three boughs, and needles in flat clouds
+    private val pine = SPath().apply {
+        moveTo(-60f, 2340f); bezTo(70f, 2060f, -30f, 1800f, 70f, 1560f); bezTo(130f, 1420f, 40f, 1290f, 130f, 1130f); lineTo(152f, 1138f); bezTo(96f, 1290f, 196f, 1420f, 136f, 1580f); bezTo(60f, 1800f, 190f, 2060f, 90f, 2340f); close()
+        for (b in arrayOf(floatArrayOf(96f, 1330f, 290f, 1262f, 12f), floatArrayOf(110f, 1500f, 330f, 1452f, 14f), floatArrayOf(64f, 1690f, 250f, 1668f, 13f))) { moveTo(b[0], b[1] - b[4]); quadTo((b[0] + b[2]) / 2f, b[3] - 30f, b[2], b[3]); quadTo((b[0] + b[2]) / 2f, b[3] - 4f, b[0], b[1] + b[4]); close() }
+    }
+    private val pads = arrayOf(floatArrayOf(150f, 1130f, 130f, 62f), floatArrayOf(40f, 1230f, 110f, 54f), floatArrayOf(280f, 1256f, 118f, 52f), floatArrayOf(330f, 1444f, 128f, 54f), floatArrayOf(30f, 1420f, 104f, 48f), floatArrayOf(240f, 1660f, 112f, 48f))
     private val needles = SPath().apply {
-        for (n in arrayOf(floatArrayOf(150f, 1100f, 230f), floatArrayOf(100f, 1260f, 200f), floatArrayOf(180f, 1380f, 170f), floatArrayOf(90f, 1520f, 160f))) {
-            val (x, y, w) = Triple(n[0], n[1], n[2])
-            moveTo(x - w * 0.3f, y); quadTo(x + w * 0.2f, y - 70f, x + w, y - 10f); quadTo(x + w * 0.4f, y + 30f, x - w * 0.3f, y); close()
+        for (p in pads) {
+            // a scalloped top over a flat foot
+            val n = 6
+            moveTo(p[0] - p[2], p[1])
+            for (i in 0 until n) { val a = PIF + (i + 1) * PIF / n; val m = PIF + (i + 0.5f) * PIF / n; quadTo(p[0] + cos(m) * p[2] * 1.16f, p[1] + sin(m) * p[3] * 1.4f, p[0] + cos(a) * p[2], p[1] + sin(a) * p[3]) }
+            quadTo(p[0], p[1] + 18f, p[0] - p[2], p[1]); close()
         }
     }
     override val still = 9f
@@ -507,7 +404,7 @@ internal class WoodblockScene : SketchScene() {
         k.fs(hex(0xefe3c8)); k.fillRect(0f, 0f, SW, SH)
         // bokashi sky: Prussian blue fading to paper
         k.fs(k.lin(0f, 0f, 0f, 1100f, 0f to hex(0x22406b), .45f to hex(0x6d8eae), 1f to rgba(239, 227, 200, 0f))); k.fillRect(0f, 0f, SW, 1100f)
-        k.fs(hex(0xe8d8b0)); k.dot(780f, 380f, 70f); k.fs(hex(0x22406b)); k.dot(812f, 362f, 62f)
+        k.fs(hex(0xf3e6c0)); crescent(k, 700f, 640f, 78f); k.ss(hex(0x1d1a17)); k.lw = 3.5f; k.stroke()
         block(k, hills[0], hex(0x7f9ca8), 2f, -1f); block(k, hills[1], hex(0x5f7d72), -2f, 1f); block(k, hills[2], hex(0x3f5b4a), 1f, 2f)
         // a mist band printed as plain paper
         k.fs(rgba(239, 227, 200, .85f)); k.fillRect(0f, 1180f, SW, 40f); k.fillRect(0f, 1420f, SW, 30f)
@@ -526,15 +423,20 @@ internal class WoodblockScene : SketchScene() {
         block(k, pine, hex(0x4a2f1d), 1f, 0f); block(k, needles, hex(0x2f4a33), -2f, 2f)
         // the black key block on top
         k.lw = 4f; k.ss(hex(0x1d1a17)); hills.forEach { k.stroke(it) }; k.stroke(river); k.stroke(bridge); k.stroke(pine); k.stroke(needles)
+        // the needles, cut as little fans, and the bark's scales
+        k.lw = 2f
+        for (p in pads) for (i in 0 until 9) { val x = p[0] - p[2] * 0.8f + i * p[2] * 0.2f; val y = p[1] - p[3] * (0.12f + 0.5f * (1f - ((x - p[0]) / p[2]).pow(2)) * (if (i % 2 == 0) 1f else 0.45f)); for (q in -2..2) k.line(x, y + 10f, x + q * 6f, y - 10f + abs(q) * 3f) }
+        for (i in 0 until 14) { val y = 1360f + i * 66f; val x = 96f + 24f * sin(y * 0.011f); k.beginPath(); k.moveTo(x - 16f, y); k.quadTo(x, y + 20f, x + 14f, y - 4f); k.stroke() }
         // rain: fine slanted lines, falling
         k.ss(rgba(40, 45, 55, .45f)); k.lw = 2f
         for (d in rain) { val y = fmod(d[1] + t * 420f, SH + 200f) - 100f; val x = d[0] - (y - d[1]) * 0.18f; k.line(x, y, x - d[2] * 0.18f, y + d[2]) }
         // paper on top of the ink, a double border, a cartouche and a red seal
         k.alpha = 0.6f; k.fs(paper); k.fillRect(0f, 0f, SW, SH); k.alpha = 1f
+        k.fs(hex(0xefe3c8)); k.fillRect(0f, 0f, SW, 36f); k.fillRect(0f, SH - 36f, SW, 36f); k.fillRect(0f, 0f, 36f, SH); k.fillRect(SW - 36f, 0f, 36f, SH)
         k.ss(hex(0x1d1a17)); k.lw = 4f; k.strokeRect(36f, 36f, SW - 72f, SH - 72f); k.lw = 1.5f; k.strokeRect(50f, 50f, SW - 100f, SH - 100f)
         k.fs(hex(0xe9d9a8)); k.fillRect(890f, 600f, 90f, 300f); k.strokeRect(890f, 600f, 90f, 300f)
-        k.fs(rgba(29, 26, 23, .7f)); for (i in 0 until 6) k.fillRect(925f, 630f + i * 42f, 20f, 22f)
-        k.fs(rgba(176, 40, 32, .9f)); k.fillRect(905f, 920f, 60f, 60f)
+        k.fs(rgba(29, 26, 23, .9f)); for ((i, ch) in listOf("橋", "の", "夜", "雨").withIndex()) k.text(ch, 935f, 664f + i * 68f, 54f)
+        k.fs(rgba(176, 40, 32, .95f)); k.beginPath(); k.path.roundRect(903f, 920f, 64f, 64f, 7f); k.fill(); k.ss(hex(0xefe3c8)); k.lw = 5f; k.strokeRect(914f, 931f, 42f, 42f); k.line(935f, 931f, 935f, 973f); k.line(914f, 952f, 956f, 952f)
     }
 }
 
@@ -591,12 +493,12 @@ internal class LightboxScene : SketchScene() {
         add(Sheet(hex(0x86391a), 20f, houses, windows = wins))
         add(Sheet(hex(0x4e1d0c), 28f, ridgePath(2120f, 90f, 21, 1.6f, step = 12f)))
         // the front frame: a dark sheet with branches cut along the top
-        val f = SPath().apply { rect(-80f, -80f, SW + 160f, 150f); rect(-80f, -80f, 110f, SH + 160f); rect(SW - 30f, -80f, 110f, SH + 160f); rect(-80f, SH - 120f, SW + 160f, 200f) }
+        val f = SPath().apply { rect(-80f, -80f, SW + 160f, 132f); rect(-80f, -80f, 132f, SH + 160f); rect(SW - 52f, -80f, 132f, SH + 160f); rect(-80f, SH - 52f, SW + 160f, 132f) }
         fun br(x0: Float, y0: Float, x1: Float, y1: Float, w: Float) { f.moveTo(x0, y0 - w); f.quadTo((x0 + x1) / 2, (y0 + y1) / 2 - w - 30f, x1, y1); f.quadTo((x0 + x1) / 2, (y0 + y1) / 2 + w - 20f, x0, y0 + w); f.close() }
-        br(-20f, 300f, 330f, 420f, 14f); br(150f, 340f, 250f, 500f, 7f); br(SW + 20f, 280f, 800f, 380f, 12f); br(930f, 320f, 880f, 470f, 6f)
+        br(-20f, 300f, 240f, 420f, 14f); br(120f, 350f, 170f, 520f, 7f); br(SW + 20f, 280f, 850f, 380f, 12f); br(960f, 320f, 920f, 490f, 6f)
         val r = Rnd(31)
         for (i in 0 until 26) {
-            val x = if (r.f() < 0.55f) 40f + r.f() * 300f else 790f + r.f() * 260f
+            val x = if (r.f() < 0.55f) 50f + r.f() * 190f else 850f + r.f() * 190f
             val y = 320f + r.f() * 170f
             for (q in 0 until 5) { val a = q / 5f * 6.283f; f.blob(x + cos(a) * 10f, y + sin(a) * 10f, 9f, 6f, a) }
         }
@@ -635,8 +537,8 @@ internal class LightboxScene : SketchScene() {
             }
             // holes that burn: the moon
             if (l.moon) {
-                k.fs(k.rad(700f, 620f, 0f, 360f, 0f to hex(0xfffdf2), .34f to hex(0xfff3d2), .362f to rgba(255, 226, 160, 0.55f * lamp), .6f to rgba(255, 214, 140, 0.18f * lamp), 1f to rgba(255, 200, 120, 0f)))
-                k.fillRect(300f, 220f, 800f, 800f)
+                k.fs(k.rad(700f, 730f, 0f, 360f, 0f to hex(0xfffdf2), .34f to hex(0xfff3d2), .362f to rgba(255, 226, 160, 0.55f * lamp), .6f to rgba(255, 214, 140, 0.18f * lamp), 1f to rgba(255, 200, 120, 0f)))
+                k.fillRect(300f, 330f, 800f, 800f)
             }
             for (w in l.windows) {
                 val (x, y) = w[0] to w[1]

@@ -75,7 +75,8 @@ internal class AffirmScene : SketchScene() {
             }
         }
         // the sun resting on the horizon
-        glowAt(k, 150f, 468f, 46f, 0xfff5e1, .9f)
+        k.saved { k.beginPath(); k.rect(0f, 0f, 300f, 468.5f); k.clip(); glowAt(k, 150f, 468f, 86f, 0xfff5e1, .6f) }
+        softOval(k, 150f, 472f, 120f, 20f, 0xfff5e1, .4f)
         k.saved { k.beginPath(); k.rect(0f, 0f, 300f, 469f); k.clip(); k.fs(rgba(255, 248, 232, .95f)); k.dot(150f, 470f, 15f) }
         // two birds gliding far off
         k.ss(rgba(120, 90, 130, .5f)); k.lw = .8f

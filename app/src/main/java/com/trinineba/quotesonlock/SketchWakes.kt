@@ -244,9 +244,9 @@ internal fun cyanotypeWake(k: Sk, u: Float) {
 /** Copper engraving: the moon's glitter runs along the water and engraved rings spread from the ship. */
 internal fun engravingWake(k: Sk, u: Float) {
     // engraved ripples round the hull: a dark cut with a pale line beside it, so they read on the hatched sea
-    wakeRings(k, u, 0.1f, 2.5f, 350f, 1078f, 300f, 0.14f, 0x21180f, 1f, 7f, n = 4, gap = 0.3f)
-    wakeRings(k, u, 0.1f, 2.5f, 350f, 1084f, 300f, 0.14f, 0xfbf5e6, 1f, 4f, n = 4, gap = 0.3f)
-    val pts = FloatArray(16) { i -> if (i % 2 == 0) 380f + (i / 2) * 70f + (i % 4) * 9f else 1110f + (i / 2) * 26f }
+    wakeRings(k, u, 0.1f, 2.5f, 340f, 1232f, 300f, 0.14f, 0x21180f, 1f, 7f, n = 4, gap = 0.3f)
+    wakeRings(k, u, 0.1f, 2.5f, 340f, 1238f, 300f, 0.14f, 0xfbf5e6, 1f, 4f, n = 4, gap = 0.3f)
+    val pts = FloatArray(16) { i -> if (i % 2 == 0) 380f + (i / 2) * 70f + (i % 4) * 9f else 1262f + (i / 2) * 26f }
     wakeGlints(k, u, 0.2f, 0.18f, pts, 22f, 0xfff4d8)
 }
 
@@ -287,8 +287,8 @@ internal fun inkWashWake(k: Sk, u: Float) {
     val press = wakeBell(u, 1.3f, 2.5f)
     if (press > 0f) k.saved {
         val s = 1f + 0.12f * press
-        k.translate(937f, 1867f); k.scale(s); k.translate(-937f, -1867f)
-        k.fs(rgba(196, 28, 22, 0.55f * press)); k.fillRect(900f, 1830f, 74f, 74f)
+        k.translate(937f, 1601f); k.scale(s); k.translate(-937f, -1601f)
+        k.fs(rgba(196, 28, 22, 0.55f * press)); k.fillRect(898f, 1562f, 78f, 78f)
     }
 }
 
@@ -324,7 +324,7 @@ internal fun windWake(k: Sk, u: Float) {
 
 /** Stained glass: sunlight sweeps across the window, every pane glowing as it passes. */
 internal fun glassWake(k: Sk, u: Float) {
-    wakeSweep(k, u, 0f, 2.6f, 220f, 860f, 320f, 1500f, 0xfff0c8, 0.55f, 160f, 0.25f)
+    wakeSweep(k, u, 0f, 2.6f, 180f, 900f, 604f, 1640f, 0xfff0c8, 0.55f, 160f, 0.25f)
 }
 
 /** Woodblock print: a little boat poles under the bridge and down the river. */

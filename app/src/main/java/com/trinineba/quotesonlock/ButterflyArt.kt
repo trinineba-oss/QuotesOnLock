@@ -374,7 +374,7 @@ internal object ButterflyArt {
     private val pinkFlies = Random(7).let { rnd ->
         List(14) {
             PinkFly(
-                y = 0.04f + rnd.nextFloat() * 0.9f,
+                y = 0.27f + rnd.nextFloat() * 0.67f, // under the clock
                 speed = 0.018f + rnd.nextFloat() * 0.03f,
                 size = 0.7f + rnd.nextFloat() * 0.8f,
                 phase = rnd.nextFloat(),
@@ -467,7 +467,7 @@ internal object ButterflyArt {
                 dir = if (rnd.nextFloat() < 0.6f) 1f else -1f,
                 speed = (0.012f + rnd.nextFloat() * 0.016f) * near,
                 phase = rnd.nextFloat(),
-                y0 = 0.05f + rnd.nextFloat() * 0.9f,
+                y0 = 0.28f + rnd.nextFloat() * 0.66f,
                 ax = 0.03f + rnd.nextFloat() * 0.04f, fx = 0.3f + rnd.nextFloat() * 0.4f, px = rnd.nextFloat() * 6.28f,
                 ay = 0.025f + rnd.nextFloat() * 0.04f, fy = 0.25f + rnd.nextFloat() * 0.35f, py = rnd.nextFloat() * 6.28f,
                 ay2 = 0.01f + rnd.nextFloat() * 0.015f, fy2 = 0.9f + rnd.nextFloat() * 0.6f,

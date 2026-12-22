@@ -89,7 +89,7 @@ internal class OneLineScene : SketchScene() {
         for (i in 0 until n) {
             // drawn a little smaller and higher, between the clock and the quote card
             xs[i] = 540f + (lerp(ax[i], bx[i], m) - 540f) * FIT + sin(i * 0.05f + t * 0.6f) * 2f
-            ys[i] = 440f + (lerp(ay[i], by[i], m) - 520f) * FIT + cos(i * 0.043f + t * 0.5f) * 2f
+            ys[i] = 545f + (lerp(ay[i], by[i], m) - 520f) * FIT + cos(i * 0.043f + t * 0.5f) * 2f
         }
         k.cap = Paint.Cap.ROUND
         // a broad nib held at an angle: thick on down-strokes, thin across
@@ -139,14 +139,22 @@ internal class CyanotypeScene : SketchScene() {
             e.fs(hex(0x000000)); e.fillRect(0f, 0f, SW, SH)
             e.op = Op.DST_OUT
             val r2 = Rnd(5)
-            e.cap = Paint.Cap.ROUND
-            e.ss(hex(0x000000))
-            for (i in 0 until 70) {
-                val y = 70f + i * 32f + r2.f() * 10f
-                val x0 = 50f + r2.f() * 110f
-                val x1 = SW - 50f - r2.f() * 110f
-                e.lw = 40f + r2.f() * 14f
-                e.beginPath(); e.moveTo(x0, y); e.lineTo(x1, y + (r2.f() - 0.5f) * 16f); e.stroke()
+            // a wide brush laid across in passes: each pass starts and stops where it likes, its bristles running dry
+            e.fs(hex(0x000000))
+            var y = 62f
+            while (y < SH - 62f) {
+                val h = 120f + r2.f() * 90f
+                val a0 = 44f + r2.f() * 46f
+                val a1 = SW - 44f - r2.f() * 46f
+                var q = 0f
+                while (q < h) {
+                    val edge = sin(PI.toFloat() * q / h)
+                    val dry = 26f * r2.f() * r2.f() + 16f * (1f - edge)
+                    val th = 3f + r2.f() * 5f
+                    if (y + q < SH - 60f) { e.fillRect(a0 + dry, y + q, a1 - 26f * r2.f() * r2.f() - 16f * (1f - edge) - a0 - dry, th + 6f) }
+                    q += th
+                }
+                y += h
             }
         }
         b.op = Op.DST_OUT
@@ -240,8 +248,8 @@ internal class CyanotypeScene : SketchScene() {
         val sw = sin(t * 0.45f)
         val sw2 = sin(t * 0.38f + 1f)
         frond(k, 140f, 2280f, 1400f, -1.4f, sw, 1.0f); frond(k, 960f, 2300f, 1100f, -1.9f, sw2, 0.8f)
-        ginkgo(k, 820f, 470f, 1.1f, 0.5f + sw2 * 0.03f); ginkgo(k, 260f, 640f, 0.75f, -0.6f + sw * 0.03f); ginkgo(k, 640f, 300f, 0.55f, 0.2f)
-        dandelion(k, 560f, 800f, 1.0f, sw, t)
+        ginkgo(k, 806f, 800f, 0.95f, 0.5f + sw2 * 0.03f); ginkgo(k, 262f, 760f, 0.72f, -0.6f + sw * 0.03f); ginkgo(k, 850f, 1140f, 0.5f, 0.9f)
+        dandelion(k, 560f, 860f, 1.0f, sw, t)
         for (i in 0 until 9) {
             val x = 300f + i * 60f
             val s = sin(t * 0.7f + i) * 10f
@@ -402,258 +410,5 @@ internal class PuppetScene : SketchScene() {
         k.ss(rgba(255, 200, 120, .25f)); k.lw = 3f; k.strokeRect(42f, 42f, SW - 84f, SH - 84f)
         k.fs(rgba(200, 150, 80, .5f))
         for ((x, y) in listOf(40f to 40f, SW - 40f to 40f, 40f to SH - 40f, SW - 40f to SH - 40f)) k.dot(x, y, 12f)
-    }
-}
-
-// ================= Woodcut =================
-/** A lighthouse on a rock, cut in black and white wood, its one colour the turning beam. */
-internal class WoodcutScene : SketchScene() {
-    private val paperCol = hex(0xecdfc4)
-    private val inkCol = hex(0x14100d)
-    private val grain by lazy {
-        val bmp = android.graphics.Bitmap.createBitmap(512, 1024, android.graphics.Bitmap.Config.ARGB_8888)
-        val c = Sk(android.graphics.Canvas(bmp), bmp)
-        val r = Rnd(8)
-        for (i in 0 until 70) {
-            c.ss(rgba(80, 60, 40, 0.05f + r.f() * 0.07f)); c.lw = 1f + r.f() * 2f
-            c.beginPath()
-            var x = r.f() * 512f
-            c.moveTo(x, 0f)
-            var y = 0
-            while (y <= 1024) {
-                x += sin(y * 0.01f + i) * 3f
-                c.lineTo(x, y.toFloat())
-                y += 32
-            }
-            c.stroke()
-        }
-        Sk.pattern(bmp)
-    }
-    private val clouds = arrayOf(floatArrayOf(200f, 420f, 380f), floatArrayOf(780f, 330f, 300f), floatArrayOf(560f, 620f, 420f), floatArrayOf(130f, 760f, 260f))
-    override val still = 9f
-
-    /** How far the island, the lighthouse and the sea are raised above where the sketch had them. */
-    private val RAISE = 450f
-
-    /** A gouge: a narrow lens from ([x0], [y0]) to ([x1], [y1]), [w] wide at its middle. */
-    private fun cut(k: Sk, x0: Float, y0: Float, x1: Float, y1: Float, w: Float) {
-        val dx = x1 - x0
-        val dy = y1 - y0
-        val l = hypot(dx, dy).let { if (it == 0f) 1f else it }
-        val nx = -dy / l
-        val ny = dx / l
-        k.beginPath(); k.moveTo(x0, y0)
-        k.quadTo((x0 + x1) / 2 + nx * w, (y0 + y1) / 2 + ny * w, x1, y1)
-        k.quadTo((x0 + x1) / 2 - nx * w, (y0 + y1) / 2 - ny * w, x0, y0); k.fill()
-    }
-
-    /** The still sky: horizontal gouges, closer together low down where the sky is lighter. */
-    private fun sky(): Layer = cached("sky", SW, 1520f) { c ->
-        c.fs(inkCol); c.fillRect(0f, 0f, SW, 1520f)
-        c.fs(paperCol)
-        var y = 80f
-        while (y < 1500f) {
-            val gap = 34f - 22f * (y / 1500f)
-            val w = 1.2f + 3.6f * (y / 1500f)
-            var x = 60f
-            while (x < SW - 60f) {
-                val l = 60f + ((x * 13 + y * 7) % 140f)
-                cut(c, x, y, min(SW - 60f, x + l), y + 1f, w)
-                x += l + 14f
-            }
-            y += gap
-        }
-        // the moon, carved round with rings
-        c.fs(paperCol); c.dot(860f, 220f, 60f)
-        c.fs(inkCol); for (q in 0 until 4) cut(c, 810f, 190f + q * 20f, 900f, 192f + q * 20f, 2f)
-    }
-
-    override fun draw(k: Sk, t: Float) {
-        k.fs(inkCol); k.fillRect(0f, 0f, SW, SH)
-        // the sky's top part only: the horizon sits higher, so the lighthouse stands clear of the quote card
-        k.drawPart(sky(), 0f, 0f, SW, 1520f - RAISE, 0f, 0f, SW, 1520f - RAISE)
-        // clouds: bands cut away cleanly, with a dark rim
-        for ((cx, cy, wd) in clouds.map { Triple(it[0], it[1], it[2]) }) {
-            val x = cx + sin(t * 0.03f + cx) * 40f
-            k.fs(paperCol); for (q in 0 until 5) cut(k, x - wd * 0.5f + q * 12f, cy + q * 12f - 20f, x + wd * 0.5f - q * 20f, cy + q * 12f - 20f, 8f - q)
-            k.fs(inkCol); for (q in 0 until 4) cut(k, x - wd * 0.4f + q * wd * 0.2f, cy + 10f, x - wd * 0.3f + q * wd * 0.2f, cy + 30f, 3f)
-        }
-        k.save(); k.translate(0f, -RAISE)
-        val lx = 700f
-        val ly = 990f
-        // a new quote: the beam swings once round, fast, across the viewer
-        val a = t * 0.35f + 2f * PIF * wakeRamp(waking, 0.05f, 2.5f)
-        val bx = cos(a)
-        val by = sin(a) * 0.32f
-        // the beam: the one colour, a soft cone
-        k.saved {
-            k.op = Op.MULTIPLY
-            k.fs(k.lin(lx, ly, lx + bx * 1300f, ly + by * 1300f, 0f to rgba(240, 160, 40, .95f), 1f to rgba(240, 160, 40, 0f)))
-            k.beginPath(); k.moveTo(lx, ly); k.lineTo(lx + bx * 1400f - by * 300f, ly + by * 1400f + abs(bx) * 110f); k.lineTo(lx + bx * 1400f + by * 300f, ly + by * 1400f - abs(bx) * 110f); k.closePath(); k.fill()
-        }
-        k.saved {
-            k.op = Op.LIGHTER
-            k.fs(k.rad(lx, ly, 0f, 160f, 0f to rgba(255, 200, 90, .9f), 1f to rgba(255, 200, 90, 0f))); k.fillRect(lx - 160f, ly - 160f, 320f, 320f)
-        }
-        // the island: a rock carved with diagonal cuts, a keeper's house and the tower
-        k.fs(inkCol); k.beginPath(); k.moveTo(380f, 1640f); k.quadTo(470f, 1500f, 600f, 1520f); k.lineTo(640f, 1480f); k.quadTo(820f, 1470f, 900f, 1560f); k.quadTo(960f, 1600f, 1000f, 1660f); k.closePath(); k.fill()
-        k.fs(paperCol); for (i in 0 until 30) { val x = 440f + i * 18f; val y = 1560f + (i % 5) * 14f; cut(k, x, y, x + 24f, y - 30f, 2.5f) }
-        k.fs(inkCol); k.fillRect(780f, 1420f, 140f, 90f); k.beginPath(); k.moveTo(770f, 1420f); k.lineTo(850f, 1360f); k.lineTo(930f, 1420f); k.fill()
-        k.fs(rgba(240, 170, 60, 1f)); k.fillRect(805f, 1445f, 24f, 30f)
-        k.fs(paperCol); for (q in 0 until 5) cut(k, 790f, 1380f + q * 8f + 40f, 900f, 1382f + q * 8f + 40f, 1.2f)
-        k.fs(paperCol); k.beginPath(); k.moveTo(645f, 1500f); k.lineTo(668f, 1030f); k.lineTo(732f, 1030f); k.lineTo(755f, 1500f); k.closePath(); k.fill()
-        k.fs(inkCol); for (y in floatArrayOf(1110f, 1260f, 1410f)) { k.beginPath(); k.moveTo(600f, y); k.lineTo(800f, y); k.lineTo(800f, y + 66f); k.lineTo(600f, y + 66f); k.fill() }
-        k.saved {
-            k.beginPath(); k.moveTo(700f, 1030f); k.lineTo(732f, 1030f); k.lineTo(755f, 1500f); k.lineTo(700f, 1500f); k.clip()
-            var y = 1036f
-            while (y < 1500f) { k.fillRect(700f, y, 80f, 5f); y += 12f }
-        }
-        k.fs(rgba(255, 200, 80, 1f)); k.fillRect(674f, 958f, 52f, 56f)
-        k.fs(inkCol); for (x in floatArrayOf(690f, 708f)) k.fillRect(x, 958f, 4f, 56f)
-        k.fillRect(658f, 940f, 84f, 16f); k.beginPath(); k.moveTo(658f, 940f); k.lineTo(700f, 892f); k.lineTo(742f, 940f); k.fill(); k.fillRect(658f, 1014f, 84f, 16f)
-        k.fs(paperCol); for (q in 0 until 9) cut(k, 660f + q * 9f, 1022f, 664f + q * 9f, 1022f, 2f)
-        // the sea: rolling crests, each a curved gouge with a dark hollow below
-        k.fs(paperCol)
-        for (row in 0 until 31) {
-            val y = 1640f + row * 25f + row * row * 0.5f
-            val kk = row / 31f
-            val sp = 70f + kk * 110f
-            var x = -sp + fmod(t * (10f + kk * 24f) + row * 37f, sp)
-            while (x < SW + sp) {
-                val yy = y + sin(x * 0.01f + t * 0.9f + row) * (3f + kk * 8f)
-                cut(k, x, yy, x + sp * 0.75f, yy - 8f - kk * 14f, 2f + kk * 6f)
-                x += sp
-            }
-        }
-        // foam where the sea meets the rock
-        for (i in 0 until 26) k.dot(400f + i * 23f, 1650f + sin(t * 2f + i) * 6f, 4f + (i % 3) * 2f)
-        // the beam on the water
-        k.saved {
-            k.op = Op.MULTIPLY; k.fs(rgba(240, 160, 40, 0.6f + 0.3f * max(0f, bx)))
-            for (i in 0 until 18) { val y = 1700f + i * 30f; val x = lx + bx * (220f + i * 44f) + sin(t * 3f + i) * 12f; cut(k, x - 50f, y, x + 50f, y, 4f) }
-        }
-        k.restore()
-        // the print: wood grain in the black, a ragged paper margin
-        k.saved { k.op = Op.SCREEN; k.alpha = 0.6f; k.fs(grain); k.fillRect(0f, 0f, SW, SH) }
-        k.ss(paperCol); k.lw = 70f; k.strokeRect(0f, 0f, SW, SH)
-    }
-}
-
-// ================= Copper engraving =================
-/** A moonlit sea in swelling engraved lines: a ship, a far lighthouse, clouds drifting, glitter on the water. */
-internal class EngravingScene : SketchScene() {
-    override fun wake(k: Sk, u: Float, t: Float) = engravingWake(k, u)
-
-    private val craters: Array<FloatArray>
-    init {
-        val r = Rnd(83)
-        craters = Array(70) { val a = r.f() * 6.28f; val rr = sqrt(r.f()) * 110f; floatArrayOf(700f + cos(a) * rr, 560f + sin(a) * rr, r.f()) }
-    }
-    private val top = FloatArray(220)
-    private val bot = FloatArray(220)
-    override val still = 9f
-
-    // the horizon and the ship sit high, above where the quote card goes, with open sea below
-    private val H = 1060f
-
-    private fun tone(x: Float, y: Float, t: Float, sx: Float, sy: Float): Float {
-        val moon = hypot(x - 700f, y - 560f)
-        if (moon < 125f) return 0.02f
-        val halo = max(0f, 1f - max(0f, moon - 125f) / 420f)
-        var v = 0.66f - 0.4f * halo - 0.14f * (y / 1300f)
-        if (y < H - 160f) {
-            for (c in 0 until 3) {
-                val cy = CY[c]
-                val sp = SP[c]
-                val ph = PH[c]
-                val cl = sin(x * sp + t * 0.04f + ph) * 60f + sin(x * sp * 2.7f - t * 0.03f + ph) * 25f
-                val d = y - (cy + cl)
-                if (d > -60f && d < 40f) v -= 0.18f * (1f - abs(d + 10f) / 50f)
-            }
-        }
-        if (y > H) {
-            v = 0.5f + 0.35f * ((y - H) / 1300f)
-            val half = 30f + (y - H) * 0.22f
-            if (abs(x - 700f) < half && y < 2000f) v -= 0.5f * (1f - abs(x - 700f) / half) * (0.5f + 0.5f * sin(y * 0.21f + x * 0.05f + t * 2f))
-        }
-        // a lighthouse far off on the right, a ship on the left
-        if (x > 934f && x < 956f && y > H - 145f && y < H + 2f) return 0.95f
-        if (y > H - 26f && y < H + 2f && x > 890f && x < 1010f) return 0.92f
-        if (y < sy && y > sy - 280f && abs(x - sx) < (sy - y) * 0.4f && x > sx - 4f) return 0.9f
-        if (y < sy - 30f && y > sy - 225f && x < sx - 6f && x > sx - (sy - y) * 0.36f - 6f) return 0.88f
-        if (y >= sy - 8f && y < sy + 34f && abs(x - sx) < 132f - (y - sy) * 1.3f) return 0.97f
-        return v.coerceIn(0f, 1f)
-    }
-
-    override fun draw(k: Sk, t: Float) {
-        val sx = 330f + sin(t * 0.04f) * 40f
-        val sy = H - 8f + sin(t * 0.8f) * 5f
-        k.fs(hex(0xf2e9d5)); k.fillRect(0f, 0f, SW, SH)
-        // plate tone: a faint film of ink left on the wiped plate
-        k.fs(k.rad(540f, 1100f, 300f, 1500f, 0f to rgba(120, 90, 60, 0f), 1f to rgba(120, 90, 60, .12f))); k.fillRect(60f, 60f, SW - 120f, SH - 120f)
-        k.fs(hex(0x21180f))
-        // the main lines: horizontal, swelling with shade, tapering where they fade
-        var y = 74f
-        while (y < SH - 74f) {
-            var n = 0
-            var x = 74f
-            while (x <= SW - 74f) {
-                val w = max(0f, tone(x, y, t, sx, sy) - 0.05f) * 3.2f
-                val wave = if (y > H) sin(x * 0.02f + y * 0.3f + t * 0.7f) * 2f else 0f
-                top[n] = y - w + wave
-                bot[n] = y + w + wave
-                n++
-                x += 5f
-            }
-            k.beginPath()
-            for (i in 0 until n) k.lineTo(74f + i * 5f, top[i])
-            for (i in n - 1 downTo 0) k.lineTo(74f + i * 5f, bot[i])
-            k.closePath(); k.fill()
-            y += 7f
-        }
-        // cross-hatching in the deepest shade, at 60 degrees
-        k.ss(rgba(33, 24, 15, .7f)); k.lw = 1.3f
-        var kk = -2400f
-        while (kk < 1400f) {
-            k.beginPath()
-            var on = false
-            var s = 0f
-            while (s < 2800f) {
-                val x = 74f + s * 0.5f
-                val yy = kk + s * 0.866f
-                if (x > SW - 74f || yy < 74f || yy > SH - 74f) { on = false; s += 12f; continue }
-                if (tone(x, yy, t, sx, sy) > 0.72f) { if (!on) k.moveTo(x, yy) else k.lineTo(x, yy); on = true } else on = false
-                s += 12f
-            }
-            k.stroke()
-            kk += 11f
-        }
-        // stipple for the moon's seas
-        k.fs(rgba(33, 24, 15, .55f)); for (c in craters) k.dot(c[0], c[1], 1.2f + c[2] * 2.2f)
-        // rigging, and the lighthouse's beam as a few fine lines
-        k.ss(hex(0x21180f)); k.lw = 1.5f
-        k.beginPath(); k.moveTo(sx, sy - 280f); k.lineTo(sx + 132f, sy); k.moveTo(sx, sy - 280f); k.lineTo(sx - 124f, sy); k.moveTo(sx, sy - 296f); k.lineTo(sx, sy - 280f); k.stroke()
-        val ba = sin(t * 0.5f) * 0.4f
-        k.ss(rgba(33, 24, 15, .4f))
-        for (q in -3..3) k.line(945f, H - 140f, 945f - 600f * cos(ba + q * 0.01f), H - 140f + 600f * sin(ba + q * 0.01f) * 0.2f)
-        // birds
-        k.lw = 2.5f
-        for (i in 0 until 3) {
-            val x = fmod(t * 16f + i * 60f, 1200f) - 60f
-            val by = 300f + i * 26f
-            val f = sin(t * 4f + i) * 6f
-            k.beginPath(); k.moveTo(x - 16f, by - f); k.quadTo(x - 6f, by - 4f, x, by); k.quadTo(x + 6f, by - 4f, x + 16f, by - f); k.stroke()
-        }
-        // the plate mark, a ruled border and an empty cartouche for the title
-        k.ss(hex(0x21180f)); k.lw = 3f; k.strokeRect(60f, 60f, SW - 120f, SH - 120f); k.lw = 1f; k.strokeRect(48f, 48f, SW - 96f, SH - 96f)
-        k.fs(hex(0xf2e9d5)); k.beginPath(); k.ellipse(540f, 1880f, 200f, 50f, 0f, 0f, 7f); k.fill(); k.lw = 2f; k.stroke()
-        k.beginPath(); k.ellipse(540f, 1880f, 186f, 40f, 0f, 0f, 7f); k.stroke()
-        k.fs(rgba(33, 24, 15, .6f)); k.fillRect(440f, 1876f, 200f, 6f)
-    }
-
-    private companion object {
-        val CY = floatArrayOf(740f, 840f, 380f)
-        val SP = floatArrayOf(0.004f, 0.006f, 0.005f)
-        val PH = floatArrayOf(0f, 2f, 4f)
     }
 }

@@ -1,5 +1,6 @@
 package com.trinineba.quotesonlock
 
+import kotlin.math.abs
 import kotlin.math.floor
 import kotlin.math.min
 import kotlin.math.pow
@@ -112,7 +113,7 @@ internal class WhaleScene : SketchScene() {
         for (i in 0 until 7) {
             val a = -.45f + i * .15f + sinf(t * .3f + i) * .03f; val w = 10f + hashI(i) * 14f; val s = sinf(t * .9f + i * 1.7f); val al = .05f + .04f * s * s
             val ex = mx + sinf(a) * 700f; val ey = 30f + cosf(a) * 700f
-            k.fs(k.lin(mx, 30f, mx + sinf(a) * 520f, 30f + cosf(a) * 520f, 0f to rgba(190, 240, 250, al), 1f to rgba(190, 240, 250, 0f)))
+            k.fs(k.lin(mx, 30f, mx + sinf(a) * 520f, 30f + cosf(a) * 520f, 0f to rgba(190, 240, 250, 0f), .1f to rgba(190, 240, 250, al), 1f to rgba(190, 240, 250, 0f)))
             k.beginPath(); k.moveTo(mx - w * .3f, 30f); k.lineTo(mx + w * .3f, 30f); k.lineTo(ex + w * 2f, ey); k.lineTo(ex - w * 2f, ey); k.fill()
         }
         k.op = Op.OVER
@@ -151,10 +152,12 @@ internal class WhaleScene : SketchScene() {
         k.fs(hex(0x030a14)); k.beginPath(); k.moveTo(0f, 650f)
         run { var xx = 0f; while (xx <= 300f) { k.lineTo(xx, 560f + 10f * sinf(xx * .03f) + 6f * sinf(xx * .09f + 1f)); xx += 5f } }
         k.lineTo(300f, 650f); k.fill()
-        k.ss(rgba(40, 90, 90, .35f)); k.lw = 1.4f
-        for (i in 0 until 9) {
-            val wx = 12f + i * 34f + hashI(i) * 10f
-            k.beginPath(); k.moveTo(wx, 600f); for (q in 1..8) k.lineTo(wx + sinf(t * .8f + q * .6f + i) * q * .9f, 600f - q * 6f); k.stroke()
+        for (i in 0 until 17) {
+            val wx = -4f + i * 19f + hashI(i) * 12f; val edge = abs(wx - 150f) / 150f; val h = 34f + 74f * edge * (.55f + .45f * hashD(i * 2.7f)); val c = blend(hex(0x0c2c38), hex(0x174a52), hashD(i * 6.1f))
+            val foot = 598f + hashD(i * 9.7f) * 44f
+            fun bx(u: Float) = wx + sinf(t * .8f + u * 3.4f + i) * 7f * u
+            k.ss(c); k.lw = 1.1f; k.beginPath(); k.moveTo(wx, foot); for (q in 1..10) k.lineTo(bx(q / 10f), foot - h * q / 10f); k.stroke()
+            for (q in 2..10) { val u = q / 10f; val sd = if (q % 2 == 0) 1f else -1f; blade(k, bx(u), foot - h * u, 13f * (1.15f - u * .6f), 2.2f, -PIF / 2f + sd * (.75f + .15f * sinf(t + q)), c, 1.25f) }
         }
         // marine snow
         for (s in snow) {
