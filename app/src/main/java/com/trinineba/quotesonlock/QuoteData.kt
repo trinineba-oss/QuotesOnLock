@@ -46,7 +46,7 @@ internal object QuoteData {
                 brief = f[4].trim().ifBlank { null },
                 explained = f[5].trim() == "e",
                 era = f[6].trim().ifBlank { null },
-                more = f.getOrNull(7)?.trim()?.ifBlank { null },
+                more = f.getOrNull(7)?.trim()?.replace("\\n", "\n")?.ifBlank { null },
             )
         }
         .toList()
