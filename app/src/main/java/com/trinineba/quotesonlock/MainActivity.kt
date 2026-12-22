@@ -339,14 +339,27 @@ private fun QuotesTheme(
     val night = nightLight && nightNow
     MaterialTheme(colorScheme = shownColors, typography = shownTheme.typography(appTypography())) {
         CompositionLocalProvider(LocalMotionSpeed provides motionSpeed * QuietRoom.PACE * (if (night) NightLight.SLOW else 1f), LocalCardSoftness provides cardSoftness) {
-            Box(Modifier.fillMaxSize().touchPicture(shownTheme, shownAnimate)) {
+            val aside by Backdrop.cleared
+            val pageAlpha by androidx.compose.animation.core.animateFloatAsState(
+                if (aside) 0f else 1f, androidx.compose.animation.core.tween(if (aside) 450 else 300), label = "aside",
+            )
+            val hand = androidx.compose.ui.platform.LocalHapticFeedback.current
+            val bare = shownTheme != AppTheme.CLASSIC && shownTheme != AppTheme.BLACK
+            Box(
+                Modifier.fillMaxSize().touchPicture(
+                    shownTheme, shownAnimate,
+                    onClear = if (bare) ({ hand.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress); Backdrop.cleared.value = true }) else null,
+                    onRestore = { Backdrop.cleared.value = false },
+                ),
+            ) {
                 // Off Today, the picture steps back (dimmed and softened) so whatever is on top of it reads easily.
                 val recede by Backdrop.recede
                 val pictured = shownTheme != AppTheme.CLASSIC && shownTheme != AppTheme.BLACK
                 val amount by androidx.compose.animation.core.animateFloatAsState(
                     if (recede && pictured) 1f else 0f, androidx.compose.animation.core.tween(600), label = "recede",
                 )
-                androidx.compose.animation.Crossfade(
+                // (Evey's room paints her itself, on her own clock.)
+                if (!Backdrop.covered.value) androidx.compose.animation.Crossfade(
                     targetState = shownTheme to (shownAnimate && !recede),
                     animationSpec = androidx.compose.animation.core.tween(900),
                     label = "background",
@@ -368,7 +381,8 @@ private fun QuotesTheme(
                     val light = ThemeGroups.light(shownTheme)
                     Box(Modifier.fillMaxSize().background((if (light) Color.White else QuietRoom.DEEP).copy(alpha = (if (light) 0.6f else QuietRoom.DIM) * amount)))
                 }
-                content()
+                Box(Modifier.fillMaxSize().graphicsLayer { alpha = pageAlpha }) { content() }
+                if (aside) PageAside(shownTheme)
             }
         }
     }
@@ -377,6 +391,18 @@ private fun QuotesTheme(
 /** Whether the picture behind the app should step back, because a page to read or choose from is on top of it. */
 internal object Backdrop {
     val recede = mutableStateOf(false)
+
+    /** Today's page has stepped aside, after a press and hold, to leave only the picture. */
+    val cleared = mutableStateOf(false)
+
+    /** Whether the picture can be seen, and so touched: not under a page to read, behind a folktale's own colours, or on a plain page. */
+    val showing get() = !recede.value && !plain.value && Folk.shown.value == null
+
+    /** The reader is set to a plain page, with no picture. */
+    val plain = mutableStateOf(false)
+
+    /** Something opaque is painted over the whole picture, so it need not be drawn. */
+    val covered = mutableStateOf(false)
 }
 
 private val INTERVALS = listOf(
@@ -814,6 +840,8 @@ private fun QuotesScreen(
     val folkNow = if (onToday) Folk.paletteFor(current) else null
     SideEffect {
         Backdrop.recede.value = !onToday
+        Backdrop.plain.value = Reader.backdrop(prefs) == Reader.PLAIN
+        if (!onToday) Backdrop.cleared.value = false
         Folk.shown.value = folkNow
     }
     // The day's first look at Today: a short reveal of the quote, skipped with a tap.
@@ -1141,6 +1169,7 @@ private fun QuotesScreen(
             "reframe" -> ReframeScreen(prefs) { tool = null }
             "sounds" -> SoundsScreen(prefs, onSleep = { tool = "sleep" }) { tool = null }
             "sleep" -> SleepScreen(repo) { tool = "sounds" }
+            "evey" -> EveyRoom { tool = null }
             "lifeline" -> LifelineScreen(prefs, repo) { tool = null; favorites = repo.favorites(); favInfo = repo.favoriteInfo(); collections = repo.collections() }
             "winddown" -> WindDownScreen(repo) { tool = null }
             "sleephub" -> SleepHubScreen(prefs, onBack = { guideBack = null; tool = null }) { t ->
@@ -1879,6 +1908,8 @@ private fun QuotesScreen(
                 }
             }
         }
+
+        item(key = "l-evey") { EveyCard { tool = "evey" } }
 
         // Keep reading: what you are part-way through.
         item(key = "l-resume") {
