@@ -1069,6 +1069,10 @@ private fun QuotesScreen(
         return
     }
 
+    // Appearance: which tab is open (remembered); 3 is the Reading voice page.
+    var apTab by remember { mutableIntStateOf(prefs.raw.getInt("ap_tab", 0).coerceIn(0, 3)) }
+    LaunchedEffect(page) { if (page == Page.THEMES) apTab = prefs.raw.getInt("ap_tab", apTab).coerceIn(0, 3) }
+
     /** Opens a place in the app from Help or search: page:, appearance:<tab>, tool:, browse:, phone:, url:, help:. */
     fun goRoute(r: String) {
         val kind = r.substringBefore(':')
@@ -1078,12 +1082,13 @@ private fun QuotesScreen(
             if (p in TABS) { page = p; return }
             if (page in TABS) lastTab = page
             appearanceFromTab = false
+            if (p == Page.THEMES) apTab = prefs.raw.getInt("ap_tab", 0).coerceIn(0, 3)
             page = p
         }
         when (kind) {
             "page" -> when (v) {
                 "settings" -> toPage(Page.SETTINGS); "schedule" -> toPage(Page.SCHEDULE); "quotes" -> toPage(Page.QUOTES)
-                "appearance" -> toPage(Page.THEMES); "about" -> toPage(Page.ABOUT); "favorites" -> toPage(Page.FAVORITES)
+                "appearance" -> { if (prefs.raw.getInt("ap_tab", 0) == 3) prefs.raw.edit().putInt("ap_tab", 0).apply(); toPage(Page.THEMES) }; "about" -> toPage(Page.ABOUT); "favorites" -> toPage(Page.FAVORITES)
                 "mine" -> toPage(Page.MINE); "discover" -> toPage(Page.DISCOVER); "yours" -> toPage(Page.YOURS)
                 "solace" -> toPage(Page.TOOLBOX); else -> toPage(Page.HOME)
             }
@@ -1460,7 +1465,7 @@ private fun QuotesScreen(
                     contentAlignment = Alignment.Center,
                 ) { Icon(painterResource(R.drawable.ic_arrow_back), contentDescription = "Back") }
                 Text(
-                    page.title,
+                    if (page == Page.THEMES && apTab == 3) "Reading voice" else page.title,
                     style = MaterialTheme.typography.headlineMedium,
                     modifier = Modifier.padding(start = 14.dp).weight(1f),
                 )
@@ -1782,7 +1787,7 @@ private fun QuotesScreen(
             else Box(Modifier.fillMaxSize().background(QuietRoom.wash))
             if (pages.isEmpty()) {
                 Text(
-                    if (poolEmpty) "No quotes available. Turn on a quote type in Quotes & authors, or add your own." else "No quotes here yet.",
+                    if (poolEmpty) "No quotes available. Turn on a quote type in Quotes and authors, or add your own." else "No quotes here yet.",
                     color = Color.White,
                     modifier = Modifier.align(Alignment.Center).padding(32.dp),
                 )
@@ -1856,13 +1861,13 @@ private fun QuotesScreen(
             val marked = prefs.readerBookmarks.size
             RowPanel {
                 PanelRow(
-                    R.drawable.ic_favorite_border, "Saved",
+                    R.drawable.ic_favorite_border, "Saved quotes",
                     if (favorites.isEmpty()) "Tap Save on any quote to keep it here"
                     else "${favorites.size} saved" + (if (collections.isNotEmpty()) " · ${collections.size} collection" + (if (collections.size == 1) "" else "s") else "") + if (favoritesOnly) " · on the lock screen" else "",
                     first = true,
                 ) { favFilter = null; page = Page.FAVORITES }
                 PanelRow(R.drawable.ic_edit_note, "Notes and journal", if (n == 0) "Your thoughts, lists and reflections" else "$n note" + if (n == 1) "" else "s") { browse = listOf("notes") }
-                PanelRow(R.drawable.ic_edit, "My lines", if (custom.isEmpty()) "Add lines of your own" else "${custom.size} added") { page = Page.MINE }
+                PanelRow(R.drawable.ic_edit, "My quotes", if (custom.isEmpty()) "Add lines of your own" else "${custom.size} added") { page = Page.MINE }
                 if (marked > 0) PanelRow(R.drawable.ic_bookmark, "Saved pages", "$marked page" + (if (marked == 1) "" else "s") + " marked in books") { browse = listOf("library") }
             }
         }
@@ -1962,11 +1967,9 @@ private fun QuotesScreen(
             val typeCount = Category.entries.count { it != Category.CUSTOM && countOf(it) > 0 }
             val onCount = Category.entries.count { it in categories && countOf(it) > 0 }
             RowPanel {
-                PanelRow(R.drawable.ic_palette, "Picture", theme.label + " · what sits behind quotes, wallpaper, widgets", first = true) { appearance(0) }
-                PanelRow(R.drawable.ic_format_quote, "Reading", (if (onCount == typeCount) "Every kind of quote" else "$onCount of $typeCount kinds of quote") + " · authors, ideas and myths") { page = Page.QUOTES }
-                PanelRow(R.drawable.ic_edit, "Text and card", quoteFont.label + " · size, colour, how the card looks") { appearance(1) }
-                PanelRow(R.drawable.ic_volume_up, "Sounds and voice", "How the reading voice sounds") { appearance(3) }
-                PanelRow(R.drawable.ic_favorite_border, "Your data", "Back up and restore what you've saved and written") { page = Page.ABOUT }
+                PanelRow(R.drawable.ic_palette, "Appearance", theme.label + " · picture, text and card, widgets", first = true) { appearance(0) }
+                PanelRow(R.drawable.ic_format_quote, "Quotes and authors", if (onCount == typeCount) "Every kind of quote is on" else "$onCount of $typeCount kinds of quote are on") { page = Page.QUOTES }
+                PanelRow(R.drawable.ic_volume_up, "Reading voice", "Who reads aloud, and how fast") { appearance(3) }
             }
         }
         item(key = "s-help") {
@@ -1974,8 +1977,8 @@ private fun QuotesScreen(
                 PanelRow(R.drawable.ic_help, "Help", "Search help, common questions, the lock screen step by step", first = true) { tool = "help" }
                 PanelRow(
                     R.drawable.ic_info,
-                    "About",
-                    latest?.takeIf { it.build > currentBuild }?.let { "Update available: build ${it.build}" } ?: "Sources, updates, feedback",
+                    "About and backup",
+                    latest?.takeIf { it.build > currentBuild }?.let { "Update available: build ${it.build}" } ?: "Keep a copy of what you've saved, updates, sources",
                 ) { page = Page.ABOUT }
             }
         }
@@ -2159,9 +2162,7 @@ private fun QuotesScreen(
         }
     }
 
-    // Appearance: which tab is open and whether the pinned preview shows (both remembered).
-    var apTab by remember { mutableIntStateOf(prefs.raw.getInt("ap_tab", 0).coerceIn(0, 3)) }
-    LaunchedEffect(page) { if (page == Page.THEMES) apTab = prefs.raw.getInt("ap_tab", apTab).coerceIn(0, 3) }
+    // Whether the pinned preview on Appearance shows (remembered).
     var apPreview by remember { mutableStateOf(prefs.raw.getBoolean("ap_preview", true)) }
 
     /** The pinned preview: the theme's picture with the card and quote as they'll look; the lock screen on that tab. */
@@ -2256,7 +2257,7 @@ private fun QuotesScreen(
         }
         item(key = "ap-try-on") {
             val trying by LockTryOn.trying.collectAsState()
-            SettingsCard("See it on your lock screen") {
+            FoldedSetting("Try it on your lock screen", if (trying != null) "Trying it now" else "${LockTryOn.MINUTES} minutes, over your own wallpaper") {
                 if (trying != null) {
                     LockTryOnBanner(onChanged = { lockTheme = prefs.lockTheme })
                 } else {
@@ -2274,8 +2275,8 @@ private fun QuotesScreen(
             }
         }
         item(key = "ap-each") {
-            SettingsCard("Behind quotes on Today") {
-                var chosen by remember { mutableStateOf(Reader.backdrop(prefs)) }
+            var chosen by remember { mutableStateOf(Reader.backdrop(prefs)) }
+            FoldedSetting("Behind quotes on Today", when (chosen) { Reader.EACH -> "A new picture with each quote"; Reader.PLAIN -> "A plain page"; else -> "Your theme" }) {
                 listOf(
                     Reader.THEME to ("Your theme" to "Your picture, softened and still, so the quote comes first."),
                     Reader.EACH to ("A new picture with each quote" to "Each new quote brings another of the app's pictures. Your own theme stays on the lock screen."),
@@ -2297,7 +2298,7 @@ private fun QuotesScreen(
             }
         }
         if (theme.motionLabel != null || theme == AppTheme.AURORA || lockTheme == AppTheme.AURORA) item(key = "ap-this") {
-            SettingsCard("This theme") {
+            FoldedSetting("Movement", if (animate) "On" else "Off") {
                 theme.motionLabel?.let { label ->
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
@@ -2354,7 +2355,7 @@ private fun QuotesScreen(
             }
         }
         item(key = "ap-auto") {
-            SettingsCard("Changing on its own") {
+            FoldedSetting("Changing on its own", listOfNotNull(if (TimeOfDay.on.value) "by time of day" else null, if (NightLight.on.value) "dim at night" else null, if (prefs.randomTheme != "off") "random" else null).joinToString(", ").replaceFirstChar { it.uppercase() }.ifEmpty { "Off" }) {
                 val byTime by TimeOfDay.on
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
@@ -2630,11 +2631,13 @@ private fun QuotesScreen(
     }
 
     /**
-     * Appearance: a small preview pinned at the top while you scroll, four short tabs (Theme, Card & text,
-     * Lock screen & more, Voice) instead of one long page, and the themes in rows you swipe sideways.
+     * Appearance: a small preview pinned at the top while you scroll, three short tabs
+     * (Picture, Text and card, Lock screen) instead of one long page. The reading voice has its own row in Settings and
+     * shows here without them.
      */
     @OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
     fun LazyListScope.themesPage() {
+        if (apTab == 3) { item(key = "ap-voice") { ReadAloudSettings(prefs) { refreshNotification() } }; return }
         stickyHeader(key = "ap-top") {
             // Full width under the page's side margins, on a backing that hides what scrolls beneath it.
             val edge = 16.dp
@@ -2655,9 +2658,9 @@ private fun QuotesScreen(
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 if (apPreview) AppearancePreview(onHide = { apPreview = false; prefs.raw.edit().putBoolean("ap_preview", false).apply() })
-                // Four tabs that always fit, so none hides off the edge.
+                // Three tabs that always fit, so none hides off the edge.
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-                    listOf("Theme", "Card & text", "Lock screen", "Voice").forEachIndexed { i, label ->
+                    listOf("Picture", "Text and card", "Lock screen").forEachIndexed { i, label ->
                         val on = apTab == i
                         val pill = RoundedCornerShape(18.dp)
                         Box(
@@ -2684,10 +2687,7 @@ private fun QuotesScreen(
         when (apTab) {
             0 -> appearanceThemeTab()
             1 -> appearanceCardTab()
-            2 -> appearanceElsewhereTab()
-            else -> item(key = "ap-voice") {
-                ReadAloudSettings(prefs) { refreshNotification() }
-            }
+            else -> appearanceElsewhereTab()
         }
     }
 
@@ -2844,13 +2844,15 @@ private fun QuotesScreen(
                     },
                 ) { Text("Add") }
                 Text(
-                    "Your quotes join the rotation while \"My own quotes\" is on in Quotes & authors.",
+                    "Your quotes join the rotation while \"My own quotes\" is on in Quotes and authors.",
                     style = MaterialTheme.typography.bodySmall,
                 )
             }
         }
         if (custom.isEmpty()) {
-            item(key = "m-empty") { Text("You haven't added any quotes yet.", style = MaterialTheme.typography.bodyMedium) }
+            item(key = "m-empty") {
+                EmptyRoom(R.drawable.ic_edit, "Lines of your own", "Something your grandmother used to say, a verse, a line from a letter. Add one above and it takes its turn with the others.")
+            }
         }
         items(custom, key = { it.id }) { quote ->
             SoftCard(Modifier.fillMaxWidth()) {
@@ -2872,7 +2874,7 @@ private fun QuotesScreen(
     }
 
     fun LazyListScope.favoritesPage() {
-        item(key = "f-only") {
+        if (favorites.isNotEmpty() || favoritesOnly) item(key = "f-only") {
             SettingsCard("Lock-screen playlist") {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
@@ -2902,7 +2904,7 @@ private fun QuotesScreen(
                     }
                     Text(
                         if (repo.playlist(source).isEmpty()) "Nothing saved here yet, so all your quote types are used for now."
-                        else "How often it changes is set in Settings › Lock screen & daily quote.",
+                        else "How often it changes is set in Settings › Lock screen.",
                         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
@@ -2910,10 +2912,21 @@ private fun QuotesScreen(
         }
         if (favorites.isEmpty()) {
             item(key = "f-empty") {
-                Text(
-                    "Nothing saved yet. Tap ♡ Save under a quote on Today, or on any quote in search.",
-                    style = MaterialTheme.typography.bodyMedium,
-                )
+                EmptyRoom(R.drawable.ic_favorite_border, "Nothing saved yet", "When a line stays with you, tap Save under it and it will be kept here, on this phone.") {
+                    current?.let { q ->
+                        SoftCard(Modifier.fillMaxWidth().padding(top = 8.dp)) {
+                            Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                Text("Start with today's", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+                                Text("“${q.text}”", fontFamily = BookSerif, fontSize = 20.sp, lineHeight = 27.sp, maxLines = 6, overflow = TextOverflow.Ellipsis)
+                                q.byline?.let { Text("— $it", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                                TextButton(onClick = { repo.toggleFavorite(q); favorites = repo.favorites(); favInfo = repo.favoriteInfo() }, contentPadding = PaddingValues(0.dp)) {
+                                    Icon(painterResource(R.drawable.ic_favorite_border), contentDescription = null, modifier = Modifier.size(20.dp)); Spacer(Modifier.width(8.dp)); Text("Save this one")
+                                }
+                            }
+                        }
+                    }
+                    TextButton(onClick = { browse = listOf(BrowsePage.SEARCH) }) { Text("Find quotes by author or subject ›") }
+                }
             }
         }
         if (favorites.isNotEmpty()) {
@@ -3203,7 +3216,7 @@ private fun QuotesScreen(
                         "Project Gutenberg and the Internet Archive. Lines marked \"(tr. Claude)\" are new, plain " +
                         "translations from the original language. Authors still in copyright appear as short " +
                         "excerpts gathered from Goodreads and checked by hand; they can be switched off together " +
-                        "in Quotes & authors.",
+                        "in Quotes and authors.",
                     style = MaterialTheme.typography.bodyMedium,
                 )
             }
@@ -3309,12 +3322,12 @@ private enum class Page(val title: String) {
     YOURS("Yours"),
     TOOLBOX("Haven"),
     SETTINGS("Settings"),
-    QUOTES("Quotes & authors"),
+    QUOTES("Quotes and authors"),
     THEMES("Appearance"),
-    SCHEDULE("Lock screen & daily quote"),
+    SCHEDULE("Lock screen"),
     FAVORITES("Saved quotes"),
     MINE("My quotes"),
-    ABOUT(if (BuildConfig.UPDATES) "About, backup & updates" else "About & backup"),
+    ABOUT("About and backup"),
 }
 
 /** The places along the bottom bar (Yours now lives inside Library, and is kept so old links still land there). */

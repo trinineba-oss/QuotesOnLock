@@ -42,55 +42,55 @@ A|lockon|lock|Put a quote on your lock screen|Turn it on and choose how often it
 SW|lock
 N|Turn on the switch above (or the Lock screen switch at the top of Settings).
 N|Allow notifications when Android asks. The quote is a quiet notification: it never buzzes or makes a sound.
-N|Choose how often it changes in Settings › Lock screen & daily quote.
-GO|Lock screen & daily quote|page:schedule
+N|Choose how often it changes in Settings › Lock screen.
+GO|Lock screen|page:schedule
 R|lockoff,often,locktheme
 
 A|often|lock|Change how often the quote changes|Every 15 minutes up to once a day|interval frequency hourly hour daily minutes schedule repeats repeat
-N|Open Settings › Lock screen & daily quote.
+N|Open Settings › Lock screen.
 N|Under "Change the quote every", pick from 15 minutes to Daily.
 P|Allow repeats, on the same page, lets any quote come up again. With it off, nothing repeats until every quote you have switched on has been shown.
-GO|Lock screen & daily quote|page:schedule
+GO|Lock screen|page:schedule
 R|daily,playlist,who
 
 A|daily|lock|A quote each day at a set time|A morning notification with the day's quote|daily reminder notification morning time alarm
 P|Besides the lock-screen card, the app can send one notification a day with a quote, at the time you choose.
-N|Open Settings › Lock screen & daily quote.
+N|Open Settings › Lock screen.
 N|Turn on "A quote each day" and tap the time to change it.
-GO|Lock screen & daily quote|page:schedule
+GO|Lock screen|page:schedule
 R|often,pause
 
 A|playlist|lock|A playlist of your favourites on the lock screen|Only the quotes you saved, in order or shuffled|playlist favourites favorites collection cycle loop saved only
 N|Save some quotes first: tap Save beside any quote.
-N|Open Settings › Lock screen & daily quote › Lock-screen playlist.
+N|Open Settings › Lock screen › Lock-screen playlist.
 N|Turn on "Play my saved quotes", choose From (all favourites or one collection) and the Order.
 P|It changes as often as the rest of the lock screen.
-GO|Lock screen & daily quote|page:schedule
+GO|Lock screen|page:schedule
 R|favourites,often
 
 A|widget|lock|Add the quote widget|Today's quote on your home screen|widget home screen homescreen large small
-N|Open Settings › Picture, then the Lock screen tab.
+N|Open Settings › Appearance, then the Lock screen tab.
 N|Under Widget, tap Add large (with a heart and next) or Add small.
 P|Or long-press an empty spot on your home screen, tap Widgets, and find Quotes on Lock. The widget keeps changing even when the lock-screen quote is off.
-GO|Settings › Picture › Lock screen|appearance:2
+GO|Settings › Appearance › Lock screen|appearance:2
 R|wallpaper,locktheme
 
 A|wallpaper|lock|Live wallpaper with today's quote|Today's quote behind your apps and on the lock screen|live wallpaper background home screen lock moving double tap battery
-N|Open Settings › Picture, then the Lock screen tab.
+N|Open Settings › Appearance, then the Lock screen tab.
 N|Under Live wallpaper, tap Set and confirm.
 P|"Show the quote on the wallpaper" turns the words on or off. "Best" finds a place for them that leaves the picture in view; if they cover your notifications, choose Higher, Middle or Lower.
 P|Pictures with words of their own (Motivational words, Affirmations, You are and Iron hour) leave the quote off unless you ask for it.
 P|Behind your apps the quote sits smaller, near the top, so app icons don't cover it. Choose "Picture only" to keep the home screen clear.
 P|Double-tap an empty spot of the home screen for the next quote. "Lock screen only" keeps the picture still behind your apps, which saves battery.
 P|Some phones (Samsung and Xiaomi among them) only show a live wallpaper on the home screen; the lock-screen card still works there.
-GO|Settings › Picture › Lock screen|appearance:2
+GO|Settings › Appearance › Lock screen|appearance:2
 R|widget,locktheme
 
 A|locktheme|lock|A different theme on the lock screen|Separate pictures for the lock screen, widget and Haven|lock screen theme picture different separate widget solace haven scene
 P|The app, the lock screen, the widget and Haven can each have their own picture.
-N|Open Settings › Picture, then the Lock screen tab.
+N|Open Settings › Appearance, then the Lock screen tab.
 N|Under "Where it shows", tap the lock screen, the widget or Haven and pick a theme.
-GO|Settings › Picture › Lock screen|appearance:2
+GO|Settings › Appearance › Lock screen|appearance:2
 R|look,wallpaper
 
 # ---------- Today ----------
@@ -112,8 +112,8 @@ F|Great ideas|A shelf for each subject, many with drawings|browse:ideas|Library 
 F|Curiosity trails|Hop from idea to idea|browse:trails|Library › Books, lessons and more
 F|On this day|Who was born, who died, what happened|browse:onthisday|Library › Books, lessons and more
 F|Who read whom|Which writers shaped which|browse:connections|Library › Books, lessons and more
-F|Collections|Group the quotes you save|page:favorites|Library › Saved
-F|My own quotes|Lines you love, or your own words|page:mine|Library › My lines
+F|Collections|Group the quotes you save|page:favorites|Library › Saved quotes
+F|My own quotes|Lines you love, or your own words|page:mine|Library › My quotes
 F|Notes & journal|Notes on quotes, and a journal|browse:notes|Library › Notes and journal
 H|Haven
 F|Guided sessions|Calm, sleep and hard moments, read aloud|tool:guided|Haven › More in Haven
@@ -126,7 +126,7 @@ H|Your phone
 F|A playlist on the lock screen|Only the quotes you saved, in turn|help:playlist|Settings › Lock screen
 F|Quote widget|Today's quote on your home screen|help:widget|Your home screen
 F|Live wallpaper|Today's quote behind your apps|help:wallpaper|Your phone's wallpaper settings
-F|Paintings that follow the time of day|Dawn, day, dusk and night|help:timeofday|Settings › Picture
+F|Paintings that follow the time of day|Dawn, day, dusk and night|help:timeofday|Settings › Appearance
 R|around,quote,reader
 
 A|around|today|Find your way around|Three places along the bottom, settings at the top|tabs bottom bar navigation menu buttons top where discover yours simple everything mode missing gone
@@ -139,21 +139,21 @@ A|reader|today|Read as many as you like|Swipe up for another, down to go back|sw
 N|Swipe up for another quote, down to go back. There's no limit.
 N|Tap the pill at the top to choose what you read: all quotes, your saved ones (or one collection), an author, a subject or a feeling.
 P|The quote you stop on is the one on your lock screen, and the schedule carries on from there.
-P|What sits behind quotes is in Settings › Picture, under "Behind quotes on Today": your theme, a new picture with each quote, or a plain page.
+P|What sits behind quotes is in Settings › Appearance, under "Behind quotes on Today": your theme, a new picture with each quote, or a plain page.
 R|quote,who,look
 
 A|quote|today|Everything a quote can do|Open, save, hear, share|save heart favourite share copy context author page more like this reflect
 N|Tap the words to open the quote's page: the passage around it, where it comes from, the author, more like this, a question to sit with, and your note.
 N|Tap the name to meet the author.
-N|Beside the quote: Save keeps it in Library › Saved, Listen reads it aloud, and Share sends it on.
+N|Beside the quote: Save keeps it in Library › Saved quotes, Listen reads it aloud, and Share sends it on.
 N|More opens the quote's page, reads it in context, or copies the text.
 R|reader,listen,share,favourites
 
 A|listen|today|Hear a quote read aloud|Listen, and changing the voice|read aloud voice speak speech tts speaker listen audio speed pitch
-P|Tap Listen beside any quote. The words light up as they're read.
-N|To change the voice, its speed or pitch, open Settings › Sounds and voice.
-P|Guided sessions in Haven use a recorded voice kept in the app; that is in Sounds and voice too.
-GO|Sounds and voice|appearance:3
+P|Tap Listen beside a quote on Today, or More and then Read aloud on a quote anywhere else. The words light up as they're read.
+N|To change the voice, its speed or pitch, open Settings › Reading voice.
+P|Guided sessions in Haven use a recorded voice kept in the app; that is in Reading voice too.
+GO|Reading voice|appearance:3
 R|quote,guided
 
 A|share|today|Share a quote as a picture|A picture, a story-sized picture, or text|share picture image instagram story whatsapp send copy text
@@ -184,30 +184,30 @@ GO|Start here|browse:start
 R|search,around
 
 A|who|discover|Choose which writers and kinds of quote you see|Turn writers, types, ideas and myths on or off|authors writers modern types categories filter turn off hide remove myths folklore ideas mix fewer
-N|Open Settings › Reading.
+N|Open Settings › Quotes and authors.
 N|Turn any kind of quote, or any writer, on or off. "Find an author or theme" narrows the list.
 P|Under How often, Great ideas and Myths & folklore can come up Less, Usual or More.
-GO|Quotes & authors|page:quotes
+GO|Quotes and authors|page:quotes
 R|often,mine
 
 A|favourites|discover|Save quotes and make collections|Save keeps a quote; ☆ Save page keeps a page of a book|favourites favorites save saved heart keep collection group list folder note bookmark page yours
-N|Tap Save beside any quote to keep it in Library › Saved.
-N|In Saved, tap Collections on a quote to put it in one ("Work", "Read again"). Your collections show as chips under Saved, and Today's pill can read from one.
+N|Tap Save beside any quote to keep it in Library › Saved quotes.
+N|In Saved quotes, tap Collections on a quote to put it in one ("Work", "Read again"). Your collections show as chips under Saved, and Today's pill can read from one.
 N|Add a note to say why it matters to you.
 GO|Saved quotes|page:favorites
 R|playlist,backup
 
 A|backup|settings|Back up your favourites|One small file, kept wherever you choose|backup back up save restore export import file transfer new phone drive move
-N|Open Settings › Your data.
+N|Open Settings › About and backup.
 N|Under Backup & restore, tap Save backup file and choose where to keep it (Downloads, Drive…).
 N|On a new phone, tap Restore… and pick the file. Favourites and your own quotes are added; nothing is overwritten.
 GO|Backup & restore|page:about
 R|favourites,mine
 
 A|mine|discover|Add quotes of your own|Lines you love, or your own words|own custom add write my quotes personal lines
-N|Open Library › My lines.
+N|Open Library › My quotes.
 N|Write the line and, if you like, who said it. Then tap Add.
-P|Your own quotes can come up on the lock screen too: they're one of the kinds in Settings › Reading.
+P|Your own quotes can come up on the lock screen too: they're one of the kinds in Settings › Quotes and authors.
 GO|My own quotes|page:mine
 R|favourites,who
 
@@ -248,18 +248,18 @@ R|toomuch,sleep
 
 # ---------- Settings & backup ----------
 
-A|look|settings|Change the picture, font or card|Settings › Picture, and Text and card|appearance look theme picture painting background wallpaper font text size colour color card opacity dark plain page
-N|Open Settings › Picture. Theme picks the picture, and "Behind quotes on Today" chooses your theme, a new picture with each quote, or a plain page.
-N|Settings › Text and card sets the font, its size and colour.
-N|Lock screen gives the lock screen, widget and Haven their own themes. Voice sets how quotes are read.
+A|look|settings|Change the picture, font or card|Settings › Appearance|appearance look theme picture painting background wallpaper font text size colour color card opacity dark plain page
+N|Open Settings › Appearance. The Picture tab picks the theme, and "Behind quotes on Today" chooses your theme, a new picture with each quote, or a plain page.
+N|The Text and card tab sets the font, its size and colour.
+N|Lock screen gives the lock screen, widget and Haven their own themes. How quotes are read aloud is in Settings › Reading voice.
 P|A small preview stays at the top while you change things.
-GO|Picture|page:appearance
+GO|Appearance|appearance:0
 R|timeofday,locktheme
 
 A|timeofday|settings|Paintings that follow the time of day|Dawn, day, dusk and night, and dimming at night|time of day dawn dusk night dim darker random surprise change automatically
-N|Open Settings › Picture.
+N|Open Settings › Appearance.
 N|Under "Changing on its own": Follow the time of day, Dim at night, or a Random theme each day.
-GO|Settings › Picture|appearance:0
+GO|Settings › Appearance|appearance:0
 R|look
 
 A|pause|settings|Pause everything for a while|Quiet the lock screen and reminders|pause quiet stop break silence rest snooze holiday off
@@ -276,29 +276,29 @@ R|search
 
 # ---------- Settings that search can find ----------
 
-T|Lock screen quote|Settings › Lock screen & daily quote|page:schedule|lock screen notification on off quote|lock
-T|Change the quote every|Settings › Lock screen & daily quote|page:schedule|how often interval frequency hourly minutes|
-T|Allow repeats|Settings › Lock screen & daily quote|page:schedule|repeat again same|
-T|Lock-screen playlist|Settings › Lock screen & daily quote|page:schedule|playlist favourites favorites collection|
-T|A quote each day|Settings › Lock screen & daily quote|page:schedule|daily reminder notification morning time|
-T|Reveal quotes word by word|Settings › Lock screen & daily quote|page:schedule|reveal word animation|
+T|Lock screen quote|Settings › Lock screen|page:schedule|lock screen notification on off quote|lock
+T|Change the quote every|Settings › Lock screen|page:schedule|how often interval frequency hourly minutes|
+T|Allow repeats|Settings › Lock screen|page:schedule|repeat again same|
+T|Lock-screen playlist|Settings › Lock screen|page:schedule|playlist favourites favorites collection|
+T|A quote each day|Settings › Lock screen|page:schedule|daily reminder notification morning time|
+T|Reveal quotes word by word|Settings › Lock screen|page:schedule|reveal word animation|
 T|Pause Quotes on Lock|Settings › Lock screen card|page:settings|pause quiet rest stop snooze|
-T|Quotes & authors|Settings › Reading|page:quotes|writers authors modern types categories myths ideas folklore|
-T|Theme|Settings › Picture|appearance:0|theme picture painting background|
-T|Follow the time of day|Settings › Picture|appearance:0|time day dawn dusk night|
-T|Dim at night|Settings › Picture|appearance:0|dim dark night darker|
-T|Random theme|Settings › Picture|appearance:0|random surprise|
-T|Card opacity and soft edge|Settings › Text and card|appearance:1|card opacity transparent see through soft edge|
-T|Font, size and colour|Settings › Text and card|appearance:1|font text size bigger smaller colour color typeface|
-T|Lock screen theme|Settings › Picture › Lock screen|appearance:2|lock screen theme picture|
-T|Haven's scene|Settings › Picture › Lock screen|appearance:2|solace scene picture|
-T|Live wallpaper|Settings › Picture › Lock screen|appearance:2|live wallpaper background|
-T|Widget|Settings › Picture › Lock screen|appearance:2|widget home screen|
-T|Read-aloud voice|Settings › Sounds and voice|appearance:3|voice speech read aloud speaker speed pitch recorded|
-T|Backup & restore|Settings › Your data|page:about|backup back up save restore export import file|
-T|Send feedback|Settings › About|url:feedback|feedback contact bug idea typo|
-T|Behind quotes on Today|Settings › Picture|appearance:0|plain page picture each quote background behind reader|
+T|Quotes and authors|Settings › Quotes and authors|page:quotes|writers authors modern types categories myths ideas folklore|
+T|Theme|Settings › Appearance|appearance:0|theme picture painting background|
+T|Follow the time of day|Settings › Appearance|appearance:0|time day dawn dusk night|
+T|Dim at night|Settings › Appearance|appearance:0|dim dark night darker|
+T|Random theme|Settings › Appearance|appearance:0|random surprise|
+T|Card opacity and soft edge|Settings › Appearance › Text and card|appearance:1|card opacity transparent see through soft edge|
+T|Font, size and colour|Settings › Appearance › Text and card|appearance:1|font text size bigger smaller colour color typeface|
+T|Lock screen theme|Settings › Appearance › Lock screen|appearance:2|lock screen theme picture|
+T|Haven's scene|Settings › Appearance › Lock screen|appearance:2|solace scene picture|
+T|Live wallpaper|Settings › Appearance › Lock screen|appearance:2|live wallpaper background|
+T|Widget|Settings › Appearance › Lock screen|appearance:2|widget home screen|
+T|Read-aloud voice|Settings › Reading voice|appearance:3|voice speech read aloud speaker speed pitch recorded|
+T|Backup & restore|Settings › About and backup|page:about|backup back up save restore export import file|
+T|Send feedback|Settings › About and backup|url:feedback|feedback contact bug idea typo|
+T|Behind quotes on Today|Settings › Appearance|appearance:0|plain page picture each quote background behind reader|
 T|Sleep timer|Haven › Sounds|tool:sounds|sleep timer stop after sounds|
 T|Sleep page|Haven › Sleep|tool:sleephub|sleep bed bedtime night insomnia wind down|
-T|Wallpaper on the home screen|Settings › Picture › Lock screen|appearance:2|home screen wallpaper double tap next battery picture only|
+T|Wallpaper on the home screen|Settings › Appearance › Lock screen|appearance:2|home screen wallpaper double tap next battery picture only|
 T|Ritual steps|Haven › Rituals|tool:ritualedit:evening|ritual steps morning evening|

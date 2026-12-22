@@ -1,30 +1,31 @@
 package com.trinineba.quotesonlock
 
 import androidx.activity.compose.BackHandler
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.ui.graphics.Color
-import androidx.compose.foundation.layout.size
-import androidx.annotation.DrawableRes
-import androidx.compose.ui.res.painterResource
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.SuggestionChip
-import androidx.compose.material3.FilterChip
-import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SuggestionChip
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -36,7 +37,10 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
@@ -341,21 +345,9 @@ fun QuoteBrowser(
                                 modifier = if (linked) Modifier.clickable { onOpenAuthor(name!!) } else Modifier,
                             )
                         }
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                            ReadAloudButton(quote)
-                            ListAction(R.drawable.ic_lock, "Show on the lock screen now") { onShow(quote) }
-                            ContextListAction(quote)
-                            MoreLikeThisListAction(quote, similar) { similar = !similar }
-                            ShareListAction(quote)
-                            val favorite = quote.text in favorites
-                            ListAction(
-                                if (favorite) R.drawable.ic_favorite else R.drawable.ic_favorite_border,
-                                if (favorite) "Remove from favourites" else "Add to favourites",
-                                tint = if (favorite) Color(0xFFE0566B) else null,
-                            ) {
-                                repo.toggleFavorite(quote)
-                                favorites = repo.favorites().map { it.text }.toSet()
-                            }
+                        QuoteCardActions(quote, quote.text in favorites, similar, { similar = !similar }, { onShow(quote) }) {
+                            repo.toggleFavorite(quote)
+                            favorites = repo.favorites().map { it.text }.toSet()
                         }
                         if (similar) MoreLikeThisRow(quote) { favorites = repo.favorites().map { it.text }.toSet() }
                     }
@@ -363,6 +355,44 @@ fun QuoteBrowser(
             }
         }
     }
+}
+
+/** Under a quote in a list: Save and Share by name, and everything else named in one More menu. */
+@Composable
+internal fun QuoteCardActions(quote: Quote, saved: Boolean, similar: Boolean, onSimilar: () -> Unit, onShow: () -> Unit, onSave: () -> Unit) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val speaking by QuoteVoice.speaking.collectAsState()
+    var more by remember { mutableStateOf(false) }
+    var sharing by remember { mutableStateOf(false) }
+    var reading by remember { mutableStateOf(false) }
+    val quiet = MaterialTheme.colorScheme.onSurfaceVariant
+    @Composable fun Named(@DrawableRes icon: Int, label: String, tint: Color, onClick: () -> Unit) = Row(
+        Modifier.heightIn(min = 48.dp).clip(RoundedCornerShape(12.dp)).clickable(onClick = onClick).padding(end = 18.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(painterResource(icon), contentDescription = null, tint = tint, modifier = Modifier.size(20.dp))
+        Text(label, style = MaterialTheme.typography.labelLarge, color = quiet, modifier = Modifier.padding(start = 8.dp))
+    }
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Named(if (saved) R.drawable.ic_favorite else R.drawable.ic_favorite_border, if (saved) "Saved" else "Save", if (saved) Color(0xFFE0566B) else MaterialTheme.colorScheme.primary, onSave)
+        Box { Named(R.drawable.ic_share, "Share", MaterialTheme.colorScheme.primary) { sharing = true }; ShareMenu(quote, sharing) { sharing = false } }
+        androidx.compose.foundation.layout.Spacer(Modifier.weight(1f))
+        if (speaking == quote.text) Named(R.drawable.ic_stop, "Stop", MaterialTheme.colorScheme.primary) { QuoteVoice.toggle(context, quote) }
+        Box {
+            Named(R.drawable.ic_more_horiz, "More", MaterialTheme.colorScheme.primary) { more = true }
+            androidx.compose.material3.DropdownMenu(expanded = more, onDismissRequest = { more = false }) {
+                @Composable fun Item(@DrawableRes icon: Int, label: String, onClick: () -> Unit) = androidx.compose.material3.DropdownMenuItem(
+                    text = { Text(label) }, leadingIcon = { Icon(painterResource(icon), contentDescription = null, modifier = Modifier.size(20.dp)) },
+                    onClick = { more = false; onClick() },
+                )
+                Item(R.drawable.ic_volume_up, "Read aloud") { QuoteVoice.toggle(context, quote) }
+                if (remember(quote.text) { MoreLikeThis.has(context, quote) }) Item(R.drawable.ic_hub, if (similar) "Hide lines like this" else "More like this", onSimilar)
+                if (remember(quote.text) { QuoteContext.has(context, quote) }) Item(R.drawable.ic_menu_book, "Read it in context") { reading = true }
+                Item(R.drawable.ic_lock, "Show on the lock screen now", onShow)
+            }
+        }
+    }
+    if (reading) ContextSheet(quote) { reading = false }
 }
 
 /** Reads [quote] aloud with the phone's voice; shows Stop while it is being read. */

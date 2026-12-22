@@ -186,7 +186,7 @@ private fun GroupRow(name: String, themes: List<AppTheme>, open: Boolean, onTogg
         }
         Column(Modifier.weight(1f).padding(start = 10.dp)) {
             Text(name, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
-            Text(if (themes.size == 1) "1 theme" else "${themes.size} themes", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(if (themes.size == 1) "1 picture" else "${themes.size} pictures", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         Text(if (open) "⌃" else "›", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(end = 8.dp))
     }
@@ -334,7 +334,18 @@ fun ThemePicker(
             }
         }
         if (guided && filter == "all") GroupLabel("All ${AppTheme.entries.size} themes", 0, false)
-        ThemeGroups.groups.forEach { (name, themes) ->
+        if (guided && filter == "all") {
+            // Two groups side by side; the one you open shows its themes right under it.
+            ThemeGroups.groups.chunked(2).forEach { pair ->
+                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    pair.forEach { (name, themes) ->
+                        Box(Modifier.weight(1f)) { GroupRow(name, themes, name == openGroups) { openGroups = if (openGroups == name) "" else name } }
+                    }
+                    if (pair.size == 1) Spacer(Modifier.weight(1f))
+                }
+                pair.firstOrNull { it.first == openGroups }?.let { TileRows(it.second, selected, appTheme, ::tap) }
+            }
+        } else ThemeGroups.groups.forEach { (name, themes) ->
             val shown = themes.filter(keep)
             if (shown.isNotEmpty()) {
                 if (guided && filter == "all") {
