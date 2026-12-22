@@ -681,7 +681,7 @@ object QuoteVoice {
         body.forEachIndexed { i, seg -> out += if (i == body.lastIndex) Segment(seg.text, seg.map, 600) else seg }
         if (!byline.isNullOrBlank()) out += Segment("$byline.", null, 650, pitch = 0.94f)
         if (quote.isIdea) quote.brief?.takeIf { it.isNotBlank() && !quote.explained }?.let { out += Segment("In brief: $it", null, 650) }
-        quote.more?.let { out += Segment(it, null, 0) }
+        quote.more?.split("\n\n")?.let { ps -> ps.forEachIndexed { i, p -> out += Segment(p.trim(), null, if (i == ps.lastIndex) 0 else 600) } }
         return out
     }
 
