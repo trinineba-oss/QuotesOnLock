@@ -1,0 +1,109 @@
+package com.trinineba.quotesonlock
+
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.test.TouchInjectionScope
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.unit.dp
+import androidx.test.core.app.ApplicationProvider
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+/** Petting the picture behind the app, with a scrolling page and a card on top of it as on Today. */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34], qualifiers = "w360dp-h800dp-mdpi")
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+class PictureTouchTest {
+    @get:Rule val rule = createComposeRule()
+    private val list = LazyListState()
+    private var opened = 0
+    private val canvas = Canvas(Bitmap.createBitmap(360, 800, Bitmap.Config.ARGB_8888))
+    private var now = 0f
+    private fun at(t: Float) { now = t;  SketchArt.draw(AppTheme.EVEY, canvas, 360f, 800f, t) }
+    /** Whether she felt it, a frame later. */
+    private val petted get(): Boolean { now += .1f; at(now); return SketchArt.engaged(AppTheme.EVEY) }
+
+    @Before
+    fun page() {
+        SketchArt.attach(ApplicationProvider.getApplicationContext())
+        at(2f); at(20f)
+        Backdrop.recede.value = false
+    }
+
+    private fun show(card: Boolean, moving: Boolean = true) = rule.setContent {
+        Box(Modifier.fillMaxSize().touchPicture(AppTheme.EVEY, moving).testTag("page")) {
+            LazyColumn(Modifier.fillMaxSize(), list) {
+                item { Spacer(Modifier.height(480.dp)) }
+                item { Spacer(Modifier.fillMaxWidth().height(200.dp).then(if (card) Modifier.clickable { opened++ } else Modifier)) }
+                item { Spacer(Modifier.height(900.dp)) }
+            }
+        }
+    }
+
+    private fun touch(block: TouchInjectionScope.() -> Unit) { rule.onNodeWithTag("page").performTouchInput(block); rule.waitForIdle() }
+    private val head = Offset(360f * .335f, 800f * .735f)
+
+    @Test
+    fun aTapAndASidewaysStrokePetHer() {
+        show(card = false)
+        touch { down(head); up() }
+        assertTrue(petted)
+        at(2f); at(20f); assertFalse(petted)
+        touch { down(head - Offset(15f, 0f)); repeat(10) { moveBy(Offset(4f, 0f)) }; up() }
+        assertTrue(petted)
+        assertEquals(0, list.firstVisibleItemScrollOffset)
+    }
+
+    @Test
+    fun scrollingOverHerIsOnlyScrolling() {
+        show(card = false)
+        repeat(4) { touch { down(head); repeat(10) { moveBy(Offset(0f, -8f)) }; up() } }
+        assertFalse(petted)
+        assertTrue(list.firstVisibleItemScrollOffset > 0)
+    }
+
+    @Test
+    fun onceSheHasTheHandTheStrokeIsHersInAnyDirection() {
+        show(card = false)
+        touch { down(head - Offset(15f, 0f)); repeat(8) { moveBy(Offset(4f, 0f)) }; repeat(6) { moveBy(Offset(0f, -8f)) }; up() }
+        assertTrue(petted)
+        assertEquals(0, list.firstVisibleItemScrollOffset)
+    }
+
+    @Test
+    fun aCardOverHerComesFirst() {
+        show(card = true)
+        touch { down(head); up() }
+        assertFalse(petted); assertEquals(1, opened)
+    }
+
+    @Test
+    fun aStillPictureOrAPageOnTopFeelsNothing() {
+        show(card = false)
+        Backdrop.recede.value = true
+        touch { down(head); up() }
+        assertFalse(petted)
+        Backdrop.recede.value = false
+    }
+}

@@ -339,7 +339,7 @@ private fun QuotesTheme(
     val night = nightLight && nightNow
     MaterialTheme(colorScheme = shownColors, typography = shownTheme.typography(appTypography())) {
         CompositionLocalProvider(LocalMotionSpeed provides motionSpeed * QuietRoom.PACE * (if (night) NightLight.SLOW else 1f), LocalCardSoftness provides cardSoftness) {
-            Box(Modifier.fillMaxSize()) {
+            Box(Modifier.fillMaxSize().touchPicture(shownTheme, shownAnimate)) {
                 // Off Today, the picture steps back (dimmed and softened) so whatever is on top of it reads easily.
                 val recede by Backdrop.recede
                 val pictured = shownTheme != AppTheme.CLASSIC && shownTheme != AppTheme.BLACK
