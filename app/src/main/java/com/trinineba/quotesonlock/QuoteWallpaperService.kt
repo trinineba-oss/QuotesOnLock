@@ -574,6 +574,7 @@ class QuoteWallpaperService : WallpaperService() {
         // ---- colours for the system ----------------------------------------------------------
 
         private var colorsTheme: AppTheme? = null
+        private var colorsDark = false
 
         /**
          * Tells Android the wallpaper's colours (from a small still of the scene), so the lock-screen
@@ -607,11 +608,13 @@ class QuoteWallpaperService : WallpaperService() {
             return WallpaperColors(colors.primaryColor, colors.secondaryColor, colors.tertiaryColor, hints)
         }
 
-        /** Asks Android to read the colours again when the theme changes. */
+        /** Asks Android to read the colours again when the theme changes, or its picture turns from pale to dark. */
         private fun checkColors() {
             val t = theme
-            if (t != colorsTheme) {
+            val dark = WallpaperPlace.darkClock(t)
+            if (t != colorsTheme || dark != colorsDark) {
                 colorsTheme = t
+                colorsDark = dark
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) runCatching { notifyColorsChanged() }
             }
         }
