@@ -506,6 +506,7 @@ private fun QuotesScreen(
         else -> "Couldn't $what: ${e.message ?: e.javaClass.simpleName}"
     }
     var wallpaperQuote by remember { mutableStateOf(prefs.wallpaperShowQuote) }
+    var wallpaperOnWords by remember { mutableStateOf(prefs.wallpaperQuoteOnWords) }
     var wallpaperPosition by remember { mutableStateOf(prefs.wallpaperQuotePosition) }
     var wallpaperHome by remember { mutableStateOf(prefs.wallpaperHome) }
     var wallpaperTap by remember { mutableStateOf(prefs.wallpaperDoubleTap) }
@@ -2861,9 +2862,18 @@ private fun QuotesScreen(
                         },
                     )
                 }
+                if (wallpaperQuote && WallpaperPlace.hasWords(prefs.lockTheme ?: theme)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f)) {
+                            Text("On pictures with their own words too")
+                            Text("This one already says something, so the quote is left off", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        Switch(checked = wallpaperOnWords, onCheckedChange = { wallpaperOnWords = it; prefs.wallpaperQuoteOnWords = it })
+                    }
+                }
                 if (wallpaperQuote) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        listOf(0.4f to "Higher", 0.55f to "Middle", 0.72f to "Lower").forEach { (pos, label) ->
+                    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        listOf(QuotePrefs.QUOTE_BEST to "Best", 0.4f to "Higher", 0.55f to "Middle", 0.72f to "Lower").forEach { (pos, label) ->
                             FilterChip(
                                 selected = kotlin.math.abs(wallpaperPosition - pos) < 0.01f,
                                 onClick = {
@@ -2874,7 +2884,7 @@ private fun QuotesScreen(
                             )
                         }
                     }
-                    Text("Move it if it overlaps your clock or notifications.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text("\"Best\" keeps clear of the main part of each picture. Move it if it overlaps your notifications.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Text("ON THE HOME SCREEN", style = MaterialTheme.typography.labelSmall, letterSpacing = 1.2.sp, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 6.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         listOf("top" to "Quote at the top", "none" to "Picture only").forEach { (v, label) ->

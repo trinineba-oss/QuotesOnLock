@@ -78,7 +78,8 @@ R|wallpaper,locktheme
 A|wallpaper|lock|Live wallpaper with today's quote|Today's quote behind your apps and on the lock screen|live wallpaper background home screen lock moving double tap battery
 N|Open Appearance › Lock screen.
 N|Under Live wallpaper, tap Set and confirm.
-P|"Show the quote on the wallpaper" turns the words on or off. If they cover your clock or notifications, move them Higher, Middle or Lower.
+P|"Show the quote on the wallpaper" turns the words on or off. "Best" finds a place for them that leaves the picture in view; if they cover your notifications, choose Higher, Middle or Lower.
+P|Pictures with words of their own (Motivational words, Affirmations, You are and Iron hour) leave the quote off unless you ask for it.
 P|Behind your apps the quote sits smaller, near the top, so app icons don't cover it. Choose "Picture only" to keep the home screen clear.
 P|Double-tap an empty spot of the home screen for the next quote. "Lock screen only" keeps the picture still behind your apps, which saves battery.
 P|Some phones (Samsung and Xiaomi among them) only show a live wallpaper on the home screen; the lock-screen card still works there.
