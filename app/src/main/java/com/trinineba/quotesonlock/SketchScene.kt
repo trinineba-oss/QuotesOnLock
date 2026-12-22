@@ -96,6 +96,15 @@ internal abstract class SketchScene {
         layers.remove(name)
     }
 
+    /** A finger at [x], [y] in the scene's units, [t] on its clock. Returns whether it landed on something that feels it. */
+    open fun touched(t: Float, x: Float, y: Float): Boolean = false
+
+    /** Whether a finger has been with it a moment ago, and it hopes for more. */
+    open fun engaged(t: Float): Boolean = false
+
+    /** The finger has left. */
+    open fun untouched(t: Float) {}
+
     /** Draws the scene at [t] seconds, covering a [w] x [h] canvas, [wakeU] seconds into a wake (or -1 for none). */
     fun render(k: Sk, canvas: Canvas, w: Float, h: Float, t: Float, wakeU: Float = -1f) {
         val s = max(w / SW, h / SH)

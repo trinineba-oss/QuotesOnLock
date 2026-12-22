@@ -102,6 +102,34 @@ internal object SketchArt {
     fun draw(theme: AppTheme, canvas: Canvas, w: Float, h: Float, t: Float?, wake: Float = -1f): Boolean {
         val s = scene(theme) ?: return false
         s.render(sk, canvas, w, h, t ?: s.still, if (t == null) -1f else wake)
+        clock = t ?: -1f
         return true
     }
+
+    /** The moving clock of the last drawing, or -1 if it was a still picture. */
+    private var clock = -1f
+
+    /** Whether [theme]'s picture feels a finger. */
+    @Synchronized
+    fun touchable(theme: AppTheme) = theme == AppTheme.EVEY
+
+    /**
+     * A finger at [x], [y] on [theme]'s picture as it covers a [w] x [h] screen (the way [draw] lays it out). Returns whether it
+     * landed on something that feels it; a still picture feels nothing.
+     */
+    @Synchronized
+    fun touch(theme: AppTheme, x: Float, y: Float, w: Float, h: Float): Boolean {
+        val s = live[theme] ?: return false
+        if (clock < 0f || w <= 0f || h <= 0f) return false
+        val k = kotlin.math.max(w / SW, h / SH)
+        return s.touched(clock, (x - (w - SW * k) / 2f) / k, (y - (h - SH * k) / 2f) / k)
+    }
+
+    /** Whether [theme]'s picture is already enjoying a hand, so a stroke is meant for it. */
+    @Synchronized
+    fun engaged(theme: AppTheme): Boolean = clock >= 0f && live[theme]?.engaged(clock) == true
+
+    /** The finger has left. */
+    @Synchronized
+    fun untouch(theme: AppTheme) { live[theme]?.untouched(clock) }
 }

@@ -82,6 +82,7 @@ P|"Show the quote on the wallpaper" turns the words on or off. "Best" finds a pl
 P|Pictures with words of their own (Motivational words, Affirmations, You are and Iron hour) leave the quote off unless you ask for it.
 P|Behind your apps the quote sits smaller, near the top, so app icons don't cover it. Choose "Picture only" to keep the home screen clear.
 P|Double-tap an empty spot of the home screen for the next quote. "Lock screen only" keeps the picture still behind your apps, which saves battery.
+P|With the Evey picture, stroke or tap her head and she leans into your hand. More than twice, and she rolls over for a belly rub. On the home screen, start with taps. The picture has to be moving, and cards and buttons on top of her still work as usual.
 P|Some phones (Samsung and Xiaomi among them) only show a live wallpaper on the home screen; the lock-screen card still works there.
 GO|Appearance › Lock screen|appearance:2
 R|widget,locktheme

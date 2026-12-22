@@ -29,6 +29,9 @@ class QuoteWallpaperService : WallpaperService() {
         /** WallpaperManager.COMMAND_TAP: a tap on an empty spot of the home screen. */
         const val WallpaperManager_COMMAND_TAP = "android.wallpaper.tap"
 
+        /** The same on the lock screen, on the phones that report it. */
+        const val COMMAND_LOCK_TAP = "android.wallpaper.lockscreen_tap"
+
         /** How long a new quote takes to fade in over the old one. */
         const val CARD_FADE_MS = 600f
 
@@ -104,6 +107,12 @@ class QuoteWallpaperService : WallpaperService() {
         }
 
         override fun onCommand(action: String?, x: Int, y: Int, z: Int, extras: android.os.Bundle?, resultRequested: Boolean): android.os.Bundle? {
+            // A tap on Evey is for her, and never half of a double tap.
+            if ((action == WallpaperManager_COMMAND_TAP || action == COMMAND_LOCK_TAP) && touchPicture(x.toFloat(), y.toFloat())) {
+                SketchArt.untouch(theme)
+                lastTapAt = 0L
+                return super.onCommand(action, x, y, z, extras, resultRequested)
+            }
             if (action == WallpaperManager_COMMAND_TAP && prefs.wallpaperDoubleTap && onHome()) {
                 val now = SystemClock.uptimeMillis()
                 val slop = 48 * resources.displayMetrics.density
@@ -118,8 +127,51 @@ class QuoteWallpaperService : WallpaperService() {
             return super.onCommand(action, x, y, z, extras, resultRequested)
         }
 
+        /** A finger at [x], [y] on the screen, for a picture that feels one; undoes the drift and the panel of [draw]. */
+        private fun touchPicture(x: Float, y: Float): Boolean {
+            if (!visible || !moving() || !SketchArt.touchable(theme)) return false
+            if (panelled()) {
+                val pw = minOf(width, (height * PANEL_ASPECT).toInt()).coerceAtLeast(1)
+                return SketchArt.touch(theme, x - (width - pw) / 2f, y, pw.toFloat(), height.toFloat())
+            }
+            val drift = if (onHome()) (0.5f - pageOffset) * width * 0.06f else 0f
+            val cx = width / 2f
+            val cy = height / 2f
+            return if (drift == 0f) SketchArt.touch(theme, x, y, width.toFloat(), height.toFloat())
+            else SketchArt.touch(theme, (x - cx) / 1.07f + cx - drift, (y - cy) / 1.07f + cy, width.toFloat(), height.toFloat())
+        }
+
+        private var rubFromX = 0f
+        private var rubFromY = 0f
+        private var rubbing = false
+
+        /**
+         * Strokes, as well as taps: only once she is already enjoying a tap or two, so swiping between home pages or
+         * pressing an icon over her never counts as petting.
+         */
+        override fun onTouchEvent(event: android.view.MotionEvent) {
+            when (event.actionMasked) {
+                android.view.MotionEvent.ACTION_DOWN -> { rubFromX = event.x; rubFromY = event.y; rubbing = false }
+                android.view.MotionEvent.ACTION_MOVE -> {
+                    val far = kotlin.math.hypot(event.x - rubFromX, event.y - rubFromY) > 12 * resources.displayMetrics.density
+                    if ((rubbing || far) && SketchArt.engaged(theme) && touchPicture(event.x, event.y)) rubbing = true
+                }
+                android.view.MotionEvent.ACTION_UP, android.view.MotionEvent.ACTION_CANCEL -> { if (rubbing) SketchArt.untouch(theme); rubbing = false }
+            }
+            super.onTouchEvent(event)
+        }
+
+        private var feeling = false
+
+        /** Asks for finger movements only while the picture can feel them. */
+        private fun checkTouch() {
+            val want = moving() && SketchArt.touchable(theme)
+            if (want != feeling) { feeling = want; setTouchEventsEnabled(want) }
+        }
+
         override fun onVisibilityChanged(visible: Boolean) {
             this.visible = visible
+            if (!visible && rubbing) { SketchArt.untouch(theme); rubbing = false }
             if (visible) draw() else handler.removeCallbacks(frame)
         }
 
@@ -199,6 +251,7 @@ class QuoteWallpaperService : WallpaperService() {
                 holder.unlockCanvasAndPost(canvas)
             }
             checkColors()
+            checkTouch()
             handler.removeCallbacks(frame)
             // Still themes draw only when something changes, plus the few frames of a quote's fade.
             if (visible && (moving() || fading || waking())) handler.postDelayed(frame, 33)
