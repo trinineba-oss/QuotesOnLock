@@ -193,7 +193,8 @@ class QuoteWallpaperService : WallpaperService() {
                 if (drift != 0f) canvas.restore()
                 // Dim at night: a warm, dark veil over the picture, under the quote.
                 if (night && theme != AppTheme.BLACK) canvas.drawColor(NightLight.VEIL)
-                fading = prefs.wallpaperShowQuote && !(onHome() && prefs.wallpaperHome == "none") && drawQuote(canvas)
+                if (!onHome()) drawShade(canvas)
+                fading = prefs.showsQuoteOn(theme) && !(onHome() && prefs.wallpaperHome == "none") && drawQuote(canvas)
             } finally {
                 holder.unlockCanvasAndPost(canvas)
             }
@@ -202,6 +203,12 @@ class QuoteWallpaperService : WallpaperService() {
             // Still themes draw only when something changes, plus the few frames of a quote's fade.
             if (visible && (moving() || fading || waking())) handler.postDelayed(frame, 33)
         }
+
+        /** The soft shade that keeps the lock screen's clock readable on busy or pale skies. */
+        private fun drawShade(canvas: Canvas) = WallpaperPlace.drawShade(canvas, width, height, theme)
+
+        /** Where the quote goes on the lock screen: the place chosen in the settings, or the best one for this picture. */
+        private fun lockPosition(): Float = prefs.wallpaperQuotePosition.let { if (it > 0f) it else WallpaperPlace.quoteSpot(theme) }
 
         /** The theme's artwork at the current [width] x [height]. */
         private fun drawScene(canvas: Canvas, t: Float) {
@@ -515,7 +522,7 @@ class QuoteWallpaperService : WallpaperService() {
             val metrics = resources.displayMetrics
             // Behind the apps the quote is smaller and near the top, where app icons don't cover it.
             val home = onHome() && prefs.wallpaperHome == "top"
-            val position = if (home) 0.2f else prefs.wallpaperQuotePosition
+            val position = if (home) 0.2f else lockPosition()
             val textScale = if (home) 0.82f else 1f
             val key = listOf(quote.text, quote.byline, width, height, theme.key, prefs.style, prefs.cardOpacity,
                 position, textScale, prefs.cardSoftness, metrics.density, resources.configuration.fontScale).joinToString("|")
@@ -589,7 +596,15 @@ class QuoteWallpaperService : WallpaperService() {
                 width = savedW
                 height = savedH
             }
-            return runCatching { WallpaperColors.fromBitmap(small) }.getOrNull().also { small.recycle() }
+            val light = WallpaperPlace.darkClock(theme)
+            // Android's own guess gives some pale pictures a white clock, which can't be read on them. Newer versions
+            // let us say so outright; for older ones the sample is paled until the guess comes out right.
+            if (light && Build.VERSION.SDK_INT < Build.VERSION_CODES.S) Canvas(small).drawColor(0x99FFFFFF.toInt())
+            val colors = runCatching { WallpaperColors.fromBitmap(small) }.getOrNull().also { small.recycle() } ?: return null
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return colors
+            val dark = WallpaperColors.HINT_SUPPORTS_DARK_TEXT
+            val hints = if (light) dark else colors.colorHints and dark.inv()
+            return WallpaperColors(colors.primaryColor, colors.secondaryColor, colors.tertiaryColor, hints)
         }
 
         /** Asks Android to read the colours again when the theme changes. */

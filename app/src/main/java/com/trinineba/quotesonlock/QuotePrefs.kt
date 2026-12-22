@@ -113,9 +113,17 @@ class QuotePrefs(context: Context) {
         get() = prefs.getBoolean("wallpaper_show_quote", true)
         set(value) = prefs.edit().putBoolean("wallpaper_show_quote", value).apply()
 
-    /** Vertical position of the quote on the live wallpaper, as a fraction of the screen height (0–1). */
+    /** Whether the quote also goes on pictures that have words of their own (see [WallpaperPlace.hasWords]). */
+    var wallpaperQuoteOnWords: Boolean
+        get() = prefs.getBoolean("wallpaper_quote_on_words", false)
+        set(value) = prefs.edit().putBoolean("wallpaper_quote_on_words", value).apply()
+
+    /** Whether the live wallpaper shows the quote over [theme]'s picture. */
+    fun showsQuoteOn(theme: AppTheme): Boolean = wallpaperShowQuote && (wallpaperQuoteOnWords || !WallpaperPlace.hasWords(theme))
+
+    /** Where the quote goes on the live wallpaper, as a fraction of the screen height; [QUOTE_BEST] follows the picture. */
     var wallpaperQuotePosition: Float
-        get() = prefs.getFloat("wallpaper_quote_position", 0.55f)
+        get() = prefs.getFloat("wallpaper_quote_position", QUOTE_BEST)
         set(value) = prefs.edit().putFloat("wallpaper_quote_position", value).apply()
 
     /** On the home screen (behind the apps): "top" puts a smaller quote near the top, "none" shows the picture only. */
@@ -500,4 +508,9 @@ class QuotePrefs(context: Context) {
     var lastPath: String?
         get() = prefs.getString("path_last", null)
         set(value) = prefs.edit().putString("path_last", value).apply()
+
+    companion object {
+        /** The quote's place on the wallpaper follows the picture (see [WallpaperPlace.quoteSpot]). */
+        const val QUOTE_BEST = 0f
+    }
 }
