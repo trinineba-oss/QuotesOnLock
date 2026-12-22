@@ -572,7 +572,7 @@ Sixteen themes, and the Butterfly garden (beside the earlier drawn Monarchs & gl
 
 Seven more are drawn the same way, from sketches made for the app: the literary themes Bookshop after dark, Writer's attic, Wuthering moors, Down the rabbit hole, Baker Street study and The secret garden, and the Wizard's library. They are original scenes that nod to public-domain books (Emily Brontë's *Wuthering Heights*, Lewis Carroll's *Alice's Adventures in Wonderland*, Arthur Conan Doyle's Sherlock Holmes stories and Frances Hodgson Burnett's *The Secret Garden*); nothing in them is taken from a film, an illustrated edition or any other work, and the Wizard's library uses no names, places or marks from any book series. They use no outside pictures, so there is nothing to license.
 
-Evey is drawn the same way: the developer's own dog, drawn from family photos shared by the developer. The photos themselves are not in the app.
+Evey is drawn the same way: the developer's own dog, drawn from family photos shared by the developer. She is painted in code (EveyPainter, with the tests) and shipped as finished pictures that the app moves. The photos themselves are not in the app.
 
 Four motion wallpapers were designed as phone mockups for the app and are drawn the same way, with their painted backgrounds made by a small program from those drawings and shipped as pictures:
 
