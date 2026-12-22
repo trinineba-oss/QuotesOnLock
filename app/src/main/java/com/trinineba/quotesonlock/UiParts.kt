@@ -1,5 +1,6 @@
 package com.trinineba.quotesonlock
 
+import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import android.Manifest
@@ -300,6 +301,52 @@ internal fun SettingsCard(title: String, content: @Composable ColumnScope.() -> 
             )
             content()
         }
+    }
+}
+
+/** A settings card folded to one line, its name and what it is set to now, until it is tapped. */
+@Composable
+internal fun FoldedSetting(title: String, now: String, content: @Composable ColumnScope.() -> Unit) {
+    var open by androidx.compose.runtime.saveable.rememberSaveable(title) { mutableStateOf(false) }
+    SoftCard(Modifier.fillMaxWidth()) {
+        Column(Modifier.animateContentSize()) {
+            Row(
+                Modifier.fillMaxWidth().heightIn(min = 60.dp).clickable(onClickLabel = if (open) "Close" else "Open") { open = !open }.padding(horizontal = 16.dp, vertical = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Column(Modifier.weight(1f)) {
+                    Text(title, style = MaterialTheme.typography.bodyLarge)
+                    if (!open) Text(now, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                Text(if (open) "⌃" else "⌄", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+            }
+            if (open) Column(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp), content = content)
+        }
+    }
+}
+
+/**
+ * A room with nothing in it yet: a small drawing, what will live here in a line or two, and the first thing to do.
+ */
+@Composable
+internal fun EmptyRoom(@DrawableRes icon: Int, title: String, about: String, action: (@Composable ColumnScope.() -> Unit)? = null) {
+    Column(Modifier.fillMaxWidth().padding(vertical = 22.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        val ink = MaterialTheme.colorScheme.onSurface; val accent = MaterialTheme.colorScheme.primary
+        Box(Modifier.size(width = 120.dp, height = 92.dp), contentAlignment = Alignment.Center) {
+            // a little stack of cards, the top one waiting for something to be put on it
+            androidx.compose.foundation.Canvas(Modifier.fillMaxSize()) {
+                val st = androidx.compose.ui.graphics.drawscope.Stroke(1.6.dp.toPx(), cap = androidx.compose.ui.graphics.StrokeCap.Round)
+                fun card(deg: Float, a: Float) = withTransform({ rotate(deg, center) }) {
+                    drawRoundRect(ink.copy(alpha = a * .10f), androidx.compose.ui.geometry.Offset(size.width * .16f, size.height * .14f), androidx.compose.ui.geometry.Size(size.width * .68f, size.height * .72f), androidx.compose.ui.geometry.CornerRadius(10.dp.toPx()))
+                    drawRoundRect(ink.copy(alpha = a), androidx.compose.ui.geometry.Offset(size.width * .16f, size.height * .14f), androidx.compose.ui.geometry.Size(size.width * .68f, size.height * .72f), androidx.compose.ui.geometry.CornerRadius(10.dp.toPx()), style = st)
+                }
+                card(-9f, .35f); card(5f, .8f)
+            }
+            Icon(painterResource(icon), contentDescription = null, tint = accent, modifier = Modifier.size(28.dp))
+        }
+        Text(title, fontFamily = BookSerif, fontSize = 24.sp, lineHeight = 30.sp, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+        Text(about, style = MaterialTheme.typography.bodyMedium, lineHeight = 21.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.widthIn(max = 320.dp))
+        action?.invoke(this)
     }
 }
 

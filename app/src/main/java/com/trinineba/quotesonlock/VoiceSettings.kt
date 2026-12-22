@@ -74,7 +74,7 @@ fun ReadAloudSettings(prefs: QuotePrefs, onLockScreenChanged: () -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         SettingsCard("Voice") {
             Text(
-                "Tap the speaker beside any quote to hear it. Words light up as they're read.",
+                "Any quote can be read to you. Its words light up as they're read.",
                 style = MaterialTheme.typography.bodySmall,
             )
             if (choices.isEmpty()) {

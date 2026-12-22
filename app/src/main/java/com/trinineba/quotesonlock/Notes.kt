@@ -226,7 +226,7 @@ fun NotesScreen(onBack: () -> Unit, onOpenAuthor: (String) -> Unit) {
                     modifier = Modifier.fillMaxWidth(),
                 )
             }
-            item {
+            if (notes.isNotEmpty()) item {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     FilterChip(selected = filter == "all", onClick = { filter = "all" }, label = { Text("All") })
                     FilterChip(selected = filter == "notes", onClick = { filter = "notes" }, label = { Text("Notes") })
@@ -249,12 +249,16 @@ fun NotesScreen(onBack: () -> Unit, onOpenAuthor: (String) -> Unit) {
                 }
             }
             if (notes.isEmpty()) item {
-                Text(
-                    "Your own notebook and journal: thoughts, lists, plans, and your reflections on quotes. Tuck in a quote or an " +
-                        "idea from the collection as you write. Everything stays on this phone and is included in your backups.",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+                EmptyRoom(R.drawable.ic_edit_note, "A notebook of your own", "Thoughts, lists, plans, and what a quote made you think of. It all stays on this phone, and goes into your backups.") {
+                    Column(Modifier.fillMaxWidth().padding(top = 8.dp)) {
+                        RowPanel {
+                            fun start(title: String, body: String) { val id = Notes.newId(); Notes.put(prefs, Note(id, title, body, emptyList(), false, id)); refresh++; open = id }
+                            PanelRow(R.drawable.ic_today, "How today went", "A few lines before bed", first = true) { start("How today went", "") }
+                            PanelRow(R.drawable.ic_favorite_border, "Three good things", "Small ones count") { start("Three good things", "• \n• \n• ") }
+                            PanelRow(R.drawable.ic_edit, "A blank page", "Anything at all") { open = Notes.newId() }
+                        }
+                    }
+                }
             } else if (filter == "reflections" && notes.none { it.isReflection }) item {
                 Text(
                     "No reflections yet. Tap Reflect under a quote on the home screen, or Journal on a quote page, to write a few lines about it.",

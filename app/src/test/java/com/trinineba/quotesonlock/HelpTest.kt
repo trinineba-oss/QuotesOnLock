@@ -48,13 +48,13 @@ class HelpTest {
         // Labels the articles lean on must still be the app's own.
         val src = File("src/main/java/com/trinineba/quotesonlock").listFiles()!!.joinToString("\n") { it.readText() }
         listOf(
-            "Lock screen & daily quote", "Change the quote every", "Lock-screen playlist", "Play my saved quotes", "A quote each day",
-            "Quotes & authors", "Backup & restore", "Save backup file", "Stop after", "Sleep screen", "Add large", "Add small",
+            "About and backup", "Change the quote every", "Lock-screen playlist", "Play my saved quotes", "A quote each day",
+            "Quotes and authors", "Reading voice", "Backup & restore", "Save backup file", "Stop after", "Sleep screen", "Add large", "Add small",
             "Show the quote on the wallpaper", "Where it shows", "Swipe the card to change quotes", "Follow the time of day",
             "Dim at night", "Random theme", "Changing on its own", "My own quotes", "Notes & journal", "Share as a story (tall)",
             "Find an author or theme", "It's too much right now", "Talk to someone",
         ).forEach { assertTrue(it, src.contains(it)) }
-        assertTrue(src.contains("listOf(\"Theme\", \"Card & text\", \"Lock screen\", \"Voice\")"))
+        assertTrue(src.contains("listOf(\"Picture\", \"Text and card\", \"Lock screen\")"))
     }
 
     @Test fun searchFindsTheRightThings() {
