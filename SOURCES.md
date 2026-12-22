@@ -576,7 +576,7 @@ Evey is drawn the same way: the developer's own dog, drawn from family photos sh
 
 Four motion wallpapers were designed as phone mockups for the app and are drawn the same way, with their painted backgrounds made by a small program from those drawings and shipped as pictures:
 
-- Melting hours: an original surreal desert with soft, melting clocks, painted in brush strokes. It is made in the spirit of the surrealists and copies no painting: the scene, its clocks, tree, slab, floating stone and long-legged elephant were all drawn for the app.
+- Melting hours: an original surreal desert with soft, melting clocks, drawn in code. It is made in the spirit of the surrealists and copies no painting: the scene, its clocks, tree, stone block, hourglass, floating stone and long-legged elephant were all drawn for the app.
 - Night drive: an original scene from the driver's seat on an empty road under the Milky Way.
 - Terminal glow: a green phosphor terminal with a globe of dots. It shows the browwwsers mark (an eye with a power symbol), redrawn in code from the logo shared by its owner, Allan, a supporting tester of the app, with permission.
 - The Green Bartender: a cocktail bar drawn for the app, with the Green Bartender logo, shared by the developer's family and used with permission, redrawn as a neon sign. The lettering is set in Cinzel by Natasha Raissa Jacobs (SIL Open Font License 1.1), drawn into the sign's picture; the font itself is not in the app.

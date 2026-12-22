@@ -31,7 +31,7 @@ object WallpaperPlace {
         AppTheme.P_SNOW -> 0.6f
         AppTheme.WATER, AppTheme.MOORS, AppTheme.WIZARD, AppTheme.NIGHT_DRIVE, AppTheme.TERMINAL, AppTheme.LAVENDER, AppTheme.L_SPACE,
         AppTheme.L_KISS -> 0.62f
-        AppTheme.MELTING -> 0.64f
+        AppTheme.MELTING -> 0.84f
         // the subject is in the upper half
         AppTheme.NEON, AppTheme.ASHRAM, AppTheme.MOUNTAINS -> 0.67f
         AppTheme.CYANOTYPE, AppTheme.ENGRAVING, AppTheme.WAVES, AppTheme.MANUSCRIPT -> 0.69f
