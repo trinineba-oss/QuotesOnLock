@@ -1,13 +1,44 @@
 # year (negative = BC)|note
 -500|Confucius in China, the Buddha in India and Heraclitus in Greece were all alive around 500 BC, and never knew of one another.
 -430|Socrates was questioning people in the streets of Athens while Sophocles and Euripides were writing their tragedies there.
+-384|Aristotle was born in 384 BC, came to Athens at seventeen to study with Plato, and stayed for twenty years, until Plato died.
+-335|Diogenes was living in a jar in Athens while Aristotle taught in a grove outside the walls; Aristotle's pupil Alexander is said to have gone to see Diogenes.
+-300|Epicurus had his garden in Athens and Zeno his painted porch at the same time, a walk of a few minutes apart. In China, Zhuangzi was probably still alive.
+-45|Cicero wrote most of his philosophy in under two years, in grief for his daughter Tullia; Virgil was then a young man of twenty-five or so.
+65|Seneca and the poet Lucan, his nephew, were both forced to kill themselves in the same month of 65, on the orders of Nero.
+100|Epictetus, who had been a slave, and Plutarch, who was a priest at Delphi, were both teaching in Greece at this time.
+170|Marcus Aurelius was writing his private notes in an army camp on the Danube. The notes of Epictetus's lessons were among the books he was grateful for.
+400|Augustine was writing his Confessions in North Africa while the poet Tao Yuanming, in China, had just given up his post, or was about to, to grow chrysanthemums.
+760|Li Po, Tu Fu and Wang Wei all lived through the same terrible civil war in China. Li Po and Tu Fu had met, and Tu Fu dreamed of him afterwards.
+1010|Murasaki Shikibu and Sei Shōnagon served two rival empresses at the court in Kyoto, a few years apart. In her diary Murasaki says exactly what she thought of the other.
+1244|Rumi met Shams of Tabriz in Konya in 1244. In the same year, in Japan, the Zen teacher Dōgen was settling into his new temple in the mountains.
 1270|Rumi and Saadi were writing Persian verse in the same decades, while Thomas Aquinas taught in Paris.
+1300|Dante and Meister Eckhart were near contemporaries, and both wrote about the highest things in the language of ordinary people and not in Latin.
 1350|Hafiz in Shiraz and Petrarch in Italy were writing love poems at the same time.
+1510|Leonardo, Michelangelo, Machiavelli, Erasmus and Luther were all alive in 1510. Montaigne was born twenty-three years later.
+1580|Montaigne brought out his first Essays in 1580; a copy of the English translation was later in the hands of Shakespeare, who borrowed from it for The Tempest.
 1616|Shakespeare and Cervantes died within days of each other, in April 1616.
 1660|Pascal and Spinoza were writing in the same years, one in Paris, one in Amsterdam.
+1689|Bashō set out on his walk to the deep north of Japan in 1689, while John Locke was coming home to England by ship to publish his great Essay.
+1762|Rousseau's books were burned in Paris and Geneva in 1762. A few years later David Hume found him shelter in England, and within months they had quarrelled for good.
+1776|Adam Smith published The Wealth of Nations in March 1776, and in August his closest friend, David Hume, died, cheerful to the end.
+1794|Goethe and Schiller fell into talk after a lecture in Jena in 1794, and were friends until Schiller died. In London, that year, Blake was printing his Songs of Experience.
+1809|Charles Darwin and Abraham Lincoln were born on the same day, 12 February 1809. Edgar Allan Poe had been born three weeks before them.
+1819|Walt Whitman, Herman Melville, George Eliot and John Ruskin were all born in 1819. It was also the year of nearly all of Keats's great odes.
 1820|Keats and Leopardi, two young poets of beauty and sorrow, were writing in the same years; Keats died in Rome in 1821.
+1843|Kierkegaard published Either/Or and Fear and Trembling in 1843, in Copenhagen, where Hans Christian Andersen was bringing out The Ugly Duckling.
+1849|Dostoevsky stood in front of a firing squad in December 1849, and was reprieved at the last moment. Thoreau's essay on civil disobedience had come out that spring.
 1855|Walden came out in 1854 and Leaves of Grass in 1855; Thoreau went to meet Whitman in Brooklyn the next year.
 1862|Emily Dickinson was writing most of her poems while Lincoln was president and the Civil War raged.
+1875|Rainer Maria Rilke, Carl Jung, Thomas Mann, Albert Schweitzer and Antonio Machado were all born in 1875.
 1887|Nietzsche discovered Dostoevsky in 1887 and called him the only psychologist from whom he had anything to learn.
+1889|Ludwig Wittgenstein, Martin Heidegger and Gabriela Mistral were born in 1889. In January of that year Nietzsche broke down in a street in Turin.
 1910|Tolstoy and Gandhi wrote to each other in the last year of Tolstoy's life; Gandhi named his farm in South Africa after him.
+1913|Tagore won the Nobel Prize in 1913. In Vienna in that same year one might have passed Freud and Stefan Zweig in the street.
+1922|The Waste Land, Ulysses and Jacob's Room all came out in 1922; Rilke finished his Duino Elegies that February, and César Vallejo published Trilce in Lima.
+1929|Martin Luther King and Anne Frank were both born in 1929. Virginia Woolf published A Room of One's Own in October of that year.
 1942|Camus, Sartre and Simone Weil were all writing in wartime France.
+1949|George Orwell's Nineteen Eighty-Four and Simone de Beauvoir's The Second Sex came out within weeks of each other in 1949.
+1957|When Camus was given the Nobel Prize in 1957, he wrote first to his mother, and then to the teacher from his primary school who had noticed him.
+1962|Rachel Carson's Silent Spring, Derek Walcott's In a Green Night and Doris Lessing's The Golden Notebook all came out in 1962.
+1968|Martin Luther King and Thomas Merton both died in 1968. They had been planning for King to come to Merton's monastery on a retreat.
