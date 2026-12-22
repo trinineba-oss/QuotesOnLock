@@ -109,6 +109,10 @@ internal object SketchArt {
     /** The moving clock of the last drawing, or -1 if it was a still picture. */
     private var clock = -1f
 
+    /** What Evey is up to at [t] on the clock she is drawn with. */
+    @Synchronized
+    fun eveyDoing(t: Float): String = (scene(AppTheme.EVEY) as EveyScene).doing(t)
+
     /** Whether [theme]'s picture feels a finger. */
     @Synchronized
     fun touchable(theme: AppTheme) = theme == AppTheme.EVEY

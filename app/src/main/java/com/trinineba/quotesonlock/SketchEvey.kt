@@ -380,6 +380,24 @@ internal class EveyScene : SketchScene() {
         petting.touch(t, hx, hy, if (onBelly && !(onHead && hx < 400f)) EveyPetting.BELLY else EveyPetting.HEAD); return true
     }
 
+    /** What she is up to at [t], in a few words. */
+    fun doing(t: Float): String {
+        val q = fmod(t, 60f); val g = q - DIG_AT; val over = petting.sinceRolled(t) >= 0f && petting.rolled
+        if (petting.felt(t, EveyPetting.BELLY) > .4f && over) return "That's the spot"
+        if (over) return "Hoping for a belly rub"
+        if (petting.felt(t, EveyPetting.HEAD) > .3f) return "She likes that"
+        if (tapped in 0f..5f) return "Wondering who that is"
+        if (!petting.during(t, t)) when ((fmod(t, 360f) / 60f).toInt()) {
+            0 -> if (g in 0f..7f) return "Getting her bed just right"
+            1 -> if (q in 18f..23.5f) return "Dreaming"
+            2 -> if (g in 0f..7.4f) return "Having a good stretch"
+            3 -> if (g in 0f..7f) return "Giving you a look" else if (g in 7f..14.5f) return "Storming off" else if (g in 14.5f..21f) return "Back, now that it suits her"
+            4 -> if (g in 0f..9f) return "Turning round three times"
+            5 -> if (g in 0f..12.5f) return "Watching her ball"
+        }
+        return if (q in 40.3f..54f) "Awake, having a look round" else "Fast asleep"
+    }
+
     /** The finger has left the picture. */
     override fun untouched(t: Float) = petting.lift(t)
 

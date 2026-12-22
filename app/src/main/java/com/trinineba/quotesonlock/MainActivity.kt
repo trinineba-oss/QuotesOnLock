@@ -338,14 +338,27 @@ private fun QuotesTheme(
     val night = nightLight && nightNow
     MaterialTheme(colorScheme = shownColors, typography = shownTheme.typography(appTypography())) {
         CompositionLocalProvider(LocalMotionSpeed provides motionSpeed * (if (night) NightLight.SLOW else 1f), LocalCardSoftness provides cardSoftness) {
-            Box(Modifier.fillMaxSize().touchPicture(shownTheme, shownAnimate)) {
+            val aside by Backdrop.cleared
+            val pageAlpha by androidx.compose.animation.core.animateFloatAsState(
+                if (aside) 0f else 1f, androidx.compose.animation.core.tween(if (aside) 450 else 300), label = "aside",
+            )
+            val hand = androidx.compose.ui.platform.LocalHapticFeedback.current
+            val bare = shownTheme != AppTheme.CLASSIC && shownTheme != AppTheme.BLACK
+            Box(
+                Modifier.fillMaxSize().touchPicture(
+                    shownTheme, shownAnimate,
+                    onClear = if (bare) ({ hand.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress); Backdrop.cleared.value = true }) else null,
+                    onRestore = { Backdrop.cleared.value = false },
+                ),
+            ) {
                 // Off Today, the picture steps back (dimmed and softened) so whatever is on top of it reads easily.
                 val recede by Backdrop.recede
                 val pictured = shownTheme != AppTheme.CLASSIC && shownTheme != AppTheme.BLACK
                 val amount by androidx.compose.animation.core.animateFloatAsState(
                     if (recede && pictured) 1f else 0f, androidx.compose.animation.core.tween(600), label = "recede",
                 )
-                androidx.compose.animation.Crossfade(
+                // (Evey's room paints her itself, on her own clock.)
+                if (!Backdrop.covered.value) androidx.compose.animation.Crossfade(
                     targetState = shownTheme to shownAnimate,
                     animationSpec = androidx.compose.animation.core.tween(900),
                     label = "background",
@@ -367,7 +380,8 @@ private fun QuotesTheme(
                     val light = ThemeGroups.light(shownTheme)
                     Box(Modifier.fillMaxSize().background((if (light) Color.White else Color.Black).copy(alpha = (if (light) 0.5f else 0.5f) * amount)))
                 }
-                content()
+                Box(Modifier.fillMaxSize().graphicsLayer { alpha = pageAlpha }) { content() }
+                if (aside) PageAside(shownTheme)
             }
         }
     }
@@ -376,6 +390,15 @@ private fun QuotesTheme(
 /** Whether the picture behind the app should step back, because a page to read or choose from is on top of it. */
 internal object Backdrop {
     val recede = mutableStateOf(false)
+
+    /** Today's page has stepped aside, after a press and hold, to leave only the picture. */
+    val cleared = mutableStateOf(false)
+
+    /** Whether the picture can be seen, and so touched: not under a page to read, nor behind a folktale's own colours. */
+    val showing get() = !recede.value && Folk.shown.value == null
+
+    /** Something opaque is painted over the whole picture, so it need not be drawn. */
+    val covered = mutableStateOf(false)
 }
 
 private val INTERVALS = listOf(
@@ -831,6 +854,7 @@ private fun QuotesScreen(
     val onHaven = quotePage == null && !welcome && tool == null && browse.isEmpty() && page == Page.TOOLBOX
     SideEffect {
         Backdrop.recede.value = !onToday && !onHaven
+        if (!onToday) Backdrop.cleared.value = false
         Folk.shown.value = folkNow
     }
     // The day's first look at Today: a short reveal of the quote, skipped with a tap.
@@ -1181,6 +1205,7 @@ private fun QuotesScreen(
             "reframe" -> ReframeScreen(prefs) { tool = null }
             "sounds" -> SoundsScreen(prefs, onSleep = { tool = "sleep" }) { tool = null }
             "sleep" -> SleepScreen(repo) { tool = "sounds" }
+            "evey" -> EveyRoom { tool = null }
             "lifeline" -> LifelineScreen(prefs, repo) { tool = null; favorites = repo.favorites(); favInfo = repo.favoriteInfo(); collections = repo.collections() }
             "winddown" -> WindDownScreen(repo) { tool = null }
             "sleephub" -> SleepHubScreen(prefs, onBack = { guideBack = null; tool = null }) { t ->
@@ -2189,6 +2214,7 @@ private fun QuotesScreen(
         item(key = "y-mine") {
             ToolRow(R.drawable.ic_edit, "My quotes", if (custom.isEmpty()) "Add lines of your own" else "${custom.size} added") { page = Page.MINE }
         }
+        item(key = "y-evey") { EveyCard { tool = "evey" } }
     }
 
     /** Simple or Everything, at the bottom of Settings. Everything asks first, listing what will appear. */

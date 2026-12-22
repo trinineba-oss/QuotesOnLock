@@ -12,6 +12,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.TouchInjectionScope
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -48,11 +49,11 @@ class PictureTouchTest {
     fun page() {
         SketchArt.attach(ApplicationProvider.getApplicationContext())
         at(2f); at(20f)
-        Backdrop.recede.value = false
+        Backdrop.recede.value = false; Backdrop.cleared.value = false
     }
 
     private fun show(card: Boolean, moving: Boolean = true) = rule.setContent {
-        Box(Modifier.fillMaxSize().touchPicture(AppTheme.EVEY, moving).testTag("page")) {
+        Box(Modifier.fillMaxSize().touchPicture(AppTheme.EVEY, moving, onClear = { Backdrop.cleared.value = true }, onRestore = { Backdrop.cleared.value = false }).testTag("page")) {
             LazyColumn(Modifier.fillMaxSize(), list) {
                 item { Spacer(Modifier.height(480.dp)) }
                 item { Spacer(Modifier.fillMaxWidth().height(200.dp).then(if (card) Modifier.clickable { opened++ } else Modifier)) }
@@ -105,5 +106,39 @@ class PictureTouchTest {
         touch { down(head); up() }
         assertFalse(petted)
         Backdrop.recede.value = false
+        Folk.shown.value = FolkPalette("Japan", FolkLayout.SUN, listOf(Color.White, Color.Red), Color.Red, Color.Black)
+        touch { down(head); up() }
+        assertFalse("behind a folktale's colours", petted)
+        Folk.shown.value = null
+    }
+
+    private val wall = Offset(300f, 200f)
+
+    @Test
+    fun holdingTheBarePictureClearsThePageAndATapBringsItBack() {
+        show(card = true)
+        touch { down(wall); advanceEventTime(150); up() }
+        assertFalse("a tap is not a hold", Backdrop.cleared.value)
+        touch { down(wall); moveBy(Offset(0f, 0f), 900); up() }
+        assertTrue(Backdrop.cleared.value)
+        // now nothing is in the way: the card does not open, and she feels the hand
+        touch { down(head); up() }
+        assertTrue(petted); assertEquals(0, opened); assertTrue(Backdrop.cleared.value)
+        touch { down(wall); up() }
+        assertFalse(Backdrop.cleared.value); assertEquals(0, opened)
+    }
+
+    @Test
+    fun holdingACardDoesNotClearThePage() {
+        show(card = true)
+        touch { down(head); moveBy(Offset(0f, 0f), 900); up() }
+        assertFalse(Backdrop.cleared.value)
+    }
+
+    @Test
+    fun restingAHandOnHerIsPettingNotClearing() {
+        show(card = false)
+        touch { down(head); moveBy(Offset(0f, 0f), 900); up() }
+        assertTrue(petted); assertFalse(Backdrop.cleared.value)
     }
 }
