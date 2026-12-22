@@ -148,8 +148,10 @@ P|Benjamin Franklin, a printer before he was a statesman, put the slow arithmeti
 Q|Constant dropping wears away stones; and by diligence and patience the mouse ate in two the cable; and little strokes fell great oaks.
 P|Little strokes fell great oaks. The psychologist Mihaly Csikszentmihalyi, studying rock climbers, surgeons and chess players, found that the happiest working moments come when a challenge is just at the edge of our skill, and we lose ourselves in it.
 I|Flow
+P|There is a grim side to it, and it would be dishonest to leave that out. A great deal of work is not at the edge of anybody's skill. It is dull, badly paid, and done for someone else. William Morris, who could weave, print, dye and carve, thought that this was the real theft: not only that people were poor, but that the pleasure had been taken out of what they did all day. Even there, he noticed, a hand that is left alone for a minute will begin to make a pattern.
 P|Craft is also a way of seeing. Vladimir Nabokov, who taught literature at Cornell before Lolita made him famous, told his students what to look for.
 Q|Caress the detail, the divine detail.
+P|Stonemasons carved the backs of statues high up on cathedrals, where only the birds would see them. Cabinet makers will finish the underside of a drawer. Ask one why, and you may get a shrug: I would know. It is a small word for a large idea. The work becomes a conversation that you are having with yourself about the sort of person you are, and nobody needs to be watching for it to count.
 P|Care for the small things is not fussiness; it is respect, for the material and for the person who will one day use what we make. Marcus Aurelius, who wrote much of his notebook in army camps on the Danube frontier, placed happiness in the work itself rather than in what others thought of it.
 Q|The vain-glorious man places his happiness in the action of others. The sensualist finds it in his own sensations. The wise man realizes it in his own work.
 P|The wise realise it in their own work: not in praise, not in reward, but in the doing of it well. That may be the best definition of craft there is.
@@ -182,7 +184,8 @@ P|And it offers a technique as useful in a family kitchen as in diplomacy.
 Q|A soft answer turneth away wrath: but grievous words stir up anger.
 P|Marcus Aurelius, wronged often enough as emperor, found a form of revenge that costs nothing and changes everything.
 Q|The best revenge is not to copy him that wronged you.
-P|The Buddha's image for anger is the second arrow: the first is the injury; the second is the one we fire into ourselves by dwelling on it.
+P|It is easy to say, and he was not a cold man. Seneca has a trick for the hours before one gets there. At night, when the lamp had been taken away and his wife, who knew his habit, had fallen silent, he went over the whole of his day and asked himself where he had lost his temper, and with whom. You were too rough with that man, he would say. See that you do not do it again; for this once I forgive you. It is worth noticing whom he forgave first.
+P|The Buddha's image of the second arrow fits anger well: the first is the injury; the second is the one we fire into ourselves by dwelling on it.
 I|The Second Arrow
 P|The Dhammapada states the principle without compromise.
 Q|Hatred does not cease by hatred, but only by love; this is the eternal rule.
@@ -190,6 +193,7 @@ P|Martin Luther King Jr., leading a movement against real and brutal injustice, 
 Q|Darkness cannot drive out darkness: only light can do that. Hate cannot drive out hate: only love can do that.
 P|Forgiveness, for King, was not a single act of pardon but a stance toward life.
 Q|Forgiveness is not an occasional act; it is a permanent attitude.
+P|None of this means that a person has to forgive, or by a certain date, or that they must go back to someone who hurt them. Those who have been told to hurry often say that it was like being hurt again. In South Africa, when people came to speak before the Truth and Reconciliation Commission, some forgave and some said plainly that they could not, and it was the being heard, some of them said, that let them sleep. Forgiveness, where it comes, tends to come after that and not in place of it.
 P|Dag Hammarskjöld, the Secretary-General of the United Nations who wrote a private journal of the spirit, found in forgiveness something close to a miracle.
 Q|Forgiveness is the answer to the child's dream of a miracle by which what is broken is made whole again, what is soiled is made clean again.
 P|Not that the wrong is undone, but that it no longer has the last word.
@@ -199,6 +203,7 @@ P|The oldest answer is a rule found, in one form or another, in nearly every cul
 I|The Golden Rule
 P|Martin Luther King Jr. told the parable of the Good Samaritan in the last speech of his life, the night before he was killed, and noticed something about the people who walked past the wounded man.
 Q|The first question which the priest and the Levite asked was: "If I stop to help this man, what will happen to me?" But the good Samaritan reversed the question: "If I do not stop to help this man, what will happen to him?"
+P|In 1973 two psychologists at Princeton tried it out. They asked students who were training to be ministers to walk across to another building and give a talk, some of them on this very parable. On the way a man sat slumped in a doorway, coughing. What decided who stopped was not how religious they were, or what they were about to speak on. It was whether they had been told that they were late. Several stepped over him on their way to talk about the Good Samaritan.
 P|The Samaritan reversed the question: not what will happen to me if I stop, but what will happen to him if I do not. King saw that our fates are already tied together whether we admit it or not.
 Q|Injustice anywhere is a threat to justice everywhere. We are caught in an inescapable network of mutuality, tied in a single garment of destiny.
 P|Southern Africa gives the same insight a single word: a person is a person through other people.
@@ -207,6 +212,7 @@ P|W. H. Auden, writing as war began in 1939, put it in a line so stark he later 
 Q|We must love one another or die.
 P|Charles Dickens made the same discovery a story. Jacob Marley's ghost, weighed down by chains forged from a life of indifference, tells Scrooge what his real business ought to have been.
 Q|Mankind was my business. The common welfare was my business; charity, mercy, forbearance, and benevolence, were, all, my business. The dealings of my trade were but a drop of water in the comprehensive ocean of my business!
+P|There is a law for it as well as a feeling. "Ye know the heart of a stranger," says the book of Exodus, "seeing ye were strangers in the land of Egypt." It does not ask people to be saints. It asks them to remember. Nearly every family has somebody in it who once stood at a counter with the wrong papers or the wrong accent, and was helped, or was not, by a person who will never know what it meant.
 P|And the smallest version of the teaching is one of the oldest, attributed to a storyteller who was himself said to have been a slave.
 Q|No act of kindness, no matter how small, is ever wasted.
 P|We cannot help every stranger. But we can let the question change, as the Samaritan's did: from what it will cost me to stop, to what it will cost them if I don't.
@@ -214,14 +220,16 @@ E|The sea|Walcott, Byron, Melville, Tennyson, Dionne Brand, Monique Roffey, Ingr
 P|For people who live on islands, the sea is not scenery. It is the road that brought their ancestors, the horizon of every day, the food on the table and the storm that comes in September. Writers from the Caribbean have returned to it again and again, and so have the poets of every coast.
 P|Derek Walcott, asked where the Caribbean's history and monuments were, pointed past the land altogether.
 Q|Where are your monuments, your battles, martyrs?\nWhere is your tribal memory? Sirs,\nin that gray vault. The sea. The sea\nhas locked them up. The sea is History.
-P|The sea is History: the Middle Passage, the drowned, everything that was never written down lies under it. Byron, two centuries earlier, saw the ocean as the one thing human beings could not ruin.
+P|The sea is History: the Middle Passage, the drowned, everything that was never written down lies under it. Byron, a century and a half earlier, saw the ocean as the one thing human beings could not ruin.
 Q|Roll on, thou deep and dark blue Ocean—roll!\nTen thousand fleets sweep over thee in vain;\nMan marks the earth with ruin—his control\nStops with the shore;
+P|He knew the water better than most poets do. He had a twisted foot, and walked with difficulty, and in the sea it did not matter. At twenty-two he swam the Hellespont, from Europe to Asia, more than a mile in a cold current, to see if Leander could have done it, and he was prouder of that, he said, than of anything he had written. There are many people for whom the sea is the only place where their body gives them no trouble.
 P|We know better now, and that makes his lines more poignant, not less. Melville sent Ishmael to sea when he felt the November in his soul, and his book begins with the most famous three words in American fiction.
 Q|Call me Ishmael.
 P|Tennyson, grieving his friend Arthur Hallam, stood on a shore and found the waves saying what he could not.
 Q|Break, break, break,\nOn thy cold gray stones, O Sea!\nAnd I would that my tongue could utter\nThe thoughts that arise in me.
 P|Trinidad and Tobago's folklore gives the waters a guardian of their own, half woman and half great snake, who punishes those who foul them.
 I|Mama Dlo
+P|It is a warning worth listening to. A turtle that crawls up the sand at Grande Riviere in the night to lay her eggs was hatched, very probably, on the same shore, perhaps twenty years before, and has been to the coast of Africa or Canada and back in the meantime. People from the village sit up to guard her. She takes no notice of anybody. She weeps as she digs, to get rid of the salt.
 P|The novelists of Trinidad and Tobago write the sea as something alive. Monique Roffey, who wrote a whole novel about a mermaid in the waters of a small Caribbean island, made it a woman.
 Q|The sea was the giant woman of the planet, fluid and contrary.
 P|Dionne Brand, born near the sea at Guayaguayare, heard in it something like a crowd of voices.
@@ -255,12 +263,14 @@ P|Seneca, writing to a young friend who was anxious about troubles that had not 
 Q|We suffer more often in imagination than in reality.
 P|Look at each fear, he advised, and ask whether it is here now or only foreseen. Many dreaded things never come; the ones that do are rarely as we pictured them. Psychologists have since found one reason we overrate our fears: losses loom larger in the mind than equal gains.
 I|Loss Aversion
+P|It helps to know what fear is made of. A frightened body sends blood to the legs, opens the eyes wide and stops digesting its lunch, all within a second or so, and it takes about as long as it takes to drink a cup of tea for the chemicals to clear, provided that we do not frighten it again by thinking. A long breath out is one of the few messages that go the other way, from us to it. It says: there is no lion. Someone who was being chased would not be breathing like that.
 P|Franklin Roosevelt, taking office in 1933 with a quarter of American workers unemployed and banks failing, told a frightened nation something that sounded almost too simple.
 Q|The only thing we have to fear is fear itself.
 P|He was not denying the danger. He was naming what made it worse: the panic that freezes action and turns a crisis into a collapse. Mark Twain, in one of the calendar maxims he gave the sharp-witted lawyer Pudd'nhead Wilson, defined courage in a way that takes fear seriously.
 Q|Courage is resistance to fear, mastery of fear, not absence of fear.
 P|The brave are not the fearless. They are the ones who feel the fear and act anyway. Shakespeare gave Julius Caesar the most famous version of this thought, on the morning he was warned not to go to the Senate.
 Q|Cowards die many times before their deaths;\nThe valiant never taste of death but once.
+P|One way round it is to ask the fear to finish its sentence. "What if I make a fool of myself?" usually stops there, as if that were the end of the world. And then what? Then they would laugh. And then? Then I'd go home, and have some supper. Seneca told his friend to do it on purpose: to spend a few days now and then on the plainest food, in rough clothes, and say to himself, "Is this the condition that I feared?"
 P|Fear lived over and over can cost more than the thing feared. And in Measure for Measure, he named the smaller fear that ruins more lives than any great danger: the fear of trying.
 Q|Our doubts are traitors,\nAnd make us lose the good we oft might win\nBy fearing to attempt.
 P|Doubt does not announce itself as fear; it calls itself prudence. Psychologists have also studied how repeated failure can teach us to stop trying even when escape is possible.
@@ -321,8 +331,10 @@ P|No moon, no mountains: a frog, a splash and the silence after. Bashō's genius
 Q|I believe a leaf of grass is no less than the journey work of the stars,\nAnd the pismire is equally perfect, and a grain of sand, and the egg of the wren,\nAnd the tree-toad is a chef-d’œuvre for the highest,\nAnd the running blackberry would adorn the parlors of heaven,\nAnd the narrowest hinge in my hand puts to scorn all machinery,\nAnd the cow crunching with depress’d head surpasses any statue,\nAnd a mouse is miracle enough to stagger sextillions of infidels.
 P|He was nearer the truth than he could have known: the carbon in that grass was indeed forged in stars. Carl Sagan, who spent his life explaining such things, insisted that knowing how a thing works does not shrink the wonder of it.
 Q|There are wonders enough out there without our inventing any.
+P|It can be done with instruments, too. In the 1670s a draper in Delft, Antonie van Leeuwenhoek, who had ground his own tiny lenses to look at cloth, put a drop of lake water under one of them. It was full of creatures, spinning and darting about. Nobody had ever seen them before. He went on to look at pepper, bees' stings, and the white stuff between his teeth, and wrote about it all to London in plain Dutch, in great excitement, for fifty years.
 P|Pablo Neruda found the universe in a lover's presence, in the most ordinary days.
 Q|Every day you play with the light of the universe.
+P|He went further than that in later life, and wrote odes to an onion, a pair of socks, a tomato, a bar of soap, a dead tuna in the market. They were printed in a newspaper, and he asked for them not to be put on the arts page but among the news. The idea was that an onion is news. He had looked at it for long enough to see that it was a globe, with its own light, and that it makes us cry without hurting us.
 P|Japanese aesthetics has a name for the bittersweet feeling small, passing things can stir in us, the cherry blossom that matters because it falls.
 I|The Pity of Things
 P|Wonder, then, is not a rare event but a habit of attention. It costs nothing, and the world will supply the material, a frog, a leaf, a face, for as long as we keep looking.
@@ -334,12 +346,14 @@ P|But the Stoics had already found a freedom that no chain could reach. Epictetu
 Q|Freedom is the name of virtue: Slavery, of vice.
 P|Viktor Frankl tested that claim in the most terrible place imaginable, and found it held.
 Q|Everything can be taken from a man but one thing: the last of the human freedoms—to choose one's attitude in any given set of circumstances, to choose one's own way.
+P|Frederick Douglass, who had been born a slave in Maryland, remembered the day when it changed for him, and it was years before he got away. As a boy he had found that his mistress was forbidden to teach him to read. So that was it, he thought: that was how it was done. He gave bread to poor white boys in the street in exchange for lessons. "From that moment," he wrote, "I understood the pathway from slavery to freedom." It did not make him content to stay.
 P|Jean-Paul Sartre, speaking in Paris just after the war, turned freedom from a prize into a burden: we are free whether we like it or not, and responsible for what we make of it.
 Q|Man is condemned to be free. Condemned because he did not create himself, yet is nevertheless at liberty, and from the moment he is thrown into this world he is responsible for everything he does.
 P|Charlotte Brontë gave the same claim a heroine. Jane Eyre, poor, plain and in love, refuses to belong to anyone on terms that would cost her self-respect.
 Q|I am no bird; and no net ensnares me; I am a free human being with an independent will, which I now exert to leave you.
 P|Rabindranath Tagore admitted what most of us feel: that the chains we complain of are also the ones we cling to.
 Q|Obstinate are the trammels, but my heart aches when I try to break them. Freedom is all I want, but to hope for it I feel ashamed.
+P|There is a kind that is only the freedom to go on doing what one did yesterday. Anyone who has tried to give up smoking knows about it: nobody was making me, and I could not stop. So the old writers were not being gloomy when they spoke of being the master of oneself. They meant that a person who can say no to themselves has more room to move about in than someone who has never been told no by anybody.
 P|Marcus Aurelius, who had more power than anyone in his world, saw that freedom includes the freedom to change our minds.
 Q|Remember that to change your course, and to follow any man who can set you right is no compromise of your freedom. The act is your own, performed on your own impulse and judgment, and according to your own understanding.
 P|And Nelson Mandela, who spent twenty-seven years in prison and emerged without vengeance, gave freedom its fullest meaning, one that turns outward again.
@@ -355,6 +369,7 @@ P|Søren Kierkegaard thought no argument could ever carry us there. Faith, for h
 Q|Faith is the highest passion in a human being. There are perhaps many in every generation who never even come to it, but no one goes further.
 P|A leap, then, not a proof.
 I|The Leap of Faith
+P|Not everyone who has faith would know it by that name. Some describe it as something much quieter. Mother Teresa of Calcutta, who seemed to everyone to be certain, wrote in letters which came out after her death that for most of fifty years she had felt nothing at all, no presence, only an emptiness where God had been. She got up at half past four and went out to the dying just the same. Some readers were shocked by it. Others said that it was the first time they had felt close to her.
 P|William James, the American psychologist, defended the right to believe in questions that evidence alone cannot settle, when the choice is real and cannot be avoided.
 I|The Will to Believe
 P|Leo Tolstoy gave the struggle a character. At the end of Anna Karenina, Levin, who has tormented himself with doubt, admits that he had been looking for the wrong kind of proof.
@@ -365,6 +380,7 @@ P|Kahlil Gibran located faith somewhere thinking cannot travel.
 Q|Faith is an oasis in the heart which will never be reached by the caravan of thinking.
 P|Rainer Maria Rilke, in his Book of Hours, wrote prayers that are full of questions, and of a faith turned toward the unsaid.
 Q|I believe in everything never yet said.\nI want to set my most devout feelings free.\nWhat no one yet dared to will\nwill one day be second nature to me.
+P|Those who can't believe have their own version of this. The physicist, or the nurse on a night shift, who has no religion at all, may still feel that it matters enormously to tell the truth, or to warm the stethoscope first, and be unable to say why it should. And those who do believe often find that they are kept going less by arguments than by a few people whom they have known. It is hard to doubt a grandmother.
 P|John Keats, who never wrote a word of theology, gave the most useful name to the condition all of these voices share: the capacity to live with uncertainty without forcing an answer.
 I|Negative Capability
 P|Perhaps faith and doubt are not two camps after all, but two hands holding the same question.
@@ -393,6 +409,7 @@ P|Marcel Proust, in the most famous scene in modern fiction, dipped a little cak
 Q|It is plain that the object of my quest, the truth, lies not in the cup but in myself.
 P|Memory, for Proust, is not something we fetch but something that comes to us, when it chooses. Psychologists have since borne out his instinct that memory is not a recording.
 I|Remembering Is Rebuilding
+P|There is a sadder way to learn how it works. People who live with dementia may lose the name of a daughter, and still be able to sing every verse of a song from when they were seventeen, with the harmonies. Rhythm, tune and feeling are laid down in more than one place. Families find this out by accident, in the car, with the radio on. For three minutes somebody is back, and knows what comes next.
 P|Each time we remember, we rebuild. William Faulkner saw that the past also rebuilds us.
 Q|The past is never dead. It's not even past.
 P|A family, a town, a nation lives inside its history whether it acknowledges it or not. Milan Kundera, watching a communist regime rewrite the past, saw remembering as a form of resistance.
@@ -405,6 +422,7 @@ P|Susan Sontag, writing about photographs of war, asked whether remembering is a
 Q|Perhaps too much value is assigned to memory, not enough to thinking. Remembering is an ethical act, has ethical value in and of itself. Memory is, achingly, the only relation we can have with the dead.
 P|Memory without understanding can become grievance. Kahlil Gibran gave memory its most delicate image.
 Q|And now I only remember my dead Joy in remembering my dead Sorrow. But memory is an autumn leaf that murmurs a while in the wind and then is heard no more.
+P|It is as well to have some ways of keeping it that do not depend on being solemn. A recipe is one, in the handwriting of the person who made it, with a stain on the page. A nickname is another. In Mexico, at the beginning of November, families put out bread, marigolds and whatever the dead person liked best, which may be a cigarette or a bottle of beer, and tell the funny stories. It is said there that we die three times, and that the last is when nobody says our name.
 P|And Marcus Aurelius, writing on campaign, gave it its most humbling one.
 Q|All things are for a day, both what remembers and what is remembered.
 P|Perhaps that is why memory matters so much: because it, too, is mortal. To remember well is to keep faith, for a while, with what would otherwise vanish.
