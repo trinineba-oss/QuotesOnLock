@@ -93,7 +93,7 @@ object AuthorBios {
             lines.filter { it.isNotBlank() && !it.startsWith("#") && '|' in it }
                 .associate { line ->
                     val f = line.split('|')
-                    f[0].trim() to AuthorBio(f[1].trim(), f.getOrNull(2)?.trim()?.ifBlank { null })
+                    f[0].trim() to AuthorBio(f[1].trim(), f.getOrNull(2)?.trim()?.replace("\\n", "\n")?.ifBlank { null })
                 }
         }.also { bios = it }
         return map[name]
