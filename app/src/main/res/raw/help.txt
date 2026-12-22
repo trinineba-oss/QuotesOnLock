@@ -106,7 +106,8 @@ F|Today's lesson|One idea in two minutes, and short courses|browse:learn|Library
 F|Reading paths|Short guided journeys, a few minutes a day|browse:paths|Library › Books, lessons and more
 F|Whole books and letters|Free to read, with your place kept|browse:library|Library › Books, lessons and more
 F|Essays|Short reads: many voices, one question|browse:essays|Library › Explore
-F|Myths and folktales|Stories from around the world|browse:myths|Library › Explore
+F|Myths and folktales|Stories by place, theme or kind|browse:myths|Library › Explore
+F|Great ideas|A shelf for each subject, many with drawings|browse:ideas|Library › Explore
 F|Curiosity trails|Hop from idea to idea|browse:trails|Library › Books, lessons and more
 F|On this day|Who was born, who died, what happened|browse:onthisday|Library › Books, lessons and more
 F|Who read whom|Which writers shaped which|browse:connections|Library › Books, lessons and more

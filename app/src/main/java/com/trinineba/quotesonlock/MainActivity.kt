@@ -1221,11 +1221,20 @@ private fun QuotesScreen(
             }
             return
         }
-        "myths" -> {
-            val counts = remember { repo.bundled().groupingBy { it.category?.group }.eachCount() }
-            ToolScreen("Myths & folklore", onBack = { browse = browse.dropLast(1) }) {
-                item { ToolRow(R.drawable.ic_spa, "Mythology", "${counts[QuoteGroup.MYTHS] ?: 0} myths from Greece, the Norse, Egypt, India and more") { browse = browse + BrowsePage.group(QuoteGroup.MYTHS) } }
-                item { ToolRow(R.drawable.ic_menu_book, "Folklore", "${counts[QuoteGroup.FOLKLORE] ?: 0} fables, fairy tales and legends") { browse = browse + BrowsePage.group(QuoteGroup.FOLKLORE) } }
+        "myths", "ideas" -> {
+            androidx.compose.runtime.key(browse.last()) {
+                ShelvesScreen(
+                    myths = browse.last() == "myths",
+                    onBack = { browse = browse.dropLast(1) },
+                    onOpenAuthor = { browse = browse + BrowsePage.author(it) },
+                    onShowOnLock = { quote ->
+                        current = repo.show(quote)
+                        canGoBack = repo.hasPrevious()
+                        if (enabled) QuoteNotifier.show(context, quote)
+                        browse = emptyList()
+                        page = Page.HOME
+                    },
+                )
             }
             return
         }
@@ -1891,7 +1900,7 @@ private fun QuotesScreen(
             val myths = remember { repo.bundled().count { it.category?.group == QuoteGroup.MYTHS || it.category?.group == QuoteGroup.FOLKLORE } }
             RowPanel {
                 PanelRow(R.drawable.ic_format_quote, "Authors", "%,d voices, with a page for each".format(authors), first = true) { browse = listOf(BrowsePage.SEARCH) }
-                PanelRow(R.drawable.ic_psychology, "Great ideas", "%,d ideas that changed how people think".format(ideas)) { browse = listOf(BrowsePage.group(QuoteGroup.IDEAS)) }
+                PanelRow(R.drawable.ic_psychology, "Great ideas", "%,d ideas that changed how people think".format(ideas)) { browse = listOf("ideas") }
                 PanelRow(R.drawable.ic_quote, "Myths and folktales", "%,d stories from around the world".format(myths)) { browse = listOf("myths") }
                 PanelRow(R.drawable.ic_edit_note, "Essays", "Short reads: many voices, one question") { browse = listOf("essays") }
                 PanelRow(R.drawable.ic_volunteer_activism, "For an occasion", "Birthdays, Christmas, Divali, Eid and more") { browse = listOf("occasions") }

@@ -21,7 +21,7 @@ class CrashCheckTest {
     private val pages = listOf("settings", "schedule", "quotes", "about", "favorites", "mine", "discover", "yours", "solace").map { "page:$it" } +
         (0..3).map { "appearance:$it" } + "page:home"
 
-    private val rooms = listOf("find", "essays", "paths", "learn", "things", "trails", "connections", "myths", "library", "notes", "start", "onthisday", "letters")
+    private val rooms = listOf("find", "essays", "paths", "learn", "things", "trails", "connections", "myths", "library", "notes", "start", "onthisday", "letters", "ideas")
         .map { "browse:$it" }
 
     private val tools = listOf(

@@ -36,7 +36,7 @@ class HelpTest {
                 // Every tool and browse key is one MainActivity opens.
                 "tool" -> assertTrue(r, main.contains("\"$v\" ->") || main.contains("\"${v.substringBefore(':')}:\"") ||
                     main.contains("\"$v\", ") || main.contains("t.startsWith(\"${v.substringBefore(':')}:\")"))
-                "browse" -> assertTrue(r, main.contains("it == \"$v\"") || main.contains("\"$v\" ->"))
+                "browse" -> assertTrue(r, main.contains("it == \"$v\"") || Regex("\"$v\"(, \"\\w+\")* ->").containsMatchIn(main))
                 "phone" -> assertTrue(r, v == "app" || v == "notifications")
                 "url" -> assertEquals("feedback", v)
                 "help" -> assertTrue(r, book.article(v) != null)

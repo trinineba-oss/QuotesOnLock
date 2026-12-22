@@ -87,6 +87,8 @@ class HandPen internal constructor(
     val mut: Color,
     private val s: Float,
     private val boil: Int,
+    /** False leaves the handwriting out, for small pictures where it couldn't be read. */
+    private val words: Boolean = true,
 ) {
     var seed = 0
     val bright = Color(0xFFFFF6DD)
@@ -166,7 +168,7 @@ class HandPen internal constructor(
 
     /** Handwriting at ([x], [y]) on its baseline; [align] -1 left, 0 centre, 1 right. */
     fun label(txt: String, x: Float, y: Float, col: Color = ink, size: Float = 19f, alpha: Float = 1f, align: Int = -1, rot: Float = 0f) {
-        if (alpha <= 0.003f) return
+        if (alpha <= 0.003f || !words) return
         val style = TextStyle(fontFamily = HowMotion.HandFont, fontWeight = FontWeight.Medium, fontSize = with(ds) { (size * s).toSp() }, color = col)
         val m = tm.measure(txt, style)
         val w = m.size.width.toFloat()
@@ -243,7 +245,7 @@ fun HowMotionView(ref: String, scene: HowScene, steps: List<String>, caption: St
             Canvas(
                 Modifier.fillMaxWidth().aspectRatio(HowMotion.W / HowMotion.H)
                     .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClickLabel = if (paused) "Play" else "Pause") { paused = !paused }
-                    .semantics { contentDescription = "A moving drawing of how it works" },
+                    .semantics { contentDescription = if (ref in HowScenes.tales) "A moving drawing of the story" else "A moving drawing of how it works" },
             ) {
                 val pen = HandPen(this, measurer, ink, acc, mut, size.width / HowMotion.W, floor(t * 8f).toInt())
                 val st = scene.draw(pen, t)
@@ -260,6 +262,7 @@ fun HowMotionView(ref: String, scene: HowScene, steps: List<String>, caption: St
                         paused -> "Paused · tap the drawing to carry on"
                         shown >= 0 -> steps[shown]
                         steps.isEmpty() && caption.isNotBlank() && step >= 0 -> caption
+                        ref in HowScenes.tales -> "Watch the story"
                         else -> "Watch how it works"
                     },
                     style = MaterialTheme.typography.bodyMedium, color = ink,
