@@ -39,7 +39,6 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -478,7 +477,7 @@ fun WorryScreen(prefs: QuotePrefs, onBack: () -> Unit, onStart: () -> Unit, askN
             list.forEach { w ->
                 item(key = "w-${w.id}") {
                     Row(
-                        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh).padding(start = 14.dp),
+                        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.8f)).padding(start = 14.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(w.text, fontFamily = BookSerif, fontSize = 15.sp, modifier = Modifier.weight(1f).padding(vertical = 10.dp))
@@ -561,7 +560,7 @@ fun WorryTimeScreen(prefs: QuotePrefs, onBack: () -> Unit) {
         item {
             Text(
                 w.text, fontFamily = BookSerif, fontSize = 19.sp,
-                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh).padding(14.dp),
+                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.8f)).padding(14.dp),
             )
         }
         item {

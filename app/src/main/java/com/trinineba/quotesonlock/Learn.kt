@@ -6,6 +6,7 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -22,7 +23,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.pager.VerticalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -234,7 +234,7 @@ fun LearnScreen(onBack: () -> Unit, onOpenAuthor: (String) -> Unit, onOpenPaths:
                 style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        item {
+        if (progress.isNotEmpty()) item {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 Stat("${progress.size}", if (progress.size == 1) "idea met" else "ideas met", Modifier.weight(1f))
                 Stat("${due.size}", "to review today", Modifier.weight(1f))
@@ -261,17 +261,17 @@ fun LearnScreen(onBack: () -> Unit, onOpenAuthor: (String) -> Unit, onOpenPaths:
         item { LearnLabel("Start with what you need") }
         topics.chunked(2).forEach { pair ->
             item(key = "topics-" + pair.first().title) {
-                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Row(Modifier.height(androidx.compose.foundation.layout.IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     pair.forEach { t ->
                         val step = Learn.topicStep(prefs, t.title)
                         Column(
-                            Modifier.weight(1f).clip(RoundedCornerShape(16.dp)).background(Color(t.tint))
+                            Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.72f))
                                 .clickable { view = LearnView.TopicPage(t.title) }.padding(12.dp),
                         ) {
-                            Text(t.title, color = Color.White, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
+                            Text(t.title, fontFamily = BookSerif, fontSize = 18.sp, lineHeight = 22.sp)
                             Text(
                                 if (step >= t.steps.size) "✓ done" else if (step > 0) "step ${step + 1} of ${t.steps.size}" else t.subtitle,
-                                color = Color.White.copy(alpha = 0.85f), fontSize = 11.5.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall, maxLines = 2, overflow = TextOverflow.Ellipsis,
                             )
                         }
                     }
@@ -284,8 +284,7 @@ fun LearnScreen(onBack: () -> Unit, onOpenAuthor: (String) -> Unit, onOpenPaths:
             val step = Learn.topicStep(prefs, t.title)
             SoftCard(Modifier.fillMaxWidth(), onClick = { view = LearnView.TopicPage(t.title) }) {
                 Row(Modifier.padding(horizontal = 14.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Box(Modifier.padding(end = 12.dp).height(34.dp).clip(RoundedCornerShape(3.dp)).background(Color(t.tint)).padding(horizontal = 2.dp)) {}
-                    Text(t.title, Modifier.weight(1f), fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(t.title, Modifier.weight(1f), fontFamily = BookSerif, fontSize = 18.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     Text(
                         when {
                             step >= t.steps.size -> "✓ done"
@@ -338,9 +337,7 @@ private fun Stat(value: String, label: String, modifier: Modifier) {
 }
 
 @Composable
-private fun LearnLabel(text: String) {
-    Text(text, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
-}
+private fun LearnLabel(text: String) = RoomLabel(text)
 
 /** The idea or myth itself, as on its page: title, words, originator. */
 @Composable
@@ -537,7 +534,7 @@ private fun FeedScreen(prefs: QuotePrefs, bundled: List<Quote>, onBack: () -> Un
             onDismiss = { listsFor = null },
         )
     }
-    Scaffold { inner ->
+    Scaffold(containerColor = roomVeil(), contentColor = MaterialTheme.colorScheme.onBackground) { inner ->
         Column(Modifier.fillMaxSize().padding(inner).padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 BackArrow(onBack)

@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -242,7 +241,7 @@ fun UnstuckScreen(prefs: QuotePrefs, onBack: () -> Unit, onTool: (String) -> Uni
 @Composable
 private fun ChoiceCard(title: String, sub: String, onClick: () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh)
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.8f))
             .clickable(onClickLabel = title, onClick = onClick).padding(horizontal = 14.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -264,7 +263,7 @@ private fun MediumChips(medium: String, label: String?, onPick: (String) -> Unit
 @Composable
 private fun LineCard(text: String, by: String) {
     Column(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh).padding(16.dp),
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.8f)).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Text("“$text”", fontFamily = BookSerif, fontSize = 18.sp, lineHeight = 27.sp)
@@ -308,7 +307,7 @@ private fun TimerStage(label: String, task: String, minutes: Int, onStop: () -> 
     }
     val ring = MaterialTheme.colorScheme.primary
     val track = MaterialTheme.colorScheme.surfaceContainerHighest
-    Scaffold { padding ->
+    Scaffold(containerColor = roomVeil(), contentColor = MaterialTheme.colorScheme.onBackground) { padding ->
         Column(
             Modifier.fillMaxSize().padding(padding).padding(24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -367,7 +366,7 @@ private fun DoneStage(
             dismissButton = { TextButton(onClick = { noting = false }) { Text("Cancel") } },
         )
     }
-    Scaffold { padding ->
+    Scaffold(containerColor = roomVeil(), contentColor = MaterialTheme.colorScheme.onBackground) { padding ->
         Column(
             Modifier.fillMaxSize().padding(padding).padding(24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,

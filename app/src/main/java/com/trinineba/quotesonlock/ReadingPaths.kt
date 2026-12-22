@@ -103,24 +103,14 @@ fun ReadingPathsScreen(onBack: () -> Unit, onOpenAuthor: (String) -> Unit, start
         PathScreen(path, prefs, onBack = { if (start != null) onBack() else { open = null; refresh++ } }, onOpenAuthor = onOpenAuthor)
         return
     }
-    BackHandler(onBack = onBack)
     val done = remember(refresh) { prefs.pathsDone }
     val last = remember(refresh) { prefs.lastPath?.let { t -> paths.firstOrNull { it.title == t && t !in done } } }
-    Scaffold { inner ->
-        LazyColumn(
-            Modifier.fillMaxSize().padding(inner),
-            contentPadding = PaddingValues(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            item { BackArrow(onBack) }
+    ToolScreen("Reading paths", onBack) {
             item {
-                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text("Reading paths", style = MaterialTheme.typography.headlineSmall)
-                    Text(
-                        "Short guided journeys, a few minutes a day. Each step is a quote or an idea with a note on why it comes next.",
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
-                }
+                Text(
+                    "Short guided journeys, a few minutes a day. Each step is a quote or an idea with a note on why it comes next.",
+                    style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
             if (last != null) {
                 item { SectionLabel("Continue") }
@@ -137,44 +127,26 @@ fun ReadingPathsScreen(onBack: () -> Unit, onOpenAuthor: (String) -> Unit, start
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-        }
     }
 }
 
 @Composable
-private fun SectionLabel(text: String) {
-    Text(text, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
-}
+private fun SectionLabel(text: String) = RoomLabel(text)
 
 @Composable
 private fun PathCard(path: ReadingPath, step: Int, finished: Boolean, onClick: () -> Unit) {
-    val tint = Color(path.tint)
-    Column(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(tint).clickable(onClick = onClick).padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
-    ) {
-        Text(path.title, color = Color.White, fontWeight = FontWeight.SemiBold, fontSize = 17.sp)
-        Text(path.subtitle, color = Color.White.copy(alpha = 0.9f), style = MaterialTheme.typography.bodyMedium)
-        val started = !finished && step > 0
-        if (started) {
-            Spacer(Modifier.height(4.dp))
-            LinearProgressIndicator(
-                progress = { (step.toFloat() / path.steps.size).coerceIn(0f, 1f) },
-                modifier = Modifier.fillMaxWidth(),
-                color = Color.White,
-                trackColor = Color.White.copy(alpha = 0.35f),
-            )
-        }
-        Text(
-            when {
-                finished -> "${path.steps.size} steps · ✓ finished"
-                started -> "Step ${step + 1} of ${path.steps.size} · about ${path.minutesFrom(step)} min left"
-                else -> "${path.steps.size} steps · about ${path.minutes} min"
-            },
-            color = Color.White.copy(alpha = 0.85f),
-            style = MaterialTheme.typography.labelMedium,
-        )
-    }
+    val started = !finished && step > 0
+    RoomCard(
+        path.title, path.subtitle,
+        when {
+            finished -> "${path.steps.size} steps · finished"
+            started -> "Step ${step + 1} of ${path.steps.size} · about ${path.minutesFrom(step)} min left"
+            else -> "${path.steps.size} steps · about ${path.minutes} min"
+        },
+        path.steps.filter { it.isIdea }.map { it.ref },
+        progress = if (started) step.toFloat() / path.steps.size else null,
+        onClick = onClick,
+    )
 }
 
 @Composable
@@ -196,7 +168,7 @@ private fun PathScreen(path: ReadingPath, prefs: QuotePrefs, onBack: () -> Unit,
     opened?.let { q ->
         QuotePageSheet(quote = q, onDismiss = { opened = null }, onOpenAuthor = { opened = null; onOpenAuthor(it) })
     }
-    Scaffold { inner ->
+    Scaffold(containerColor = roomVeil(), contentColor = MaterialTheme.colorScheme.onBackground) { inner ->
         LazyColumn(
             Modifier.fillMaxSize().padding(inner),
             contentPadding = PaddingValues(16.dp),

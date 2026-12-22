@@ -159,7 +159,7 @@ private fun NewBadge() {
     Text(
         "New",
         style = MaterialTheme.typography.labelSmall,
-        fontSize = 9.sp,
+        fontSize = 11.sp,
         fontWeight = FontWeight.Bold,
         color = Color(0xFF2A1C10),
         modifier = Modifier.clip(RoundedCornerShape(6.dp)).background(Color(0xFFE8B878)).padding(horizontal = 5.dp, vertical = 1.dp),

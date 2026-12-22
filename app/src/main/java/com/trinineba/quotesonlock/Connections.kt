@@ -197,7 +197,7 @@ fun ThemesScreen(onBack: () -> Unit, onOpenAuthor: (String) -> Unit) {
     val themes = remember { IdeaThemes.all(context) }
     var chosen by rememberSaveable { mutableStateOf(themes.firstOrNull()?.name.orEmpty()) }
     val theme = themes.firstOrNull { it.name == chosen } ?: return
-    Scaffold { inner ->
+    Scaffold(containerColor = roomVeil(), contentColor = MaterialTheme.colorScheme.onBackground) { inner ->
         LazyColumn(
             Modifier.fillMaxSize().padding(inner),
             contentPadding = PaddingValues(16.dp),
@@ -327,10 +327,10 @@ fun AuthorInfluences(author: String, onOpenThread: (Int) -> Unit) {
 private fun InfluenceLine(label: String, names: List<Pair<String, Int>>, onOpenThread: (Int) -> Unit) {
     if (names.isEmpty()) return
     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(label, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 4.dp))
+        Text(label, style = MaterialTheme.typography.bodySmall, modifier = Modifier.align(androidx.compose.ui.Alignment.CenterVertically))
         names.forEach { (name, t) ->
             Surface(onClick = { onOpenThread(t) }, shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)) {
-                Text("$name ›", style = MaterialTheme.typography.labelMedium, modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp))
+                Text("$name ›", style = MaterialTheme.typography.labelMedium, modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp))
             }
         }
     }
@@ -343,7 +343,7 @@ fun InfluencesScreen(start: Int?, onBack: () -> Unit, onOpenAuthor: (String) -> 
     var open by rememberSaveable { mutableStateOf(start ?: -1) }
     val thread = threads.getOrNull(open)
     BackHandler { if (thread != null && start == null) open = -1 else onBack() }
-    Scaffold { inner ->
+    Scaffold(containerColor = roomVeil(), contentColor = MaterialTheme.colorScheme.onBackground) { inner ->
         LazyColumn(
             Modifier.fillMaxSize().padding(inner),
             contentPadding = PaddingValues(16.dp),

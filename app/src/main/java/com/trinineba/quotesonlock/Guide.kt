@@ -61,7 +61,7 @@ object TodayTips {
     val all = listOf(
         "These three buttons are on every page: search, the look of the app, and settings.",
         "Swipe the quote left for the next one, right to go back. Tap the words to open its page.",
-        "Tap ♡ Save to keep a line in Yours, or ✳ More like this for lines that echo it.",
+        "Tap ♡ Save to keep a line in Library, or ✳ More like this for lines that echo it.",
         "The small line at the top says whether quotes reach your lock screen. Tap it to turn them on, or to change how often.",
         "On a hard day, Haven is at the bottom right: breathing, calm sounds and gentle words.",
     )

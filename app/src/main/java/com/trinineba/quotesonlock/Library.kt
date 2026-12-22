@@ -135,7 +135,7 @@ fun LibraryScreen(onBack: () -> Unit, onOpen: (String) -> Unit) {
         built + Books.all(context).map { Shelf(it.title, it.shelfLabel, it.tint, "book:${it.id}") }
     }
     val places = remember(recent) { recent.associateBy { it.room } }
-    ToolScreen("Library", onBack) {
+    ToolScreen("Books and letters", onBack) {
         item {
             Text(
                 "Great books and letters to read at length, each with notes written for the app. Select any passage to save it, note it or share it.",
@@ -146,7 +146,7 @@ fun LibraryScreen(onBack: () -> Unit, onOpen: (String) -> Unit) {
             item { LibLabel("Continue reading") }
             items(recent.take(3), key = { "r-" + it.room }) { p ->
                 Column(
-                    Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                    Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.8f))
                         .clickable(onClickLabel = "Continue ${p.title}") { onOpen(p.route) }.padding(horizontal = 14.dp, vertical = 11.dp),
                     verticalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
@@ -166,7 +166,7 @@ fun LibraryScreen(onBack: () -> Unit, onOpen: (String) -> Unit) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 row.forEach { s ->
                     Column(
-                        Modifier.weight(1f).height(110.dp).clip(RoundedCornerShape(12.dp)).background(Color(s.tint))
+                        Modifier.weight(1f).height(110.dp).clip(RoundedCornerShape(12.dp)).background(androidx.compose.ui.graphics.lerp(Color(s.tint), Color(0xFF15181C), 0.38f))
                             .clickable(onClickLabel = "Open ${s.title}") { onOpen(s.route) }.padding(10.dp),
                         verticalArrangement = Arrangement.Bottom,
                     ) {
@@ -195,9 +195,7 @@ fun LibraryScreen(onBack: () -> Unit, onOpen: (String) -> Unit) {
 }
 
 @Composable
-private fun LibLabel(text: String) {
-    Text(text, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 6.dp))
-}
+private fun LibLabel(text: String) = RoomLabel(text)
 
 /** Bookmarks as (key, label, route), resolved against the rooms' contents. */
 private fun recentTitles(context: Context, keys: Set<String>): List<Triple<String, String, String>> = keys.mapNotNull { k ->
@@ -218,7 +216,7 @@ fun BookScreen(bookId: String, onBack: () -> Unit, onOpenEssay: (String) -> Unit
     val context = LocalContext.current
     val prefs = remember { QuotePrefs(context) }
     val book = remember(bookId) { Books.all(context).firstOrNull { it.id == bookId } }
-    if (book == null) { ToolScreen("Library", onBack) { item { Text("This book isn't available.") } }; return }
+    if (book == null) { ToolScreen("Books and letters", onBack) { item { Text("This book isn't available.") } }; return }
     var open by rememberSaveable { mutableStateOf(start) }
     var guide by rememberSaveable { mutableStateOf(false) }
     var refresh by remember { mutableIntStateOf(0) }
@@ -255,7 +253,7 @@ fun BookScreen(bookId: String, onBack: () -> Unit, onOpenEssay: (String) -> Unit
             item {
                 Column(
                     Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp))
-                        .background(MaterialTheme.colorScheme.surfaceContainerHigh).background(Color(book.tint).copy(alpha = 0.18f))
+                        .background(MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.8f)).background(Color(book.tint).copy(alpha = 0.18f))
                         .border(1.dp, Color(book.tint).copy(alpha = 0.5f), RoundedCornerShape(16.dp))
                         .clickable(onClickLabel = "Read the guide") { guide = true }.padding(14.dp),
                 ) {
@@ -268,7 +266,7 @@ fun BookScreen(bookId: String, onBack: () -> Unit, onOpenEssay: (String) -> Unit
         items(book.chapters, key = { it.id }) { c ->
             val read = Reading.bookmarkKey(book.id, c.id) in done
             Column(
-                Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.8f))
                     .clickable(onClickLabel = "Read ${c.title}") { open = c.id }.padding(horizontal = 14.dp, vertical = 10.dp),
             ) {
                 Text(c.title, fontFamily = BookSerif, fontSize = 15.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
@@ -429,7 +427,7 @@ private fun BookGuideScreen(book: Book, g: PlatoAnalysis, onBack: () -> Unit, on
             item(key = "lh") { LibLabel("From this book in the collection") }
             item(key = "lines") {
                 Column(
-                    Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                    Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.8f))
                         .clickable(onClickLabel = "See the lines from this book", onClick = onOpenLines).padding(14.dp),
                 ) {
                     val chapters = quoted.map { it.second.item }.toSet().size
@@ -442,14 +440,14 @@ private fun BookGuideScreen(book: Book, g: PlatoAnalysis, onBack: () -> Unit, on
         if (g.keyScene.isNotEmpty()) item(key = "ch") {
             Text(
                 g.keyScene + " ›", fontFamily = BookSerif, fontSize = 16.sp,
-                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.8f))
                     .clickable { onOpenChapter(g.keyScene) }.padding(14.dp),
             )
         }
         if (g.essay.isNotEmpty()) item(key = "es") {
             Text(
                 "Essay: ${g.essay} ›", fontFamily = BookSerif, fontSize = 16.sp,
-                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.8f))
                     .clickable { onOpenEssay(g.essay) }.padding(14.dp),
             )
         }
@@ -480,7 +478,7 @@ private fun BookLinesScreen(book: Book, onBack: () -> Unit, onOpenChapter: (Stri
             items(list, key = { "q-" + it.first.text.hashCode() }) { (q, _) ->
                 Text(
                     "“${q.text}”", fontFamily = BookSerif, fontSize = 16.sp, lineHeight = 24.sp,
-                    modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                    modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.8f))
                         .clickable(onClickLabel = "Open this line") { opened = q }.padding(12.dp),
                 )
             }

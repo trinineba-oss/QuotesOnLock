@@ -236,14 +236,14 @@ private fun ThemePreview(t: AppTheme, onTryOn: (() -> Unit)?, onUse: () -> Unit,
                     style = MaterialTheme.typography.bodySmall, color = Color(0xFFD8D0E0),
                 )
                 if (onTryOn != null) {
-                    androidx.compose.material3.Button(onClick = onTryOn, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+                    Button(onClick = onTryOn, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
                         Text("Try it on my lock screen · ${LockTryOn.MINUTES} min")
                     }
                     androidx.compose.material3.OutlinedButton(onClick = onUse, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
                         Text("Use it now", color = Color.White)
                     }
                 } else {
-                    androidx.compose.material3.Button(onClick = onUse, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) { Text("Use it now") }
+                    Button(onClick = onUse, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) { Text("Use it now") }
                 }
             }
         }
@@ -359,7 +359,7 @@ fun ThemePicker(
 @Composable
 fun ThemePlaceRow(title: String, current: AppTheme?, appTheme: AppTheme, open: Boolean, onToggle: () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh)
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.8f))
             .clickable(onClickLabel = if (open) "Close" else "Choose a theme for $title", onClick = onToggle).padding(horizontal = 14.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {

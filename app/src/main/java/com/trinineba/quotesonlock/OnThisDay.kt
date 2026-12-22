@@ -90,7 +90,7 @@ fun OnThisDayScreen(onBack: () -> Unit, onOpenAuthor: (String) -> Unit) {
         entries.forEach { e ->
             item(key = "e-${e.monthDay}-${e.year}-${e.title}") {
                 Column(
-                    Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh).padding(14.dp),
+                    Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.8f)).padding(14.dp),
                     verticalArrangement = Arrangement.spacedBy(5.dp),
                 ) {
                     Text(

@@ -169,7 +169,7 @@ fun PassageSelection(source: String, bookTitle: String, content: @Composable () 
             Surface(shape = RoundedCornerShape(14.dp), tonalElevation = 6.dp, shadowElevation = 8.dp) {
                 Row(Modifier.padding(4.dp)) {
                     TextButton(onClick = {
-                        selected(copy)?.let { message = if (Reading.savePassage(context, it, source)) "Saved. It's in Yours › Saved quotes" else "Already saved" }
+                        selected(copy)?.let { message = if (Reading.savePassage(context, it, source)) "Saved. It's in Library › Saved" else "Already saved" }
                         menu = null
                     }) { Text("Save") }
                     TextButton(onClick = {

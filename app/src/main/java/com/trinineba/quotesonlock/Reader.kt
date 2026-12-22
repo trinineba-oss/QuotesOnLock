@@ -294,7 +294,7 @@ internal fun RailButton(icon: Int, label: String, tint: Color? = null, onClick: 
                 .clickable(onClickLabel = label, onClick = onClick),
             contentAlignment = Alignment.Center,
         ) { Icon(painterResource(icon), contentDescription = label, tint = tint ?: QuietRoom.INK.copy(alpha = 0.82f), modifier = Modifier.size(22.dp)) }
-        Text(label, fontSize = 10.sp, color = QuietRoom.INK.copy(alpha = 0.7f), style = androidx.compose.ui.text.TextStyle(shadow = QuietRoom.SHADOW))
+        Text(label, fontSize = 11.sp, color = QuietRoom.INK.copy(alpha = 0.7f), style = androidx.compose.ui.text.TextStyle(shadow = QuietRoom.SHADOW))
     }
 }
 

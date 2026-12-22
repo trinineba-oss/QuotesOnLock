@@ -25,7 +25,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -123,7 +122,7 @@ fun ToolRow(@DrawableRes icon: Int, title: String, subtitle: String, onClick: ()
 @Composable
 internal fun ToolScreen(title: String, onBack: () -> Unit, content: androidx.compose.foundation.lazy.LazyListScope.() -> Unit) {
     BackHandler(onBack = onBack)
-    Scaffold { padding ->
+    Scaffold(containerColor = roomVeil(), contentColor = MaterialTheme.colorScheme.onBackground) { padding ->
         LazyColumn(
             modifier = Modifier.fillMaxSize().padding(padding),
             contentPadding = PaddingValues(16.dp),
@@ -245,7 +244,7 @@ fun BreatheScreen(repo: QuoteRepository, onBack: () -> Unit) {
 
     ToolScreen("Breathe", onBack) {
         item {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 PATTERNS.forEachIndexed { i, p ->
                     FilterChip(selected = i == patternIndex, onClick = { if (!running) patternIndex = i }, label = { Text(p.label) })
                 }

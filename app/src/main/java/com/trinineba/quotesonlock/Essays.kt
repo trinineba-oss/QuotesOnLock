@@ -168,47 +168,30 @@ fun EssaysScreen(onBack: () -> Unit, onOpenAuthor: (String) -> Unit, onOpenPath:
         )
         return
     }
-    BackHandler(onBack = onBack)
-    Scaffold { inner ->
-        LazyColumn(
-            Modifier.fillMaxSize().padding(inner),
-            contentPadding = PaddingValues(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            item { BackArrow(onBack) }
-            item {
-                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text("Essays", style = MaterialTheme.typography.headlineSmall)
-                    Text(
-                        "One question, many voices: short essays written for the app that bring the collection's lines into conversation across the centuries.",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-            }
-            itemsIndexed(essays, key = { _, e -> e.title }) { _, e ->
-                Column(
-                    Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(Color(e.tint))
-                        .clickable(onClickLabel = "Read ${e.title}") { open = e.title }.padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
-                ) {
-                    Text(e.title, fontFamily = BookSerif, fontSize = 20.sp, fontWeight = FontWeight.SemiBold, color = Color.White)
-                    Text(e.voices, style = MaterialTheme.typography.bodySmall, color = Color.White.copy(alpha = 0.9f))
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text("${e.minutes} min read", style = MaterialTheme.typography.labelSmall, color = Color.White.copy(alpha = 0.85f), modifier = Modifier.weight(1f))
-                        val at = remember(open) { EssayListen.place(prefs, e) }
-                        Text(
-                            if (at != null) "▶ Carry on · ${at + 1} of ${e.parts.size}" else "▶ Listen",
-                            style = MaterialTheme.typography.labelMedium,
-                            fontWeight = FontWeight.SemiBold,
-                            color = Color.White,
-                            modifier = Modifier.clip(RoundedCornerShape(14.dp)).background(Color.White.copy(alpha = 0.18f))
-                                .clickable(onClickLabel = if (at != null) "Carry on listening to ${e.title}" else "Listen to ${e.title}") { listen = true; open = e.title }
-                                .padding(horizontal = 10.dp, vertical = 4.dp),
-                        )
+    ToolScreen("Essays", onBack) {
+        item {
+            Text(
+                "One question, many voices. Each essay brings lines from the collection into conversation across the centuries.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        itemsIndexed(essays, key = { _, e -> e.title }) { _, e ->
+            val at = remember(open) { EssayListen.place(prefs, e) }
+            RoomCard(
+                e.title, e.voices, "${e.minutes} min read", e.parts.filterIsInstance<EssayPart.Idea>().map { it.title },
+                progress = at?.let { (it + 1f) / e.parts.size }, onClickLabel = "Read ${e.title}",
+                action = {
+                    Row(
+                        Modifier.clip(RoundedCornerShape(18.dp)).clickable(onClickLabel = if (at != null) "Carry on listening to ${e.title}" else "Listen to ${e.title}") { listen = true; open = e.title }
+                            .padding(horizontal = 10.dp, vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        androidx.compose.material3.Icon(androidx.compose.ui.res.painterResource(R.drawable.ic_volume_up), contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(16.dp))
+                        Text(if (at != null) "Carry on" else "Listen", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(start = 6.dp))
                     }
-                }
-            }
+                },
+            ) { open = e.title }
         }
     }
 }
@@ -292,13 +275,15 @@ internal fun EssayScreen(
     }
     var opened by remember { mutableStateOf<Quote?>(null) }
     opened?.let { q -> QuotePageSheet(quote = q, onDismiss = { opened = null }, onOpenAuthor = { opened = null; onOpenAuthor(it) }) }
-    val tint = Color(essay.tint)
+    val tint = MaterialTheme.colorScheme.primary
     val voices = remember(essay.title) {
         essay.parts.mapNotNull { p -> Essays.resolve(bundled, p) }.mapNotNull { q ->
             if (q.isIdea) q.title?.let { it to null } else q.byline?.let { by -> by to authorName(by) }
         }.distinctBy { (label, name) -> name ?: label }
     }
     Scaffold(
+        containerColor = readingPaper(),
+        contentColor = MaterialTheme.colorScheme.onBackground,
         bottomBar = {
             if (showBar) ListenBar(
                 title = essay.title,
@@ -338,9 +323,9 @@ internal fun EssayScreen(
                         val at = remember(showBar) { EssayListen.place(prefs, essay) }
                         Text(
                             if (at != null) "▶  Carry on · ${at + 1} of ${essay.parts.size}" else "▶  Listen · about ${EssayListen.minutes(essay, prefs)} min",
-                            style = MaterialTheme.typography.labelLarge,
+                            style = MaterialTheme.typography.labelLarge.copy(shadow = null),
                             fontWeight = FontWeight.SemiBold,
-                            color = Color.White,
+                            color = MaterialTheme.colorScheme.onPrimary,
                             modifier = Modifier.padding(top = 6.dp).clip(RoundedCornerShape(22.dp)).background(tint)
                                 .clickable(onClickLabel = "Listen to this essay") { play(at ?: 0) }
                                 .padding(horizontal = 18.dp, vertical = 9.dp),
@@ -460,6 +445,6 @@ private fun BarButton(label: String, description: String, background: Color, big
             .clickable(onClickLabel = description, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
-        Text(label, fontSize = if (big) 16.sp else 14.sp, color = if (big) Color.White else MaterialTheme.colorScheme.onSurface)
+        Text(label, fontSize = if (big) 16.sp else 14.sp, color = if (big) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface)
     }
 }

@@ -63,9 +63,7 @@ object AuthorPages {
 }
 
 @Composable
-private fun PageLabel(text: String) {
-    Text(text, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 8.dp, bottom = 2.dp))
-}
+private fun PageLabel(text: String) = RoomLabel(text)
 
 /**
  * Under an author's bio: where to start reading, their books (tap one to show only its lines), and where else they
@@ -86,14 +84,17 @@ fun AuthorExtras(author: String, all: List<Quote>, book: String?, onBook: (Strin
             PageLabel("Where to start")
             Text(
                 it, style = MaterialTheme.typography.bodyMedium,
-                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh).padding(12.dp),
+                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.8f)).padding(12.dp),
             )
         }
         if (room != null || essays.isNotEmpty()) {
             PageLabel("In the app")
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                room?.let { (route, label) -> SuggestionChip(onClick = { onOpenPage(route) }, label = { Text("Library: $label") }) }
-                essays.take(4).forEach { title -> SuggestionChip(onClick = { onOpenPage("essays:$title") }, label = { Text("Essay: $title") }) }
+            RowPanel {
+                room?.let { (route, label) -> PanelRow(R.drawable.ic_menu_book, label, "Read it at length, with notes", first = true) { onOpenPage(route) } }
+                val voices = remember { Essays.all(context).associate { it.title to it.voices } }
+                essays.take(4).forEachIndexed { i, title ->
+                    PanelRow(R.drawable.ic_article, title, "Essay · " + voices[title].orEmpty(), first = i == 0 && room == null) { onOpenPage("essays:$title") }
+                }
             }
         }
         if (books.size > 1 || (books.size == 1 && books[0].second < all.size)) {

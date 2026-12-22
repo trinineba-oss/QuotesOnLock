@@ -63,7 +63,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.Typography
 import androidx.compose.material3.CardDefaults
@@ -297,11 +296,17 @@ private fun QuotesTheme(
             dismissButton = { TextButton(onClick = { Motion.choose(context, hold, "still") }) { Text("Hold still") } },
         )
     }
-    val colors = shownTheme.colorScheme(cardOpacity) ?: when {
+    val colors = (shownTheme.colorScheme(cardOpacity) ?: when {
         Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ->
             if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
         dark -> darkColorScheme()
         else -> lightColorScheme()
+    }).let { c ->
+        // The picture themes set only their card colour; the other panel tones follow it, instead of Material's grey.
+        if (shownTheme == AppTheme.CLASSIC || shownTheme == AppTheme.BLACK) c else {
+            fun tone(by: Float) = androidx.compose.ui.graphics.lerp(c.surface.copy(alpha = 1f), c.onSurface, by)
+            c.copy(surfaceContainerLowest = tone(0f), surfaceContainerLow = tone(0.02f), surfaceContainer = tone(0.04f), surfaceContainerHigh = tone(0.07f))
+        }
     }
     val folk by Folk.shown
     // Over a folktale's colours the card turns a deep shade of them, with their accent, and light text.
@@ -1902,15 +1907,15 @@ private fun QuotesScreen(
             RowPanel {
                 PanelRow(R.drawable.ic_format_quote, "Authors", "%,d voices, with a page for each".format(authors), first = true) { browse = listOf(BrowsePage.SEARCH) }
                 PanelRow(R.drawable.ic_psychology, "Great ideas", "%,d ideas that changed how people think".format(ideas)) { browse = listOf("ideas") }
-                PanelRow(R.drawable.ic_quote, "Myths and folktales", "%,d stories from around the world".format(myths)) { browse = listOf("myths") }
-                PanelRow(R.drawable.ic_edit_note, "Essays", "Short reads: many voices, one question") { browse = listOf("essays") }
+                PanelRow(R.drawable.ic_auto_stories, "Myths and folktales", "%,d stories from around the world".format(myths)) { browse = listOf("myths") }
+                PanelRow(R.drawable.ic_article, "Essays", "Short reads: many voices, one question") { browse = listOf("essays") }
                 PanelRow(R.drawable.ic_volunteer_activism, "For an occasion", "Birthdays, Christmas, Divali, Eid and more") { browse = listOf("occasions") }
                 PanelRow(R.drawable.ic_more_horiz, if (discoverMore) "Fewer" else "Books, lessons and more", if (discoverMore) "Hide the rest" else "Whole books, reading paths, today's lesson, trails, On this day") { discoverMore = !discoverMore }
                 if (discoverMore) {
                     PanelRow(R.drawable.ic_menu_book, "Whole books and letters", "Free to read, with your place kept") { browse = listOf("library") }
                     PanelRow(R.drawable.ic_explore, "Reading paths", "Short guided journeys, a few minutes a day") { browse = listOf("paths") }
                     PanelRow(R.drawable.ic_today, "Today's lesson", if (Learn.todayDone(prefs)) "Done for today · see the course" else "One idea in two minutes") { browse = listOf("learn") }
-                    PanelRow(R.drawable.ic_settings, "How things work", "%,d everyday things, explained".format(remember { repo.bundled().count { it.category == Category.IDEA_THINGS } })) { browse = listOf("things") }
+                    PanelRow(R.drawable.ic_lightbulb, "How things work", "%,d everyday things, explained".format(remember { repo.bundled().count { it.category == Category.IDEA_THINGS } })) { browse = listOf("things") }
                     PanelRow(R.drawable.ic_hub, "Curiosity trails", "Hop from idea to idea · ${remember { Trails.all(context).size }} trails") { browse = listOf("trails") }
                     PanelRow(R.drawable.ic_visibility, "Who read whom", "Who influenced whom, writer to writer") { browse = listOf("connections") }
                     PanelRow(R.drawable.ic_schedule, "On this day", "Born, died and happened on this date") { LibraryLinks.open.value = "onthisday" }
@@ -2515,7 +2520,7 @@ private fun QuotesScreen(
                 }
                 var solaceOpen by rememberSaveable { mutableStateOf(false) }
                 Row(
-                    Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                    Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.8f))
                         .clickable(onClickLabel = if (solaceOpen) "Close" else "Choose Haven's scene") { solaceOpen = !solaceOpen }
                         .padding(horizontal = 14.dp, vertical = 10.dp),
                     verticalAlignment = Alignment.CenterVertically,
@@ -3325,9 +3330,7 @@ private fun parentOf(page: Page, lastTab: Page): Page = when (page) {
 
 /** A section label on Library: sentence case, quiet. */
 @Composable
-private fun LibraryLabel(text: String) {
-    Text(text, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 8.dp))
-}
+private fun LibraryLabel(text: String) = RoomLabel(text)
 
 /** Where closed-test testers meet and leave feedback. */
 internal const val TESTERS_GROUP = "https://groups.google.com/g/quotes-on-lock-testers"
