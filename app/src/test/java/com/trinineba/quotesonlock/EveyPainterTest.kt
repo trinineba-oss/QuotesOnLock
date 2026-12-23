@@ -27,6 +27,7 @@ class EveyPainterTest {
     /** She never disappears: every moment of her two minutes, and a wake, draws her in her bed. */
     @Test fun alwaysThere() {
         SketchArt.attach(ApplicationProvider.getApplicationContext())
+        EveyPlan.shared = EveyPlan(null)
         val s = EveyScene(); val k = Sk(Canvas()); val b = Bitmap.createBitmap(270, 600, Bitmap.Config.ARGB_8888)
         val times = (0 until 120 step 4).map { it.toFloat() } + (0..46).map { 11.9f + it * .2f }
         for (t in times) for (w in listOf(-1f, 1.2f)) {
