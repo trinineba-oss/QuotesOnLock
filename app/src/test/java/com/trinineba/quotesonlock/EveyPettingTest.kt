@@ -64,7 +64,7 @@ class EveyPettingTest {
 
     @Test
     fun aFingerOnTheScreenFindsHerHead() {
-        SketchArt.attach(RuntimeEnvironment.getApplication())
+        SketchArt.attach(RuntimeEnvironment.getApplication()); EveyPlan.shared = EveyPlan(null)
         val b = Bitmap.createBitmap(270, 600, Bitmap.Config.ARGB_8888); val c = Canvas(b)
         fun at(t: Float?) = SketchArt.draw(AppTheme.EVEY, c, 270f, 600f, t)
         val x = 270f * .335f; val y = 600f * .735f

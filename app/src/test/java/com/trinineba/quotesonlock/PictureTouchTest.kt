@@ -48,6 +48,7 @@ class PictureTouchTest {
     @Before
     fun page() {
         SketchArt.attach(ApplicationProvider.getApplicationContext())
+        EveyPlan.shared = EveyPlan(null)
         at(2f); at(20f)
         Backdrop.recede.value = false; Backdrop.cleared.value = false
     }

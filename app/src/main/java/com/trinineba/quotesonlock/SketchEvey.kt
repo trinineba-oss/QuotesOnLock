@@ -358,6 +358,10 @@ internal class EveyScene : SketchScene() {
         k.saved { k.beginPath(); k.rect(300f, 1860f, 210f, cut - 1860f - up); k.clip(); k.translate(0f, -up); put(k, head) }
     }
 
+    /** Which of her six moments belongs to [t], and the second of its minute: see [EveyPlan]. */
+    private fun moment(t: Float) = EveyPlan.shared.moment(t)
+    private fun second(t: Float) = EveyPlan.shared.second(t)
+
     /** Seconds since she was tapped, or -1. */
     var tapped = -1f
 
@@ -382,12 +386,12 @@ internal class EveyScene : SketchScene() {
 
     /** What she is up to at [t], in a few words. */
     fun doing(t: Float): String {
-        val q = fmod(t, 60f); val g = q - DIG_AT; val over = petting.sinceRolled(t) >= 0f && petting.rolled
+        val q = second(t); val g = q - DIG_AT; val over = petting.sinceRolled(t) >= 0f && petting.rolled
         if (petting.felt(t, EveyPetting.BELLY) > .4f && over) return "That's the spot"
         if (over) return "Hoping for a belly rub"
         if (petting.felt(t, EveyPetting.HEAD) > .3f) return "She likes that"
         if (tapped in 0f..5f) return "Wondering who that is"
-        if (!petting.during(t, t)) when ((fmod(t, 360f) / 60f).toInt()) {
+        if (!petting.during(t, t)) when (moment(t)) {
             0 -> if (g in 0f..7f) return "Getting her bed just right"
             1 -> if (q in 18f..23.5f) return "Dreaming"
             2 -> if (g in 0f..7.4f) return "Having a good stretch"
@@ -439,8 +443,8 @@ internal class EveyScene : SketchScene() {
     /** How she is at [t]; [ago] is how long before now that is, for the clock that runs from a tap. */
     private fun pose(t: Float, ago: Float = 0f): Pose = Pose().apply {
         // A minute in her evening: sleep, one moment of her own, more sleep, then a look round and a wag.
-        // Each minute of six has a different moment: digging, a dream, a yawn and a stretch, the look, three turns, her ball.
-        val q = fmod(t, 60f); val minute = (fmod(t, 360f) / 60f).toInt(); val dreams = minute == 1
+        // There are six moments, shuffled: digging, a dream, a yawn and a stretch, the look, three turns, her ball.
+        val q = second(t); val minute = moment(t); val dreams = minute == 1
         if (dreams && q in 18f..21.4f) { val u = (q - 18f) / 3.4f; wig = sinf(PIF * u) * (.75f + .25f * sinf(q * 5f)) }
         if (dreams && q in 21f..23.5f) huff = (q - 21f) / 2.5f
         // A new quote wakes her: her eyes open half-lidded, she looks straight at you, unimpressed, and huffs.
@@ -526,9 +530,9 @@ internal class EveyScene : SketchScene() {
     }
 
     private fun evey(k: Sk, t: Float) {
-        val p = pose(t); val g = fmod(t, 60f) - DIG_AT; val ph = g * 6.28f * 2.6f; var step = g * 8.2f
+        val p = pose(t); val g = second(t) - DIG_AT; val ph = g * 6.28f * 2.6f; var step = g * 8.2f
         // she stops to look round: her feet stay where they are until she is done
-        if (fmod(t, 360f) in 180f..240f) step = 8.2f * (g - (clampf(g, 8.75f, 9.75f) - 8.75f))
+        if (moment(t) == 3) step = 8.2f * (g - (clampf(g, 8.75f, 9.75f) - 8.75f))
         // Her ears and tail follow what her head and body did a moment ago, swinging a little before they hang still.
         var swing = 0f; var flare = 0f; var trail = 0f; var last = p
         for (i in 1..8) {
@@ -654,7 +658,8 @@ internal class EveyScene : SketchScene() {
 
     /** Where her ball is: it runs off across the floor when she noses it, slows, rolls gently back, and rocks to a stop. */
     private fun ballAt(t: Float): Float {
-        val b = fmod(t, 360f) - 300f - DIG_AT - 2.05f; if (b <= 0f) return BALL_X
+        if (moment(t) != 5) return BALL_X
+        val b = second(t) - DIG_AT - 2.05f; if (b <= 0f) return BALL_X
         val out = 1f - kotlin.math.exp(-1.15f * min1(b / 5f) * 5f); val home = clampf((b - 4.0f) / 5.2f, 0f, 1f)
         val back = home * home * home * (home * (home * 6f - 15f) + 10f)
         return BALL_X + 770f * out * (1f - back) + (if (b > 8.6f) -7f * kotlin.math.exp(-1.6f * (b - 8.6f)) * sinf(4.2f * (b - 8.6f)) * min1((b - 8.6f) * 2f) else 0f)
@@ -662,8 +667,8 @@ internal class EveyScene : SketchScene() {
 
     /** Whether nothing has her up or looking about, so the z's may drift. */
     private fun dozing(t: Float): Boolean {
-        val g = fmod(t, 60f) - DIG_AT
-        return tapped < 0f && !petting.during(t, t) && when ((fmod(t, 360f) / 60f).toInt()) { 0, 2 -> g !in 0f..9.3f; 3 -> g !in 0f..22.8f; 4 -> g !in 0f..11.6f; 5 -> g !in 0f..13.4f; else -> true }
+        val g = second(t) - DIG_AT
+        return tapped < 0f && !petting.during(t, t) && when (moment(t)) { 0, 2 -> g !in 0f..9.3f; 3 -> g !in 0f..22.8f; 4 -> g !in 0f..11.6f; 5 -> g !in 0f..13.4f; else -> true }
     }
 
     private fun min1(v: Float) = if (v > 1f) 1f else v
@@ -677,7 +682,7 @@ internal class EveyScene : SketchScene() {
         petting.tick(t); evey(k, t)
         val x = ballAt(t); rolling(k, x, (x - BALL_X) / 42f)
         // three little z's drifting up, while she sleeps
-        val q = fmod(t, 60f)
+        val q = second(t)
         if ((q < 38f || q > 57f) && waking < 0f && dozing(t)) {
         k.ss(rgba(255, 245, 225, 1f)); k.lw = 4f; k.cap = Paint.Cap.ROUND
         for (i in 0 until 3) {

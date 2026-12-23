@@ -1046,13 +1046,15 @@ private fun CalmBackground(theme: AppTheme, animate: Boolean) {
 private fun SketchBackground(theme: AppTheme, animate: Boolean) {
     // A loop of 2π·1000 ms makes the value plain seconds.
     val time: State<Float> = if (animate) rememberLoopAngle(2000f * PI.toFloat()) else remember(theme) { mutableFloatStateOf(SketchArt.stillTime(theme)) }
+    // Evey is somewhere different in her evening each time.
+    val from = remember(theme, animate) { if (theme == AppTheme.EVEY && animate) EveyPlan.shared.somewhere() else 0f }
     SketchArt.attach(androidx.compose.ui.platform.LocalContext.current)
     // A new quote wakes the scene; the moving clock keeps it redrawing meanwhile.
     val wake by QuoteWake.appStart
     Canvas(Modifier.fillMaxSize()) {
         val t = time.value
         val u = if (animate) QuoteWake.progress(wake) else -1f
-        drawIntoCanvas { SketchArt.draw(theme, it.nativeCanvas, size.width, size.height, t, u) }
+        drawIntoCanvas { SketchArt.draw(theme, it.nativeCanvas, size.width, size.height, from + t, u) }
     }
 }
 

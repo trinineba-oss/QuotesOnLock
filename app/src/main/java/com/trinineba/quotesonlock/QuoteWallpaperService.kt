@@ -50,6 +50,8 @@ class QuoteWallpaperService : WallpaperService() {
         // Animation clock: adds up time at the chosen motion speed, so a speed change never jumps.
         private var clock = 0f
         private var lastFrame = SystemClock.elapsedRealtime()
+        /** Where in her evening Evey starts, different each time. */
+        private val eveyFrom by lazy { EveyPlan.shared.somewhere() }
         private var visible = false
         private var width = 0
         private var height = 0
@@ -276,7 +278,7 @@ class QuoteWallpaperService : WallpaperService() {
             AppTheme.NIGHT_TRAIN, AppTheme.LIGHTHOUSE, AppTheme.ORRERY, AppTheme.WHALE, AppTheme.MORNING, AppTheme.CRANES, AppTheme.WORDS, AppTheme.AFFIRM, AppTheme.YOU_ARE, AppTheme.IRON_HOUR,
             AppTheme.PAPA_BOIS, AppTheme.LA_DIABLESSE, AppTheme.SOUCOUYANT, AppTheme.DIVALI, AppTheme.HAVEN -> {
                     SketchArt.attach(this@QuoteWallpaperService)
-                    SketchArt.draw(theme, canvas, width.toFloat(), height.toFloat(), if (moving()) t else null, wake)
+                    SketchArt.draw(theme, canvas, width.toFloat(), height.toFloat(), if (moving()) (if (theme == AppTheme.EVEY) eveyFrom + t else t) else null, wake)
                 }
                 AppTheme.WATER -> drawWater(canvas, t)
                 AppTheme.DROP -> drawDrop(canvas, t)

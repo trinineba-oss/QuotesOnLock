@@ -49,7 +49,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 /** Evey's evening runs on the phone's own clock, so the card in Yours and her room show the same moment. */
-private fun eveyNow(): Float = (SystemClock.elapsedRealtime() % 360_000L) / 1000f
+private fun eveyNow(): Float = (SystemClock.elapsedRealtime() % 21_600_000L) / 1000f
 
 /** Seconds on Evey's clock, about 30 times a second; held at her still picture when the phone's animations are off. */
 @Composable
