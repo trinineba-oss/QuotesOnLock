@@ -28,13 +28,13 @@ object CalmScene {
     val active = MutableStateFlow(false)
 
     /** The user's wallpaper settings, mirrored here so the theme can react when they change. */
-    data class Settings(val mode: String = "follow", val theme: AppTheme = AppTheme.HAVEN, val still: Boolean = false)
+    data class Settings(val mode: String = "follow", val theme: AppTheme = AppTheme.HAVEN, val still: Boolean = false, val evey: Boolean = true)
 
     val settings = MutableStateFlow(Settings())
 
     fun load(context: Context) {
         val prefs = QuotePrefs(context)
-        settings.value = Settings(prefs.calmWallpaper, prefs.calmTheme, prefs.calmStill)
+        settings.value = Settings(prefs.calmWallpaper, prefs.calmTheme, prefs.calmStill, prefs.calmEvey)
     }
 
     fun save(context: Context, s: Settings) {
@@ -42,6 +42,7 @@ object CalmScene {
         prefs.calmWallpaper = s.mode
         prefs.calmTheme = s.theme
         prefs.calmStill = s.still
+        prefs.calmEvey = s.evey
         settings.value = s
     }
 
@@ -113,6 +114,18 @@ fun CalmWallpaperSettings() {
                     modifier = androidx.compose.ui.Modifier.weight(1f),
                 )
                 androidx.compose.material3.Switch(checked = s.still, onCheckedChange = { CalmScene.save(context, s.copy(still = it)) })
+            }
+            // She only belongs to the lake
+            if (s.theme == AppTheme.HAVEN) androidx.compose.foundation.layout.Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                androidx.compose.foundation.layout.Column(androidx.compose.ui.Modifier.weight(1f).padding(end = 12.dp)) {
+                    Text("Evey by the lake", style = MaterialTheme.typography.bodyMedium)
+                    Text(
+                        "She rests on the bank while the cards are away. Press and hold an empty part of Haven to see her.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                androidx.compose.material3.Switch(checked = s.evey, onCheckedChange = { CalmScene.save(context, s.copy(evey = it)) })
             }
         }
     }

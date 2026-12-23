@@ -15,7 +15,8 @@ import kotlin.math.abs
  * while it is aside every touch is the picture's, until a tap that lands on nothing calls [onRestore].
  */
 internal fun Modifier.touchPicture(theme: AppTheme, moving: Boolean, open: () -> Boolean = { Backdrop.showing }, onClear: (() -> Unit)? = null, onRestore: () -> Unit = {}): Modifier {
-    val feels = moving && SketchArt.touchable(theme)
+    // Evey by Haven's lake is only there to be touched while Haven's page is away; the scene knows
+    val feels = moving && (SketchArt.touchable(theme) || theme == AppTheme.HAVEN)
     if (!feels && onClear == null) return this
     return pointerInput(theme, feels, onClear != null) {
         awaitEachGesture {

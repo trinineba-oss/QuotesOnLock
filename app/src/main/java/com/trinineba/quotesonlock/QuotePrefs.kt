@@ -287,6 +287,11 @@ class QuotePrefs(context: Context) {
         get() = prefs.getBoolean("calm_still", false)
         set(value) = prefs.edit().putBoolean("calm_still", value).apply()
 
+    /** Evey keeps the person company on the near bank of Haven's lake. */
+    var calmEvey: Boolean
+        get() = prefs.getBoolean("calm_evey", true)
+        set(value) = prefs.edit().putBoolean("calm_evey", value).apply()
+
     var lifelineHelps: String
         get() = prefs.getString("lifeline_helps", "") ?: ""
         set(value) = prefs.edit().putString("lifeline_helps", value).apply()

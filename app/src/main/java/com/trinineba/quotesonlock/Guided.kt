@@ -123,6 +123,12 @@ object CalmLog {
     private fun currentFeeling(): String? =
         feeling?.takeIf { System.currentTimeMillis() - feelingAt < 30 * 60_000L }?.key
 
+    /** Whether the feeling picked lately is a heavy one, so Haven keeps things gentle. */
+    fun hard(): Boolean = when (Feeling.fromKey(currentFeeling())) {
+        null, Feeling.SLEEP, Feeling.WORK -> false
+        else -> true
+    }
+
     fun entries(context: Context): List<Entry> = runCatching {
         val arr = JSONArray(QuotePrefs(context).raw.getString("calm_log", "[]"))
         (0 until arr.length()).map { i ->

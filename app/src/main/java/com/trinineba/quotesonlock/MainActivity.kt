@@ -391,7 +391,7 @@ private fun QuotesTheme(
 internal object Backdrop {
     val recede = mutableStateOf(false)
 
-    /** Today's page has stepped aside, after a press and hold, to leave only the picture. */
+    /** Today's page, or Haven's, has stepped aside, after a press and hold, to leave only the picture. */
     val cleared = mutableStateOf(false)
 
     /** Whether the picture can be seen, and so touched: not under a page to read, nor behind a folktale's own colours. */
@@ -854,7 +854,7 @@ private fun QuotesScreen(
     val onHaven = quotePage == null && !welcome && tool == null && browse.isEmpty() && page == Page.TOOLBOX
     SideEffect {
         Backdrop.recede.value = !onToday && !onHaven
-        if (!onToday) Backdrop.cleared.value = false
+        if (!onToday && !onHaven) Backdrop.cleared.value = false
         Folk.shown.value = folkNow
     }
     // The day's first look at Today: a short reveal of the quote, skipped with a tap.
@@ -3651,9 +3651,10 @@ private fun QuotesScreen(
     val a11y = remember { context.getSystemService(android.view.accessibility.AccessibilityManager::class.java) }
     var touches by remember { mutableIntStateOf(0) }
     var resting by remember { mutableStateOf(false) }
-    LaunchedEffect(onHaven, touches) {
+    val cleared by Backdrop.cleared
+    LaunchedEffect(onHaven, touches, cleared) {
         resting = false
-        if (!onHaven || Moves.still.value || a11y?.isTouchExplorationEnabled == true) return@LaunchedEffect
+        if (!onHaven || cleared || Moves.still.value || a11y?.isTouchExplorationEnabled == true) return@LaunchedEffect
         kotlinx.coroutines.delay(HavenLake.REST_AFTER_MS)
         resting = true
     }
@@ -3662,26 +3663,39 @@ private fun QuotesScreen(
         androidx.compose.animation.core.tween(if (resting) 3500 else 600, easing = androidx.compose.animation.core.FastOutSlowInEasing),
         label = "haven-rest",
     )
+    // Evey rests on the lake's near bank whenever the cards are away: by themselves, or after a press and hold.
+    val eveyHere = CalmScene.shown(theme, true).first == AppTheme.HAVEN && CalmScene.settings.collectAsState().value.evey
+    val away by androidx.compose.animation.core.animateFloatAsState(
+        if (cleared && onHaven) 1f else 0f, androidx.compose.animation.core.tween(if (cleared) 1200 else 300), label = "haven-away",
+    )
+    LaunchedEffect(eveyHere) { androidx.compose.runtime.snapshotFlow { if (eveyHere) maxOf(rest, away) else 0f }.collect { HavenLake.evey = it } }
     val havenTouch = Modifier.pointerInput(onHaven) {
         if (!onHaven) return@pointerInput
         awaitPointerEventScope {
             while (true) {
-                // the first finger down: wakes Haven (and, while it rests, does nothing else)
+                // the first finger down: wakes Haven (and, while it rests, does nothing else), unless it is for Evey
                 val down = awaitPointerEvent(androidx.compose.ui.input.pointer.PointerEventPass.Initial).changes.firstOrNull { it.changedToDown() } ?: continue
                 val wasResting = resting
-                touches++
+                fun onEvey(at: androidx.compose.ui.geometry.Offset) = SketchArt.touch(AppTheme.HAVEN, at.x, at.y, size.width.toFloat(), size.height.toFloat())
+                val petting = wasResting && onEvey(down.position)
+                if (!petting) touches++
                 if (wasResting) down.consume()
                 // a short tap that nothing else took lands on the water
                 var up: androidx.compose.ui.input.pointer.PointerInputChange? = null
                 var moved = false
-                while (up == null) {
-                    val ev = awaitPointerEvent(androidx.compose.ui.input.pointer.PointerEventPass.Final)
-                    val c = ev.changes.firstOrNull { it.id == down.id } ?: break
-                    if ((c.position - down.position).getDistance() > viewConfiguration.touchSlop) moved = true
-                    if (!c.pressed) up = c
+                try {
+                    while (up == null) {
+                        val ev = awaitPointerEvent(androidx.compose.ui.input.pointer.PointerEventPass.Final)
+                        val c = ev.changes.firstOrNull { it.id == down.id } ?: break
+                        if ((c.position - down.position).getDistance() > viewConfiguration.touchSlop) moved = true
+                        if (petting && c.pressed) onEvey(c.position)
+                        if (!c.pressed) up = c
+                    }
+                } finally {
+                    if (petting) SketchArt.untouch(AppTheme.HAVEN)
                 }
                 val u = up ?: continue
-                if (!moved && (wasResting || !u.isConsumed) && u.uptimeMillis - down.uptimeMillis < 500 && !Moves.still.value) {
+                if (!petting && !moved && (wasResting || !u.isConsumed) && u.uptimeMillis - down.uptimeMillis < 500 && !Moves.still.value) {
                     HavenLake.touch(u.position.x / size.width, u.position.y / size.height)
                 }
             }

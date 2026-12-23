@@ -1,6 +1,9 @@
 package com.trinineba.quotesonlock
 
 import android.os.SystemClock
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.setValue
 import kotlin.math.min
 import kotlin.math.pow
 
@@ -34,19 +37,12 @@ internal class HavenLakeScene : SketchScene() {
         0x202a4a, 0x151d38, 0x0c1226, 0x26305a, 0x141c38, 0x060a18, 0xebe8d7, 0xaab9e6, .1f, 1f,
     )
 
-    private fun mixC(a: Int, b: Int, u: Float): Int {
-        val r = lerp(((a shr 16) and 255).toFloat(), ((b shr 16) and 255).toFloat(), u)
-        val g = lerp(((a shr 8) and 255).toFloat(), ((b shr 8) and 255).toFloat(), u)
-        val bl = lerp((a and 255).toFloat(), (b and 255).toFloat(), u)
-        return (r.toInt() shl 16) or (g.toInt() shl 8) or bl.toInt()
-    }
-
     private fun mix(a: Pal, b: Pal, u: Float) = if (u <= 0f) a else if (u >= 1f) b else Pal(
-        mixC(a.sky0, b.sky0, u), mixC(a.sky1, b.sky1, u), mixC(a.sky2, b.sky2, u),
-        lerp(a.sunX, b.sunX, u), lerp(a.sunY, b.sunY, u), lerp(a.sunR, b.sunR, u), mixC(a.sun, b.sun, u), mixC(a.halo, b.halo, u), lerp(a.haloA, b.haloA, u),
-        mixC(a.far, b.far, u), mixC(a.near, b.near, u), mixC(a.island, b.island, u),
-        mixC(a.water0, b.water0, u), mixC(a.water1, b.water1, u), mixC(a.water2, b.water2, u),
-        mixC(a.glint, b.glint, u), mixC(a.mist, b.mist, u), lerp(a.mistA, b.mistA, u), lerp(a.stars, b.stars, u),
+        mixRgb(a.sky0, b.sky0, u), mixRgb(a.sky1, b.sky1, u), mixRgb(a.sky2, b.sky2, u),
+        lerp(a.sunX, b.sunX, u), lerp(a.sunY, b.sunY, u), lerp(a.sunR, b.sunR, u), mixRgb(a.sun, b.sun, u), mixRgb(a.halo, b.halo, u), lerp(a.haloA, b.haloA, u),
+        mixRgb(a.far, b.far, u), mixRgb(a.near, b.near, u), mixRgb(a.island, b.island, u),
+        mixRgb(a.water0, b.water0, u), mixRgb(a.water1, b.water1, u), mixRgb(a.water2, b.water2, u),
+        mixRgb(a.glint, b.glint, u), mixRgb(a.mist, b.mist, u), lerp(a.mistA, b.mistA, u), lerp(a.stars, b.stars, u),
     )
 
     /** The palette for [h] hours (0–24): dawn, afternoon and night, with slow crossings between them. */
@@ -63,6 +59,11 @@ internal class HavenLakeScene : SketchScene() {
     private var phase = 0f
     private var lastT = Float.NaN
     private var backKey = -1
+    private var bankKey = -1
+    private val evey = HavenEvey()
+    /** Where Evey's mat was last drawn, to place a finger on her. */
+    private var eveyX = EVEY_X
+    private var eveyY = EVEY_Y
     private val hillP = SPath()
 
     override fun draw(k: Sk, t: Float) {
@@ -99,11 +100,41 @@ internal class HavenLakeScene : SketchScene() {
             mist(k, p, t, b, st)
         }
         if (st > 0f) { k.fs(rgba(255, 170, 90, .07f * st)); k.fillRect(vx, vy, vw, vh) }
-        // a soft veil low down, so labels between the cards read on the water: light by day, dark at night
+        // a soft veil low down, so labels between the cards read on the water: light by day, dark at night;
+        // with the cards away there are no labels, and it lifts
+        val need = 1f - HavenLake.evey
         val dark = HavenLake.dark(hour)
-        k.fs(k.lin(0f, vy + vh * .4f, 0f, vy + vh, 0f to (if (dark) rgba(4, 7, 18, 0f) else rgba(255, 255, 255, 0f)), 1f to (if (dark) rgba(4, 7, 18, .45f) else rgba(255, 255, 255, .38f))))
+        k.fs(k.lin(0f, vy + vh * .4f, 0f, vy + vh, 0f to (if (dark) rgba(4, 7, 18, 0f) else rgba(255, 255, 255, 0f)), 1f to (if (dark) rgba(4, 7, 18, .45f * need) else rgba(255, 255, 255, .38f * need))))
         k.fillRect(vx, vy, vw, vh)
+        shore(k, t, hour, q, vx, vy, vw, vh)
     }
+
+    private fun around(hour: Float) = HavenEvey.Around(HavenBank.nightness(hour), HavenBank.dawnness(hour), HavenLake.asleep(hour), CalmLog.hard())
+
+    /** The near bank with Evey on her mat, there only while Haven's cards have stepped aside ([HavenLake.evey]). */
+    private fun shore(k: Sk, t: Float, hour: Float, q: Int, vx: Float, vy: Float, vw: Float, vh: Float) {
+        val a = HavenLake.evey
+        if (a <= .001f) { evey.reset(); return }
+        if (q != bankKey) { forget("bank"); bankKey = q }
+        val c = HavenBank.colours(q / 12f)
+        // on a wide or a very tall screen the design is cropped: she keeps to the part that shows
+        val dy = vy + vh - MH + 14f * (1f - a)
+        eveyX = min(EVEY_X, vx + vw - 84f); eveyY = EVEY_Y + dy
+        k.saveLayer(a)
+        k.draw(cached("bank", MW, MH, MOCK * .8f) { HavenBank.paint(it, c) }, 0f, dy)
+        k.saved { k.translate(eveyX, eveyY); k.scale(EVEY_SCALE); evey.draw(k, t, around(hour)) }
+        // grass in front of the mat
+        k.saved {
+            k.translate(eveyX, eveyY + 7f); k.scale(1.12f, 1f); k.lw = 1.1f
+            for (i in 0 until 46) { val x = -66f + i * 3.05f; k.ss(hex(c.leaves[i % 3])); HavenBank.blade(k, x, 4f, 2.5f + hash1(i * 3.3f) * 3.4f, (hash1(i.toFloat()) - .5f) * 5f + sinf(t + x * .05f) * .5f) }
+        }
+        k.restore()
+    }
+
+    override fun touched(t: Float, x: Float, y: Float): Boolean =
+        HavenLake.evey > .5f && evey.touched(t, (x / MOCK - eveyX) / EVEY_SCALE, (y / MOCK - eveyY) / EVEY_SCALE, around(HavenLake.hourNow()))
+
+    override fun untouched(t: Float) = evey.untouched(t)
 
     private fun hills(k: Sk, base: Float, amp: Float, f: Float, ph: Float, col: Int, flip: Boolean) {
         hillP.reset(); hillP.moveTo(0f, HZ)
@@ -229,6 +260,10 @@ internal class HavenLakeScene : SketchScene() {
 
     private companion object {
         const val HZ = 196f
+        /** Evey's mat on the near bank: clear of the tab bar ([BAR_SAFE_Y]). */
+        const val EVEY_X = 207f
+        const val EVEY_Y = 533f
+        const val EVEY_SCALE = .335f
         /** Where the day's lights rest, in the strip of water between the horizon and the first card. */
         val SPOTS = floatArrayOf(52f, 214f, 242f, 220f, 150f, 209f, 102f, 224f, 196f, 212f, 24f, 222f, 276f, 210f)
     }
@@ -246,6 +281,12 @@ internal object HavenLake {
     @Volatile var traces = 0
     /** When the newest light arrived (uptime ms), so it can arrive slowly; 0 when none arrived this session. */
     @Volatile var newTraceAt = 0L
+
+    /** How far Evey and the near bank have come into view, 0 to 1. A state, so a still lake is redrawn for it too. */
+    var evey by mutableFloatStateOf(0f)
+
+    /** Evey sleeps through the night, and is up again with the light. */
+    fun asleep(h: Float = hourNow()): Boolean = h >= 20.5f || h < 6f
 
     class Ring(val fx: Float, val fy: Float, val at: Long)
 
