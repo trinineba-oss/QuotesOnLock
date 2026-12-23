@@ -18,6 +18,12 @@ jobs:
           distribution: temurin
           java-version: 17
       - uses: gradle/actions/setup-gradle@v4
+      # The tests run on Android jars that Robolectric fetches itself; a kept copy saves the build from a failed download.
+      - uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-${{ hashFiles('app/build.gradle.kts') }}
+          restore-keys: robolectric-
       - name: Run tests
         run: ./gradlew testGithubFullDebugUnitTest
       - name: Build release APK (GitHub build, with its updater)
