@@ -59,7 +59,7 @@ object ThemeGroups {
             "Yoga & stillness" to listOf(AppTheme.OM, AppTheme.CHAKRA, AppTheme.LOTUS, AppTheme.ASHRAM, AppTheme.YANTRA),
             "Literary" to listOf(AppTheme.BOOKSHOP, AppTheme.ATTIC, AppTheme.STUDY, AppTheme.MOORS, AppTheme.SECRET_GARDEN, AppTheme.RABBIT_HOLE, AppTheme.WIZARD),
             "Caribbean" to listOf(AppTheme.PAPA_BOIS, AppTheme.LA_DIABLESSE, AppTheme.SOUCOUYANT, AppTheme.DIVALI),
-            "Evey" to listOf(AppTheme.EVEY),
+            "Haven and Evey" to listOf(AppTheme.HAVEN, AppTheme.EVEY),
             "Plain" to listOf(AppTheme.CLASSIC, AppTheme.BLACK),
             "Painted" to listOf(AppTheme.P_TETONS, AppTheme.P_MAROON, AppTheme.P_BIGSUR, AppTheme.P_MONUMENT, AppTheme.P_LAKEDUSK, AppTheme.P_AUTUMN, AppTheme.P_SNOW, AppTheme.P_SUNFLOWERS, AppTheme.P_PLAINS),
             "Living paintings" to listOf(AppTheme.LAVENDER, AppTheme.SNOW, AppTheme.WAVES, AppTheme.L_BLOSSOM, AppTheme.L_LANTERNS, AppTheme.L_MEADOW, AppTheme.L_CANDLE, AppTheme.L_SPACE),
@@ -94,6 +94,26 @@ object ThemeGroups {
     fun remember(prefs: QuotePrefs, t: AppTheme) {
         val list = (listOf(t) + recent(prefs).filter { it != t }).take(3)
         prefs.raw.edit().putString("recent_themes", list.joinToString(",") { it.key }).apply()
+    }
+}
+
+/** Haven's lake, offered for the whole app: a wide picture with its name and what it does. */
+@Composable
+private fun LakeCard(selected: Boolean, onClick: () -> Unit) {
+    val shape = RoundedCornerShape(14.dp)
+    Box(
+        Modifier.fillMaxWidth().height(116.dp).clip(shape)
+            .border(if (selected) 3.dp else 1.dp, if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant, shape)
+            .clickable(onClickLabel = "See ${AppTheme.HAVEN.label}", onClick = onClick),
+    ) {
+        Image(painterResource(R.drawable.haven_frame), contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+        Column(
+            Modifier.align(Alignment.BottomStart).fillMaxWidth()
+                .background(Brush.verticalGradient(listOf(Color.Transparent, Color(0xD9081024)))).padding(start = 14.dp, end = 14.dp, top = 26.dp, bottom = 10.dp),
+        ) {
+            Text(if (selected) "Haven's lake is your theme" else "Haven's lake, all through the app", fontFamily = BookSerif, fontSize = 18.sp, color = Color.White)
+            Text("Dawn, day and moonlight, with Evey on the bank", style = MaterialTheme.typography.bodySmall.copy(shadow = null), color = Color(0xFFE6E2F0))
+        }
     }
 }
 
@@ -312,6 +332,7 @@ fun ThemePicker(
         }
         val tiles: @Composable (List<AppTheme?>) -> Unit = { list -> if (rows) TileStrip(list, selected, appTheme, ::tap) else TileRows(list, selected, appTheme, ::tap) }
         if (allowSame) TileRows(listOf(null), selected, appTheme, ::pick)
+        if (guided && filter == "all") LakeCard(selected == AppTheme.HAVEN) { tap(AppTheme.HAVEN) }
         val recentShown = recent.filter(keep).take(3)
         if (guided && filter == "all") {
             val hour = remember { java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY) }

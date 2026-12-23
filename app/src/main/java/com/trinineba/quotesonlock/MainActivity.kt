@@ -295,7 +295,12 @@ private fun QuotesTheme(
             dismissButton = { TextButton(onClick = { Motion.choose(context, hold, "still") }) { Text("Hold still") } },
         )
     }
-    val colors = (shownTheme.colorScheme(cardOpacity) ?: when {
+    // The lake's light changes with the hour, and the cards and words change with it while the app stays open.
+    var lakeLight by remember { mutableStateOf(HavenLake.part() to HavenLake.dark()) }
+    if (shownTheme == AppTheme.HAVEN) LaunchedEffect(Unit) {
+        while (true) { lakeLight = HavenLake.part() to HavenLake.dark(); kotlinx.coroutines.delay(60_000) }
+    }
+    val colors = (androidx.compose.runtime.key(lakeLight) { shownTheme.colorScheme(cardOpacity) } ?: when {
         Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ->
             if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
         dark -> darkColorScheme()
@@ -2551,8 +2556,9 @@ private fun QuotesScreen(
             } else {
                 Box(Modifier.matchParentSize().background(Brush.verticalGradient(listOf(Color(0xFFE8E4F4), Color(0xFFCFD6EE)))))
             }
-            val label = Color.White
-            val shade = androidx.compose.ui.graphics.Shadow(Color.Black.copy(alpha = 0.8f), blurRadius = 6f)
+            val pale = ThemeGroups.light(shown)
+            val label = if (pale) Color(0xFF2A2433) else Color.White
+            val shade = androidx.compose.ui.graphics.Shadow((if (pale) Color.White else Color.Black).copy(alpha = 0.8f), blurRadius = 6f)
             Column(Modifier.fillMaxWidth().padding(start = 12.dp, end = 4.dp, bottom = 12.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
@@ -2603,6 +2609,16 @@ private fun QuotesScreen(
         }
     }
 
+    fun pickTheme(option: AppTheme) {
+        // Choosing a painting by hand stops the time-of-day changes.
+        if (TimeOfDay.on.value) TimeOfDay.set(prefs, false)
+        ThemeGroups.remember(prefs, theme)
+        ThemeGroups.remember(prefs, option)
+        prefs.theme = option
+        onTheme(option)
+        refreshNotification()
+    }
+
     @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
     fun LazyListScope.appearanceThemeTab() {
         item(key = "ap-theme") {
@@ -2612,14 +2628,7 @@ private fun QuotesScreen(
                     selected = theme, appTheme = theme, recent = recentThemes, allowSame = false, rows = true, guided = true,
                     onTryOn = { t -> LockTryOn.start(context, t); lockTheme = prefs.lockTheme },
                 ) { picked ->
-                    val option = picked ?: return@ThemePicker
-                    // Choosing a painting by hand stops the time-of-day changes.
-                    if (TimeOfDay.on.value) TimeOfDay.set(prefs, false)
-                    ThemeGroups.remember(prefs, theme)
-                    ThemeGroups.remember(prefs, option)
-                    prefs.theme = option
-                    onTheme(option)
-                    refreshNotification()
+                    pickTheme(picked ?: return@ThemePicker)
                 }
             }
         }
@@ -3621,7 +3630,12 @@ private fun QuotesScreen(
     }
 
     rateTool?.let { t -> FeelNowDialog(t) { rateTool = null } }
-    if (solaceScene) SolaceSceneSheet { solaceScene = false }
+    if (solaceScene) SolaceSceneSheet(
+        everywhere = theme == AppTheme.HAVEN && !TimeOfDay.on.value,
+        onEverywhere = { on ->
+            pickTheme(if (on) AppTheme.HAVEN else ThemeGroups.recent(prefs).firstOrNull { it != AppTheme.HAVEN } ?: AppTheme.CLASSIC)
+        },
+    ) { solaceScene = false }
 
     // Each page opens at its top (About starts at the update card, not wherever the home screen was scrolled to).
     val listState = androidx.compose.foundation.lazy.rememberLazyListState()
@@ -3663,10 +3677,11 @@ private fun QuotesScreen(
         androidx.compose.animation.core.tween(if (resting) 3500 else 600, easing = androidx.compose.animation.core.FastOutSlowInEasing),
         label = "haven-rest",
     )
-    // Evey rests on the lake's near bank whenever the cards are away: by themselves, or after a press and hold.
+    // Evey rests on the lake's near bank whenever the cards are away: by themselves, or after a press and hold,
+    // on Haven or, with the lake as the app's theme, on Today.
     val eveyHere = CalmScene.shown(theme, true).first == AppTheme.HAVEN && CalmScene.settings.collectAsState().value.evey
     val away by androidx.compose.animation.core.animateFloatAsState(
-        if (cleared && onHaven) 1f else 0f, androidx.compose.animation.core.tween(if (cleared) 1200 else 300), label = "haven-away",
+        if (cleared) 1f else 0f, androidx.compose.animation.core.tween(if (cleared) 1200 else 300), label = "haven-away",
     )
     LaunchedEffect(eveyHere) { androidx.compose.runtime.snapshotFlow { if (eveyHere) maxOf(rest, away) else 0f }.collect { HavenLake.evey = it } }
     val havenTouch = Modifier.pointerInput(onHaven) {

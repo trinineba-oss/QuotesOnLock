@@ -458,7 +458,7 @@ enum class AppTheme(
     ),
     /** Haven's own place: a still lake whose light follows the time of day and breathes once a breath (see SketchHaven.kt). */
     HAVEN(
-        "haven_lake", "Haven lake", "The light breathes on still water", R.drawable.notif_frame_water, 0xFF141C38.toInt(),
+        "haven_lake", "Haven lake", "The light breathes on still water", R.drawable.notif_frame_haven, 0xFF141C38.toInt(),
         0xFFFFFFFF.toInt(), 0xFFE9BD73.toInt(),
     );
 

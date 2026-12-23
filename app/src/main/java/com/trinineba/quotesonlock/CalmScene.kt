@@ -120,7 +120,7 @@ fun CalmWallpaperSettings() {
                 androidx.compose.foundation.layout.Column(androidx.compose.ui.Modifier.weight(1f).padding(end = 12.dp)) {
                     Text("Evey by the lake", style = MaterialTheme.typography.bodyMedium)
                     Text(
-                        "She rests on the bank while the cards are away. Press and hold an empty part of Haven to see her.",
+                        "She rests on the bank while the cards are away. Press and hold an empty part of Haven to see her, or of Today when the lake is your theme.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -161,7 +161,7 @@ private fun SceneTile(t: AppTheme, selected: Boolean, modifier: androidx.compose
 /** Solace's own appearance, from the palette button on the Solace tab: which scene sits behind it, and how. */
 @OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
-fun SolaceSceneSheet(onDismiss: () -> Unit) {
+fun SolaceSceneSheet(everywhere: Boolean, onEverywhere: (Boolean) -> Unit, onDismiss: () -> Unit) {
     androidx.compose.material3.ModalBottomSheet(onDismissRequest = onDismiss) {
         androidx.compose.foundation.layout.Column(
             androidx.compose.ui.Modifier.fillMaxWidth().verticalScroll(androidx.compose.foundation.rememberScrollState())
@@ -174,6 +174,17 @@ fun SolaceSceneSheet(onDismiss: () -> Unit) {
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+            androidx.compose.foundation.layout.Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                androidx.compose.foundation.layout.Column(androidx.compose.ui.Modifier.weight(1f).padding(end = 12.dp)) {
+                    Text("The lake for the whole app", style = MaterialTheme.typography.bodyMedium)
+                    Text(
+                        "Today, Discover and Yours sit by the lake too. Switch it off to go back to the theme you had.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                androidx.compose.material3.Switch(checked = everywhere, onCheckedChange = onEverywhere)
+            }
             CalmWallpaperSettings()
         }
     }
