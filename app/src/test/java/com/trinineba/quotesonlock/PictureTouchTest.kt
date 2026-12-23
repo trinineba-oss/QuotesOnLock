@@ -141,4 +141,18 @@ class PictureTouchTest {
         touch { down(head); moveBy(Offset(0f, 0f), 900); up() }
         assertTrue(petted); assertFalse(Backdrop.cleared.value)
     }
+
+    /** A real finger is never quite still: the phone reports small moves all the while it rests. */
+    private fun TouchInjectionScope.unsteady(ms: Long) = repeat((ms / 16).toInt()) { moveBy(Offset(if (it % 2 == 0) .6f else -.6f, 0f), 16) }
+
+    @Test
+    fun anUnsteadyFingerStillHolds() {
+        show(card = false)
+        touch { down(wall); unsteady(900); up() }
+        assertTrue(Backdrop.cleared.value)
+        touch { down(wall); up() }
+        assertFalse(Backdrop.cleared.value)
+        touch { down(head); unsteady(900); up() }
+        assertTrue(petted); assertFalse(Backdrop.cleared.value)
+    }
 }

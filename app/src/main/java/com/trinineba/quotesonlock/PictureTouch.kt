@@ -29,19 +29,23 @@ internal fun Modifier.touchPicture(theme: AppTheme, moving: Boolean, open: () ->
             var on = false
             var held = 0
             var at = down.position
+            var time = down.uptimeMillis
             try {
                 while (true) {
-                    val event = if (on || held == 2) awaitPointerEvent(pass) else withTimeoutOrNull(HOLD_MS) { awaitPointerEvent(pass) }
+                    // counted from the first touch: a resting finger still trembles, and each tremble is an event
+                    val left = HOLD_MS * (held + 1) - (time - down.uptimeMillis)
+                    val event = if (on || held == 2) awaitPointerEvent(pass) else if (left <= 0) null else withTimeoutOrNull(left) { awaitPointerEvent(pass) }
                     if (event == null) {
                         // resting: on her it is a hand; anywhere else, a little longer and the page steps aside
                         held++
+                        time = down.uptimeMillis + HOLD_MS * held
                         if (held == 1) on = touch(at.x, at.y)
                         else if (!aside && onClear != null) { onClear(); held = 2 }
                         continue
                     }
                     val c = event.changes.firstOrNull { it.id == down.id } ?: break
                     if (!aside && c.isConsumed) break
-                    at = c.position
+                    at = c.position; time = c.uptimeMillis
                     val by = at - down.position
                     val still = by.getDistance() < viewConfiguration.touchSlop
                     if (aside) c.consume()
