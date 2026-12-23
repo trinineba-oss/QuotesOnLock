@@ -120,7 +120,7 @@ fun CalmWallpaperSettings() {
                 androidx.compose.foundation.layout.Column(androidx.compose.ui.Modifier.weight(1f).padding(end = 12.dp)) {
                     Text("Evey by the lake", style = MaterialTheme.typography.bodyMedium)
                     Text(
-                        "She rests on the bank while the cards are away. Press and hold an empty part of Haven to see her, or of Today when the lake is your theme.",
+                        "She rests on the bank at the foot of Haven. Press and hold an empty part of Haven to see her straight away, or of Today when the lake is your theme.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )

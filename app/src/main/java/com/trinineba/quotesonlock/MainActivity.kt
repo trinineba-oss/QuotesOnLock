@@ -3466,7 +3466,7 @@ private fun QuotesScreen(
             Text(
                 "These are gentle companions, not a replacement for care from people who know you or from a professional.",
                 style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = MaterialTheme.colorScheme.onSurface,
             )
         }
     }
@@ -3683,7 +3683,18 @@ private fun QuotesScreen(
     val away by androidx.compose.animation.core.animateFloatAsState(
         if (cleared) 1f else 0f, androidx.compose.animation.core.tween(if (cleared) 1200 else 300), label = "haven-away",
     )
-    LaunchedEffect(eveyHere) { androidx.compose.runtime.snapshotFlow { if (eveyHere) maxOf(rest, away) else 0f }.collect { HavenLake.evey = it } }
+    LaunchedEffect(eveyHere, onHaven) {
+        androidx.compose.runtime.snapshotFlow {
+            // how much of the bank at the foot of Haven's page is in view
+            val info = listState.layoutInfo
+            val foot = if (onHaven) info.visibleItemsInfo.firstOrNull { it.key == FOOT } else null
+            val seen = foot?.let { ((info.viewportEndOffset - info.afterContentPadding - it.offset).toFloat() / it.size).coerceIn(0f, 1f) } ?: 0f
+            seen to maxOf(rest, away)
+        }.collect { (seen, clear) ->
+            HavenLake.foot = if (seen > 0f) 1f - clear else 0f
+            HavenLake.evey = if (eveyHere) maxOf(clear, ((seen - .35f) / .65f).coerceIn(0f, 1f)) else 0f
+        }
+    }
     val havenTouch = Modifier.pointerInput(onHaven) {
         if (!onHaven) return@pointerInput
         awaitPointerEventScope {
@@ -3750,7 +3761,11 @@ private fun QuotesScreen(
                 Page.SCHEDULE -> schedulePage()
                 Page.FAVORITES -> favoritesPage()
                 Page.MINE -> minePage()
-                Page.TOOLBOX -> toolboxPage()
+                Page.TOOLBOX -> {
+                    toolboxPage()
+                    // The foot of the page is the lake's near bank: room for Evey, who is there when you reach it.
+                    if (eveyHere) item(key = FOOT) { Spacer(Modifier.fillMaxWidth().height(FOOT_DP.dp)) }
+                }
                 Page.ABOUT -> aboutPage()
             }
         }
@@ -3777,6 +3792,10 @@ private fun QuotesScreen(
         }
     }
 }
+
+/** Haven's last item, clear of cards, where the lake's bank and Evey show. */
+private const val FOOT = "hv-foot"
+private const val FOOT_DP = 176
 
 /** The pages reachable from the home screen's tiles. */
 private enum class Page(val title: String) {

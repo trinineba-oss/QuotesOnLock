@@ -155,4 +155,29 @@ class PictureTouchTest {
         touch { down(head); unsteady(900); up() }
         assertTrue(petted); assertFalse(Backdrop.cleared.value)
     }
+
+    @Test
+    fun atTheFootOfHavenSheRollsOverForStrokesWhileTheCardsAreThere() {
+        HavenLake.testHour = 14f; HavenLake.evey = 1f
+        try {
+            rule.setContent {
+                Box(Modifier.fillMaxSize().touchPicture(AppTheme.HAVEN, true, onClear = { Backdrop.cleared.value = true }).testTag("page")) {
+                    LazyColumn(Modifier.fillMaxSize(), list) { item { Spacer(Modifier.height(1200.dp)) } }
+                }
+            }
+            val b = Bitmap.createBitmap(360, 800, Bitmap.Config.ARGB_8888); val c = Canvas(b)
+            var t = 2f
+            fun run(s: Float) { val to = t + s; while (t < to) { t += .05f; SketchArt.draw(AppTheme.HAVEN, c, 360f, 800f, t) } }
+            fun her() = IntArray(180 * 120).also { b.getPixels(it, 0, 180, 170, 580, 180, 120) }
+            run(1f); val before = her()
+            val on = Offset(204f, 625f)
+            run(3f); val resting = her()
+            repeat(4) { touch { down(on - Offset(10f, 0f)); repeat(8) { moveBy(Offset(4f, 0f)) }; up() }; run(.4f) }
+            run(2.5f); val rolled = her()
+            fun changed(a: IntArray, o: IntArray) = a.indices.count { a[it] != o[it] }
+            System.getenv("FOOT_OUT")?.let { f -> java.io.File(f).outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 100, it) } }
+            assertTrue("${changed(before, resting)} then ${changed(resting, rolled)}", changed(resting, rolled) > 2 * changed(before, resting) && changed(resting, rolled) > 3000)
+            assertFalse(Backdrop.cleared.value); assertEquals(0, list.firstVisibleItemScrollOffset)
+        } finally { HavenLake.testHour = null; HavenLake.evey = 0f }
+    }
 }

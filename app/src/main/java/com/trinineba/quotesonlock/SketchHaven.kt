@@ -102,7 +102,7 @@ internal class HavenLakeScene : SketchScene() {
         if (st > 0f) { k.fs(rgba(255, 170, 90, .07f * st)); k.fillRect(vx, vy, vw, vh) }
         // a soft veil low down, so labels between the cards read on the water: light by day, dark at night;
         // with the cards away there are no labels, and it lifts
-        val need = 1f - HavenLake.evey
+        val need = 1f - HavenLake.evey * (1f - HavenLake.foot)
         val dark = HavenLake.dark(hour)
         k.fs(k.lin(0f, vy + vh * .4f, 0f, vy + vh, 0f to (if (dark) rgba(4, 7, 18, 0f) else rgba(255, 255, 255, 0f)), 1f to (if (dark) rgba(4, 7, 18, .45f * need) else rgba(255, 255, 255, .38f * need))))
         k.fillRect(vx, vy, vw, vh)
@@ -284,6 +284,9 @@ internal object HavenLake {
 
     /** How far Evey and the near bank have come into view, 0 to 1. A state, so a still lake is redrawn for it too. */
     var evey by mutableFloatStateOf(0f)
+
+    /** 1 while she is in view at the foot of Haven's page, with cards and words still above her. */
+    var foot by mutableFloatStateOf(0f)
 
     /** Evey sleeps through the night, and is up again with the light. */
     fun asleep(h: Float = hourNow()): Boolean = h >= 20.5f || h < 6f

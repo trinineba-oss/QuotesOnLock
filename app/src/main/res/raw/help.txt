@@ -224,7 +224,7 @@ P|When you spend a while in one of Haven's tools, a small light comes to rest on
 P|Leave Haven alone for a minute and the cards fade, so only the lake remains. Touch the screen to bring them back. Tap the water to send out a ring.
 P|To see the lake straight away, press and hold an empty part of Haven. Tap the water to bring the cards back.
 P|Want the lake everywhere? Tap the palette on Haven and switch on "The lake for the whole app". The same switch brings back the theme you had. It's in Appearance too, at the top of Picture.
-P|Evey rests on a mat on the near bank while the cards are away. Stroke her head and she leans into your hand; more than twice, and she rolls over for a belly rub. She has a slow stretch now and then, and sleeps at night. If you told Haven you're having a hard time, she stays close. "Evey by the lake" under the palette button turns her on or off.
+P|Evey rests on a mat on the near bank: scroll to the foot of Haven, or send the cards away, and there she is. Stroke her head and she leans into your hand; more than twice, and she rolls over for a belly rub. She has a slow stretch now and then, and sleeps at night. If you told Haven you're having a hard time, she stays close. "Evey by the lake" under the palette button turns her on or off.
 P|The palette button on Haven picks another scene. "Keep it still" there, or turning off animations on your phone, keeps it still.
 GO|Haven's scene|appearance:2
 R|sleep,breathe
