@@ -1936,6 +1936,8 @@ private fun QuotesScreen(
         }
         // One new thing: a card offered once, when something just done makes a feature useful. While it's up,
         // Simple's time-of-day line waits, so there's never more than one thing under the quote.
+        // With the lake as the app's theme, the quote leaves room under it for the bank, and Evey on it.
+        if (theme == AppTheme.HAVEN && !TimeOfDay.on.value && CalmScene.settings.value.evey && Folk.shown.value == null) item(key = "home-bank") { Spacer(Modifier.fillMaxWidth().height(FOOT_DP.dp)) }
         item(key = "home-new") {
             var answered by remember { mutableIntStateOf(0) }
             val thing = remember(answered, favorites.size, favoritesOnly, simple) {
@@ -3683,12 +3685,12 @@ private fun QuotesScreen(
     val away by androidx.compose.animation.core.animateFloatAsState(
         if (cleared) 1f else 0f, androidx.compose.animation.core.tween(if (cleared) 1200 else 300), label = "haven-away",
     )
-    LaunchedEffect(eveyHere, onHaven) {
+    LaunchedEffect(eveyHere, onHaven, onToday) {
         androidx.compose.runtime.snapshotFlow {
-            // how much of the bank at the foot of Haven's page is in view
+            // how much of the bank at the foot of Haven's page is in view; on Today it is always there, with the cards passing over it
             val info = listState.layoutInfo
             val foot = if (onHaven) info.visibleItemsInfo.firstOrNull { it.key == FOOT } else null
-            val seen = foot?.let { ((info.viewportEndOffset - info.afterContentPadding - it.offset).toFloat() / it.size).coerceIn(0f, 1f) } ?: 0f
+            val seen = if (onToday) 1f else foot?.let { ((info.viewportEndOffset - info.afterContentPadding - it.offset).toFloat() / it.size).coerceIn(0f, 1f) } ?: 0f
             seen to maxOf(rest, away)
         }.collect { (seen, clear) ->
             HavenLake.foot = if (seen > 0f) 1f - clear else 0f
@@ -3793,7 +3795,7 @@ private fun QuotesScreen(
     }
 }
 
-/** Haven's last item, clear of cards, where the lake's bank and Evey show. */
+/** Haven's last item, clear of cards, where the lake's bank and Evey show; Today leaves the same room under its quote. */
 private const val FOOT = "hv-foot"
 private const val FOOT_DP = 176
 
