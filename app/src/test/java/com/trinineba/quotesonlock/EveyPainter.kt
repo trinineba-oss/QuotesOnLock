@@ -449,6 +449,38 @@ internal class EveyPainter : SketchScene() {
         l.setPixels(px, 0, l.width, 0, 0, l.width, l.height)
     }
 
+    /** Her near hind leg from the knee to the foot, lying on the blanket: she draws it out to see to it. */
+    private fun shankL() { val l = part("shank", 610f, 1985f, 230f, 165f) { k ->
+        val leg = path {
+            moveTo(630f, 2086f); bezTo(660f, 2076f, 688f, 2056f, 716f, 2024f); bezTo(738f, 1996f, 806f, 1994f, 818f, 2030f)
+            bezTo(822f, 2070f, 760f, 2098f, 712f, 2108f); bezTo(684f, 2117f, 652f, 2120f, 632f, 2114f); quadTo(622f, 2100f, 630f, 2086f); close()
+        }
+        k.blurred(8f) { k.fs(rgba(50, 36, 24, .42f)); k.saved { k.translate(1f, 9f); k.fill(leg) } }
+        coat(k, leg, 4200, 61, 7f, { x, _ -> 2.62f + .25f * smooth(700f, 780f, x) }) { x, y ->
+            val top = lerp(2086f, 2012f, smooth(640f, 760f, x)); val v = clampf((y - top) / lerp(28f, 72f, smooth(640f, 740f, x)), 0f, 1f)
+            lit(mixc(mixc(gold, cream, .30f * (1f - smooth(640f, 690f, x))), bodyTone(x, y), smooth(700f, 760f, x)), 1.08f - .34f * v * v)
+        }
+    }.first.bmp
+        // its top fades into her thigh
+        val px = IntArray(l.width * l.height); l.getPixels(px, 0, l.width, 0, 0, l.width, l.height)
+        for (p in px.indices) { val x = 610f + p % l.width / 1.3f; val y = 1985f + p / l.width / 1.3f; val f = max(1f - smooth(706f, 730f, x), smooth(0f, 34f, y - lerp(1998f, 2016f, smooth(716f, 790f, x)))) * (1f - smooth(790f, 818f, x)); px[p] = (((px[p] ushr 24) * f).toInt() shl 24) or (px[p] and 0xffffff) }
+        l.setPixels(px, 0, l.width, 0, 0, l.width, l.height)
+    }
+
+    /** Her neck bent round over her shoulder, while she sees to her leg: tan above, her pale throat below, gone at the edges. */
+    private fun bendL() { val l = part("bend", 330f, 1880f, 250f, 230f) { k ->
+        val neck = path { moveTo(344f, 1990f); bezTo(350f, 1920f, 410f, 1886f, 480f, 1890f); lineTo(566f, 1930f); lineTo(566f, 2060f); bezTo(520f, 2090f, 440f, 2106f, 380f, 2096f); bezTo(350f, 2070f, 338f, 2030f, 344f, 1990f); close() }
+        coat(k, neck, 9000, 71, 9f, { x, y -> -.35f + .9f * smooth(1920f, 2080f, y) - .3f * smooth(420f, 540f, x) }) { x, y ->
+            // the skin gathers into soft folds on the inside of the bend
+            val fold = kotlin.math.exp(-pow((x - 452f - .35f * (y - 2010f)) / 9f, 2)) * smooth(1960f, 2030f, y)
+            lit(mixc(mixc(gold, tan, .35f), hex(0xe9dfd0), .72f * smooth(1985f, 2070f, y + .12f * (x - 450f))), (1.04f - .24f * smooth(2030f, 2100f, y)) * (1f - .16f * fold))
+        }
+    }.first.bmp
+        val px = IntArray(l.width * l.height); l.getPixels(px, 0, l.width, 0, 0, l.width, l.height)
+        for (p in px.indices) { val x = p % l.width / 1.3f; val y = p / l.width / 1.3f; val f = smooth(14f, 96f, x) * smooth(8f, 60f, y) * smooth(222f, 160f, y) * smooth(238f, 186f, x); px[p] = (((px[p] ushr 24) * f).toInt() shl 24) or (px[p] and 0xffffff) }
+        l.setPixels(px, 0, l.width, 0, 0, l.width, l.height)
+    }
+
     private val neckP = path { moveTo(340f, 1985f); bezTo(322f, 2030f, 312f, 2080f, 316f, 2128f); lineTo(520f, 2128f); bezTo(520f, 2080f, 505f, 2030f, 474f, 1980f); close() }
 
     private fun neckL() { val l = part("neck", 296f, 1965f, 245f, 190f) { k ->
@@ -573,11 +605,11 @@ internal class EveyPainter : SketchScene() {
      * it finds the surface behind it and asks [tone] for its colour there, given the place and which way it faces.
      */
     private fun turned(k: Sk, turn: Float, x0: Float, y0: Float, w: Float, h: Float, hairs: Int, len: Float, pitch: Float, across: Boolean, inside: (Float, Float, Float) -> Float,
-                       flow: (Float, Float, Float) -> FloatArray, roll: Float = 0f, tone: (Float, Float, Float, FloatArray) -> Int) {
+                       flow: (Float, Float, Float) -> FloatArray, roll: Float = 0f, near: Float = 0f, tone: (Float, Float, Float, FloatArray) -> Int) {
         val rc = cosf(roll); val rs = sinf(roll) // or rolled over about her spine, her underside coming round to you
         val c = cosf(turn); val s = sinf(turn); val st = 2f; val nx = (w / st).toInt(); val ny = (h / st).toInt()
         val col = IntArray(nx * ny); val dirs = FloatArray(nx * ny)
-        fun at(u: Float, v: Float, d: Float) = if (roll != 0f) floatArrayOf(580f + u, 1850f + (v - 1850f) * rc + d * rs, -(v - 1850f) * rs + d * rc) else floatArrayOf(580f + u * c - d * s, v - pitch * d, u * s + d * c)
+        fun at(u: Float, v: Float, d: Float) = if (roll != 0f) floatArrayOf(580f + u, 1850f + (v - 1850f) * rc + d * rs, -(v - 1850f) * rs + d * rc) else { val g = 1f / (1f + near * d); val uu = u * g; floatArrayOf(580f + uu * c - d * s, 1880f + (v - 1880f) * g - pitch * d, uu * s + d * c) }
         for (iy in 0 until ny) for (ix in 0 until nx) {
             val u = x0 + (ix + .5f) * st - 580f; val v = y0 + (iy + .5f) * st
             var d = 300f; var hit = false
@@ -608,19 +640,53 @@ internal class EveyPainter : SketchScene() {
         }) { x, y -> val i = near(x, y); if (i < 0) hex(0x8a6a4c) else col[i] }
     }
 
-    /** Her body at 13 turns, from going away (-90 degrees) through side on to facing you (90). */
+    /**
+     * Her standing body for the turns: [outline] from the side, but narrow as a dog is from in front, with a waist,
+     * round haunches and shoulders at her sides, and a neck going up and forward to where her head is carried.
+     */
+    private fun figure(x: Float, y: Float, z: Float): Float {
+        fun ball(cx: Float, cy: Float, cz: Float, rx: Float, ry: Float, rz: Float): Float { val d = kotlin.math.sqrt(pow((x - cx) / rx, 2) + pow((y - cy) / ry, 2) + pow((z - cz) / rz, 2)); return (d - 1f) * kotlin.math.min(rx, kotlin.math.min(ry, rz)) }
+        fun join(a: Float, b: Float, k: Float): Float { val h = clampf(.5f + .5f * (b - a) / k, 0f, 1f); return lerp(b, a, h) - k * h * (1f - h) }
+        var d = 60f; val i = x - 320f
+        if (i in 1f..537f) {
+            val a = outline[i.toInt()]; val b = outline[i.toInt() + 1]; val q = i - i.toInt()
+            if (a[1] != 0f && b[1] != 0f) {
+                val top = lerp(a[0], b[0], q); val hy = (lerp(a[1], b[1], q) - top) / 2f
+                val wide = (80f - 16f * kotlin.math.exp(-pow((x - 610f) / 70f, 2))) * Math.pow(clampf(hy / 104f, 0f, 1f).toDouble(), .7).toFloat()
+                if (hy > 2f) d = (hypot((y - top - hy) / hy, z / wide) - 1f) * kotlin.math.min(hy, wide)
+            }
+        }
+        val az = kotlin.math.abs(z)
+        d = join(d, ball(748f, 1868f, 0f, 74f, 92f, 1f).let { val r = kotlin.math.sqrt(pow((x - 748f) / 74f, 2) + pow((y - 1872f) / 88f, 2) + pow((az - 44f) / 46f, 2)); (r - 1f) * 46f }, 22f)
+        d = join(d, (kotlin.math.sqrt(pow((x - 424f) / 60f, 2) + pow((y - 1866f) / 80f, 2) + pow((az - 40f) / 40f, 2)) - 1f) * 40f, 24f)
+        // the neck, thick at the shoulders and a little flat at the sides
+        val nq = clampf(((x - 430f) * -56f + (y - 1846f) * -28f) / (56f * 56f + 28f * 28f), 0f, 1f)
+        d = join(d, kotlin.math.sqrt(pow(x - lerp(430f, 374f, nq), 2) + pow(y - lerp(1846f, 1818f, nq), 2) + pow(z * 1.12f, 2)) - lerp(78f, 54f, nq), 30f)
+        return d
+    }
+
+    private val FAR = 1500f
+
+    /** Her body at 25 turns, from going away (-90 degrees) through side on to facing you (90): what is nearer is larger. */
     private fun bodyTurns() {
-        for (i in 0..12) {
-            val a = (-90f + 15f * i) / 180f * PIF; val c = cosf(a); val s = sinf(a)
+        for (i in 0..24) {
+            val a = (-90f + 7.5f * i) / 180f * PIF; val c = cosf(a); val s = sinf(a); val near = kotlin.math.abs(s) / FAR
             var wide = 0f; var left = 0f
-            for (x in 330..838 step 2) for (z in 0..112 step 4) { val o = outline[x - 320]; if (o[1] != 0f && solid(x.toFloat(), (o[0] + o[1]) / 2f, z.toFloat()) < 0f) for (zz in floatArrayOf(z.toFloat(), -z.toFloat())) { val u = (x - 580f) * c + zz * s; wide = max(wide, u); left = kotlin.math.min(left, u) } }
-            part("turn$i", 580f + left - 14f, 1715f, wide - left + 28f, 320f) { k ->
-                turned(k, a, 580f + left - 14f, 1715f, wide - left + 28f, 320f, (9000 + 16000 * c).toInt(), 8f, .12f * kotlin.math.abs(s), false, ::solid, { x, y, gx ->
+            for (x in 276..838 step 4) for (z in 0..104 step 8) for (y in 1750..1970 step 10) if (figure(x.toFloat(), y.toFloat(), z.toFloat()) < 0f) for (zz in floatArrayOf(z.toFloat(), -z.toFloat())) { val u = ((x - 580f) * c + zz * s) * (1f + near * (-(x - 580f) * s + zz * c)); wide = max(wide, u); left = kotlin.math.min(left, u) }
+            part("turn$i", 580f + left - 16f, 1700f, wide - left + 32f, 350f) { k ->
+                turned(k, a, 580f + left - 16f, 1700f, wide - left + 32f, 350f, (9000 + 15000 * c).toInt(), 8f, .12f * kotlin.math.abs(s), false, ::figure, { x, y, gx ->
                     val q = -.06f + .6f * smooth(680f, 830f, x) + .7f * smooth(1860f, 1975f, 1816f + (y - 1748f) / DEEP); val end = smooth(.45f, .85f, kotlin.math.abs(gx))
-                    floatArrayOf(cosf(q) * (1f - end), sinf(q) * (1f - end) + end, 0f)
-                }) { x, y, z, n ->
-                    val side = standTone(x, y)
-                    if (n[0] < 0f) lit(mixc(side, chestTone(580f + z, y), smooth(.42f, .88f, -n[0])), 1f - .07f * smooth(.42f, .88f, -n[0])) else mixc(side, rumpTone(580f + z, y), smooth(.42f, .88f, n[0]))
+                    if (x < 392f) floatArrayOf(.8f, .55f, 0f) else floatArrayOf(cosf(q) * (1f - end), sinf(q) * (1f - end) + end, 0f)
+                }, near = near) { x, y, z, n ->
+                    val side = standTone(max(x, 346f), y)
+                    var o = if (n[0] < 0f) lit(mixc(side, chestTone(580f + z * 1.25f, y), smooth(.42f, .88f, -n[0])), 1f - .07f * smooth(.42f, .88f, -n[0])) else mixc(side, rumpTone(580f + z * 1.25f, y), smooth(.42f, .88f, n[0]))
+                    // her neck: brown over the nape, tan at the sides, and a pale throat
+                    val throat = mixc(gold, hex(0xf0e8dc), smooth(-.05f, .8f, n[1]) * .85f); val nape = mixc(throat, hex(0x7d5a3e), smooth(.35f, .95f, -n[1]) * .8f)
+                    o = mixc(o, nape, smooth(436f, 356f, x + .25f * (y - 1830f)))
+                    // and a pale bib down her chest
+                    o = mixc(o, hex(0xf0e8dc), smooth(46f, 14f, kotlin.math.abs(z)) * smooth(.25f, .7f, -n[0]) * smooth(1826f, 1880f, y) * .85f)
+                    // soft shade behind the shoulder and in front of the thigh, so each stands out from the ribs
+                    lit(o, 1f - .16f * kotlin.math.abs(n[2]).let { smooth(.2f, .7f, it) } * (kotlin.math.exp(-pow((x - 500f) / 17f, 2)) + kotlin.math.exp(-pow((x - 664f) / 17f, 2))) * smooth(1800f, 1880f, y) - .14f * smooth(.3f, .9f, n[1]))
                 }
             }
         }
@@ -642,11 +708,11 @@ internal class EveyPainter : SketchScene() {
         return d
     }
 
-    /** Her head at 13 turns, like [bodyTurns]; her eyes, ears, nose and lips are left to the scene, which moves them. */
+    /** Her head at 25 turns, like [bodyTurns]; her eyes, ears, nose and lips are left to the scene, which moves them. */
     private fun headTurns() {
         val pitch = .12f
-        for (i in 0..12) {
-            val a = (-90f + 15f * i) / 180f * PIF; val c = cosf(a); val s = sinf(a)
+        for (i in 0..24) {
+            val a = (-90f + 7.5f * i) / 180f * PIF; val c = cosf(a); val s = sinf(a)
             val left = -(180f * c + 84f * kotlin.math.abs(s)).coerceAtLeast(92f); val right = (90f * c + 84f * kotlin.math.abs(s)).coerceAtLeast(92f)
             fun px(f: Float, z: Float) = 580f - f * c + z * s
             fun py(f: Float, y: Float, z: Float) = y + pitch * (f * s + z * c)
@@ -915,6 +981,7 @@ internal class EveyPainter : SketchScene() {
         bodyL(); neckL(); frontL(); drapeL(); tailL(); headL()
         pawL("hpaw", 596f, 2098f, 50f, 19f, gold); pawL("paw1", 322f, 2104f, 46f, 24f, cream); pawL("paw2", 482f, 2116f, 46f, 24f, cream)
         legL("leg1", 356f, 2056f, 330f, 2100f); legL("leg2", 452f, 2060f, 474f, 2112f)
+        shankL(); bendL()
         earL("earFar", earFarP, 436f, false); earL("earNear", earNearP, 256f, true)
         shadeL(); tailUpL(); standL(); ballL(); reachL(); bodyTurns(); headTurns(); rollTurns()
         curlL()
