@@ -4,6 +4,9 @@ import android.graphics.Paint
 import kotlin.math.hypot
 import kotlin.math.max
 
+/** What she is up to for most of the day. */
+internal const val ASLEEP = "Fast asleep"
+
 /**
  * "Evey": the developer's dog, a senior beagle mix, asleep in her brown corduroy bed with her spotted
  * blanket and her orange plush dog, on a slate floor in the evening.
@@ -455,7 +458,7 @@ internal class EveyScene : SketchScene() {
             5 -> if (g in 0f..12.5f) return "Watching her ball"
             6 -> if (g in 0f..12.5f) return "Seeing to her leg"
         }
-        return if (q in 40.3f..54f) "Awake, having a look round" else "Fast asleep"
+        return if (q in 40.3f..54f) "Awake, having a look round" else ASLEEP
     }
 
     /** The finger has left the picture. */

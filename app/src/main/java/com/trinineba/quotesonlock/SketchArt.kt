@@ -113,6 +113,16 @@ internal object SketchArt {
     @Synchronized
     fun eveyDoing(t: Float): String = (scene(AppTheme.EVEY) as EveyScene).doing(t)
 
+    /** If Evey has been asleep for [nap] seconds at [t]: how long until just before she next does something. Otherwise 0. */
+    @Synchronized
+    fun eveySleepsFor(t: Float, nap: Float): Float {
+        val s = scene(AppTheme.EVEY) as EveyScene
+        fun asleep(u: Float) = s.doing(u) == ASLEEP
+        var b = t; while (b > t - nap && b >= 0f) { if (!asleep(b)) return 0f; b -= .5f }
+        var u = t; while (u < t + 180f && asleep(u)) u += .5f
+        return kotlin.math.max(0f, u - t - 2f)
+    }
+
     /** Whether [theme]'s picture feels a finger. */
     @Synchronized
     fun touchable(theme: AppTheme) = theme == AppTheme.EVEY

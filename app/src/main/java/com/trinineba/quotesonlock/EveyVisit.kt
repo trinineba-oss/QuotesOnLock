@@ -27,6 +27,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -47,21 +48,40 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlin.math.floor
 
 /** Evey's evening runs on the phone's own clock, so the card in Yours and her room show the same moment. */
 private fun eveyNow(): Float = (SystemClock.elapsedRealtime() % 21_600_000L) / 1000f
 
-/** Seconds on Evey's clock, about 30 times a second; held at her still picture when the phone's animations are off. */
+/** The longest she sleeps on while somebody is with her, and how long one of her breaths takes (see [EveyScene]), in seconds. */
+private const val NAP = 9f
+private const val BREATH = 5.02655f
+
+/** How much of her sleep has been skipped because somebody came to see her. */
+private val eveyAhead = mutableFloatStateOf(0f)
+
+/**
+ * Seconds on Evey's clock, about 30 times a second. Her card keeps to what was chosen for moving pictures when the phone's
+ * animations are off; on a [visit] she always moves, as she is what they came to see, and never naps for long.
+ */
 @Composable
-private fun rememberEveyClock(): State<Float> {
-    val still = Moves.still.value
-    val t = remember(still) { mutableFloatStateOf(if (still) 2f else eveyNow()) }
+private fun rememberEveyClock(visit: Boolean): State<Float> {
+    val context = LocalContext.current; val choices by Motion.choices.collectAsState()
+    val off = Moves.still.value
+    val still = remember(off, choices, visit) { !visit && off && Motion.choice(context, Motion.Hold.ANIMATIONS_OFF) != "move" }
+    if (visit) remember { eveyAhead.floatValue += SketchArt.eveySleepsFor(eveyNow() + eveyAhead.floatValue, 4f); true }
+    val t = remember(still) { mutableFloatStateOf(if (still) 2f else eveyNow() + eveyAhead.floatValue) }
     LaunchedEffect(still) {
         if (still) return@LaunchedEffect
         val from = withFrameNanos { it }
         val base = eveyNow()
-        var last = from
-        while (true) withFrameNanos { now -> if (now - last >= 32_000_000L) { last = now; t.floatValue = base + (now - from) / 1e9f } }
+        var last = from; var looked = from
+        while (true) withFrameNanos { now ->
+            if (now - last < 32_000_000L) return@withFrameNanos
+            last = now; t.floatValue = base + eveyAhead.floatValue + (now - from) / 1e9f
+            // by whole breaths, so that nothing jumps
+            if (visit && now - looked > 1_000_000_000L) { looked = now; eveyAhead.floatValue += BREATH * floor(SketchArt.eveySleepsFor(t.floatValue, NAP) / BREATH) }
+        }
     }
     return t
 }
@@ -70,7 +90,7 @@ private fun rememberEveyClock(): State<Float> {
 @Composable
 internal fun EveyCard(onVisit: () -> Unit) {
     SketchArt.attach(LocalContext.current)
-    val time = rememberEveyClock()
+    val time = rememberEveyClock(visit = false)
     val doing by remember(time) { derivedStateOf { SketchArt.eveyDoing(time.value) } }
     SoftCard(Modifier.fillMaxWidth(), onClick = onVisit) {
         Box(Modifier.fillMaxWidth().height(240.dp).clipToBounds()) {
@@ -103,11 +123,11 @@ internal fun EveyRoom(onBack: () -> Unit) {
     BackHandler(onBack = onBack)
     SketchArt.attach(LocalContext.current)
     DisposableEffect(Unit) { Backdrop.covered.value = true; onDispose { Backdrop.covered.value = false } }
-    val time = rememberEveyClock()
+    val time = rememberEveyClock(visit = true)
     val doing by remember(time) { derivedStateOf { SketchArt.eveyDoing(time.value) } }
     val pets = remember { mutableStateOf(false) }
     if (doing == "She likes that") LaunchedEffect(Unit) { pets.value = true }
-    Box(Modifier.fillMaxSize().touchPicture(AppTheme.EVEY, !Moves.still.value, open = { true })) {
+    Box(Modifier.fillMaxSize().touchPicture(AppTheme.EVEY, true, open = { true })) {
         Canvas(Modifier.fillMaxSize()) { drawIntoCanvas { SketchArt.draw(AppTheme.EVEY, it.nativeCanvas, size.width, size.height, time.value) } }
         Box(Modifier.fillMaxSize().systemBarsPadding()) {
             Box(
@@ -121,7 +141,7 @@ internal fun EveyRoom(onBack: () -> Unit) {
                 Crossfade(doing, animationSpec = tween(350), label = "doing") {
                     Text(it, color = Color(0xFFF6EFE4), fontFamily = BookSerif, fontSize = 24.sp, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
                 }
-                if (!Moves.still.value) Text(
+                Text(
                     "Stroke her head, or just sit with her", color = Color(0xFFCDBFAC), fontSize = 13.sp,
                     modifier = Modifier.alpha(if (pets.value) 0f else 1f),
                 )
