@@ -26,7 +26,8 @@ import org.robolectric.annotation.GraphicsMode
 @Config(sdk = [34], qualifiers = "w360dp-h800dp-mdpi")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class EveyVisitTest {
-    @get:Rule val rule = createComposeRule()
+    @get:Rule(order = 0) val notices = StateNotices()
+    @get:Rule(order = 1) val rule = createComposeRule()
     private val context: Context = ApplicationProvider.getApplicationContext()
 
     @Before fun quiet() { SketchArt.attach(context); EveyPlan.shared = EveyPlan(7L); off(false) }

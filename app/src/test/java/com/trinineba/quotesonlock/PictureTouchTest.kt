@@ -36,7 +36,8 @@ import org.robolectric.annotation.GraphicsMode
 @Config(sdk = [34], qualifiers = "w360dp-h800dp-mdpi")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class PictureTouchTest {
-    @get:Rule val rule = createComposeRule()
+    @get:Rule(order = 0) val notices = StateNotices()
+    @get:Rule(order = 1) val rule = createComposeRule()
     private val list = LazyListState()
     private var opened = 0
     private val canvas = Canvas(Bitmap.createBitmap(360, 800, Bitmap.Config.ARGB_8888))
