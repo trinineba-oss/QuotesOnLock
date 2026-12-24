@@ -496,12 +496,12 @@ internal fun helpTopicFor(pageName: String): String = when (pageName) {
 }
 
 /**
- * Today's small lock-screen line: on and showing (green dot; tap for the schedule), off (amber, Turn on), or on but
+ * Today's small lock-screen line: the card or the morning [picture] is on and showing (green dot; tap for its settings), off (amber, Turn on), or on but
  * blocked by the phone (amber, Fix opens the help for it).
  */
 @Composable
-fun LockStatusLine(on: Boolean, blocked: Boolean, every: String, onOpen: () -> Unit, onTurnOn: () -> Unit, onFix: () -> Unit) {
-    val ok = on && !blocked
+fun LockStatusLine(on: Boolean, blocked: Boolean, every: String, picture: Boolean = false, onOpen: () -> Unit, onTurnOn: () -> Unit, onFix: () -> Unit) {
+    val ok = if (on) !blocked else picture
     val dot = if (ok) androidx.compose.ui.graphics.Color(0xFF7FC98C) else androidx.compose.ui.graphics.Color(0xFFE0A060)
     val shape = RoundedCornerShape(18.dp)
     Row(
@@ -516,7 +516,7 @@ fun LockStatusLine(on: Boolean, blocked: Boolean, every: String, onOpen: () -> U
         Box(Modifier.size(8.dp).clip(CircleShape).background(dot))
         Text(
             when {
-                ok -> "On your lock screen · every $every"
+                ok -> if (on) "On your lock screen · every $every" else "On your lock screen · new each morning"
                 on -> "Your phone is hiding the lock-screen quote"
                 else -> "Not on your lock screen"
             },

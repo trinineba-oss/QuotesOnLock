@@ -44,7 +44,17 @@ N|Turn on the switch above (or Settings › Lock screen).
 N|Allow notifications when Android asks. The quote is a quiet notification: it never buzzes or makes a sound.
 N|Choose how often it changes in Settings › Lock screen.
 GO|Lock screen|page:schedule
-R|lockoff,often,locktheme
+R|picture,lockoff,often,locktheme
+
+A|picture|lock|A new picture each morning|The day's line, painted into your lock screen|morning picture wallpaper daily new day lock screen painted evey change stop remove
+N|Open Settings and turn on "A new picture each morning".
+P|Each morning at about four, a new picture goes on your lock screen with the day's line written into it. Today shows the same line. Your home screen stays as it is.
+P|It takes the place of your lock screen wallpaper, and the app can't put that one back, so keep a copy if you'd miss it. When you turn the pictures off, your lock screen shows your home screen's wallpaper.
+P|If you choose another wallpaper yourself, the pictures stop, and yours is left alone.
+P|"Another picture" gives you a different one today. If your phone's clock is tall and touches the words, "Lower the words" moves them down.
+P|It's a still picture, so it uses almost no battery. A long list of notifications will cover the words. Some phones, Xiaomi among them, may not let an app change the lock screen; the small card works there.
+GO|Settings|page:settings
+R|lockon,wallpaper,often
 
 A|often|lock|Change how often the quote changes|Every 15 minutes up to once a day|interval frequency hourly hour daily minutes schedule repeats repeat
 N|Open Settings › Lock screen.
@@ -128,6 +138,7 @@ F|Words to stand on|Affirmations from real lines|tool:affirm|Haven › Tools|Hav
 F|My lifeline|A letter to yourself, for a hard day|tool:lifeline|Haven › Keep|Haven › All tools
 H|Your phone
 F|A playlist on the lock screen|Only the quotes you saved, in turn|help:playlist|Settings › Lock screen
+F|A new picture each morning|The day's line, painted into your lock screen|help:picture|Settings
 F|Quote widget|Today's quote on your home screen|help:widget|Your home screen
 F|Live wallpaper|Today's quote behind your apps|help:wallpaper|Your phone's wallpaper settings
 F|Paintings that follow the time of day|Dawn, day, dusk and night|help:timeofday|Appearance › Picture
@@ -298,6 +309,7 @@ R|search
 # ---------- Settings that search can find ----------
 
 T|Lock screen quote|Settings › Lock screen|page:schedule|lock screen notification on off quote|lock
+T|A new picture each morning|Settings|page:settings|morning picture wallpaper daily lock screen painted|
 T|Change the quote every|Settings › Lock screen|page:schedule|how often interval frequency hourly minutes|
 T|Allow repeats|Settings › Lock screen|page:schedule|repeat again same|
 T|Lock-screen playlist|Settings › Lock screen|page:schedule|playlist favourites favorites collection|

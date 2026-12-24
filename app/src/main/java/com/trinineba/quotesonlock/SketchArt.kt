@@ -106,6 +106,16 @@ internal object SketchArt {
         return true
     }
 
+    /**
+     * [theme]'s still picture from a scene of its own, away from the ones on the screen, so it can be painted on another
+     * thread without disturbing (or waiting for) them. Returns false if the theme isn't one of these.
+     */
+    fun apart(theme: AppTheme, canvas: Canvas, w: Float, h: Float): Boolean {
+        val s = make(theme) ?: return false
+        s.render(Sk(Canvas()), canvas, w, h, s.still, -1f)
+        return true
+    }
+
     /** The moving clock of the last drawing, or -1 if it was a still picture. */
     private var clock = -1f
 

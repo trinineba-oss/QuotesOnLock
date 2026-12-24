@@ -124,27 +124,6 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 
 internal const val FEEDBACK_URL = "https://github.com/trinineba-oss/QuotesOnLock/issues/new"
 
-/** One step of the first-launch welcome: an icon, a title, a line of explanation and its controls. */
-@Composable
-internal fun WelcomeStep(@DrawableRes icon: Int, title: String, body: String, content: @Composable ColumnScope.() -> Unit) {
-    SoftCard(Modifier.fillMaxWidth()) {
-        Row(Modifier.padding(16.dp)) {
-            Box(
-                modifier = Modifier
-                    .size(36.dp)
-                    .clip(CircleShape)
-                    .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.15f)),
-                contentAlignment = Alignment.Center,
-            ) { Icon(painterResource(icon), contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp)) }
-            Column(Modifier.padding(start = 14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
-                Text(body, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                content()
-            }
-        }
-    }
-}
-
 internal class Tile(@DrawableRes val icon: Int, val title: String, val subtitle: String, val onClick: () -> Unit)
 
 /** A round icon button with a small label underneath, for the actions under the home quote. */
@@ -697,23 +676,6 @@ internal fun FloatingTabBar(items: List<TabItem>, selected: Int, onSelect: (Int)
                 }
             }
         }
-    }
-}
-
-/** One of the two choices at welcome: Keep it simple or Show me everything. */
-@Composable
-internal fun ModeChoice(title: String, body: String, selected: Boolean, onClick: () -> Unit) {
-    val shape = RoundedCornerShape(18.dp)
-    Column(
-        Modifier.fillMaxWidth().clip(shape)
-            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
-            .border(1.5.dp, if (selected) MaterialTheme.colorScheme.primary else Color.Transparent, shape)
-            .selectable(selected = selected, role = androidx.compose.ui.semantics.Role.RadioButton, onClick = onClick)
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
-    ) {
-        Text(title, fontFamily = BookSerif, fontSize = 21.sp)
-        Text(body, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 

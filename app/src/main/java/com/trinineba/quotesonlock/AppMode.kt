@@ -8,7 +8,7 @@ object AppMode {
     const val KEY = "simple_mode"
 
     /**
-     * The mode for someone who has never chosen: new people start Simple (the welcome then asks); people who already
+     * The mode for someone who has never chosen: new people start Simple (Settings has the switch); people who already
      * had the app before modes existed stay on Everything, so nothing they know disappears after an update.
      */
     fun initial(welcomeDone: Boolean): Boolean = !welcomeDone

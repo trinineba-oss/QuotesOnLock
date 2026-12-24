@@ -1043,7 +1043,7 @@ private fun CalmBackground(theme: AppTheme, animate: Boolean) {
 
 /** A theme drawn in code ([SketchArt]); still themes show their chosen moment. */
 @Composable
-private fun SketchBackground(theme: AppTheme, animate: Boolean) {
+internal fun SketchBackground(theme: AppTheme, animate: Boolean) {
     // A loop of 2π·1000 ms makes the value plain seconds.
     val time: State<Float> = if (animate) rememberLoopAngle(2000f * PI.toFloat()) else remember(theme) { mutableFloatStateOf(SketchArt.stillTime(theme)) }
     // Evey is somewhere different in her evening each time.

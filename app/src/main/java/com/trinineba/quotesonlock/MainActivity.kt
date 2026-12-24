@@ -201,6 +201,8 @@ class MainActivity : ComponentActivity() {
         QuoteRepository(this, prefs).preload()
         if (prefs.enabled || QuoteWidgets.hasAny(this)) QuoteScheduler.ensureScheduled(this, prefs.intervalMinutes)
         Updater.schedule(this, prefs.updateCheck)
+        DailyPicture.load(prefs)
+        if (DailyPicture.on(prefs)) Thread { DailyPicture.morning(applicationContext); DailyPicture.schedule(applicationContext) }.start()
         val openUpdates = intent.getBooleanExtra(EXTRA_OPEN_UPDATES, false)
         if (savedInstanceState == null && intent.getBooleanExtra(EXTRA_OPEN_LEARN, false)) learnRequests.intValue++
         if (savedInstanceState == null && intent.getBooleanExtra(EXTRA_OPEN_WORRY, false)) worryRequests.intValue++
@@ -614,8 +616,6 @@ private fun QuotesScreen(
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { QuoteWidgets.refresh(context) }
 
     var welcome by rememberSaveable { mutableStateOf(!prefs.welcomeDone) }
-    // The end of setup: the chosen look with the first quote on it, and one warm line (the peak-end rule).
-    var finale by rememberSaveable { mutableStateOf(false) }
     // Simple or Everything: how much each page shows. Settled once, before the welcome (see AppMode).
     var simple by remember { AppMode.settle(prefs); mutableStateOf(AppMode.simple(prefs)) }
     // In Simple, "More" on a page shows that page in full until you leave it.
@@ -625,7 +625,6 @@ private fun QuotesScreen(
     var havenToTools by remember { mutableIntStateOf(0) }
     var settingsMore by rememberSaveable { mutableStateOf(false) }
     var askEverything by remember { mutableStateOf(false) }
-    var welcomeSimple by rememberSaveable { mutableStateOf(true) }
     fun setSimple(on: Boolean) {
         AppMode.set(prefs, on); simple = on
         discoverMore = false; solaceMore = false; settingsMore = false
@@ -705,6 +704,11 @@ private fun QuotesScreen(
             turnOn()
         }
     }
+
+    // The card's switch in Settings: with the morning picture up, it asks whether to have both.
+    var cardOrPicture by remember { mutableStateOf(false) }
+    fun switchCard(on: Boolean) = if (on && DailyPicture.on(prefs)) cardOrPicture = true else onToggle(on)
+    if (cardOrPicture) CardOrPictureDialog(scope, onCard = { onToggle(true) }) { cardOrPicture = false }
 
     // Read from Compose state so the hints below update when quotes or types change.
     fun countOf(category: Category) =
@@ -978,169 +982,20 @@ private fun QuotesScreen(
 
     // A tool asked for by a shortcut (for example "It's too much right now") opens even before the welcome is done.
     if (welcome && tool == null) {
-        Scaffold { innerPadding ->
-            LazyColumn(
-                modifier = Modifier.fillMaxSize().padding(innerPadding),
-                contentPadding = PaddingValues(16.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                item(key = "w-title") {
-                    Text("Welcome to Quotes on Lock", style = MaterialTheme.typography.headlineMedium, modifier = Modifier.padding(top = 8.dp))
-                }
-                // The closed test: a thank-you to the first people trying the app, and a way to say what they think.
-                if (BuildConfig.TESTING) item(key = "w-thanks") {
-                    SoftCard(Modifier.fillMaxWidth()) {
-                        Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Text("Thank you for testing", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
-                            Text("You're one of the very first", fontFamily = BookSerif, fontSize = 22.sp)
-                            Text(
-                                "Thank you for giving Quotes on Lock your time before anyone else. Explore as you like, keep it for " +
-                                    "the 14 days of the test, and tell me anything that feels confusing, broken or lovely. " +
-                                    "Every note helps it find its way to Google Play.",
-                                style = MaterialTheme.typography.bodyMedium,
-                            )
-                            OutlinedButton(onClick = { Helplines.browse(context, TESTERS_GROUP) }) { Text("Send feedback") }
-                        }
-                    }
-                }
-                item(key = "w-quote") {
-                    SoftCard(Modifier.fillMaxWidth()) {
-                        Column(Modifier.padding(18.dp)) {
-                            Text("“Life is indeed a strange gift, and its privileges are most mysterious.”", fontFamily = fontFamilyOf(quoteFont), fontSize = (quoteSize.sizeSp + 1).sp)
-                            Text(
-                                "— William Hazlitt",
-                                fontFamily = fontFamilyOf(quoteFont),
-                                fontSize = (quoteSize.sizeSp * 0.85f).sp,
-                                color = MaterialTheme.colorScheme.primary,
-                                modifier = Modifier.padding(top = 8.dp),
-                            )
-                        }
-                    }
-                }
-                item(key = "w-lock") {
-                    WelcomeStep(R.drawable.ic_lock, "Quotes on your lock screen", "A quiet card that changes on your schedule. Android needs your permission to show it.") {
-                        if (enabled) {
-                            Text("✓ Showing on your lock screen", style = MaterialTheme.typography.bodyMedium, color = Color(0xFF7FD69B))
-                        } else {
-                            OutlinedButton(onClick = { onToggle(true) }) { Text("Allow") }
-                        }
-                    }
-                }
-                item(key = "w-who") {
-                    val quoteCount = remember { repo.bundled().size }
-                    val modernOn = Category.MODERN.all { it in categories }
-                    WelcomeStep(
-                        R.drawable.ic_format_quote,
-                        "Choose who you read",
-                        "%,d quotes from writers, poets, thinkers and scriptures. Turn any of them on or off later in Quotes and authors.".format(quoteCount),
-                    ) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Column(Modifier.weight(1f)) {
-                                Text("Modern authors", style = MaterialTheme.typography.bodyMedium)
-                                Text("Short excerpts from writers still in copyright", style = MaterialTheme.typography.bodySmall)
-                            }
-                            Switch(checked = modernOn, onCheckedChange = { setCategories(Category.MODERN, it) })
-                        }
-                    }
-                }
-                item(key = "w-look") {
-                    // Three looks, so the first choice is easy (Hick's law); the rest wait in Appearance.
-                    val picks = remember { listOf(AppTheme.INK_WASH, AppTheme.BOOKSHOP, AppTheme.EVEY) }
-                    WelcomeStep(R.drawable.ic_palette, "Pick a look to start", "Three to begin with, for the app, the lock-screen card and the widgets.") {
-                        picks.chunked(3).forEach { row ->
-                            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                row.forEach { option ->
-                                    Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-                                        LockThemeTile(option, selected = theme == option, modifier = Modifier.fillMaxWidth()) {
-                                            prefs.theme = option
-                                            onTheme(option)
-                                            refreshNotification()
-                                        }
-                                        Text(
-                                            option.label, style = MaterialTheme.typography.labelSmall, maxLines = 2, minLines = 2,
-                                            textAlign = androidx.compose.ui.text.style.TextAlign.Center, lineHeight = 13.sp,
-                                            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
-                                            color = if (theme == option) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-                                            modifier = Modifier.padding(top = 3.dp),
-                                        )
-                                    }
-                                }
-                                repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
-                            }
-                        }
-                        Text("There are %d when you want more, in Appearance.".format(AppTheme.entries.size), style = MaterialTheme.typography.bodySmall)
-                    }
-                }
-                // The GitHub note about "Install unknown apps" now waits for the first update, in About.
-                item(key = "w-mode") {
-                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Text("How would you like it?", fontFamily = BookSerif, fontSize = 22.sp, modifier = Modifier.padding(top = 6.dp))
-                        Text("You can change this any time in Settings.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        ModeChoice(
-                            "Keep it simple", "A quote on your lock screen, a few to save, and a calm corner for hard moments.",
-                            selected = welcomeSimple,
-                        ) { welcomeSimple = true }
-                        ModeChoice(
-                            "Show me everything", "The whole library, essays, learning, rituals, the sound mixer and every setting.",
-                            selected = !welcomeSimple,
-                        ) { welcomeSimple = false }
-                    }
-                }
-                item(key = "w-start") {
-                    Button(
-                        onClick = {
-                            setSimple(welcomeSimple)
-                            prefs.welcomeDone = true
-                            welcome = false
-                            if (current == null) nextQuote()
-                            page = Page.HOME
-                            finale = true
-                        },
-                        modifier = Modifier.fillMaxWidth().height(52.dp),
-                    ) { Text("Start reading") }
-                    TextButton(
-                        onClick = {
-                            setSimple(welcomeSimple)
-                            prefs.welcomeDone = true
-                            welcome = false
-                            if (current == null) nextQuote()
-                            tool = "help:around"
-                        },
-                        modifier = Modifier.fillMaxWidth(),
-                    ) { Text("Show me around first") }
-                }
-            }
+        fun done(around: Boolean) {
+            prefs.welcomeDone = true
+            welcome = false
+            if (current == null) nextQuote()
+            page = Page.HOME
+            if (around) tool = "help:around"
         }
-        return
-    }
-
-    if (finale) {
-        androidx.activity.compose.BackHandler { finale = false }
-        Box(Modifier.fillMaxSize().then(Modifier.windowInsetsPadding(androidx.compose.foundation.layout.WindowInsets.systemBars)).padding(22.dp)) {
-            Column(Modifier.align(Alignment.Center).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                current?.let { q ->
-                    SoftCard(Modifier.fillMaxWidth()) {
-                        Column(Modifier.padding(20.dp)) {
-                            Text("“${q.text}”", fontFamily = fontFamilyOf(quoteFont), fontSize = (quoteSize.sizeSp + 1).sp)
-                            q.author?.let {
-                                Text(it, fontFamily = fontFamilyOf(quoteFont), fontSize = (quoteSize.sizeSp * 0.85f).sp, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 8.dp))
-                            }
-                        }
-                    }
-                }
-                SoftCard(Modifier.fillMaxWidth()) {
-                    Column(Modifier.padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Text("This is yours now.", fontFamily = BookSerif, fontSize = 24.sp, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
-                        Text(
-                            (if (enabled) "It's on your lock screen too. " else "") + "A new line arrives every morning. Tap it any time to see where it comes from.",
-                            style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-                        )
-                        Button(onClick = { finale = false }, modifier = Modifier.fillMaxWidth().height(52.dp).padding(top = 4.dp)) { Text("Done") }
-                    }
-                }
-            }
-        }
+        WelcomeFlow(
+            prefs, remember { repo.bundled() }, animate, enabled, scope,
+            onPicture = { if (it != theme) { prefs.theme = it; onTheme(it); refreshNotification() } },
+            onLine = { current = repo.show(it); canGoBack = repo.hasPrevious(); refreshNotification() },
+            onCard = { if (it) onToggle(true) else turnOff() },
+            onDone = { done(it) },
+        )
         return
     }
 
@@ -1180,7 +1035,7 @@ private fun QuotesScreen(
     val askWorryNotify = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
     tool?.let { t ->
         when (t) {
-            "guide", "help" -> HelpScreen("", enabled, onLock = { onToggle(it) }, onRoute = { goRoute(it) }, onBack = { tool = null })
+            "guide", "help" -> HelpScreen("", enabled, onLock = { switchCard(it) }, onRoute = { goRoute(it) }, onBack = { tool = null })
             "sos" -> SosScreen(onBack = { tool = null }, onTool = { tool = it })
             "worry" -> WorryScreen(
                 prefs, onBack = { tool = null }, onStart = { tool = "worrytime" },
@@ -1258,7 +1113,7 @@ private fun QuotesScreen(
                     ?: run { tool = null }
                 // help:<article key> or help:topic:<topic>
                 t.startsWith("help:") -> androidx.compose.runtime.key(t) {
-                    HelpScreen(t.removePrefix("help:"), enabled, onLock = { onToggle(it) }, onRoute = { goRoute(it) }, onBack = { tool = null })
+                    HelpScreen(t.removePrefix("help:"), enabled, onLock = { switchCard(it) }, onRoute = { goRoute(it) }, onBack = { tool = null })
                 }
                 t.startsWith("practice:") -> Practices.byKey(t.removePrefix("practice:"))
                     ?.let { pr -> PracticeScreen(pr, repo, current, onBack = { tool = null }, onFinished = { rateTool = t; tool = null }) }
@@ -1385,7 +1240,7 @@ private fun QuotesScreen(
                 page = Page.HOME
             },
             lockOn = enabled,
-            onLock = { onToggle(it) },
+            onLock = { switchCard(it) },
             onRoute = { goRoute(it) },
         )
         return
@@ -1659,11 +1514,13 @@ private fun QuotesScreen(
         } else {
             // Whether quotes are reaching the lock screen, at a glance, with one tap to fix it when they aren't.
             item(key = "home-lock") {
+                val pictureState by DailyPicture.state.collectAsState()
                 val blocked = enabled && remember(tool, page) { !androidx.core.app.NotificationManagerCompat.from(context).areNotificationsEnabled() }
                 LockStatusLine(
                     on = enabled, blocked = blocked,
                     every = INTERVALS.firstOrNull { it.first == interval }?.second?.lowercase()?.let { if (it == "1 hour") "hour" else if (it == "daily") "day" else it } ?: "$interval min",
-                    onOpen = { lastTab = Page.HOME; appearanceFromTab = false; page = Page.SCHEDULE },
+                    onOpen = { lastTab = Page.HOME; appearanceFromTab = false; page = if (enabled) Page.SCHEDULE else Page.SETTINGS },
+                    picture = pictureState == DailyPicture.State.ON,
                     onTurnOn = { onToggle(true) },
                     onFix = { tool = "help:lockoff" },
                 )
@@ -2269,6 +2126,7 @@ private fun QuotesScreen(
 
     /** Simple Settings: the lock screen with how often, the picture, Pause, backup, Help, More settings and the mode. */
     fun LazyListScope.simpleSettingsPage() {
+        item(key = "ss-picture") { SoftCard(Modifier.fillMaxWidth()) { Box(Modifier.padding(16.dp)) { MorningPictureSetting(prefs, enabled, onCardOff = { turnOff() }) { current = repo.current(); canGoBack = repo.hasPrevious() } } } }
         item(key = "ss-lock") {
             SoftCard(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -2276,9 +2134,9 @@ private fun QuotesScreen(
                         Icon(painterResource(R.drawable.ic_lock), contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(26.dp))
                         Column(Modifier.weight(1f).padding(start = 14.dp)) {
                             Text("Lock screen quote", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
-                            Text(if (enabled) "On · a quiet card that changes on its own" else "Off", style = MaterialTheme.typography.bodySmall)
+                            Text(if (enabled) "On · a quiet card that changes on its own" else "Off · a quiet card over your own wallpaper", style = MaterialTheme.typography.bodySmall)
                         }
-                        Switch(checked = enabled, onCheckedChange = { onToggle(it) })
+                        Switch(checked = enabled, onCheckedChange = { switchCard(it) })
                     }
                     if (enabled) Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         INTERVALS.filter { it.first in setOf(30L, 60L, 180L, 1440L) }.forEach { (minutes, label) ->
@@ -2315,6 +2173,7 @@ private fun QuotesScreen(
 
     fun LazyListScope.settingsPage() {
         if (simple && !settingsMore) return simpleSettingsPage()
+        item(key = "s-picture") { SoftCard(Modifier.fillMaxWidth()) { Box(Modifier.padding(16.dp)) { MorningPictureSetting(prefs, enabled, onCardOff = { turnOff() }) { current = repo.current(); canGoBack = repo.hasPrevious() } } } }
         item(key = "s-lock") {
             SoftCard(Modifier.fillMaxWidth(), onClick = { page = Page.SCHEDULE }) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -2327,7 +2186,7 @@ private fun QuotesScreen(
                                 style = MaterialTheme.typography.bodySmall,
                             )
                         }
-                        Switch(checked = enabled, onCheckedChange = { onToggle(it) })
+                        Switch(checked = enabled, onCheckedChange = { switchCard(it) })
                     }
                     // Pause only makes sense once there's something running to pause.
                     val pausedUntil by Pause.until.collectAsState()

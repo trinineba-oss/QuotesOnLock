@@ -51,39 +51,7 @@ object QuoteShare {
         val w = WIDTH.toFloat()
         val h = height.toFloat()
         val density = WIDTH / 360f
-        when (theme) {
-            AppTheme.BLACK -> canvas.drawColor(android.graphics.Color.BLACK)
-            AppTheme.STARRY -> cover(canvas, w, h, BitmapFactory.decodeResource(context.resources, R.drawable.starry_night))
-            AppTheme.VITRUVIAN -> cover(canvas, w, h, BitmapFactory.decodeResource(context.resources, R.drawable.vitruvian))
-            AppTheme.AURORA -> QuoteArt.drawAurora(canvas, w, h, 1.2f, false, prefs.auroraIntensity, density)
-            AppTheme.PINKFLIES -> ButterflyArt.draw(canvas, w, h, 3f, density)
-            AppTheme.BUTTERFLY, AppTheme.ONE_LINE, AppTheme.CYANOTYPE, AppTheme.PUPPETS, AppTheme.NEON, AppTheme.WOODCUT, AppTheme.ENGRAVING, AppTheme.DECO, AppTheme.MANUSCRIPT, AppTheme.RISO, AppTheme.SUNSET, AppTheme.INK_WASH, AppTheme.FIREFLY_SHAPES, AppTheme.WIND, AppTheme.GLASS, AppTheme.WOODBLOCK, AppTheme.LIGHTBOX,
-            AppTheme.BOOKSHOP, AppTheme.ATTIC, AppTheme.MOORS, AppTheme.RABBIT_HOLE, AppTheme.STUDY, AppTheme.SECRET_GARDEN, AppTheme.WIZARD, AppTheme.EVEY, AppTheme.MELTING, AppTheme.NIGHT_DRIVE, AppTheme.TERMINAL, AppTheme.CHAKRA, AppTheme.LOTUS, AppTheme.OM, AppTheme.ASHRAM, AppTheme.YANTRA, AppTheme.L_BAR,
-            AppTheme.NIGHT_TRAIN, AppTheme.LIGHTHOUSE, AppTheme.ORRERY, AppTheme.WHALE, AppTheme.MORNING, AppTheme.CRANES, AppTheme.WORDS, AppTheme.AFFIRM, AppTheme.YOU_ARE, AppTheme.IRON_HOUR,
-            AppTheme.PAPA_BOIS, AppTheme.LA_DIABLESSE, AppTheme.SOUCOUYANT, AppTheme.DIVALI, AppTheme.HAVEN -> {
-                SketchArt.attach(context)
-                SketchArt.draw(theme, canvas, w, h, null)
-            }
-            AppTheme.NOOK -> NookArt.draw(canvas, w, h, 4f, density)
-            AppTheme.DROP -> cover(canvas, w, h, BitmapFactory.decodeResource(context.resources, R.drawable.drop_still))
-            AppTheme.JELLY -> cover(canvas, w, h, BitmapFactory.decodeResource(context.resources, R.drawable.jelly_still))
-            AppTheme.WATER -> cover(canvas, w, h, BitmapFactory.decodeResource(context.resources, R.drawable.water))
-            AppTheme.RAIN -> cover(canvas, w, h, BitmapFactory.decodeResource(context.resources, R.drawable.rain_still))
-            AppTheme.RAIN_NIGHT -> cover(canvas, w, h, BitmapFactory.decodeResource(context.resources, R.drawable.rain_night_still))
-            AppTheme.BOOK, AppTheme.SNOW, AppTheme.CANDLE, AppTheme.FIREFLIES, AppTheme.LAVENDER, AppTheme.CLOUDS, AppTheme.WAVES, AppTheme.BAMBOO, AppTheme.ZEN, AppTheme.BLOSSOM, AppTheme.MOUNTAINS, AppTheme.LANTERNS, AppTheme.LEAVES, AppTheme.SEA, AppTheme.P_TETONS, AppTheme.P_MAROON, AppTheme.P_BIGSUR, AppTheme.P_MONUMENT, AppTheme.P_LAKEDUSK, AppTheme.P_AUTUMN, AppTheme.P_SNOW, AppTheme.P_SUNFLOWERS, AppTheme.P_PLAINS, AppTheme.L_BLOSSOM, AppTheme.L_LANTERNS, AppTheme.L_MEADOW, AppTheme.L_CANDLE, AppTheme.L_SPACE, AppTheme.L_KISS -> {
-                CalmArt.attach(context)
-                CalmArt.draw(theme, canvas, w, h, CalmArt.stillTime(theme), density)
-            }
-            AppTheme.SPACE -> {
-                val nebula = BitmapFactory.decodeResource(context.resources, R.drawable.nebula)
-                SpaceArt.draw(canvas, w, h, 20f, density, nebula)
-                nebula.recycle()
-            }
-            AppTheme.CLASSIC -> canvas.drawRect(
-                0f, 0f, w, h,
-                Paint().apply { shader = LinearGradient(0f, 0f, 0f, h, 0xFF1B2440.toInt(), 0xFF0B0F1E.toInt(), Shader.TileMode.CLAMP) },
-            )
-        }
+        scene(context, canvas, theme, prefs)
         val cardTop = QuoteArt.drawQuoteCard(
             canvas, WIDTH, height, density, density, theme, prefs.style,
             quote.text, quote.byline, prefs.cardOpacity.coerceAtLeast(0.55f), 0.5f, prefs.cardSoftness,
@@ -116,6 +84,46 @@ object QuoteShare {
         }
         canvas.drawText("Quotes on Lock", w / 2f, h - 26f * density, credit)
         return bitmap
+    }
+
+    /** Fills [canvas] with [theme]'s artwork, still; [apart] from the pictures on the screen when painted on another thread. */
+    internal fun scene(context: Context, canvas: Canvas, theme: AppTheme, prefs: QuotePrefs, apart: Boolean = false) {
+        val w = canvas.width.toFloat()
+        val h = canvas.height.toFloat()
+        val density = w / 360f
+        when (theme) {
+            AppTheme.BLACK -> canvas.drawColor(android.graphics.Color.BLACK)
+            AppTheme.STARRY -> cover(canvas, w, h, BitmapFactory.decodeResource(context.resources, R.drawable.starry_night))
+            AppTheme.VITRUVIAN -> cover(canvas, w, h, BitmapFactory.decodeResource(context.resources, R.drawable.vitruvian))
+            AppTheme.AURORA -> QuoteArt.drawAurora(canvas, w, h, 1.2f, false, prefs.auroraIntensity, density)
+            AppTheme.PINKFLIES -> ButterflyArt.draw(canvas, w, h, 3f, density)
+            AppTheme.BUTTERFLY, AppTheme.ONE_LINE, AppTheme.CYANOTYPE, AppTheme.PUPPETS, AppTheme.NEON, AppTheme.WOODCUT, AppTheme.ENGRAVING, AppTheme.DECO, AppTheme.MANUSCRIPT, AppTheme.RISO, AppTheme.SUNSET, AppTheme.INK_WASH, AppTheme.FIREFLY_SHAPES, AppTheme.WIND, AppTheme.GLASS, AppTheme.WOODBLOCK, AppTheme.LIGHTBOX,
+            AppTheme.BOOKSHOP, AppTheme.ATTIC, AppTheme.MOORS, AppTheme.RABBIT_HOLE, AppTheme.STUDY, AppTheme.SECRET_GARDEN, AppTheme.WIZARD, AppTheme.EVEY, AppTheme.MELTING, AppTheme.NIGHT_DRIVE, AppTheme.TERMINAL, AppTheme.CHAKRA, AppTheme.LOTUS, AppTheme.OM, AppTheme.ASHRAM, AppTheme.YANTRA, AppTheme.L_BAR,
+            AppTheme.NIGHT_TRAIN, AppTheme.LIGHTHOUSE, AppTheme.ORRERY, AppTheme.WHALE, AppTheme.MORNING, AppTheme.CRANES, AppTheme.WORDS, AppTheme.AFFIRM, AppTheme.YOU_ARE, AppTheme.IRON_HOUR,
+            AppTheme.PAPA_BOIS, AppTheme.LA_DIABLESSE, AppTheme.SOUCOUYANT, AppTheme.DIVALI, AppTheme.HAVEN -> {
+                SketchArt.attach(context)
+                if (apart) SketchArt.apart(theme, canvas, w, h) else SketchArt.draw(theme, canvas, w, h, null)
+            }
+            AppTheme.NOOK -> NookArt.draw(canvas, w, h, 4f, density)
+            AppTheme.DROP -> cover(canvas, w, h, BitmapFactory.decodeResource(context.resources, R.drawable.drop_still))
+            AppTheme.JELLY -> cover(canvas, w, h, BitmapFactory.decodeResource(context.resources, R.drawable.jelly_still))
+            AppTheme.WATER -> cover(canvas, w, h, BitmapFactory.decodeResource(context.resources, R.drawable.water))
+            AppTheme.RAIN -> cover(canvas, w, h, BitmapFactory.decodeResource(context.resources, R.drawable.rain_still))
+            AppTheme.RAIN_NIGHT -> cover(canvas, w, h, BitmapFactory.decodeResource(context.resources, R.drawable.rain_night_still))
+            AppTheme.BOOK, AppTheme.SNOW, AppTheme.CANDLE, AppTheme.FIREFLIES, AppTheme.LAVENDER, AppTheme.CLOUDS, AppTheme.WAVES, AppTheme.BAMBOO, AppTheme.ZEN, AppTheme.BLOSSOM, AppTheme.MOUNTAINS, AppTheme.LANTERNS, AppTheme.LEAVES, AppTheme.SEA, AppTheme.P_TETONS, AppTheme.P_MAROON, AppTheme.P_BIGSUR, AppTheme.P_MONUMENT, AppTheme.P_LAKEDUSK, AppTheme.P_AUTUMN, AppTheme.P_SNOW, AppTheme.P_SUNFLOWERS, AppTheme.P_PLAINS, AppTheme.L_BLOSSOM, AppTheme.L_LANTERNS, AppTheme.L_MEADOW, AppTheme.L_CANDLE, AppTheme.L_SPACE, AppTheme.L_KISS -> {
+                CalmArt.attach(context)
+                CalmArt.draw(theme, canvas, w, h, CalmArt.stillTime(theme), density)
+            }
+            AppTheme.SPACE -> {
+                val nebula = BitmapFactory.decodeResource(context.resources, R.drawable.nebula)
+                SpaceArt.draw(canvas, w, h, 20f, density, nebula)
+                nebula.recycle()
+            }
+            AppTheme.CLASSIC -> canvas.drawRect(
+                0f, 0f, w, h,
+                Paint().apply { shader = LinearGradient(0f, 0f, 0f, h, 0xFF1B2440.toInt(), 0xFF0B0F1E.toInt(), Shader.TileMode.CLAMP) },
+            )
+        }
     }
 
     /** Scale to cover the picture, centred. */

@@ -119,7 +119,7 @@ internal class HavenLakeScene : SketchScene() {
         val c = HavenBank.colours(q / 12f)
         // on a wide or a very tall screen the design is cropped: she keeps to the part that shows
         val dy = vy + vh - MH + 14f * (1f - a)
-        eveyX = min(EVEY_X, vx + vw - 84f); eveyY = EVEY_Y + dy
+        eveyX = min(EVEY_X, vx + vw - 84f); eveyY = EVEY_Y + dy + HavenLake.nearer
         k.saveLayer(a)
         k.draw(cached("bank", MW, MH, MOCK * .8f) { HavenBank.paint(it, c) }, 0f, dy)
         k.saved { k.translate(eveyX, eveyY); k.scale(EVEY_SCALE); evey.draw(k, t, around(hour)) }
@@ -271,22 +271,49 @@ internal class HavenLakeScene : SketchScene() {
 
 /** What Haven's lake needs to know from the app: how settled it is, what was finished today, where it was touched. */
 internal object HavenLake {
+    /**
+     * The lake as it stands in the lock-screen picture, for the thread that paints it and no other: at [hour], unlifted and
+     * unvisited, with Evey there or not, her mat [nearer] down the bank so that she lies clear of the fingerprint mark. The
+     * lake on the screen meanwhile goes on as it was.
+     */
+    class Pose(val hour: Float, val evey: Float, val nearer: Float)
+
+    private val pose = ThreadLocal<Pose?>()
+
+    fun <T> posed(p: Pose, paint: () -> T): T {
+        pose.set(p)
+        return try { paint() } finally { pose.set(null) }
+    }
+
     /** 0 on arriving in Haven, 1 after a few quiet minutes there. */
     @Volatile var settle = 0f
+        get() = if (pose.get() != null) 0f else field
     /** 0 on Haven itself, 1 inside one of its tools (the view drifts toward the water). */
     @Volatile var into = 0f
+        get() = if (pose.get() != null) 0f else field
     /** How far the lake is lifted while the page scrolls, in mockup units. */
     @Volatile var lift = 0f
+        get() = if (pose.get() != null) 0f else field
     /** Things finished in Haven today. */
     @Volatile var traces = 0
+        get() = if (pose.get() != null) 0 else field
     /** When the newest light arrived (uptime ms), so it can arrive slowly; 0 when none arrived this session. */
     @Volatile var newTraceAt = 0L
 
+    val nearer: Float get() = pose.get()?.nearer ?: 0f
+
+    private val eveyNow = mutableFloatStateOf(0f)
+    private val footNow = mutableFloatStateOf(0f)
+
     /** How far Evey and the near bank have come into view, 0 to 1. A state, so a still lake is redrawn for it too. */
-    var evey by mutableFloatStateOf(0f)
+    var evey: Float
+        get() = pose.get()?.evey ?: eveyNow.floatValue
+        set(v) { eveyNow.floatValue = v }
 
     /** 1 while she is in view at the foot of Haven's page, with cards and words still above her. */
-    var foot by mutableFloatStateOf(0f)
+    var foot: Float
+        get() = if (pose.get() != null) 0f else footNow.floatValue
+        set(v) { footNow.floatValue = v }
 
     /** Evey sleeps through the night, and is up again with the light. */
     fun asleep(h: Float = hourNow()): Boolean = h >= 20.5f || h < 6f
@@ -310,6 +337,7 @@ internal object HavenLake {
     @Volatile var testHour: Float? = null
 
     fun hourNow(): Float {
+        pose.get()?.let { return it.hour }
         testHour?.let { return it }
         val now = System.currentTimeMillis()
         if (now - hourAt > 60_000L) {

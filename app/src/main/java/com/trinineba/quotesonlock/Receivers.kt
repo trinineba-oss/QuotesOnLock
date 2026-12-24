@@ -59,6 +59,7 @@ class BootReceiver : BroadcastReceiver() {
         Worries.schedule(context)
         Affirm.schedule(context)
         Rituals.schedule(context)
+        DailyPicture.schedule(context)
         val prefs = QuotePrefs(context)
         if (!prefs.enabled) return
         val repo = QuoteRepository(context, prefs)

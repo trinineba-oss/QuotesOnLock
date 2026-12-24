@@ -31,8 +31,9 @@ class AppModeTest {
         // Each simple page reaches its full form, and the full Settings offers the switch back.
         listOf("discoverMore = true", "solaceMore = true", "settingsMore = true", "item(key = \"s-mode\") { ModeSwitch() }", "item(key = \"ss-mode\") { ModeSwitch() }")
             .forEach { assertTrue(it, main.contains(it)) }
-        // Every way out of the welcome applies the choice.
-        assertEquals(2, Regex("setSimple\\(welcomeSimple\\)").findAll(main).count())
+        // The welcome doesn't ask: whoever is new stays in Simple, and only the switch (with its dialog) changes it.
+        assertEquals(setOf("setSimple(on: Boolean)", "setSimple(false)", "setSimple(true)"), Regex("setSimple\\([^)]*\\)").findAll(main).map { it.value }.toSet())
+        assertFalse(main.substringAfter("WelcomeFlow(").substringBefore("        return\n").contains("AppMode"))
         // Safety stays in sight in Simple: the too-much button and a person to talk to.
         val simpleSolace = main.substringAfter("fun LazyListScope.simpleToolboxPage()").substringBefore("fun LazyListScope.toolboxPage()")
         val top = main.substringAfter("fun LazyListScope.havenTop()").substringBefore("fun LazyListScope.simpleToolboxPage()")
