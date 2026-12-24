@@ -29,7 +29,7 @@ class EveyPainterTest {
         SketchArt.attach(ApplicationProvider.getApplicationContext())
         EveyPlan.shared = EveyPlan(null)
         val s = EveyScene(); val k = Sk(Canvas()); val b = Bitmap.createBitmap(270, 600, Bitmap.Config.ARGB_8888)
-        val times = (0 until 120 step 4).map { it.toFloat() } + (0..46).map { 11.9f + it * .2f }
+        val times = (0 until 120 step 4).map { it.toFloat() } + (0..46).map { 11.9f + it * .2f } + (0..28).map { 372f + it * .5f }
         for (t in times) for (w in listOf(-1f, 1.2f)) {
             b.eraseColor(0); s.render(k, Canvas(b), 270f, 600f, t, w)
             // her haunch is golden wherever she is in getting up or lying down

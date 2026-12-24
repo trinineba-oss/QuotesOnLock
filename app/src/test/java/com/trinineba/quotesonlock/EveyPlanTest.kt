@@ -14,11 +14,11 @@ class EveyPlanTest {
         return out
     }
 
-    @Test fun `all six come round before any comes again, and never twice running`() {
+    @Test fun `all seven come round before any comes again, and never twice running`() {
         for (seed in 1L..20L) {
             val m = begins(EveyPlan(seed), 3000f).map { it.second }
             assertTrue(m.size > 24)
-            m.chunked(6).filter { it.size == 6 }.forEach { assertEquals(setOf(0, 1, 2, 3, 4, 5), it.toSet()) }
+            m.chunked(7).filter { it.size == 7 }.forEach { assertEquals(setOf(0, 1, 2, 3, 4, 5, 6), it.toSet()) }
             m.zipWithNext().forEach { (a, b) -> assertNotEquals(a, b) }
         }
     }
@@ -50,11 +50,11 @@ class EveyPlanTest {
 
     @Test fun `she starts anywhere, asleep`() {
         val p = EveyPlan(3); val s = (1..60).map { p.somewhere() }
-        assertTrue(s.map { p.moment(it) }.toSet().size == 6); assertTrue(s.all { p.second(it) < 6f })
+        assertTrue(s.map { p.moment(it) }.toSet().size == 7); assertTrue(s.all { p.second(it) < 6f })
     }
 
-    @Test fun `by the book it is the six in order, a minute each`() {
+    @Test fun `by the book it is the seven in order, a minute each`() {
         val p = EveyPlan(null)
-        for (t in listOf(0f, 14f, 59f, 75f, 200f, 359f, 400f)) { assertEquals((t % 360f / 60f).toInt(), p.moment(t)); assertEquals(t % 60f, p.second(t), .001f) }
+        for (t in listOf(0f, 14f, 59f, 75f, 200f, 359f, 400f, 440f)) { assertEquals((t % 420f / 60f).toInt(), p.moment(t)); assertEquals(t % 60f, p.second(t), .001f) }
     }
 }

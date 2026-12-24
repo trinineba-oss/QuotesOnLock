@@ -4,11 +4,11 @@ import kotlin.math.max
 import kotlin.random.Random
 
 /**
- * What Evey does next, and when. She has six moments of her own (see [EveyScene]): 0 digging, 1 a dream, 2 a stretch,
- * 3 the look, 4 three turns, 5 her ball. Each is written as one minute: sleep, the moment, sleep, a look round, sleep.
- * The plan shuffles them, so that all six come round before any comes again and none comes twice running, and stretches the
+ * What Evey does next, and when. She has seven moments of her own (see [EveyScene]): 0 digging, 1 a dream, 2 a stretch,
+ * 3 the look, 4 two turns, 5 her ball, 6 her leg. Each is written as one minute: sleep, the moment, sleep, a look round, sleep.
+ * The plan shuffles them, so that all seven come round before any comes again and none comes twice running, and stretches the
  * sleep before and after each by a different length; now and then she sleeps straight through instead of looking round.
- * With no [seed] she goes by the book: the six in order, a minute each (for tests and films).
+ * With no [seed] she goes by the book: the seven in order, a minute each (for tests and films).
  */
 internal class EveyPlan(private val seed: Long?) {
     private class Turn(val from: Float, val moment: Int, val before: Float, val after: Float, val looks: Boolean) {
@@ -38,7 +38,7 @@ internal class EveyPlan(private val seed: Long?) {
         return turns[last]
     }
 
-    /** Which of the six belongs to [t]. */
+    /** Which of the seven belongs to [t]. */
     @Synchronized fun moment(t: Float): Int = at(t).moment
 
     /** How far into its minute [t] is, 0 to 60. It waits while she sleeps on, and leaves out the look round when she does. */
@@ -57,7 +57,7 @@ internal class EveyPlan(private val seed: Long?) {
     }
 
     companion object {
-        const val MOMENTS = 6
+        const val MOMENTS = 7
         /** Asleep before the moment, and asleep again after it, in the minute as written. */
         private const val REST = 6f
         private const val DONE = 37f

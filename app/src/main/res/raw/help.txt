@@ -84,7 +84,7 @@ P|Behind your apps the quote sits smaller, near the top, so app icons don't cove
 P|Double-tap an empty spot of the home screen for the next quote. "Lock screen only" keeps the picture still behind your apps, which saves battery.
 P|With the Evey picture, stroke or tap her head and she leans into your hand. More than twice, and she rolls over for a belly rub. On the home screen, start with taps. The picture has to be moving, and cards and buttons on top of her still work as usual.
 P|To see the whole picture, press and hold an empty part of it on Today. The page fades away; tap the picture to bring it back.
-P|Evey does what she likes, in no fixed order: she might dig at her bed, dream, stretch, turn round three times, play with her ball, or give you a look and walk off. She sleeps in between, for as long as she pleases.
+P|Evey does what she likes, in no fixed order: she might dig at her bed, dream, stretch, turn round twice, nibble her leg, play with her ball, or give you a look and walk off. She sleeps in between, for as long as she pleases.
 P|Evey is always in, whatever picture you use: "Check in on Evey" in Library opens her room.
 P|Some phones (Samsung and Xiaomi among them) only show a live wallpaper on the home screen; the lock-screen card still works there.
 GO|Settings › Appearance › Lock screen|appearance:2

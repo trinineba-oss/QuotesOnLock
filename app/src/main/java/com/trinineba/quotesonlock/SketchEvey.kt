@@ -10,7 +10,7 @@ import kotlin.math.max
  * She is painted in code from family photos (EveyPainter, with the tests) and shipped as pictures, a part at a time;
  * here they only move. She breathes slowly and an ear twitches now and then; once a minute she wiggles in a dream and lets out a huff,
  * and each minute has a moment of its own: digging at the bed, a dream, a yawn, a long hard look before she storms off, three
- * turns before lying down, watching her ball. Stroke her head and she pushes up into the hand; more than twice and she rolls
+ * turns before lying down, watching her ball, seeing to her leg. Stroke her head and she pushes up into the hand; more than twice and she rolls
  * over for a belly rub (EveyPetting). Behind her are a wood-plank
  * wall with her plaid reindeer ribbon and a window at dusk; her ball has rolled to the front. She sits below where the quote card goes.
  */
@@ -46,6 +46,8 @@ internal class EveyScene : SketchScene() {
     private val tail = Part(R.drawable.evey_tail, 610f, 1935f, 260f, 210f)
     private val head = Part(R.drawable.evey_head, 305f, 1870f, 195f, 245f)
     private val hpaw = Part(R.drawable.evey_hpaw, 524f, 2057f, 144f, 88f)
+    private val shank = Part(R.drawable.evey_shank, 610f, 1985f, 230f, 165f)
+    private val bend = Part(R.drawable.evey_bend, 330f, 1880f, 250f, 230f)
     private val paw1 = Part(R.drawable.evey_paw1, 254f, 2058f, 136f, 98f)
     private val paw2 = Part(R.drawable.evey_paw2, 414f, 2070f, 136f, 98f)
     private val leg1 = Part(R.drawable.evey_leg1, 270f, 2026f, 146f, 114f)
@@ -68,18 +70,30 @@ internal class EveyScene : SketchScene() {
     // her body and legs at every few degrees of a turn, from going away (-90) through side on (0) to facing you (90)
     private val headTurns = arrayOf(
         Part(R.drawable.evey_head_turn0, 488f, 1880f, 184f, 235f),
-        Part(R.drawable.evey_head_turn1, 452.275f, 1880f, 232.157f, 235f),
-        Part(R.drawable.evey_head_turn2, 417.254f, 1880f, 280.492f, 235f),
-        Part(R.drawable.evey_head_turn3, 393.324f, 1880f, 309.713f, 235f),
-        Part(R.drawable.evey_head_turn4, 382.115f, 1880f, 317.827f, 235f),
-        Part(R.drawable.evey_head_turn5, 384.393f, 1880f, 304.282f, 235f),
-        Part(R.drawable.evey_head_turn6, 400f, 1880f, 272f, 235f),
-        Part(R.drawable.evey_head_turn7, 384.393f, 1880f, 304.282f, 235f),
-        Part(R.drawable.evey_head_turn8, 382.115f, 1880f, 317.827f, 235f),
-        Part(R.drawable.evey_head_turn9, 393.324f, 1880f, 309.713f, 235f),
-        Part(R.drawable.evey_head_turn10, 417.254f, 1880f, 280.492f, 235f),
-        Part(R.drawable.evey_head_turn11, 452.275f, 1880f, 232.157f, 235f),
-        Part(R.drawable.evey_head_turn12, 488f, 1880f, 184f, 235f),
+        Part(R.drawable.evey_head_turn1, 473.22f, 1880f, 201.8f, 235f),
+        Part(R.drawable.evey_head_turn2, 452.27f, 1880f, 232.16f, 235f),
+        Part(R.drawable.evey_head_turn3, 433.51f, 1880f, 258.54f, 235f),
+        Part(R.drawable.evey_head_turn4, 417.25f, 1880f, 280.49f, 235f),
+        Part(R.drawable.evey_head_turn5, 403.78f, 1880f, 297.65f, 235f),
+        Part(R.drawable.evey_head_turn6, 393.32f, 1880f, 309.71f, 235f),
+        Part(R.drawable.evey_head_turn7, 386.06f, 1880f, 316.48f, 235f),
+        Part(R.drawable.evey_head_turn8, 382.12f, 1880f, 317.83f, 235f),
+        Part(R.drawable.evey_head_turn9, 381.56f, 1880f, 313.74f, 235f),
+        Part(R.drawable.evey_head_turn10, 384.39f, 1880f, 304.28f, 235f),
+        Part(R.drawable.evey_head_turn11, 390.58f, 1880f, 289.62f, 235f),
+        Part(R.drawable.evey_head_turn12, 400f, 1880f, 272f, 235f),
+        Part(R.drawable.evey_head_turn13, 390.58f, 1880f, 289.62f, 235f),
+        Part(R.drawable.evey_head_turn14, 384.39f, 1880f, 304.28f, 235f),
+        Part(R.drawable.evey_head_turn15, 381.56f, 1880f, 313.74f, 235f),
+        Part(R.drawable.evey_head_turn16, 382.12f, 1880f, 317.83f, 235f),
+        Part(R.drawable.evey_head_turn17, 386.06f, 1880f, 316.48f, 235f),
+        Part(R.drawable.evey_head_turn18, 393.32f, 1880f, 309.71f, 235f),
+        Part(R.drawable.evey_head_turn19, 403.78f, 1880f, 297.65f, 235f),
+        Part(R.drawable.evey_head_turn20, 417.25f, 1880f, 280.49f, 235f),
+        Part(R.drawable.evey_head_turn21, 433.51f, 1880f, 258.54f, 235f),
+        Part(R.drawable.evey_head_turn22, 452.27f, 1880f, 232.16f, 235f),
+        Part(R.drawable.evey_head_turn23, 473.22f, 1880f, 201.8f, 235f),
+        Part(R.drawable.evey_head_turn24, 488f, 1880f, 184f, 235f),
     )
     private val upFore = Part(R.drawable.evey_up_fore, 520f, 1925f, 120f, 140f)
     private val upThigh = Part(R.drawable.evey_up_thigh, 500f, 1922f, 160f, 152f)
@@ -98,19 +112,31 @@ internal class EveyScene : SketchScene() {
         Part(R.drawable.evey_roll9, 316f, 1722f, 532f, 300f),
     )
     private val turns = arrayOf(
-        Part(R.drawable.evey_turn0, 458f, 1715f, 244f, 320f),
-        Part(R.drawable.evey_turn1, 425.371f, 1715f, 317.743f, 320f),
-        Part(R.drawable.evey_turn2, 386.326f, 1715f, 394.277f, 320f),
-        Part(R.drawable.evey_turn3, 356.696f, 1715f, 452.264f, 320f),
-        Part(R.drawable.evey_turn4, 337.742f, 1715f, 491.443f, 320f),
-        Part(R.drawable.evey_turn5, 330.378f, 1715f, 506.97f, 320f),
-        Part(R.drawable.evey_turn6, 330f, 1715f, 506f, 320f),
-        Part(R.drawable.evey_turn7, 330.378f, 1715f, 506.97f, 320f),
-        Part(R.drawable.evey_turn8, 337.742f, 1715f, 491.443f, 320f),
-        Part(R.drawable.evey_turn9, 356.696f, 1715f, 452.264f, 320f),
-        Part(R.drawable.evey_turn10, 386.326f, 1715f, 394.277f, 320f),
-        Part(R.drawable.evey_turn11, 425.371f, 1715f, 317.743f, 320f),
-        Part(R.drawable.evey_turn12, 458f, 1715f, 244f, 320f),
+        Part(R.drawable.evey_turn0, 464.74f, 1700f, 230.53f, 350f),
+        Part(R.drawable.evey_turn1, 471.67f, 1700f, 249.92f, 350f),
+        Part(R.drawable.evey_turn2, 449.29f, 1700f, 296f, 350f),
+        Part(R.drawable.evey_turn3, 427.84f, 1700f, 341.02f, 350f),
+        Part(R.drawable.evey_turn4, 407.74f, 1700f, 380.6f, 350f),
+        Part(R.drawable.evey_turn5, 389.55f, 1700f, 414.06f, 350f),
+        Part(R.drawable.evey_turn6, 372.55f, 1700f, 444.47f, 350f),
+        Part(R.drawable.evey_turn7, 357.71f, 1700f, 469.5f, 350f),
+        Part(R.drawable.evey_turn8, 341.84f, 1700f, 492.07f, 350f),
+        Part(R.drawable.evey_turn9, 326.51f, 1700f, 512.5f, 350f),
+        Part(R.drawable.evey_turn10, 314.79f, 1700f, 526.12f, 350f),
+        Part(R.drawable.evey_turn11, 308.49f, 1700f, 531.37f, 350f),
+        Part(R.drawable.evey_turn12, 308f, 1700f, 528f, 350f),
+        Part(R.drawable.evey_turn13, 307.71f, 1700f, 532.85f, 350f),
+        Part(R.drawable.evey_turn14, 310.38f, 1700f, 529.2f, 350f),
+        Part(R.drawable.evey_turn15, 316.21f, 1700f, 516.98f, 350f),
+        Part(R.drawable.evey_turn16, 325.56f, 1700f, 498.66f, 350f),
+        Part(R.drawable.evey_turn17, 337.77f, 1700f, 473.07f, 350f),
+        Part(R.drawable.evey_turn18, 352.74f, 1700f, 443.08f, 350f),
+        Part(R.drawable.evey_turn19, 365.58f, 1700f, 412.74f, 350f),
+        Part(R.drawable.evey_turn20, 381.3f, 1700f, 376.93f, 350f),
+        Part(R.drawable.evey_turn21, 399.27f, 1700f, 337.81f, 350f),
+        Part(R.drawable.evey_turn22, 420.63f, 1700f, 295.95f, 350f),
+        Part(R.drawable.evey_turn23, 445.49f, 1700f, 249.54f, 350f),
+        Part(R.drawable.evey_turn24, 473.33f, 1700f, 213.33f, 350f),
     )
     private val foreTurns = arrayOf(
         Part(R.drawable.evey_fore_turn0, 500f, 1896f, 160f, 187f),
@@ -201,25 +227,38 @@ internal class EveyScene : SketchScene() {
 
     /**
      * Her going round in the bed before she lies down: [turn] in radians, 0 facing left, then toward you, right, and
-     * away. [a] fades it in over her standing still. Her legs step under her; [head] draws her head where it falls.
+     * away. [a] fades it in over her standing still. [head] draws her head where it falls.
+     * Her feet stay where they are put: while a foot is down her body goes round over it ([spin], how far for each radian of
+     * [step]) or past it ([pace], how far for each), and then it is picked up and set down ahead.
      */
-    private fun turning(k: Sk, turn: Float, step: Float, a: Float, wag: Float, rise: (Float) -> Float, head: (Float, Float, Float) -> Unit) {
+    private fun turning(k: Sk, turn: Float, step: Float, spin: Float, pace: Float, a: Float, wag: Float, rise: (Float) -> Float, rim: (Float) -> Float, head: (Float, Float, Float) -> Unit) {
         val c = cosf(turn); val s = sinf(turn); val flip = if (c < 0f) -1f else 1f
         val deg = kotlin.math.atan2(s, kotlin.math.abs(c)) * 180f / PIF
-        val bob = -3.5f * (1f - cosf(step * 2f)) * a; val sway = .012f * sinf(step) * a
+        val going = min1(max(kotlin.math.abs(spin) * 7f, kotlin.math.abs(pace) / 16f))
+        val bob = -3f * (1f - cosf(step * 2f)) * a * going; val sway = .010f * sinf(step) * a * going
         // stepping over the side of the bed, her front end goes up and over first, then her rump
         val foreUp = rise(580f - 140f * c); val hindUp = rise(580f + 150f * c); val climb = (foreUp + hindUp) / 2f
+        // her body tips with the climb, and her hips, shoulders and tail go with it
+        val tip = sway + (hindUp - foreUp) / 330f * c; val tc = cosf(tip); val ts = sinf(tip)
+        fun onX(x: Float, y: Float) = 580f + (x - 580f) * tc - (y - 2050f) * ts
+        fun onY(x: Float, y: Float) = 2050f + bob + climb + (x - 580f) * ts + (y - 2050f) * tc
         // her head comes round from behind her shoulder to in front of it
-        val fore = clampf((s + .36f) / .16f, 0f, 1f)
+        val fore = clampf((s + .58f) / .07f, 0f, 1f)
         if (fore < 1f) k.saved { k.translate(0f, foreUp); head(c, s, 1f) }
         // each leg hangs from its place on her body and goes round with it, lifting and swinging through as it steps
         fun leg(set: Array<Part>, bx: Float, bz: Float, hip: Float, p: Float, front: Boolean) {
             val near = -bx * s + bz * c
             val al = if (front) clampf((near + 14f) / 28f, 0f, 1f) else 1f; if (al <= 0f) return
-            val lifted = max(0f, sinf(p)); val swing = cosf(p)
+            // the foot: down and still for the longer part of each step, then up, through, and down ahead of her
+            val u = fmod(p, 2f * PIF) / (2f * PIF); val down = .62f; val reach = down * PIF
+            val ahead = if (u < down) lerp(reach, -reach, u / down) else lerp(-reach, reach, ease((u - down) / (1f - down)))
+            val lifted = if (u < down) 0f else sinf(PIF * (u - down) / (1f - down)) * going
+            val at = turn + spin * ahead; val fc = cosf(at); val fs = sinf(at)
             k.saved {
-                val x = 580f + bx * c + bz * s; k.translate(x, hip + .12f * near + bob * .5f + rise(x))
-                k.rotate(swing * (.13f * c + .05f * s)); k.scale(flip, 1f - .13f * lifted * lifted); k.translate(-580f, -hip)
+                val hx = 580f + bx * c + bz * s; val hy = hip + .12f * near; val x = onX(hx, hy); val y = onY(hx, hy)
+                val fx = 580f + bx * fc + bz * fs - pace * ahead * c; val dx = fx - x; val dy = 2050f + .12f * (-bx * fs + bz * fc) + kotlin.math.min(rise(fx), rim(fx)) - y
+                val long = 2050f - hip; val size = 1f + .10f * near / 230f
+                k.translate(x, y); k.rotate(-kotlin.math.atan2(dx, dy)); k.scale(flip * size, clampf(hypot(dx, dy) / long, .72f, 1.3f) * (1f - .20f * lifted)); k.translate(-580f, -hip)
                 turned(k, set, deg, a * al, false)
             }
         }
@@ -227,10 +266,10 @@ internal class EveyScene : SketchScene() {
             leg(hindTurns, 118f, -46f, 1920f, step, front); leg(foreTurns, -100f, -42f, 1940f, step + PIF, front)
             leg(hindTurns, 180f, 46f, 1920f, step + PIF, front); leg(foreTurns, -164f, 42f, 1940f, step, front)
         }
-        fun tailNow() = k.saved { k.translate(580f + 212f * c, 1838f - 24f * s + bob + hindUp); k.rotate(wag - .10f * s * flip); k.scale(1.3f * flip * (.7f + .3f * kotlin.math.abs(c)), 1.15f); k.translate(-802f, -1890f); k.alpha = a; put(k, tailUp); k.alpha = 1f }
+        fun tailNow() = k.saved { val tx = 580f + 208f * c; val ty = 1832f - 26f * s; k.translate(onX(tx, ty), onY(tx, ty)); k.rotate(tip + wag - .10f * s * flip); k.scale(1.3f * flip * (.7f + .3f * kotlin.math.abs(c)), 1.15f); k.translate(-802f, -1890f); k.alpha = a; put(k, tailUp); k.alpha = 1f }
         legs(false)
         if (s > -.15f) tailNow()
-        k.saved { k.translate(580f, 2050f + bob + climb); k.rotate(sway + (hindUp - foreUp) / 330f * c); k.scale(flip, 1f); k.translate(-580f, -2050f); turned(k, turns, deg, a, true) }
+        k.saved { k.translate(580f, 2050f + bob + climb); k.rotate(tip); k.scale(flip, 1f); k.translate(-580f, -2050f); turned(k, turns, deg, a, true) }
         if (s <= -.15f) tailNow()
         legs(true)
         if (fore > 0f) k.saved { k.translate(0f, foreUp); head(c, s, ease(fore)) }
@@ -254,8 +293,8 @@ internal class EveyScene : SketchScene() {
         k.cap = Paint.Cap.ROUND
         for ((ex, ey, s) in listOf(Triple(366f, 1974f, -1f), Triple(436f, 1974f, 1f))) {
             // as her head turns each eye goes round with it, narrowing, until the far one is behind the bridge of her nose
-            val wide = cosf(yaw + s * .50f) / cosf(.50f); if (wide < .16f) continue
-            k.save(); if (yaw != 0f) { k.alpha *= clampf((wide - .16f) / .22f, 0f, 1f); k.translate(402f + s * 35f * cosf(yaw) + 66f * sinf(yaw), ey - 7f + .12f * (66f * cosf(yaw) - s * 35f * sinf(yaw))); k.scale(min1(wide), 1f); k.translate(-ex, -ey) }
+            val wide = cosf(yaw + s * .50f) / cosf(.50f); if (wide < .27f) continue
+            k.save(); if (yaw != 0f) { k.alpha *= clampf((wide - .27f) / .14f, 0f, 1f); k.translate(402f + s * 35f * cosf(yaw) + 66f * sinf(yaw), ey - 7f + .12f * (66f * cosf(yaw) - s * 35f * sinf(yaw))); k.scale(min1(wide), 1f); k.translate(-ex, -ey) }
             if (open < .08f && bliss > .5f) {
                 // shut in perfect happiness: two little arches
                 k.ss(rgba(110, 80, 58, .30f)); k.lw = 7f; k.beginPath(); k.moveTo(ex - 14f, ey + 4f); k.quadTo(ex, ey - 13f, ex + 14f, ey + 4f); k.stroke()
@@ -298,7 +337,7 @@ internal class EveyScene : SketchScene() {
         val c = cosf(yaw); val s = sinf(yaw); k.cap = Paint.Cap.ROUND
         for (d in floatArrayOf(-1f, 1f)) for (i in 1 until lips.size) {
             val p = lips[i - 1]; val q = lips[i]; val df = q[0] - p[0]; val dz = q[2] - p[2]; val n = kotlin.math.sqrt(df * df + dz * dz)
-            val v = clampf(((dz * c - d * df * s) / n - .02f) / .25f, 0f, 1f) * a; if (v <= 0f) continue // which way it faces
+            val v = clampf(((dz * c + d * df * s) / n - .02f) / .25f, 0f, 1f) * a; if (v <= 0f) continue // which way it faces
             fun x(u: FloatArray) = 402f + u[0] * s + d * u[2] * c
             fun y(u: FloatArray) = u[1] + .12f * (u[0] * c - d * u[2] * s)
             k.ss(rgba(70, 50, 42, .16f * v)); k.lw = 6f; k.line(x(p), y(p), x(q), y(q)); k.ss(rgba(50, 34, 30, .84f * v)); k.lw = 2.1f; k.line(x(p), y(p), x(q), y(q))
@@ -358,7 +397,23 @@ internal class EveyScene : SketchScene() {
         k.saved { k.beginPath(); k.rect(300f, 1860f, 210f, cut - 1860f - up); k.clip(); k.translate(0f, -up); put(k, head) }
     }
 
-    /** Which of her six moments belongs to [t], and the second of its minute: see [EveyPlan]. */
+    /** Her lower jaw as she nibbles, open by [a]: quick little bites with her front teeth. */
+    private fun jaw(k: Sk, c: Float, s: Float, a: Float) = k.saved {
+        k.translate(402f + 126f * s, 2058f + 12f * c + 8f * a); k.rotate(.04f + .12f * a)
+        k.fs(hex(0xe6dccd)); ell(k, 0f, 4f, 27f, 12f); k.cap = Paint.Cap.ROUND
+        for (i in 0..16) { val x = -22f + i * 2.7f; val y = 4f + 11f * kotlin.math.sqrt(max(0f, 1f - pow(x / 27f, 2))); k.ss(if (i % 3 == 0) rgba(196, 180, 162, .9f) else rgba(246, 240, 230, .95f)); k.lw = 1.5f; k.line(x + 4f, y - 6f, x - 1f, y + 2.5f) }
+        k.fs(hex(0x5a282b)); ell(k, 5f, -2f, 21f, 6f); k.fs(rgba(246, 239, 226, .9f)); for (i in 0..2) ell(k, 15f + i * 3.6f, .5f, 1.6f, 2.4f); k.cap = Paint.Cap.BUTT
+    }
+
+    /** Her tongue, out by [a], from her lips at [x], [y] down onto her leg. */
+    private fun licking(k: Sk, x: Float, y: Float, a: Float) = k.saved {
+        k.translate(x, y); k.rotate(-.85f)
+        val len = 34f * a; val t = path { moveTo(-13f, -8f); bezTo(-14f, len * .5f, -11f, len, 0f, len); bezTo(11f, len, 13f, len * .5f, 11f, -8f); close() }
+        k.fs(k.lin(0f, -6f, 0f, len, 0f to hex(0xb9666a), 1f to hex(0xe8a19c))); k.fill(t)
+        k.ss(rgba(140, 60, 66, .5f)); k.lw = 1.8f; k.line(-.5f, 0f, -.5f, len * .72f); k.fs(rgba(255, 240, 236, .35f)); ell(k, 4f, len * .72f, 3f, 4f * a)
+    }
+
+    /** Which of her seven moments belongs to [t], and the second of its minute: see [EveyPlan]. */
     private fun moment(t: Float) = EveyPlan.shared.moment(t)
     private fun second(t: Float) = EveyPlan.shared.second(t)
 
@@ -396,8 +451,9 @@ internal class EveyScene : SketchScene() {
             1 -> if (q in 18f..23.5f) return "Dreaming"
             2 -> if (g in 0f..7.4f) return "Having a good stretch"
             3 -> if (g in 0f..7f) return "Giving you a look" else if (g in 7f..14.5f) return "Storming off" else if (g in 14.5f..21f) return "Back, now that it suits her"
-            4 -> if (g in 0f..9f) return "Turning round three times"
+            4 -> if (g in 0f..7.6f) return "Turning round twice"
             5 -> if (g in 0f..12.5f) return "Watching her ball"
+            6 -> if (g in 0f..12.5f) return "Seeing to her leg"
         }
         return if (q in 40.3f..54f) "Awake, having a look round" else "Fast asleep"
     }
@@ -421,6 +477,7 @@ internal class EveyScene : SketchScene() {
         var dig = 0f; var bow = 0f; var yawn = 0f; var turn = 0f; var circling = 0f; var reach = 0f; var push = 0f; var tilt = 0f
         var lookX = 0f; var lookY = 0f
         var petted = 0f; var nuzzleX = 0f; var nuzzleY = 0f; var over = 0f; var rub = 0f; var bliss = 0f // see [EveyPetting]
+        var groom = 0f; var nibble = 0f; var lick = 0f; var caught = 0f; var tongue = 0f; var alongX = 0f; var alongY = 0f // seeing to her leg
         var stern = 0f; var nod = 0f; var settle = 0f; var glance = 0f; var awayX = 0f; var awayY = 0f
 
         /** Which way her head leans, and how high it is carried: her ears swing after these. */
@@ -434,7 +491,7 @@ internal class EveyScene : SketchScene() {
         return 1f - kotlin.math.exp(-4.4f * x) * (cosf(4.4f * x) + sinf(4.4f * x))
     }
 
-    /** Three turns' worth of 0 to 1, setting off and stopping gently with an even pace between. */
+    /** Two turns' worth of 0 to 1, setting off and stopping gently with an even pace between. */
     private fun cruise(u: Float): Float {
         val x = clampf(u, 0f, 1f); val a = .2f; val n = 2f * a * (1f - a)
         return if (x < a) x * x / n else if (x > 1f - a) 1f - (1f - x) * (1f - x) / n else (x - a / 2f) / (1f - a)
@@ -443,7 +500,7 @@ internal class EveyScene : SketchScene() {
     /** How she is at [t]; [ago] is how long before now that is, for the clock that runs from a tap. */
     private fun pose(t: Float, ago: Float = 0f): Pose = Pose().apply {
         // A minute in her evening: sleep, one moment of her own, more sleep, then a look round and a wag.
-        // There are six moments, shuffled: digging, a dream, a yawn and a stretch, the look, three turns, her ball.
+        // There are seven moments, shuffled: digging, a dream, a yawn and a stretch, the look, two turns, her ball, her leg.
         val q = second(t); val minute = moment(t); val dreams = minute == 1
         if (dreams && q in 18f..21.4f) { val u = (q - 18f) / 3.4f; wig = sinf(PIF * u) * (.75f + .25f * sinf(q * 5f)) }
         if (dreams && q in 21f..23.5f) huff = (q - 21f) / 2.5f
@@ -457,8 +514,8 @@ internal class EveyScene : SketchScene() {
             open = max(open, .48f * wakeRamp(w, .15f, .5f) * (1f - wakeRamp(w, 2.15f, 2.5f)))
             judge = wakeRamp(w, .35f, .7f) * (1f - wakeRamp(w, 2.1f, 2.4f))
         }
-        val g = q - DIG_AT; val falls = when (minute) { 0 -> 6.2f; 2 -> 6.6f; 3 -> 20.0f; 4 -> 8.35f; else -> 0f }
-        val busy = petting.during(t - g, t - g + (if (minute == 5) 14f else falls + 1f)) // she has company
+        val g = q - DIG_AT; val falls = when (minute) { 0 -> 6.2f; 2 -> 6.6f; 3 -> 20.0f; 4 -> 7.0f; else -> 0f }
+        val busy = petting.during(t - g, t - g + (if (minute >= 5) 14f else falls + 1f)) // she has company
         if (!busy && falls > 0f && g in 0f..falls + 3.3f && (w < 0f || g > .7f)) {
             // up: she looks, gathers herself, heaves up her front end and then her rump; down: the rump goes first
             fun drop(a: Float): Float { val u = clampf((g - falls - a) / .34f, 0f, 1f); return 1f - u * u }
@@ -485,7 +542,7 @@ internal class EveyScene : SketchScene() {
                     stern = wakeRamp(g, 1.7f, 2.3f) * (1f - wakeRamp(g, 6.9f, 7.4f)); judge = wakeRamp(g, 1.9f, 2.5f) * (1f - wakeRamp(g, 7.1f, 7.5f)); open *= 1f - .14f * judge
                     if (g in 5.2f..7.0f) huff = (g - 5.2f) / 1.8f
                     nod = -9f * wakeRamp(g, 5.3f, 5.95f) * (1f - wakeRamp(g, 6.0f, 6.16f)) + 15f * wakeRamp(g, 6.0f, 6.16f) * (1f - spring(g, 6.3f, 6.9f)); tilt = -.05f * stern
-                    circling = wakeRamp(g, 7.0f, 7.25f) * (1f - wakeRamp(g, 19.5f, 19.75f))
+                    circling = wakeRamp(g, 7.0f, 7.12f) * (1f - wakeRamp(g, 19.5f, 19.62f))
                     val off = clampf((g - 9.7f) / 3.1f, 0f, 1f); val home = 1f - clampf((g - 16.3f) / 2.7f, 0f, 1f)
                     fun go(u: Float) = (if (u < .4f) u * u / .8f else u - .2f) / .8f // setting off gently
                     val far = if (g < 14.5f) go(off) else go(home)
@@ -493,7 +550,7 @@ internal class EveyScene : SketchScene() {
                     settle = min1(kotlin.math.abs(turn) / 1.2f); glance = wakeRamp(g, 8.55f, 8.95f) * (1f - wakeRamp(g, 9.95f, 10.35f)); judge = max(judge, glance)
                     awayX = 740f * far; awayY = -34f * ease(min1(far * 3f))
                 }
-                else -> { circling = wakeRamp(g, 1.45f, 1.7f) * (1f - wakeRamp(g, 7.95f, 8.15f)); turn = 6f * PIF * cruise((g - 1.55f) / 6.45f); settle = min1(turn / 1.2f) * min1((6f * PIF - turn) / 1.2f) }
+                else -> { circling = wakeRamp(g, 1.5f, 1.62f) * (1f - wakeRamp(g, 6.62f, 6.74f)); turn = 4f * PIF * cruise((g - 1.55f) / 5.05f); settle = ease(min1(turn / 1.3f)) * ease(min1((4f * PIF - turn) / 1.3f)) }
             }
         } else if (!busy && minute == 5 && g in 0f..14f && w < 0f) {
             // her ball: she leans out over the edge, noses it away, and watches it go and come back
@@ -503,6 +560,22 @@ internal class EveyScene : SketchScene() {
             tilt = -.32f * spring(g, 4.1f, 4.75f) * (1f - spring(g, 7.2f, 8.0f)) + .22f * spring(g, 8.6f, 9.4f) * (1f - wakeRamp(g, 10.9f, 11.9f))
             val see = clampf((ballAt(t) - BALL_X) / 770f, 0f, 1f); val watch = wakeRamp(g, .2f, .6f) * (1f - wakeRamp(g, 11.6f, 12.3f))
             lookX = watch * lerp(-4f, 6.5f, see) * (1f - .7f * reach); lookY = watch * 3f
+        } else if (!busy && minute == 6 && g in 0f..16f && w < 0f) {
+            // her leg: her head comes right round to it, she nibbles along it, licks it, sees that you have seen,
+            // has one more nibble all the same, and puts her chin back down with a sigh
+            groom = spring(g, .55f, 1.65f) * (1f - spring(g, 11.5f, 12.7f)); caught = spring(g, 8.35f, 8.95f) * (1f - spring(g, 9.75f, 10.35f))
+            fun bout(a: Float, b: Float) = wakeRamp(g, a, a + .18f) * (1f - wakeRamp(g, b - .15f, b))
+            nibble = bout(1.75f, 3.1f) + bout(3.4f, 4.75f) + bout(10.35f, 11.45f); lick = bout(5.0f, 8.25f)
+            // each lick starts low, tongue out, and is drawn up along the leg
+            val u = fmod(max(0f, g - 5.0f), LICK) / LICK; val stroke = if (u < .62f) ease(u / .62f) else 1f - ease((u - .62f) / .38f)
+            tongue = lick * wakeRamp(u, .0f, .12f) * (1f - wakeRamp(u, .55f, .70f))
+            alongX = nibble * (9f * sinf(g * 2.6f) + 1.6f * sinf(g * 41f)) + lick * (20f * stroke - 12f); alongY = nibble * 2.8f * sinf(g * 46f) + lick * (9f - 17f * stroke)
+            lift = max(lift, .30f * sinf(PIF * clampf((g - .1f) / 1.5f, 0f, 1f)) + .45f * caught + .30f * sinf(PIF * clampf((g - 11.5f) / 1.3f, 0f, 1f)))
+            open = max(open, wakeRamp(g, 0f, .3f) * (1f - wakeRamp(g, 12.5f, 13.6f)) * (1f - .42f * nibble - .55f * lick))
+            tilt = groom * (1f - .85f * caught) * (.40f + .016f * nibble * sinf(g * 46f + .8f) + lick * (.05f - .10f * stroke))
+            // caught: she looks at you, at her leg, and back at you
+            tilt += .13f * caught; lookX = caught * (7f * wakeRamp(g, 9.0f, 9.1f) * (1f - wakeRamp(g, 9.4f, 9.5f))); lookY = caught * 3f * wakeRamp(g, 9.0f, 9.1f) * (1f - wakeRamp(g, 9.4f, 9.5f))
+            if (g in 13.4f..15.6f) huff = (g - 13.4f) / 2.2f
         }
         val p = if (tapped >= 0f) tapped - ago else -1f
         if (p >= 0f && stand == 0f) {
@@ -533,13 +606,16 @@ internal class EveyScene : SketchScene() {
         val p = pose(t); val g = second(t) - DIG_AT; val ph = g * 6.28f * 2.6f; var step = g * 8.2f
         // she stops to look round: her feet stay where they are until she is done
         if (moment(t) == 3) step = 8.2f * (g - (clampf(g, 8.75f, 9.75f) - 8.75f))
+        // how fast she is going round, and along, for each radian of her stepping
+        var spin = 0f; var pace = 0f
+        if (p.circling > 0f) { val b = pose(t - .04f, .04f); if (moment(t) == 4) { step = p.turn * GAIT; spin = .78f / GAIT * min1(kotlin.math.abs(p.turn - b.turn) / .02f) } else { spin = clampf((p.turn - b.turn) / (.04f * 8.2f), -.3f, .3f); pace = clampf((p.awayX - b.awayX) / (.04f * 8.2f), -40f, 40f) * (if (cosf(p.turn) < 0f) -1f else 1f) } }
         // Her ears and tail follow what her head and body did a moment ago, swinging a little before they hang still.
         var swing = 0f; var flare = 0f; var trail = 0f; var last = p
         for (i in 1..8) {
             val e = pose(t - i * .06f, i * .06f); val s = (i - .5f) * .06f; val f = kotlin.math.exp(-5.5f * s) * cosf(9f * s)
             swing += (last.lean - e.lean) * f; flare += (last.high - e.high) * f; trail += (last.turn - e.turn) * f; last = e
         }
-        val hang = .30f * p.lean + .95f * swing; val spread = clampf(-.0052f * flare, -.12f, .55f)
+        val hang = .30f * p.lean + .95f * swing + .55f * p.groom * p.tilt; val spread = clampf(-.0052f * flare, -.12f, .55f)
         val huffU = p.huff
         val breath = if (huffU < 0f) 0f else if (huffU < .45f) .05f * ease(huffU / .45f) else .05f * (1f - ease(min1((huffU - .45f) / .25f)))
         val wagging = sinf(t * 9f + .5f * sinf(t * 2.3f))
@@ -564,19 +640,23 @@ internal class EveyScene : SketchScene() {
                 if (p.dig > 0f) { k.translate(402f, 2000f); k.rotate(-.10f * p.dig + .03f * sinf(ph) * p.dig); k.scale(1f, 1f - .07f * p.dig); k.translate(-402f, -2000f) }
                 k.translate(402f, 2060f); k.rotate(-.07f + .09f * p.lift + jig * 2f + .34f * p.reach - .10f * p.push); k.translate(-402f, -2060f)
                 if (p.tilt != 0f) { k.translate(402f, 2030f); k.rotate(p.tilt); k.translate(-402f, -2030f) }
-                if (p.lift < .98f && p.up == 0f && p.reach < .05f && p.over == 0f) { k.fs(rgba(60, 42, 28, .30f * clampf(1f - p.lift, 0f, 1f))); ell(k, 402f, 2096f, 36f, 6f) }
+                if (p.lift < .98f && p.up == 0f && p.reach < .05f && p.over == 0f) { k.fs(rgba(60, 42, 28, .30f * clampf(1f - p.lift, 0f, 1f) * clampf(1f - 4f * p.groom, 0f, 1f))); ell(k, 402f, 2096f, 36f, 6f) }
                 val c = cosf(yaw); val s = sinf(yaw)
                 fun ear(l: Part, x: Float, side: Float) = k.saved {
                     // hung from the side of her skull, so it comes round with it
-                    k.translate(402f + side * 56f * c - 16f * s, 1918f + 7f * side * -s); k.rotate(-side * earFlick * (if (c < 0f) -1f else 1f) - hang + (if (side < 0f) 1.75f else -1.45f) * over); k.scale((if (c < 0f) -1f else 1f) * (1f + .28f * s * s), 1f); k.translate(-x, -1918f); put(k, l)
+                    k.translate(402f + side * 56f * c - 16f * s, 1918f + 7f * side * -s); k.rotate(-side * earFlick * (if (c < 0f) -1f else 1f) - hang + (if (side < 0f) 1.75f else -1.45f) * over); k.scale((if (c < 0f) -1f else 1f) * (if (side * s > 0f) 1f - .72f * s * s else 1f + .28f * s * s), 1f); k.translate(-x, -1918f); put(k, l)
                 }
-                if (s > .3f) ear(earFar, 458f, 1f); if (s < -.3f) ear(earNear, 344f, -1f)
+                // the ear on the far side hangs behind her cheek as soon as she turns
+                val aside = clampf((kotlin.math.abs(s) - .04f) / .16f, 0f, 1f)
+                if (aside > 0f) { if (s > 0f) ear(earFar, 458f, 1f) else ear(earNear, 344f, -1f) }
                 val round = wakeRamp(kotlin.math.abs(yaw), .03f, .14f)
                 // turned from you it is her head in the round, from the pictures of it at every few degrees
                 val seen = if (round < 1f) min1(round * 2f) * al else al
                 if (round > 0f && c < 0f) k.saved { nose(k, yaw, seen) } // beyond her muzzle, as she looks away
+                if (p.nibble > .02f && s > 0f) jaw(k, c, s, p.nibble * (.5f + .5f * sinf(g * 46f)))
+                if (p.tongue > .02f && s > 0f) licking(k, 402f + 150f * s, 2060f + .12f * 150f * c, p.tongue)
                 if (round > 0f) k.saved { k.translate(402f, 0f); k.scale(if (yaw > 0f) -1f else 1f, 1f); k.translate(-580f, 0f); turned(k, headTurns, 90f - kotlin.math.abs(yaw) * 180f / PIF, seen, true) }
-                if (round > 0f) k.saved { mouth(k, yaw, seen); val near = clampf((c + .55f) / .25f, 0f, 1f); if (near > 0f) nose(k, yaw, seen * near) }
+                if (round > 0f) k.saved { mouth(k, yaw, seen); val near = clampf((c + .36f) / .08f, 0f, 1f); if (near > 0f) nose(k, yaw, seen * near) }
                 k.alpha = al
                 if (round < 1f) k.saved {
                     // on the huff her cheeks puff out a little
@@ -586,23 +666,29 @@ internal class EveyScene : SketchScene() {
                     val grim = max(p.stern * p.judge, p.glance) * (1f - round); if (grim > 0f) unsmiling(k, grim)
                 }
                 k.saved { k.translate(0f, -12f * max(p.yawn, .34f * p.rub)); eyes(k, p.open, p.judge, p.lookX, p.lookY, yaw, p.bliss) }
-                if (s <= .3f) ear(earFar, 458f, 1f); if (s >= -.3f) ear(earNear, 344f, -1f)
+                k.alpha = al * (if (s > 0f) 1f - aside else 1f); if (s <= 0f || aside < 1f) ear(earFar, 458f, 1f); k.alpha = al * (if (s < 0f) 1f - aside else 1f); if (s >= 0f || aside < 1f) ear(earNear, 344f, -1f); k.alpha = al
             }
             // she stays solid: the standing dog is whole underneath while the lying one fades away over her
             if (p.stand > 0f && p.circling < 1f) standing(k, t, p, ph, upWag)
             if (p.circling > 0f && p.awayX < 735f) k.saved {
-                k.translate(p.awayX, p.awayY)
+                // going round, she keeps to the middle of the bed, so there is room for her nose
+                k.translate(p.awayX + (if (moment(t) == 4) 36f * cosf(p.turn) * p.settle else 0f), p.awayY)
                 if (p.circling >= 1f) { k.alpha = 1f - wakeRamp(p.awayX, 0f, 160f); put(k, shade); k.alpha = 1f }
                 // the side of the bed is higher than its middle
-                val rise = { x: Float -> if (p.awayX > 0f) -88f * wakeRamp(x + p.awayX, 720f, 850f) else 0f }
-                turning(k, p.turn, step, p.circling, upWag, rise) { c, s, al ->
+                val rise = { x: Float -> -112f * wakeRamp(x + p.awayX, 690f, 830f) * ease(min1(p.awayX / 130f)) }
+                // and a foot is either in the bed or up on its side
+                val rim = { x: Float -> -104f * wakeRamp(x + p.awayX, 750f, 785f) * min1(p.awayX / 8f) }
+                turning(k, p.turn, step, spin, pace, p.circling, upWag, rise, rim) { c, s, al ->
                 // she watches you for as long as she can, then her head comes round with the rest of her
                 val way = kotlin.math.atan2(-c, s); val far = kotlin.math.abs(way) / PIF
                 val settle = p.settle
                 val out = 34f * wakeRamp(-kotlin.math.abs(s + .30f), -.45f, -.05f) * settle * (if (c < 0f) 1f else -1f)
                 // turned side on, her head is set back a little, so her muzzle has room
                 val yaw = (if (way < 0f) -1f else 1f) * PIF * far * kotlin.math.sqrt(far) * settle * (1f - .62f * p.glance)
-                drawHead(224f * (1f - c) + out + 46f * p.glance - 46f * sinf(yaw), (if (s > 0f) 40f * s else 22f * s) - 12f * p.glance, yaw, al)
+                // nearer to you it is a little larger; and going round she carries it low, nodding with her steps
+                val low = if (moment(t) == 4) (13f + 3f * sinf(step * 2f + .6f)) * settle else 0f
+                k.saved { val hx = 356f + 224f * (1f - c); k.translate(hx, 1840f); k.scale(1f + .09f * s * settle); k.translate(-hx, -1840f)
+                drawHead(224f * (1f - c) + out + 46f * p.glance - (if (moment(t) == 4 || p.turn > 0f) 28f else 46f) * sinf(yaw), (if (s > 0f) 34f * s else 22f * s) - 12f * p.glance + low, yaw, al) }
                 }
             }
             if (p.over > 0f && p.stand == 0f) bellyUp(k, t, p)
@@ -615,6 +701,9 @@ internal class EveyScene : SketchScene() {
             k.saved { k.translate(0f, 7f * p.thud); put(k, front); k.translate(2.5f * sinf(ph * 2f) * p.dig, 2f * sinf(ph) * p.dig); put(k, drape) }
             fluff(k, t, max(p.dig, .8f * max(0f, p.thud)))
             val paws = clampf(1.5f - 1.7f * p.tuck, 0f, 1f)
+            // the leg she is seeing to comes up a little to meet her, and is tugged about
+            fun hindLeg(l: Part) = k.saved { k.translate(p.wig * sinf(t * 15f) * 4f + 40f * p.tuck - 6f * p.groom + p.alongX * .20f, -34f * p.tuck - 6f * p.groom + p.alongY * .30f); k.translate(690f, 2090f); k.rotate(.05f * p.groom); k.translate(-690f, -2090f); put(k, l) }
+            if (paws > 0f && lying > .02f) { k.alpha = paws * lying; hindLeg(shank); k.alpha = 1f }
             if (p.stand < .98f) {
                 // her tail lies over the edge, and thumps it
                 k.alpha = 1f - p.stand
@@ -623,14 +712,21 @@ internal class EveyScene : SketchScene() {
             if (paws > 0f) {
                 // her paws draw in under her as she gets up, slide out again as she lands, and paddle as she dreams
                 k.alpha = paws; val inX = 40f * p.tuck; val inY = -34f * p.tuck
-                k.saved { k.translate(p.wig * sinf(t * 15f) * 4f + inX, inY); put(k, hpaw) }
+                hindLeg(hpaw)
                 k.saved { k.translate(inX, inY); put(k, leg1); put(k, leg2) }
                 fun paddle(l: Part, u: Float) = k.saved { k.translate(p.wig * sinf(u) * 6f + inX, -p.wig * (.5f + .5f * sinf(u)) * 5f + inY); put(k, l) }
                 paddle(paw1, t * 12f); paddle(paw2, t * 12f + 2.2f)
             }
             k.alpha = 1f
             if (p.reach > .02f) k.saved { k.alpha = min1(p.reach * 4f); k.translate(430f, 1960f); k.scale(.45f + .55f * p.reach); k.translate(-430f, -1960f); put(k, reachP); k.alpha = 1f }
-            if (p.circling == 0f) drawHead(0f, 0f, 0f, 1f)
+            if (p.circling == 0f && p.groom <= .001f) drawHead(0f, 0f, 0f, 1f)
+            if (p.groom > .001f) {
+                // her neck bends round over her shoulder after her head
+                k.saved { k.alpha = wakeRamp(p.groom, .25f, .85f) * (1f - .55f * p.caught); k.translate(-40f * (1f - min1(p.groom)) + p.alongX * .4f, 12f * (1f - min1(p.groom)) - 10f * p.caught + p.alongY * .4f); put(k, bend); k.alpha = 1f }
+                // round to her leg in an arc, up and over her shoulder; when she is caught it comes half way back
+                val at = p.groom * (1f - .30f * p.caught); val arc = sinf(PIF * min1(p.groom))
+                drawHead(130f * at + p.alongX * p.groom, -26f * arc - 45f * at + p.alongY * p.groom, max(0f, 1.18f * p.groom * (1f - p.caught)), 1f)
+            }
             // the huff: a soft breath blown out of her nose
             if (p.huff > .45f) k.saved {
                 k.translate(-46f * p.front, -170f * p.front)
@@ -653,6 +749,10 @@ internal class EveyScene : SketchScene() {
     }
 
     private val DIG_AT = 12f
+    /** How long one lick takes. */
+    private val LICK = .65f
+    /** How far her stepping runs for each radian she turns: seven short steps to a turn. */
+    private val GAIT = 7f
     private val BALL_X = 150f
     private val BALL_Y = 2085f
 
@@ -668,7 +768,7 @@ internal class EveyScene : SketchScene() {
     /** Whether nothing has her up or looking about, so the z's may drift. */
     private fun dozing(t: Float): Boolean {
         val g = second(t) - DIG_AT
-        return tapped < 0f && !petting.during(t, t) && when (moment(t)) { 0, 2 -> g !in 0f..9.3f; 3 -> g !in 0f..22.8f; 4 -> g !in 0f..11.6f; 5 -> g !in 0f..13.4f; else -> true }
+        return tapped < 0f && !petting.during(t, t) && when (moment(t)) { 0, 2 -> g !in 0f..9.3f; 3 -> g !in 0f..22.8f; 4 -> g !in 0f..10.2f; 5, 6 -> g !in 0f..13.6f; else -> true }
     }
 
     private fun min1(v: Float) = if (v > 1f) 1f else v
