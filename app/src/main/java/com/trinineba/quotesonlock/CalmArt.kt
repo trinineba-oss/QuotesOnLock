@@ -76,12 +76,12 @@ internal object CalmArt {
         when (theme) {
             AppTheme.CANDLE, AppTheme.FIREFLIES, AppTheme.LANTERNS, AppTheme.LEAVES, AppTheme.BLOSSOM, AppTheme.SEA, AppTheme.MOUNTAINS -> SketchArt.draw(theme, canvas, w, h, t)
             AppTheme.CLOUDS -> clouds(canvas, w, h, t, d)
-            AppTheme.SNOW, AppTheme.LAVENDER, AppTheme.WAVES, AppTheme.L_BLOSSOM, AppTheme.L_LANTERNS, AppTheme.L_MEADOW, AppTheme.L_CANDLE, AppTheme.L_SPACE, AppTheme.L_KISS ->
+            AppTheme.SNOW, AppTheme.LAVENDER, AppTheme.WAVES, AppTheme.L_BLOSSOM, AppTheme.L_LANTERNS, AppTheme.L_MEADOW, AppTheme.L_CANDLE, AppTheme.L_SPACE, AppTheme.L_KISS, AppTheme.P_SUNFLOWERS ->
                 if (!LivingPaintArt.draw(appContext, theme, canvas, w, h, t)) canvas.drawColor(fallback(theme))
             AppTheme.BAMBOO -> bamboo(canvas, w, h, t, d)
             AppTheme.ZEN -> zen(canvas, w, h, t, d)
             AppTheme.BOOK -> book(canvas, w, h, t, d)
-            AppTheme.P_TETONS, AppTheme.P_MAROON, AppTheme.P_BIGSUR, AppTheme.P_MONUMENT, AppTheme.P_LAKEDUSK, AppTheme.P_AUTUMN, AppTheme.P_SNOW, AppTheme.P_SUNFLOWERS, AppTheme.P_PLAINS ->
+            AppTheme.P_TETONS, AppTheme.P_MAROON, AppTheme.P_BIGSUR, AppTheme.P_MONUMENT, AppTheme.P_LAKEDUSK, AppTheme.P_AUTUMN, AppTheme.P_SNOW, AppTheme.P_PLAINS ->
                 if (!PaintedArt.draw(appContext, theme, canvas, w, h, t)) canvas.drawColor(fallback(theme))
             else -> Unit
         }

@@ -344,7 +344,7 @@ enum class AppTheme(
         0xFFFFFFFF.toInt(), 0xFFCFE0F5.toInt(),
     ),
     P_SUNFLOWERS(
-        "paint_sunflowers", "Sunflower field", "A slow, gentle drift", R.drawable.notif_frame_paint_sunflowers, 0xFF1A2414.toInt(),
+        "paint_sunflowers", "Sunflower field", "Flowers swaying in the breeze", R.drawable.notif_frame_paint_sunflowers, 0xFF1A2414.toInt(),
         0xFFFFFFFF.toInt(), 0xFFF7D454.toInt(),
     ),
     P_PLAINS(

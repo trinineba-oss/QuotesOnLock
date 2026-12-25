@@ -26,6 +26,7 @@ import kotlin.random.Random
  * Living paintings: three oil-painted scenes that move like the real thing.
  *
  * - Lavender field: gusts of wind roll across the rows, bending them and catching the light as they pass.
+ * - Sunflower field: the breeze goes across the rows, and each near flower nods on its own stem as it passes.
  * - Snowy night: snow falls at three depths over moonlit pines at dusk, swung by the wind, with glints on the drifts.
  * - Waves at sunrise: the painting's own surf runs up the sand, slows and slides back, a little differently each time,
  *   leaving the sand dark and wet for a moment.
@@ -53,6 +54,7 @@ internal object LivingPaintArt {
         AppTheme.L_CANDLE -> R.drawable.living_candle
         AppTheme.L_SPACE -> R.drawable.living_space
         AppTheme.L_KISS -> R.drawable.living_kiss
+        AppTheme.P_SUNFLOWERS -> R.drawable.paint_sunflowers
         else -> null
     }
 
@@ -158,6 +160,7 @@ internal object LivingPaintArt {
         oy = (h - b.height * sc) / 2f + h * 0.012f * cos(2 * PI * t / 71.0).toFloat()
         when (theme) {
             AppTheme.LAVENDER -> lavender(canvas, b, w, h, t)
+            AppTheme.P_SUNFLOWERS -> sunflowers(canvas, b, w, h, t)
             AppTheme.SNOW -> { plain(canvas, b); snow(canvas, w, h, t) }
             AppTheme.L_BLOSSOM -> blossom(canvas, b, w, h, t)
             AppTheme.L_LANTERNS -> lanterns(canvas, b, w, h, t)
@@ -208,7 +211,7 @@ internal object LivingPaintArt {
     private const val FIELD_TOP = 0.38f
 
     private fun lavender(c: Canvas, b: Bitmap, w: Float, h: Float, t: Float, fieldTop: Float = FIELD_TOP) {
-        val travel = (t * 0.13f) % 2.2f
+        val travel = gustAt(t * 0.13f)
         val strength = 0.6f + 0.4f * noise(t * 0.2f, 9)
         mesh(b.width, b.height) { x, y, v, out, i ->
             val k = ((v - fieldTop) / (1f - fieldTop)).coerceIn(0f, 1f)
@@ -221,11 +224,128 @@ internal object LivingPaintArt {
         }
         c.drawBitmapMesh(b, MW, MH, verts, 0, null, 0, paint)
         // The light on the tops of the flowers as the gust passes.
+        gustLight(c, w, h, travel, strength, oy + fieldTop * b.height * sc, 0xFFF2FF, 0.10f)
+    }
+
+    /** Where a gust is on its way across: it starts out of sight on one side and ends out of sight on the other. */
+    private fun gustAt(way: Float): Float = (way + 1f) % 3.2f - 1f
+
+    private fun gustLight(c: Canvas, w: Float, h: Float, travel: Float, strength: Float, top: Float, colour: Int, most: Float) {
         val fx = w * (0.5f + travel - 0.3f) / 1.6f
-        val top = oy + fieldTop * b.height * sc
-        fill.shader = LinearGradient(fx - w * 0.35f, 0f, fx + w * 0.35f, 0f, intArrayOf(0x00FFF2FF, (((0.10f * strength) * 255).toInt() shl 24) or 0xFFF2FF, 0x00FFF2FF), null, Shader.TileMode.CLAMP)
+        fill.shader = LinearGradient(fx - w * 0.35f, 0f, fx + w * 0.35f, 0f, intArrayOf(colour, ((most * strength * 255).toInt() shl 24) or colour, colour), null, Shader.TileMode.CLAMP)
         c.drawRect(0f, top, w, h, fill)
         fill.shader = null
+    }
+
+    // ---- sunflowers: each near flower nods on its own stem as the breeze goes by ------------------------------
+
+    /** The flowers near enough to tell apart: centre (shares of the painting's width and height) and radius (of its width). */
+    private val heads = floatArrayOf(
+        0.000f, 0.609f, 0.089f, 0.051f, 0.579f, 0.064f, 0.285f, 0.531f, 0.076f, 0.310f, 0.597f, 0.093f, 0.455f, 0.612f, 0.076f,
+        0.529f, 0.585f, 0.070f, 0.553f, 0.644f, 0.099f, 0.662f, 0.641f, 0.079f, 0.746f, 0.566f, 0.079f, 0.885f, 0.574f, 0.079f,
+        0.996f, 0.638f, 0.070f, 0.987f, 0.582f, 0.057f, 0.089f, 0.482f, 0.064f, 0.166f, 0.442f, 0.064f, 0.283f, 0.414f, 0.057f,
+        0.350f, 0.488f, 0.064f, 0.544f, 0.422f, 0.054f, 0.403f, 0.438f, 0.038f, 0.731f, 0.453f, 0.061f, 0.809f, 0.442f, 0.045f,
+        0.874f, 0.429f, 0.048f, 0.981f, 0.459f, 0.036f, 0.966f, 0.398f, 0.038f, 0.924f, 0.365f, 0.048f, 0.841f, 0.362f, 0.046f,
+        0.704f, 0.374f, 0.041f, 0.628f, 0.352f, 0.041f, 0.701f, 0.352f, 0.036f, 0.403f, 0.381f, 0.048f, 0.359f, 0.415f, 0.036f,
+        0.242f, 0.365f, 0.036f, 0.070f, 0.372f, 0.048f, 0.149f, 0.384f, 0.043f, 0.023f, 0.348f, 0.041f, 0.006f, 0.400f, 0.032f,
+        0.369f, 0.333f, 0.048f, 0.417f, 0.329f, 0.033f, 0.515f, 0.325f, 0.036f, 0.264f, 0.314f, 0.047f, 0.099f, 0.306f, 0.034f,
+        0.055f, 0.288f, 0.038f, 0.648f, 0.306f, 0.036f, 0.764f, 0.296f, 0.038f, 0.898f, 0.326f, 0.032f, 0.594f, 0.286f, 0.038f,
+        0.789f, 0.348f, 0.033f, 0.994f, 0.294f, 0.032f, 0.915f, 0.281f, 0.036f, 0.494f, 0.266f, 0.032f, 0.099f, 0.259f, 0.031f,
+        0.176f, 0.286f, 0.033f, 0.306f, 0.272f, 0.033f, 0.217f, 0.250f, 0.032f, 0.348f, 0.237f, 0.032f, 0.403f, 0.238f, 0.031f,
+        0.169f, 0.222f, 0.032f, 0.522f, 0.219f, 0.031f, 0.656f, 0.471f, 0.048f, 0.557f, 0.385f, 0.046f, 0.624f, 0.426f, 0.038f,
+    )
+    private val headCount = heads.size / 3
+    private val headLag = Random(21).let { r -> FloatArray(headCount) { r.nextFloat() - 0.5f } }
+    private const val SW_COLS = 44
+    private const val SW_ROWS = 96
+    private const val SUN_TOP = 0.036f    // the field's far edge
+    private val sunVerts by lazy { FloatArray((SW_COLS + 1) * (SW_ROWS + 1) * 2) }
+
+    /**
+     * Which flowers carry each point of the mesh, worked out once: a flower's face goes with it whole, its stem less and
+     * less toward the ground, and a stem behind another flower's face doesn't pull on that face.
+     */
+    private class Hold(val from: IntArray, val head: IntArray, val face: FloatArray, val all: FloatArray)
+
+    private val holds by lazy {
+        val from = IntArray((SW_COLS + 1) * (SW_ROWS + 1) + 1); val head = ArrayList<Int>(); val face = ArrayList<Float>(); val all = ArrayList<Float>()
+        val tall = 3120f / 1440f
+        val f = FloatArray(headCount); val st = FloatArray(headCount)
+        var n = 0
+        for (r in 0..SW_ROWS) for (col in 0..SW_COLS) {
+            from[n++] = head.size
+            for (i in 0 until headCount) {
+                val qx = (col / SW_COLS.toFloat() - heads[i * 3]) / heads[i * 3 + 2]
+                val qy = (r / SW_ROWS.toFloat() - heads[i * 3 + 1]) * tall / heads[i * 3 + 2]
+                f[i] = 1f - smooth(1.0f, 1.75f, kotlin.math.sqrt(qx * qx + qy * qy))
+                st[i] = if (qy <= 0f) 0f else (1f - smooth(0.5f, 1.5f, abs(qx))) * (1f - smooth(0.8f, 3.8f, qy))
+            }
+            var sum = 0f
+            val first = head.size
+            for (i in 0 until headCount) {
+                var stem = st[i]
+                if (stem > 0f) for (j in 0 until headCount) if (j != i) stem *= 1f - f[j]
+                val a = max(f[i], stem)
+                if (a > 0.004f) { head += i; face += f[i]; all += a; sum += a }
+            }
+            if (sum > 1f) for (j in first until head.size) { all[j] = all[j] / sum; face[j] = face[j] / sum }
+        }
+        from[n] = head.size
+        Hold(from, head.toIntArray(), face.toFloatArray(), all.toFloatArray())
+    }
+    private val headMove = FloatArray(headCount * 3)
+    // neighbours in the far rows are not quite in step
+    private val uneven = FloatArray(SW_COLS + 1) { 1.2f * noise(it / SW_COLS.toFloat() * 13f, 41) }
+    private val unevenDown = FloatArray(SW_ROWS + 1) { 1.2f * noise(it / SW_ROWS.toFloat() * 24f, 43) }
+
+    private fun sunflowers(c: Canvas, b: Bitmap, w: Float, h: Float, t: Float) {
+        val bw = b.width * sc; val bh = b.height * sc
+        val travel = gustAt(t * 0.105f)
+        val strength = 0.65f + 0.35f * noise(t * 0.13f, 9)
+        /** How hard the breeze blows at [u], [v] now: always a little, more as a gust goes by. */
+        fun breeze(u: Float, v: Float): Float = 0.42f + 0.75f * strength * exp(-((u * 1.6f - travel - 0.2f + 0.35f * (v - 0.4f)) / 0.45f).pow(2))
+        val turn = 2f * PI.toFloat() / 4.4f * t
+        for (i in 0 until headCount) {
+            val u = heads[i * 3]; val v = heads[i * 3 + 1]; val r = heads[i * 3 + 2] * bw
+            val g = breeze(u, v)
+            val ph = turn - 2.4f * u - 3.2f * v + 1.1f * headLag[i] + 0.5f * noise(t * 0.06f + i * 3.7f, 31)
+            val dx = r * 0.23f * g * (0.35f + sin(ph) + 0.22f * sin(ph * 2.3f + i))
+            headMove[i * 3] = dx
+            headMove[i * 3 + 1] = r * 0.055f * g * sin(ph * 2f + 0.8f) + dx * dx / (7f * r)     // a stem that leans is a little shorter
+            headMove[i * 3 + 2] = dx / (3.4f * r) + 0.03f * g * sin(ph - 0.9f)                    // the face tips, a beat behind
+        }
+        val hold = holds; val out = sunVerts
+        var i = 0; var n = 0
+        for (row in 0..SW_ROWS) {
+            val v = row / SW_ROWS.toFloat(); val y = oy + v * bh
+            val near = ((v - SUN_TOP) / 0.5f).coerceIn(0f, 1f)
+            val foot = 1f - 0.8f * smooth(0.62f, 0.98f, v)
+            for (col in 0..SW_COLS) {
+                val u = col / SW_COLS.toFloat(); val x = ox + u * bw
+                var dx = 0f; var dy = 0f; var held = 0f
+                for (k in hold.from[n] until hold.from[n + 1]) {
+                    val j = hold.head[k]; val a = hold.all[k]; val fa = hold.face[k]; val an = headMove[j * 3 + 2]
+                    held += a
+                    dx += a * headMove[j * 3] - fa * an * (y - oy - heads[j * 3 + 1] * bh)
+                    dy += a * headMove[j * 3 + 1] + fa * an * (x - ox - heads[j * 3] * bw)
+                }
+                val rest = 1f - held.coerceAtMost(1f)
+                if (rest > 0f && near > 0f) {
+                    // the far rows and the leaves: the same breeze, smaller with distance and toward the ground
+                    val g = breeze(u, v)
+                    val ph = turn - 2.4f * u - 3.2f * v + uneven[col] + unevenDown[row]
+                    dx += rest * near * foot * 6.5f * s * g * (0.35f + sin(ph))
+                    dy += rest * near * 1.7f * s * g * sin(ph * 1.7f + u * 17f + v * 29f)
+                }
+                out[i] = x + dx; out[i + 1] = y + dy
+                // the painting's own edge never comes into the picture
+                if (col == 0) out[i] = kotlin.math.min(out[i], 0f) else if (col == SW_COLS) out[i] = max(out[i], w)
+                if (row == SW_ROWS) out[i + 1] = max(out[i + 1], h)
+                i += 2; n++
+            }
+        }
+        c.drawBitmapMesh(b, SW_COLS, SW_ROWS, out, 0, null, 0, paint)
+        gustLight(c, w, h, travel, strength, oy + SUN_TOP * bh, 0xFFE9A0, 0.09f)
     }
 
     // ---- snow: three depths of flakes, swung by gusts; glints on the drifts ----------------------------------
