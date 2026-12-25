@@ -108,6 +108,20 @@ class QuotePrefs(context: Context) {
         get() = prefs.getBoolean("animate_background", true)
         set(value) = prefs.edit().putBoolean("animate_background", value).apply()
 
+    /** Whether a cartoon Van Gogh may turn up in a few pictures now and then (see [VincentVisits]). */
+    var vincentVisits: Boolean
+        get() = prefs.getBoolean("vincent_visits", true)
+        set(value) = prefs.edit().putBoolean("vincent_visits", value).apply()
+
+    /** The day (epoch day) of his last visit, and the last quote that had its chance of bringing him. */
+    var vincentDay: Long
+        get() = prefs.getLong("vincent_day", 0L)
+        set(value) = prefs.edit().putLong("vincent_day", value).apply()
+
+    var vincentQuote: Int
+        get() = prefs.getInt("vincent_quote", 0)
+        set(value) = prefs.edit().putInt("vincent_quote", value).apply()
+
     /** Whether the live wallpaper draws today's quote on top of the artwork. */
     var wallpaperShowQuote: Boolean
         get() = prefs.getBoolean("wallpaper_show_quote", true)

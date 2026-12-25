@@ -743,6 +743,7 @@ private fun QuotesScreen(
         current = quote
         canGoBack = repo.hasPrevious()
         QuoteWake.wakeInApp()
+        VincentVisits.newQuoteInApp(prefs, theme, quote.text, moving = animate && Motion.allowed(context))
         if (enabled) QuoteNotifier.show(context, quote)
     }
 
@@ -2565,6 +2566,20 @@ private fun QuotesScreen(
                             String.format(java.util.Locale.US, "%.2f", motionSpeed).trimEnd('0').trimEnd('.') + "×",
                             motionSpeed, 0.25f..2f, onMotionSpeed,
                         ) { prefs.motionSpeed = motionSpeed }
+                    }
+                    if (animate && (VincentVisits.calls(theme) || lockTheme?.let { VincentVisits.calls(it) } == true)) {
+                        var visits by remember { mutableStateOf(prefs.vincentVisits) }
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Column(Modifier.weight(1f)) {
+                                Text("Van Gogh drops in")
+                                Text(
+                                    "Now and then, with a new quote. Never more than once a day.",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                            Switch(checked = visits, onCheckedChange = { visits = it; prefs.vincentVisits = it })
+                        }
                     }
                 }
                 if (theme == AppTheme.AURORA || lockTheme == AppTheme.AURORA) {

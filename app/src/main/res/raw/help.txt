@@ -280,6 +280,7 @@ N|For everything else, tap "Text, card and more", or go to Settings › Appearan
 N|Picture picks the theme. Text and card sets the card, the font, its size and colour.
 N|Lock screen gives the lock screen, widget and Haven their own themes. How quotes are read aloud is in Settings › Reading voice.
 P|A small preview stays at the top while you change things.
+P|In Starry Night, Van Gogh's clouds, Sunflower field and Lavender field, a new quote now and then brings a small cartoon Van Gogh along, for a few seconds and never more than once a day. In Starry Night he only visits the live wallpaper. "Van Gogh drops in" under Appearance › Picture › Movement turns him off.
 GO|Appearance|appearance:0
 R|timeofday,locktheme
 
@@ -324,6 +325,7 @@ T|Quotes and authors|Settings › Quotes and authors|page:quotes|writers authors
 T|Theme|Appearance › Picture|appearance:0|theme picture painting background|
 T|Follow the time of day|Appearance › Picture|appearance:0|time day dawn dusk night|
 T|Dim at night|Appearance › Picture|appearance:0|dim dark night darker|
+T|Van Gogh drops in|Appearance › Picture › Movement|appearance:0|vincent van gogh cartoon visitor surprise painter|
 T|Random theme|Today › the palette, or Appearance › Picture|appearance:0|random surprise shuffle auto-change favourite|
 T|Card opacity and soft edge|Appearance › Text and card|appearance:1|card opacity transparent see through soft edge|
 T|Font, size and colour|Appearance › Text and card|appearance:1|font text size bigger smaller colour color typeface|

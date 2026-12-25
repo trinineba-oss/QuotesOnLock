@@ -839,6 +839,24 @@ fun ThemedBackground(theme: AppTheme, animate: Boolean, auroraIntensity: Float =
     ThemeArtwork(theme, animate, auroraIntensity)
     // A new quote wakes the painted, photographed and shader scenes (the drawn ones wake themselves).
     if (animate && WakeArt.has(theme)) WakeOverlay(theme)
+    if (animate && VincentVisits.calls(theme, app = true)) VincentOverlay(theme)
+}
+
+/** Draws Van Gogh's visit to [theme] (see [VincentVisits]) over its artwork while there is one. */
+@Composable
+private fun VincentOverlay(theme: AppTheme) {
+    val visit by VincentVisits.inApp
+    val v = visit?.takeIf { it.theme == theme } ?: return
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val u = remember(v) { mutableFloatStateOf(VincentVisits.progress(v)) }
+    LaunchedEffect(v) {
+        while (u.floatValue >= 0f) withFrameNanos { u.floatValue = VincentVisits.progress(v) }
+    }
+    if (u.floatValue < 0f) return
+    Canvas(Modifier.fillMaxSize()) {
+        val t = u.floatValue
+        drawIntoCanvas { VincentVisits.draw(context, theme, it.nativeCanvas, size.width, size.height, t, v.up) }
+    }
 }
 
 /** Plays [theme]'s wake (see [QuoteWake]) over its artwork each time the app shows a new quote. */

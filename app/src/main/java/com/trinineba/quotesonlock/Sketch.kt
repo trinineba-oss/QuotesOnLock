@@ -85,7 +85,7 @@ internal class Rnd(seed: Int) {
 }
 
 /** How a draw combines with what is already there. */
-internal enum class Op { OVER, LIGHTER, SCREEN, MULTIPLY, DST_OUT, SRC_IN, CLEAR, SOFT_LIGHT, DST_IN }
+internal enum class Op { OVER, LIGHTER, SCREEN, MULTIPLY, DST_OUT, SRC_IN, CLEAR, SOFT_LIGHT, DST_IN, SRC_ATOP }
 
 /** A bitmap laid out in design units: [w] x [h] units at [px] pixels per unit. */
 internal class Layer(val bmp: Bitmap, val w: Float, val h: Float, val px: Float)
@@ -220,6 +220,8 @@ internal class Sk(var cv: Canvas, var target: Bitmap? = null) {
     /** How far along the dash pattern each stroke starts (the sketches' `lineDashOffset`); not saved with [save]. */
     var dashPhase = 0f
     val path = SPath()
+    /** Whether a [save] is still waiting for its [restore]. */
+    val pending: Boolean get() = stack.isNotEmpty()
 
     /** Starts a fresh frame on [canvas]: default styles, empty path. */
     fun reset(canvas: Canvas) {
@@ -504,6 +506,7 @@ internal class Sk(var cv: Canvas, var target: Bitmap? = null) {
         val srcIn = PorterDuffXfermode(PorterDuff.Mode.SRC_IN)
         val dstIn = PorterDuffXfermode(PorterDuff.Mode.DST_IN)
         val clear = PorterDuffXfermode(PorterDuff.Mode.CLEAR)
+        val srcAtop = PorterDuffXfermode(PorterDuff.Mode.SRC_ATOP)
         val overlay = PorterDuffXfermode(PorterDuff.Mode.OVERLAY)
 
         fun of(op: Op): PorterDuffXfermode? = when (op) {
@@ -516,6 +519,7 @@ internal class Sk(var cv: Canvas, var target: Bitmap? = null) {
             Op.CLEAR -> clear
             Op.SOFT_LIGHT -> overlay
             Op.DST_IN -> dstIn
+            Op.SRC_ATOP -> srcAtop
         }
     }
 
@@ -532,6 +536,7 @@ internal class Sk(var cv: Canvas, var target: Bitmap? = null) {
                 Op.CLEAR -> BlendMode.CLEAR
                 Op.SOFT_LIGHT -> BlendMode.SOFT_LIGHT
                 Op.DST_IN -> BlendMode.DST_IN
+                Op.SRC_ATOP -> BlendMode.SRC_ATOP
             }
         }
     }
