@@ -31,7 +31,7 @@ class CrashCheckTest {
 
     @Test fun everyPlaceOpensWithoutCrashing() {
         val context = ApplicationProvider.getApplicationContext<android.content.Context>()
-        androidx.work.WorkManager.initialize(context, androidx.work.Configuration.Builder().setExecutor(java.util.concurrent.Executors.newSingleThreadExecutor()).build())
+        runCatching { androidx.work.WorkManager.initialize(context, androidx.work.Configuration.Builder().setExecutor(java.util.concurrent.Executors.newSingleThreadExecutor()).build()) } // (another test may have started it)
         val prefs = QuotePrefs(context)
         prefs.welcomeDone = true
         prefs.updateCheck = false

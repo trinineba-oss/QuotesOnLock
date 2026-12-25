@@ -62,7 +62,8 @@ internal fun WelcomeFlow(
     var step by rememberSaveable { mutableIntStateOf(startStep) }
     var chosen by rememberSaveable { mutableStateOf(Wish.of(prefs).map { it.key }) }
     val wishes = remember(chosen) { Wish.entries.filter { it.key in chosen }.toSet() }
-    val lines = remember(wishes, all) { Wish.firstLines(all, wishes) }
+    // (While the collection is still being read, the words alone: nobody has got as far as this page yet.)
+    val lines = remember(wishes, all) { Wish.firstLines(all, wishes).ifEmpty { Wish.ANYONE.map { Quote(it, null) } } }
     var lineAt by rememberSaveable { mutableIntStateOf(0) }
     val line = lines[lineAt.mod(lines.size)]
     var pictureKey by rememberSaveable { mutableStateOf(prefs.theme.takeIf { it in FIRST_PICTURES && prefs.welcomeDone }?.key ?: FIRST_PICTURES[0].key) }

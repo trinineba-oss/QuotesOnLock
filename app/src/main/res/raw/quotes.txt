@@ -3368,7 +3368,6 @@ borges|We forget that we are all dead men conversing with dead men.|Jorge Luis B
 borges|To think is to forget a difference, to generalize, to abstract.|Jorge Luis Borges|memory
 borges|To speak is to fall into tautology.|Jorge Luis Borges|
 borges|He wanted to dream a man; he wanted to dream him with minute integrity and insert him into reality.|Jorge Luis Borges|dreams,truth
-cioran|It is not worth the bother of killing yourself, since you always kill yourself too late.|E. M. Cioran, The Trouble With Being Born|
 cioran|Man starts over again everyday, in spite of all he knows, against all he knows.|E. M. Cioran, A Short History of Decay|
 cioran|Write books only if you are going to say in them the things you would never dare confide to anyone.|E. M. Cioran|books,courage
 cioran|The fact that life has no meaning is a reason to live—moreover, the only one.|E. M. Cioran, Anathemas and Admirations|meaning,existential
@@ -3384,7 +3383,6 @@ cioran|Shame on the man who goes to his grave escorted by the miserable hopes th
 cioran|We have lost, being born, as much as we shall lose dying: Everything!|E. M. Cioran, The Trouble With Being Born|death,existential
 cioran|As the years pass, the number of those we can communicate with diminishes. When there is no longer anyone to talk to, at last we will be as we were before stooping to a name.|E. M. Cioran, The Trouble With Being Born|
 cioran|No one recovers from the disease of being born, a deadly wound if there ever was one.|E. M. Cioran|death,suffering,existential
-cioran|We dread the future only when we are not sure we can kill ourselves when we want to.|E. M. Cioran, The Trouble With Being Born|existential
 cioran|I have all the defects of other people and yet everything they do seems to me inconceivable.|E. M. Cioran|
 cioran|There is no other world. Nor even this one. What, then, is there? The inner smile provoked in us by the patent nonexistence of both.|E. M. Cioran|joy
 cioran|The same feeling of not belonging, of futility, wherever I go: I pretend interest in what matters nothing to me, I bestir myself mechanically or out of charity, without ever being caught up, without ever being somewhere. What attracts me is elsewhere, and I don't know where that elsewhere is.|E. M. Cioran, The Trouble With Being Born|meaning,friendship,self,existential

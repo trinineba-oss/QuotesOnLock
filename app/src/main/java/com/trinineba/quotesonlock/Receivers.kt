@@ -51,10 +51,10 @@ class CopyQuoteReceiver : BroadcastReceiver() {
     }
 }
 
-/** Notifications don't survive a reboot, so put the current quote back. */
+/** Notifications don't survive a reboot or an update of the app, so put the current quote back. */
 class BootReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
-        if (intent.action != Intent.ACTION_BOOT_COMPLETED) return
+        if (intent.action != Intent.ACTION_BOOT_COMPLETED && intent.action != Intent.ACTION_MY_PACKAGE_REPLACED) return
         DailyQuote.schedule(context)
         Worries.schedule(context)
         Affirm.schedule(context)
@@ -62,6 +62,7 @@ class BootReceiver : BroadcastReceiver() {
         DailyPicture.schedule(context)
         val prefs = QuotePrefs(context)
         if (!prefs.enabled) return
+        if (Pause.active(context)) return
         val repo = QuoteRepository(context, prefs)
         (repo.current() ?: repo.advance())?.let { QuoteNotifier.show(context, it) }
     }

@@ -6,28 +6,105 @@ import org.json.JSONObject
 
 /**
  * Saves favourites, your own quotes and settings to one small JSON file, and reads them back.
- * Restoring adds favourites and quotes you don't already have; settings are replaced only when asked.
+ * Restoring adds favourites, quotes and writing you don't already have; settings are replaced only when asked.
  */
 object Backup {
     private const val APP = "quotes-on-lock"
     private const val FORMAT = 1
 
+    /**
+     * What you wrote, kept and read. It is always added to what is here, like favourites, and never replaced or cleared:
+     * a backup made before any of this existed must not cost you your lifeline.
+     */
+    private val WRITING = mapOf(
+        "lifeline_letter" to ::joinText, "lifeline_helps" to ::joinText, "lifeline_people" to ::joinText,
+        "lifeline_places" to ::joinText, "lifeline_reasons" to ::joinText,
+        "lifeline_notes" to ::joinLists, "affirm_kept" to ::joinLists, "fav_collections" to ::joinLists,
+        "worries" to ::joinWorries, "calm_log" to ::joinLog, "saved_mixes" to ::joinMixes, "loved_themes" to ::joinKeys,
+        "reader_recent" to ::joinPlaces, "trail_progress" to ::joinProgress, "letters_last" to ::keepMine, "help_country" to ::keepMine,
+    )
+    private val READ = listOf("letters_read", "paths_done", "reader_bookmarks", "reader_done", "guide_played")
+
     /** Settings worth carrying to another install. Not the rotation state (current quote, history, seen). */
     private val SETTINGS = listOf(
         "enabled", "interval_minutes", "categories_off", "font", "size", "text_color", "theme", "lock_theme",
         "widget_theme", "allow_repeats", "favorites_only", "update_check", "card_softness", "card_opacity",
-        "motion_speed", "aurora_intensity", "animate_background", "wallpaper_show_quote", "wallpaper_quote_position", "wallpaper_quote_on_words", "swipe_card", "ideas_mix", "myths_mix", "random_theme", "loved_themes", "sound_volume", "sound_timer", "breathe_sound", "saved_mixes", "calm_wallpaper", "calm_theme", "calm_evey", "wishes", "picture_low", "calm_still", "calm_log", "winddown_minutes", "winddown_sound", "voice_rate", "voice_name", "natural_voice", "notif_read", "fav_collections", "reflect_prompt", "daily_enabled", "daily_hour", "daily_minute",
-        "lifeline_letter", "lifeline_helps", "lifeline_people", "lifeline_places", "lifeline_reasons", "lifeline_notes",
-        "letters_read", "letters_last", "paths_done", "reader_scale", "worries", "worry_hour", "worry_minute", "reader_recent", "reader_bookmarks", "reader_done",
+        "motion_speed", "aurora_intensity", "animate_background", "wallpaper_show_quote", "wallpaper_quote_position", "wallpaper_quote_on_words",
+        "swipe_card", "ideas_mix", "myths_mix", "random_theme", "sound_volume", "sound_timer", "breathe_sound", "calm_wallpaper", "calm_theme",
+        "calm_evey", "wishes", "picture_low", "calm_still", "winddown_minutes", "winddown_sound", "voice_rate", "voice_name", "natural_voice",
+        "notif_read", "reflect_prompt", "daily_enabled", "daily_hour", "daily_minute", "reader_scale", "worry_hour", "worry_minute",
     )
 
-    class Result(val favoritesAdded: Int, val customAdded: Int, val hasSettings: Boolean)
+    /** Settings that joined the backup later: one that isn't in an older backup is left as it is, not reset. */
+    private val LATER = listOf(
+        "affirm_hour", "affirm_minute", "affirm_today", "ritual_on_today", "ritual_bowl", "ritual_sound", "theme_by_time", "night_light",
+        "vincent_visits", "sound_muffle_music", "traced_only", "reveal_mode", "wallpaper_double_tap",
+    ) + RitualKind.entries.flatMap { listOf("ritual_steps_${it.key}", "ritual_nudge_${it.key}") }
+    private val PLACES = listOf("path_step:", "essay_place_")
+
+    private fun joinText(mine: String, theirs: String): String = when {
+        mine.isBlank() || theirs.contains(mine.trim()) -> theirs
+        theirs.isBlank() || mine.contains(theirs.trim()) -> mine
+        else -> {
+            val have = mine.lines().map { it.trim() }.toSet()
+            (mine.trimEnd() + "\n" + theirs.lines().filter { it.isNotBlank() && it.trim() !in have }.joinToString("\n")).trimEnd()
+        }
+    }
+    private fun keepMine(mine: String, theirs: String): String = mine.ifBlank { theirs }
+    private fun joinKeys(mine: String, theirs: String): String = (mine.split(',') + theirs.split(',')).filter { it.isNotBlank() }.distinct().joinToString(",")
+    private fun strings(raw: String) = JSONArray(raw.ifBlank { "[]" }).let { a -> (0 until a.length()).map { a.getString(it) } }
+    private fun objects(raw: String) = JSONArray(raw.ifBlank { "[]" }).let { a -> (0 until a.length()).map { a.getJSONObject(it) } }
+    private fun joinLists(mine: String, theirs: String): String = JSONArray((strings(mine) + strings(theirs)).distinct()).toString()
+    private fun joinWorries(mine: String, theirs: String): String {
+        val all = (objects(mine) + objects(theirs)).distinctBy { it.getString("text") }.sortedBy { it.getLong("id") }
+        // Each worry is put down by its number, so two that share one get a new number.
+        var last = Long.MIN_VALUE
+        all.forEach { o -> if (o.getLong("id") <= last) o.put("id", last + 1); last = o.getLong("id") }
+        return JSONArray(all).toString()
+    }
+    private fun joinLog(mine: String, theirs: String): String =
+        JSONArray((objects(mine) + objects(theirs)).distinctBy { it.optLong("t") to it.optString("tool") }.sortedBy { it.optLong("t") }.takeLast(500)).toString()
+    private fun joinMixes(mine: String, theirs: String): String = JSONArray((objects(mine) + objects(theirs)).distinctBy { it.optString("name") to it.optString("mix") }).toString()
+    /** One place per room, the latest. */
+    private fun joinPlaces(mine: String, theirs: String): String =
+        JSONArray((objects(mine) + objects(theirs)).sortedByDescending { it.optLong("at") }.distinctBy { it.optString("room") }.take(12)).toString()
+    private fun joinProgress(mine: String, theirs: String): String {
+        val o = JSONObject(mine.ifBlank { "{}" }); val t = JSONObject(theirs.ifBlank { "{}" })
+        t.keys().forEach { k -> if (t.optInt(k, -1) > o.optInt(k, -1)) o.put(k, t.optInt(k)) }
+        return o.toString()
+    }
+
+    /** Adds the backup's writing and reading to what is here. Returns whether anything changed. */
+    private fun mergeWriting(prefs: QuotePrefs, settings: JSONObject): Boolean {
+        val raw = prefs.raw; val editor = raw.edit(); var changed = false
+        fun value(key: String) = settings.optJSONObject(key)
+        WRITING.forEach { (key, join) ->
+            val theirs = value(key)?.takeIf { it.optString("type") == "string" }?.optString("value") ?: return@forEach
+            val mine = raw.getString(key, null) ?: ""
+            // Something unreadable in the file leaves what is here alone.
+            val both = runCatching { join(mine, theirs) }.getOrNull() ?: return@forEach
+            if (both != mine) { editor.putString(key, both); changed = true }
+        }
+        READ.forEach { key ->
+            val arr = value(key)?.optJSONArray("value") ?: return@forEach
+            val mine = raw.getStringSet(key, null).orEmpty(); val both = mine + (0 until arr.length()).map { arr.optString(it) }
+            if (both.size > mine.size) { editor.putStringSet(key, both); changed = true }
+        }
+        settings.keys().asSequence().filter { k -> PLACES.any { k.startsWith(it) } }.forEach { key ->
+            val at = value(key)?.optInt("value", -1) ?: -1
+            if (at > raw.getInt(key, 0)) { editor.putInt(key, at); changed = true }
+        }
+        editor.commit()
+        return changed
+    }
+
+    class Result(val favoritesAdded: Int, val customAdded: Int, val hasSettings: Boolean, val writingAdded: Boolean = false)
 
     fun export(context: Context): String {
         val prefs = QuotePrefs(context)
         val settings = JSONObject()
         val all = prefs.raw.all
-        SETTINGS.forEach { key ->
+        (SETTINGS + LATER + WRITING.keys + READ + all.keys.filter { k -> PLACES.any { k.startsWith(it) } }).forEach { key ->
             val value = all[key] ?: return@forEach
             val entry = JSONObject()
             when (value) {
@@ -123,17 +200,18 @@ object Backup {
             Notes.merge(prefs, (0 until arr.length()).mapNotNull { arr.optJSONObject(it)?.let(Note::fromJson) })
         }
         json.optJSONObject("learn")?.let { Learn.merge(prefs, it) }
-        QuoteWidgets.refresh(context)
         val settings = json.optJSONObject("settings")
-        return Result(favAdded, customAdded, settings != null && settings.length() > 0)
+        val writing = settings != null && mergeWriting(prefs, settings)
+        QuoteWidgets.refresh(context)
+        return Result(favAdded, customAdded, settings != null && settings.keys().asSequence().any { it in SETTINGS || it in LATER }, writing)
     }
 
-    /** Replaces the settings with the backup's. */
+    /** Replaces the settings with the backup's. What you wrote is not a setting: it was added by [restoreQuotes] and is left alone here. */
     fun restoreSettings(context: Context, text: String) {
         val settings = parse(text).optJSONObject("settings") ?: return
         val editor = QuotePrefs(context).raw.edit()
         settings.keys().forEach { key ->
-            if (key !in SETTINGS) return@forEach
+            if (key !in SETTINGS && key !in LATER) return@forEach
             val entry = settings.optJSONObject(key) ?: return@forEach
             when (entry.optString("type")) {
                 "boolean" -> editor.putBoolean(key, entry.optBoolean("value"))
@@ -161,6 +239,11 @@ object Backup {
             else QuoteScheduler.cancel(context)
         }
         Updater.schedule(context, prefs.updateCheck)
+        // The reminders follow the restored times.
+        DailyQuote.schedule(context)
+        Worries.schedule(context)
+        Affirm.schedule(context)
+        Rituals.schedule(context)
         QuoteWidgets.refresh(context)
     }
 }

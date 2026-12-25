@@ -198,8 +198,11 @@ class MainActivity : ComponentActivity() {
         }
         if (prefs.theme != themeBefore) {
             // The lock-screen card and widgets follow the app's theme unless they have their own.
-            if (prefs.enabled) QuoteRepository(this, prefs).current()?.let { QuoteNotifier.show(this, it) }
-            QuoteWidgets.refresh(this)
+            val app = applicationContext
+            Thread {
+                if (prefs.enabled) QuoteRepository(app, prefs).current()?.let { QuoteNotifier.show(app, it) }
+                QuoteWidgets.refresh(app)
+            }.start()
         }
         QuoteRepository(this, prefs).preload()
         if (prefs.enabled || QuoteWidgets.hasAny(this)) QuoteScheduler.ensureScheduled(this, prefs.intervalMinutes)
@@ -470,10 +473,11 @@ private fun QuotesScreen(
     var sourceQuery by rememberSaveable { mutableStateOf("") }
     var openSources by rememberSaveable(stateSaver = androidx.compose.runtime.saveable.listSaver<Set<String>, String>(save = { it.toList() }, restore = { it.toSet() })) { mutableStateOf(emptySet<String>()) }
     var expandedGroups by rememberSaveable(stateSaver = androidx.compose.runtime.saveable.listSaver<Set<String>, String>(save = { it.toList() }, restore = { it.toSet() })) { mutableStateOf(setOf(QuoteGroup.THEME.name)) }
-    var current by remember { mutableStateOf(repo.current()) }
+    // The app opens on the quote as it was saved, at once; its type, subjects and links join when the collection has been read.
+    var current by remember { mutableStateOf(repo.current(now = true)) }
     var canGoBack by remember { mutableStateOf(repo.hasPrevious()) }
     var custom by remember { mutableStateOf(repo.custom()) }
-    var favorites by remember { mutableStateOf(repo.favorites()) }
+    var favorites by remember { mutableStateOf(repo.favorites(now = true)) }
     // Notes and collections on favourites.
     var favInfo by remember { mutableStateOf(repo.favoriteInfo()) }
     var collections by remember { mutableStateOf(repo.collections()) }
@@ -615,9 +619,15 @@ private fun QuotesScreen(
 
     // The notification's "Next quote" button changes the quote while the app is in the background.
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
-        current = repo.current()
+        current = repo.current(now = true)
         canGoBack = repo.hasPrevious()
-        favorites = repo.favorites(); favInfo = repo.favoriteInfo(); collections = repo.collections()
+        favorites = repo.favorites(now = true); favInfo = repo.favoriteInfo(); collections = repo.collections()
+    }
+    var collectionRead by remember { mutableStateOf(repo.ready) }
+    LaunchedEffect(Unit) {
+        if (collectionRead) return@LaunchedEffect
+        repo.read()
+        current = repo.current(); favorites = repo.favorites(); collectionRead = true
     }
     // Leaving the app: draw any look changes onto the home-screen widgets.
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { QuoteWidgets.refresh(context) }
@@ -663,7 +673,8 @@ private fun QuotesScreen(
                 custom = repo.custom()
                 backupStatus = "Restored ${result.favoritesAdded} favourite" + (if (result.favoritesAdded == 1) "" else "s") +
                     " and ${result.customAdded} of your own quote" + (if (result.customAdded == 1) "" else "s") +
-                    " (ones you already had were kept as they are)."
+                    " (ones you already had were kept as they are)." +
+                    if (result.writingAdded) " Your lifeline, worries, kept lines and reading places were added to what is here." else ""
                 if (result.hasSettings) pendingSettings = text
             } catch (e: Exception) {
                 backupStatus = e.message ?: "Couldn't read that file."
@@ -712,7 +723,8 @@ private fun QuotesScreen(
     // Read from Compose state so the hints below update when quotes or types change.
     fun countOf(category: Category) =
         if (category == Category.CUSTOM) custom.size else repo.count(category)
-    val poolEmpty = Category.entries.none { it in categories && countOf(it) > 0 }
+    // (Every built-in type has quotes, so this needs no waiting for the collection.)
+    val poolEmpty = categories.none { it != Category.CUSTOM || custom.isNotEmpty() }
 
     fun refreshNotification() {
         if (enabled) current?.let { QuoteNotifier.show(context, it) }
@@ -984,7 +996,7 @@ private fun QuotesScreen(
             if (around) tool = "help:around"
         }
         WelcomeFlow(
-            prefs, remember { repo.bundled() }, animate, enabled, scope,
+            prefs, if (collectionRead) remember { repo.bundled() } else emptyList(), animate, enabled, scope,
             onPicture = { if (it != theme) { prefs.theme = it; onTheme(it); refreshNotification() } },
             onLine = { current = repo.show(it); canGoBack = repo.hasPrevious(); refreshNotification() },
             onCard = { if (it) onToggle(true) else turnOff() },
@@ -1661,7 +1673,9 @@ private fun QuotesScreen(
             val ahead = Reader.next(thread, repo, context, from, held)?.takeIf { it.text !in held }
             return (back + here + listOfNotNull(ahead)) to back.size
         }
-        val first = remember { build(current) }
+        // The quote being read opens at once; the ones around it are laid out when the collection has been read.
+        val first = remember { if (collectionRead) build(current) else listOfNotNull(current) to 0 }
+        val early = remember { !collectionRead }
         var pages by remember { mutableStateOf(first.first) }
         val pager = androidx.compose.foundation.pager.rememberPagerState(initialPage = first.second) { pages.size }
         val settledAt = remember { intArrayOf(first.second) }
@@ -1714,9 +1728,17 @@ private fun QuotesScreen(
                 }
             }
         }
+        LaunchedEffect(collectionRead) {
+            if (!early || !collectionRead) return@LaunchedEffect
+            val (list, at) = build(current)
+            pages = list
+            settledAt[0] = at
+            pager.scrollToPage(at)
+        }
         // A quote that changed elsewhere (the notification, the widget, Show on Today): the reader starts again from it.
         LaunchedEffect(current?.text) {
             val c = current ?: return@LaunchedEffect
+            if (!collectionRead) return@LaunchedEffect
             if (pages.getOrNull(pager.settledPage)?.text == c.text) return@LaunchedEffect
             val (list, at) = build(c)
             pages = list

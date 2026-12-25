@@ -96,6 +96,7 @@ object DailyPicture {
     }
 
     /** Writes [quote] on the picture, centred on [spot]. */
+    @android.annotation.SuppressLint("WrongConstant") // the balanced line breaks: the same number in every Android version
     fun words(context: Context, c: Canvas, quote: Quote, theme: AppTheme, spot: Float) {
         QuoteTypefaces.init(context)
         val w = c.width.toFloat(); val h = c.height.toFloat(); val d = min(w / 411f, h / 760f)

@@ -18,7 +18,7 @@ A second dimension, *edition*, has one value today (`full`). A lite edition is a
 
 Both builds target Android 16 (API 36), which Play requires for new apps and updates from 31 August 2026.
 
-Every push builds both. The Play bundle is attached to the CI run as the artifact **quotes-on-lock-play-bundle**.
+Every push builds both. The Play bundle for testers is attached to the CI run as the artifact **quotes-on-lock-play-bundle**; on the default branch, the one for everyone is **quotes-on-lock-public-bundle**.
 
 ## 1. Create your upload key (once, on your own computer)
 
@@ -79,6 +79,6 @@ The screenshots can be rendered from the app with the Robolectric setup used dur
 
 1. Closed test done: at least 12 testers for 14 days on the closed track (Play Console shows when you are eligible to apply for production).
 2. Apply for production access in Play Console and answer its questions about the test.
-3. Build the public bundle with the testers' welcome switched off: `./gradlew bundlePlayFullRelease -Pproduction` (CI: add `-Pproduction` to the bundle step for this one build). Everything else in the bundle is the same as the closed test.
+3. Take the public bundle, **quotes-on-lock-public-bundle**, from the CI run of the default branch. It is the same app without the closed test's thank-you in the welcome. Play accepts each version number once, so use a run whose tester bundle has not been uploaded. (By hand: `./gradlew bundlePlayFullRelease -Pproduction`.)
 4. Upload it to **Production**, roll out to a small percentage first (for example 20%), watch Android vitals for a few days, then go to 100%.
 5. After release, keep the closed-test track for trying new builds before they reach everyone.

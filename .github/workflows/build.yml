@@ -103,3 +103,20 @@ jobs:
         with:
           name: quotes-on-lock-play-bundle
           path: app/build/outputs/bundle/playFullRelease/app-play-full-release.aab
+      # The same bundle for the release to everyone: without the closed test's thank-you in the welcome. It carries this
+      # run's version number too, and Play takes each number once, so a run's two bundles can't both be uploaded.
+      - name: Build public Play bundle
+        if: github.ref_name == github.event.repository.default_branch
+        env:
+          UPLOAD_KEYSTORE_PASSWORD: ${{ secrets.UPLOAD_KEYSTORE_PASSWORD }}
+          UPLOAD_KEY_ALIAS: ${{ secrets.UPLOAD_KEY_ALIAS }}
+          UPLOAD_KEY_PASSWORD: ${{ secrets.UPLOAD_KEY_PASSWORD }}
+        run: |
+          if [ -f "$RUNNER_TEMP/upload.jks" ]; then export UPLOAD_KEYSTORE_FILE="$RUNNER_TEMP/upload.jks"; fi
+          ./gradlew bundlePlayFullRelease -Pproduction
+          cp app/build/outputs/bundle/playFullRelease/app-play-full-release.aab "$RUNNER_TEMP/quotes-on-lock-public.aab"
+      - uses: actions/upload-artifact@v4
+        if: github.ref_name == github.event.repository.default_branch
+        with:
+          name: quotes-on-lock-public-bundle
+          path: ${{ runner.temp }}/quotes-on-lock-public.aab
