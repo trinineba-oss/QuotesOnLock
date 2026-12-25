@@ -146,7 +146,7 @@ R|modes,around,quote
 
 A|around|today|Find your way around|Four places along the bottom, three buttons at the top|tabs bottom bar navigation menu buttons top where
 P|Along the bottom: Today (your quote for now), Discover (everything to read and explore), Yours (what you keep) and Haven (calm, sleep and gentle words for a feeling).
-P|At the top of every tab, three round buttons: search everything, Appearance (the palette), and Settings (the gear). On Haven, the palette changes Haven's own scene.
+P|At the top of every tab: search everything, the palette for the look, and Settings (the gear). On Today the palette has a second half, the crossed arrows, for a random picture. On Haven, the palette changes Haven's own scene.
 R|quote,search,look
 
 A|quote|today|Everything a quote can do|Swipe, open, save, hear, share|swipe save heart favourite share copy context author page more like this reflect next previous
@@ -271,8 +271,12 @@ R|toomuch,sleep
 
 # ---------- Settings & backup ----------
 
-A|look|settings|Change the picture, font or card|Appearance: picture, text and card, lock screen|appearance look theme picture painting background wallpaper font text size colour color card opacity dark
-N|Tap the palette button at the top of any tab (or Settings › Appearance).
+A|look|settings|Change the picture, font or card|Appearance: picture, text and card, lock screen|appearance look theme picture painting background wallpaper font text size colour color card opacity dark random shuffle surprise favourite
+N|On Today, tap the palette at the top. Pictures open at the foot of the screen, and each one you tap is used at once.
+N|For a random picture, tap the crossed arrows beside the palette. "Go back" returns the one you had.
+N|The heart keeps a picture in Favourites. "Surprise me" picks from whichever mood is open, Favourites included.
+N|"Auto-change" brings a new picture each day, or each time you open the app.
+N|For everything else, tap "Text, card and more", or go to Settings › Appearance.
 N|Picture picks the theme. Text and card sets the card, the font, its size and colour.
 N|Lock screen gives the lock screen, widget and Haven their own themes. How quotes are read aloud is in Settings › Reading voice.
 P|A small preview stays at the top while you change things.
@@ -320,7 +324,7 @@ T|Quotes and authors|Settings › Quotes and authors|page:quotes|writers authors
 T|Theme|Appearance › Picture|appearance:0|theme picture painting background|
 T|Follow the time of day|Appearance › Picture|appearance:0|time day dawn dusk night|
 T|Dim at night|Appearance › Picture|appearance:0|dim dark night darker|
-T|Random theme|Appearance › Picture|appearance:0|random surprise|
+T|Random theme|Today › the palette, or Appearance › Picture|appearance:0|random surprise shuffle auto-change favourite|
 T|Card opacity and soft edge|Appearance › Text and card|appearance:1|card opacity transparent see through soft edge|
 T|Font, size and colour|Appearance › Text and card|appearance:1|font text size bigger smaller colour color typeface|
 T|Swipe the card to change quotes|Appearance › Text and card|appearance:1|swipe gesture card|

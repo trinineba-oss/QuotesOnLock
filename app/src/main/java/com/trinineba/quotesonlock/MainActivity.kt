@@ -55,6 +55,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -1450,6 +1451,21 @@ private fun QuotesScreen(
         }
     }
 
+    // Today's picture chooser, and the note after a surprise: what was there before, until the note goes.
+    var lookOpen by rememberSaveable { mutableStateOf(false) }
+    var lookBefore by remember { mutableStateOf<AppTheme?>(null) }
+    LaunchedEffect(lookBefore, theme) { if (lookBefore != null) { kotlinx.coroutines.delay(LOOK_NOTICE_MS); lookBefore = null } }
+    fun useLook(t: AppTheme) {
+        // Choosing a painting by hand stops the time-of-day changes.
+        if (TimeOfDay.on.value) TimeOfDay.set(prefs, false)
+        ThemeGroups.remember(prefs, theme)
+        ThemeGroups.remember(prefs, t)
+        prefs.theme = t
+        onTheme(t)
+        refreshNotification()
+    }
+    fun surprise() { Looks.next(Looks.of(Looks.ALL, prefs), theme)?.let { t -> val was = theme; useLook(t); lookBefore = was } }
+
     /** The title of a tab, with the settings gear. */
     @OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
     fun LazyListScope.tabHeader(title: String, greeting: String? = null) {
@@ -1473,10 +1489,11 @@ private fun QuotesScreen(
                     contentAlignment = Alignment.Center,
                 ) { Icon(painterResource(R.drawable.ic_search), contentDescription = "Search", tint = MaterialTheme.colorScheme.primary) }
                 if (page != Page.DISCOVER) Spacer(Modifier.width(8.dp))
-                // Appearance, one tap away (Everything mode; Simple keeps it in Settings → Picture).
+                // The picture, one tap away: on Today to choose or be surprised, in both modes; elsewhere Appearance (Everything mode).
                 // On Solace it chooses Solace's own scene. A long press says what it does.
                 val solace = page == Page.TOOLBOX
-                if (!simple) Box(
+                if (page == Page.HOME) { LookButton({ lookOpen = true }, { surprise() }); Spacer(Modifier.width(8.dp)) }
+                if (!simple && page != Page.HOME) Box(
                     modifier = Modifier
                         .size(44.dp)
                         .clip(CircleShape)
@@ -1489,7 +1506,7 @@ private fun QuotesScreen(
                         },
                     contentAlignment = Alignment.Center,
                 ) { Icon(painterResource(R.drawable.ic_palette), contentDescription = if (solace) "Haven's scene" else "Appearance", tint = MaterialTheme.colorScheme.primary) }
-                if (!simple) Spacer(Modifier.width(8.dp))
+                if (!simple && page != Page.HOME) Spacer(Modifier.width(8.dp))
                 Box(
                     modifier = Modifier
                         .size(44.dp)
@@ -2470,16 +2487,6 @@ private fun QuotesScreen(
         }
     }
 
-    fun pickTheme(option: AppTheme) {
-        // Choosing a painting by hand stops the time-of-day changes.
-        if (TimeOfDay.on.value) TimeOfDay.set(prefs, false)
-        ThemeGroups.remember(prefs, theme)
-        ThemeGroups.remember(prefs, option)
-        prefs.theme = option
-        onTheme(option)
-        refreshNotification()
-    }
-
     @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
     fun LazyListScope.appearanceThemeTab() {
         item(key = "ap-theme") {
@@ -2489,7 +2496,7 @@ private fun QuotesScreen(
                     selected = theme, appTheme = theme, recent = recentThemes, allowSame = false, rows = true, guided = true,
                     onTryOn = { t -> LockTryOn.start(context, t); lockTheme = prefs.lockTheme },
                 ) { picked ->
-                    pickTheme(picked ?: return@ThemePicker)
+                    useLook(picked ?: return@ThemePicker)
                 }
             }
         }
@@ -2608,9 +2615,7 @@ private fun QuotesScreen(
                         )
                     }
                     OutlinedButton(onClick = {
-                        if (TimeOfDay.on.value) TimeOfDay.set(prefs, false)
-                        onTheme(prefs.shuffleTheme())
-                        refreshNotification()
+                        surprise()
                     }) { Text("Surprise me") }
                 }
             }
@@ -3494,7 +3499,7 @@ private fun QuotesScreen(
     if (solaceScene) SolaceSceneSheet(
         everywhere = theme == AppTheme.HAVEN && !TimeOfDay.on.value,
         onEverywhere = { on ->
-            pickTheme(if (on) AppTheme.HAVEN else ThemeGroups.recent(prefs).firstOrNull { it != AppTheme.HAVEN } ?: AppTheme.CLASSIC)
+            useLook(if (on) AppTheme.HAVEN else ThemeGroups.recent(prefs).firstOrNull { it != AppTheme.HAVEN } ?: AppTheme.CLASSIC)
         },
     ) { solaceScene = false }
 
@@ -3628,6 +3633,22 @@ private fun QuotesScreen(
                     if (eveyHere) item(key = FOOT) { Spacer(Modifier.fillMaxWidth().height(FOOT_DP.dp)) }
                 }
                 Page.ABOUT -> aboutPage()
+            }
+        }
+    }
+    LaunchedEffect(page) { if (page != Page.HOME) { lookOpen = false; lookBefore = null } }
+    if (page == Page.HOME) {
+        LaunchedEffect(lookOpen) { if (lookOpen) { lookBefore = null; listState.animateScrollToItem(0) } }
+        LookSheet(lookOpen, theme, prefs, { useLook(it) }, onEverything = {
+            lookOpen = false; lastTab = page; appearanceFromTab = true
+            if (prefs.raw.getInt("ap_tab", 0) == 3) prefs.raw.edit().putInt("ap_tab", 0).apply()
+            page = Page.THEMES
+        }) { lookOpen = false }
+        lookBefore?.let { was ->
+            var hearts by remember { mutableIntStateOf(0) }
+            val loved = remember(hearts, theme) { theme in Looks.loved(prefs) }
+            Box(Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 92.dp, start = 16.dp, end = 16.dp)) {
+                LookNotice(theme, loved, { Looks.love(prefs, theme, !loved); hearts++ }) { useLook(was); lookBefore = null }
             }
         }
     }

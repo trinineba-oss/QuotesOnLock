@@ -333,12 +333,8 @@ class QuotePrefs(context: Context) {
         get() = prefs.getString("random_theme_day", "") ?: ""
         set(value) = prefs.edit().putString("random_theme_day", value).apply()
 
-    /** Picks a different theme at random (never Classic) and makes it the app's theme. */
-    fun shuffleTheme(): AppTheme {
-        val pick = AppTheme.entries.filter { it != AppTheme.CLASSIC && it != theme }.random()
-        theme = pick
-        return pick
-    }
+    /** Picks a different theme at random (never a plain page) and makes it the app's theme. */
+    fun shuffleTheme() { Looks.next(AppTheme.entries, theme)?.let { theme = it } }
 
     /** Theme of the home-screen widgets, or null to follow the app's theme. */
     var widgetTheme: AppTheme?
