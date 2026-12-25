@@ -99,7 +99,7 @@ fun TodayTipCard(prefs: QuotePrefs, onOpenGuide: () -> Unit) {
             )
             Text(
                 "✕", color = Color.White.copy(alpha = 0.8f), fontSize = 16.sp,
-                modifier = Modifier.clip(CircleShape).clickable(onClickLabel = "Dismiss this tip") { TodayTips.advance(prefs); hidden = true }.padding(horizontal = 10.dp, vertical = 2.dp),
+                modifier = Modifier.says("Close").clip(CircleShape).clickable(onClickLabel = "Dismiss this tip") { TodayTips.advance(prefs); hidden = true }.padding(horizontal = 10.dp, vertical = 2.dp),
             )
         }
         // The buttons wrap onto a second line at large text sizes, so none is pushed off the card.

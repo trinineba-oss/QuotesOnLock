@@ -114,7 +114,7 @@ fun StoreUpdateCard(state: StoreUpdate.State, onUpdate: () -> Unit, onLater: () 
                         if (state == StoreUpdate.State.Ready) onRestartLater() else onLater()
                     },
                 contentAlignment = Alignment.Center,
-            ) { Text("✕", color = MaterialTheme.colorScheme.onSurfaceVariant) }
+            ) { Text("✕", modifier = Modifier.says("Close"), color = MaterialTheme.colorScheme.onSurfaceVariant) }
         }
     }
 }

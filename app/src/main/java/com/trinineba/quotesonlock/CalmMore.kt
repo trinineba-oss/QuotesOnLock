@@ -506,7 +506,7 @@ fun WorryScreen(prefs: QuotePrefs, onBack: () -> Unit, onStart: () -> Unit, askN
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(w.text, fontFamily = BookSerif, fontSize = 15.sp, modifier = Modifier.weight(1f).padding(vertical = 10.dp))
-                        TextButton(onClick = { Worries.remove(prefs, w.id); list = Worries.all(prefs) }) { Text("✕") }
+                        TextButton(onClick = { Worries.remove(prefs, w.id); list = Worries.all(prefs) }) { Text("✕", modifier = Modifier.says("Take this worry off the list")) }
                     }
                 }
             }

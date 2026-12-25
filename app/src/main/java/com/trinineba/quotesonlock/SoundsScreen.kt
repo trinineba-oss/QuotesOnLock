@@ -153,7 +153,7 @@ fun SoundsScreen(prefs: QuotePrefs, onSleep: () -> Unit = {}, onBack: () -> Unit
                                     SoundPlayer.toggleLayer(context, layer.sound)
                                 },
                                 contentAlignment = Alignment.Center,
-                            ) { Text("✕", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                            ) { Text("✕", modifier = Modifier.says("Take ${layer.sound.label} out of the mix"), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant) }
                         }
                     }
                     Row(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.End) {
@@ -226,7 +226,7 @@ fun SoundsScreen(prefs: QuotePrefs, onSleep: () -> Unit = {}, onBack: () -> Unit
                                     saved = saved.filterIndexed { j, _ -> j != i }; prefs.savedMixes = saved
                                 },
                                 contentAlignment = Alignment.Center,
-                            ) { Text("✕", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                            ) { Text("✕", modifier = Modifier.says("Delete ${m.name}"), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant) }
                         }
                     }
                 }

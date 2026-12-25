@@ -230,7 +230,7 @@ private fun ThemePreview(t: AppTheme, onTryOn: (() -> Unit)?, onUse: () -> Unit,
                     Modifier.size(44.dp).clip(androidx.compose.foundation.shape.CircleShape)
                         .background(Color(0x66000000)).clickable(onClickLabel = "Close", onClick = onClose),
                     contentAlignment = Alignment.Center,
-                ) { Text("✕", color = Color.White, fontSize = 16.sp) }
+                ) { Text("✕", modifier = Modifier.says("Close"), color = Color.White, fontSize = 16.sp) }
             }
             Box(
                 Modifier.weight(1f).fillMaxWidth(0.62f).padding(top = 4.dp, bottom = 8.dp)

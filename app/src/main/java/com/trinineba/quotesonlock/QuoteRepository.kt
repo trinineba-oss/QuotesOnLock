@@ -13,13 +13,20 @@ class QuoteRepository(
     private val appContext = context.applicationContext
 
     /** Every built-in quote, idea and myth, read once per process (the first call can take a moment). */
-    fun bundled(): List<Quote> = bundledCache ?: synchronized(lock) {
-        bundledCache ?: (loadBundled() + loadIdeas()).also { bundledCache = it }
+    fun bundled(): List<Quote> = bundledCache ?: run {
+        beforeReading?.invoke()
+        synchronized(lock) { bundledCache ?: (loadBundled() + loadIdeas()).also { bundledCache = it } }
     }
+
+    /** Whether the collection has been read, so nothing that needs it has to wait. */
+    val ready: Boolean get() = bundledCache != null && wordsIndex != null
+
+    /** Reads the collection away from the screen's thread. */
+    suspend fun read() = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { bundled(); index() }
 
     /** Reads the built-in quotes on a background thread, so the first screen doesn't wait for them. */
     fun preload() {
-        if (bundledCache == null) Thread({ runCatching { bundled(); counts(); QuoteContext.warmUp(appContext); MoreLikeThis.warmUp(appContext); Words.all(appContext) } }, "quotes-preload").start()
+        if (bundledCache == null) Thread({ runCatching { bundled(); index(); counts(); QuoteContext.warmUp(appContext); MoreLikeThis.warmUp(appContext); Words.all(appContext) } }, "quotes-preload").start()
     }
 
     private fun counts(): Map<Category?, Int> = countCache ?: bundled().groupingBy { it.category }.eachCount().also { countCache = it }
@@ -32,11 +39,13 @@ class QuoteRepository(
      * full form: an idea's title and explanation, a quote's type and subjects, and the collection's current
      * wording if its punctuation has been tidied since it was saved.
      */
-    private fun full(quote: Quote): Quote {
+    private fun full(quote: Quote, now: Boolean = false): Quote {
+        if (now && !ready) return quote
         if (quote.isIdea || quote.category == Category.CUSTOM) return quote
-        val index = wordsIndex ?: bundled().associateBy { QuoteData.wordsKey(it.text) }.also { wordsIndex = it }
-        return index[QuoteData.wordsKey(quote.text)] ?: quote
+        return index()[QuoteData.wordsKey(quote.text)] ?: quote
     }
+
+    private fun index(): Map<String, Quote> = wordsIndex ?: bundled().associateBy { QuoteData.wordsKey(it.text) }.also { wordsIndex = it }
 
     private fun loadBundled(): List<Quote> {
         val notes = Attribution.notes(appContext)
@@ -83,13 +92,14 @@ class QuoteRepository(
         prefs.customJson = array.toString()
     }
 
-    fun favorites(): List<Quote> {
+    /** The favourites; with [now], as they were saved when the collection has not been read yet, rather than waiting for it. */
+    fun favorites(now: Boolean = false): List<Quote> {
         val raw = prefs.favoritesJson ?: return emptyList()
         return try {
             val array = JSONArray(raw)
             (0 until array.length()).map { i ->
                 val obj = array.getJSONObject(i)
-                full(Quote(obj.getString("text"), obj.optString("author").ifBlank { null }))
+                full(Quote(obj.getString("text"), obj.optString("author").ifBlank { null }), now)
             }
         } catch (e: JSONException) {
             emptyList()
@@ -202,7 +212,7 @@ class QuoteRepository(
         if (prefs.favoritesOnly) playlist().takeIf { it.isNotEmpty() }?.let { return it }
         val enabled = prefs.enabledCategories
         val mine = if (Category.CUSTOM in enabled) custom() else emptyList()
-        val all = mine + bundled().filter { q -> q.category?.let { it in enabled } == true }
+        val all = mine + bundled().filter { q -> q.category?.let { it in enabled } == true && !HEAVY.containsMatchIn(q.text) }
         if (!prefs.tracedOnly) return all
         // Only lines traced to a source: your own lines stay, and so does everything if nothing would be left.
         return all.filter { Attribution.traced(Attribution.levelOf(appContext, it)) }.ifEmpty { all }
@@ -212,7 +222,8 @@ class QuoteRepository(
     fun count(category: Category): Int =
         if (category == Category.CUSTOM) custom().size else counts()[category] ?: 0
 
-    fun current(): Quote? = prefs.currentText?.let { full(Quote(it, prefs.currentAuthor)) }
+    /** The quote now showing; with [now], never waiting for the collection (see [favorites]). */
+    fun current(now: Boolean = false): Quote? = prefs.currentText?.let { full(Quote(it, prefs.currentAuthor), now) }
 
     private fun history(): List<Quote> {
         val raw = prefs.historyJson ?: return emptyList()
@@ -297,18 +308,27 @@ class QuoteRepository(
         return quote
     }
 
-    private companion object {
-        const val HISTORY_SIZE = 50
+    companion object {
+        /**
+         * Lines about ending one's life. They are part of what these writers thought, so they stay on the writers' pages and in
+         * search, but none ever arrives by itself: not on the lock screen, a widget, the daily quote or Today.
+         */
+        val HEAVY = Regex("\\b(suicid\\w*|kill(s|ed|ing)? (him|her|my|your|one|them|our|it)sel(f|ves)|(destroy|mutilate and destroy) (him|her|my|your|one)self|not to be born)\\b", RegexOption.IGNORE_CASE)
+
+        /** For tests: called when something is about to read, or wait for, the collection. */
+        internal var beforeReading: (() -> Unit)? = null
+
+        private const val HISTORY_SIZE = 50
 
         @Volatile
-        var bundledCache: List<Quote>? = null
+        internal var bundledCache: List<Quote>? = null
 
         @Volatile
-        var wordsIndex: Map<String, Quote>? = null
+        internal var wordsIndex: Map<String, Quote>? = null
 
         @Volatile
-        var countCache: Map<Category?, Int>? = null
+        internal var countCache: Map<Category?, Int>? = null
 
-        val lock = Any()
+        private val lock = Any()
     }
 }

@@ -363,7 +363,7 @@ fun TonightGuideCard(onAll: () -> Unit = {}, onPlay: (String) -> Unit) {
             Box(
                 Modifier.size(32.dp).clip(CircleShape).clickable(onClickLabel = "Hide for tonight") { GuidePlays.hideTonight(context); hidden = true },
                 contentAlignment = Alignment.Center,
-            ) { Text("✕", color = MaterialTheme.colorScheme.onSurfaceVariant) }
+            ) { Text("✕", modifier = Modifier.says("Hide for tonight"), color = MaterialTheme.colorScheme.onSurfaceVariant) }
         }
         Box(Modifier.padding(end = 6.dp, bottom = 4.dp)) { AllSleepLink(onAll) }
       }
@@ -418,7 +418,7 @@ fun TonightCard(prefs: QuotePrefs, refresh: Any?, onRitual: () -> Unit, onPlay: 
                         Rituals.skipToday(prefs, RitualKind.EVENING); GuidePlays.hideTonight(context); onHidden()
                     },
                     contentAlignment = Alignment.Center,
-                ) { Text("✕", color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                ) { Text("✕", modifier = Modifier.says("Hide for tonight"), color = MaterialTheme.colorScheme.onSurfaceVariant) }
             }
             @Composable
             fun Step(mark: String, filled: Color?, title: String, note: String, label: String?, onClick: (() -> Unit)?) {

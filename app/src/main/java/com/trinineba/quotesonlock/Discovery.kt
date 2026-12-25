@@ -233,7 +233,7 @@ fun DayLine(prefs: QuotePrefs, onAffirm: () -> Unit, onOnThisDay: () -> Unit) {
         Box(
             Modifier.size(36.dp).clip(CircleShape).clickable(onClickLabel = "Hide until tomorrow") { Discovery.hideToday(prefs, slot); hidden = true },
             contentAlignment = Alignment.Center,
-        ) { Text("✕", color = MaterialTheme.colorScheme.onSurfaceVariant) }
+        ) { Text("✕", modifier = Modifier.says("Hide until tomorrow"), color = MaterialTheme.colorScheme.onSurfaceVariant) }
     }
 }
 

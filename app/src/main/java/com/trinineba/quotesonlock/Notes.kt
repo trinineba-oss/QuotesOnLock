@@ -502,7 +502,7 @@ private fun NoteEditor(id: Long, prefs: QuotePrefs, bundled: List<Quote>, onBack
                                     q.byline?.let { Text("— $it ›", fontFamily = BookSerif, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary) }
                                 }
                             }
-                            TextButton(onClick = { refs = refs - ref; persist() }) { Text("✕") }
+                            TextButton(onClick = { refs = refs - ref; persist() }) { Text("✕", modifier = Modifier.says("Remove this link")) }
                         }
                     }
                 }
@@ -579,7 +579,7 @@ private fun NoteReader(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("Reading", style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
                 if (source == "mix" || source.startsWith("subject:")) TextButton(onClick = { seed = System.currentTimeMillis() }) { Text("Shuffle") }
-                TextButton(onClick = onClose) { Text("✕") }
+                TextButton(onClick = onClose) { Text("✕", modifier = Modifier.says("Close")) }
             }
             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 FilterChip(selected = source == "mix", onClick = { source = "mix" }, label = { Text("Mix") })

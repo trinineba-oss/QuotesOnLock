@@ -76,6 +76,6 @@ fun WhatsNewCard(notes: WhatsNew.Notes, onShow: () -> Unit, onDismiss: () -> Uni
         Box(
             Modifier.align(Alignment.TopEnd).padding(4.dp).size(36.dp).clip(CircleShape).clickable(onClickLabel = "Hide What's new", onClick = onDismiss),
             contentAlignment = Alignment.Center,
-        ) { Text("✕", color = MaterialTheme.colorScheme.onSurfaceVariant) }
+        ) { Text("✕", modifier = Modifier.says("Hide What's new"), color = MaterialTheme.colorScheme.onSurfaceVariant) }
     }
 }

@@ -1,5 +1,7 @@
 package com.trinineba.quotesonlock
 
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -778,3 +780,6 @@ internal fun Button(
     val row = this
     androidx.compose.material3.ProvideTextStyle(androidx.compose.ui.text.TextStyle(shadow = androidx.compose.ui.graphics.Shadow.None)) { row.content() }
 }
+
+/** What a screen reader says for a sign such as ✕, which would otherwise be read as "multiplication sign". */
+internal fun Modifier.says(what: String): Modifier = this.clearAndSetSemantics { contentDescription = what }

@@ -294,6 +294,8 @@ class SoundService : Service() {
     private val handler = Handler(Looper.getMainLooper())
     private var focus: AudioFocusRequest? = null
     private var noisyRegistered = false
+    /** Paused by a call or another short interruption, not by the listener: it carries on by itself afterwards. */
+    private var interrupted = false
 
     private val audio by lazy { getSystemService(AudioManager::class.java) }
     private val prefs by lazy { QuotePrefs(this) }
@@ -313,15 +315,16 @@ class SoundService : Service() {
 
     private val noisy = object : BroadcastReceiver() {
         // Headphones unplugged: pause rather than play out loud.
-        override fun onReceive(context: Context, intent: Intent) = pause()
+        override fun onReceive(context: Context, intent: Intent) { pause(); interrupted = false }
     }
 
     private val focusListener = AudioManager.OnAudioFocusChangeListener { change ->
         when (change) {
-            AudioManager.AUDIOFOCUS_LOSS -> pause()
-            AudioManager.AUDIOFOCUS_LOSS_TRANSIENT -> pause()
+            AudioManager.AUDIOFOCUS_LOSS -> { pause(); interrupted = false }
+            // A call or an alarm: wait for it, then carry on.
+            AudioManager.AUDIOFOCUS_LOSS_TRANSIENT -> if (playing) { pause(); interrupted = true }
             AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK -> { ducked = true; applyVolume() }
-            AudioManager.AUDIOFOCUS_GAIN -> { ducked = false; applyVolume() }
+            AudioManager.AUDIOFOCUS_GAIN -> { ducked = false; if (interrupted) resume() else applyVolume() }
         }
     }
 
@@ -335,7 +338,7 @@ class SoundService : Service() {
                 setMix(it, intent.getBooleanExtra(EXTRA_BREATHE, false), intent.getIntExtra(EXTRA_MINUTES, -1).takeIf { m -> m >= 0 })
             } ?: stopAll()
             ACTION_VOLUMES -> volumes(SoundMix.decode(intent.getStringExtra(EXTRA_MIX)))
-            ACTION_PAUSE -> pause()
+            ACTION_PAUSE -> { pause(); interrupted = false }
             ACTION_RESUME -> resume()
             ACTION_EXTEND -> extend()
             ACTION_FADE -> fadeAway(intent.getIntExtra(EXTRA_MINUTES, 10))
@@ -534,6 +537,7 @@ class SoundService : Service() {
     }
 
     private fun resume() {
+        interrupted = false
         if (voices.isEmpty() || playing) return
         if (!requestFocus()) return
         if (pausedLeft > 0) endsAt = SystemClock.elapsedRealtime() + pausedLeft
@@ -637,6 +641,7 @@ class SoundService : Service() {
         releasePlayers()
         layers = emptyList()
         playing = false
+        interrupted = false
         endsAt = 0L
         pausedLeft = 0L
         listenNoisy(false)

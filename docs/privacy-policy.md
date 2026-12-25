@@ -1,6 +1,6 @@
 # Quotes on Lock: privacy policy
 
-*Last updated: 12 December 2026*
+*Last updated: 25 December 2026*
 
 Quotes on Lock is a reading and quiet-moments app: quotes on your lock screen, books and essays to read, and calm tools such as breathing, sounds and guided sessions. It is built to keep everything on your phone.
 
@@ -38,9 +38,10 @@ Uninstalling the app deletes everything it kept.
 ## Permissions
 
 - **Notifications:** to show the quote on your lock screen, the optional daily quote and morning affirmation, and the controls while sounds play.
-- **Run at startup:** to put the lock-screen quote back after the phone restarts.
+- **Run at startup:** to put the lock-screen quote back after the phone restarts or the app is updated.
 - **Set wallpaper:** to put the morning picture on your lock screen, only if you turn it on. The app can't see or save the wallpaper it replaces.
 - **Foreground service (media playback):** so calm sounds keep playing with the screen off.
+- **Audio settings:** to soften the music in a sound mix while you listen. It gives no access to the microphone, and the app has none.
 - **Vibration:** for the gentle pulse in the breathing exercises.
 
 ## Reading aloud
