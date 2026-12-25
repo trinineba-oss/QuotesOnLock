@@ -28,13 +28,13 @@ object CalmScene {
     val active = MutableStateFlow(false)
 
     /** The user's wallpaper settings, mirrored here so the theme can react when they change. */
-    data class Settings(val mode: String = "follow", val theme: AppTheme = AppTheme.WATER, val still: Boolean = false)
+    data class Settings(val mode: String = "follow", val theme: AppTheme = AppTheme.HAVEN, val still: Boolean = false, val evey: Boolean = true)
 
     val settings = MutableStateFlow(Settings())
 
     fun load(context: Context) {
         val prefs = QuotePrefs(context)
-        settings.value = Settings(prefs.calmWallpaper, prefs.calmTheme, prefs.calmStill)
+        settings.value = Settings(prefs.calmWallpaper, prefs.calmTheme, prefs.calmStill, prefs.calmEvey)
     }
 
     fun save(context: Context, s: Settings) {
@@ -42,12 +42,13 @@ object CalmScene {
         prefs.calmWallpaper = s.mode
         prefs.calmTheme = s.theme
         prefs.calmStill = s.still
+        prefs.calmEvey = s.evey
         settings.value = s
     }
 
     /** The scenes Calm can show when nothing is playing. */
     val choices = listOf(
-        AppTheme.P_TETONS, AppTheme.P_LAKEDUSK, AppTheme.P_SNOW, AppTheme.P_AUTUMN, AppTheme.P_BIGSUR, AppTheme.L_LANTERNS, AppTheme.L_BLOSSOM, AppTheme.L_MEADOW, AppTheme.L_CANDLE, AppTheme.L_SPACE, AppTheme.L_BAR, AppTheme.L_KISS,
+        AppTheme.HAVEN, AppTheme.P_TETONS, AppTheme.P_LAKEDUSK, AppTheme.P_SNOW, AppTheme.P_AUTUMN, AppTheme.P_BIGSUR, AppTheme.L_LANTERNS, AppTheme.L_BLOSSOM, AppTheme.L_MEADOW, AppTheme.L_CANDLE, AppTheme.L_SPACE, AppTheme.L_BAR, AppTheme.L_KISS,
         AppTheme.WATER, AppTheme.DROP, AppTheme.JELLY, AppTheme.SEA, AppTheme.LANTERNS, AppTheme.MOUNTAINS, AppTheme.BLOSSOM, AppTheme.LEAVES, AppTheme.ZEN, AppTheme.WAVES, AppTheme.RAIN, AppTheme.RAIN_NIGHT, AppTheme.NOOK, AppTheme.SNOW, AppTheme.CANDLE,
         AppTheme.FIREFLIES, AppTheme.LAVENDER, AppTheme.CLOUDS, AppTheme.BAMBOO, AppTheme.AURORA, AppTheme.STARRY, AppTheme.SPACE,
         AppTheme.PINKFLIES, AppTheme.BUTTERFLY, AppTheme.ONE_LINE, AppTheme.CYANOTYPE, AppTheme.PUPPETS, AppTheme.NEON, AppTheme.WOODCUT, AppTheme.ENGRAVING, AppTheme.DECO, AppTheme.MANUSCRIPT, AppTheme.RISO, AppTheme.SUNSET, AppTheme.INK_WASH, AppTheme.FIREFLY_SHAPES, AppTheme.WIND, AppTheme.GLASS, AppTheme.WOODBLOCK, AppTheme.LIGHTBOX,
@@ -114,6 +115,18 @@ fun CalmWallpaperSettings() {
                 )
                 androidx.compose.material3.Switch(checked = s.still, onCheckedChange = { CalmScene.save(context, s.copy(still = it)) })
             }
+            // She only belongs to the lake
+            if (s.theme == AppTheme.HAVEN) androidx.compose.foundation.layout.Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                androidx.compose.foundation.layout.Column(androidx.compose.ui.Modifier.weight(1f).padding(end = 12.dp)) {
+                    Text("Evey by the lake", style = MaterialTheme.typography.bodyMedium)
+                    Text(
+                        "She rests on the bank at the foot of Haven, and under the quote on Today when the lake is your theme. Press and hold an empty part of either to see only her and the lake.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                androidx.compose.material3.Switch(checked = s.evey, onCheckedChange = { CalmScene.save(context, s.copy(evey = it)) })
+            }
         }
     }
 }
@@ -148,7 +161,7 @@ private fun SceneTile(t: AppTheme, selected: Boolean, modifier: androidx.compose
 /** Solace's own appearance, from the palette button on the Solace tab: which scene sits behind it, and how. */
 @OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
-fun SolaceSceneSheet(onDismiss: () -> Unit) {
+fun SolaceSceneSheet(everywhere: Boolean, onEverywhere: (Boolean) -> Unit, onDismiss: () -> Unit) {
     androidx.compose.material3.ModalBottomSheet(onDismissRequest = onDismiss) {
         androidx.compose.foundation.layout.Column(
             androidx.compose.ui.Modifier.fillMaxWidth().verticalScroll(androidx.compose.foundation.rememberScrollState())
@@ -161,6 +174,17 @@ fun SolaceSceneSheet(onDismiss: () -> Unit) {
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+            androidx.compose.foundation.layout.Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                androidx.compose.foundation.layout.Column(androidx.compose.ui.Modifier.weight(1f).padding(end = 12.dp)) {
+                    Text("The lake for the whole app", style = MaterialTheme.typography.bodyMedium)
+                    Text(
+                        "Today and Library sit by the lake too. Switch it off to go back to the theme you had.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                androidx.compose.material3.Switch(checked = everywhere, onCheckedChange = onEverywhere)
+            }
             CalmWallpaperSettings()
         }
     }

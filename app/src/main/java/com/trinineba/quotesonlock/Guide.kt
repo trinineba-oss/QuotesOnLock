@@ -59,7 +59,7 @@ private val GuideGold = Color(0xFFF2D49A)
 /** The first days' tips on Today: one at a time, each dismissed with ✕ or moved on with Next tip. */
 object TodayTips {
     val all = listOf(
-        "These three buttons are on every page: search, the look of the app, and settings.",
+        "At the top: search, the palette to change the picture, the crossed arrows for a random one, and settings.",
         "Swipe the quote left for the next one, right to go back. Tap the words to open its page.",
         "Tap ♡ Save to keep a line in Library, or ✳ More like this for lines that echo it.",
         "The small line at the top says whether quotes reach your lock screen. Tap it to turn them on, or to change how often.",

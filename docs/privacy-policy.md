@@ -18,7 +18,7 @@ There are none. Every theme and feature is free, and the app never shows ads.
 
 To work, the app keeps these on your phone only, in its private storage:
 
-- your settings (theme, schedule, which authors and themes are on);
+- your settings (theme, schedule, which authors and themes are on, and what you said you'd like more of);
 - the quotes you save as favourites, your collections and your own quotes;
 - notes, journal entries and reflections you write;
 - what you write in Haven's tools (worries put down for later, your lifeline letter, thought records);
@@ -39,6 +39,7 @@ Uninstalling the app deletes everything it kept.
 
 - **Notifications:** to show the quote on your lock screen, the optional daily quote and morning affirmation, and the controls while sounds play.
 - **Run at startup:** to put the lock-screen quote back after the phone restarts.
+- **Set wallpaper:** to put the morning picture on your lock screen, only if you turn it on. The app can't see or save the wallpaper it replaces.
 - **Foreground service (media playback):** so calm sounds keep playing with the screen off.
 - **Vibration:** for the gentle pulse in the breathing exercises.
 

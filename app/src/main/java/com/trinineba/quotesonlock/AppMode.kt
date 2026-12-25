@@ -8,7 +8,7 @@ object AppMode {
     const val KEY = "simple_mode"
 
     /**
-     * The mode for someone who has never chosen: new people start Simple (the welcome then asks); people who already
+     * The mode for someone who has never chosen: new people start Simple (Settings has the switch); people who already
      * had the app before modes existed stay on Everything, so nothing they know disappears after an update.
      */
     fun initial(welcomeDone: Boolean): Boolean = !welcomeDone
@@ -34,26 +34,8 @@ object AppMode {
     fun <T> ofTheDay(list: List<T>, dayOfYear: Int): T? = list.takeIf { it.isNotEmpty() }?.let { it[dayOfYear.mod(it.size)] }
 }
 
-/** The welcome's two choices: a picture by mood, and how often a new quote reaches the lock screen. */
+/** How often a new quote reaches the lock screen, in words. */
 object Setup {
-    /** A few pictures for each mood, calmest moods first; all of them are in Settings › Picture. */
-    val moods: List<Pair<String, List<AppTheme>>> = listOf(
-        "Painted" to listOf(AppTheme.P_TETONS, AppTheme.P_LAKEDUSK, AppTheme.P_SNOW),
-        "Night skies" to listOf(AppTheme.STARRY, AppTheme.AURORA, AppTheme.LANTERNS),
-        "Water" to listOf(AppTheme.RAIN, AppTheme.SEA, AppTheme.LIGHTHOUSE),
-        "Nature" to listOf(AppTheme.BAMBOO, AppTheme.BLOSSOM, AppTheme.MOUNTAINS),
-        "Art & quiet" to listOf(AppTheme.INK_WASH, AppTheme.ZEN, AppTheme.BOOK),
-        "Books" to listOf(AppTheme.BOOKSHOP, AppTheme.STUDY, AppTheme.EVEY),
-        "Plain" to listOf(AppTheme.CLASSIC, AppTheme.BLACK),
-    )
-
-    /** How often, in minutes, with what it means. */
-    val often: List<Pair<Long, Pair<String, String>>> = listOf(
-        1440L to ("Once a day" to "One quote to carry through the day"),
-        360L to ("A few times a day" to "A fresh one about every six hours"),
-        60L to ("Every hour" to "Something new each time you look"),
-    )
-
     fun oftenWords(minutes: Long): String = when (minutes) {
         1440L -> "once a day"
         60L -> "every hour"

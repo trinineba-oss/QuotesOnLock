@@ -55,6 +55,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -114,6 +115,8 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.input.pointer.changedToDown
+import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.ui.input.pointer.util.VelocityTracker
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.sp
@@ -201,6 +204,8 @@ class MainActivity : ComponentActivity() {
         QuoteRepository(this, prefs).preload()
         if (prefs.enabled || QuoteWidgets.hasAny(this)) QuoteScheduler.ensureScheduled(this, prefs.intervalMinutes)
         Updater.schedule(this, prefs.updateCheck)
+        DailyPicture.load(prefs)
+        if (DailyPicture.on(prefs)) Thread { DailyPicture.morning(applicationContext); DailyPicture.schedule(applicationContext) }.start()
         val openUpdates = intent.getBooleanExtra(EXTRA_OPEN_UPDATES, false)
         if (savedInstanceState == null && intent.getBooleanExtra(EXTRA_OPEN_LEARN, false)) learnRequests.intValue++
         if (savedInstanceState == null && intent.getBooleanExtra(EXTRA_OPEN_WORRY, false)) worryRequests.intValue++
@@ -296,7 +301,12 @@ private fun QuotesTheme(
             dismissButton = { TextButton(onClick = { Motion.choose(context, hold, "still") }) { Text("Hold still") } },
         )
     }
-    val colors = (shownTheme.colorScheme(cardOpacity) ?: when {
+    // The lake's light changes with the hour, and the cards and words change with it while the app stays open.
+    var lakeLight by remember { mutableStateOf(HavenLake.part() to HavenLake.dark()) }
+    if (shownTheme == AppTheme.HAVEN) LaunchedEffect(Unit) {
+        while (true) { lakeLight = HavenLake.part() to HavenLake.dark(); kotlinx.coroutines.delay(60_000) }
+    }
+    val colors = (androidx.compose.runtime.key(lakeLight) { shownTheme.colorScheme(cardOpacity) } ?: when {
         Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ->
             if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
         dark -> darkColorScheme()
@@ -392,7 +402,7 @@ private fun QuotesTheme(
 internal object Backdrop {
     val recede = mutableStateOf(false)
 
-    /** Today's page has stepped aside, after a press and hold, to leave only the picture. */
+    /** Today's page, or Haven's, has stepped aside, after a press and hold, to leave only the picture. */
     val cleared = mutableStateOf(false)
 
     /** Whether the picture can be seen, and so touched: not under a page to read, behind a folktale's own colours, or on a plain page. */
@@ -512,6 +522,8 @@ private fun QuotesScreen(
             }
             val was = lastTool
             if (was != null && rateTool == null && CalmLog.rated(was) && now - toolSince >= 60_000L) rateTool = was
+            // Half a minute or more in one of Haven's tools counts as having done it: a light rests on the lake.
+            if (was != null && page == Page.TOOLBOX && !was.startsWith("help") && was != "guide" && now - toolSince >= HavenLake.FINISHED_AFTER_MS) HavenLake.finished(prefs)
             lastTool = null
         }
     }
@@ -611,15 +623,11 @@ private fun QuotesScreen(
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { QuoteWidgets.refresh(context) }
 
     var welcome by rememberSaveable { mutableStateOf(!prefs.welcomeDone) }
-    // The end of setup: the chosen look with the first quote on it, and one warm line (the peak-end rule).
-    var finale by rememberSaveable { mutableStateOf(false) }
     // Simple mode has retired: the reshaped app is one calm app for everyone. Anyone who had Simple on lands here.
     var simple by remember { AppMode.set(prefs, false); mutableStateOf(false) }
     // In Simple, "More" on a page shows that page in full until you leave it.
     var discoverMore by rememberSaveable { mutableStateOf(false) }
     var solaceMore by rememberSaveable { mutableStateOf(false) }
-    var welcomeMood by rememberSaveable { mutableStateOf(Setup.moods.first().first) }
-    var welcomeOften by rememberSaveable { mutableStateOf(Setup.often.first().first) }
     var widgetTheme by remember { mutableStateOf(prefs.widgetTheme) }
     var lastBackup by remember { mutableStateOf(prefs.lastBackup) }
     var backupStatus by remember { mutableStateOf<String?>(null) }
@@ -696,6 +704,11 @@ private fun QuotesScreen(
         }
     }
 
+    // The card's switch in Settings: with the morning picture up, it asks whether to have both.
+    var cardOrPicture by remember { mutableStateOf(false) }
+    fun switchCard(on: Boolean) = if (on && DailyPicture.on(prefs)) cardOrPicture = true else onToggle(on)
+    if (cardOrPicture) CardOrPictureDialog(scope, onCard = { onToggle(true) }) { cardOrPicture = false }
+
     // Read from Compose state so the hints below update when quotes or types change.
     fun countOf(category: Category) =
         if (category == Category.CUSTOM) custom.size else repo.count(category)
@@ -728,6 +741,7 @@ private fun QuotesScreen(
         current = quote
         canGoBack = repo.hasPrevious()
         QuoteWake.wakeInApp()
+        VincentVisits.newQuoteInApp(prefs, theme, quote.text, moving = animate && Motion.allowed(context))
         if (enabled) QuoteNotifier.show(context, quote)
     }
 
@@ -838,10 +852,12 @@ private fun QuotesScreen(
     val onToday = quotePage == null && !welcome && tool == null && browse.isEmpty() && page == Page.HOME
     // Read here, in composition, so a new quote (a swipe redraws only the card) brings or removes its colours.
     val folkNow = if (onToday) Folk.paletteFor(current) else null
+    // Haven's own page keeps its lake clear too; its tools step back from it.
+    val onHaven = quotePage == null && !welcome && tool == null && browse.isEmpty() && page == Page.TOOLBOX
     SideEffect {
-        Backdrop.recede.value = !onToday
-        Backdrop.plain.value = Reader.backdrop(prefs) == Reader.PLAIN
-        if (!onToday) Backdrop.cleared.value = false
+        Backdrop.recede.value = !onToday && !onHaven
+        Backdrop.plain.value = onToday && Reader.backdrop(prefs) == Reader.PLAIN
+        if (!onToday && !onHaven) Backdrop.cleared.value = false
         Folk.shown.value = folkNow
     }
     // The day's first look at Today: a short reveal of the quote, skipped with a tap.
@@ -960,140 +976,20 @@ private fun QuotesScreen(
 
     // A tool asked for by a shortcut (for example "It's too much right now") opens even before the welcome is done.
     if (welcome && tool == null) {
-        Scaffold { innerPadding ->
-            LazyColumn(
-                modifier = Modifier.fillMaxSize().padding(innerPadding),
-                contentPadding = PaddingValues(16.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                item(key = "w-title") {
-                    Text("Welcome", fontFamily = BookSerif, fontSize = 34.sp, modifier = Modifier.padding(top = 24.dp))
-                }
-                // The closed test: a thank-you to the first people trying the app, and a way to say what they think.
-                if (BuildConfig.TESTING) item(key = "w-thanks") {
-                    SoftCard(Modifier.fillMaxWidth()) {
-                        Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Text("Thank you for testing", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
-                            Text("You're one of the very first", fontFamily = BookSerif, fontSize = 22.sp)
-                            Text(
-                                "Thank you for giving Quotes on Lock your time before anyone else. Explore as you like, keep it for " +
-                                    "the 14 days of the test, and tell me anything that feels confusing, broken or lovely. " +
-                                    "Every note helps it find its way to Google Play.",
-                                style = MaterialTheme.typography.bodyMedium,
-                            )
-                            OutlinedButton(onClick = { Helplines.browse(context, TESTERS_GROUP) }) { Text("Send feedback") }
-                        }
-                    }
-                }
-                item(key = "w-intro") {
-                    Text(
-                        "A quote on your lock screen, and as many as you like in the app. Two choices and you're in.",
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-                item(key = "w-look") {
-                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                        Text("A picture to read in", fontFamily = BookSerif, fontSize = 22.sp, modifier = Modifier.padding(top = 8.dp))
-                        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Setup.moods.forEach { (mood, _) ->
-                                FilterChip(selected = welcomeMood == mood, onClick = { welcomeMood = mood }, label = { Text(mood) })
-                            }
-                        }
-                        val picks = Setup.moods.first { it.first == welcomeMood }.second
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            picks.forEach { option ->
-                                Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-                                    LockThemeTile(option, selected = theme == option, modifier = Modifier.fillMaxWidth()) {
-                                        prefs.theme = option
-                                        onTheme(option)
-                                        refreshNotification()
-                                    }
-                                    Text(
-                                        option.label, style = MaterialTheme.typography.labelSmall, maxLines = 2, minLines = 2,
-                                        textAlign = androidx.compose.ui.text.style.TextAlign.Center, lineHeight = 13.sp,
-                                        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
-                                        color = if (theme == option) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-                                        modifier = Modifier.padding(top = 3.dp),
-                                    )
-                                }
-                            }
-                            repeat(3 - picks.size) { Spacer(Modifier.weight(1f)) }
-                        }
-                        Text("All %d are in Settings, under Picture.".format(AppTheme.entries.size), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
-                }
-                item(key = "w-often") {
-                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Text("A new quote on your lock screen", fontFamily = BookSerif, fontSize = 22.sp, modifier = Modifier.padding(top = 12.dp))
-                        Setup.often.forEach { (minutes, words) ->
-                            Row(
-                                Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp))
-                                    .selectable(selected = welcomeOften == minutes, role = androidx.compose.ui.semantics.Role.RadioButton) { welcomeOften = minutes }
-                                    .padding(vertical = 8.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                            ) {
-                                androidx.compose.material3.RadioButton(selected = welcomeOften == minutes, onClick = null)
-                                Column(Modifier.padding(start = 12.dp)) {
-                                    Text(words.first)
-                                    Text(words.second, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                }
-                            }
-                        }
-                        Text(
-                            if (enabled) "Showing on your lock screen." else "Android will ask to let the app show it. You can turn it off any time in Settings.",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                }
-                item(key = "w-start") {
-                    fun begin(then: () -> Unit) {
-                        interval = welcomeOften
-                        prefs.intervalMinutes = welcomeOften
-                        if (!enabled) onToggle(true) else QuoteScheduler.schedule(context, welcomeOften)
-                        prefs.welcomeDone = true
-                        welcome = false
-                        if (current == null) nextQuote()
-                        then()
-                    }
-                    Column(Modifier.padding(top = 12.dp)) {
-                        Button(onClick = { begin { page = Page.HOME; finale = true } }, modifier = Modifier.fillMaxWidth().height(52.dp)) { Text("Begin") }
-                        TextButton(onClick = { begin { tool = "help:around" } }, modifier = Modifier.fillMaxWidth()) { Text("Show me around first") }
-                    }
-                }
-            }
+        fun done(around: Boolean) {
+            prefs.welcomeDone = true
+            welcome = false
+            if (current == null) nextQuote()
+            page = Page.HOME
+            if (around) tool = "help:around"
         }
-        return
-    }
-
-    if (finale) {
-        androidx.activity.compose.BackHandler { finale = false }
-        Box(Modifier.fillMaxSize().then(Modifier.windowInsetsPadding(androidx.compose.foundation.layout.WindowInsets.systemBars)).padding(22.dp)) {
-            Column(Modifier.align(Alignment.Center).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                current?.let { q ->
-                    SoftCard(Modifier.fillMaxWidth()) {
-                        Column(Modifier.padding(20.dp)) {
-                            Text("“${q.text}”", fontFamily = fontFamilyOf(quoteFont), fontSize = (quoteSize.sizeSp + 1).sp)
-                            q.author?.let {
-                                Text(it, fontFamily = fontFamilyOf(quoteFont), fontSize = (quoteSize.sizeSp * 0.85f).sp, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 8.dp))
-                            }
-                        }
-                    }
-                }
-                SoftCard(Modifier.fillMaxWidth()) {
-                    Column(Modifier.padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Text("This is yours now.", fontFamily = BookSerif, fontSize = 24.sp, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
-                        Text(
-                            (if (enabled) "It's on your lock screen too. " else "") + "A new line arrives every morning. Tap it any time to see where it comes from.",
-                            style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-                        )
-                        Button(onClick = { finale = false }, modifier = Modifier.fillMaxWidth().height(52.dp).padding(top = 4.dp)) { Text("Done") }
-                    }
-                }
-            }
-        }
+        WelcomeFlow(
+            prefs, remember { repo.bundled() }, animate, enabled, scope,
+            onPicture = { if (it != theme) { prefs.theme = it; onTheme(it); refreshNotification() } },
+            onLine = { current = repo.show(it); canGoBack = repo.hasPrevious(); refreshNotification() },
+            onCard = { if (it) onToggle(true) else turnOff() },
+            onDone = { done(it) },
+        )
         return
     }
 
@@ -1139,7 +1035,7 @@ private fun QuotesScreen(
     val askWorryNotify = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
     tool?.let { t ->
         when (t) {
-            "guide", "help" -> HelpScreen("", enabled, onLock = { onToggle(it) }, onRoute = { goRoute(it) }, onBack = { tool = null })
+            "guide", "help" -> HelpScreen("", enabled, onLock = { switchCard(it) }, onRoute = { goRoute(it) }, onBack = { tool = null })
             "sos" -> SosScreen(onBack = { tool = null }, onTool = { tool = it })
             "worry" -> WorryScreen(
                 prefs, onBack = { tool = null }, onStart = { tool = "worrytime" },
@@ -1217,7 +1113,7 @@ private fun QuotesScreen(
                     ?: run { tool = null }
                 // help:<article key> or help:topic:<topic>
                 t.startsWith("help:") -> androidx.compose.runtime.key(t) {
-                    HelpScreen(t.removePrefix("help:"), enabled, onLock = { onToggle(it) }, onRoute = { goRoute(it) }, onBack = { tool = null })
+                    HelpScreen(t.removePrefix("help:"), enabled, onLock = { switchCard(it) }, onRoute = { goRoute(it) }, onBack = { tool = null })
                 }
                 t.startsWith("practice:") -> Practices.byKey(t.removePrefix("practice:"))
                     ?.let { pr -> PracticeScreen(pr, repo, current, onBack = { tool = null }, onFinished = { rateTool = t; tool = null }) }
@@ -1344,7 +1240,7 @@ private fun QuotesScreen(
                 page = Page.HOME
             },
             lockOn = enabled,
-            onLock = { onToggle(it) },
+            onLock = { switchCard(it) },
             onRoute = { goRoute(it) },
         )
         return
@@ -1530,9 +1426,30 @@ private fun QuotesScreen(
         }
     }
 
+    // Today's picture chooser, and the note after a surprise: what was there before, until the note goes.
+    var lookOpen by rememberSaveable { mutableStateOf(false) }
+    var lookBefore by remember { mutableStateOf<AppTheme?>(null) }
+    LaunchedEffect(lookBefore, theme) { if (lookBefore != null) { kotlinx.coroutines.delay(LOOK_NOTICE_MS); lookBefore = null } }
+    fun useLook(t: AppTheme) {
+        // Choosing a painting by hand stops the time-of-day changes, and brings the picture back to a plain page.
+        if (Reader.backdrop(prefs) == Reader.PLAIN) { Reader.setBackdrop(prefs, Reader.THEME); Backdrop.plain.value = false }
+        ReaderPicture.override.value = null
+        if (TimeOfDay.on.value) TimeOfDay.set(prefs, false)
+        ThemeGroups.remember(prefs, theme)
+        ThemeGroups.remember(prefs, t)
+        prefs.theme = t
+        onTheme(t)
+        refreshNotification()
+    }
+    var lookWasPlain by remember { mutableStateOf(false) }
+    fun surprise() {
+        val was = theme; val plain = Reader.backdrop(prefs) == Reader.PLAIN
+        Looks.next(Looks.of(Looks.ALL, prefs), was)?.let { useLook(it); lookBefore = was; lookWasPlain = plain }
+    }
+
     /** The title of a tab, with the settings gear. */
     @OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
-    fun LazyListScope.tabHeader(title: String) {
+    fun LazyListScope.tabHeader(title: String, greeting: String? = null) {
         item(key = "tab-header-$title") {
             // Quiet line buttons: search (Library has its own bar), Haven's scene on Haven, and Settings.
             @Composable
@@ -1547,7 +1464,10 @@ private fun QuotesScreen(
                 ) { Icon(painterResource(icon), contentDescription = label, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(22.dp)) }
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(title, fontFamily = BookSerif, fontSize = 32.sp, modifier = Modifier.weight(1f))
+                Column(Modifier.weight(1f)) {
+                    Text(title, fontFamily = BookSerif, fontSize = 32.sp)
+                    greeting?.let { Text(it, fontFamily = BookSerif, fontStyle = androidx.compose.ui.text.font.FontStyle.Italic, fontSize = 17.sp, color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.8f)) }
+                }
                 if (page != Page.DISCOVER) HeaderButton(R.drawable.ic_search, "Search everything") { browse = listOf("find") }
                 if (page == Page.TOOLBOX) HeaderButton(R.drawable.ic_palette, "Haven's scene") { solaceScene = true }
                 HeaderButton(R.drawable.ic_settings, "Settings") { lastTab = page; appearanceFromTab = false; page = Page.SETTINGS }
@@ -1771,6 +1691,11 @@ private fun QuotesScreen(
                     current = q
                     canGoBack = repo.hasPrevious()
                     QuoteWake.onReaderNext()
+                    // Van Gogh now and then, where the quote is short enough to leave him room.
+                    VincentVisits.newQuoteInApp(
+                        prefs, ReaderPicture.override.value ?: theme, q.text,
+                        moving = !back && animate && Motion.allowed(context) && Reader.backdrop(prefs) != Reader.PLAIN && Reader.roomBelow(q),
+                    )
                     view.performHapticFeedback(android.view.HapticFeedbackConstants.CLOCK_TICK)
                     if (enabled) QuoteNotifier.show(context, q)
                     prefs.raw.edit().putInt("swipes", prefs.raw.getInt("swipes", 0) + 1).apply()
@@ -1813,7 +1738,13 @@ private fun QuotesScreen(
         Box(Modifier.fillMaxSize()) {
             val plainPage = Reader.backdrop(prefs) == Reader.PLAIN
             if (plainPage) Box(Modifier.fillMaxSize().background(QuietRoom.PAGE))
-            else Box(Modifier.fillMaxSize().background(QuietRoom.wash))
+            else {
+                val seen = ReaderPicture.override.value ?: theme
+                val company = (seen == AppTheme.HAVEN && !TimeOfDay.on.value && CalmScene.settings.collectAsState().value.evey) || VincentVisits.inApp.value != null
+                val light by androidx.compose.animation.core.animateFloatAsState(if (company) 1f else 0f, Moves.enter(), label = "company")
+                if (light < 1f) Box(Modifier.fillMaxSize().graphicsLayer { alpha = 1f - light }.background(QuietRoom.wash))
+                if (light > 0f) Box(Modifier.fillMaxSize().graphicsLayer { alpha = light }.background(QuietRoom.company))
+            }
             if (pages.isEmpty()) {
                 Text(
                     if (poolEmpty) "No quotes available. Turn on a quote type in Quotes and authors, or add your own." else "No quotes here yet.",
@@ -1834,7 +1765,8 @@ private fun QuotesScreen(
                 Modifier.fillMaxWidth().windowInsetsPadding(androidx.compose.foundation.layout.WindowInsets.statusBars).padding(horizontal = 16.dp, vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Spacer(Modifier.width(96.dp))
+                // The picture behind the quotes: choose one, or be surprised.
+                LookButton({ lookOpen = true }, { surprise() }, ground = Color.Transparent, ink = QuietRoom.INK.copy(alpha = 0.82f))
                 Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         ReaderPill(thread) { choosing = true }
@@ -1848,6 +1780,8 @@ private fun QuotesScreen(
             }
             // At most one quiet line, just above the tab bar; the stopping card or the first-time hint above it.
             Column(Modifier.align(Alignment.BottomCenter).padding(bottom = barSpace + 10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                // (The note after a surprise takes this place while it is up.)
+                if (lookBefore != null) return@Column
                 if (pauseCard) {
                     pages.getOrNull(pager.settledPage)?.let { q ->
                         ReaderPauseCard(
@@ -1972,21 +1906,22 @@ private fun QuotesScreen(
 
 
     fun LazyListScope.settingsPage() {
-        // The lock screen first, with its switch and pause, as it's what the app is for.
+        // The lock screen first, as it's what the app is for: the morning picture, then the card with its switch and pause.
+        item(key = "s-picture") { SoftCard(Modifier.fillMaxWidth()) { Box(Modifier.padding(16.dp)) { MorningPictureSetting(prefs, enabled, onCardOff = { turnOff() }) { current = repo.current(); canGoBack = repo.hasPrevious() } } } }
         item(key = "s-lock") {
             SoftCard(Modifier.fillMaxWidth(), onClick = { page = Page.SCHEDULE }) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(painterResource(R.drawable.ic_lock), contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(20.dp))
                         Column(Modifier.weight(1f).padding(start = 14.dp)) {
-                            Text("Lock screen", style = MaterialTheme.typography.bodyLarge)
+                            Text("Quote card on the lock screen", style = MaterialTheme.typography.bodyLarge)
                             Text(
                                 if (enabled) "A new quote " + Setup.oftenWords(interval) + " · schedule, today's quote" else "Off",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }
-                        Switch(checked = enabled, onCheckedChange = { onToggle(it) })
+                        Switch(checked = enabled, onCheckedChange = { switchCard(it) })
                     }
                     val pausedUntil by Pause.until.collectAsState()
                     if (enabled || pausedUntil != 0L) PauseLine()
@@ -2214,8 +2149,9 @@ private fun QuotesScreen(
             } else {
                 Box(Modifier.matchParentSize().background(Brush.verticalGradient(listOf(Color(0xFFE8E4F4), Color(0xFFCFD6EE)))))
             }
-            val label = Color.White
-            val shade = androidx.compose.ui.graphics.Shadow(Color.Black.copy(alpha = 0.8f), blurRadius = 6f)
+            val pale = ThemeGroups.light(shown)
+            val label = if (pale) Color(0xFF2A2433) else Color.White
+            val shade = androidx.compose.ui.graphics.Shadow((if (pale) Color.White else Color.Black).copy(alpha = 0.8f), blurRadius = 6f)
             Column(Modifier.fillMaxWidth().padding(start = 12.dp, end = 4.dp, bottom = 12.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
@@ -2275,14 +2211,7 @@ private fun QuotesScreen(
                     selected = theme, appTheme = theme, recent = recentThemes, allowSame = false, rows = true, guided = true,
                     onTryOn = { t -> LockTryOn.start(context, t); lockTheme = prefs.lockTheme },
                 ) { picked ->
-                    val option = picked ?: return@ThemePicker
-                    // Choosing a painting by hand stops the time-of-day changes.
-                    if (TimeOfDay.on.value) TimeOfDay.set(prefs, false)
-                    ThemeGroups.remember(prefs, theme)
-                    ThemeGroups.remember(prefs, option)
-                    prefs.theme = option
-                    onTheme(option)
-                    refreshNotification()
+                    useLook(picked ?: return@ThemePicker)
                 }
             }
         }
@@ -2377,6 +2306,20 @@ private fun QuotesScreen(
                             motionSpeed, 0.25f..2f, onMotionSpeed,
                         ) { prefs.motionSpeed = motionSpeed }
                     }
+                    if (animate && (VincentVisits.calls(theme) || lockTheme?.let { VincentVisits.calls(it) } == true)) {
+                        var visits by remember { mutableStateOf(prefs.vincentVisits) }
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Column(Modifier.weight(1f)) {
+                                Text("Van Gogh drops in")
+                                Text(
+                                    "Now and then, with a new quote. Never more than once a day.",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                            Switch(checked = visits, onCheckedChange = { visits = it; prefs.vincentVisits = it })
+                        }
+                    }
                 }
                 if (theme == AppTheme.AURORA || lockTheme == AppTheme.AURORA) {
                     LabeledSlider("Lights", "${(auroraIntensity * 100).toInt()}%", auroraIntensity, 0.5f..2f, onAuroraIntensity) {
@@ -2426,9 +2369,7 @@ private fun QuotesScreen(
                         )
                     }
                     OutlinedButton(onClick = {
-                        if (TimeOfDay.on.value) TimeOfDay.set(prefs, false)
-                        onTheme(prefs.shuffleTheme())
-                        refreshNotification()
+                        surprise()
                     }) { Text("Surprise me") }
                 }
             }
@@ -3042,8 +2983,13 @@ private fun QuotesScreen(
      * is always in sight, and everything else behind one "More in Haven" row.
      */
     fun LazyListScope.havenPage() {
-        tabHeader("Haven")
+        tabHeader("Haven", greeting = HavenLake.part().greeting)
         havenHint()
+        // Room for the lake between the greeting and the first card.
+        item(key = "h-lake") {
+            val h = androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp
+            Spacer(Modifier.height((h * 0.3f - 170f).coerceIn(0f, 120f).dp))
+        }
         item(key = "h-checkin") {
             CheckInCard(onOpen = { tool = it }, onWords = { browse = listOf(BrowsePage.feeling(it)) }, linesFor = { Comfort.quotes(context, repo, it) })
         }
@@ -3133,7 +3079,7 @@ private fun QuotesScreen(
             Text(
                 "These are gentle companions, not a replacement for care from people who know you or from a professional.",
                 style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = MaterialTheme.colorScheme.onSurface,
             )
         }
     }
@@ -3297,16 +3243,107 @@ private fun QuotesScreen(
     }
 
     rateTool?.let { t -> FeelNowDialog(t) { rateTool = null } }
-    if (solaceScene) SolaceSceneSheet { solaceScene = false }
+    if (solaceScene) SolaceSceneSheet(
+        everywhere = theme == AppTheme.HAVEN && !TimeOfDay.on.value,
+        onEverywhere = { on ->
+            useLook(if (on) AppTheme.HAVEN else ThemeGroups.recent(prefs).firstOrNull { it != AppTheme.HAVEN } ?: AppTheme.CLASSIC)
+        },
+    ) { solaceScene = false }
 
     // Each page opens at its top (About starts at the update card, not wherever the home screen was scrolled to).
     val listState = androidx.compose.foundation.lazy.rememberLazyListState()
     LaunchedEffect(page) { listState.scrollToItem(0) }
     // A new Appearance tab opens at its top, with the preview in view.
     LaunchedEffect(apTab) { if (page == Page.THEMES) listState.scrollToItem(0) }
+    // Haven's lake: it settles while you stay, drifts toward the water inside a tool, keeps a light for each thing
+    // finished today, rings where it is touched, and lifts a little as the page scrolls.
+    val inHaven = page == Page.TOOLBOX
+    LaunchedEffect(Unit) { HavenLake.load(prefs) }
+    LaunchedEffect(inHaven) {
+        if (!inHaven) { HavenLake.settle = 0f; return@LaunchedEffect }
+        val began = android.os.SystemClock.uptimeMillis()
+        while (true) {
+            HavenLake.settle = ((android.os.SystemClock.uptimeMillis() - began) / 1000f / HavenLake.SETTLE_SECONDS).coerceIn(0f, 1f)
+            if (HavenLake.settle >= 1f) break
+            kotlinx.coroutines.delay(1000)
+        }
+    }
+    val into by androidx.compose.animation.core.animateFloatAsState(
+        if (tool != null && tool?.startsWith("ritual") != true) 1f else 0f,
+        if (Moves.still.value) androidx.compose.animation.core.snap() else androidx.compose.animation.core.tween(1400, easing = androidx.compose.animation.core.FastOutSlowInEasing),
+        label = "haven-into",
+    )
+    SideEffect { HavenLake.into = into }
+    // Rest mode: left alone for a minute, Haven's cards fade and only the lake remains; one touch brings them back.
+    val a11y = remember { context.getSystemService(android.view.accessibility.AccessibilityManager::class.java) }
+    var touches by remember { mutableIntStateOf(0) }
+    var resting by remember { mutableStateOf(false) }
+    val cleared by Backdrop.cleared
+    LaunchedEffect(onHaven, touches, cleared) {
+        resting = false
+        if (!onHaven || cleared || Moves.still.value || a11y?.isTouchExplorationEnabled == true) return@LaunchedEffect
+        kotlinx.coroutines.delay(HavenLake.REST_AFTER_MS)
+        resting = true
+    }
+    val rest by androidx.compose.animation.core.animateFloatAsState(
+        if (resting && onHaven) 1f else 0f,
+        androidx.compose.animation.core.tween(if (resting) 3500 else 600, easing = androidx.compose.animation.core.FastOutSlowInEasing),
+        label = "haven-rest",
+    )
+    // Evey rests on the lake's near bank whenever the cards are away: by themselves, or after a press and hold,
+    // on Haven or, with the lake as the app's theme, on Today.
+    val eveyHere = CalmScene.shown(theme, true).first == AppTheme.HAVEN && CalmScene.settings.collectAsState().value.evey
+    val away by androidx.compose.animation.core.animateFloatAsState(
+        if (cleared) 1f else 0f, androidx.compose.animation.core.tween(if (cleared) 1200 else 300), label = "haven-away",
+    )
+    LaunchedEffect(eveyHere, onHaven, onToday) {
+        androidx.compose.runtime.snapshotFlow {
+            // how much of the bank at the foot of Haven's page is in view; on Today it is always there, with the cards passing over it
+            val info = listState.layoutInfo
+            val foot = if (onHaven) info.visibleItemsInfo.firstOrNull { it.key == FOOT } else null
+            val seen = if (onToday) 1f else foot?.let { ((info.viewportEndOffset - info.afterContentPadding - it.offset).toFloat() / it.size).coerceIn(0f, 1f) } ?: 0f
+            seen to maxOf(rest, away)
+        }.collect { (seen, clear) ->
+            HavenLake.foot = if (seen > 0f) 1f - clear else 0f
+            HavenLake.evey = if (eveyHere) maxOf(clear, ((seen - .35f) / .65f).coerceIn(0f, 1f)) else 0f
+        }
+    }
+    val havenTouch = Modifier.pointerInput(onHaven) {
+        if (!onHaven) return@pointerInput
+        awaitPointerEventScope {
+            while (true) {
+                // the first finger down: wakes Haven (and, while it rests, does nothing else), unless it is for Evey
+                val down = awaitPointerEvent(androidx.compose.ui.input.pointer.PointerEventPass.Initial).changes.firstOrNull { it.changedToDown() } ?: continue
+                val wasResting = resting
+                fun onEvey(at: androidx.compose.ui.geometry.Offset) = SketchArt.touch(AppTheme.HAVEN, at.x, at.y, size.width.toFloat(), size.height.toFloat())
+                val petting = wasResting && onEvey(down.position)
+                if (!petting) touches++
+                if (wasResting) down.consume()
+                // a short tap that nothing else took lands on the water
+                var up: androidx.compose.ui.input.pointer.PointerInputChange? = null
+                var moved = false
+                try {
+                    while (up == null) {
+                        val ev = awaitPointerEvent(androidx.compose.ui.input.pointer.PointerEventPass.Final)
+                        val c = ev.changes.firstOrNull { it.id == down.id } ?: break
+                        if ((c.position - down.position).getDistance() > viewConfiguration.touchSlop) moved = true
+                        if (petting && c.pressed) onEvey(c.position)
+                        if (!c.pressed) up = c
+                    }
+                } finally {
+                    if (petting) SketchArt.untouch(AppTheme.HAVEN)
+                }
+                val u = up ?: continue
+                if (!petting && !moved && (wasResting || !u.isConsumed) && u.uptimeMillis - down.uptimeMillis < 500 && !Moves.still.value) {
+                    HavenLake.touch(u.position.x / size.width, u.position.y / size.height)
+                }
+            }
+        }
+    }
+    Box(Modifier.fillMaxSize().then(havenTouch)) {
     Scaffold(
         bottomBar = {
-            if (page in TABS) {
+            if (page in TABS) Box(Modifier.graphicsLayer { alpha = 1f - 0.55f * rest }) {
                 FloatingTabBar(
                     listOf(
                         TabItem(R.drawable.ic_today, "Today"),
@@ -3325,7 +3362,7 @@ private fun QuotesScreen(
         LazyColumn(
             state = listState,
             // The list runs under the floating tab bar and stops just clear of it.
-            modifier = Modifier.fillMaxSize().padding(top = innerPadding.calculateTopPadding()),
+            modifier = Modifier.fillMaxSize().padding(top = innerPadding.calculateTopPadding()).graphicsLayer { alpha = 1f - rest },
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 16.dp + innerPadding.calculateBottomPadding()),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
@@ -3339,12 +3376,52 @@ private fun QuotesScreen(
                 Page.SCHEDULE -> schedulePage()
                 Page.FAVORITES -> favoritesPage()
                 Page.MINE -> minePage()
-                Page.TOOLBOX -> havenPage()
+                Page.TOOLBOX -> {
+                    havenPage()
+                    // The foot of the page is the lake's near bank: room for Evey, who is there when you reach it.
+                    if (eveyHere) item(key = FOOT) { Spacer(Modifier.fillMaxWidth().height(FOOT_DP.dp)) }
+                }
                 Page.ABOUT -> aboutPage()
             }
         }
     }
+    LaunchedEffect(page) { if (page != Page.HOME) { lookOpen = false; lookBefore = null } }
+    if (page == Page.HOME) {
+        LaunchedEffect(lookOpen) { if (lookOpen) lookBefore = null }
+        LookSheet(lookOpen, theme, prefs, { useLook(it) }, onEverything = {
+            lookOpen = false; lastTab = page; appearanceFromTab = true
+            if (prefs.raw.getInt("ap_tab", 0) == 3) prefs.raw.edit().putInt("ap_tab", 0).apply()
+            page = Page.THEMES
+        }) { lookOpen = false }
+        lookBefore?.let { was ->
+            var hearts by remember { mutableIntStateOf(0) }
+            val loved = remember(hearts, theme) { theme in Looks.loved(prefs) }
+            Box(Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 92.dp, start = 16.dp, end = 16.dp)) {
+                LookNotice(theme, loved, { Looks.love(prefs, theme, !loved); hearts++ }) {
+                    useLook(was); lookBefore = null
+                    if (lookWasPlain) { Reader.setBackdrop(prefs, Reader.PLAIN); Backdrop.plain.value = true }
+                }
+            }
+        }
+    }
+    }
+    // While Haven scrolls, its lake lifts a little, more slowly than the cards.
+    LaunchedEffect(page) {
+        if (page != Page.TOOLBOX) { HavenLake.lift = 0f; return@LaunchedEffect }
+        var top = -1
+        androidx.compose.runtime.snapshotFlow { listState.layoutInfo.visibleItemsInfo.firstOrNull { it.key == "h-checkin" }?.offset ?: Int.MIN_VALUE }.collect { o ->
+            val screen = listState.layoutInfo.viewportSize.height.takeIf { it > 0 } ?: return@collect
+            if (o == Int.MIN_VALUE) { if (listState.firstVisibleItemIndex > 3) HavenLake.lift = 90f; return@collect }
+            if (listState.firstVisibleItemIndex == 0 && listState.firstVisibleItemScrollOffset == 0) top = o
+            if (top < 0) return@collect
+            HavenLake.lift = ((top - o).coerceAtLeast(0) * 0.15f / (screen / MH)).coerceIn(0f, 90f)
+        }
+    }
 }
+
+/** Haven's last item, clear of cards, where the lake's bank and Evey show; Today leaves the same room under its quote. */
+private const val FOOT = "hv-foot"
+private const val FOOT_DP = 176
 
 /** The pages reachable from the home screen's tiles. */
 private enum class Page(val title: String) {

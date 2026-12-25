@@ -248,6 +248,7 @@ object QuoteWidgets {
         AppTheme.AFFIRM -> R.drawable.affirm_frame
         AppTheme.YOU_ARE -> R.drawable.you_are_frame
         AppTheme.IRON_HOUR -> R.drawable.iron_hour_frame
+        AppTheme.HAVEN -> R.drawable.haven_night_frame // the words on it are light
         AppTheme.PAPA_BOIS -> R.drawable.papa_bois_frame
         AppTheme.LA_DIABLESSE -> R.drawable.la_diablesse_frame
         AppTheme.SOUCOUYANT -> R.drawable.soucouyant_frame

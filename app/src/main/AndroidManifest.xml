@@ -4,6 +4,8 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- The morning picture on the lock screen, when it is switched on. -->
+    <uses-permission android:name="android.permission.SET_WALLPAPER" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
     <!-- Music from another room: an equalizer on the app's own music player. -->
@@ -62,6 +64,11 @@
 
         <receiver
             android:name=".PauseQuoteReceiver"
+            android:exported="false" />
+
+        <!-- Four in the morning: a new picture for the lock screen, when it is switched on. -->
+        <receiver
+            android:name=".MorningPictureReceiver"
             android:exported="false" />
 
         <service

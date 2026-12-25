@@ -101,6 +101,8 @@ internal object QuoteArt {
         softness: Float = 0f,
         /** The text as shown, if not just [text] in quotation marks (a great idea brings its title and explanation). */
         body: String? = null,
+        /** Told where the card went. */
+        onCard: ((RectF) -> Unit)? = null,
     ): Float {
         val dark = !theme.isLight
         val textColor = style.color ?: theme.notificationText ?: Color.WHITE
@@ -146,6 +148,7 @@ internal object QuoteArt {
         val centerY = h * position.coerceIn(0.2f, 0.85f)
         val top = (centerY - block.height / 2f).coerceIn(h * 0.15f, max(h * 0.15f, h - block.height - 2 * pad - h * 0.05f))
         val card = RectF(margin, top - pad, w - margin, top + block.height + pad)
+        onCard?.invoke(card)
         val cardPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             val cardBase = theme.cardColor ?: 0xFF000000.toInt()
             color = ((cardOpacity * 255).toInt().coerceIn(0, 255) shl 24) or (cardBase and 0x00FFFFFF)

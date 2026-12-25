@@ -266,7 +266,7 @@ class QuoteRepository(
         }
         val all = pool()
         // The mix: great ideas and myths can come up more often than their share of the pool.
-        val pool = QuoteData.mixedPick(all, prefs.ideasMix, prefs.mythsMix, kotlin.random.Random.nextFloat())
+        val pool = Wish.lean(QuoteData.mixedPick(all, prefs.ideasMix, prefs.mythsMix, kotlin.random.Random.nextFloat()), Wish.of(prefs))
         val pick = QuoteData.next(all, pool, prefs.seen, prefs.currentText, prefs.currentAuthor, prefs.allowRepeats) ?: return null
         val next = pick.quote
         current()?.let { saveHistory(history() + it) }

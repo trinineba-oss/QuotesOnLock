@@ -40,11 +40,21 @@ R|often,widget,playlist
 
 A|lockon|lock|Put a quote on your lock screen|Turn it on and choose how often it changes|start enable switch on notification permission allow
 SW|lock
-N|Turn on the switch above (or the Lock screen switch at the top of Settings).
+N|Turn on the switch above (or the quote card switch at the top of Settings).
 N|Allow notifications when Android asks. The quote is a quiet notification: it never buzzes or makes a sound.
 N|Choose how often it changes in Settings › Lock screen.
 GO|Lock screen|page:schedule
-R|lockoff,often,locktheme
+R|picture,lockoff,often,locktheme
+
+A|picture|lock|A new picture each morning|The day's line, painted into your lock screen|morning picture wallpaper daily new day lock screen painted evey change stop remove
+N|Open Settings and turn on "A new picture each morning".
+P|Each morning at about four, a new picture goes on your lock screen with the day's line written into it. Today shows the same line. Your home screen stays as it is.
+P|It takes the place of your lock screen wallpaper, and the app can't put that one back, so keep a copy if you'd miss it. When you turn the pictures off, your lock screen shows your home screen's wallpaper.
+P|If you choose another wallpaper yourself, the pictures stop, and yours is left alone.
+P|"Another picture" gives you a different one today. If your phone's clock is tall and touches the words, "Lower the words" moves them down.
+P|It's a still picture, so it uses almost no battery. A long list of notifications will cover the words. Some phones, Xiaomi among them, may not let an app change the lock screen; the small card works there.
+GO|Settings|page:settings
+R|lockon,wallpaper,often
 
 A|often|lock|Change how often the quote changes|Every 15 minutes up to once a day|interval frequency hourly hour daily minutes schedule repeats repeat
 N|Open Settings › Lock screen.
@@ -128,6 +138,7 @@ F|Words to stand on|Affirmations from real lines|tool:affirm|Haven › More in H
 F|My lifeline|A letter to yourself, for a hard day|tool:lifeline|Haven › More in Haven
 H|Your phone
 F|A playlist on the lock screen|Only the quotes you saved, in turn|help:playlist|Settings › Lock screen
+F|A new picture each morning|The day's line, painted into your lock screen|help:picture|Settings
 F|Quote widget|Today's quote on your home screen|help:widget|Your home screen
 F|Live wallpaper|Today's quote behind your apps|help:wallpaper|Your phone's wallpaper settings
 F|Paintings that follow the time of day|Dawn, day, dusk and night|help:timeofday|Settings › Appearance
@@ -135,7 +146,7 @@ R|around,quote,reader
 
 A|around|today|Find your way around|Three places along the bottom, settings at the top|tabs bottom bar navigation menu buttons top where discover yours simple everything mode missing gone
 P|Along the bottom: Today (quotes, one at a time, for as long as you like), Library (what you keep, and everything to read and explore) and Haven (calm, sleep and gentle words for a feeling).
-P|At the top: search everything, and the gear for Settings. On Haven, the palette changes Haven's own scene.
+P|At the top: search everything, and the gear for Settings. On Today, the palette and the crossed arrows beside it change the picture. On Haven, the palette changes Haven's own scene.
 P|If you knew the app before: Discover and Yours are now together in Library, and there is no longer a Simple mode. Nothing was taken away.
 R|quote,search,look
 
@@ -222,6 +233,18 @@ R|favourites
 
 # ---------- Haven ----------
 
+A|lake|solace|Haven's lake|A quiet place that follows the time of day|haven lake scene calm settle rest lights water ripple time of day evey dog beagle mat
+P|Haven opens on a still lake. Its light follows the time of day, from dawn to moonlight, and swells on the water about once a breath.
+P|The longer you stay, the quieter it gets: the ripples fade, the mist settles and the light slows a little.
+P|When you spend a while in one of Haven's tools, a small light comes to rest on the water. It stays for the rest of the day.
+P|Leave Haven alone for a minute and the cards fade, so only the lake remains. Touch the screen to bring them back. Tap the water to send out a ring.
+P|To see the lake straight away, press and hold an empty part of Haven. Tap the water to bring the cards back.
+P|Want the lake everywhere? Tap the palette on Haven and switch on "The lake for the whole app". The same switch brings back the theme you had. It's in Settings › Appearance too.
+P|Evey rests on a mat on the near bank: scroll to the foot of Haven, or send the cards away, and there she is. With the lake for the whole app, she is under the quote on Today too. Stroke her head and she leans into your hand; more than twice, and she rolls over for a belly rub. She has a slow stretch now and then, and sleeps at night. If you told Haven you're having a hard time, she stays close. "Evey by the lake" under the palette button turns her on or off.
+P|The palette button on Haven picks another scene. "Keep it still" there, or turning off animations on your phone, keeps it still.
+GO|Haven's scene|appearance:2
+R|sleep,breathe
+
 A|sleep|solace|Help with sleep|One Sleep page: sessions, wind-down and sounds that fade|sleep timer sounds rain night fall asleep fade stop after insomnia noise bed bedtime wind down
 P|Haven › Tonight gathers everything for bedtime in the order you'd use it: tonight's session, Close the day, Wind down, the sleep sessions, and sounds that fade away. The evening line on Today and the "Can't sleep" feeling lead there too.
 GO|Sleep|tool:sleephub
@@ -252,11 +275,16 @@ R|toomuch,sleep
 
 # ---------- Settings & backup ----------
 
-A|look|settings|Change the picture, font or card|Settings › Appearance|appearance look theme picture painting background wallpaper font text size colour color card opacity dark plain page
-N|Open Settings › Appearance. The Picture tab picks the theme, and "Behind quotes on Today" chooses your theme, a new picture with each quote, or a plain page.
+A|look|settings|Change the picture, font or card|The palette on Today, and Settings › Appearance|appearance look theme picture painting background wallpaper font text size colour color card opacity dark plain page random shuffle surprise favourite
+N|On Today, tap the palette at the top. Pictures open at the foot of the screen, and each one you tap is used at once.
+N|For a random picture, tap the crossed arrows beside the palette. "Go back" returns the one you had.
+N|The heart keeps a picture in Favourites. "Surprise me" picks from whichever mood is open, Favourites included.
+N|"Auto-change" brings a new picture each day, or each time you open the app.
+N|For everything else, tap "Text, card and more", or open Settings › Appearance. There, "Behind quotes on Today" chooses your theme, a new picture with each quote, or a plain page.
 N|The Text and card tab sets the font, its size and colour.
 N|Lock screen gives the lock screen, widget and Haven their own themes. How quotes are read aloud is in Settings › Reading voice.
 P|A small preview stays at the top while you change things.
+P|In Starry Night, Van Gogh's clouds, Sunflower field and Lavender field, a new quote now and then brings a small cartoon Van Gogh along, for a few seconds and never more than once a day. In Starry Night he only visits the live wallpaper. "Van Gogh drops in" under Settings › Appearance › Movement turns him off.
 GO|Appearance|appearance:0
 R|timeofday,locktheme
 
@@ -281,6 +309,7 @@ R|search
 # ---------- Settings that search can find ----------
 
 T|Lock screen quote|Settings › Lock screen|page:schedule|lock screen notification on off quote|lock
+T|A new picture each morning|Settings|page:settings|morning picture wallpaper daily lock screen painted|
 T|Change the quote every|Settings › Lock screen|page:schedule|how often interval frequency hourly minutes|
 T|Allow repeats|Settings › Lock screen|page:schedule|repeat again same|
 T|Lock-screen playlist|Settings › Lock screen|page:schedule|playlist favourites favorites collection|
@@ -291,7 +320,8 @@ T|Quotes and authors|Settings › Quotes and authors|page:quotes|writers authors
 T|Theme|Settings › Appearance|appearance:0|theme picture painting background|
 T|Follow the time of day|Settings › Appearance|appearance:0|time day dawn dusk night|
 T|Dim at night|Settings › Appearance|appearance:0|dim dark night darker|
-T|Random theme|Settings › Appearance|appearance:0|random surprise|
+T|Random theme|Today › the palette, or Settings › Appearance|appearance:0|random surprise shuffle auto-change favourite|
+T|Van Gogh drops in|Settings › Appearance › Movement|appearance:0|vincent van gogh cartoon visitor surprise painter|
 T|Card opacity and soft edge|Settings › Appearance › Text and card|appearance:1|card opacity transparent see through soft edge|
 T|Font, size and colour|Settings › Appearance › Text and card|appearance:1|font text size bigger smaller colour color typeface|
 T|Lock screen theme|Settings › Appearance › Lock screen|appearance:2|lock screen theme picture|

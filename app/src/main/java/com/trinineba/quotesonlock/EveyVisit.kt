@@ -150,13 +150,15 @@ internal fun EveyRoom(onBack: () -> Unit) {
     }
 }
 
-/** While Today's page is aside: how to bring it back, for a few seconds, and Back doing the same. */
+/** While Today's page, or Haven's, is aside: how to bring it back, for a few seconds, and Back doing the same. */
 @Composable
 internal fun PageAside(theme: AppTheme) {
     BackHandler { Backdrop.cleared.value = false }
     var told by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) {
         kotlinx.coroutines.delay(3500); told = true
+        // on Haven there is no hurry: the lake stays until it is tapped
+        if (CalmScene.active.value) return@LaunchedEffect
         // left alone for a while, the page comes back by itself
         var quiet = 0
         while (quiet < 30) { kotlinx.coroutines.delay(1000); quiet = if (SketchArt.engaged(theme)) 0 else quiet + 1 }
@@ -165,7 +167,7 @@ internal fun PageAside(theme: AppTheme) {
     val a by animateFloatAsState(if (told) 0f else 1f, tween(600), label = "told")
     Box(Modifier.fillMaxSize().systemBarsPadding().alpha(a), contentAlignment = Alignment.BottomCenter) {
         Text(
-            if (theme == AppTheme.EVEY) "Tap away from Evey to bring the page back" else "Tap to bring the page back",
+            if (theme == AppTheme.EVEY || (theme == AppTheme.HAVEN && HavenLake.evey > 0f)) "Tap away from Evey to bring the page back" else "Tap to bring the page back",
             color = Color(0xFFF6EFE4), fontSize = 13.sp,
             modifier = Modifier.padding(bottom = 26.dp).clip(RoundedCornerShape(18.dp)).background(Color(0xB31C140F)).padding(horizontal = 16.dp, vertical = 9.dp),
         )

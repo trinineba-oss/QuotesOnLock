@@ -36,14 +36,11 @@ class AppModeTest {
         val haven = main.substringAfter("fun LazyListScope.havenPage()").substringBefore("fun LazyListScope.aboutPage()")
         assertTrue(haven.contains("NeedHelpCard { tool = \"sos\" }"))
         assertTrue(haven.indexOf("NeedHelpCard") < haven.indexOf("if (solaceMore)"))
-        // Both ways out of the welcome go through begin(), which applies both choices.
-        assertEquals(2, Regex("begin \\{").findAll(main).count())
-        assertTrue(main.contains("prefs.intervalMinutes = welcomeOften"))
+        // The welcome doesn't bring it back either.
+        assertFalse(main.substringAfter("WelcomeFlow(").substringBefore("        return\n").contains("AppMode"))
     }
 
-    @Test fun setupOffersAFewPicturesForEachMoodAndThreePaces() {
-        Setup.moods.forEach { (mood, picks) -> assertTrue(mood, picks.size in 2..3) }
-        assertEquals(listOf(1440L, 360L, 60L), Setup.often.map { it.first })
+    @Test fun howOftenIsSaidInWords() {
         assertEquals("once a day", Setup.oftenWords(1440))
         assertEquals("every 6 hours", Setup.oftenWords(360))
     }

@@ -137,7 +137,7 @@ internal fun OccasionTodayPill(occasion: Occasion, onClick: () -> Unit) {
             .padding(horizontal = 14.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text("Lines for ${occasion.label}", color = QuietRoom.GOLD, style = MaterialTheme.typography.labelLarge, maxLines = 1)
+        Text("Lines for ${occasion.label}", color = QuietRoom.GOLD, style = MaterialTheme.typography.labelLarge, maxLines = 2, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
     }
 }
 

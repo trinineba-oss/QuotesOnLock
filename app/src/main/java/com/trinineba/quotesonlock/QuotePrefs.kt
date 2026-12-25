@@ -108,6 +108,20 @@ class QuotePrefs(context: Context) {
         get() = prefs.getBoolean("animate_background", true)
         set(value) = prefs.edit().putBoolean("animate_background", value).apply()
 
+    /** Whether a cartoon Van Gogh may turn up in a few pictures now and then (see [VincentVisits]). */
+    var vincentVisits: Boolean
+        get() = prefs.getBoolean("vincent_visits", true)
+        set(value) = prefs.edit().putBoolean("vincent_visits", value).apply()
+
+    /** The day (epoch day) of his last visit, and the last quote that had its chance of bringing him. */
+    var vincentDay: Long
+        get() = prefs.getLong("vincent_day", 0L)
+        set(value) = prefs.edit().putLong("vincent_day", value).apply()
+
+    var vincentQuote: Int
+        get() = prefs.getInt("vincent_quote", 0)
+        set(value) = prefs.edit().putInt("vincent_quote", value).apply()
+
     /** Whether the live wallpaper draws today's quote on top of the artwork. */
     var wallpaperShowQuote: Boolean
         get() = prefs.getBoolean("wallpaper_show_quote", true)
@@ -279,13 +293,18 @@ class QuotePrefs(context: Context) {
 
     /** The scene Calm shows when nothing is playing, or always in "fixed" mode. */
     var calmTheme: AppTheme
-        get() = AppTheme.fromKey(prefs.getString("calm_theme", AppTheme.WATER.key)).takeIf { it != AppTheme.CLASSIC } ?: AppTheme.WATER
+        get() = AppTheme.fromKey(prefs.getString("calm_theme", AppTheme.HAVEN.key)).takeIf { it != AppTheme.CLASSIC } ?: AppTheme.HAVEN
         set(value) = prefs.edit().putString("calm_theme", value.key).apply()
 
     /** Keep Calm's wallpaper still instead of gently moving. */
     var calmStill: Boolean
         get() = prefs.getBoolean("calm_still", false)
         set(value) = prefs.edit().putBoolean("calm_still", value).apply()
+
+    /** Evey keeps the person company on the near bank of Haven's lake. */
+    var calmEvey: Boolean
+        get() = prefs.getBoolean("calm_evey", true)
+        set(value) = prefs.edit().putBoolean("calm_evey", value).apply()
 
     var lifelineHelps: String
         get() = prefs.getString("lifeline_helps", "") ?: ""
@@ -328,12 +347,8 @@ class QuotePrefs(context: Context) {
         get() = prefs.getString("random_theme_day", "") ?: ""
         set(value) = prefs.edit().putString("random_theme_day", value).apply()
 
-    /** Picks a different theme at random (never Classic) and makes it the app's theme. */
-    fun shuffleTheme(): AppTheme {
-        val pick = AppTheme.entries.filter { it != AppTheme.CLASSIC && it != theme }.random()
-        theme = pick
-        return pick
-    }
+    /** Picks a different theme at random (never a plain page) and makes it the app's theme. */
+    fun shuffleTheme() { Looks.next(AppTheme.entries, theme)?.let { theme = it } }
 
     /** Theme of the home-screen widgets, or null to follow the app's theme. */
     var widgetTheme: AppTheme?

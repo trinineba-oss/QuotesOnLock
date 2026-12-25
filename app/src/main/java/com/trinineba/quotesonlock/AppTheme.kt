@@ -455,6 +455,11 @@ enum class AppTheme(
     VITRUVIAN(
         "vitruvian", "Vitruvian Man", "A slow breath of candlelight", R.drawable.notif_frame_vitruvian, 0xFFF6ECD6.toInt(),
         0xFF2E2012.toInt(), 0xFF7A4A1E.toInt(),
+    ),
+    /** Haven's own place: a still lake whose light follows the time of day and breathes once a breath (see SketchHaven.kt). */
+    HAVEN(
+        "haven_lake", "Haven lake", "The light breathes on still water", R.drawable.notif_frame_haven, 0xFF141C38.toInt(),
+        0xFFFFFFFF.toInt(), 0xFFE9BD73.toInt(),
     );
 
     /** A name short enough for a small tile; the full [label] shows where there is room. */
@@ -476,7 +481,7 @@ enum class AppTheme(
     /** Light themes use dark text. */
     val isLight: Boolean get() = this == VITRUVIAN || this == BLOSSOM || this == BOOK || this == BUTTERFLY || this == PINKFLIES || this == CLOUDS || this == BAMBOO ||
         this == ONE_LINE || this == ENGRAVING || this == MANUSCRIPT || this == RISO || this == INK_WASH || this == WIND || this == WOODBLOCK ||
-        this == SECRET_GARDEN || this == MORNING || this == CRANES
+        this == SECRET_GARDEN || this == MORNING || this == CRANES || (this == HAVEN && !HavenLake.dark())
 
     companion object {
         fun fromKey(key: String?): AppTheme = entries.firstOrNull { it.key == key } ?: CLASSIC
@@ -607,6 +612,12 @@ fun AppTheme.colorScheme(cardOpacity: Float): ColorScheme? = when (this) {
         outline = Color(0xFFC8B8FF),
         outlineVariant = Color(0x664B3A9C),
     )
+    AppTheme.HAVEN -> when (HavenLake.part()) {
+        HavenLake.Part.MORNING -> calmScheme(false, 0xFF8A5A6E, 0xFFFFFBF7, 0xFF3A3350, 0xFF5E5672, cardOpacity.coerceAtMost(0.72f))
+        HavenLake.Part.AFTERNOON -> calmScheme(false, 0xFF3F7A73, 0xFFFCFBF5, 0xFF24363A, 0xFF4C6064, cardOpacity.coerceAtMost(0.72f))
+        else -> if (HavenLake.dark()) calmScheme(true, 0xFFE9BD73, 0xFF1C2546, 0xFFF2EAD8, 0xFFC3BDB0, cardOpacity.coerceAtMost(0.7f))
+        else calmScheme(false, 0xFF8A5A3E, 0xFFFFF8F0, 0xFF3A2E28, 0xFF5E5048, cardOpacity.coerceAtMost(0.72f))
+    }
     AppTheme.WATER -> darkColorScheme(
         primary = Color(0xFFFFD39A),
         onPrimary = Color(0xFF2B1A05),
@@ -788,6 +799,10 @@ private fun calmScheme(dark: Boolean, accent: Long, card: Long, text: Long, text
 fun AppTheme.typography(base: Typography): Typography = when (this) {
     AppTheme.CLASSIC -> base
     AppTheme.BLACK -> base.map(headings = { it.copy(fontFamily = BookSerif) }, all = { it })
+    AppTheme.HAVEN -> base.map(
+        headings = { it.copy(fontFamily = BookSerif) },
+        all = { if (HavenLake.dark()) it.copy(shadow = Shadow(Color(0x99000000), Offset(0f, 1f), 6f)) else it },
+    )
     AppTheme.STARRY, AppTheme.AURORA, AppTheme.SPACE, AppTheme.WATER, AppTheme.RAIN, AppTheme.RAIN_NIGHT, AppTheme.NOOK,
     AppTheme.CYANOTYPE, AppTheme.PUPPETS, AppTheme.NEON, AppTheme.WOODCUT, AppTheme.DECO, AppTheme.SUNSET, AppTheme.FIREFLY_SHAPES, AppTheme.GLASS, AppTheme.LIGHTBOX,
     AppTheme.BOOKSHOP, AppTheme.ATTIC, AppTheme.MOORS, AppTheme.RABBIT_HOLE, AppTheme.STUDY, AppTheme.WIZARD, AppTheme.EVEY, AppTheme.MELTING, AppTheme.NIGHT_DRIVE, AppTheme.TERMINAL, AppTheme.CHAKRA, AppTheme.LOTUS, AppTheme.OM, AppTheme.ASHRAM, AppTheme.YANTRA, AppTheme.NIGHT_TRAIN, AppTheme.LIGHTHOUSE, AppTheme.ORRERY, AppTheme.WHALE, AppTheme.WORDS, AppTheme.AFFIRM, AppTheme.YOU_ARE, AppTheme.IRON_HOUR, AppTheme.PAPA_BOIS, AppTheme.LA_DIABLESSE, AppTheme.SOUCOUYANT, AppTheme.DIVALI,
@@ -824,6 +839,24 @@ fun ThemedBackground(theme: AppTheme, animate: Boolean, auroraIntensity: Float =
     ThemeArtwork(theme, animate, auroraIntensity)
     // A new quote wakes the painted, photographed and shader scenes (the drawn ones wake themselves).
     if (animate && WakeArt.has(theme)) WakeOverlay(theme)
+    if (animate && VincentVisits.calls(theme, app = true)) VincentOverlay(theme)
+}
+
+/** Draws Van Gogh's visit to [theme] (see [VincentVisits]) over its artwork while there is one. */
+@Composable
+private fun VincentOverlay(theme: AppTheme) {
+    val visit by VincentVisits.inApp
+    val v = visit?.takeIf { it.theme == theme } ?: return
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val u = remember(v) { mutableFloatStateOf(VincentVisits.progress(v)) }
+    LaunchedEffect(v) {
+        while (u.floatValue >= 0f) withFrameNanos { u.floatValue = VincentVisits.progress(v) }
+    }
+    if (u.floatValue < 0f) return
+    Canvas(Modifier.fillMaxSize()) {
+        val t = u.floatValue
+        drawIntoCanvas { VincentVisits.draw(context, theme, it.nativeCanvas, size.width, size.height, t, v.up) }
+    }
 }
 
 /** Plays [theme]'s wake (see [QuoteWake]) over its artwork each time the app shows a new quote. */
@@ -860,7 +893,7 @@ private fun ThemeArtwork(theme: AppTheme, animate: Boolean, auroraIntensity: Flo
         AppTheme.PINKFLIES -> ButterflyBackground(animate)
         AppTheme.BUTTERFLY, AppTheme.ONE_LINE, AppTheme.CYANOTYPE, AppTheme.PUPPETS, AppTheme.NEON, AppTheme.WOODCUT, AppTheme.ENGRAVING, AppTheme.DECO, AppTheme.MANUSCRIPT, AppTheme.RISO, AppTheme.SUNSET, AppTheme.INK_WASH, AppTheme.FIREFLY_SHAPES, AppTheme.WIND, AppTheme.GLASS, AppTheme.WOODBLOCK, AppTheme.LIGHTBOX,
         AppTheme.BOOKSHOP, AppTheme.ATTIC, AppTheme.MOORS, AppTheme.RABBIT_HOLE, AppTheme.STUDY, AppTheme.SECRET_GARDEN, AppTheme.WIZARD, AppTheme.EVEY, AppTheme.MELTING, AppTheme.NIGHT_DRIVE, AppTheme.TERMINAL, AppTheme.CHAKRA, AppTheme.LOTUS, AppTheme.OM, AppTheme.ASHRAM, AppTheme.YANTRA, AppTheme.L_BAR,
-        AppTheme.NIGHT_TRAIN, AppTheme.LIGHTHOUSE, AppTheme.ORRERY, AppTheme.WHALE, AppTheme.MORNING, AppTheme.CRANES, AppTheme.WORDS, AppTheme.AFFIRM, AppTheme.YOU_ARE, AppTheme.IRON_HOUR, AppTheme.PAPA_BOIS, AppTheme.LA_DIABLESSE, AppTheme.SOUCOUYANT, AppTheme.DIVALI -> SketchBackground(theme, animate)
+        AppTheme.NIGHT_TRAIN, AppTheme.LIGHTHOUSE, AppTheme.ORRERY, AppTheme.WHALE, AppTheme.MORNING, AppTheme.CRANES, AppTheme.WORDS, AppTheme.AFFIRM, AppTheme.YOU_ARE, AppTheme.IRON_HOUR, AppTheme.PAPA_BOIS, AppTheme.LA_DIABLESSE, AppTheme.SOUCOUYANT, AppTheme.DIVALI, AppTheme.HAVEN -> SketchBackground(theme, animate)
         AppTheme.SPACE -> SpaceBackground(animate)
         AppTheme.WATER -> WaterBackground(animate)
         AppTheme.DROP -> DropBackground(animate)
@@ -1028,7 +1061,7 @@ private fun CalmBackground(theme: AppTheme, animate: Boolean) {
 
 /** A theme drawn in code ([SketchArt]); still themes show their chosen moment. */
 @Composable
-private fun SketchBackground(theme: AppTheme, animate: Boolean) {
+internal fun SketchBackground(theme: AppTheme, animate: Boolean) {
     // A loop of 2π·1000 ms makes the value plain seconds.
     val time: State<Float> = if (animate) rememberLoopAngle(2000f * PI.toFloat()) else remember(theme) { mutableFloatStateOf(SketchArt.stillTime(theme)) }
     // Evey is somewhere different in her evening each time.

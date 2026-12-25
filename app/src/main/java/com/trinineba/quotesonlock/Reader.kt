@@ -112,6 +112,9 @@ object Reader {
         if (value != EACH) ReaderPicture.override.value = null
     }
 
+    /** Whether [q], in the middle of the screen, leaves the lower third of the picture clear. */
+    fun roomBelow(q: Quote): Boolean = q.title == null && q.text.length <= 170
+
     fun pictureEach(prefs: QuotePrefs): Boolean = backdrop(prefs) == EACH
 
     /** The quotes a thread reads from, or null for All (which follows the usual rotation). */
@@ -274,14 +277,14 @@ private fun SheetRow(title: String, detail: String?, selected: Boolean, onClick:
 internal fun ReaderLine(text: String, action: String?, onClick: () -> Unit) {
     Row(
         Modifier.clip(RoundedCornerShape(16.dp))
-            .background(QuietRoom.DEEP.copy(alpha = 0.18f))
+            .background(QuietRoom.DEEP.copy(alpha = 0.55f))
             .clickable(onClickLabel = action ?: text, onClick = onClick)
             .padding(horizontal = 14.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Text(text, style = MaterialTheme.typography.bodySmall, color = Color.White.copy(alpha = 0.85f), maxLines = 1, overflow = TextOverflow.Ellipsis)
-        action?.let { Text(it, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary) }
+        action?.let { Text(it, style = MaterialTheme.typography.labelLarge, color = QuietRoom.GOLD) }
     }
 }
 
@@ -322,6 +325,15 @@ object QuietRoom {
         0.4f to DEEP.copy(alpha = 0.5f),
         0.75f to DEEP.copy(alpha = 0.74f),
         1f to DEEP.copy(alpha = 0.92f),
+    )
+
+    /** The same, but light at the foot, where someone is: Evey on the lake's bank, or Van Gogh among the flowers. */
+    val company = androidx.compose.ui.graphics.Brush.verticalGradient(
+        0f to DEEP.copy(alpha = 0.5f),
+        0.55f to DEEP.copy(alpha = 0.5f),
+        0.74f to DEEP.copy(alpha = 0.16f),
+        0.86f to DEEP.copy(alpha = 0.16f),
+        1f to DEEP.copy(alpha = 0.6f),
     )
 }
 

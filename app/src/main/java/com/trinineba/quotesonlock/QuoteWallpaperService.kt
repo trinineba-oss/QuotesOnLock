@@ -248,7 +248,9 @@ class QuoteWallpaperService : WallpaperService() {
                 // Dim at night: a warm, dark veil over the picture, under the quote.
                 if (night && theme != AppTheme.BLACK) canvas.drawColor(NightLight.VEIL)
                 if (!onHome()) drawShade(canvas)
-                fading = prefs.showsQuoteOn(theme) && !(onHome() && prefs.wallpaperHome == "none") && drawQuote(canvas)
+                val quoted = prefs.showsQuoteOn(theme) && !(onHome() && prefs.wallpaperHome == "none")
+                fading = quoted && drawQuote(canvas)
+                if (mayVisit) { mayVisit = false; inviteVincent(quoted) }
             } finally {
                 holder.unlockCanvasAndPost(canvas)
             }
@@ -276,7 +278,7 @@ class QuoteWallpaperService : WallpaperService() {
                 AppTheme.BUTTERFLY, AppTheme.ONE_LINE, AppTheme.CYANOTYPE, AppTheme.PUPPETS, AppTheme.NEON, AppTheme.WOODCUT, AppTheme.ENGRAVING, AppTheme.DECO, AppTheme.MANUSCRIPT, AppTheme.RISO, AppTheme.SUNSET, AppTheme.INK_WASH, AppTheme.FIREFLY_SHAPES, AppTheme.WIND, AppTheme.GLASS, AppTheme.WOODBLOCK, AppTheme.LIGHTBOX,
                 AppTheme.BOOKSHOP, AppTheme.ATTIC, AppTheme.MOORS, AppTheme.RABBIT_HOLE, AppTheme.STUDY, AppTheme.SECRET_GARDEN, AppTheme.WIZARD, AppTheme.EVEY, AppTheme.MELTING, AppTheme.NIGHT_DRIVE, AppTheme.TERMINAL, AppTheme.CHAKRA, AppTheme.LOTUS, AppTheme.OM, AppTheme.ASHRAM, AppTheme.YANTRA, AppTheme.L_BAR,
             AppTheme.NIGHT_TRAIN, AppTheme.LIGHTHOUSE, AppTheme.ORRERY, AppTheme.WHALE, AppTheme.MORNING, AppTheme.CRANES, AppTheme.WORDS, AppTheme.AFFIRM, AppTheme.YOU_ARE, AppTheme.IRON_HOUR,
-            AppTheme.PAPA_BOIS, AppTheme.LA_DIABLESSE, AppTheme.SOUCOUYANT, AppTheme.DIVALI -> {
+            AppTheme.PAPA_BOIS, AppTheme.LA_DIABLESSE, AppTheme.SOUCOUYANT, AppTheme.DIVALI, AppTheme.HAVEN -> {
                     SketchArt.attach(this@QuoteWallpaperService)
                     SketchArt.draw(theme, canvas, width.toFloat(), height.toFloat(), if (moving()) (if (theme == AppTheme.EVEY) eveyFrom + t else t) else null, wake)
                 }
@@ -304,6 +306,7 @@ class QuoteWallpaperService : WallpaperService() {
             }
             // The painted, photographed and shader scenes play their wake on top (the drawn scenes play their own).
             if (wake >= 0f) WakeArt.draw(theme, canvas, width.toFloat(), height.toFloat(), wake, t, resources.displayMetrics.density)
+            if (!stillOnly) drawVisit(canvas)
         }
 
         // ---- landscape -----------------------------------------------------------------------
@@ -400,8 +403,33 @@ class QuoteWallpaperService : WallpaperService() {
 
         private fun noticeNewQuote() {
             val text = prefs.currentText
-            if (wakeQuote != null && text != wakeQuote && visible) wakeStart = SystemClock.uptimeMillis()
+            if (wakeQuote != null && text != wakeQuote && visible) {
+                wakeStart = SystemClock.uptimeMillis()
+                mayVisit = true
+            }
             wakeQuote = text
+        }
+
+        // Now and then a new quote brings Van Gogh too (see VincentVisits). It is settled once the quote is drawn,
+        // when it is known where the card sits, so that he can keep clear of it.
+        private var mayVisit = false
+        private var visit: VincentVisits.Visit? = null
+        private var cardTop = 0f
+        private var cardBottom = 0f
+
+        private fun inviteVincent(quoted: Boolean) {
+            visit = null
+            val on = theme
+            if (!moving() || width > height || !VincentVisits.calls(on)) return
+            val up = (if (quoted) VincentVisits.room(on, cardTop / height, cardBottom / height) else 0f) ?: return
+            if (VincentVisits.chance(prefs, prefs.currentText ?: return)) visit = VincentVisits.Visit(on, SystemClock.uptimeMillis(), up)
+        }
+
+        private fun drawVisit(canvas: Canvas) {
+            val v = visit ?: return
+            val u = VincentVisits.progress(v)
+            if (u < 0f || v.theme != theme || !moving()) { visit = null; return }
+            VincentVisits.draw(this@QuoteWallpaperService, v.theme, canvas, width.toFloat(), height.toFloat(), u, v.up)
         }
 
         /** Seconds into the current wake, or -1: never for a still scene or a still picture. */
@@ -591,7 +619,7 @@ class QuoteWallpaperService : WallpaperService() {
                 QuoteArt.drawQuoteCard(
                     rec, width, height, metrics.density, android.util.TypedValue.applyDimension(android.util.TypedValue.COMPLEX_UNIT_SP, 1f, metrics) * textScale, theme, prefs.style,
                     quote.text, quote.byline, prefs.cardOpacity, position, prefs.cardSoftness,
-                    body = body,
+                    body = body, onCard = { cardTop = it.top; cardBottom = it.bottom },
                 )
                 picture.endRecording()
                 // Only a new quote fades; a change of size, style or screen simply redraws.

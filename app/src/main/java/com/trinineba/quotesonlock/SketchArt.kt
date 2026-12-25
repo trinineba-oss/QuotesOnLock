@@ -53,6 +53,7 @@ internal object SketchArt {
         AppTheme.AFFIRM -> AffirmScene()
         AppTheme.YOU_ARE -> YouAreScene()
         AppTheme.IRON_HOUR -> IronHourScene()
+        AppTheme.HAVEN -> HavenLakeScene()
         AppTheme.PAPA_BOIS -> PapaBoisScene()
         AppTheme.LA_DIABLESSE -> DiablesseScene()
         AppTheme.SOUCOUYANT -> SoucouyantScene()
@@ -102,6 +103,16 @@ internal object SketchArt {
         val s = scene(theme) ?: return false
         s.render(sk, canvas, w, h, t ?: s.still, if (t == null) -1f else wake)
         clock = t ?: -1f
+        return true
+    }
+
+    /**
+     * [theme]'s still picture from a scene of its own, away from the ones on the screen, so it can be painted on another
+     * thread without disturbing (or waiting for) them. Returns false if the theme isn't one of these.
+     */
+    fun apart(theme: AppTheme, canvas: Canvas, w: Float, h: Float): Boolean {
+        val s = make(theme) ?: return false
+        s.render(Sk(Canvas()), canvas, w, h, s.still, -1f)
         return true
     }
 
