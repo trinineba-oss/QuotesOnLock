@@ -1,0 +1,69 @@
+X4|Happiness is never grand.|Happiness is never grand.
+X6|If you have behaved|way of getting clean.
+X9|The surest way to work|maltreating someone.
+X12|But the man who comes|acknowledging his ignorance
+X17|What a gulf between|college professors.
+X21|If you want to live|every other moment.
+R|Aldous Huxley|Reading Aldous Huxley|From the cold brave world to a little kindness|3C6A84
+P|Aldous Huxley nearly lost his sight at sixteen, and read Braille under the bedclothes, where at least his hands stayed warm. He came from a family of famous scientists, was enormously tall, and seemed to have read everything. As a young man he was the cleverest person in any drawing room and wrote novels to prove it.
+P|In 1931 he imagined a world in which everybody's happy, on schedule, with pills. Then he moved to California and spent the second half of his life looking for the opposite: how to be awake. It took him through mystics, meditation and a famous spring day on mescaline. What he brought home was surprisingly short.
+S|Brave new world
+Q2
+C|They've explained it to him: there's no danger any more, no God, no poetry, but there's plenty of comfort. And the Savage doesn't want it. He's claiming the right to be unhappy, he is told, and he says yes, he claims it. One admires him from one's sofa. It's still the best question that anybody has asked a comfortable age.
+Q4
+C|The Controller is explaining why there are no tragedies any more. Nobody writes an opera about people who are content. It's meant as a defence of his smooth, sedated world, and it's shrewd. One can also take it home without the pills: a quiet evening won't look like much from outside, and that's nothing against it.
+Q1
+C|A young man in the brave new world writes slogans for a living, and he feels that words might be able to do more. They could go through a person like X-rays. Only he's got nothing to say with them, since nothing ever happens to anyone. It's a good test for a sentence. Does one feel it on the other side?
+Q24
+C|He looked back at his novel after some twenty-five years and was alarmed at how quickly it was coming true. The truth's often dull, it has footnotes. And there's a lie in a red dress. He was thinking of dictators and of advertisements. It's as well to know, when one's thrilled by some piece of news, who's sitting next to it unnoticed.
+Q6
+C|He'd reread his famous book and found all its faults, and decided not to mend them. Repent, repair what you can, and do better next time. And then stop. There are people who mistake wallowing for conscience. "Not the best way of getting clean" makes one laugh, and one climbs out rather faster than after a sermon.
+S|Clever, and uneasy about it
+Q9
+C|If you'd like to gather a crowd for a good cause, then let them hurt somebody. He was twenty-seven when he published it, in a comedy about a country house. In the rest of the passage he calls it a treat, a moral one. Before joining in with some general indignation one might just look down, and see whether one's licking one's lips.
+Q0
+C|You can look the other way, and it's still there when you look back. The sentence is as plain as a doorstep. He wrote it in the twenties, and it's been needed in every decade since. It fits governments, and it fits the noise which the car has been making. Facts are patient, and they don't send reminders.
+Q5
+C|We've had three thousand years of lessons, and what we've learned from them is that we don't learn from them. He calls that the most important. It's a joke, with a good deal of despair folded up inside. And it's a loophole as well: "very much" isn't "nothing". One could start with one's own last ten years.
+Q23
+C|You read for forty years and argue with everybody. And at the end of it you find that people should be decent to each other and that it's nice in the garden. The neighbour has always known that. It's a rather long way round. He took it himself, and seems to have thought that he couldn't have got there by the short cut.
+Q16
+C|We'd like to be reasonable, and it can't be done all the way. Something in us will always be in love, or superstitious about ladders. So let's do it sensibly. One might fall in love with somebody kind. One might keep the lucky socks, and study for the exam as well.
+Q10
+C|People reproach you for having said something different last year. Well, last year! Only the dead never change their minds, he says. It'd be a comfort to anyone who's just been quoted against himself. Trees don't keep to one opinion either. They're bare, and then in April they go back on every word of it.
+Q13
+C|You can multiply yourself, and it only takes a ticket. If there's no money for that then a book will do. He'd been travelling round the world with several volumes of the encyclopaedia in his luggage. To have one life and to be, now and then, a Venetian, or a whale: it's an almost indecent sort of wealth, for the price of a library card.
+Q7
+C|Two people miss the same train. One of them has a story for the rest of his life, and the other's got a complaint. What happened isn't the experience, he says, it's what you go on to do with it. He'd nearly gone blind as a boy and had made something of that, so one listens.
+S|Lightly
+Q11
+C|A child was trying much too hard, and was told: lightly. It isn't told not to feel. "Even though you're feeling deeply" stays where it is. The advice has got into a great many hospital rooms since, and onto kitchen walls. One's shoulders come down a little just from reading the word.
+Q15
+C|Forgetting, one can't do on purpose anyway. The thing would be to remember and not be on a lead. On his island people learn that like the times table. It'd be nice to have had it at school. There goes the old story again, one says, and lets it walk past the window, and even waves to it.
+Q18
+C|We've made them ourselves and we move their arms, and that's how they came to be able to move ours. On the island the children play with it, using scarecrows. It isn't aimed only at religions. One might look about one's own house, at the career, the figure on the scales, and see who's holding which string.
+Q25
+C|"Permitted" is a strange word to use. Permitted by whom? He was writing in the early sixties, before it was usual to talk like that, and he puts it as a condition in a lease. Compassion and intelligence, both: either of them alone has caused enough damage. The tenant is asked to read it again, and to sign.
+S|The door in the wall
+Q12
+C|He'd taken mescaline one morning in May and had looked at the folds of his trousers for a long time. What interests him is coming back. Someone has seen something that he can't explain, and he's less sure of himself and in better spirits. One recognises such people, by the way. They ask more questions, and they don't try to win.
+Q22
+C|To see everything, all the time, and still be able to butter bread: that's how he imagines it. It's a practical definition of a saint. And we've never been anywhere but in the right place, only we make it so hard for ourselves. "Unhappily" sounds quite English. One can picture somebody holding his glasses and looking for them.
+Q8
+C|Two people are lying in each other's arms, and each is alone in there. It's one of the saddest things that he ever wrote, and it's in the middle of a book about ecstasy. "In vain" closes the lid. One might object that it was a good try, and that the arms are warm. He was happily married himself, so he'll have known that.
+Q26
+C|Burns had wished that we could see ourselves as others see us. Huxley adds the return ticket. How do they look to themselves? The surly man at the counter probably thinks that he's patient. It only takes a second and it changes one's tone of voice. It's perhaps the better of the two gifts, and it's got at much less often.
+Q21
+C|He's told us that God isn't to be found in the photograph album, and now he says what it costs. If you'd like to be here, then you'll have to let go of there. Every other moment wants to come in as well, and they've all got such good stories. It isn't asked for the whole of life, just for this one, with the tap dripping.
+Q20
+C|If nothing's mine then I can have everything, the hill and the moon and the neighbour's roses. It's a riddle that you find among mystics of all countries, and he'd collected them in one book. On walks it can be tried out at once. The owner of the park is worrying about the drains, and you've got the park.
+S|Music, love, fear
+Q3
+C|First there's silence, and that's the best of all. But music comes in second. We say that something was "beyond words", and go on talking. He'd wanted to be a doctor and he couldn't see well enough, and he listened a great deal. After a slow movement nobody in the hall wants to be the one who begins to clap.
+Q17
+C|One feels like Shakespeare and one speaks like someone who's selling a used car. "It was really nice," you say, after the greatest evening of your life. He has understood that it's funny, and that it hurts. It may be the entire reason why people learn poems by heart. For the serious occasions one's got to borrow.
+Q19
+C|It says in the Bible that perfect love casts out fear. He's noticed that it works the other way as well. Fear pushes love out at the door, and then goes upstairs and throws out thinking too, and beauty. He wrote that shortly after the war. If one wonders why people have become so stupid all of a sudden, one could ask who's been frightening them.
+Q14
+C|He was old, and he'd read everything, and somebody would like to have some advice. It's a bit embarrassing, he says. All that he's got is this. "Try to be", he doesn't even say "be", and "a little". You can see him standing there with his hat, so tall and nearly blind, and holding out this very small thing.
+P|He died on the 22nd of November 1963, on the afternoon on which President Kennedy was shot, so that hardly anybody noticed. C. S. Lewis died the same day. His second wife, Laura, sat by him and told him that he was going lightly and beautifully, towards the light. It's very much what they say to each other in his last novel, which had come out only the year before. One doesn't often get to see an author take his own advice.

@@ -1,0 +1,22 @@
+X3|When on his way|answer of Oedipus.
+X7|Because we've loaded|sets sail.
+R|George Seferis|Reading George Seferis|Statues, the sea, and the answer to a riddle|3B7295
+P|George Seferis came from Smyrna, a Greek town on the coast of Asia Minor. He was a student in Paris when it burned down in 1922, and the house of his childhood was then in another country. He became a diplomat, and saw a good many harbours. Everywhere he went he found stones with a hand on them, or a foot.
+P|In 1963 he was the first Greek to be awarded the Nobel Prize. He was a heavy, thoughtful man who wrote slowly. Old heroes turn up in his poems in modern overcoats, and they're tired, and somebody's lost the oars. He wanted to speak quite simply. It's what's hardest, in a country in which so much has been carved in marble.
+Q1
+C|Someone's come home after years abroad, and a friend's standing there and is asking him what he's looking for. He'd looked after his pictures out there like plants. Now they don't fit. In the rest of the poem the friend's voice gets fainter and fainter, and says that he'll get used to it. Seferis had made that journey in earnest.
+Q2
+C|If the soul wants to know itself it has got to look into a soul. He took this from Plato, who took it from an inscription at Delphi. And then somebody's in the mirror, and it's a stranger, and an enemy. One had set out so confidently. The Argonauts are rowing, and nobody says a word.
+Q4
+C|They've gone, and perhaps they never were there. One had met them as one was just falling asleep, close to the sea's breathing. It's hard to say what he's looking for on the other side of the statues. It could be that life which one always believes to be behind the wall. "Perhaps" stands there three times, like someone who's knocking.
+Q5
+C|There are some empty chairs in the garden of a museum. The visitors must have been sitting there, and he says that it was the statues, and that now they've gone back in. "The other museum" makes one laugh, and then one looks over at the people by the exit. It's a haiku, and there was no room for anything more.
+Q6
+C|With so much heart and so much passion! And then "a mistake", and it's all been gathered up into two words. There's no crying about it. They changed their life. The poem's called "Denial", and Theodorakis set it to music. When Seferis was buried in 1971, under the colonels, a huge crowd sang it behind the coffin.
+Q0
+C|A critic would like to know from whom he's got it. From all of them, he says, and he's not ashamed. A lion's made of lambs. It's a good answer for anybody who's worried about not being original. One must only have digested them properly. If there's still some wool showing then it's too early.
+Q3
+C|There's a monster outside the town that asks questions and eats people. Oedipus says "man", and it falls to pieces. He told that story in Stockholm, with the Cold War outside the door. We've got a good many monsters, he said. One could try it out in an argument, by putting in this one word at the right place.
+Q7
+C|He'd like to be given the grace of speaking simply. We have hung so much music on our song that it's sinking. And there's so much gold on the icon that one can't make out the face any longer. He was looking at the Nile as he wrote this. "It's time": he says so without any haste, like a man with his hand on the rope.
+P|In 1969 he read out a short statement against the dictatorship, on the BBC, after years of keeping quiet. In the drama of dictatorships, he said, the beginning might seem easy, and yet tragedy waits at the end, inevitably. They took away his diplomatic passport. He died two years later in Athens. The song that they sang had been banned. It tells of a hidden shore, white as a dove, on which they were thirsty at noon, and the water there was salt.

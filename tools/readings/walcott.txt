@@ -1,0 +1,59 @@
+X2|You will love again|love letters
+X20|These are the days|drawn to a window
+R|Derek Walcott|Reading Derek Walcott|The sea is history, and somebody at your own door|1F7A8C
+P|Derek Walcott was born in Castries, St Lucia, in 1930. His father, who painted watercolours, died when he and his twin brother were babies. His mother was a schoolteacher and recited Shakespeare at the sewing machine. When he was eighteen she found the money to have his first poems printed, and he sold them on street corners until he could pay her back.
+P|He lived for years in Trinidad, where he founded a theatre and wrote for the Guardian. He loved English and would not apologise for it, and he loved the speech of the fishermen just as much. Out of these two he built an epic in which Achille and Hector are quarrelling over a woman in a yellow dress on a beach at Gros Islet.
+S|Love after love
+Q1
+C|Somebody's coming up the path, and it's you. After a long love has ended there's this other person who had been waiting the whole time with the table laid. The poem speaks very simply, like a mother: sit here, eat. It's been read at funerals and divorces, and to people who had just come out of hospital.
+Q2
+C|In the second half he lays the table. Wine, bread, and give yourself your heart back. You'd overlooked somebody all your life who knows you by heart. The love letters are to come down off the shelf. One needn't burn them. The last line of the poem says what one should do then: sit, and feast on your life.
+Q0
+C|He said it in Stockholm in 1992, and he was speaking of the islands, on which bits of Africa, Asia and Europe had been washed up. Somebody's gluing them together. You can see the cracks. It's truer of families, he might've added, than of vases. The love that takes its time over shards knows what it's holding.
+S|The sea is history
+Q11
+C|Learned gentlemen have come and are asking for the monuments. There aren't any. He points out of the window. It's all down there, those who were thrown overboard and those who jumped. No poem has said it more courteously. After that one can still go bathing, but one goes in more quietly.
+Q5
+C|Shabine's a sailor with red skin and sea-green eyes. He's got Dutch and African and English in him, and he's been insulted for each of them. He draws up the balance: nobody, or an entire nation. It's the boast of a man with a kitbag. Any number of West Indians have taken it for a passport.
+Q23
+C|The ones wouldn't have him since he was too dark, and later the others wouldn't as he wasn't dark enough. So he goes to sea. The imagination's a country that doesn't ask for a birth certificate. It sounds like a refuge. In the poem it's something more solid, with ropes, and leaking somewhat.
+Q15
+C|It's morning, and it's so beautiful that you could forget what's happened here. He says that you needn't. History hasn't been painted over, it's in the breadfruit and the cane, in what was planted there and by whom. If you know the names of the trees you can read it. The sunrise is allowed to stay.
+Q4
+C|Art looks back and prefers a thatched roof. He's catching himself at it. Those who've got to live beneath thatch would like a concrete one, thank you, with a tap. He'd painted that village and that church himself. It's very honest for a poet to say that beauty and the damp are often at the same address.
+Q21
+C|There's a slum at sunset, and it looks magnificent. He sees how he's being taken in, and "almost" is the word that saves him. He was writing about the theatre that he'd been building with next to no money. "Cheap" comes last, like a door that's fallen shut. It should be given to every photographer at the airport.
+Q14
+C|The gods have been lost on the crossing, and one's got to build them again. There's no marble. There's bamboo, and paper, and people who are good with their hands. He had seen it in Felicity, on the plain, where the effigies for Ramleela were standing in a field. And he does it himself, phrase by phrase.
+Q13
+C|A village street, a woman with a tray, children who are dressed up as gods. The visitor says how innocent it is. He'd like to have it left in peace, and not for that reason. It's true, he says. That's less pretty and it's worth more. Innocence is what other people think they see from the bus.
+Q12
+C|Others came and pitied the islands since they had no ruins and no opera. Something's "evolving", people used to say, and patted it on the head. He says: it's finished, look at it. And do please measure it from here. It should be read by all who're writing the introduction to a travel guide.
+S|The language
+Q8
+C|People used to ask him how he could write in the language of the masters. It doesn't belong to them, he says. It belongs to whoever has got the imagination. He bows to it and takes it away, all in one movement. You can hear the relish. He'd been given Marlowe and Milton at school in Castries, and he had simply kept them.
+Q9
+C|There's something lying buried, and there's the handful of words that are one's own. A poet digs, and he comes across himself. As work it's rather muddy. In Walcott's case there was French Creole down there beneath the English, and beneath it others whose names nobody had written down. The spade does sometimes ring.
+Q10
+C|It's John Donne turned upside down, who'd said that no man is an island. A poem's a piece that has broken off, and it's quite happy out there. Only someone from an island could say that without its sounding sad. One can see the mainland getting smaller, with all its prose.
+Q18
+C|He loved his wife and his children, says Shabine, and look at how. It's as the drowned love what has drowned them. There's no excuse in that. He's leaving them because of poetry and because of the sea, and he knows what it's worth. One's glad to have the poem, and one would like to hear from the wife.
+Q7
+C|He's twenty-odd and he's come home to an island on which nothing seems to be waiting for him. He would learn how not to feel. It's harder than what they call life there, he says. One can only be glad that he turned out to have so little talent for it.
+S|What are men?
+Q16
+C|In Kenya they were killing each other, in the fifties, and he had the blood of both sides in his veins. When a lion kills there's nothing to be said. But we walk upright, and we're looking for something divine, and find it in hurting others. He was in his twenties. He never could decide, as the poem goes on to say, how he was to choose.
+Q17
+C|It's from his play about Odysseus. Somebody asks a large question, and he has it answered in three words. Children believe what they're told. We've got our height and our beards, and all that's really been added is the doubt. Said on a stage at night, under a painted sky, it gets a kind of sigh from the stalls.
+Q22
+C|The song's from the play in which three brothers go up one after another in order to outwit the Devil, who's also the planter. The strong one's eaten, and so is the clever one. If you keep to the rules with somebody who's written them you are weaving your own net. The youngest has got manners, and a sense of humour.
+Q3
+C|It isn't a threat and it isn't a promise either. It happens. One can scream, and people do. He says it in two short sentences, and between them there's room for a shrug. As a remark at the breakfast table on certain mornings it's quite bracing. After that somebody has to put the kettle on.
+S|Raincoats, elevators, August
+Q19
+C|César Vallejo had written that he'd die in Paris on a Thursday, in the rain. Now it's Thursday. Walcott doesn't hold a wake, he wants his girl to get her coat. They'll look for a café with a piano, where the old century's still being played. One can mourn for a poet by going out in the wet.
+Q20
+C|A hotel or a hospital, and in the lift the figures light up. We always know which floor we're on. Meanwhile there's a young woman who's emptying the ashtray, and she's from Poland, and she'll be meeting us again in the poem. In the last lines he opens a blind, and there's nothing there. Epic verse can do lobbies as well.
+Q6
+C|He says it over like someone counting what's in his bag for the beach. Prose is for the summer, and lemons, and the sheets are in a tangle. "Sunday salt" is on somebody's skin. After so much history a poet's got the right to be as lazy as this. And at the end he gives a small cry, and it's a violin.
+P|He'd gone back to St Lucia, to a house by the sea at Cap Estate, where he painted in the mornings. He died there in March 2017, and they gave him a state funeral. He's buried on Morne Fortune, above the town, and a square down there has carried his name since he won the Nobel Prize. He had once set down, in an early poem, what he and his friend had sworn to do: they'd never leave the island until they had put it into paint and into words, each of its ravines. He did leave. But it's there now, down to the smallest almond tree.

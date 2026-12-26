@@ -1,0 +1,115 @@
+X1|Think of the rivers|fraction of a dot.
+X2|Our planet is a lonely|save us from ourselves.
+X3|To me, it underscores|we've ever known.
+X8|When we recognize|surely spiritual.
+X10|I would love to believe|will continue.
+X23|The surface of the Earth|came from.
+X31|Fanatical ethnic|citadel of the stars.
+X35|Our remote descendants|come from Earth.
+R|Carl Sagan|Reading Carl Sagan|A pale blue dot|24517A
+P|Carl Sagan was a boy in Brooklyn who wanted to know what the stars were, and went to the library to ask. The librarian gave him a book. They were suns, it said, only very far away. He told that story all his life, and one can hear in his voice that he never quite got over it.
+P|He became an astronomer, worked on the missions to Mars and Venus, and put a golden record aboard the two Voyagers with greetings, whale song and a kiss. And in 1980 he stood on the shore in a corduroy jacket and explained the universe on television. Hundreds of millions of people watched. He could be strict about nonsense. He was never strict about wonder.
+S|The dot
+Q0
+C|In February 1990 Voyager was past all the planets, and he'd talked them into turning the camera round once more. On the picture there's a dot, less than a pixel. That's here, he says, in the shortest sentences that he's got. Everybody whom you've ever loved has lived on it. One looks for oneself and is quite moved not to be found.
+Q1
+C|There have been generals on it, and emperors. They've waded through blood so as to be master, for a moment, over a fraction of that dot. He's not even angry. He merely gives the measurements. One would like to hang the picture up in every room in which people are bending over a map, just at the height of the eyes.
+Q2
+C|It's dark all around, and there isn't anyone coming. One's a little frightened by that. But he doesn't say it in order to frighten, he says it like someone who's looking round in a lifeboat and counting the oars. "From ourselves" is the point. We've got to do it, and at least everybody's on board.
+Q3
+C|Out of so much dark he draws a conclusion, and it's friendliness. Astronomy makes you modest, he's just said, and then he comes out with "more kindly". It doesn't follow by logic. One feels that it follows, though. We've only got the one, and one deals differently with people when one's sharing the only house for billions of kilometres.
+Q31
+C|From up there you can't see any border. There's a thin blue sickle, and then only a point. You can go on being a fanatic, he remarks, but it's getting "a little difficult". That's very courteous of him. The astronauts all came back with it, and some of them could hardly speak. The rest of us have to manage it with the photograph.
+Q27
+C|A blade of grass is nothing, one mows it. On Mars people would come from everywhere to see it. He lets you look back at the lawn with the eyes of a grandchild on a red planet. And then he goes one further and asks about a person. It's arithmetic, and it brings tears to one's eyes.
+S|Star stuff
+Q5
+C|The iron in your blood was once in a star, and it had to die for that. So had the calcium in your teeth. He's put the apple pie into the list, so that it doesn't get too solemn. It isn't a comparison, that's what is so extraordinary, it's chemistry. One brushes one's teeth in the evening with a certain respect.
+Q45
+C|You'd like to bake a cake from the very beginning? Right, then first we need a universe. They served him one in the programme, in an old dining hall at Cambridge. It's the best joke in the whole of astronomy, and it's exact too. The recipe takes about fourteen billion years, and then forty minutes in the oven.
+Q11
+C|The universe was there for a very long time and didn't know about it. Then something opened its eyes. He says "a way", so there may be others. It gives one a sort of position. When you're looking up at night it's a bit of cosmos that's looking at the rest and says, oh, so that's what I look like.
+Q26
+C|We're made of the same stuff as the stars, and it now goes to school and can decide things. "Into its own hands": there's pride in that, and he was thinking of the bomb as well. Star stuff had been quite harmless until then. It'd be a pity if it turned out that it had only just learned to strike a match.
+Q23
+C|He's standing on the beach and there's an ocean, and we've been in up to the ankles. The water's nice. It's one of his favourite pictures, and it makes the moon landing look like children with their trousers rolled up. Something in us knows that we come from there, he goes on. One would like to go in, up to the knees at least.
+Q12
+C|If one were to put all the atoms of a cat in a bucket, there'd be no cat. It's in the way that they've been put together. He'd once had a body reckoned up at the price of its chemicals, and it came to very little. So beauty's an arrangement. It holds for soups, for sentences, and for the one who's asleep on the sofa.
+Q30
+C|You put your hand on the table and think that it's solid. It's mostly empty, and so is the hand. "Chiefly of nothing" sounds like something that a melancholy poet would say, and it's in the physics book. One wonders how it can be that one's still able to stub one's toe on it.
+S|The size of it
+Q14
+C|It's how the series begins, and he takes his time over it. Everything that is, or was, or ever will be. Then he talks about the back of your neck. There's a tingling, as if one remembered falling from somewhere high. He wasn't ashamed of saying that a thing had made him shiver. He thought that it was a reasonable reaction.
+Q17
+C|Our worries, he says, seem petty from out there. That's often been said, usually by people who want to make you small. He goes on differently. We're young and curious and brave, and there's something to be made of us. It sounds like a school report on a difficult pupil by a teacher who's secretly fond of them.
+Q22
+C|Where do we live? Third street on the left, at a humdrum star, behind the back of beyond. He's enjoying it. There are more galaxies than people, so everybody could have one, and there'd still be plenty left. "Who are we?" It's the opposite of an answer. It's quite a good address, all the same, with a bakery.
+Q4
+C|You disagree with someone, he's impossible. Let him live! You could search through a hundred billion galaxies and you won't come across him a second time. It's an unusual argument for tolerance, that the other man is out of print. One might think of it at the next family dinner, about when the pudding's coming round.
+Q7
+C|It's from his only novel, and somebody has worked it out after a very long journey. The universe isn't hostile, it's just so large. And we're so small. There's one thing that makes it bearable, and it doesn't reduce it by a single metre. One can say it under one's breath on a very clear night, and somebody else's hand helps.
+Q44
+C|The butterfly thinks that its day is for ever, and it isn't stupid because of that. We do it too, on a somewhat larger scale. There's a smile in it. One could take from it that one's going to die. Or else that "for ever" is something that one's able to have on a single good day in June.
+Q46
+C|It's the dedication of Cosmos. So much space, so much time, and the two of them had got the same planet and even the same decades. If you do the sum it's practically impossible. He calls it his joy. One could look across at whoever's in the room, and consider what the odds had been.
+S|Setting sail
+Q13
+C|We've always gone to look behind the next hill, he says, and there've been a good many hills. We've been hanging about on the beach for long enough. "At last" is somebody who's standing there with his bag packed and looking at his watch. One needn't even wish to go to the stars. It'll do for the next street.
+Q24
+C|"If we do not destroy ourselves": he says it in passing, as one mentions the weather when planning an outing. He was serious about it, he'd worked out what a nuclear winter would be like. Then he goes on, and we've arrived at the stars. One has to admire someone who could think of both of them in one breath.
+Q35
+C|He's imagining grandchildren, all over the solar system, and what do they have in common? They look for a small blue star in the evening. It'll seem strange to them that it's meant to have been so full of quarrels. In the whole of the universe, he says, the only humans come from here. It's the home town of us all.
+Q43
+C|He was a strict scientist and he's putting in a word for daydreams. They'll often take you to where there isn't anything. But if you don't have them you'll remain sitting at home. He'd read stories about Mars as a boy and had stood in a field with his arms stretched out. It hadn't fetched him, so he helped to send something there.
+Q20
+C|You can be as tired and as hard-boiled as you like, and then you're out in the country at night and look up. It happens to him too, he admits it, after all these years. "Takes my breath away" is what everyone says. But he'd known their distances and their spectra, and that hadn't used it up.
+Q28
+C|This is what had been in the book from the library when he was small. The stars are suns, only far away. He's said it here like a line of verse, with the sea in it. One's known it for a long time and one has never really believed it. This evening one could try it out on one, a bright one, over the garage.
+Q36
+C|It's a Greek word and it means order, and an ornament too, so that there's something of cosmetics in it. The opposite would be chaos. He'd called his whole series by it, and it isn't simply a grand word for "a lot of space". It says that all of it hangs together. That's rather a bold thing to claim, and it's a promise as well.
+S|A candle in the dark
+Q6
+C|He'd rather have it as it is, even if it isn't as nice. It's a decision and it's got a price. He doesn't say that the delusions are stupid, he knows just how reassuring they can be. That's why one can take it from him. It's like the friend who tells you that there's something stuck in your teeth.
+Q16
+C|We'd like to have somebody who forgives us and tidies up after us. He doesn't sneer at it, he says "we". But better the hard truth than a nice fable. And if we want the whole to have some purpose, then we'd have to look for a decent one ourselves. It's the speech that one makes to oneself on moving out from home.
+Q10
+C|He would so much have liked to believe it. His parents were dead, and he sometimes heard their voices in his head, he's told us. And yet he doesn't know of anything that speaks for it, he goes on to say. It's in his last book, he was seriously ill by then. One can't call somebody cold who starts like this.
+Q47
+C|It's what he says about Kepler, who for years had believed in his beautiful nested spheres and circles. The data wouldn't fit, by a hair. And he threw it all away and took the ellipse, which he'd found ugly. Sagan puts it up like an inscription on a monument. One wonders on whose gravestone one would be able to write it.
+Q15
+C|At school it's a heap of facts, and you've got to learn them. He says it's rather a way of thinking. How do you know that? Could it be otherwise? It'd be possible to forget all of the facts and still have the best part of it. Children under six have got it already, by the way, and no one had to teach them.
+Q38
+C|There's nothing that you mustn't ask, and there's no sentence that's too holy to be tested. That goes for the professor's own as well, that's the most uncomfortable part of it. He doesn't say that everything's been doubted already. He says that you're allowed to. It isn't a matter of course in every century and every country.
+Q25
+C|Somebody puts up a hand at the back and says, this is probably a stupid question. No, he says, there isn't any such thing. There are boring ones and clumsy ones. But underneath each of them there's someone who'd like to understand the world, and is calling out. One would have wanted him for a teacher at eleven.
+Q41
+C|You're claiming to have a dragon in the garage. That's very interesting, may I see it? The larger the claim the better the evidence has to be. It's a rule of thumb, and he used it on flying saucers, which he'd have been the first to welcome. One could apply it to miracle diets, and to certain investments.
+Q39
+C|You haven't found it, and that doesn't prove that it isn't there. He used to quote it as a warning, against impatience on both sides. For a biologist it's a rule, and for somebody who's looking for his keys as well. Though if one has searched every single pocket then the absence does begin to say something. He knew that, too.
+Q32
+C|There's enough of it! We needn't make any up. He'd nothing against people who long for ghosts and lost continents, he only thought that they were being cheated. Out there is something that's stranger, and it's true. One might begin with how a seed knows which way is up, and there'd be enough for a wet weekend.
+S|Wonder
+Q8
+C|Many people think that you've got to choose between the two. He stood there and knew how far away it was, and how old, and he felt himself becoming large and small at the same time. "Surely", he says, one might call that spiritual. The more precisely you know the stronger it gets. It's a church where you may bring your calculator.
+Q18
+C|When you suddenly get something, a sum or a joke, there's a small jolt. He calls it ecstasy, as other people do with quite different things. It's free of charge and there isn't a hangover. Those who've never had it at school have been cheated. It can be made up for, though, at any age, with a bicycle pump for example.
+Q29
+C|Any bit of it, he says: a beetle, a puddle. If you look long enough you'll come to something that nobody understands. "Touches" is a gentle word, as when someone taps you on the shoulder. One has only got to turn round. Then the bus is gone, and one's still standing there and looking at the moss on the wall.
+Q19
+C|We think up something clever, and then it turns out that it's done in a far more elegant way. Always, he says. It's really a snub for the imagination, and he's glad of it. One would never have invented the octopus. It's not a bad attitude to have towards one's own theories, about nature and also about one's neighbours.
+Q42
+C|You've found something out, and now there are seven new questions there, and you wouldn't have been able to ask them before. Some people find that discouraging. He's rubbing his hands. "Wise enough even to ask" is a lovely expression. Wisdom isn't in the answer, then. You can measure it by what one's wondering about now.
+Q37
+C|People asked him why he went on television, a serious scientist. He was in love, he says. When you're in love then you tell everyone, even at the bus stop. Not to do it would be perverse. It's a good test for all teachers and experts. If somebody hasn't got the least wish to tell you about it, then it may be over.
+Q34
+C|The earth isn't in the centre, we've had to give that up. If we'd still like to be important then something can be done. How bravely we ask, and how deeply we answer. So significance isn't something that one's given on account of the address. It's made here, out of questions, like bread out of flour.
+S|Books, gods, and the future
+Q9
+C|A time machine's been invented already, and it fits into a coat pocket. Somebody's been dead for two thousand years and is speaking quite softly in your head. He was very fond of the library at Alexandria, and he could speak about it as others do about a lost love. The ticket's free. One just needs a chair and somewhat better light.
+Q21
+C|A book stands there for three hundred years, and no one opens it. And then in some backwater a child takes it down. "The most unpromising soil" might be a wet afternoon at an aunt's. It was so with him in Brooklyn. Those who give away books never know which one it is. Most of them don't come up. It's the same with seeds.
+Q33
+C|In an old Indian story the world is dreamed by a god, who'll go back to sleep one day. And then he turns it round, as a possibility: perhaps we're the ones who are dreaming the gods. "It is said," he puts first, with great politeness. He doesn't make up his mind for you. He lets you lie there between the two, awake.
+Q40
+C|An animal's frightened when the lion comes. We've been able to picture it beforehand, on Sunday evenings. It's the same gift with which one sows seeds and builds a boat. You can't have the one without the other, and that's the price. It makes the worry no smaller. But one looks at it somewhat differently, as at a bill for something that one does use.
+P|He died in December 1996, at sixty-two. Annie Druyan wrote afterwards that they hadn't comforted themselves with the thought of seeing each other again. They knew that they'd been lucky, and had never taken it for granted. The two Voyagers are still flying, with the record on board, and one of the things on it is an hour of her brainwaves, recorded while she was thinking about what it's like to be in love. It'll last for a billion years, they say. If someone should find it they won't be able to make head or tail of it. It'd be nice if they were to play it all the same.
