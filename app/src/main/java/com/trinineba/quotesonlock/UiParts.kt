@@ -122,7 +122,6 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 
 /* Building blocks shared by the app's pages: cards, tiles, sliders, theme previews and the sources reader. */
 
-internal const val FEEDBACK_URL = "https://github.com/trinineba-oss/QuotesOnLock/issues/new"
 
 internal class Tile(@DrawableRes val icon: Int, val title: String, val subtitle: String, val onClick: () -> Unit)
 
