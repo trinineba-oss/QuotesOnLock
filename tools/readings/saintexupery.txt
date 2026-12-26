@@ -1,0 +1,78 @@
+X7|I should have judged her|how to love her.
+X18|Nothing, in truth|heartfelt impulses.
+X21|Only half awake|like a diver.
+X31|Mad is the man|against the irreparable.
+R|Antoine de Saint-Exupéry|Reading Antoine de Saint-Exupéry|A pilot, a fox, and what cannot be seen from the air|C08A3E
+P|Antoine de Saint-Exupéry flew the mail over the Sahara in open aeroplanes that broke down about every sixth trip. He crashed often, was absent-minded in the air, and was adored by his mechanics. Between flights he was put in charge of a fort in the desert, with a wooden hut, a chameleon and a small tame fox.
+P|He wrote The Little Prince in New York in 1942, homesick and in poor health, on onionskin paper and with a good deal of coffee. A year later he talked his way back into the war. On the last day of July 1944 he took off from Corsica to photograph the Rhône valley and didn't come back.
+S|The fox
+Q0
+C|The fox gives this as a parting present. He says it's simple, and says so twice. A pilot had thought of it, whose eyesight was tested every few months. What he'd found out in the desert was that the most important thing about a house, or a star, or a person is what they hide.
+Q1
+C|"Wasted" is what grown-ups would say. All that watering, and the screens and the complaints! And exactly this has turned her into the one rose there is, among five thousand. It holds for gardens and dogs and for sick aunts. We think that we give our time to what matters. It's just as much the other way about.
+Q2
+C|To tame, the fox has explained, means to create ties. Now comes the small print. It doesn't say for how long you feel like it. Anyone who has got a dog from a shelter, or made somebody fall in love with him, can look it up here. The prince repeats it so as to be sure to remember it.
+Q10
+C|It's his argument for being punctual. If one simply drops in then the heart doesn't know at what time to get ready. He's a wild animal, and he is asking for rites. The happiest hour of a visit may indeed be the one before it, with the cups already out.
+Q8
+C|He's explaining why he draws the prince, six years after losing him. It's hard work at his age, he says, he'd given up drawing at six. The second sentence is so quiet that you could miss it. There are people who would be glad to have such a sorrow.
+S|The rose, and other flowers
+Q7
+C|She had coughed on purpose, and told small lies, and he took it all quite seriously and left. A whole desert lies between them before he understands it. One ought to go by what people do, he says. She'd perfumed his planet. "Too young" is what most of us were, on some similar occasion.
+Q3
+C|The rose is putting on a brave face. He's leaving, and she won't have the glass over her any more. A few caterpillars must be put up with. She's vain, she has four thorns with which she means to frighten tigers, and at this moment she's magnificent. Butterflies, it seems, are beautiful.
+Q5
+C|You needn't be able to see which star it is. Somewhere up there is one with a flower on it, and that's enough to make them all bloom. It's what happens to a city as soon as a certain person lives in it. The same thing works, he knew, when somebody has died.
+Q4
+C|The prince is sobbing and the pilot has dropped his tools. He doesn't know what to say, nor how to reach him. He calls it a land, and one hasn't got a map. It's a very good description of what it's like to stand beside somebody who's crying, with one's hands hanging down.
+Q6
+C|To the pilot they're for steering by, and to the scholar they're a problem, and for the businessman gold. It's always the same stars. They don't say anything to it. The prince goes on to promise his friend some that can laugh. It is his way of saying goodbye, and the friend hasn't quite understood it yet.
+S|Grown-ups
+Q12
+C|There's a man on the second planet who lives there all alone and would like to be admired. Clap, please. He raises his hat. The prince finds it quite entertaining for five minutes. It isn't that he ignores criticism. He really doesn't hear it, as some people can't hear bats.
+Q9
+C|The railway signalman says it as the express goes thundering past, brightly lit. Then another one comes from the other direction. Were they not happy where they were? No one ever is. Only the children have their noses against the window. He'd have seen it from above as well, as a pattern of small lights.
+Q22
+C|He was walking at night through a train full of workers who were being sent home, and between two of them a child was asleep, with a lovely face. This might be a little Mozart, he thought. And nobody was going to look after him. It isn't pity that he's feeling. It's what a gardener feels.
+Q23
+C|He wrote it in a letter to a general that he never posted, in the summer of 1943. There are refrigerators in it, and crosswords, and he sounds desperate. He wasn't against comfort. He'd lived in huts without any. He only asked himself what all these people were going to be told when they had won.
+S|Wind, sand and stars
+Q11
+C|It's the narrator who says it, and Saint-Exupéry had earned it. He'd lived for a year and a half between a fort and the sea. There's nothing there, and it gleams. The prince finds the word for it: there must be a well hidden somewhere. One can sit like that in quite an ordinary room.
+Q21
+C|He'd landed on a plateau in the Sahara where no one had ever stood, and gone to sleep. When he opens his eyes there's no up and no down. He's falling into the sky. Then, he goes on, he feels gravity, like love, holding him from behind. You can try it on a lawn in August.
+Q25
+C|The old hands at the mail company were explaining Spain to the young ones. It's pretty up there above the clouds, but remember. Beneath the white floor there are mountains. "Eternity" is meant quite technically. It could be said, though, of a good many beautiful surfaces, and he let it stand with that in mind.
+Q24
+C|People thought that he was looking for danger, like a bullfighter. He's almost offended. It's life that he loves. In an aeroplane one had to be entirely there, and that was the attraction. There's something in it for those who climb or sail, and for those who are asked at Sunday lunch why they do it.
+Q26
+C|He's talking of his friend Guillaumet, and of the Andes. What one can't picture is terrible. As soon as you're in it there's something to do, this handhold, this valve. It's been confirmed by many who were waiting for a diagnosis. The day before was worse than the day after.
+Q17
+C|Guillaumet had come down in the snow at ten thousand feet and walked for five days and four nights. He mustn't lie down, he told himself, his wife believes that I'm walking. "It's always the same step," he said, "but you have to take it." There isn't a shorter manual for hopeless situations.
+Q18
+C|Mermoz had flown out over the Atlantic and sent a message that he was switching off an engine. Then nothing. For days they expected him at table. You can't make new old friends, he says, and in what follows there's an oak, in whose shade you won't be sitting this summer. Whoever has got one should give him a ring.
+Q14
+C|It's printed on many wedding invitations. He hadn't been thinking of couples. It was about men on a rope, or in a cockpit, who are heading for the same summit. That may be why it does so well for a marriage. Two who've been looking only at each other are bound to walk into something.
+Q13
+C|He's talking about the shape of a wing. For years people take things off it, a bump here and a wire there, until it looks as if it had never been designed at all. Engineers have it hanging above their desks. So could writers, cooks, and anyone who has been asked to say a few words.
+S|To be a man
+Q20
+C|He had just told Guillaumet's story and doesn't wish to call it courage. There are plenty of brave fools. It was that he'd felt responsible: for the mail, the comrades, his wife. "When setting one's stone" makes a mason of everybody. It needn't be a large stone, and nobody has to see who laid it.
+Q16
+C|He was flying over a burning France in 1940 and found, to his surprise, that he was calm. A stranger, you'd say. But that man must have been in the making for a long while. We think that we were born once, on a Tuesday. He says "slowly", and there was still some of it to come.
+Q15
+C|Nothing's been moved. The stones are lying where they lay. But somebody has come by who's got a cathedral in his head, and from now on they're material. It isn't only about architects. A teacher may look at a classroom like that, on a wet Monday. It'd be good to have been one of those stones.
+Q19
+C|He read little philosophy and had looked out of windows more than most. A path isn't there for its own sake, and nor's a door. If everything that we see is like that then it would be a mistake to stop at the handle. He wrote it in the big book that he never finished, by dictating into a machine at night.
+Q27
+C|You get what you've put a sheet out for. Apples come from an apple tree, and they're good to eat. It would be silly, all the same, to complain that the stars don't give any. He doesn't tell us which tree to go to. There are people who've come home in the morning with a sheet that looked empty.
+Q28
+C|These are the last words of the book about the train and the sleeping child. Clay's all there is to begin with, he had seen it lying about in the third class, worn out. Somebody has to breathe on it. He leaves it open who. It could be God, and he may equally have been thinking of teachers.
+S|The citadel
+Q29
+C|A seed, a stem, a trunk, some timber: that's what one gets if one looks at it in stages. He says that there's something going right through it, which wants the sky. It isn't in any of the pieces. You'd have to have watched it for eighty years, or be a tree yourself.
+Q30
+C|The old desert prince in his last book has seen people pull down their walls in order to be free, and then the wind blew through. It's a hard saying, and it has been used by people who like walls. He means what we're bound to, a trade, a house, a promise. Without that, he thinks, one isn't free, one's only draughty.
+Q31
+C|If somebody regrets that he wasn't born in another country then we find that foolish. And yet we do it with last year. It's made of granite. He says "complete and changeless", and with that he has almost made something beautiful of it. One can't get one's teeth into it. One can lean on it, though.
+P|In 1998 a fisherman off Marseille found a silver bracelet in his net with the names of Saint-Exupéry and his wife on it. Some years later they brought up what remained of the aeroplane. It had gone almost straight down, and no one knows why. The bones weren't there. He had already told us how one should think of it. If you look up at night, he said, it'll seem to you as if all the stars were laughing, since on one of them I shall be.

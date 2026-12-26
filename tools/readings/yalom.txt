@@ -1,0 +1,104 @@
+X3|The good therapist fights|love's executioner.
+X5|Life as a therapist|growth of our patient
+X24|There must be something lurking|particular writer.
+X29|In the everyday mode|things are in the world.
+X42|In my understanding|choices, and actions.
+R|Irvin Yalom|Reading Irvin Yalom|Staring at the sun, with somebody in the other chair|8C6B3E
+P|Irvin Yalom's parents had come from a village on the Russian border and kept a grocery in a rough part of Washington. They could hardly read English. The boy cycled to the public library twice a week and carried the books home in the saddlebag. He became a psychiatrist at Stanford, and wrote the case histories that he would have liked to be given as a student.
+P|There are four things, he thinks, behind most of what brings people to him: that we shall die, that we are free, that we are alone, and that nobody has told us what it is for. He says so quite cheerfully. In his experience it helps to speak of them.
+S|Staring at the sun
+Q0
+C|We suppose that those who have had a rich life must be the most unwilling to go. He found it to be the other way about. What people dread is having to leave before they have come. He is offering us, along with the bad news, an unusually direct instruction.
+Q13
+C|He says it again as a "general rule", which is how a doctor puts something when he has seen it a few hundred times. It turns the fear into a kind of gauge. If it is high tonight, the question may not be how to calm down but what it is that has been left out.
+Q4
+C|It is a sentence that hangs on two words, death and the idea of it. The one puts an end to us. The other can bring us to our senses. He had worked with cancer patients who told him that it was a pity they had had to wait until now to learn how to live.
+Q9
+C|When he was younger he would have looked for a cause. Now he thinks that they are simply up there. At night, with nothing to outshine them, they come out. It explains why a perfectly sensible person can lie awake at three. And by calling them stars he has made them a little less horrible.
+Q7
+C|Three verbs for a flower and one for what comes afterwards. He does not regret being aware of it. He calls it a gift, like being able to see. It simply has to be paid for, and "wound" is not a figure of speech for anybody who has sat with him in that room.
+Q41
+C|To hug a shadow is a strange thing to recommend. He was in his seventies and had tried it. Those who will not think about death have to use up a lot of strength in looking away. If it is allowed to come along, he says, it turns out to throw some light.
+Q43
+C|There is a person who will not get a dog, since dogs die. He refuses the loan, as Otto Rank had put it, so as not to have to pay the debt. We may smile, but we have done it on a smaller scale. "Gusto" is what is missing, and it comes from the word for taste.
+Q1
+C|He does not say it to annoy believers. He says it as the son of people who lit candles. That something is an answer to fear does not make it untrue, and does not make it true. He himself has not been able to accept it, and in later books one can hear that he sometimes regretted this.
+Q25
+C|He is speaking of a woman who has been through a serious illness. What is gone is an illusion, and he puts it exactly: that I am an exception. Nobody admits to having believed it. What came in its place is described as a perspective, and it is worth a good deal, and the price was high.
+Q33
+C|We have two secret convictions, he found. One is that it happens to others. The second is that at the last moment somebody will come. Children have both, and rightly. In grown-up people he calls them delusions, but he says it like a man who has caught himself looking at the door.
+Q14
+C|The hardest thing about dying, he thinks, is that nobody can come along. And the living do what makes it worse, they begin to stay away. They do not know what to say. He would tell them that they need not say anything. Merely being there is the last thing that one person can do for another.
+S|It's the relationship that heals
+Q18
+C|It is said three times over, like beads. He does not mean that knowledge is of no use. But he had noticed that it is not the clever interpretation which helps. It is that somebody has stayed. A rosary is an amusing thing for this unbelieving Jewish doctor to have in his pocket.
+Q35
+C|It is told in one of his novels. The doctor has prepared some brilliant insight, and years later the patient cannot recall it. What he does remember is that the doctor had once helped him into his coat. Teachers could tell similar stories, and so could parents, if they were to ask.
+Q38
+C|He tells of a woman driving to college with a father who had always been grim. He grumbled all the way about the dirty stream beside the road. She saw a clear one. Years later she drove there again on his side of the car, and there were two streams, and his was dirty. She had never looked.
+Q40
+C|Some doctors believe that they ought to be a blank wall. He asks what a pity it would be to have spent forty years with people and not to have been altered by them. He urges beginners to show it, too. One can imagine how much courage that sentence had cost at a faculty meeting.
+Q10
+C|He had tried out both. If I hide my mistake then we have a mistake and a lie in the room. If I say that I was wrong, he thinks, you see that one can survive it. It is written for young therapists, and it works for anyone with a child, an employee, or a husband.
+Q11
+C|Magic, mystery, authority: they come from Dostoevsky's Grand Inquisitor, who knew that people like to be led by them. A doctor has got them at his disposal, as well as a couch and a framed certificate. Yalom suggests that we give them up. What remains is somebody in a chair, who does not know either.
+Q23
+C|There is a silence in which two people are close to each other and a second kind in which something is on its way up. One has to learn to tell them apart and not to fill either. Beginners generally cough. It is a chapter that might be useful outside the profession, at dinner for example.
+Q5
+C|He takes pleasure in it, he admits. The other person starts to grow, and he goes on to speak of ripples, for that patient has children, pupils and friends. It spreads to people who will never know where it came from. When he spoke to the dying about what remains of us, he spoke of this.
+Q26
+C|He retells an old story of two famous healers. One had become the pupil of the other, and only on his deathbed did the teacher confess that he had himself been in despair when they met. It took them half a lifetime. "Fellow travelers" was the word Yalom chose for himself and everyone who came to see him.
+Q27
+C|This is from a textbook, twelve hundred hours of sitting in groups behind it. He looks for exceptions and finds none: the dying need company, and the outcast, and the powerful too. The list would make a good seating plan. "Transcends" is polite. One might also say that nobody gets away with it.
+Q31
+C|If a doctor cannot bear not to know, he will hold on to a school, and then he will be sure of himself. It is agreeable for him, and the patient pays for it. Yalom learned to sit in the fog. It would be a good thing to say of politicians, and of the authors of books of advice.
+Q15
+C|He warns those who would like to do this kind of work, having done it for half a century. It means many hours in a closed room, and at the end of the day there is nobody to whom you may tell it. "Inevitable" is honest. He would have chosen it again, he adds elsewhere, without a moment's doubt.
+Q17
+C|It is easy to be wonderful from nine to five and to have nothing left at supper. He says "we". A person who listens for a living may be badly missed at home. It is one of those remarks that seem to be meant for therapists, until one looks round to see who else has gone red.
+Q20
+C|After a day of being told the truth he goes to a party, and somebody asks him what he thinks of the new motorway. He is not proud of his impatience. He files it under the hazards of the profession, like a baker's cough. One would still like to have seen his face.
+S|Love, and what it's asked to do
+Q3
+C|He has just confessed that he does not like to treat people who are in love. Perhaps he envies them, he says. But his business is to switch the light on, and theirs is to leave it off. "Executioner" is a grim word to use of oneself, and he uses it with real regret.
+Q8
+C|If I cannot be alone I shall hold you in front of me like a shield. You may take it for an embrace. He is not being cold here. He says it to people who go from one love to the next and do not understand why it hurts. First one ought to be at home, and then one can have visitors.
+Q28
+C|His Nietzsche says it, in a novel in which he and a Viennese doctor try to cure one another. Two people do not look at each other but search together for the same thing. He hesitates over what to call it. That friendship might be the higher of the two names is something the Greeks took for granted.
+Q16
+C|He puts mourning on the bill, and what we have bought is love. It was not a bad bargain. He wrote this in his seventies, when his friends had begun to go. Ten years later his wife was dying, after sixty-five years, and they wrote a book about it together, in turns, until he had to go on alone.
+Q36
+C|People came to him who could not get over a death. He found again and again that it was the living with whom they had been having the difficulty. What had not been said to a brother cannot be said to his grave. It would be better to start with whoever still answers the telephone.
+S|A better past
+Q37
+C|One must imagine it said with a kind face. Sooner or later you will have to give up hoping for a better past. It nearly always makes people laugh, and then they stop. How much energy goes into it, year after year, that he should have said something else, that she should have come.
+Q32
+C|He asks people to go forward five years and look back. What will you regret from this time? And how could you live now, so as not to have to? It is a small trick with time. He liked it because for once regret, which generally just sits there, is given something useful to do.
+Q22
+C|One does not remember it, he says, one looks through it. The past is not a drawer but a pair of spectacles. That is why two sisters can come back from the same party with two different reports. He does not promise that we can take them off. It is already something to have felt them on one's nose.
+Q12
+C|People arrive and tell him what others have done to them, and it is often true. He listens for quite a while. Then he would like to know what part they play in it themselves. It might sound like blame. It is the reverse, since it is the only part that can be changed without anybody else's permission.
+Q30
+C|"Decide" contains a killing, he discovered, as "homicide" does. To say yes to a town, a trade or a person is to do away with all the others, and they were charming. This is the reason why sensible people can stand for an hour before a menu. He pleads for understanding, and for ordering.
+Q39
+C|If I choose, I shall have used up some of my life, and there is no one to tell me that it was right. He names both of these with rather long words. It can be hard to see why such a small matter as a flat should make one's hands shake. It was never about the flat.
+Q21
+C|A patient wants to be told that he is good enough. He will not get it. It would be so easy to give, and it would last him until the bus stop. This hard kindness is in the novel about Nietzsche. "Your task" sounds stern, and what the task consists in is being a bit less so.
+S|Alone, free, and without a plan
+Q2
+C|A cow is not worried. He would not change places with it. But he notes the paradox: the more we know about ourselves, the more there is to be uneasy about. Those who have begun to think, and feel worse, sometimes suppose that they are doing it wrong. They may just be doing it.
+Q34
+C|He does not intend to take it away altogether. A little of it is like petrol. He says guide "as well as" enemy, and he has them sitting in the same car. What he proposes is that it should be brought down to the point at which one can hear what it is trying to say.
+Q42
+C|There is no design, he believes, so we write it ourselves. He calls it being the author. In the original he adds that this frightens us so much that many run to gods, or to dictators. An author has to begin somewhere with an empty page, and it is no help that it is due today.
+Q44
+C|Here we are, looking for a meaning, in a place where there isn't one. He is very dry about it: we must make one up, and then manage to forget that we did. "Tricky maneuver" could be from a manual for pilots. And the plane does fly. He has seen it often.
+Q6
+C|You cannot go after it with a net. Meaning turns up, he says, when one has been so busy with somebody or something as not to notice the time. "Derivative" is a word from chemistry or banking. It is rather comforting. It suggests that the question will be answered while we are doing the garden.
+Q29
+C|How are things, and that they are: Heidegger needed a great many pages for it. In the first mode we wonder about the car. In the second we stop on the pavement, astonished that there should be anything whatever. It lasts for seconds, as a rule, and he believes that people can be changed by them.
+Q19
+C|He is speaking about himself. The parents could not follow what he did, and he was proud of having made it on his own, and there was no floor. Lilies in a swamp is a hard thing to say of the grocery. He wrote with sorrow that he had been ashamed of them, and had told them so too late.
+Q24
+C|Someone in his novel on Spinoza is puzzled. Why did this book go to my heart and leave my brother cold? There must be something in us that has been waiting for it. One could look along one's own shelves with that thought. They are a sort of X-ray, and they've been standing there in full view of the guests.
+P|When he was well over eighty he went on seeing people for a single hour each, because his memory would no longer hold a longer story. He told them so at the start. He had been asked for decades how one ought to face the end, and he liked to pass on a line of Nietzsche's: die at the right time, that is to say, when you have lived. In the photographs he wears a hat. He looks like someone who is enjoying the sun, and knows exactly how late it is.
