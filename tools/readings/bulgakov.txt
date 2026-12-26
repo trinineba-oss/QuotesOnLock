@@ -1,0 +1,70 @@
+X0|But would you kindly|shadow of my sword.
+X11|The sword will pass away|Why?
+X13|So how, may I ask|the next day?
+R|Mikhail Bulgakov|Reading Mikhail Bulgakov|The Devil comes to Moscow, and a manuscript doesn't burn|7A1F2B
+P|Mikhail Bulgakov was a country doctor before he was a writer, and saw the civil war from quite close up. In Moscow in the twenties he had plays on and was famous, and by the end of the decade nothing of his could be printed or performed. He wrote to the government that they should either let him work or let him go. Stalin rang him up in person.
+P|He was given a job in a theatre. At night he worked at a novel about the Devil, who visits Moscow with a large black cat and finds that people haven't changed. He'd already burned a first version in the stove. He went on dictating corrections to his wife until a few weeks before he died, in 1940. It came out a quarter of a century later, with cuts, and has been read to pieces since.
+S|The Devil's arguments
+Q0
+C|It's Woland who's speaking, and one has to admit that he's got a point. Without shadows there'd be no trees. A sword's lying there as he says so, which doesn't make it any more reassuring. It's an elegant argument, and you may want to count your fingers afterwards. The Devil in this book always sounds so reasonable.
+Q6
+C|We'd come to terms with being mortal. It's the timing, he explains to a gentleman on a park bench who has just been so sure of himself. The latter won't be going to his meeting tonight, somebody's already spilled the sunflower oil. One laughs, and it's got a bit cooler under the lime trees.
+Q13
+C|Man manages his own affairs, the editor has declared. Splendid, says the stranger, and how do you go about that? A thousand years would be the least that one would need to plan for. And you can't say what'll happen tomorrow. In a country with five-year plans it was a rather pointed little question.
+Q27
+C|Moscow's sitting in a theatre, and banknotes are raining from the ceiling. The Devil looks on with interest. They're people like any others, he finds, they like money, and now and then there's mercy in their hearts. It's a milder judgement than most preachers would have come to. The housing question has only spoiled them, he adds.
+Q23
+C|There's some sturgeon at the buffet that's supposed to be "of the second freshness". There isn't one, Woland tells the manager. In Russia they still say it if somebody's trying to sell them a slightly used truth. It holds for fish, and for news, and it might be true of apologies.
+Q12
+C|One's got to be careful with this one, since again it's he who says it. A guest hasn't touched the wine. It's either his liver or he hates us all. As a remark at dinner it's delightful, and it is very unjust to all those who only want to get home. The Devil's a good host, and he keeps accounts.
+S|Pilate and the tramp
+Q4
+C|Pilate has washed his hands, and he can't sleep, for two thousand years. He'd liked the man. He was afraid for his career. In the novel somebody says that cowardice is one of the worst vices, and he answers: no, the worst. Bulgakov knew what it was to be frightened by a telephone. It's his own case that is being heard.
+Q14
+C|A man with a bruise on his cheek is standing in front of the governor who can have him killed, and he says this. He calls the brute who has just whipped him a good man, too, who's been unhappy. Pilate thinks that he's mad. We do as well. One can't get it out of one's head again.
+Q8
+C|You can train the tongue, and a frightened person will. The question's put suddenly, and for one second something jumps up in the eyes. It's an interrogator's knowledge, and he had lived among those who had it. One might also use it more kindly, when somebody says that they're perfectly all right.
+S|Margarita
+Q5
+C|The first part is over, and he runs on ahead and calls to us over his shoulder. Who told you that it doesn't exist? He'd like to have the liar's tongue cut out. After so much satire you hadn't expected so much heart. One gets up at once and goes after him, and it's the right thing to do.
+Q7
+C|She was carrying horrible yellow flowers, and he turned off after her into a side street. And then it wasn't a gentle dawning, it had a knife. Both were struck at the same time. The master's telling it to a neighbour in a mental hospital, and he still looks as though he'd got the blade in him.
+Q17
+C|She's got everything that one stood in line for in those years, and a flat without neighbours. He goes through the list like someone who's checking an inventory. Was she happy? Not for a moment. You feel how he's been looking forward to that sentence. It's got nothing to do with being ungrateful.
+Q2
+C|It is Woland's advice to Margarita after the ball. She's been standing for hours with bare feet on the stairs, and she's proud, and won't say what she'd like to have. That's how it should be, he says. Bulgakov had written to those who were more powerful, and had asked. One can hear what it had cost.
+Q3
+C|She says it quite simply when they've both been told what is going to happen. There's no heroism in it. What can one do, it goes with the job. His wife Yelena had left a general for him. She hid the manuscript for twenty-five years, and took it to one editor after another, till somebody said yes.
+Q22
+C|At the ball they've handed her a cup, and it's not wine. Don't be afraid, somebody whispers, it's long ago, and vines are growing there. It's horrible and it's also a sort of blessing. A good many beautiful landscapes have come about in that way, and one's drinking from them.
+Q18
+C|The master's not going to heaven. He gets a small house with a vine at the window, and candles, and Schubert in the evening. Matthew the disciple brings the message, and he's sad about it. It's been argued over ever since whether it's a punishment. For somebody who's completely worn out it sounds very like the best room.
+Q15
+C|The book's written and he's burned it, and he's said that he hates it. She'd like him to go on. Someone tells them not to run after what's finished. It's sensible, and one agrees, and it is precisely what the author never managed to do himself. He was changing things on the last day.
+Q1
+C|She has flown over Moscow on a broom and broken all the critic's windows, and she's allowed to believe this. In fact it's Woland who says so to her at the end. Everything will be as it should. That it comes from him, of all people, is the most surprising thing about it, and possibly the most comforting.
+Q21
+C|They're riding away on black horses, and below them it's getting dark over the marshes. It's the last chapter. He's no longer joking. Whoever has carried something too heavy for him knows it, he says, and will leave without regret. The author had kidney disease and was nearly blind. One should read that slowly and aloud.
+Q26
+C|A philosopher from Jerusalem and the governor of Judaea are walking up a beam of moonlight and quarrelling. Neither can convince the other, and they've got all the time in the world. What a good dream for a man who had not dared to hear the end of an argument. One wishes them some fairly steep moonlight.
+S|A dog's heart
+Q10
+C|Professor Preobrazhensky has brought a stray dog home with nothing but a sausage. How did you do it? By being kind. He says it like a law of physics, and three times over. The author had been a doctor and had seen what terror can do, to animals of every level of development, in 1919 and later on.
+Q16
+C|Whoever wants to change somebody shouldn't hit him. He says it to his assistant, and we should remember it for good, the professor thinks. Then he makes a man out of the dog, and is sorely tempted. That is what's so honest about the story. It's easy to be against the whip as long as nobody has chewed one's slippers.
+Q19
+C|They'd put the glands of a dead scoundrel into a nice mongrel. Now he drinks, plays the balalaika and denounces the household. The professor sees where the mistake lay. It isn't the dog that breaks through. A dog's heart would've been an improvement. The censor read it, and it stayed in the drawer for sixty years.
+Q20
+C|The professor eats without hurrying and doesn't read the newspapers before dinner. One can get everything done, he claims. People who say so usually have a cook. But there's something in it. Whoever's rushing drops things, and has to pick them up. On the best days one's so slow that there's still some left over at the end.
+S|A young doctor, and others
+Q24
+C|A doctor in the snow, miles from anywhere, is thinking of a winter in which he had been happy. He hadn't noticed at the time. It's the beginning of a story in which another doctor will start on the morphine. Bulgakov knew about this from himself. He had come away from it, with a great deal of help from his first wife.
+Q9
+C|To him it was worse than typhus or a bullet. In the novel there's a clinic, and most of those who are in there have told nothing but the truth. The times were such that one could lose one's reason by hanging on to it. It's a plain sentence, and it comes from somebody who has often listened at that door.
+Q11
+C|Kiev, in the winter of 1918. The town's changed hands again, and people are lying in the snow. He looks up at the end of the book, and there they are. All of it's going to pass and they'll stay. Everybody knows that. Why won't we lift our heads? He asks it twice, and then the novel's over.
+Q25
+C|He's explaining where Molière had got it from. Not from the good Jesuits. An institution can teach you Latin, but to be educated, he supposes, is something else, and one has to see to it oneself, on the road or in the pit of a theatre. As he'd got a degree with distinction he was able to say it.
+Q28
+C|It could be the start of a fairy tale, and in three sentences there's a whole tragedy. She'd no children and no happiness. She cried, and then it turned. He neither excuses nor condemns her. In every village there's a house past which the children run. It's good to know what had been before.
+P|"Manuscripts don't burn," says Woland, and hands it over, quite undamaged. It's a joke, since the author knew that they burn very well. He was forty-eight when he died, of the same illness as his father. His wife is said to have promised him that it would be printed. The staircase of the house in Moscow where the Devil lodged is covered in drawings of cats today, and lines from the book, and every so often they paint over it. The next morning there's a cat there again.

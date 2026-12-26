@@ -1,0 +1,80 @@
+X16|I stand in the woods|with sorrow.
+X19|As when a man|to his room.
+R|Tomas Tranströmer|Reading Tomas Tranströmer|Half-open doors, a blue house, and the snow outside|4F6F8A
+P|Tomas Tranströmer was a psychologist by profession. He worked with young offenders and with people who'd had accidents, and between times he wrote thin books of poems. All of them together would fit into a coat pocket. They've been translated into dozens of languages, and he was given the Nobel Prize in 2011.
+P|In 1990 a stroke took most of his speech and the use of his right hand. He went on playing the piano with the left. His poems had always been about that border, where words stop and something else comes through. You read a few plain lines about a train or a winter morning, and find that the floor has opened.
+S|Half-opened doors
+Q2
+C|Not wide open, not shut. One can see a strip of light and hears that somebody's moving in there. The surprise is what lies behind it. You'd expect a private room, and it belongs to everyone. It might be remembered in lifts and waiting rooms, where the doors are all sitting next to each other and looking at the floor.
+Q15
+C|A tourist's in a dim old church, and an angel without a face whispers this to him. He'd been squeezed in among the others. Behind each vault there's another. "You'll never be complete" is usually a complaint, and here it's the good news, since a finished building has no more room for anybody to be led into.
+Q8
+C|Cut through a tree and you'll find the thin years and the wet ones, all of them still there. The boy of six hasn't gone. He's been grown over. It explains why a grown man can be hurt in exactly the place where a child was. It also means that there's somebody inside who still remembers how to play.
+Q20
+C|From within comes what you feel, and from outside come the doctor's letter, the mirror, and what your sister says. Either alone will mislead you. He puts us at the spot where the two are about to touch. "A chance" is all that he'll promise. As a psychologist he had probably seen it missed quite often.
+Q9
+C|Darkness as a drink: one would expect to vanish. It makes this person visible. There are people who had always been a bit flat, and then something hard happened to them, and since then they've had outlines. He'd never have recommended it. He just notes the effect, in two lines, as you'd note what a developer does to a photograph.
+Q32
+C|He doesn't get angry often. These are the ones with the perfect front, never a wrong door and never an absent moment. One could hate them, or try to be like them. His advice is to keep walking. It's the absent-minded who've got a chance of running into the unidentified one, by opening what they took to be the toilet.
+Q12
+C|Guests are being taken round, here's the kitchen, there's the view. One of them thinks something and is too polite to say it. How does he know? Perhaps it's the tidiness. It's an unpleasant little poem to remember while one's plumping up the cushions, and that's what it's good for.
+S|The blue house
+Q16
+C|He stands among the trees and looks at his own summer house as if he'd only just died. It isn't ghostly. The house has had joys and sorrows laid on it like coats of paint, and whoever dies there does the next one, from the inside. Try it with your own front door some evening. The lamp's on, and somebody's moving about.
+Q5
+C|Being grateful is easy to say, and he does say it. And then the "and yet". There was another town, another person, another profession, all of them drawn lightly in pencil. They'd have liked to be real as well. It isn't regret so much as good manners towards the lives that stood back to let this one through.
+Q17
+C|Another ship sails under our name on quite a different route. We can't see it, it's behind the islands, and the sun's going down there. He says that we sense it. That's perhaps what it is, on certain evenings, when for no reason one looks up and listens as though somebody had sounded a horn.
+Q31
+C|He used to travel a good deal. Now he sits in a corner with his reading glasses on, and the journey comes to him. He's no longer surprised at anything, he says, and it doesn't sound tired. Too much has always been going on. When you can't run after it any more you find that it knows the way.
+Q11
+C|A man had been alone in a car in the dark, and before that everybody had wanted something from him. He works out what he needs, and it's ten minutes, twice a day. "Without a programme" is the difficult bit. One would be surprised to see how fast one starts to plan what to do with them.
+S|Shadows and storms
+Q0
+C|A tailor has been to see you. He was perfectly polite, he had a tape measure, and you've forgotten about it. Somewhere he's sewing. There's hardly a more elegant way to be told, and one laughs, rather high up in the throat. It's a birthday, a check-up, a funeral of somebody your own age.
+Q6
+C|A chessboard, and someone's leaning over it. We are not the other player, we're the problem. It has been thought of as frightening. But there's a certain attention in the way that he stoops, and problems of this kind are composed for pleasure. It is a haiku, so there's no room for him to tell us how many moves.
+Q1
+C|He's inside his own shadow, like a fiddle that nobody's taking out. What he'd like to say is visible, it glitters, and it's in the shop window of a pawnbroker. So it was his once. This came out after the stroke, when a word could be as far off as that, and just as bright.
+Q3
+C|First he hears his heart, and it's lovely. Then comes a "but". There are days when the thing that one casts is more solid than the thing that one is. He doesn't treat it as a tragedy. He reports it as a doctor might, with two fingers on the wrist and his eyes on the wall.
+Q7
+C|A storm puts its mouth to us as you would to the neck of a bottle. It wants a note. We're afraid that there won't be anything left of us when it's had its breath out. He says "the soul", in the singular, for all of us. Whether the note's any good will be heard by somebody else.
+Q24
+C|You were walking downhill a little and it was pleasant. That's how it goes, and he doesn't tell us what he's thinking of, whether it's drinking, or debts, or a whole country. "Imperceptibly" is the most frightening word there. An abyss with a fence round it has never been the problem.
+Q21
+C|When the sun's low even a small person has a shadow like a tower. It's beautiful, and for that quarter of an hour everyone in the field is a giant. The next sentence is quiet about what follows. Old people's memories are something like this, enormous, long and golden, and lying across the entire meadow.
+S|At the border
+Q13
+C|Midwinter, the clothes give off a bluish light, and the ice jingles. He shuts his eyes. There's a crack, and on the other side of it somebody's being got across, quietly. One thinks of smugglers, and that they're the ones in the know. The dead aren't resting here. They're travelling, at night, with a guide.
+Q10
+C|He has been looking at Vermeer, at that bare wall behind the woman with the letter. You could be frightened of so much nothing. It turns round and speaks. "Not empty, open": it is only one word's difference. It's possible to lay a hand on it, when one's own flat is suddenly too large.
+Q26
+C|You're on your way back from something, a funeral perhaps, and the mushrooms are out. Someone else would've thought of supper. He sees white fingers. Somebody's down there and is asking for help. And then he says calmly that we belong to the earth, and it's hard to tell if that's a threat or an address.
+Q25
+C|He's looking at people's faces while they're asleep. Some are slack, and others are doing exercises for eternity. They can't let go even now. Like the gates at a level crossing they stand there with the mystery thundering by. One would like to say something to them, very quietly, and doesn't know what.
+Q19
+C|The train's standing in the moonlight on open country. There are a few lights far away. He thinks of someone who has been so deep in a dream that he won't know it afterwards. The poem goes on to somebody ill, for whom his whole life is just such a small cold cluster on the horizon. At some point the train starts again.
+Q4
+C|He'd written too short a letter. Everyone's done it. What he hadn't been able to say didn't go away, it swelled, and it's floating over the roofs like a Zeppelin. It may be that somewhere the other one's at a window and sees it pass. One could also send a second letter, of course.
+S|Snow, ice, migrating birds
+Q18
+C|It's a still winter morning, and the planet is tearing along. You can feel it for a moment by the wall of the house. And in the middle of all that there's a tent in which it's calm. Birds know how to steer, and they don't know that they do. He'd like to believe that we have something of the kind on board.
+Q28
+C|Three lines, and it's thirty degrees below zero. A pylon, another pylon, and nothing that you could sing. He wrote it as a haiku. That it should be "north of all music" is a terrible thing for a pianist to say. But he did hear the wires, evidently, or he would not have looked up.
+Q29
+C|Oaks, the moon, the stars, the sea. He's taken out all the verbs, and everything holds still. Each has a full stop of its own, like an island. If you read it slowly enough it takes about as long as it does to look at the thing itself. And then one's a bit cold, and not unhappy.
+Q14
+C|It's midnight in the north, and light, and a nightingale's singing. Elsewhere there's time, it's running down from the sky into the clocks, and they say thank you. Not here. The voice sharpens the sky as one whets a blade. He's stopped to listen, and for the length of the poem he's got no age.
+S|Words and executioners
+Q27
+C|Words are in uniform and keep in step. It's happened in one country after another, and we've heard it, how "cleansing" and "measures" go marching by. He doesn't call for silence. We need another language, he says, and he spent his life trying out one that couldn't be made to march, since it's got far too many windows in it.
+Q23
+C|Somebody has a theory that covers everything. He'd like you to imagine an engineer who's drawing a gale to scale. It isn't thinking that he objects to. He only suggests that the paper will be blown off the table. A good poem would perhaps be a door that's been left open, so that you can hear it.
+Q22
+C|Every square has got something in it, Tuesday, dentist, and still there's nothing there when he looks ahead. The two halves are the same length and they shut like a trap. You could read it in despair. Or you might feel a draught of fresh air: blank also means that no one has written on it yet.
+Q30
+C|An old artist compares himself with a planet. When he was young there'd been an atmosphere, with thunder and rainbows. Today he can be entered, dry and quiet. He says "opened", and that's something. It's a fair exchange, one thinks. And then there's a blank line, and he looks round once more for the rainbows.
+Q33
+C|He is in Shanghai, in a crowd, in the early morning. Feet get the earth to turn. We're all on the same ferry and don't know where to, and somebody's worried about the cups. How lucky we are to have got on at all! It might be recited under one's breath in the Underground, with an elbow in one's ribs.
+P|He died in March 2015, in Stockholm. When he had received the prize he couldn't give a speech, and so there was music and his poems were read out, with him sitting there. Composers had written pieces for the left hand for him. If you ask someone who loves him for a favourite line they'll often think for a while and then describe a feeling, of something having been moved very slightly in a dark room. He'd have understood. It's what he had been trying to say.

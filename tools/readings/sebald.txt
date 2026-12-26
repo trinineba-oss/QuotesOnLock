@@ -1,0 +1,98 @@
+X0|All day long|more or less sane.
+X3|Perhaps we all lose|greater understanding,
+X7|The darkness does not lift|draining itself,
+X11|No matter whether|gleam like mother-of-pearl,
+X12|Combustion is the hidden|same process of combustion.
+X15|How happily, said Austerlitz|tip of my pencil
+X17|In my photographic work|middle of the night,
+X25|However much or little|begin again.
+X37|In August 1992|stint of work.
+R|W. G. Sebald|Reading W. G. Sebald|Walking in Suffolk with the dead for company|6B6B63
+P|W. G. Sebald, called Max by his friends, was born in 1944 in a village in the Bavarian Alps where nobody spoke about the war. He came to England as a young man and taught at the University of East Anglia for thirty years. He was past forty when he published his first literary book. Most of what we have he wrote in the thirteen years or so after that.
+P|They aren't quite novels. Someone goes for a walk, looks at a photograph, thinks of herrings, of silk, of a burnt city, and one doesn't notice how one has come from the one to the next. The sentences are long and old-fashioned and never raise their voice. The grey photographs in between have got no captions, and one looks at them for longer than one had meant to.
+S|Setting out
+Q37
+C|A man who's finished some work feels empty, and goes for a walk. It could hardly start more harmlessly. He'd seldom been so free of cares, he writes. In the original he adds that a year later to the day he was taken into hospital, unable to move. All of the book lies between the light step and that bed.
+Q26
+C|One comes home, and the post is on the mat, and the kettle's where it always was. Had one really been away? He isn't being whimsical. Something about being carried through space at such a speed won't join up with the kitchen. Most of us shake it off by the evening. He held on to it, and made it into a method.
+Q11
+C|From an aeroplane at night one sees lights, and roads, and never anybody. There are only the things that people have made, he goes on, in which they're hiding. It's how another species might report on us. One knows that behind each of those points somebody's looking for his keys. It just can't be seen from here.
+Q24
+C|A great-uncle takes two boys along the shore and tells them this. The loveliest colours have gone already, or they're where nobody looks, down at the bottom of the sea. It isn't clear whether it's his eyes or the world. A child will believe it at once, and then carry it about for sixty years.
+Q20
+C|What touches us most, says the same old man, isn't really there. It's a trick of the light on a hill, or in somebody's eye. And did we feel it, or did we only think so? You might take it as disenchantment. He'd spent his life painting watercolours, though, so he can't have thought that it was nothing.
+Q9
+C|There's an exclamation mark, and in Sebald that's as rare as a trumpet. The things that settle a life are too small to be noticed at the time, a door left open or a train that was four minutes late. We go looking for causes of a suitable size. They're under the carpet, laughing quietly.
+S|Memory
+Q2
+C|They lie in us asleep, and they're multiplying. Then some trifle comes along, the smell of a stairwell, and one can't see what's in front of one any more. We usually say that memories light things up. He says that they blind. It's the other half of the truth, and people who've had it happen in the supermarket will confirm it.
+Q14
+C|It's from a postscript, by an old man who's writing down what he remembers. We imagine that we look back along a road. For him it's like standing on a tower, looking straight down, and he's dizzy. It might be a reason to be gentle with the very old when they don't feel like talking about it.
+Q17
+C|In a darkroom a picture comes up out of white paper, and you mustn't stare at it for too long, or it'll go black. Memories in the night do the same, says Austerlitz. That's worth knowing at three in the morning. The more one tries to hold it still, the sooner it's gone. One should perhaps lift it out in time and hang it up.
+Q32
+C|Dust, for him, is what things turn into when they're left in peace. A painter's working in a Manchester studio, and the floor's covered with centuries of charcoal, or so it looks. Others see neglect. He sees something that has been allowed to go quietly. Those of us who've put off the hoovering may take a certain comfort in this.
+Q21
+C|A glacier has given back a mountain guide who'd disappeared in 1914. There he is, some polished bones and his boots, in the newspaper, seventy-two years late. A friend had never got over his loss, and had died without knowing. "Ever returning": in Sebald the dead don't haunt. They only turn up, like somebody who has missed several trains.
+Q22
+C|Squirrels bury their nuts, and when the snow has come they do find them. How? The question slides from the animals to us before one has noticed, and then it's about everything. What do we know, and what is it that we find in the end? Someone's asking it who doesn't know who his parents were.
+Q16
+C|He thought that if he only collected enough it would become clear. The opposite happened. The more pictures he had, the less he could believe that it had been so. When he looked at it closely the past turned out to be either absurd or appalling. Historians may prefer not to say it quite as baldly as this.
+Q36
+C|A room with roses on the wallpaper, in which everything's in order, and people are dying behind it. He plays with a phrase that we use without thinking. A matter of life and death: here it's life that is a matter of death. It's an early poem, and one can see that he already preferred the back of the pattern.
+S|Austerlitz
+Q1
+C|All the moments of a life are in one large house, and we go from room to room. The ones that are still to come have been there all along with the lights on. It is a consolation for someone who has lost everybody. It'd mean that they're next door, and that he has got an invitation.
+Q33
+C|It's a child's question and nobody's ever answered it. An afternoon in a waiting room doesn't move from the spot, and ten years have gone by like a lorry. Austerlitz has never owned a clock, he says, as he thinks they're ridiculous. One can hear them ticking all the same, throughout the book.
+Q31
+C|The dead are outside of time. So are the dying, and so are the sick, and then he adds those who've had enough unhappiness. The calendar goes on for others. Everyone who's ever come out of a hospital into the noon traffic has seen it from there. He says it without pity, as a matter of geography.
+Q6
+C|We think that we decide. Something in us has shifted by the breadth of a hair, and three weeks later one's bought a house or left somebody. We tell ourselves reasons afterwards. In this novel a man takes a step into a disused waiting room and finds a small boy sitting there with a rucksack. It's himself.
+Q29
+C|He's talking about fortresses. They'd been building them larger and larger, star-shaped and with ramparts, and everyone could tell from that where they were afraid. It's an excellent sentence to have in one's pocket when one's shown round the headquarters of a bank. One might also try it on one's own bookcase.
+Q15
+C|A lamp, some lined paper, and the shadow of a pencil which follows it faithfully from left to right. It's as near as Austerlitz ever comes to saying that he was happy. Everything's gone very quiet. One would like it to go on, and it's told already as something that he can't do any more.
+Q38
+C|Something's coming up in him, and it's been there for a long time. He can't write, and soon he won't be able to read. It isn't laziness and it isn't grief. The doctors have a word for it and he doesn't use it. If you've felt how something takes hold like this then you'd better not wait as long as he did. Do tell somebody.
+Q25
+C|You go to bed thinking that it's quite good. In the morning it's been swapped. He goes through it calmly, page after page, and each of them has to go. The strange thing is how well this is written. It must have been one of those that survived, and one wonders what the others were like.
+S|The rings of Saturn
+Q8
+C|He's standing in the middle of a panorama of the battle of Waterloo, on a platform, and looks round. One sees it all. It's false, for nobody who was there had seen it like that. He'd have seen smoke, and a horse. We've got the overview and still don't know what it was like. One can feel that at most museums.
+Q10
+C|A new thing's gleaming in its box, and he sees the rubbish tip. Thomas Browne, the doctor of Norwich, has infected him with it. You can call it gloomy, and it does make shopping difficult. But it's got something tender about it as well. One's more careful with a cup if one knows that it's on its way.
+Q12
+C|A fish-hook, a china cup and a television programme have all been in the fire, he says. In what follows it's we who are burning, with our hearts turning slowly to embers. After this one goes round the kitchen for some time with other eyes. It was written before most of us had begun to do that sum.
+Q19
+C|It's Browne's thought, or perhaps that of a writer in Buenos Aires. The past's only a memory and the future's only what we're hoping and fearing just now. So there isn't very much there. It would be a very thin place to live in, on a day in Southwold with the sea fog coming in.
+Q27
+C|He's repeating what somebody else has told him, as he nearly always does. Not a moment without fear, she says, looking back on it. He writes it down and doesn't contradict her. We might disagree with every word and be glad that somebody had listened.
+Q4
+C|A pond's a lake, and a pinch of dust is a desert. Someone's imagination is running a fever. We're the author, he finds, and we're on the stage, we push the scenery about, and we're sitting in the dark watching it. No wonder that one's tired. It's one of the best descriptions of a sleepless night.
+Q13
+C|To have signed something doesn't help, for the best may have left no trace. Oblivion scatters her poppy seed and isn't looking. He has the words from Browne, who wrote it three hundred years before. And then one's surprised: there are days on which it isn't being remembered that one longs for.
+Q3
+C|Someone's so deep in his work that he's lost sight of the street. Perhaps, he thinks, that's just why the work gets more and more complicated: it looks like understanding. He's including himself. The sentence is itself quite a structure, and one only sees at the end that he's been standing beside it and smiling a little.
+Q5
+C|A mistake that never stops, and it's not even clear whose. He says it as someone else would remark on the drains. Never having got used to being here might be a sorrow. It's also what makes him look at a herring as if nobody had ever seen one. The two may not be had separately.
+S|What cannot be held
+Q7
+C|When somebody dies there goes everything that only he had known: a shop, a dog, how the light used to come in. It adds up. The world, says Sebald, is draining away. He's in the fortress of Breendonk as he thinks so, and it's getting dark. All that he can do about it is to write down one thing after another.
+Q18
+C|It's the friend of the narrator who's speaking, a painter, who'd been put on a plane from Munich as a boy and whose parents had not followed. He says that there isn't a floor to it. One can't argue. But he has said so to someone, in Manchester, after more than twenty years, and that's something other than the abyss.
+Q23
+C|What do we see when we think of a battle? A painting. What do we know about a revolution? It's a film. Hilary, who's a history teacher, warns his boys about it. While we're staring, the truth's somewhere else, he says, in a corner where nobody has looked. It's what might be written up in every newsroom.
+Q34
+C|Other people's sadness: we talk of feeling it. In three lines he takes it back. One has only got one's own. It's a hard thing to hear about oneself when one's just been moved to tears by the news. It isn't an excuse for turning off, though. It might be the beginning of being polite.
+Q28
+C|It's so short that one's read it before one can get out of the way. He says "nonetheless", as if something kinder had been said just before that. There is this certainty as well. He doesn't say how, and by whom. It's in one line with the word "human", so that one can't think it's only machinery.
+Q30
+C|You're learning it, letter by letter, or it's coming towards you. And you don't understand it. It may be a foreign tongue or a gravestone. It could be one's own language, after a certain sort of night. It's left quite open in the poem, and one goes over it again with one's finger.
+Q39
+C|He's looking at faces by Grünewald. The painter had given them all something of himself, the same gentle look that slides off to one side. One recognises somebody by such a thing. Whoever has once been fond of a person with a slight squint will understand why it goes down into loneliness and not into comedy.
+Q0
+C|An Italian journalist has had an editorial office round him all day. Then he rows across to an island, and it's a book. Two sentences, and he's far out on the water. He's more or less sane, he says, thanks to that. There must be a great many people who are only still among us because of the evening.
+Q35
+C|A lady who may not have existed is travelling with Stendhal and has opinions. Love, she says, is a blessing of civilisation, like others, and we want it the more, the less natural we've become. Stendhal's silent. One can see him looking out over the lake. She's enjoying herself, and he's writing it all down.
+P|He was killed in December 2001 in a car near Norwich. He was fifty-seven, and Austerlitz had only just come out. His daughter, who was with him, survived. He'd taught his students to keep notebooks, and to look for things that aren't on any reading list. There are people now who walk along the coast from Lowestoft with his book in their rucksack, and stand on the cliff at Dunwich where the town has fallen into the sea. They'll tell you that it isn't sad. It's more as if somebody were walking a little way ahead.
