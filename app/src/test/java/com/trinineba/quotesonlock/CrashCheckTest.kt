@@ -25,7 +25,7 @@ class CrashCheckTest {
         .map { "browse:$it" }
 
     private val tools = listOf(
-        "help", "sos", "worry", "affirm", "affirm:today", "unstuck", "breathe", "ground", "reframe", "sounds", "lifeline", "winddown",
+        "help", "privacy", "sos", "worry", "affirm", "affirm:today", "unstuck", "breathe", "ground", "reframe", "sounds", "lifeline", "winddown",
         "sleephub", "guided", "ritual:morning", "ritual:evening", "help:around", "today",
     )
 

@@ -62,4 +62,4 @@ Haven offers gentle companions for hard moments. It is not a replacement for car
 
 ## Changes and contact
 
-If this policy changes, the new version will be published at this address with a new date. Questions can be raised as an issue on the app's GitHub repository.
+If this policy changes, the new version will come with the app and appear on its web page, with a new date. Questions can be raised as an issue on the app's GitHub repository.

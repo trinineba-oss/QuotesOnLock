@@ -1041,7 +1041,7 @@ private fun QuotesScreen(
             "tool" -> { browse = emptyList(); page = Page.TOOLBOX; tool = v }
             "browse" -> { tool = null; browse = listOf(v) }
             "phone" -> if (v == "app") PhoneSettings.app(context) else PhoneSettings.notifications(context)
-            "url" -> runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(FEEDBACK_URL))) }
+            "url" -> writeToUs(context)
             "help" -> tool = r
         }
     }
@@ -1057,6 +1057,7 @@ private fun QuotesScreen(
     tool?.let { t ->
         when (t) {
             "guide", "help" -> HelpScreen("", enabled, onLock = { switchCard(it) }, onRoute = { goRoute(it) }, onBack = { tool = null })
+            "privacy" -> PrivacyScreen(onBack = { tool = null })
             "sos" -> SosScreen(onBack = { tool = null }, onTool = { tool = it })
             "worry" -> WorryScreen(
                 prefs, onBack = { tool = null }, onStart = { tool = "worrytime" },
@@ -3434,7 +3435,7 @@ private fun QuotesScreen(
             SettingsCard("Backup & restore") {
                 Text(
                     "${favorites.size} favourite" + (if (favorites.size == 1) "" else "s") + ", ${custom.size} of your own quote" +
-                        (if (custom.size == 1) "" else "s") + ", and your settings (authors, theme, schedule, text style).",
+                        (if (custom.size == 1) "" else "s") + ", what you wrote in Haven, your reading places and your settings.",
                     style = MaterialTheme.typography.bodyMedium,
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -3446,8 +3447,8 @@ private fun QuotesScreen(
                 }
                 backupStatus?.let { Text(it, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold) }
                 Text(
-                    "Saves one small file wherever you choose (Downloads, Drive…). Restoring adds favourites and your " +
-                        "quotes you don't already have, then asks before replacing settings.",
+                    "Saves one small file wherever you choose (Downloads, Drive…). Restoring only ever adds to what you've " +
+                        "saved and written here, then asks before replacing settings.",
                     style = MaterialTheme.typography.bodySmall,
                 )
                 if (lastBackup > 0) {
@@ -3461,12 +3462,15 @@ private fun QuotesScreen(
                 }
             }
         }
+        item(key = "a-privacy") {
+            ToolRow(R.drawable.ic_lock, "Privacy", "What stays on your phone, and what each permission is for") { tool = "privacy" }
+        }
         item(key = "a-feedback") {
             SettingsCard("Feedback") {
                 Text("Found a typo in a quote, or have an idea?", style = MaterialTheme.typography.bodyMedium)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedButton(onClick = {
-                        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(FEEDBACK_URL)))
+                        writeToUs(context)
                     }) { Text("Send feedback") }
                     TextButton(onClick = {
                         prefs.welcomeDone = false
