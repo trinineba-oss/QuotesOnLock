@@ -99,7 +99,7 @@ object QuoteNotes {
     }
 
     fun of(context: Context, quote: Quote): String? =
-        if (quote.explained) null else runCatching { all(context)[QuoteContext.key(quote.text)] }.getOrNull()
+        if (quote.explained) null else runCatching { Readings.comment(context, quote)?.first ?: all(context)[QuoteContext.key(quote.text)] }.getOrNull()
 }
 
 /** The note shown in the quote page's About tab. */

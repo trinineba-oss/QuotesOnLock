@@ -103,7 +103,11 @@ fun QuotePageSheet(
                 tabs.forEach { t -> FilterChip(selected = t == tab, onClick = { tab = t }, label = { Text(t) }) }
             }
             when (tab) {
-                "About" -> about?.let { AboutNote(it) }
+                "About" -> about?.let {
+                    AboutNote(it)
+                    val reading = remember(quote.text) { runCatching { Readings.comment(context, quote)?.second }.getOrNull() }
+                    if (reading != null) TextButton(onClick = { onDismiss(); LibraryLinks.open.value = "essays:$reading" }) { Text("From the essay “$reading” ›") }
+                }
                 "Source" -> SourceNote(quote)
                 "Context" -> ContextPassage(quote)
                 "More like this" -> {

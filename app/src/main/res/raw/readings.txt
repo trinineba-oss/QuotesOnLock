@@ -1,0 +1,732 @@
+# Readings of one writer, written for the app. Built by tools/readings_build.py from tools/readings.
+# R|writer|title|subtitle|tint, S|section, P|linking paragraph, Q|exact quote text, C|comment on the quote above (also its "About this line" note)
+R|James Baldwin|Reading James Baldwin|What love costs, what hatred hides, and why nothing changes until it is faced|7A4B3A
+P|James Baldwin was born in Harlem in 1924, the eldest of nine children, and was a preacher in a storefront church by the age of fourteen. He left the pulpit three years later and left America at twenty-four, with very little money, for Paris. He came to believe he could only see his country clearly from a distance, and he spent the rest of his life looking.
+P|The lines gathered here come from novels, essays and interviews across four decades. Read together they turn out to be about one thing: the enormous effort people make not to know themselves, and what becomes possible when they stop.
+S|Love takes off the masks
+Q|Love does not begin and end the way we seem to think it does. Love is a battle, love is a war; love is a growing up.
+C|Most of our sayings about love describe a feeling that arrives and departs. Baldwin gives it the vocabulary of hard work instead: battle, war, and then, unexpectedly, growing up. The last phrase changes the first two. The fight is less with the other person than with the child in us who wanted love to be easy.
+Q|Love takes off the masks that we fear we cannot live without and know we cannot live within.
+C|This comes from The Fire Next Time, where Baldwin is writing about a whole nation as much as about two people. The sentence turns on its two verbs. We “fear” we cannot live without the mask, but we “know” we cannot live within it. The fear is a guess; the knowledge is already there, waiting for someone to trust.
+Q|I guess it can't be too often that two people can laugh and make love, too, make love because they are laughing, laugh because they're making love. The love and the laughter come from the same place: but not many people go there.
+C|Tish, the nineteen-year-old who tells If Beale Street Could Talk, is remembering a night with Fonny, who is now in prison for something he did not do. Baldwin lets the sentence circle back on itself, laughing, loving, laughing, the way happiness does. Then comes the small drop at the end: not many people go there.
+Q|Everyone wishes to be loved, but in the event, nearly no one can bear it. Everyone desires love but also finds it impossible to believe that he deserves it.
+C|The novel is told by Leo Proudhammer, a famous actor who has spent his life being applauded. Being wanted, he has found, is not the same as letting oneself be loved. Baldwin names the obstacle exactly. It is not that love is scarce, but that when it comes we suspect it of having the wrong address.
+Q|To be sensual, I think, is to respect and rejoice in the force of life, of life itself, and to be present in all that one does, from the effort of loving to the breaking of bread.
+C|In The Fire Next Time Baldwin takes back a word that had been used to belittle Black Americans. Sensual, for him, has little to do with the bedroom. It means attention, being all there for the making of a meal as for the making of love. Breaking bread carries an echo of the church he had left but never quite stopped quoting.
+Q|Nakedness has no color: this can come as news only to those who have never covered, or been covered by, another naked human being.
+C|No Name in the Street is one of Baldwin’s angrier books, which makes this sentence the more striking. He does not argue that race is an illusion; he had seen what it could do. He says only that there is one place where it has nothing to report, and that anyone who has truly held another person has been there.
+Q|People are too various to be treated so lightly. I am too various to be trusted.
+C|David says this in Giovanni’s Room, and he says it to excuse himself: people are too various, so do not count on me. Readers tend to keep the first half as a defence of human complexity. Baldwin lets both halves stand, and shows how easily a true idea can be put to work as an alibi.
+S|What hatred is for
+Q|I imagine one of the reasons people cling to their hates so stubbornly is because they sense, once hate is gone, they will be forced to deal with pain.
+C|Baldwin wrote this in the title essay of Notes of a Native Son, about his father, a bitter and frightened man whose funeral fell on Baldwin’s nineteenth birthday. He does not scold anyone for hating. He asks what the hatred is doing for them, and answers that it is standing guard over a grief.
+Q|Hatred, which could destroy so much, never failed to destroy the man who hated, and this was an immutable law.
+C|This is the conclusion of the same essay, and Baldwin had tested it on himself. In New Jersey, refused service once too often, he had thrown a water mug at a waitress and only just escaped a crowd. What frightened him afterwards was not that he might have been killed but that he had been ready to kill. He calls it a law, like gravity: hatred works on the one who carries it.
+Q|It demands great spiritual resilience not to hate the hater whose foot is on your neck, and an even greater miracle of perception and charity not to teach your child to hate.
+C|It would be easy to turn the first lesson into a lecture on forgiveness. Baldwin refuses, because he knows whose neck is under the foot. He calls not hating a feat of “spiritual resilience”, and keeps his deepest admiration for the parent who, with every reason, declines to hand the hatred down.
+Q|Neither love nor terror makes one blind: indifference makes one blind.
+C|We say love is blind, and that rage is. Baldwin, writing in If Beale Street Could Talk, thinks both of them stare. Lovers and frightened people notice everything. The person who really cannot see is the one with no reason to look, and it is that person, going home untroubled, who lets so much of the harm in his novels happen.
+Q|Nobody is more dangerous than he who imagines himself pure in heart; for his purity, by definition, is unassailable.
+C|The purity Baldwin distrusts is not goodness but the belief that one already has it. He was writing about his friend Norman Mailer, though the sentence reaches further than their quarrel. Somebody who suspects himself can be reasoned with. Somebody certain of his own clean heart has closed the only door through which correction could come.
+Q|Sentimentality, the ostentatious parading of excessive and spurious emotion, is the mark of dishonesty...the wet eyes of the sentimentalist betray his aversion to experience, his fear of life, his arid heart…
+C|At twenty-four Baldwin took on Uncle Tom’s Cabin, a book most people thought beyond criticism. His charge was that its tears were a way of not looking. Real feeling asks something of us; display asks only for an audience. The leap from wet eyes to cruelty sounds extreme until you remember how often people have wept over a suffering they went on permitting.
+S|The things we do not wish to know
+Q|There are too many things we do not wish to know about ourselves.
+C|A dozen or so plain words, and most of Baldwin’s work is inside them. He says “we”, as he usually does when he is being severe, and he says “wish” rather than “can”. The knowledge is not out of reach. It is being declined.
+Q|It is rare indeed that people give. Most people guard and keep; they suppose that it is they themselves and what they identify with themselves that they are guarding and keeping, whereas what they are actually guarding and keeping is their system of reality and what they assume themselves to be.
+C|We picture generosity as handing over money or time. Baldwin says the hard thing to part with is our account of who we are. That is why a small challenge can feel like a robbery: what is being guarded is not a possession but a whole arrangement of the world, with ourselves in a comfortable place in it.
+Q|People who believe that they are strong-willed and the masters of their destiny can only continue to believe this by becoming specialists in self-deception.
+C|David, in Giovanni’s Room, is trying to explain how he came to wreck two lives while believing himself in control of his own. The strong will he was proud of turned out to be skilled labour of another kind, the daily work of not noticing. Baldwin’s word “specialists” is dry and deadly. It takes practice to be that mistaken.
+Q|We are very cruelly trapped between what we would like to be and what we actually are. And we cannot possibly become what we would like to be until we are willing to ask ourselves just why the lives we lead on this continent are mainly so empty, so tame, and so ugly.
+C|The sentence sets two gaps side by side, the one between a person and their ideals and the one between a country and its own. Baldwin’s remedy for both is the same awkward question, and he will not soften it: why are the lives we settle for so tame? Becoming begins, he thinks, with being willing to be embarrassed by the answer.
+Q|People can't, unhappily, invent their mooring posts, their lovers and their friends, anymore than they can invent their parents. Life gives these and also takes them away and the great difficulty is to say Yes to life.
+C|Two clauses do quiet work here: life gives these people, “and also takes them away”. David says this in Giovanni’s Room, looking back at a time when he tried to choose whom he would love as one chooses a hotel. The mooring post is a lovely, humble image, something you tie up to, not something you own. Saying yes to life means accepting the post it offers.
+Q|Nothing is more unbearable, once one has it, than freedom.
+C|Everyone in Giovanni’s Room says they want to be free, and David, alone in Paris with nobody to answer to, actually is. The clause that matters is the one between commas, “once one has it”. Freedom longed for is a horizon. Freedom possessed is an empty afternoon in which whatever you do next will be your own fault.
+Q|Confusion is a luxury which only the very, very young can possibly afford, and you are not that young any more.
+C|The remark is made to David, who would like to go on calling himself confused. It is said almost kindly, and it leaves him nowhere to stand. Confusion may be real, Baldwin allows, but past a certain age it starts to be paid for by other people. What he calls a luxury is the time they spend waiting for us to decide.
+S|Until it is faced
+Q|Not everything that is faced can be changed; but nothing can be changed until it is faced.
+C|Baldwin wrote this in 1962, in an essay about what novelists owe the truth. It is often quoted for its hopeful second half, but the first half is what makes it honest. He promises nothing. Facing a thing may not mend it. He says only that every other road has been tried, and that looking away has never once worked.
+Q|Any real change implies the breakup of the world as one has always known it, the loss of all that gave one an identity, the end of safety.
+C|This comes from an answer to William Faulkner, who had asked the civil rights movement to go slowly. Baldwin sees that the plea is not really about pace. People resist change because it takes away the floor. He grants the fear its full size, the end of safety, and then declines to accept it as a reason.
+Q|People can cry much easier than they can change.
+C|Anyone who has made a tearful promise and kept the habit will recognise this. Baldwin does not say that crying is false. He says it is easier, and that its ease is the danger, because the relief it brings can feel so much like having done something. The line has been quoted for years without a book attached to it, but it sounds like the man who wrote against sentimentality.
+Q|People pay for what they do, and still more for what they have allowed themselves to become. And they pay for it very simply; by the lives they lead.
+C|There is no judge in this passage and no punishment to come. The bill arrives as the life itself. Baldwin’s sharpest word is “allowed”: we answer not only for what we did but for the slow permissions, the small agreements that made us into someone. It is one of the sternest things he wrote, and one of the fairest.
+Q|You have to go the way your blood beats. If you don't live the only life you have, you won't live some other life, you won't live any life at all.
+C|Baldwin said this in 1984, near the end of his life, in an interview about being gay in a time and place that gave him little help with it. He had put a love between two men at the centre of a novel in 1956, after his American publisher had turned it down. The blood in the phrase is literal: a pulse, private and particular, that nobody else can walk to for you.
+Q|The purpose of art is to lay bare the questions that have been hidden by the answers.
+C|Answers settle things, and Baldwin thought that much of what a society calls settled was only covered over. Art, on this view, is not decoration or even wisdom. It is a kind of lifting. It takes up the reply everyone has learned to give and shows that the question underneath is still alive.
+S|Trapped in history
+Q|People are trapped in history and history is trapped in them.
+C|In the early 1950s Baldwin stayed in a Swiss mountain village where no one had ever met a Black man, and where children shouted at him in the street without meaning harm. That is the setting of this sentence. The first half we know, that the past confines us. The second is his own: the past has nowhere else to live. It goes about in us, in what we flinch at.
+Q|The betrayal of a belief is not the same thing as ceasing to believe. If this were not so there would be no moral standards in the world at all.
+C|Here Baldwin is thinking of a country that wrote “all men are created equal” and kept slaves. He does not let the country off, but he notices something useful. Betraying a belief is different from having none. The gap between the words and the deeds is shameful, and it is also the only place from which anyone can be called back.
+Q|There are people in the world for whom "coming along" is a perpetual process, people who are destined never to arrive.
+C|”Coming along” is what well-meaning people say about those they expect to wait. Baldwin puts the phrase in quotation marks and lets it stand there looking foolish. Praise for progress can be a way of keeping someone permanently on the road, and he hears in the pleasant tone the decision that they will never be told they have arrived.
+Q|It is certain, in any case, that ignorance, allied with power, is the most ferocious enemy justice can have.
+C|Ignorance by itself, Baldwin suggests, is only a misfortune. Most of us are ignorant of most things. It turns dangerous when it is given an office and does not have to listen. The word “allied” matters: he pictures the two as partners who have come to an understanding, each protecting the other from the facts.
+Q|Anyone who has ever struggled with poverty knows how extremely expensive it is to be poor.
+C|Baldwin wrote this about the Harlem avenue he grew up on. It is an economist’s point made by someone who had paid the prices: the poor buy small and dear, repair what should be replaced, and lose a day’s wage to an errand. “Struggled” is the key. You learn the cost of poverty not by observing it but by trying to get out.
+S|Home, and the children
+Q|Perhaps home is not a place but simply an irrevocable condition.
+C|David thinks this in Giovanni’s Room, far from an America he can neither go back to nor put down. Home, in this sentence, is not where one is welcome. It is what one cannot help carrying, closer to an accent than an address. “Irrevocable” could be a comfort or a sentence, and Baldwin, who lived abroad for much of his life, leaves it both.
+Q|It is not merely that the rain falls differently on each of you, for that can be a wonder and a joy: it is that what is rain for the one is not rain for the other.
+C|This is from Just Above My Head, Baldwin’s last novel, in which one brother tries to tell the story of another. We grant easily that people see things differently. Baldwin goes further. The same rain may not be rain at all to the person beside you, and love has to begin from that, not from the hope that it will turn out to be untrue.
+Q|Close up, the person's imperfections matter, but from far away, you see your own.
+C|Near to someone, we count their faults. At a distance, with the irritations gone quiet, it is our own that come into view: what we failed to say, how impatient we were. The novel it comes from is told by a man remembering a brother who has died, which is the furthest distance there is, and perhaps the clearest view.
+Q|If the concept of God has any validity or any use, it can only be to make us larger, freer, and more loving.
+C|Baldwin had been a boy preacher, and this comes from the book in which he explains why he stopped. He does not argue about whether God exists. He sets a test that any faith, or any idea at all, might be asked to pass: does it leave the person who holds it larger, freer and more loving? By that measure he had known unbelievers who were devout.
+Q|The children are always ours, every single one of them, all over the globe; and I am beginning to suspect that whoever is incapable of recognizing this may be incapable of morality.
+C|He wrote this in 1980, when he was no longer young and had no children of his own. The claim is as plain as arithmetic, every single one, all over the globe, and then the tone changes to that of a man reluctantly reaching a verdict. It is where the whole argument has been heading. If love is a growing up, this is what the grown-up sees.
+P|Baldwin died in 1987 in the south of France, at a house known for its long table and its guests. He had been called too angry by some and too forgiving by others, and he would probably have said that they were describing the same thing. He was angry because he thought people were capable of so much better, and he went on telling them so, in sentences built to last.
+R|Albert Camus|Reading Albert Camus|The absurd, the plague, and an invincible summer|B5803A
+P|Albert Camus grew up poor and happy in Algiers, in a flat without books, with a mother who was partly deaf and hardly spoke. His father had been killed in the first months of the Great War. What the boy had, he said later, was the sea and the sun, and they kept him from resentment.
+P|He became a journalist, an editor in the French Resistance, a novelist and a playwright, and won the Nobel Prize at forty-three. The lines below follow the path he laid out himself, from the discovery that life does not explain itself, through revolt, to something he was not embarrassed to call love.
+S|The silence of the world
+Q|Man stands face to face with the irrational. He feels within him his longing for happiness and for reason. The absurd is born of this confrontation between the human need and the unreasonable silence of the world.
+C|This is the definition on which The Myth of Sisyphus rests. Notice that the world by itself is not absurd, and neither are we. The absurd is what happens between the two, like a quarrel, when a creature who needs reasons calls out and nothing answers.
+Q|The absurd is the essential concept and the first truth.
+C|A first truth is one you start from, not one you finish with. Camus was impatient with readers who took the absurd for his conclusion. He wanted to know what could honestly be built on it, as an engineer asks what the ground will bear.
+Q|The absurd is lucid reason noting its limits.
+C|Reason is usually asked either to explain everything or to step aside for faith. Camus gives it a third task, which is to mark on the map the exact line where it stops. There is no defeat in that. To know one’s limits clearly is also a form of clear sight.
+Q|It happens that the stage sets collapse. Rising, streetcar, four hours in the office or the factory, meal, streetcar, four hours of work, meal, sleep…
+C|Tuesday to Friday follow Monday, and the list goes on in the original until even the reader is tired. Then one day, he says, the “why” arises. What interests Camus is that nothing dramatic causes it. The scenery simply falls over, on an ordinary street, and we see that it was scenery.
+Q|We get into the habit of living before acquiring the habit of thinking.
+C|It is a remark about order. By the time anyone thinks to ask whether life is worth the trouble, the body has been voting yes for years, by eating, sleeping and crossing the road with care. Camus takes that vote seriously. The habit of living knows something the argument does not.
+Q|This very heart which is mine will forever remain indefinable to me. Between the certainty I have of my existence and the content I try to give to that assurance, the gap will never be filled. Forever I shall be a stranger to myself.
+C|Here he turns from the world’s silence to his own. He can touch his heart and be sure of it, yet the moment he tries to say what he is, the description slides off. It is a gentler thought than it looks. If I am a stranger to myself, I might be more patient with other strangers.
+Q|There is no longer a single idea explaining everything, but an infinite number of essences giving a meaning to an infinite number of objects. The world comes to a stop, but also lights up.
+C|He is writing about thinkers who gave up looking for one great key and turned to things one by one. The loss is real, and “comes to a stop” says so. But a world no longer arranged around a single explanation can be looked at. Each object has its own lamp.
+Q|Thinking is learning all over again how to see, directing one's consciousness, making of every image a privileged place.
+C|To think, on this account, is not to climb above things but to look again, as if one had never seen a glass or a face. Any image may become a “privileged place” if attention falls on it. It is close to what a painter does, or a child at a window.
+Q|You can't create experience, you undergo it.
+C|Camus separates two things that go under one name. An experiment can be arranged. An experience arrives and has its way with us. People who set out to collect experiences are often disappointed for this reason. They have come with a list, and life was planning something else.
+Q|If we believe in nothing, if nothing has any meaning and if we can affirm no values whatsoever, then everything is possible and nothing has any importance.
+C|From the opening pages of The Rebel, where he follows the idea of a meaningless world to its worst consequence. If nothing matters, then neither does murder. Camus had lived through years in which people acted on that logic. He states it plainly in order to refuse it.
+Q|The absurd does not liberate; it binds. It does not authorize all actions. "Everything is permitted" does not mean that nothing is forbidden.
+C|Dostoevsky’s Ivan feared that without God everything would be allowed. Camus answers that the absence of a judge does not cancel the consequences of an act. The absurd takes away our excuses, not our responsibilities. What is left weighs on us more, since no one else will carry it.
+Q|Seeking what is true is not seeking what is desirable.
+C|It looks obvious until you count how often we test an idea by whether we would like it to be so. Camus asks it of himself first. If the truth turned out to be cold, he wanted to know it cold, and then see what warmth could be made.
+Q|Integrity has no need of rules.
+C|He is thinking of someone who would behave decently with no heaven watching. Rules are useful for those who are looking for the edge of what is permitted. A person of integrity is not looking for the edge, and so hardly notices the fence.
+S|Sisyphus, happy
+Q|The struggle itself towards the heights is enough to fill a man's heart. One must imagine Sisyphus happy.
+C|The gods condemned Sisyphus to roll a rock uphill for ever, and thought nothing could be worse. Camus follows him down the slope to fetch it. In that walk, knowing everything and going back anyway, he is stronger than his punishment. The last word is not a report but a decision: we must imagine it.
+Q|Happiness and the absurd are two sons of the same earth. They are inseparable.
+C|People often think happiness comes after the difficulty of life has been solved. Camus makes them brothers, raised in one house. The same clear sight that shows us how little is promised makes the morning, the coffee and the friend at the door astonishing.
+Q|The human heart has a tiresome tendency to label as fate only what crushes it. But happiness likewise, in its way, is without reason, since it is inevitable.
+C|Listen to how we talk: a disaster was “meant to be”, but a lovely afternoon was only luck. Camus finds this habit tiresome. If we insist on calling misfortune fate, we ought in fairness to say that joy had been on its way to us all along.
+Q|For if there is a sin against life, it consists perhaps not so much in despairing of life as in hoping for another life and in eluding the implacable grandeur of this life.
+C|This is his answer to those who find this world disappointing by comparison with another. The word he chooses is “implacable”. Life is grand and it makes no concessions. To hope for a softer version later on is, for Camus, a way of being rude to the one that is here.
+Q|A man devoid of hope and conscious of being so has ceased to belong to the future.
+C|It can sound like a sad sentence. In its place it is almost exhilarating. Someone who has stopped expecting to be paid tomorrow gets back the use of today. Camus thought of the condemned man, for whom a patch of sky at the window has become enormous.
+Q|There is no sun without shadow, and it is essential to know the night.
+C|He was a man of the south and did not say this lightly. The shadow is not there to be overcome. It is what shows that there is a light. “Essential” is the strong word. He does not say we may have to know the night, but that we had better.
+Q|Nobody realizes that some people expend tremendous energy merely to be normal.
+C|Among his bleakest themes this is a small act of kindness. We see the colleague who is always on time and the neighbour who always says good morning, and we never see what it costs. The sentence has comforted many people who had thought that they were the only ones.
+Q|But in the end one needs more courage to live than to kill himself.
+C|It is given to a character in A Happy Death, the novel Camus wrote in his twenties and did not publish. The line keeps faith with those who have been in the dark place, for it calls staying what it is, an act of courage, and not merely the thing that everybody else does without thinking.
+Q|The final conclusion of the absurdist protest is, in fact, the rejection of suicide and persistence in that hopeless encounter between human questioning and the silence of the universe.
+C|Nothing about Camus is more often misunderstood. He opened The Myth of Sisyphus by asking whether life is worth living, and his answer, repeated here years later, was yes. To leave would be to end the conversation. The point is to stay in it, asking, although the other party says nothing.
+S|The Stranger
+Q|Mother died today. Or maybe yesterday; I can't be sure.
+C|The narrator, Meursault, has had a telegram from the old people’s home and it does not make clear which day she died. That is all he means. But readers have been shocked by the flatness for eighty years, just as the court in the novel is shocked. We expect grief to use certain words.
+Q|I may not have been sure about what really did interest me, but I was absolutely sure about what didn't.
+C|Meursault says this of the chaplain’s conversation, and with him it is not wit. He is simply unable to say more than he feels. Most of us, asked whether we are interested, say yes. The novel is about what happens to a man who does not.
+Q|Maman used to say that you can always find something to be happy about. In my prison, when the sky turned red and a new day slipped into my cell, I found out that she was right.
+C|Maman had a saying, as mothers do, and he took no notice of it until he was in prison. There is no lesson drawn. The sky goes red, the light comes in, and he reports that she was right. It is one of the few times in the book when he agrees with anyone.
+Q|I realized then that a man who had lived only one day could easily live for a hundred years in prison. He would have enough memories to keep him from being bored.
+C|Locked in a cell, Meursault learns to pass the time by remembering his bedroom, object by object, down to a crack in the wood. Each time he finds more. It is a comic idea and a dizzying one. A single day, properly looked at, has no bottom.
+Q|So close to death, Maman must have felt free then and ready to live it all again. Nobody, nobody had the right to cry over her. And I felt ready to live it all again too.
+C|On the last night he at last understands why his mother, near the end, had taken a fiancé and begun again. Refusing to weep for her had been held against him at the trial. Now it becomes a kind of respect. She was not a sad old woman. She was somebody starting out.
+Q|Since we're all going to die, it's obvious that when and how don't matter.
+C|The logic is perfect and the voice is terrible. Meursault in his cell is trying to reason himself out of terror, and for a few lines it nearly works. Camus lets us hear how thin the comfort is. If when did not matter, he would not be listening for footsteps at dawn.
+Q|I had only a little time left and I didn't want to waste it on God.
+C|He says it after the prison chaplain has offered, once too often, to pray for him. It is not contempt so much as arithmetic. The evening is short and there are the stars, the smell of earth, the memory of a girl’s laugh. He wants to spend it on what he can touch.
+Q|I opened myself to the gentle indifference of the world.
+C|The adjective is what makes this unforgettable. All through the book the world has been indifferent, and it has seemed like cruelty. Now, emptied by anger, he finds the same indifference tender. It asks for nothing. It is, he says next, so like himself, so like a brother.
+S|The Fall
+Q|You know what charm is: a way of getting the answer yes without having asked any clear question.
+C|Clamence, a Paris lawyer who has lost his good opinion of himself, tells his story to a stranger in an Amsterdam bar. He is charming, and here he explains how it is done, which ought to put us on our guard. We go on listening, of course. That is his point.
+Q|People hasten to judge in order not to be judged themselves.
+C|If I am the one pointing, nobody will look at me. Clamence has practised this all his life, in court and out of it, and now says it aloud. It is a useful thing to remember when we feel a judgement forming with unusual speed.
+Q|We are all exceptional cases. We all want to appeal against something! Each of us insists on being innocent at all cost, even if he has to accuse the whole human race and heaven itself.
+C|Each of us, when accused, has special circumstances to mention. Clamence finds it funny that everyone in the world is asking for the same exception. The joke turns grim at the end, where he imagines us ready to convict the whole race, and heaven too, for the sake of one acquittal.
+Q|Men are never convinced of your reasons, of your sincerity, of the seriousness of your sufferings, except by your death. So long as you are alive, your case is doubtful; you have a right only to their skepticism.
+C|A bitter piece of observation: nobody quite believes in our pain until we are no longer able to describe it. Clamence, being Clamence, exaggerates. Still, it is a sound reason for taking the living at their word and not leaving our belief for the funeral.
+Q|How could sincerity be a condition of friendship? A liking for the truth at all costs is a passion that spares nothing and that nothing can withstand.
+C|Clamence does not think that friends owe each other every opinion. A passion for telling the truth can be a way of enjoying oneself at somebody’s expense. He is a dishonest man and has his own reasons for saying so, but many kind people have quietly come to the same conclusion.
+Q|I like people who dream or talk to themselves interminably; I like them, for they are double. They are here and elsewhere.
+C|He likes them because they are in two places, and he is too. Camus was a man of the theatre, and there is an actor’s affection in this for anyone caught rehearsing on a park bench. To be wholly here all the time might even be a little dull.
+Q|I love life - that's my real weakness. I love it so much that I am incapable of imagining what is not life.
+C|It is an unusual confession, to be ashamed of loving life. Clamence calls it a weakness because it once made him a coward: he heard someone fall into the Seine, and walked on. The sentence is beautiful, and in his mouth it is evidence for the prosecution.
+Q|One plays at being immortal and after a few weeks one doesn't even know whether or not one can hang on till the next day.
+C|Only a few weeks separate the man who will live for ever from the one who hopes to reach Friday. Clamence tells it lightly, as people often do tell their worst discoveries. The verb is well chosen. Being immortal is something we play at, like children, until someone calls us in.
+Q|Do not wait for the last judgment. It comes every day.
+C|We imagine a great day on which everything will be weighed. Clamence says that it is a weekday. The verdict is in the glance of a colleague, the thing we did not do on the bridge, the face in the mirror. No trumpet, and no end to it either.
+S|Those who say no
+Q|What is a rebel? A man who says no.
+C|The Rebel opens with this question and the shortest possible reply. A slave who has obeyed for years suddenly will not. Camus goes on to say that such a no contains a yes. There is something in the man, which he had never named, that he now finds worth defending.
+Q|With rebellion, awareness is born.
+C|Until the moment of refusal, the injustice was simply how things were. Saying no lights up the room. Camus notes that what the rebel discovers is not only his own dignity but a dignity he shares, since he is prepared to risk himself for it.
+Q|Man is the only creature who refuses to be what he is.
+C|A cat has no difficulty in being a cat. We alone are dissatisfied, wanting to be better, or other, or for ever. Camus means it neither as praise nor as blame. The same refusal gives us cathedrals and prison camps, and The Rebel is an attempt to tell when it goes wrong.
+Q|Rebellion cannot exist without a strange form of love.
+C|We are used to thinking of rebels as people who hate. Camus finds underneath, if the rebellion is a true one, a love for those who are being hurt. He calls it strange since it may never be mentioned, and because, once it is forgotten, the rebel begins to resemble what he fights.
+Q|Every act of rebellion expresses a nostalgia for innocence and an appeal to the essence of being.
+C|Behind the shout there is homesickness. The rebel feels that things were not meant to be like this, though he could not say when they were otherwise. Camus takes the feeling seriously without believing in the lost garden. It is a longing for an innocence we would have to make.
+Q|There are crimes of passion and crimes of logic. The boundary between them is not clearly defined.
+C|The opening words of The Rebel, published in 1951. A man who kills in a rage at least knows that he has done it. Camus was thinking of the other kind, planned at a desk, with a theory in its favour. What worries him most is that the border between them had become so hard to see.
+Q|It is the job of thinking people not to be on the side of the executioners.
+C|It is a paraphrase, passed on by others, of what Camus argued after the war in a series of articles called Neither Victims nor Executioners. He asks for very little here, and he knew how few had managed it. Thinking people, he had noticed, are remarkably good at finding reasons.
+Q|Real generosity towards the future lies in giving all to the present.
+C|This stands near the end of The Rebel. Camus had watched whole generations told to suffer now so that others could be happy later. He thought that anyone who truly loved the future would show it today, to the people actually in the room.
+Q|Peace is the only battle worth waging.
+C|He wrote it in the Resistance newspaper Combat in August 1945, two days after Hiroshima, when much of the press was marvelling at the science. The phrase borrows the language of war for the one cause he thought still deserved it. He knew it would be a battle and did not say it would be won.
+Q|Beauty, no doubt, does not make revolutions. But a day will come when revolutions will have need of beauty.
+C|Camus grants the hard-headed their point: a poem has never taken a barracks. Then he looks further on. Once the barracks has been taken, people will need some reason to be glad they are alive. A revolution that has despised beauty will find it has nothing to offer them.
+Q|Man cannot do without beauty, and this is what our era pretends to want to disregard.
+C|The thought comes from an essay that contrasts the Greeks, who respected limits, with modern Europe, which wants everything. He wrote it in the grey years after the war. “Pretends” is worth a second look. Even those who say that beauty is a luxury go quiet when they come upon it.
+Q|The words that reverberate for us at the confines of this long adventure of rebellion are not formulas for optimism, for which we have no possible use in the extremities of our unhappiness, but words of courage and intelligence…
+C|After three hundred pages on murder committed in the name of justice, he has no cheerful message, and he says so. What he offers is smaller and will last longer. Courage and intelligence are ordinary words. Set against that shoreline, he thinks, they may turn out to be enough.
+S|The plague
+Q|The evil that is in the world almost always comes from ignorance, and good intentions may do as much harm as malevolence if they lack understanding.
+C|This is one of the central claims of The Plague. Camus did not think that most people were wicked. He thought they did not know, and that not knowing, joined to a good conscience, could kill as surely as malice. The remedy is therefore less heroic than we would like. It is to see clearly.
+Q|All I can say is that on this earth there are pestilences and there are victims– and as far as possible one must refuse to be on the side of the pestilence.
+C|Tarrou, who has organised volunteers in the stricken town, tells Dr Rieux why he does it. He is suspicious of large principles, having once seen what they lead to. So he has cut his morality down to something he can check each evening: whose side was I on today?
+Q|Well, personally, I've seen enough of people who die for an idea. I don't believe in heroism; I know it's easy and I've learned that it can be murderous. What interests me is living and dying for what one loves.
+C|Rambert, a journalist trapped in the town, is trying to escape to the woman he loves. He has fought for ideas before and seen where they lead. The doctors do not argue. In the end he stays to help, for a reason just as personal: he would be ashamed to be happy alone.
+Q|But, you know, I feel more fellowship with the defeated than with saints. Heroism and sanctity don't really appeal to me, I imagine. What interests me is being a man.
+C|Tarrou has asked whether one can be a saint without God, and the doctor gives this tired and lovely answer. He is not trying to rise above other people, only to be fully one of them. Tarrou’s reply is that they are after the same thing, but that he himself is the less ambitious.
+Q|Always there comes an hour when one is weary of one's work and devotion to duty, and all one craves for is a loved face, the warmth and wonder of a loving heart.
+C|The narrator says it of Dr Rieux and his friends, months into the epidemic, when even good people run out of goodness. There is no reproach in it. Duty may be what gets us through the day, and it is still not what we were living for. Sooner or later one simply wants to see a face.
+Q|They knew now that if there is one thing one can always yearn for, and sometimes attain, it is human love.
+C|The gates of the town have been opened and the trains are running. Those who asked for something greater than people, the narrator remarks, got no answer. The ones who asked only for each other sometimes did. The “sometimes” is what makes him believable.
+Q|But what does it mean, the plague? It's life, that's all.
+C|An old patient says it to Dr Rieux at the end, when the crowds outside are celebrating as if they had won a medal. He has spent years in bed counting dried peas from one pan to another, and he is not impressed. The plague was life with the lid off. It is an awkward remark, and nobody contradicts it.
+Q|The habit of despair is worse than despair itself.
+C|What frightens the narrator is not the townspeople’s misery but the day they get used to it. A sharp pain still has some hope in it, since it objects. Habit objects to nothing. Many people who have lived through long bad times know exactly which month he is describing.
+Q|It is in the thick of calamity that one gets hardened to the truth - in other words, to silence.
+C|In the beginning, he observes, people in disaster make speeches. In the thick of it they stop. He joins truth and silence with a mere “in other words”. Those who have sat with the dying or the bereaved will understand why there was nothing to add.
+Q|The truth is that everyone is bored, and devotes himself to cultivating habits.
+C|He is describing Oran, a town so busy with commerce that no one has time to notice the sea. The habits are harmless enough: cards, cafés, bathing on Sundays. They only become frightening when the plague arrives, and one sees what they had been covering up.
+Q|He who despairs of the human condition is a coward, but he who has hope for it is a fool.
+C|It sounds like a riddle, and the way through it is to refuse both halves. Despair lets us off too lightly, and easy hope is no better, for neither has to do anything next. The line circulates without a page number, but the man who created Dr Rieux might have stood behind it.
+S|How to live, then
+Q|Live to the point of tears.
+C|An entry from his notebooks, addressed to himself. It is not advice to be miserable. The point he means is the one where joy and grief are close enough to touch, at a concert, a railway station, or beside a cot. Most days pass at some distance from it. He wanted to go nearer.
+Q|There is not love of life without despair about life.
+C|Camus first wrote this at twenty-two and stood by it all his life. Only what we could not bear to lose can make us despair, so the two feelings keep each other company. Someone who claims the love without the fear has perhaps not looked at the price tag.
+Q|But what is happiness except the simple harmony between a man and the life he leads?
+C|A definition you could carry in a coat pocket. It does not mention success or pleasure or even love. It speaks of fitting, as a door fits its frame. It also explains how someone with very little may be happy, and why someone with a great deal, living another person’s life, is not.
+Q|Idleness is fatal only to the mediocre.
+C|He gives it to a character in his first novel, who is finding out how to be happy and needs time to do it. The claim is provocative on purpose. An empty afternoon only shows us what we bring to it. For those with the sea and a mind of their own, he suggests, it is wealth.
+Q|Those who lack the courage will always find a philosophy to justify it.
+C|Philosophy usually hopes to make us braver. Camus had seen it do the opposite, supplying excellent arguments for keeping quiet. The remark circulates without a source, but it fits a man who broke with friends over what they were ready to explain away. A fear dressed as a theory is still a fear.
+Q|Where there is no hope, it is incumbent on us to invent it.
+C|”Incumbent” is a word from offices and obligations. Hope here is not a mood we wait for. It is a job that falls to whoever is present. The remark is widely credited to Camus without a page, and it catches his tone. If the shelf is empty, one had better start making something.
+Q|Why should it be essential to love rarely in order to love much?
+C|He is defending Don Juan, of all people, who went from one love to the next with a whole heart each time. The question is meant to make respectable readers uncomfortable. Yet it can be lifted out of its setting and asked of friendship, music or landscapes. Who told us that love runs short?
+Q|There is scarcely any passion without struggle.
+C|A modest sentence on a large subject. We speak of passion as something that sweeps us along, and forget how much of it is resistance, against circumstances, against the other person, and against ourselves. If there had been nothing in the way, we might have called it a preference.
+Q|Like great works, deep feelings always mean more than they are conscious of saying.
+C|A great book knows more than its author does. Camus says that this is true of feelings also. We say “I am fine” or “I was only a little sad”, and the feeling itself goes on meaning things that we shall discover in ten years’ time.
+Q|A man is more a man through the things he keeps to himself than through those he says.
+C|Camus came from a family of few words, and it left him with a respect for silence. The sentence runs against everything our age advises about sharing. He does not recommend secrecy. He notices that what a person chooses not to say, and never boasts about, may be the best of them.
+Q|We all carry within us places of exile, our crimes, our ravages. Our task is not to unleash them on the world; it is to transform them in ourselves and others.
+C|This comes from The Rebel, and it is one of the wisest things in the book. He starts by including himself. Nobody is without ravages. What can be decided is what becomes of them, whether we let them loose upon other people or do the slow work of turning them into something else.
+Q|But above all, in order to be, never try to seem.
+C|Advice to himself, from the notebooks. To seem requires an audience and constant upkeep. To be requires neither. He was already famous when many of these entries were written, and he had good reason to remind himself of the difference.
+Q|In order to understand the world, one has to turn away from it on occasion.
+C|He says it in praise of an ugly provincial town surrounded by desert, a place with nothing to interest the mind. Going away from things may be a method. One turns round again and they have come back into focus. A walk will do, if there is no desert to hand.
+S|The sky will last longer
+Q|At the heart of all beauty lies something inhuman.
+C|We say that a landscape smiles. Camus, looking at the same hills, notices how little they have to do with us. The stones and the sky go back to being themselves, and the meaning we had draped over them slips off. It is not horror that he feels so much as a kind of cold respect.
+Q|I know simply that the sky will last longer than I.
+C|He is a young man among Roman ruins by the sea, full of sunlight, and this is what he knows. “Simply” keeps it from being tragic. That the sky will be here when he is not seems to him a good reason for looking at it now.
+Q|Beauty is unbearable, drives us to despair, offering us for a minute the glimpse of an eternity that we should like to stretch out over the whole of time.
+C|Anyone who has been near tears at a sunset knows what he means. The glimpse is given and taken back within a minute. From the notebooks of his youth comes this very exact account of why beauty hurts. It shows us what we would like to keep, and it does not let us keep it.
+Q|Creating is living doubly. The groping, anxious quest of a Proust, his meticulous collecting of flowers, of wallpapers, and of anxieties, signifies nothing else.
+C|For Camus the artist does not explain life but lives it a second time. He takes Proust as his example, that invalid with his flowers and wallpapers. It was not a retreat from the world. Proust was having it all again, more slowly, and this time missing nothing.
+Q|A man's work is nothing but this slow trek to rediscover, through the detours of art, those two or three great and simple images in whose presence his heart first opened.
+C|Camus wrote this in 1958, in a preface to his first book, when he had had every honour and felt he was only starting. For him the images were a silent mother, poverty and light. All the long journey through art, he says, is made in order to get home to them.
+Q|Autumn is a second spring when every leaf is a flower.
+C|This is a popular version of a thought from one of his plays, usually given in a slightly different form. We take spring to be the season of beginnings and autumn that of endings. He only asks us to look at the trees. Something is being offered there, even as it comes down.
+Q|I continue to believe that this world has no ultimate meaning. But I know that something in it has a meaning and that is man, because he is the only creature to insist on having one.
+C|He wrote this in 1944, in an imaginary letter to a German friend who had concluded that if the world has no meaning, force must decide. Camus begins from the same place and turns the other way. We are the creatures who insist that things should make sense. That insistence is the meaning, and it is worth protecting.
+Q|In the depth of winter, I finally learned that within me there lay an invincible summer.
+C|From “Return to Tipasa”, written when Camus, at almost forty, went back to the ruins he had loved as a boy and found them behind barbed wire. The summer is not a mood that arrives when things improve. It was already there underneath, and it took the winter for him to find it out.
+P|Camus was killed in a car accident in January 1960, aged forty-six. In the wreck was the unfinished manuscript of a novel about his childhood, dedicated to the mother who would never be able to read it. He had said that a man’s work is a slow walk back to two or three images. He was nearly there.
+R|Albert Einstein|Reading Albert Einstein|Curiosity, stubbornness, and awe at a world that can be understood|4B6A8A
+P|Albert Einstein was a clerk in the Swiss patent office when, in 1905, he published the papers that changed physics. He was twenty-six. Fame came fourteen years later, almost overnight, and from then on people wrote to him about everything: God, war, children, homework. He answered a surprising number of them.
+P|He is also among the most misquoted people who ever lived. Several of the lines below are things he certainly wrote. Others are only credited to him, and where the evidence is thin the comment says so. It seems the least one can do for a man who cared so much about small truths.
+S|Holy curiosity
+Q|The important thing is not to stop questioning. Curiosity has its own reason for existence. One cannot help but be in awe when he contemplates the mysteries of eternity, of life, of the marvelous structure of reality. It is enough if one tries merely to comprehend a little of this mystery each day.
+C|He said this to a visiting student a few months before his death, in a talk that Life magazine published in 1955. Notice how modest the assignment is. We are not asked to solve the mystery, only to understand a little of it each day. He had done precisely that for seventy years, and it had added up.
+Q|I have no special talents. I am only passionately curious.
+C|From a letter of 1952. It may sound like false modesty, but it is closer to a clue. Talent would let the rest of us off. Curiosity does not, for anyone can have some, and “passionately” tells us how much of it he used.
+Q|It is, in fact, nothing short of a miracle that the modern methods of instruction have not yet entirely strangled the holy curiosity of inquiry; for this delicate little plant, aside from stimulation, stands mainly in need of freedom. Without this it goes to wrack and ruin without fail.
+C|He is remembering his own schooling. In the Autobiographical Notes he adds that after cramming for his final examinations he could not think about physics with any pleasure for a year. Curiosity is a plant, he says, and a teacher has two duties to it, a little water and a great deal of room.
+Q|The pursuit of truth and beauty is a sphere of activity in which we are permitted to remain children all our lives.
+C|Children ask why the sky is blue and are not ashamed of it. Einstein thought that scientists and artists were simply those who had been allowed to go on. The word “permitted” is worth keeping in mind. Someone or something usually forbids it, and he was grateful that nobody had succeeded.
+Q|It is the supreme art of the teacher to awaken joy in creative expression and knowledge.
+C|These words can be seen on a school observatory in California, for which he provided them. A teacher’s supreme art, he says, is not to pass on what is known but to wake something. And the thing to be woken is not diligence. It is joy, which will see to the diligence by itself.
+Q|Never memorize something that you can look up.
+C|The story behind it is that a reporter asked him for the speed of sound, and that he did not carry it in his head because it was in the books. The wording has been tidied up since. The point stands. A mind is a workshop, not a warehouse, and needs its floor clear.
+Q|Anyone who doesn't take truth seriously in small matters cannot be trusted in large ones either.
+C|This comes from the last thing he was working on, a speech left unfinished on his desk in April 1955. A scientist learns early that a tiny error does not stay tiny. He thought the same of public life. Someone who shades a fact that hardly matters has shown you what he will do with one that does.
+Q|Do not worry about your difficulties in Mathematics. I can assure you mine are still greater.
+C|He was writing to a schoolgirl, Barbara, who had told him that maths was hard for her. He did not say that it was easy really. He told her that the trouble she had, he had too, and then some. It is hard to imagine a kinder use of being a genius.
+Q|I live in that solitude which is painful in youth, but delicious in the years of maturity.
+C|From a short self-portrait of the 1930s. Solitude has not changed, only the person in it. When we are young, being alone feels like being left out, and later it can feel like being let off. He says delicious, a word one would use of fruit, which was also not ready until its season.
+S|The mystery that can be understood
+Q|The eternal mystery of the world is its comprehensibility.
+C|We are struck by how strange the universe is. Einstein was struck by the reverse: that it makes sense, that marks on paper made in Bern can tell what light will do near the sun. There was no reason that he could see why it should. He never got over it, and he did not want to.
+Q|The most beautiful experience we can have is the mysterious. It is the fundamental emotion that stands at the cradle of true art and true science.
+C|He wrote it in 1930, in an essay on how he saw the world. People often suppose that science drives mystery out. For him it was the cradle, the place where both art and science were born and slept. Those who can no longer pause to wonder, he goes on, are as good as dead.
+Q|Strange is our situation here upon earth. Each of us comes for a short visit, not knowing why, yet sometimes seeming to divine a purpose.
+C|From the same essay. We arrive without having been told why and will leave before we have found out. He does not pretend to know more. Yet at times, he says, one seems to make out a purpose, and for him it lay close by, in other people, and above all those on whose happiness his own depended.
+Q|One thing I have learned in a long life: that all our science, measured against reality, is primitive and childlike — and yet it is the most precious thing we have.
+C|He sets the two halves of a scientist’s conscience in one sentence. Everything we know is a child’s drawing beside the thing itself. And the drawing is the most precious thing that we possess. To hold only the first leads to despair, and only the second leads to arrogance.
+Q|As far as the laws of mathematics refer to reality, they are not certain; and as far as they are certain, they do not refer to reality.
+C|From a lecture of 1921. A theorem about perfect triangles is quite certain and there are no perfect triangles. As soon as we point the mathematics at the world, certainty leaks out. It might have troubled someone else. He found it a clear statement of where the work begins.
+Q|For us believing physicists, the distinction between past, present and future is only a stubbornly persistent illusion.
+C|His oldest friend, Michele Besso, had died, and Einstein wrote this to the family. Besso, he said, had gone on ahead a little, and it meant nothing. He was dying himself and lived only a few weeks longer. A result of relativity has rarely been asked to carry so much tenderness.
+Q|Quantum mechanics is very impressive. But an inner voice tells me that it is not yet the real thing. I, at any rate, am convinced that He does not throw dice.
+C|He was writing to his friend Max Born in 1926. Quantum theory gives odds and not certainties, and Einstein could not believe that nature was a gambler. Most physicists think that he was wrong. It is touching all the same to see so great a scientist listening, against the evidence, to an inner voice.
+Q|It would be possible to describe everything scientifically, but it would make no sense; it would be without meaning, as if you described a Beethoven symphony as a variation of wave pressure.
+C|The words were reported by friends, and concern the reach of science. One could write down a Beethoven symphony as pressure in the air against time. Every bit of it would be correct. One would have left out only the music. He loved physics too well to ask it to do what it cannot.
+Q|I am enough of an artist to draw freely upon my imagination. Imagination is more important than knowledge. Knowledge is limited. Imagination encircles the world.
+C|He was talking to a journalist in 1929. Knowledge tells us what has been found so far, and its edges are where we stopped. Imagination has already gone round. In his own case it had ridden alongside a beam of light, at the age of sixteen, years before he had the mathematics to follow it.
+Q|Look deep into nature, and then you will understand everything better.
+C|It is thought to come from something he said to his stepdaughter after a bereavement, so it was meant as comfort as well as method. When people and events had stopped making sense to him, he looked at something that did not depend on them. A leaf will often do.
+S|God, and what he meant by it
+Q|I believe in Spinoza's God, who reveals Himself in the lawful harmony of the world, not in a God who concerns Himself with the fate and the doings of mankind.
+C|A rabbi in New York sent a telegram in 1929 asking, “Do you believe in God?” and this was the reply. Spinoza’s God is not someone who listens or punishes. It is the order of things itself. The answer annoyed believers and unbelievers in about equal measure.
+Q|I don't try to imagine a personal God; it suffices to stand in awe at the structure of the world, insofar as it allows our inadequate senses to appreciate it.
+C|From a letter near the end of his life. He declines to imagine a person behind the world, but he will not leave the space empty. Awe goes there. “Insofar as” is a scientist’s humility: we feel it only as far as our senses reach, and they do not reach far.
+Q|My religion consists of a humble admiration of the illimitable superior spirit who reveals himself in the slight details we are able to perceive with our frail and feeble mind.
+C|He speaks of admiration and not of belief, and he finds the spirit in “slight details”, not in thunder. A physicist would. The bend in a ray of light was a slight detail, and he had looked at it with what he calls here, without false shame, a frail and feeble mind.
+Q|God is subtle but he is not malicious.
+C|He said this in Princeton in 1921, on hearing of an experiment that seemed to refute him. It did not worry him. Nature may hide her secrets well, he meant, but she does not cheat. The remark was later carved over a fireplace there, in German, for others to lean on when their results went wrong.
+Q|What really interests me is whether God had any choice in the creation of the World.
+C|Among all the questions one could put, this is the one that he said truly interested him. Could the world have been otherwise? If the laws of nature are the only ones possible, then even God had his hands tied. It takes some nerve to wonder about it, and he did so with a straight face.
+Q|Science without religion is lame, religion without science is blind.
+C|This was written for a conference in 1940. By religion he meant something particular, the faith that truth is worth having and that the world can be understood. Without it a scientist would have no reason to get up. Without science, that same faith would set off eagerly in the wrong direction.
+Q|All religions, arts and sciences are branches of the same tree. All these aspirations are directed toward ennobling man's life, lifting it from the sphere of mere physical existence and leading the individual towards freedom.
+C|He wrote this in the 1930s, when books were being burned in the country he had left. Religion, art and science are set out not as rivals but as branches, and the trunk is the wish to be more than an animal that eats and sleeps. Freedom is what he thought the tree was for.
+Q|If people are good only because they fear punishment, and hope for reward, then we are a sorry lot indeed.
+C|A sorry lot, he says, sounding like somebody’s uncle. If all that keeps us from hurting each other is a list of prizes and penalties, we are not good but only careful. He thought that decency should rest on sympathy and education. It would hold better there.
+S|A life with others in it
+Q|Only a life lived for others is a life worthwhile.
+C|He gave this answer to a young people’s magazine in 1932. Coming from one of the most solitary men of his time, it has some interest. He had few close ties and he admitted it. Perhaps he could see from where he stood what it was that made the others’ lives worth while.
+Q|Try not to become a man of success. Rather become a man of value.
+C|An old man is giving advice to a student, once more in that Life interview of 1955. He goes on to define a successful man as one who takes out of life more than he puts in. Someone of value does the opposite. It is a distinction that can be checked at the end of any week.
+Q|The man who regards his own life and that of his fellow-creatures as meaningless is not merely unfortunate but almost disqualified for life.
+C|A severe opinion, from someone usually mild. He does not say that such a person is wrong, but that he is hardly equipped for living, like a man setting out to sea who does not believe in water. The sentence starts from pity, “unfortunate”, and finds that it is not enough.
+Q|Our task must be to free ourselves from this prison by widening our circle of compassion to embrace all living creatures and the whole of nature in its beauty.
+C|He wrote this in 1950 to a father whose son had died. We feel ourselves to be separate from everything, he said, and that is a kind of optical delusion, and a prison. The task is to widen the circle. Nobody quite succeeds, he admitted, but the trying is already a part of the freedom.
+Q|Few are those who see with their own eyes and feel with their own hearts.
+C|He says few, and one supposes that he had counted. It takes no special instrument to look for oneself, only the willingness to report something that the neighbours have not. It is harder than it seems with the eyes, and with the heart it is harder still.
+Q|Life is like riding a bicycle. To keep your balance, you must keep moving.
+C|He put it in a letter to his son Eduard in 1930, and the usual English is a fair rendering of it. Eduard was a gifted young man who was starting to be seriously ill. A bicycle stays up because it is going somewhere. A father, far away, was trying to tell his boy not to stop.
+Q|If I were not a physicist, I would probably be a musician. I often think in music. I live my daydreams in music. I see my life in terms of music.
+C|He told an interviewer this in 1929, and those who heard him play say that it was no affectation. He took his violin with him everywhere. When a problem would not move he would improvise at the piano, make a note, and go back upstairs. Some of physics may have been worked out in the key of G.
+Q|The hardest thing in the world to understand is the income tax.
+C|It was remembered by the man who helped him with his tax return. We may feel better knowing that the person who saw that time bends sat before the same form and was beaten by it. There is nothing in the universe, it seems, so mysterious as what people make up on purpose.
+Q|I never think of the future - it comes soon enough.
+C|A reporter on board a ship asked him for his thoughts about the future in 1930, and this is what he got. It is a neat way to refuse a silly question. It is not bad advice, either, for a person lying awake. The future has never yet been late.
+Q|A question that sometimes drives me hazy: am I or are the others crazy?
+C|He may have wondered this about physics, politics, or merely a dull reception. Someone who holds an unpopular opinion for years has to ask it now and then, and those who never ask it are the ones to be careful of. “Hazy” lets us hear the smile.
+S|Against the drum
+Q|Great spirits have always encountered violent opposition from mediocre minds.
+C|He wrote these words in 1940, not about himself but in defence of Bertrand Russell, who had been barred from teaching in New York on account of his opinions. People like to apply the sentence to their own case. Opposition does not make a great spirit, unluckily. It is only what great spirits tend to meet.
+Q|Blind belief in authority is the greatest enemy of truth.
+C|Slightly sharper in the original, a letter of 1901, when he was twenty-two, without a job, and had just found mistakes in the work of a well-known professor. He is annoyed, and he is right. Later, when he had become the authority himself, he called it a punishment from fate for having once despised it.
+Q|Force always attracts men of low morality.
+C|From the essay in which he sets down his beliefs. He is thinking about dictators and how reliably the first is followed by worse. Force needs hands, and the hands that offer themselves are seldom the best. He published this in 1930, and he did not have long to wait for the proof.
+Q|Nationalism is an infantile thing. It is the measles of mankind.
+C|He compared nationalism to measles in 1929, when many thought it a fine and manly thing. It is an illness of childhood, catching and embarrassing, and we ought to have got over it. He had renounced his German citizenship at sixteen. Four years after the remark he had to leave the country for good.
+Q|Peace cannot be kept by force; it can only be achieved by understanding.
+C|Einstein said it in a speech in 1930. An enforced peace lasts while the arms that enforce it do, and everyone underneath is counting the days. Understanding is slower and there is no parade for it. He was well aware that he was asking for the less exciting of the two.
+Q|You cannot simultaneously prevent and prepare for war.
+C|He had written to an American congressman about armament, and this is how the thought has come down to us. To get ready for a thing is to make it likelier, for the neighbours get ready too. He was not naive. He had urged Roosevelt to study the bomb, and he regretted it for the rest of his life.
+P|Einstein died in Princeton in April 1955. There was a page of equations by the bed, with a gap in it. For thirty years he had been looking for one theory to join up all the forces, and he had not found it. When people said that he had wasted those years, he replied that somebody ought to try, and that he could afford to. It might be his best answer to the question of what curiosity is for.
+R|Viktor Frankl|Reading Viktor Frankl|What life asks of us, and the freedom that could not be taken|6A5A4A
+P|Viktor Frankl was a psychiatrist in Vienna, already known for his work with people in despair, when he was deported in 1942 with his parents and his wife. He passed through four camps, Auschwitz among them. His father, mother, brother and wife all died. In 1945 he came home to the empty city and dictated a book in nine days.
+P|He had meant to publish Man’s Search for Meaning without his name on it. It has sold many millions of copies. What gives it authority is not that he suffered. It is that he went on being a doctor while he did, watching to see what kept people alive.
+S|The last freedom
+Q|Everything can be taken from a man but one thing: the last of the human freedoms—to choose one's attitude in any given set of circumstances, to choose one's own way.
+C|Frankl had seen men walk through the huts comforting others and giving away their last piece of bread. They were few, he says, but enough to prove the point. He does not claim that attitude changes the circumstances. He claims that there is one door to which the guards had no key.
+Q|Man does not simply exist but always decides what his existence will be, what he will become the next moment. By the same token, every human being has the freedom to change at any instant.
+C|From the outside, a person looks like the sum of a childhood, a character and an income. Frankl insists that something remains open until the end. In the next moment one could still turn out differently. He held to it even of guards, since he had known a camp commander who secretly paid for his prisoners’ medicine.
+Q|Man is not fully conditioned and determined but rather determines himself whether he gives in to conditions or stands up to them.
+C|Frankl had worked for years with Freud’s and Adler’s ideas and he did not doubt that we are conditioned. He objects to the word “fully”. Between what presses on us and what we do there is a small gap, and in it stands someone who can give way or refuse.
+Q|It is not freedom from conditions, but it is freedom to take a stand toward the conditions.
+C|He is choosing his preposition carefully: not freedom from, but freedom to. A man who is ill is not free from the illness. No speech will alter that. But he may take up a position towards it, as someone in a gale may still decide which way to face.
+Q|When we are no longer able to change a situation, we are challenged to change ourselves.
+C|He writes “challenged”, not “forced”, and so leaves the dignity with us. The first duty, which he states elsewhere, is always to change the situation if we can. This is for what is left over: the diagnosis, the death. When nothing out there will move, there is still someone in here.
+Q|Either we change our fate, if possible, or we willingly accept it, if necessary.
+C|The order is important. First we try to alter our fate, and only when it proves to be unalterable do we accept it, willingly, which is not the same as giving up. Frankl disliked it when people used his ideas as a reason for sitting still under an injustice that might have been fought.
+Q|Even more powerful than fate is the courage that bears it steadfastly.
+C|Fate can crush a person; that is as much as it can do. It cannot decide how the thing will be borne. Frankl had seen steadfastness in people who had nothing else, and calls it the more powerful of the two because it is the only one that involves a choice.
+S|Being asked
+Q|It did not really matter what we expected from life, but rather what life expected from us.
+C|He calls this a complete turnaround, one he had to teach to despairing men in the camp. They said that they had nothing more to expect from life. He asked what might still be expected of them. For one it was a child waiting abroad, for another a set of unfinished books. Nobody else could do either.
+Q|Ultimately, man should not ask what the meaning of his life is, but rather must recognize that it is he who is asked. In a word, each man is questioned by life; and he can only answer to life by answering for his own life; to life he can only respond by being responsible.
+C|We go about asking what the meaning of life is, like an examiner with a pencil. Frankl puts us in the other chair. Life is asking, and it wants no speeches. The answer has to be given in the form of what one does this morning, for the person who has just come in.
+Q|It is we ourselves who must answer the questions that life asks of us, and to those questions we can respond only by being responsible for our existence.
+C|”Responsible” has the word “response” inside it, and his whole psychology rests on that. He once proposed that America should balance its Statue of Liberty, on the east coast, with a Statue of Responsibility on the west. Freedom, he believed, was only half the story and turned sour without the other half.
+Q|Life is not something, it is the opportunity for something!
+C|A thing can be had, used up and thrown away. An opportunity can only be taken or missed. The change of word moves life out of the past tense. It is not what has happened to us thus far, but what is being held out, and will not be held out for ever.
+Q|So live as if you were living already for the second time and as if you had acted the first time as wrongly as you are about to act now!
+C|Frankl gave this as a rule for finding out what one is responsible for. Imagine that you have been through it all before, and got it wrong, and by some mercy have been let back to this very moment. The remark on the tip of your tongue may look quite different.
+Q|For the world is in a bad state, but everything will become still worse unless each of us does his best.
+C|These come almost at the end of the book, after he has admitted that decent people are a minority and always will be. He finds in that no reason to give up. If the world stands or falls by a minority, then it matters very much whether it has one more in it.
+S|Why, and how
+Q|Those who have a 'why' to live, can bear with almost any 'how'.
+C|The thought is Nietzsche’s, and Frankl made it his motto. In the camp he had seen that those with something waiting for them were likelier to last than the strong. He knew, too, that it was no guarantee. But where the why had gone, the body often followed within days.
+Q|It is a peculiarity of man that he can only live by looking to the future.
+C|He noticed that prisoners who could no longer believe in a future began to decay, and he tells of a man who had dreamed the war would end on a particular day. It did not, and he died the day after. We live leaning slightly forward. Take away what we lean on, and we fall.
+Q|What man actually needs is not a tensionless state but rather the striving and struggling for some goal worthy of him. What he needs is not the discharge of tension at any cost, but the call of a potential meaning waiting to be fulfilled by him.
+C|The common idea of mental health is a calm sea with no wind. Frankl says that this is not what we need. An architect strengthens a weak arch by putting more load on it, since that presses the stones together. What helps a person may not be rest but a goal worth the trouble.
+Q|As the struggle for survival has subsided, the question has emerged: survival for what? Ever more people have the means to live, but no meaning to live for.
+C|He wrote this when Europe and America had never been richer, and his consulting room was full. He called what he found there the existential vacuum, and said that it showed itself mainly as boredom. Having solved the problem of how to live, we had begun to ask the other question, and had forgotten where to look.
+Q|It is the very pursuit of happiness that thwarts happiness.
+C|Try hard to be happy and you will find yourself watching to see whether it is working, and it will not be. Frankl compares it to sleep. Happiness has to have a reason, he says, and then it arrives by itself. People who are looking for the reason usually do better than those who are looking for the feeling.
+Q|Pleasure is, and must remain, a side effect or by-product, and is destroyed and spoiled to the degree to which it is made a goal in itself.
+C|He says it here of pleasure, and as a psychiatrist he had seen it in bedrooms as well as in ballrooms. Aim directly at enjoyment, and it goes stiff. Turn your attention to the music or the other person, and it slips back in, as a cat does once you have stopped calling.
+Q|The more one forgets himself—by giving himself to a cause to serve or another person to love—the more human he is and the more he actualizes himself.
+C|The more we forget ourselves, the more we become ourselves. He liked to compare it to the eye. A healthy eye does not see itself, and if it does see something of itself, a cloud or a halo, then it is ill. We too are at our best when we are looking at something else.
+Q|The second way of finding a meaning in life is by experiencing something—such as goodness, truth and beauty—by experiencing nature and culture or, last but not least, by experiencing another human being in his very uniqueness—by loving him.
+C|There were three ways to meaning, he taught: by making or doing something, by meeting something or someone, and by the stand we take towards suffering. This is the second. It asks for no achievement at all. To have stood before a mountain, or loved one person for exactly who they were, is sufficient.
+S|Loving someone
+Q|No one can become fully aware of the very essence of another human being unless he loves him.
+C|We tend to say that love is blind. Frankl held that it sees more than anything else can. It makes out not only what a person is but what they might become, and, by letting them know it, helps them to get there. He was a doctor and thought of it as an accurate instrument.
+Q|Indeed one cannot earn love; love is not a reward, but a blessing.
+C|We often behave as though love were wages, to be had if only we are clever, thin or useful enough. He says it is not that sort of thing, and there is relief in it, as well as humility. If it was never earned, there is nothing one has to keep doing in order to deserve it.
+Q|A human being should never become a means to an end.
+C|The idea is Kant’s, and it takes on another weight from someone who had been a number, 119,104, and dug railway lines for a construction firm. A means is what you use and put away. Most breaches of this rule are much smaller than that, and they begin with the same thought.
+Q|Individuality can only be valuable when it is not individuality for its own sake but individuality for the human community.
+C|Frankl is fond of the image of a mosaic, in which each stone has its own odd shape, and that is why the picture needs it. A paving stone could be exchanged for any other. Being different is not a goal in itself, then. It is what one has to bring to the table.
+S|Suffering
+Q|If there is meaning in life at all, then there must be a meaning in suffering. Suffering is an ineradicable part of life, even as fate and death. Without suffering and death human life cannot be complete.
+C|This is an argument in steps, and it begins with “if”. Suffering and death come with every life. So if meaning is only to be found in happy lives, it is not to be found in life as such. He is not praising pain. He refuses to let it cancel everything around it.
+Q|In some ways suffering ceases to be suffering at the moment it finds a meaning, such as the meaning of a sacrifice.
+C|An old doctor came to him who could not get over his wife’s death. Frankl asked what would have happened if he had died first. She would have suffered terribly, the man said. So she has been spared that, said Frankl, and you are paying for it by mourning her. The doctor shook his hand and left.
+Q|To suffer unnecessarily is masochistic rather than heroic.
+C|This is the sentence to give anyone who thinks that he recommends suffering. If the cause of it can be removed, remove it. Take the aspirin, leave the job, have the operation. Heroism starts only where there is no other choice, and there is nothing noble in a stone that one could take out of one’s shoe.
+Q|For what then matters is to bear witness to the uniquely human potential at its best, which is to transform a personal tragedy into a triumph, to turn one's predicament into a human achievement.
+C|He does not say that a tragedy turns out to be a good thing. It stays a tragedy, and it is the person who turns it into something. He thinks of a young man paralysed at seventeen who wrote to him, “I broke my neck, it didn’t break me.” The capacity is, he says, uniquely human.
+Q|But there was no need to be ashamed of tears, for tears bore witness that a man had the greatest of courage, the courage to suffer.
+C|In the camps, some were ashamed of having wept. One man was asked how he had got over his swollen feet, and replied that he had wept it out of his system. Frankl will not have tears counted as weakness. The courage he means is not that of not feeling, but of feeling it to the end.
+Q|It is well known that humor, more than anything else in the human make-up, can afford an aloofness and an ability to rise above any situation, even if only for a few seconds.
+C|He and a friend agreed to invent at least one funny story every day about what would happen after their liberation. They pictured themselves at dinner parties, begging the hostess to ladle the soup from the bottom. A few seconds of height is not much. It was enough to see over the wire.
+Q|An abnormal reaction to an abnormal situation is normal behavior.
+C|People came to him ashamed of falling to pieces after a disaster. This sentence takes the shame away in a single stroke. If you are not yourself after what has happened, that is what being yourself looks like just now. He gives it as a psychiatrist, and it ought to be printed on hospital walls.
+Q|No man should judge unless he asks himself in absolute honesty whether in a similar situation he might not have done the same.
+C|Frankl says plainly that the best did not come back, for those who survived often did so by means they would rather not remember. Having said that, he asks everyone else to be quiet for a moment. In absolute honesty, with that hunger and that fear, what would you have done?
+Q|We dislike talking about our experiences. No explanations are needed for those who have been inside, and the others will understand neither how we felt then nor how we feel now.
+C|Coming home, the prisoners were met with a shrug or with “We suffered too.” So they stopped talking. He names two kinds of listener, those who need no explanation and those for whom none would do. And yet he wrote the book. Some part of him must have hoped for a third.
+Q|The crowning experience of all, for the homecoming man, is the wonderful feeling that, after all he has suffered, there is nothing he need fear anymore—except his God.
+C|He ends his account of the camp here. A man who has been through that comes at last to a day when it seems to him like a nightmare, and he discovers that nothing can frighten him now. The exception, “except his God”, is given without comment. It was the only reckoning he still recognised.
+Q|Since Auschwitz we know what man is capable of. And since Hiroshima we know what is at stake.
+C|These are the closing words of a talk that was added to later editions of the book. The first sentence does not say only that we are capable of evil. A few lines before, he remarks that man invented the gas chambers and also walked into them upright, with a prayer on his lips. We know both now.
+S|The size of a life
+Q|We cannot, after all, judge a biography by its length, by the number of pages in it; we must judge by the richness of the contents...Sometimes the 'unfinisheds' are among the most beautiful symphonies.
+C|Schubert left a symphony with only two movements, and nobody sends it back. Frankl had known many lives that were broken off and he would not have them called failures. A biography is not judged by the number of pages. It is a thing he could have said to the parents of a child.
+Q|A life of short duration...could be so rich in joy and love that it could contain more meaning than a life lasting eighty years.
+C|He is speaking here of children who died young. There is no comparison of griefs, only a refusal to measure in years. A short life may have been full to the brim, he says, and a long one may have had a good deal of air in it. Those who loved such a child had never doubted it.
+Q|Whether a life is fulfilled does not depend on how great one's radius of action is, but rather only on whether the circle is fully filled out.
+C|Someone told him that a tailor’s assistant could not have as meaningful a life as a famous doctor. Frankl drew this circle for him. What counts is not how far the line runs but whether it closes. A small one, properly filled in, lacks nothing, and a vast one with gaps in it does.
+P|Frankl lived to be ninety-two, remarried, climbed mountains until he was eighty, and learned to fly an aeroplane in his sixties because he was afraid of flying. Students would ask him to sum up the meaning of his own life. One of them guessed it correctly: it had been to help others find the meaning of theirs. “That is it exactly,” he said. “Those are the very words I have written.”
+R|Haruki Murakami|Reading Haruki Murakami|Wells, moons, cats, and the things that vanish without saying why|5B5F8C
+P|Haruki Murakami ran a jazz bar in Tokyo until, at a baseball game in 1978, it came to him that he could write a novel. He has said that he cannot explain it any better than that. His books are full of such moments: an ordinary man cooks spaghetti, the telephone rings, and the floor of the world turns out to have a door in it.
+P|His narrators talk plainly, even flatly, about enormous things. That plainness is a large part of the comfort. Loneliness, in Murakami, is spoken of like weather, by someone standing in it with you.
+S|What memory does
+Q|Memories warm you up from the inside. But they also tear you apart.
+C|The two sentences share a subject and undo each other. What keeps us warm and what tears us are not good memories and bad ones. They are the same memories, on different evenings. Murakami leaves out any advice about which to keep, because nobody is asked.
+Q|People leave strange little memories of themselves behind when they die.
+C|The word that matters is “strange”. Of someone we loved for thirty years, we may find we have kept the way they folded a newspaper. We did not choose it, and they would be surprised to hear of it. The large things fade, and that small one stays and waits.
+Q|You can hide memories, but you can't erase the history that produced them.
+C|Tsukuru Tazaki was cut off by his four closest friends without being told why, and for sixteen years he has avoided the question. The line is what finally sends him to ask. We may shut the drawer on a memory. What happened did not take place in the drawer.
+Q|That's what the world is, after all: an endless battle of contrasting memories.
+C|Two people leave the same marriage, or the same war, with different accounts of it, and both are sincere. Murakami widens this until it covers the world. What we call an argument about the facts is very often a contest over who gets to remember.
+Q|Memories and thoughts age, just as people do. But certain thoughts can never age, and certain memories can never fade.
+C|Most of what we remember grows old along with us, softens, loses its edges. Then there is the other kind, a face at a window, which remains exactly the age it was. We get older and it does not, and the distance between us and it becomes a way of telling the time.
+Q|Burn them, and what stays in your heart will stay; keep them, and what vanishes will vanish.
+C|The question is what to do with old letters. The answer given here is that it makes no difference, and there is a strange peace in that. Keeping will not save what is going, and burning will not remove what has come to stay. The heart has its own filing system and does not consult us.
+Q|Somewhere in his body—perhaps in the marrow of his bones—he would continue to feel her absence.
+C|He gives grief an address in the body, and not the heart, where we would expect it, but the marrow, where blood is made. An absence usually means that there is nothing there. Anyone who has lost someone knows that it can be as solid as a bone.
+Q|When I open them, most of the books have the smell of an earlier time leaking out between the pages - a special odor of the knowledge and emotions that for ages have been calmly resting between the covers. Breathing it in, I glance through a few pages before returning each book to its shelf.
+C|A person alone in a library opens the books first to smell them. It is a tender idea that what was felt and known a long time ago has been resting between the covers, like someone asleep. Reading is one way to wake it. Simply breathing in, he suggests, is another.
+S|The clock
+Q|Unfortunately, the clock is ticking, the hours are going by. The past increases, the future recedes. Possibilities decreasing, regrets mounting.
+C|”Unfortunately” is a polite word to use for something so relentless, and that is the comedy of it. He sets out our situation as though it were a balance sheet: past up, future down, regrets up. Read it aloud, and one feels the wish to put on one’s shoes and go and telephone somebody.
+Q|With each passing moment I'm becoming part of the past. There is no future for me, just the past steadily accumulating.
+C|The mathematics are correct. Each instant is taken off one pile and added to the other. As a feeling, though, it belongs to a particular mood, in which one has stopped expecting anything. Murakami’s people often begin their stories here. Then somebody knocks.
+Q|The sad truth is that certain types of things can't go backward. Once they start going forward, no matter what you do, they can't go back the way they were. If even one little thing goes awry, then that's how it will stay forever.
+C|We learn this as children, with a dropped plate, and go on not believing it for decades. Some mistakes can be mended and some only lived with. The tone is not bitter. He says “the sad truth”, as one might point out a step that others have tripped on.
+Q|In everybody's life there's a point of no return. And in a very few cases, a point where you can't go forward anymore. And when we reach that point, all we can do is quietly accept the fact. That's how we survive.
+C|He tells apart two kinds of threshold. After the first we cannot go back, and that comes to everyone. After the second we cannot go on either, and that is rare. His advice for both is the same, and it sounds passive until the final sentence. Accepting is how one gets through alive.
+Q|As time goes on, you'll understand. What lasts, lasts; what doesn't, doesn't. Time solves most things. And what time can't solve, you have to solve yourself.
+C|Reassurance of this kind often breaks off after the word “things”. Murakami’s speaker carries on and spoils it, with a certain kindness. Time will do most of the work. There will be something left over at the end, and for that you will need to roll up your sleeves.
+Q|As long as there's such a thing as time, everybody's damaged in the end, changed into something else. It always happens, sooner or later.
+C|”Damaged” is a hard word, and he softens it at once to “changed into something else”. Perhaps they are one event seen from two sides. A riverbank could say the same about the river. The only way not to be altered would be to have stood outside of time altogether.
+Q|We each have a special something we can get only at a special time of our life. Like a small flame. A careful, fortunate few cherish that flame, nurture it, hold it as a torch to light their way. But once that flame goes out, it’s gone forever.
+C|A flame that comes only once, at one time of life, might be a talent, a friendship or a great love. The few who carry it onward are described as careful as well as fortunate. Luck, he says, is the smaller part. The rest is walking slowly with a hand cupped round it.
+Q|Every one of us is losing something precious to us. Lost opportunities, lost possibilities, feelings we can never get back again. That's part of what it means to be alive.
+C|The list is one that anybody over thirty could add to. What rescues it from self-pity is the last line. Loss is not an accident that has befallen our particular life. It is what lives are made of, and to lose nothing one would have to have had nothing.
+S|Death, as a part of life
+Q|Death exists, not as the opposite but as a part of life.
+C|In Norwegian Wood this sentence stands almost alone on the page. Toru is remembering a friend who died at seventeen, without warning or explanation. He had thought of death as a far-off country. Now it is in the billiard table and in the air, and he breathes it in like fine dust.
+Q|Death is not the opposite of life, but a part of it.
+C|This is the same discovery in slightly different words. We draw life and death as opposites, two armies with a border between. Try seeing them instead as the string and the frame of an instrument. The one gives the other its tension, and without it there would not be a note.
+Q|No truth can cure the sorrow we feel from losing a loved one. No truth, no sincerity, no strength, no kindness can cure that sorrow. All we can do is see it through to the end and learn something from it, but what we learn will be no help in facing the next sorrow that comes to us without warning.
+C|This is the least consoling passage in Norwegian Wood, and mourners seem to find it the most truthful. He strikes out the remedies one by one, truth, sincerity, strength, kindness. Then he says that what we learn from one grief will not help with the next. We go in as beginners every time.
+Q|People die all the time. Life is a lot more fragile than we think. So you should treat others in a way that leaves no regrets. Fairly, and if possible, sincerely. It's too easy not to make the effort, then weep and wring your hands after the person dies.
+C|The advice is so practical that one could keep it by the front door. People are fragile, so be fair to them today, and sincere if you can manage it. The “if possible” is what makes it human. He is not asking for sainthood, only for the effort that costs less than regret.
+Q|Pain is inevitable. Suffering is optional.
+C|Murakami came upon this in a newspaper article, as the mantra that a marathon runner used, and he repeats it in his book about running. The hurt in the legs is a fact. What one makes of the hurt, whether one adds “and I can’t stand it”, is still partly up to the runner.
+S|Alone, among millions
+Q|Why do people have to be this lonely? What's the point of it all? Millions of people in this world, all of them yearning, looking to others to satisfy them, yet isolating themselves. Why? Was the earth put here just to nourish human loneliness?
+C|In Sputnik Sweetheart the narrator pictures satellites passing one another in the dark, each on its own orbit. Here is the same thought with the machinery removed. We long for one another, and we hold back, both at once. He asks why three times, and the earth goes on turning.
+Q|I sometimes think that people's hearts are like deep wells. Nobody knows what's at the bottom. All you can do is imagine by what comes floating to the surface every once in a while.
+C|Wells are everywhere in Murakami. People climb down them to think. A bucket brings up a leaf, a coin, a little cold water, and from these we guess at the depth. It is a good correction for anyone who believes that they know precisely what their husband or their daughter is feeling.
+Q|But what seems like a reasonable distance to one person might feel too far to somebody else.
+C|Two friends, or two lovers, stand at what one of them considers a comfortable distance, and the other feels abandoned. Nobody has done anything wrong. A great deal of hurt has this simple shape, and it might be spared if only one of them would ask, “Is this too far?”
+Q|Each person feels pain in his own way, each has his own scars.
+C|He says very little here, and leaves it to us to draw the conclusion. If pain differs from one person to the next, then “I know how you feel” is almost never true. “What is it like for you?” would be better. Scars, unlike wounds, can at least be shown.
+Q|In this world, there are things you can only do alone, and things you can only do with somebody else. It's important to combine the two in just the right amount.
+C|Some things need solitude and some need company, and we usually confuse the two. We ask for advice when we ought to be sitting quietly, and we suffer alone what could have been carried by two. He speaks of the right amount, like a cook, since no one else can taste it for you.
+Q|No matter where I go, I still end up me. What's missing never changes. The scenery may change, but I'm still the same incomplete person. The same missing elements torture me with a hunger that I can never satisfy. I think that lack itself is as close as I'll come to defining myself.
+C|He has moved house, taken a new job, got on a plane, and the same gap was waiting at the other end, already unpacked. The last sentence makes something unexpected out of it. If the lack goes everywhere with me, then perhaps the lack is what I am, and we may as well get acquainted.
+Q|Have you ever had that feeling—that you’d like to go to a whole different place and become a whole different self?
+C|It is asked casually, the way one asks for a light. Nearly everyone will say yes. What the question knows, and Murakami’s travellers discover, is that the two halves come apart. A different place can be had for the price of a ticket. The different self tends to miss the train.
+Q|As we go through life we gradually discover who we are, but the more we discover, the more we lose ourselves.
+C|We hope that each discovery about ourselves will add up, like pieces in a puzzle. He suggests that they subtract. The more I find out, the less I resemble the simple person I thought I was at twenty. It may not be a failure. It may be what knowing somebody well is like.
+S|Two hearts
+Q|Anyone who falls in love is searching for the missing pieces of themselves. So anyone who's in love gets sad when they think of their lover. It's like stepping back inside a room you have fond memories of, one you haven't seen in a long time.
+C|He begins with an old idea, that we love whoever holds our missing piece, and draws from it something less usual. That is why lovers are a little sad even when all is well. It is like standing in a room you used to live in, glad to be there and aware that you had gone.
+Q|Sometimes when I look at you, I feel I'm gazing at a distant star. It's dazzling, but the light is from tens of thousands of years ago.Maybe the star doesn't even exist any more. Yet sometimes that light seems more real to me than anything.
+C|Starlight reaches us from a past in which the star was certainly burning. Now, who can say? Somebody is looking at a person in the same room and feeling that same doubt. The final turn is the honest one. The light may have outlived its source, and it is still the realest thing in sight.
+Q|We're both looking at the same moon, in the same world. We're connected to reality by the same line. All I have to do is quietly draw it towards me.
+C|Lovers who are apart have always looked at the same moon. Murakami tightens the old device into a line, like a fishing line, running from one person up to the moon and down to the other. There is no need to shout or to hurry. One only has to draw it in, quietly.
+Q|That hope would be a small, yet vital flame that warmed them to their core— a tiny flame to cup one's hands around and protect from the wind, a flame that the violent winds of reality might easily extinguish.
+C|He is wondering whether it would have been better for two people never to meet again and to keep the longing. The flame is tiny and has to be sheltered with both hands. We can see the danger of reality’s wind. We may also wonder, as he does, whether a flame kept so safe will warm anyone.
+Q|One heart is not connected to another through harmony alone. They are, instead, linked deeply through their wounds. Pain linked to pain, fragility to fragility.
+C|We suppose that people are joined by what they have in common, a love of the same music, an agreeable evening. He thinks that the lasting bonds are made lower down, where each has been hurt. It is a thought from Tsukuru Tazaki’s long journey back to the friends who had hurt him.
+Q|A person learns how to love himself through the simple acts of loving and being loved by someone else.
+C|The usual advice is to love yourself first. Murakami has it the other way about. We learn it from outside, in someone’s arms, from the look on someone’s face, and only afterwards can do it unaided. He calls these acts simple. He does not say that they are common.
+Q|Such wounds to the heart will probably never heal. But we cannot simply sit and stare at our wounds forever.
+C|Two facts are placed side by side: the wound will not close, and we cannot spend our lives watching it. Neither cancels the other. There is respect for the injury in this and also a hand under the elbow. One may get up, still hurt, and see to the kettle.
+Q|She's letting out her feelings. The scary thing is not being able to do that. When your feelings build up and harden and die inside, then you're in big trouble.
+C|Someone is crying hard, and an observer explains that there is no need for alarm. The danger lies in the opposite case. Feelings that are not let out do not go away, he says, they set, like plaster. It is a useful thing to know when a friend’s tears make us want to stop them.
+Q|I put my hand on the cat's chest and felt his heart beating. The pulse was faint and fast, but his heart, like mine, was ticking off the time allotted to his small body with all the restless earnestness of my own.
+C|A man sits with a cat asleep in his lap and feels its heart under his hand. His own is going too, more slowly. Two small clocks are spending the time they have been given. The word “earnestness” is the making of it. Neither of them, it seems, is wasting any effort.
+S|The labyrinth inside
+Q|Things outside you are projections of what's inside you, and what's inside you is a projection of what's outside. So when you step into the labyrinth outside you, at the same time you're stepping into the labyrinth inside.
+C|This is explained in Kafka on the Shore to a boy who is about to walk into a forest. The first labyrinths, he is told, were modelled on the body. So the way into the trees and the way into yourself are one path, which explains why some landscapes frighten us for no reason.
+Q|In dreams you don't need to make any distinctions between things. Not at all. Boundaries don't exist. So in dreams there are hardly ever collisions. Even if there are, they don't hurt. Reality is different. Reality bites. Reality, reality.
+C|Dreams have no edges, and so we can walk through one another and come to no harm. Then the prose starts to stammer, reality, reality, as if knocking its shin on the furniture. That is his joke, and also his definition. The real is whatever does not get out of the way.
+Q|Beyond the edge of the world there’s a space where emptiness and substance neatly overlap, where past and future form a continuous, endless loop. And, hovering about, there are signs no one has ever read, chords no one has ever heard.
+C|A map of nowhere, drawn with perfect calm. In that place emptiness and substance overlap and nothing has gone by, since it is always coming round again. The details that linger are the signs that no one has read and the chords no one has heard. It might be where novels are before they are written.
+Q|Time weighs down on you like an old, ambiguous dream. You keep on moving, trying to sleep through it. But even if you go to the ends of the earth, you won't be able to escape it. Still, you have to go there- to the edge of the world. There's something you can't do unless you get there.
+C|To sleep through time, as we might a dull journey, is what we should like, and it cannot be done. Yet he adds that one must still travel to the edge of the world. There is something that can only be done there. We are not told what. He supposes that you will know when you arrive.
+Q|In the world we live in, what we know and what we don't know are like Siamese twins, inseparable, existing in a state of confusion.
+C|It is comfortable to imagine knowledge as a lamp and ignorance as the dark around it. For him they are joined at the hip and share a bloodstream. Each new thing we know has its unknown brother attached. The state of confusion is therefore not a problem on the way to understanding. It is the address.
+Q|To know one’s own state is not a simple matter. One cannot look directly at one’s own face with one’s own eyes, for example. One has no choice but to look at one’s reflection in the mirror. Through experience, we come to believe that the image is correct, but that is all.
+C|No one has ever seen their own face, only pictures and reflections of it. We trust the glass because it has not let us down so far. He says the same of what we believe about our inner life. It might be accurate. The remark “but that is all” shuts the case very quietly.
+Q|I can bear any pain as long as it has meaning.
+C|What makes pain intolerable is often not the amount but the suspicion that it is for nothing. Someone in labour, or in training, or at a bedside, can bear a great deal. The condition is a large one, all the same. Meaning cannot be ordered in, and there are pains that arrive without it.
+Q|You go up when you're supposed to go up and down when you're supposed to go down. When you're supposed to go up, find the highest tower and climb to the top. When you're supposed to go down, find the deepest well and go down to the bottom. When there's no flow, stay still.
+C|An odd old man says something of this sort to the hero of The Wind-Up Bird Chronicle, who has lost his job, his cat and his wife. Most advice is about how to go up. This allows for wells also, and for the still time in between, when nothing is moving and waiting is the work.
+Q|Life is not like water. Things in life don't necessarily flow over the shortest possible route.
+C|Water takes the easiest way down. Lives, on the other hand, wander, double back, and spend four years in a town they never meant to visit. He offers it as an observation and not a complaint. The long way round may be the only way that goes past certain things.
+Q|Despite your best efforts, people are going to be hurt when it's time for them to be hurt.
+C|This may be taken as despair or as absolution. We do our best, we choose our words, and somebody is hurt anyway, as if there had been an appointment. It does not excuse carelessness, for the best efforts are assumed. It only lets down gently those who thought that they could prevent everything.
+S|Words, music, silence
+Q|Silence, I discover, is something you can actually hear.
+C|A boy alone in a cabin in the woods makes the discovery at night. Silence is not merely what is left when sound has gone. It has a pressure and a grain, and it seems to lean on the ear. City people are often unsettled by it, and then, after a day or two, unwilling to leave it.
+Q|It is not that the meaning cannot be explained. But there are certain meanings that are lost forever the moment they are explained in words.
+C|A joke that has been explained is the plainest example. The information arrives and the laughter does not. He believes that there are more serious things of that kind too, and that a friend who asks “but what did it mean?” may be asking you to break the thing in order to show it.
+Q|If you can't understand it without an explanation, you can't understand it with an explanation.
+C|A father says this in 1Q84 and refuses to add to it, naturally. It can sound like a door closing. But some understanding has to be ready in us before any words can reach it, and until it is, more words are only more noise. It pairs well with the previous thought about explaining.
+Q|There's no such thing as perfect writing, just like there's no such thing as perfect despair.
+C|This opens his first novel, Hear the Wind Sing, which he wrote at the kitchen table after closing the bar. A writer paralysed by the thought of perfection is let off. So, it seems, is the person in despair. Whatever state you are in, it has some flaw in it, and light gets through.
+Q|A certain type of perfection can only be realized through a limitless accumulation of the imperfect.
+C|The words belong to someone thinking about music, and about how a flawed performance can come nearer to the heart than a faultless one. They would do equally well for bread, or a marriage. Nobody gets to the good loaf without the many bad ones. They are not failures on the way to it. They are what it is made from.
+Q|Music brings a warm glow to my vision, thawing mind and muscle from their endless wintering.
+C|You can feel a room getting warmer in this sentence. Murakami owned thousands of jazz records before he had published a word, and music in his novels does what a stove does. The winter he speaks of is not outside. One had not noticed how cold it was until the needle came down.
+Q|It's like Tolstoy said. Happiness is an allegory, unhappiness a story.
+C|Tolstoy’s famous opening says that happy families are all alike. Someone here gives it a twist: happiness stands for something, while unhappiness is something, one event after another. This is why nobody asks for the details of a good week. Contentment has very little plot.
+Q|If you only read the books that everyone else is reading, you can only think what everyone else is thinking.
+C|It is said in Norwegian Wood by Nagasawa, a clever, cold student who will not touch an author until he has been dead for thirty years. The remark is a good one, though it comes from someone the novel does not altogether trust. One could read odd books for love, and not in order to be different.
+Q|The most important thing we learn at school is the fact that the most important things can't be learned at school.
+C|The sentence chases its own tail, which is half of its charm. School did teach us something essential after all, and it did so by failing. We learned that there is a limit to what a timetable can hold. It is a lesson that most pupils have grasped by the first warm day of the summer term.
+S|What to fear, what to laugh at
+Q|Narrow minds devoid of imagination. Intolerance, theories cut off from reality, empty terminology, usurped ideals, inflexible systems. Those are the things that really frighten me. What I absolutely fear and loathe.
+C|In Kafka on the Shore the gentle librarian Oshima says this after a run-in with two self-righteous visitors. The danger, for him, is not any one opinion but opinions with nobody home. Elsewhere Murakami calls such people hollow. The remedy is implied in the first line. It is imagination.
+Q|Taking crazy things seriously is a serious waste of time.
+C|There is a time for getting to the bottom of things and a time for stepping over them on the pavement. Murakami’s heroes are visited by talking cats and a man dressed as a whisky label, and they generally make something to eat. As a way of dealing with the absurd it has much to be said for it.
+P|Readers who love Murakami often say that they do not quite know what happened in the book, only that they felt less alone while it did. He has written that novelists work by going down into the basement below the basement, where it is dark, and coming back with whatever they can carry. These lines are some of what he brought up.
+R|Alan Watts|Reading Alan Watts|On floating, dancing, and why nobody plays a sonata to reach the end|3F6B6B
+P|Alan Watts was born in England in 1915, was briefly an Episcopal priest in America, and then spent the rest of his life explaining Buddhist and Taoist ideas to people who had never met them. He called himself a philosophical entertainer. The jokes were part of the method: he thought most of our misery came from taking a certain kind of game too seriously.
+S|Where you end and the world begins
+Q|Trying to define yourself is like trying to bite your own teeth.
+C|Teeth can bite almost anything except themselves, and an eye can see everything but the eye. Watts uses the joke to make a serious point: the self that sets out to define you is the very thing it is looking for. The failure is not a lack of effort. It is built into the attempt.
+Q|We do not "come into" this world; we come out of it, as leaves from a tree. As the ocean "waves," the universe "peoples." Every individual is an expression of the whole realm of nature, a unique action of the total universe.
+C|A small change of preposition carries the whole argument. If we came into the world, we would be visitors, and visitors can feel unwelcome. If we came out of it, as an apple comes out of a tree, then we belong to it before we have done anything to earn a place. “Peoples” as a verb is his playful proof.
+Q|We seldom realize, for example that our most private thoughts and emotions are not actually our own. For we think in terms of languages and images which we did not invent, but which were given to us by our society.
+C|We like to think of our thoughts as the one private room we own. Watts points out that the furniture was all there when we arrived: the words, the pictures, even the habit of saying “I”. He means it less as an insult than as a relief. What we inherited, we may also question.
+Q|So then, the relationship of self to other is the complete realization that loving yourself is impossible without loving everything defined as other than yourself.
+C|This follows from the leaf and the tree. If the line between me and everything else is something we drew, then self-love that stops at the line is a kind of mistake in geography. It also explains why people who set out to love only themselves so seldom manage it.
+S|Learning to float
+Q|To have faith is to trust yourself to the water. When you swim you don't grab hold of the water, because if you do you will sink and drown. Instead you relax, and float.
+C|Anyone who has taught a child to float knows the moment when the clutching stops and the water, which was the enemy, starts to hold them up. Watts borrowed the picture to separate faith from belief. Belief grips something. Faith, as he uses the word, is the letting go.
+Q|Muddy water is best cleared by leaving it alone.
+C|The image is older than Watts and goes back to the Tao Te Ching, which he loved. It is good advice for a quarrel, a worry or a decision at midnight. Stirring feels like doing something, and is precisely what keeps the mud up.
+Q|The only way to make sense out of change is to plunge into it, move with it, and join the dance.
+C|He offers three verbs, each a little lighter than the last: plunge, move, dance. The first takes nerve, the second takes attention, and by the third it has become a pleasure. What he leaves out is standing on the bank to understand it first.
+Q|The more a thing tends to be permanent, the more it tends to be lifeless.
+C|We tend to wish the things we love would last unchanged. Watts asks us to look at what actually does: stones, monuments, plastic flowers. The softness that makes a living thing perishable is the same softness that makes it living, and we cannot order one without the other.
+Q|What we have to discover is that there is no safety, that seeking is painful, and that when we imagine that we have found it, we don't like it.
+C|This sounds bleak until you notice what it frees us from. The search for perfect safety hurts, and the few times we think we have arrived, we are bored or afraid of losing it. Watts wrote a whole book on this theme, The Wisdom of Insecurity, arguing that giving up the hunt is the nearest we get to the prize.
+Q|One is a great deal less anxious if one feels perfectly free to be anxious, and the same may be said of guilt.
+C|Being anxious is one trouble; being anxious about being anxious is a second, and the second is often the heavier. Watts suggests dropping only that one. It is a modest offer, and people who have tried it at three in the morning tend to agree that it helps.
+S|The only time there is
+Q|I have realized that the past and future are real illusions, that they exist in the present, which is what there is and all there is.
+C|Read it slowly, because the trick is in “real illusions”. Watts does not say the past never happened. He says that remembering it is something we do now, and so is dreading next week. Everything we have ever met, we met in the present.
+Q|Zen is a liberation from time. For if we open our eyes and see clearly, it becomes obvious that there is no other time than this instant, and that the past and the future are abstractions without any concrete reality.
+C|Zen for Watts was not an escape from the clock but a second look at it. Search your experience for a past and you find a memory, happening at this moment. He calls the discovery a liberation because so much of what weighs on us lives in those two abstractions.
+Q|If, then, my awareness of the past and future makes me less aware of the present, I must begin to wonder whether I am actually living in the real world.
+C|He puts it as a small worry about himself, not a sermon, and that makes it easier to share. The question is a practical one. How much of this meal, this walk, this conversation, did I miss while visiting some other day?
+Q|If happiness always depends on something expected in the future, we are chasing a will-o'-the-wisp that ever eludes our grasp, until the future, and ourselves, vanish into the abyss of death.
+C|A will-o’-the-wisp is the light that leads travellers over the marsh and moves off as they come near. Happiness that always begins after the exam, the move or the retirement behaves in just that way. The last clause is deliberately cold. The one future that does not recede is the one we are not looking forward to.
+Q|This is the real secret of life—to be completely engaged with what you are doing in the here and now. And instead of calling it work, realize it is play.
+C|The sentence hinges on the second half. Watts does not say that work should be fun, or that play is more important. He says the difference may lie in whether we are all there. Children building a dam in a stream are working extremely hard, and nobody would dare to tell them so.
+Q|You do not play a sonata in order to reach the final chord, and if the meanings of things were simply in ends, composers would write nothing but finales.
+C|This was one of his favourite comparisons, and it is hard to answer. No one hurries the slow movement to get to the applause. If a life is more like music than like a journey, then arriving is not the point of it, and the middle is not merely the way to the end.
+Q|The meaning of life is just to be alive. It is so plain and so obvious and so simple. And yet, everybody rushes around in a great panic as if it were necessary to achieve something beyond themselves.
+C|The first sentence is so simple it is nearly irritating, and Watts knew it. What saves it is the picture that follows, everyone rushing about “in a great panic” to achieve something that was already the case. He is not against doing things, only against the belief that being alive needs an excuse.
+S|Right stars and peeled potatoes
+Q|Things are as they are. Looking out into the universe at night, we make no comparisons between right and wrong stars, nor between well and badly arranged constellations.
+C|Nobody has ever stood under the night sky and wished that Orion were a little further to the left. We are capable, then, of looking without marking. Watts wonders what would happen if we could turn that same gaze, now and then, on ourselves and one another.
+Q|Zen does not confuse spirituality with thinking about God while one is peeling potatoes. Zen spirituality is just to peel the potatoes.
+C|From The Way of Zen, the book that introduced many Western readers to the subject. The joke is on the person at the sink who has noble thoughts and lumpy potatoes. There is nothing to add to the task to make it holy. The attention was the holy part.
+Q|Problems that remain persistently insoluble should always be suspected as questions asked in the wrong way.
+C|When a lock refuses every key, it is worth asking whether it is a door. Watts applied this to philosophy, but it works at home as well. “How can I make them change?” may never open. A different question about the same trouble sometimes does so at once.
+Q|If the universe is meaningless, so is the statement that it is so. If this world is a vicious trap, so is its accuser, and the pot is calling the kettle black.
+C|Here the entertainer turns logician. If nothing means anything, that applies to the person announcing it too, and the gloomy verdict loses its authority. Watts is not proving that life has a meaning. He is showing that despair cannot claim to be the only one in the room without illusions.
+Q|Real travel requires a maximum of unscheduled wandering, for there is no other way of discovering surprises and marvels, which, as I see it, is the only good reason for not staying at home.
+C|He is writing about journeys but it is hard not to hear the rest of his philosophy in it. An itinerary guarantees that you will see what you already knew was there. The best argument for leaving home, he says, is the thing you could not have planned, so leave it some room.
+S|What cannot be commanded
+Q|Never pretend to a love which you do not actually feel, for love is not ours to command.
+C|The advice is easily misheard as coldness. Watts is protecting both people. Love that is performed out of duty has to be kept up, and the other person usually knows. If it is not ours to command, then it is not our fault when it is absent, and it is a true gift when it comes.
+Q|Peace can be made only by those who are peaceful, and love can be shown only by those who love. No work of love will flourish out of guilt, fear, or hollowness of heart, just as no valid plans for the future can be made by those who have no capacity for living now.
+C|Many good causes are run on guilt, and Watts thought the results showed it. His claim is that we can only hand on what we have. Someone who cannot be at peace over breakfast is unlikely to bring it to a nation, and the plan for a better future had better be made by people who know how to enjoy a present one.
+P|Watts died in 1973, at fifty-eight. He drank too much, and he never pretended to be a saint or a master. That may be part of why his voice has worn so well. He was not reporting from the far shore. He was in the water with everybody else, and calling out, quite cheerfully, that it holds you if you let it.
+R|Simone Weil|Reading Simone Weil|Attention, hunger, distance, and the light that owes us nothing|4E5D7A
+P|Simone Weil lived for thirty-four years. She was a brilliant student in Paris, a schoolteacher, and then, by her own choice, a worker on a factory line, because she did not think anyone should write about labour who had not been worn out by it. Born into a secular Jewish family, she was drawn to Christ and stood for years at the door of the Church without going in.
+P|Most of what we have was published after her death, much of it cut from notebooks. That is why the sentences feel like flints. They were notes to herself, and she was not in the habit of being gentle with herself.
+S|Attention
+Q|Attention is the rarest and purest form of generosity.
+C|From a letter to the poet Joë Bousquet, who had been paralysed by a wound in the First World War and had not left his bed for years. We think of generosity as giving things. Weil, writing to a man with little use for things, names what is scarcer: to be looked at fully by someone who wants nothing from it.
+Q|Attention, taken to its highest degree, is the same thing as prayer. It presupposes faith and love. Absolutely unmixed attention is prayer.
+C|Weil is not saying that prayer is a kind of concentration. She turns it round: attention, wherever it is given wholly, already is prayer, even over a page of geometry. “Unmixed” is the demanding word. Most of our attention is mixed with a wish for it to be over.
+Q|Even if our efforts of attention seem for years to be producing no result, one day a light that is in exact proportion to them will flood the soul.
+C|She wrote about this for schoolchildren, suggesting that an hour spent failing at a Latin exercise is never lost. The effort goes in somewhere out of sight. Weil knew the frustration herself, having despaired at fourteen of ever being clever. The light she promises is exact, not generous, which is why one believes her.
+Q|Love for our neighbor, being made of creative attention, is analogous to genius.
+C|Here is an odd and lovely comparison. A great artist sees what is really there and nobody else has noticed. To love a neighbour is to do the same with a person others have looked through. Both, for Weil, bring something into existence by the quality of the looking.
+Q|Real genius is nothing else but the supernatural virtue of humility in the domain of thought.
+C|Genius is usually pictured as a very large self. Weil thinks it is the opposite, the self getting out of the way so that the thing itself can be seen. She calls the humility supernatural because she thought it could not be produced by willpower. One can only wait for it, attentively.
+Q|The intelligent man who is proud of his intelligence is like the condemned man who is proud of his large cell.
+C|The cell may be very comfortable, and it may have a view. Weil, who had more intelligence than almost anyone she met, distrusts it for a particular reason. A prisoner in a small cell knows that he is in prison. In a large one it is possible to forget.
+Q|It is a fault to wish to be understood before we have made ourselves clear to ourselves.
+C|We complain of being misunderstood, sometimes before we have settled what we meant. She calls it a fault rather than a misfortune, and she is surely thinking of her own notebooks, where the same thought is tried again and again. The first person to whom one owes an explanation is oneself.
+S|Hunger
+Q|The danger is not that the soul should doubt whether there is any bread, but that, by a lie, it should persuade itself that it is not hungry.
+C|The bread is God, or meaning, or love; the hunger is what proves we were made for it. Weil had no quarrel with doubt, which she thought honest. What alarmed her was the person who has talked himself out of wanting. An empty stomach can still be fed.
+Q|All sins are attempts to fill voids.
+C|She does not excuse the sin, but she does look behind it. Greed, cruelty and vanity all start, on this view, with an emptiness that cannot bear to be left alone. The next question she would put is the hard one: could you leave the void unfilled, and wait?
+Q|Man's great affliction, which begins with infancy and accompanies him till death, is that looking and eating are two different operations. Eternal beatitude is a state where to look is to eat.
+C|To eat a thing is to destroy it. To look at it is to leave it as it is, and go hungry. Much of what goes wrong between people, Weil thought, comes from trying to eat what should only be looked at. Heaven, in her strange last sentence, is where that choice no longer has to be made.
+Q|Attachment is the great fabricator of illusions; reality can be obtained only by someone who is detached.
+C|What we cling to, we cannot see properly, for we have too much at stake in its being what we need. Detachment, for Weil, is not a lack of feeling. It is what allows the other person, or the plain fact, to be real without our permission.
+Q|We have to endure the discordance between imagination and fact. It is better to say, "I am suffering," than to say, "This landscape is ugly."
+C|The example is almost comic and very exact. On a bad day the hills are dull, the street is hideous, the neighbours are unbearable. Weil asks for a smaller and truer sentence. Saying “I am suffering” leaves the suffering where it is, and gives the landscape back.
+Q|To be rooted is perhaps the most important and least recognized need of the human soul.
+C|This opens a section of The Need for Roots, written in London in 1943 as advice for rebuilding France. She lists the needs of the soul as soberly as others list calories and fuel. Rootedness is easily overlooked because those who have it hardly notice, and those who lack it are seldom asked.
+S|Distance
+Q|To love purely is to consent to distance, it is to adore the distance between ourselves and that which we love.
+C|Most of us feel distance as the thing love is trying to abolish. Weil asks us to consent to it, and then goes further, to adore it. The space between two people is what keeps the other one other. Close it completely and there would be nobody there to love.
+Q|Let us love this distance, which is thoroughly woven with friendship, since those who do not love each other are not separated.
+C|It is a consolation for anyone who misses somebody. We are not parted from strangers. The ache of separation is made entirely of attachment, so the distance itself, seen in this light, turns out to be one of the shapes friendship takes.
+Q|Distance is the soul of the beautiful.
+C|A mountain is beautiful from the valley; a painting asks us to step back. Weil believed that beauty is the one thing we want without wanting to consume it, and that this restraint is not a flaw in the experience. It is the experience.
+Q|Friendship is not to be sought, not to be dreamed, not to be desired; it is to be exercised (it is a virtue).
+C|Plenty of us have gone looking for friendship as one looks for a flat. Weil answers with a list of what not to do, seek, dream, desire, and then one plain verb. Friendship is something practised, like courage or patience, and it seems to turn up around those who are practising it.
+Q|Among human beings, only the existence of those we love is fully recognized. Belief in the existence of other human beings as such is love.
+C|We know in theory that other people exist. To feel it, to grasp that a stranger is as much the centre of a world as we are, is rare enough that Weil gives it the name of love. By this measure most of our unkindness is a failure to believe.
+Q|Love is not consolation. It is light.
+C|She draws a line between two things we usually ask for together. Consolation makes the dark more comfortable. Light merely shows us where we are, and that may not be comfortable at all. Weil, characteristically, would sooner have the light.
+S|The beauty of the world
+Q|The sea is not less beautiful in our eyes because we know that sometimes ships are wrecked by it.
+C|We might expect that knowing about the wrecks would spoil the view. It does not, and Weil thinks this is worth noticing. The sea is not going to alter itself to suit us. Its beauty lies partly in that perfect obedience to laws that take no account of our wishes.
+Q|Stars and blossoming fruit trees: Utter permanence and extreme fragility give an equal sense of eternity.
+C|One will outlast every nation on earth and the other will be gone by Friday. Yet the same hush falls on us before both. Weil liked to set opposites side by side like this until they gave off a spark, and the spark here is the suspicion that eternity has nothing to do with lasting.
+Q|Beauty captivates the flesh in order to obtain permission to pass right to the soul.
+C|She imagines beauty as a very polite trespasser. It charms the senses, which are guarding the gate, and while they are looking at it, it walks through into the house. Weil trusted beauty for this reason. It was the one form of truth that people do not resist.
+Q|The beauty of this world is Christ's tender smile coming to us through matter.
+C|Her faith at its most tender. Matter in Weil is usually heavy, blind and obedient. For once it has an expression, and the expression is kind. She reached Christianity partly through a chapel in Assisi and partly through a poem, so it is natural that she should think of beauty as a face.
+Q|The beautiful is the experimental proof that the incarnation is possible.
+C|A scientist’s word, “experimental”, is set down next to the most mysterious claim in Christianity. Her reasoning is simple enough. If the infinite could never be present in a finite thing, then a melody or a hillside should not be able to stop us in our tracks. But they do.
+Q|To see a landscape as it is when I am not there... When I am in any place, I disturb the silence of heaven and earth by my breathing and the beating of my heart.
+C|This is one of the most extreme wishes in her notebooks, to see a place without oneself in it. It can be read as self-hatred, and some readers do. It can also be read as the furthest reach of good manners, a guest at the edge of a clearing, trying not to breathe too loudly.
+Q|Monotony is the most beautiful or the most atrocious thing. The most beautiful if it is a reflection of eternity—the most atrocious if it is the sign of an unvarying perpetuity. It is time surpassed or time sterilized.
+C|She knew both kinds. There is the monotony of the monastery bell or the waves, and there is the monotony of the assembly line, where she had burned her hands and counted seconds. The movements may look alike from outside. What differs is whether time has been filled or merely taken.
+S|What to do with suffering
+Q|We must not wish for the disappearance of our troubles but for the grace to transform them.
+C|The first half is hard to accept and the second half is easy to pass over. She does not ask us to like our troubles or pretend they are blessings. She asks for something to be made of them, and calls the power to do it grace, since it was not to be found in her own reserves.
+Q|The supernatural greatness of Christianity lies in the fact that it does not seek a supernatural remedy for suffering but a supernatural use for it.
+C|Many faiths, and most advertisements, offer to take pain away. Weil thought the greatness of the cross was that it offers nothing of the kind. Suffering is not removed, explained or deserved. It is put to use. Whether that is enough is a question she leaves with the reader.
+Q|We should seek neither to escape suffering nor to suffer less, but to remain untainted by suffering.
+C|There are two temptations here, to run from pain and to be spoiled by it. She worries more about the second. Suffering can make a person bitter, sly or cruel, and that is the stain she means. To have come through without passing it on is, for her, a kind of victory.
+Q|Pain and suffering are a kind of currency passed from hand to hand until they reach someone who receives them but does not pass them on.
+C|It is a chilling image and an exact one. Somebody is humiliated at work and is sharp at home; the child kicks the dog. The coin goes on circulating until it reaches a person who takes it and quietly keeps it. Weil does not say so, but that is her portrait of a saint.
+Q|Time's violence rends the soul; by the rent eternity enters.
+C|Everyone feels time as damage: what is taken, what cannot be had again. Weil looks at the tear itself. If the soul were whole and sealed, she suggests, nothing from outside time could reach it. The wound is also the way in.
+Q|To forgive debts. To accept the past without asking for future compensation. To stop time at the present instant. This is also the acceptance of death.
+C|Think of an unpaid debt as a string tying today to some past injury. She lists what it would mean to cut it, one small sentence after another, and arrives without raising her voice at death. To need nothing more from the past is already to have practised the last letting go.
+Q|Love of God is pure when joy and suffering inspire an equal degree of gratitude.
+C|She proposes a test, and most of us would fail it before lunch. Gratitude for joy comes easily and may be only pleasure. Gratitude that survives the opposite has stopped being about what we receive. Weil often sets the mark this high, less to accuse than to show where it is.
+S|Force, evil and the ordinary good
+Q|Force is as pitiless to the man who possesses it, or thinks he does, as it is to its victims; the second it crushes, the first it intoxicates. The truth is, nobody really possesses it.
+C|This is from her essay on the Iliad, written as France fell. Force, she says, turns people into things, and it does so at both ends of the sword. The victor thinks he is holding it. Homer shows him, a few hundred lines later, lying in the dust in his turn.
+Q|Imaginary evil is romantic and varied; real evil is gloomy, monotonous, barren, boring. Imaginary good is boring; real good is always new, marvelous, intoxicating.
+C|Novels have made wickedness look interesting for centuries. Weil had seen enough of the real thing to know that it is mostly repetitive, a matter of forms and queues and the same excuses. It is goodness that keeps surprising us, though it is very hard to put into a story without making it dull.
+Q|Purity is the power to contemplate defilement.
+C|We might suppose that purity means keeping away from what is foul. For Weil it is the reverse, the ability to look at it steadily without being drawn in or driven off. She does not say approve, or ignore, or even forgive. She says contemplate.
+Q|Money, mechanization, algebra. The three monsters of contemporary civilization.
+C|A strange trio, and algebra is the surprise. Weil’s brother was one of the great mathematicians of the century and she loved the subject. What the three share, she thought, is that signs begin to run by themselves, and nobody has to think about the hungry person or the actual loaf any more.
+Q|Society is the cave. The way out is solitude.
+C|She is using Plato, whose prisoners take the shadows on a wall for the whole of reality. In Weil’s version it is the crowd that casts the shadows: what one says, what one admires, what one is ashamed of. Solitude here does not mean disliking people. It means going out to look for oneself.
+Q|You could not be born at a better period than the present, when we have lost everything.
+C|She said this to her contemporaries at one of the worst moments in European history. It was not bravado. When everything that could be relied upon has gone, she thought, there is nothing left to hide behind, and one may finally see what was never a support at all.
+S|The closed door
+Q|The world is the closed door. It is a barrier. And at the same time it is the way through.
+C|Two prisoners in neighbouring cells, she writes nearby, tap messages on the wall that divides them. The wall keeps them apart, and it is their only means of speaking. This is how she thinks of the world between the soul and God. We usually notice only half of it.
+Q|When a contradiction is impossible to resolve except by a lie, then we know that it is really a door.
+C|When two things are both true and will not fit together, the quick way out is to deny one of them. Weil asks us to stay where we are. If only a lie would make the difficulty go away, then the difficulty is real, and may lead somewhere the tidy mind could not have gone.
+Q|On God's part creation is not an act of self-expansion but of restraint and renunciation.
+C|Making a world is generally imagined as an act of power. Weil thinks it was an act of courtesy: God drew back, so that something else could be. It changes what it might mean to imitate God. One would do so less by achieving things than by making room.
+Q|God can only be present in creation under the form of absence.
+C|This follows closely from the last thought. If creation is the space left by a withdrawal, then a God who was plainly visible in it would fill it, and there would be no room for us. So the absence so many people report is not, for Weil, evidence against. It is the shape presence has to take.
+Q|We cannot take a step toward the heavens. God crosses the universe and comes to us.
+C|There is no ladder. All the work we can do, she thought, is to stand still and keep looking in the right direction. It is a hard saying for a hard worker, and Weil was as hard a worker as ever lived. The crossing, if there is one, is made from the other side.
+Q|May that which is low in us go downwards so that what is high can go upwards.
+C|It is a prayer about weight. She thought the soul has its own gravity, and that most of what we do by nature is a kind of falling. She does not ask for the low part to be abolished, only that it should go where it belongs, like the heavier pan of a scale, so that the other can rise.
+P|Weil died in England in August 1943, of tuberculosis, having refused to eat more than she believed people in occupied France were given. Friends were divided over whether it was holiness or illness, and readers still are. The notebooks do not settle it. What they leave behind is a way of looking, so steady and so free of self-interest that after an hour in her company one’s own looking seems, for a while, a little cleaner.

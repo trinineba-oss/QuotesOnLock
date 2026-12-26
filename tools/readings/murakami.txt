@@ -1,0 +1,134 @@
+X31|One heart is not connected|fragility to fragility.
+X45|You go up when|stay still.
+X53|I put my hand on the cat's chest|earnestness of my own.
+X57|That hope would be|easily extinguish.
+R|Haruki Murakami|Reading Haruki Murakami|Wells, moons, cats, and the things that vanish without saying why|5B5F8C
+P|Haruki Murakami ran a jazz bar in Tokyo until, at a baseball game in 1978, it came to him that he could write a novel. He has said that he cannot explain it any better than that. His books are full of such moments: an ordinary man cooks spaghetti, the telephone rings, and the floor of the world turns out to have a door in it.
+P|His narrators talk plainly, even flatly, about enormous things. That plainness is a large part of the comfort. Loneliness, in Murakami, is spoken of like weather, by someone standing in it with you.
+S|What memory does
+Q1
+C|The two sentences share a subject and undo each other. What keeps us warm and what tears us are not good memories and bad ones. They are the same memories, on different evenings. Murakami leaves out any advice about which to keep, because nobody is asked.
+Q28
+C|The word that matters is "strange". Of someone we loved for thirty years, we may find we have kept the way they folded a newspaper. We did not choose it, and they would be surprised to hear of it. The large things fade, and that small one stays and waits.
+Q8
+C|Tsukuru Tazaki was cut off by his four closest friends without being told why, and for sixteen years he has avoided the question. The line is what finally sends him to ask. We may shut the drawer on a memory. What happened did not take place in the drawer.
+Q22
+C|Two people leave the same marriage, or the same war, with different accounts of it, and both are sincere. Murakami widens this until it covers the world. What we call an argument about the facts is very often a contest over who gets to remember.
+Q25
+C|Most of what we remember grows old along with us, softens, loses its edges. Then there is the other kind, a face at a window, which remains exactly the age it was. We get older and it does not, and the distance between us and it becomes a way of telling the time.
+Q18
+C|The question is what to do with old letters. The answer given here is that it makes no difference, and there is a strange peace in that. Keeping will not save what is going, and burning will not remove what has come to stay. The heart has its own filing system and does not consult us.
+Q49
+C|He gives grief an address in the body, and not the heart, where we would expect it, but the marrow, where blood is made. An absence usually means that there is nothing there. Anyone who has lost someone knows that it can be as solid as a bone.
+Q36
+C|A person alone in a library opens the books first to smell them. It is a tender idea that what was felt and known a long time ago has been resting between the covers, like someone asleep. Reading is one way to wake it. Simply breathing in, he suggests, is another.
+S|The clock
+Q12
+C|"Unfortunately" is a polite word to use for something so relentless, and that is the comedy of it. He sets out our situation as though it were a balance sheet: past up, future down, regrets up. Read it aloud, and one feels the wish to put on one's shoes and go and telephone somebody.
+Q54
+C|The mathematics are correct. Each instant is taken off one pile and added to the other. As a feeling, though, it belongs to a particular mood, in which one has stopped expecting anything. Murakami's people often begin their stories here. Then somebody knocks.
+Q48
+C|We learn this as children, with a dropped plate, and go on not believing it for decades. Some mistakes can be mended and some only lived with. The tone is not bitter. He says "the sad truth", as one might point out a step that others have tripped on.
+Q14
+C|He tells apart two kinds of threshold. After the first we cannot go back, and that comes to everyone. After the second we cannot go on either, and that is rare. His advice for both is the same, and it sounds passive until the final sentence. Accepting is how one gets through alive.
+Q19
+C|Reassurance of this kind often breaks off after the word "things". Murakami's speaker carries on and spoils it, with a certain kindness. Time will do most of the work. There will be something left over at the end, and for that you will need to roll up your sleeves.
+Q56
+C|"Damaged" is a hard word, and he softens it at once to "changed into something else". Perhaps they are one event seen from two sides. A riverbank could say the same about the river. The only way not to be altered would be to have stood outside of time altogether.
+Q58
+C|A flame that comes only once, at one time of life, might be a talent, a friendship or a great love. The few who carry it onward are described as careful as well as fortunate. Luck, he says, is the smaller part. The rest is walking slowly with a hand cupped round it.
+Q5
+C|The list is one that anybody over thirty could add to. What rescues it from self-pity is the last line. Loss is not an accident that has befallen our particular life. It is what lives are made of, and to lose nothing one would have to have had nothing.
+S|Death, as a part of life
+Q6
+C|In Norwegian Wood this sentence stands almost alone on the page. Toru is remembering a friend who died at seventeen, without warning or explanation. He had thought of death as a far-off country. Now it is in the billiard table and in the air, and he breathes it in like fine dust.
+Q13
+C|This is the same discovery in slightly different words. We draw life and death as opposites, two armies with a border between. Try seeing them instead as the string and the frame of an instrument. The one gives the other its tension, and without it there would not be a note.
+Q17
+C|This is the least consoling passage in Norwegian Wood, and mourners seem to find it the most truthful. He strikes out the remedies one by one, truth, sincerity, strength, kindness. Then he says that what we learn from one grief will not help with the next. We go in as beginners every time.
+Q52
+C|The advice is so practical that one could keep it by the front door. People are fragile, so be fair to them today, and sincere if you can manage it. The "if possible" is what makes it human. He is not asking for sainthood, only for the effort that costs less than regret.
+Q2
+C|Murakami came upon this in a newspaper article, as the mantra that a marathon runner used, and he repeats it in his book about running. The hurt in the legs is a fact. What one makes of the hurt, whether one adds "and I can't stand it", is still partly up to the runner.
+S|Alone, among millions
+Q3
+C|In Sputnik Sweetheart the narrator pictures satellites passing one another in the dark, each on its own orbit. Here is the same thought with the machinery removed. We long for one another, and we hold back, both at once. He asks why three times, and the earth goes on turning.
+Q7
+C|Wells are everywhere in Murakami. People climb down them to think. A bucket brings up a leaf, a coin, a little cold water, and from these we guess at the depth. It is a good correction for anyone who believes that they know precisely what their husband or their daughter is feeling.
+Q43
+C|Two friends, or two lovers, stand at what one of them considers a comfortable distance, and the other feels abandoned. Nobody has done anything wrong. A great deal of hurt has this simple shape, and it might be spared if only one of them would ask, "Is this too far?"
+Q33
+C|He says very little here, and leaves it to us to draw the conclusion. If pain differs from one person to the next, then "I know how you feel" is almost never true. "What is it like for you?" would be better. Scars, unlike wounds, can at least be shown.
+Q16
+C|Some things need solitude and some need company, and we usually confuse the two. We ask for advice when we ought to be sitting quietly, and we suffer alone what could have been carried by two. He speaks of the right amount, like a cook, since no one else can taste it for you.
+Q42
+C|He has moved house, taken a new job, got on a plane, and the same gap was waiting at the other end, already unpacked. The last sentence makes something unexpected out of it. If the lack goes everywhere with me, then perhaps the lack is what I am, and we may as well get acquainted.
+Q40
+C|It is asked casually, the way one asks for a light. Nearly everyone will say yes. What the question knows, and Murakami's travellers discover, is that the two halves come apart. A different place can be had for the price of a ticket. The different self tends to miss the train.
+Q41
+C|We hope that each discovery about ourselves will add up, like pieces in a puzzle. He suggests that they subtract. The more I find out, the less I resemble the simple person I thought I was at twenty. It may not be a failure. It may be what knowing somebody well is like.
+S|Two hearts
+Q11
+C|He begins with an old idea, that we love whoever holds our missing piece, and draws from it something less usual. That is why lovers are a little sad even when all is well. It is like standing in a room you used to live in, glad to be there and aware that you had gone.
+Q9
+C|Starlight reaches us from a past in which the star was certainly burning. Now, who can say? Somebody is looking at a person in the same room and feeling that same doubt. The final turn is the honest one. The light may have outlived its source, and it is still the realest thing in sight.
+Q32
+C|Lovers who are apart have always looked at the same moon. Murakami tightens the old device into a line, like a fishing line, running from one person up to the moon and down to the other. There is no need to shout or to hurry. One only has to draw it in, quietly.
+Q57
+C|He is wondering whether it would have been better for two people never to meet again and to keep the longing. The flame is tiny and has to be sheltered with both hands. We can see the danger of reality's wind. We may also wonder, as he does, whether a flame kept so safe will warm anyone.
+Q31
+C|We suppose that people are joined by what they have in common, a love of the same music, an agreeable evening. He thinks that the lasting bonds are made lower down, where each has been hurt. It is a thought from Tsukuru Tazaki's long journey back to the friends who had hurt him.
+Q47
+C|The usual advice is to love yourself first. Murakami has it the other way about. We learn it from outside, in someone's arms, from the look on someone's face, and only afterwards can do it unaided. He calls these acts simple. He does not say that they are common.
+Q46
+C|Two facts are placed side by side: the wound will not close, and we cannot spend our lives watching it. Neither cancels the other. There is respect for the injury in this and also a hand under the elbow. One may get up, still hurt, and see to the kettle.
+Q37
+C|Someone is crying hard, and an observer explains that there is no need for alarm. The danger lies in the opposite case. Feelings that are not let out do not go away, he says, they set, like plaster. It is a useful thing to know when a friend's tears make us want to stop them.
+Q53
+C|A man sits with a cat asleep in his lap and feels its heart under his hand. His own is going too, more slowly. Two small clocks are spending the time they have been given. The word "earnestness" is the making of it. Neither of them, it seems, is wasting any effort.
+S|The labyrinth inside
+Q38
+C|This is explained in Kafka on the Shore to a boy who is about to walk into a forest. The first labyrinths, he is told, were modelled on the body. So the way into the trees and the way into yourself are one path, which explains why some landscapes frighten us for no reason.
+Q35
+C|Dreams have no edges, and so we can walk through one another and come to no harm. Then the prose starts to stammer, reality, reality, as if knocking its shin on the furniture. That is his joke, and also his definition. The real is whatever does not get out of the way.
+Q44
+C|A map of nowhere, drawn with perfect calm. In that place emptiness and substance overlap and nothing has gone by, since it is always coming round again. The details that linger are the signs that no one has read and the chords no one has heard. It might be where novels are before they are written.
+Q26
+C|To sleep through time, as we might a dull journey, is what we should like, and it cannot be done. Yet he adds that one must still travel to the edge of the world. There is something that can only be done there. We are not told what. He supposes that you will know when you arrive.
+Q50
+C|It is comfortable to imagine knowledge as a lamp and ignorance as the dark around it. For him they are joined at the hip and share a bloodstream. Each new thing we know has its unknown brother attached. The state of confusion is therefore not a problem on the way to understanding. It is the address.
+Q51
+C|No one has ever seen their own face, only pictures and reflections of it. We trust the glass because it has not let us down so far. He says the same of what we believe about our inner life. It might be accurate. The remark "but that is all" shuts the case very quietly.
+Q15
+C|What makes pain intolerable is often not the amount but the suspicion that it is for nothing. Someone in labour, or in training, or at a bedside, can bear a great deal. The condition is a large one, all the same. Meaning cannot be ordered in, and there are pains that arrive without it.
+Q45
+C|An odd old man says something of this sort to the hero of The Wind-Up Bird Chronicle, who has lost his job, his cat and his wife. Most advice is about how to go up. This allows for wells also, and for the still time in between, when nothing is moving and waiting is the work.
+Q34
+C|Water takes the easiest way down. Lives, on the other hand, wander, double back, and spend four years in a town they never meant to visit. He offers it as an observation and not a complaint. The long way round may be the only way that goes past certain things.
+Q30
+C|This may be taken as despair or as absolution. We do our best, we choose our words, and somebody is hurt anyway, as if there had been an appointment. It does not excuse carelessness, for the best efforts are assumed. It only lets down gently those who thought that they could prevent everything.
+S|Words, music, silence
+Q4
+C|A boy alone in a cabin in the woods makes the discovery at night. Silence is not merely what is left when sound has gone. It has a pressure and a grain, and it seems to lean on the ear. City people are often unsettled by it, and then, after a day or two, unwilling to leave it.
+Q24
+C|A joke that has been explained is the plainest example. The information arrives and the laughter does not. He believes that there are more serious things of that kind too, and that a friend who asks "but what did it mean?" may be asking you to break the thing in order to show it.
+Q27
+C|A father says this in 1Q84 and refuses to add to it, naturally. It can sound like a door closing. But some understanding has to be ready in us before any words can reach it, and until it is, more words are only more noise. It pairs well with the previous thought about explaining.
+Q39
+C|This opens his first novel, Hear the Wind Sing, which he wrote at the kitchen table after closing the bar. A writer paralysed by the thought of perfection is let off. So, it seems, is the person in despair. Whatever state you are in, it has some flaw in it, and light gets through.
+Q23
+C|The words belong to someone thinking about music, and about how a flawed performance can come nearer to the heart than a faultless one. They would do equally well for bread, or a marriage. Nobody gets to the good loaf without the many bad ones. They are not failures on the way to it. They are what it is made from.
+Q55
+C|You can feel a room getting warmer in this sentence. Murakami owned thousands of jazz records before he had published a word, and music in his novels does what a stove does. The winter he speaks of is not outside. One had not noticed how cold it was until the needle came down.
+Q10
+C|Tolstoy's famous opening says that happy families are all alike. Someone here gives it a twist: happiness stands for something, while unhappiness is something, one event after another. This is why nobody asks for the details of a good week. Contentment has very little plot.
+Q0
+C|It is said in Norwegian Wood by Nagasawa, a clever, cold student who will not touch an author until he has been dead for thirty years. The remark is a good one, though it comes from someone the novel does not altogether trust. One could read odd books for love, and not in order to be different.
+Q20
+C|The sentence chases its own tail, which is half of its charm. School did teach us something essential after all, and it did so by failing. We learned that there is a limit to what a timetable can hold. It is a lesson that most pupils have grasped by the first warm day of the summer term.
+S|What to fear, what to laugh at
+Q21
+C|In Kafka on the Shore the gentle librarian Oshima says this after a run-in with two self-righteous visitors. The danger, for him, is not any one opinion but opinions with nobody home. Elsewhere Murakami calls such people hollow. The remedy is implied in the first line. It is imagination.
+Q29
+C|There is a time for getting to the bottom of things and a time for stepping over them on the pavement. Murakami's heroes are visited by talking cats and a man dressed as a whisky label, and they generally make something to eat. As a way of dealing with the absurd it has much to be said for it.
+P|Readers who love Murakami often say that they do not quite know what happened in the book, only that they felt less alone while it did. He has written that novelists work by going down into the basement below the basement, where it is dark, and coming back with whatever they can carry. These lines are some of what he brought up.

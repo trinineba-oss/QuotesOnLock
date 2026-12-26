@@ -1798,7 +1798,15 @@ private fun QuotesScreen(
                         }
                     }
                     // A quiet question to think with, inside the card where it reads easily; writing stays on the phone.
-                    if (reflectOn && !simple) quote?.let { q ->
+                    // A quote with a comment of its own carries it here instead, so the line never arrives without it.
+                    val comment = remember(quote?.text) { quote?.let { q -> runCatching { Readings.comment(context, q) }.getOrNull() } }
+                    if (comment != null) quote?.let { q ->
+                        HorizontalDivider(color = MaterialTheme.colorScheme.primary.copy(alpha = 0.2f))
+                        Column(Modifier.fillMaxWidth().clickable(onClickLabel = "Read the comment") { quotePage = q to "About" }.padding(vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text(comment.first, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 3, overflow = TextOverflow.Ellipsis)
+                            Text("Read on ›", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                        }
+                    } else if (reflectOn && !simple) quote?.let { q ->
                         HorizontalDivider(color = MaterialTheme.colorScheme.primary.copy(alpha = 0.2f))
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(

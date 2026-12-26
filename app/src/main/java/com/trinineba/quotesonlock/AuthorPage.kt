@@ -59,6 +59,7 @@ object AuthorPages {
         return runCatching { Essays.all(context) }.getOrDefault(emptyList())
             .filter { e -> e.voices.contains(author) || (last.length > 3 && Regex("\\b${Regex.escape(last)}\\b").containsMatchIn(e.voices)) }
             .map { it.title }
+            .let { found -> runCatching { Readings.all(context) }.getOrDefault(emptyList()).filter { it.writer == author }.map { it.title } + found }
     }
 }
 
@@ -91,7 +92,7 @@ fun AuthorExtras(author: String, all: List<Quote>, book: String?, onBook: (Strin
             PageLabel("In the app")
             RowPanel {
                 room?.let { (route, label) -> PanelRow(R.drawable.ic_menu_book, label, "Read it at length, with notes", first = true) { onOpenPage(route) } }
-                val voices = remember { Essays.all(context).associate { it.title to it.voices } }
+                val voices = remember { (Readings.all(context) + Essays.all(context)).associate { it.title to it.voices } }
                 essays.take(4).forEachIndexed { i, title ->
                     PanelRow(R.drawable.ic_article, title, "Essay · " + voices[title].orEmpty(), first = i == 0 && room == null) { onOpenPage("essays:$title") }
                 }
