@@ -2039,7 +2039,7 @@ private fun QuotesScreen(
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f),
                     ) else Spacer(Modifier.weight(1f))
-                    Box(Modifier.padding(horizontal = 10.dp, vertical = 8.dp)) { FoldWord(folded) }
+                    Box(Modifier.padding(horizontal = 10.dp).padding(top = 10.dp, bottom = 4.dp)) { FoldWord(folded) }
                 }
                 if (!folded) resume.forEach { (t, m, route) -> ResumeRow(t, m) { browse = listOf(route) } }
             }
@@ -2047,19 +2047,43 @@ private fun QuotesScreen(
         // Ten ways in, sorted by what you want to do: read something, learn something, or meet the people.
         // Each subtitle says what you get, not what the thing is called.
         item(key = "d-read") { DiscoverLabel("Read") }
-        item(key = "d-library") { ToolRow(R.drawable.ic_menu_book, "Library", "Whole books and letters, free to read") { browse = listOf("library") } }
-        item(key = "d-essays") { ToolRow(R.drawable.ic_article, "Essays", "Short reads: many voices, one question") { browse = listOf("essays") } }
-        item(key = "d-paths") { ToolRow(R.drawable.ic_explore, "Reading paths", "Short guided journeys, a few minutes a day") { browse = listOf("paths") } }
-        item(key = "d-occasions") { ToolRow(R.drawable.ic_volunteer_activism, "For an occasion", "Birthdays, Christmas, Divali, Eid and more") { browse = listOf("occasions") } }
-        item(key = "d-myths") { ToolRow(R.drawable.ic_auto_stories, "Myths & tales", "%,d stories from around the world".format(remember { repo.bundled().count { it.category?.group == QuoteGroup.MYTHS || it.category?.group == QuoteGroup.FOLKLORE } })) { browse = listOf("myths") } }
+        item(key = "d-library") { PictureWay(R.drawable.bookshop_frame, "Library", "Whole books and letters, free to read") { browse = listOf("library") } }
+        item(key = "d-reads") {
+            RowGroup(listOf(
+                Way(R.drawable.ic_article, "Essays", "Short reads: many voices, one question") { browse = listOf("essays") },
+                Way(R.drawable.ic_explore, "Reading paths", "Short guided journeys, a few minutes a day") { browse = listOf("paths") },
+                Way(R.drawable.ic_volunteer_activism, "For an occasion", "Birthdays, Christmas, Divali, Eid and more") { browse = listOf("occasions") },
+            ))
+        }
+        item(key = "d-myths") {
+            val tales = remember { repo.bundled().filter { it.category?.group == QuoteGroup.MYTHS || it.category?.group == QuoteGroup.FOLKLORE } }
+            val drawn = remember { DayDrawings.of(Discovery.today(), DayDrawings.tales) }
+            SketchWay(drawn, "Myths & tales", "%,d stories from around the world".format(tales.size), Modifier.fillMaxWidth(), wide = true) { browse = listOf("myths") }
+        }
         item(key = "d-learn") { DiscoverLabel("Learn") }
-        item(key = "d-lesson") { ToolRow(R.drawable.ic_today, "Today's lesson", "One idea in two minutes") { browse = listOf("learn") } }
-        item(key = "d-ideas") { ToolRow(R.drawable.ic_psychology, "Great ideas", "%,d ideas that changed how people think".format(remember { repo.bundled().count { it.category?.group == QuoteGroup.IDEAS && it.category != Category.IDEA_THINGS } })) { browse = listOf("ideas") } }
-        item(key = "d-things") { ToolRow(R.drawable.ic_lightbulb, "How things work", "%,d everyday things, explained".format(remember { repo.bundled().count { it.category == Category.IDEA_THINGS } })) { browse = listOf("things") } }
-        item(key = "d-trails") { ToolRow(R.drawable.ic_hub, "Curiosity trails", "Hop from idea to idea · ${remember { Trails.all(context).size }} trails") { browse = listOf("trails") } }
+        item(key = "d-drawn") {
+            val ideas = remember { repo.bundled().filter { it.category?.group == QuoteGroup.IDEAS && it.category != Category.IDEA_THINGS } }
+            val things = remember { repo.bundled().filter { it.category == Category.IDEA_THINGS } }
+            val idea = remember { DayDrawings.of(Discovery.today(), DayDrawings.ideas) }
+            val thing = remember { DayDrawings.of(Discovery.today(), DayDrawings.things) }
+            Row(Modifier.height(androidx.compose.foundation.layout.IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                SketchWay(thing, "How things work", "%,d everyday things, explained".format(things.size), Modifier.weight(1f).fillMaxHeight()) { browse = listOf("things") }
+                SketchWay(idea, "Great ideas", "%,d ideas that changed how people think".format(ideas.size), Modifier.weight(1f).fillMaxHeight()) { browse = listOf("ideas") }
+            }
+        }
+        item(key = "d-learns") {
+            RowGroup(listOf(
+                Way(R.drawable.ic_today, "Today's lesson", "One idea in two minutes") { browse = listOf("learn") },
+                Way(R.drawable.ic_hub, "Curiosity trails", "${remember { Trails.all(context).size }} ways to hop from idea to idea") { browse = listOf("trails") },
+            ))
+        }
         item(key = "d-people") { DiscoverLabel("People") }
-        item(key = "d-authors") { ToolRow(R.drawable.ic_format_quote, "Authors", "%,d voices, with a page for each".format(remember { repo.bundled().mapNotNull { if (it.isIdea) null else authorName(it.author) }.distinct().size })) { browse = listOf(BrowsePage.SEARCH) } }
-        item(key = "d-who") { ToolRow(R.drawable.ic_visibility, "Who read whom", "Who influenced whom, writer to writer") { browse = listOf("connections") } }
+        item(key = "d-peoples") {
+            RowGroup(listOf(
+                Way(R.drawable.ic_format_quote, "Authors", "%,d voices, with a page for each".format(remember { repo.bundled().mapNotNull { if (it.isIdea) null else authorName(it.author) }.distinct().size })) { browse = listOf(BrowsePage.SEARCH) },
+                Way(R.drawable.ic_visibility, "Who read whom", "Who influenced whom, writer to writer") { browse = listOf("connections") },
+            ))
+        }
         if (prefs.raw.getBoolean("start_seen", false)) item(key = "d-start-link") {
             Text(
                 "Not sure where to begin? Start here ›",
@@ -2102,14 +2126,15 @@ private fun QuotesScreen(
                 }
             }
         }
-        item(key = "y-fav") {
-            ToolRow(
-                R.drawable.ic_favorite_border,
-                "Saved quotes",
+        val saved = {
+            Way(
+                R.drawable.ic_favorite_border, "Saved quotes",
                 if (favorites.isEmpty()) "Tap ♡ Save on any quote"
-                else "${favorites.size} saved" + (if (collections.isNotEmpty()) " · ${collections.size} collection" + (if (collections.size == 1) "" else "s") else "") + if (favoritesOnly) " · playing on the lock screen" else "",
+                else "${favorites.size} saved" + (if (collections.isNotEmpty()) " in ${collections.size} collection" + (if (collections.size == 1) "" else "s") else "") + if (favoritesOnly) ", playing on the lock screen" else "",
             ) { favFilter = null; page = Page.FAVORITES }
         }
+        // One card for the places; with collections, they sit straight under the saved quotes they belong to.
+        if (collections.isNotEmpty()) item(key = "y-fav") { RowGroup(listOf(saved())) }
         if (collections.isNotEmpty()) {
             item(key = "y-coll-title") { Text("Collections", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary) }
             collections.chunked(2).forEachIndexed { i, pair ->
@@ -2124,18 +2149,16 @@ private fun QuotesScreen(
                 }
             }
         }
-        item(key = "y-notes") {
+        item(key = "y-group") {
             val n = remember(page, browse) { noteCount(context) }
-            ToolRow(R.drawable.ic_edit_note, "Notes & journal", if (n == 0) "Your thoughts, lists and reflections" else "Your notebook · $n note" + if (n == 1) "" else "s") { browse = listOf("notes") }
-        }
-        item(key = "y-bookmarks") {
-            val n = remember(page, browse) { prefs.readerBookmarks.size }
-            ToolRow(R.drawable.ic_bookmark, "Saved pages", if (n == 0) "Tap ☆ Save page while reading a book" else "$n saved page" + if (n == 1) "" else "s") {
-                page = Page.DISCOVER; browse = listOf("library")
-            }
-        }
-        item(key = "y-mine") {
-            ToolRow(R.drawable.ic_edit, "My quotes", if (custom.isEmpty()) "Add lines of your own" else "${custom.size} added") { page = Page.MINE }
+            val pages = remember(page, browse) { prefs.readerBookmarks.size }
+            RowGroup(
+                (if (collections.isEmpty()) listOf(saved()) else emptyList()) + listOf(
+                    Way(R.drawable.ic_edit_note, "Notes & journal", if (n == 0) "Your thoughts, lists and reflections" else "$n note" + (if (n == 1) "" else "s") + " in your notebook") { browse = listOf("notes") },
+                    Way(R.drawable.ic_bookmark, "Saved pages", if (pages == 0) "Tap ☆ Save page while reading a book" else "$pages saved page" + if (pages == 1) "" else "s") { page = Page.DISCOVER; browse = listOf("library") },
+                    Way(R.drawable.ic_edit, "My quotes", if (custom.isEmpty()) "Add lines of your own" else "${custom.size} added") { page = Page.MINE },
+                ),
+            )
         }
         item(key = "y-evey") { EveyCard { tool = "evey" } }
     }
@@ -2731,7 +2754,7 @@ private fun QuotesScreen(
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    ColorSwatch("System default", null, quoteColor == null) {
+                    ColorSwatch("The theme's own colour", null, quoteColor == null) {
                         hex = ""
                         chooseColor(null)
                     }
@@ -2759,7 +2782,7 @@ private fun QuotesScreen(
                     TextButton(onClick = { customOpen = true }, contentPadding = PaddingValues(0.dp)) { Text("Custom colour…") }
                 }
                 Text(
-                    "On the Classic lock-screen theme, \"System default\" always stays readable.",
+                    "A uses the theme's own colour, which always stays readable.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

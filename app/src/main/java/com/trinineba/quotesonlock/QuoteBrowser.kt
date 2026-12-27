@@ -333,6 +333,7 @@ fun QuoteBrowser(
                         Text(readingText(quote), fontFamily = BookSerif, fontSize = 20.sp, lineHeight = 27.sp, modifier = Modifier.opensQuote { opened = quote })
                         quote.brief?.let { Text("In brief: $it", style = MaterialTheme.typography.bodySmall) }
                         quote.more?.let { MoreAbout(quote.text, it) }
+                        quote.title?.let { SpiritAdvice(it, folded = true) }
                         if (quote.isIdea) ReadAtLength(quote)
                         quote.byline?.let { label ->
                             val name = authorName(label)

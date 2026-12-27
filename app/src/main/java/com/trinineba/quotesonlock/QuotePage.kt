@@ -98,6 +98,7 @@ fun QuotePageSheet(
             ReadAtLength(quote, onGo = onDismiss)
             WhereNext(quote, onGo = onDismiss)
             quote.title?.let { t -> if (Diagrams.of(t) != null) LessonDiagram(t) }
+            quote.title?.let { SpiritAdvice(it) }
 
             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 tabs.forEach { t -> FilterChip(selected = t == tab, onClick = { tab = t }, label = { Text(t) }) }

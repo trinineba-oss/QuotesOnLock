@@ -382,7 +382,7 @@ private fun SoundCard(sound: Soundscape, chosen: Boolean, playing: Boolean, modi
                 sound.note,
                 style = MaterialTheme.typography.labelSmall,
                 color = Color.White.copy(alpha = 0.8f),
-                maxLines = 1,
+                maxLines = 2,
                 overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
             )
         }
@@ -447,7 +447,7 @@ private fun ToneCard(sound: Soundscape, chosen: Boolean, playing: Boolean, modif
         }
         Column(Modifier.align(Alignment.BottomStart).padding(10.dp)) {
             Text(sound.label, style = MaterialTheme.typography.titleMedium, fontFamily = BookSerif, color = Color.White, fontWeight = FontWeight.SemiBold, maxLines = 1)
-            Text(sound.note, style = MaterialTheme.typography.labelSmall, color = Color.White.copy(alpha = 0.8f), maxLines = 1,
+            Text(sound.note, style = MaterialTheme.typography.labelSmall, color = Color.White.copy(alpha = 0.8f), maxLines = 2,
                 overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
         }
     }
