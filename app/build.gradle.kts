@@ -87,6 +87,9 @@ android {
         }
     }
 
+    // The sounds and the recorded voice live in packs/, one folder each, and go into the app as assets.
+    sourceSets.getByName("main").assets.srcDirs(rootDir.resolve("packs").listFiles().orEmpty().map { it.resolve("src/main/assets") })
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
