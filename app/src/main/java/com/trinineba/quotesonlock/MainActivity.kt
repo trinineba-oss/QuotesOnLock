@@ -507,8 +507,9 @@ private fun QuotesScreen(
     // Appearance opened straight from a tab's palette button goes back to that tab, not to Settings.
     var appearanceFromTab by rememberSaveable { mutableStateOf(false) }
     var favoritesOnly by remember { mutableStateOf(prefs.favoritesOnly) }
-    var newText by rememberSaveable { mutableStateOf("") }
-    var newAuthor by rememberSaveable { mutableStateOf("") }
+    val newQuote = rememberDraft(prefs, "quote"); val newBy = rememberDraft(prefs, "quote_by")
+    var newText by newQuote::text
+    var newAuthor by newBy::text
     var page by rememberSaveable { mutableStateOf(if (openUpdates) Page.ABOUT else Page.HOME) }
     var solaceScene by remember { mutableStateOf(false) }
     // Calm and its tools show the calm wallpaper.
@@ -2856,8 +2857,7 @@ private fun QuotesScreen(
                     onClick = {
                         repo.addCustom(newText.trim(), newAuthor.trim().ifBlank { null })
                         custom = repo.custom()
-                        newText = ""
-                        newAuthor = ""
+                        newQuote.clear(); newBy.clear()
                     },
                 ) { Text("Add") }
                 Text(

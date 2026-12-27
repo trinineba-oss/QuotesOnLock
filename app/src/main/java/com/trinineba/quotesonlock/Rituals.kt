@@ -731,15 +731,17 @@ private fun CheckInStep(prefs: QuotePrefs, next: () -> Unit) {
 
 @Composable
 private fun IntentionStep(prefs: QuotePrefs, question: String = "What matters today?", next: () -> Unit) {
-    var text by rememberSaveable { mutableStateOf(Rituals.intention(prefs).orEmpty()) }
+    val writing = rememberDraft(prefs, "ritual_" + question.hashCode(), Rituals.intention(prefs).orEmpty(), hours = 12)
+    var text by writing::text
     StepFrame(
         footer = {
-            TextButton(onClick = next) { Text("Skip") }
+            TextButton(onClick = { writing.clear(); next() }) { Text("Skip") }
             Button(onClick = {
                 if (text.isNotBlank()) {
                     if (text.trim() != Rituals.intention(prefs)) Journal.add(prefs, null, question, text)
                     Rituals.setIntention(prefs, text)
                 }
+                writing.clear()
                 next()
             }, modifier = Modifier.weight(1f)) { Text("Keep it") }
         },
@@ -764,17 +766,19 @@ private fun IntentionStep(prefs: QuotePrefs, question: String = "What matters to
 @Composable
 private fun LookBackStep(prefs: QuotePrefs, next: () -> Unit) {
     val intention = remember { Rituals.intention(prefs) }
-    var good by rememberSaveable { mutableStateOf("") }
-    var differently by rememberSaveable { mutableStateOf("") }
-    var seneca by rememberSaveable { mutableStateOf(false) }
+    val goodThing = rememberDraft(prefs, "ritual_good", hours = 12); val other = rememberDraft(prefs, "ritual_differently", hours = 12)
+    var good by goodThing::text
+    var differently by other::text
+    var seneca by rememberSaveable { mutableStateOf(differently.isNotBlank()) }
     StepFrame(
         footer = {
-            TextButton(onClick = next) { Text("Skip") }
+            TextButton(onClick = { goodThing.clear(); other.clear(); next() }) { Text("Skip") }
             Button(onClick = {
                 val text = listOf(Rituals.GOOD to good, "What would I do differently tomorrow?" to differently)
                     .filter { it.second.isNotBlank() }
                     .joinToString("\n\n") { it.first + "\n" + it.second.trim() }
                 if (text.isNotBlank()) Journal.add(prefs, null, Rituals.CLOSING, text)
+                goodThing.clear(); other.clear()
                 next()
             }, modifier = Modifier.weight(1f)) { Text("Keep it") }
         },
@@ -814,13 +818,15 @@ private fun LookBackStep(prefs: QuotePrefs, next: () -> Unit) {
 @Composable
 private fun WeekStep(prefs: QuotePrefs, next: () -> Unit) {
     val (intentions, good) = remember { Rituals.week(Notes.all(prefs), System.currentTimeMillis()) }
-    var carry by rememberSaveable { mutableStateOf("") }
+    val carrying = rememberDraft(prefs, "ritual_week", hours = 12)
+    var carry by carrying::text
     val question = "What would you like to carry into the week ahead?"
     StepFrame(
         footer = {
-            TextButton(onClick = next) { Text("Skip") }
+            TextButton(onClick = { carrying.clear(); next() }) { Text("Skip") }
             Button(onClick = {
                 if (carry.isNotBlank()) Journal.add(prefs, null, Rituals.WEEK, question + "\n" + carry.trim())
+                carrying.clear()
                 next()
             }, modifier = Modifier.weight(1f)) { Text("Keep it") }
         },

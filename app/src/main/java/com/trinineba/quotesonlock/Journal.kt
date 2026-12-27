@@ -98,9 +98,10 @@ object Journal {
 /** Writing (or editing) a reflection. */
 @Composable
 fun JournalDialog(quoteText: String, prompt: String, initial: String, onSave: (String) -> Unit, onDelete: (() -> Unit)?, onDismiss: () -> Unit) {
-    var text by remember { mutableStateOf(initial) }
+    var text by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(initial) }
     AlertDialog(
-        onDismissRequest = onDismiss,
+        // Tapping outside or going back keeps what was written; only Cancel lets it go.
+        onDismissRequest = { if (text.isNotBlank() && text != initial) onSave(text) else onDismiss() },
         title = { Text(prompt, style = MaterialTheme.typography.titleMedium) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {

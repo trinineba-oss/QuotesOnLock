@@ -456,7 +456,8 @@ class WorryWorker(context: Context, params: WorkerParameters) : Worker(context, 
 fun WorryScreen(prefs: QuotePrefs, onBack: () -> Unit, onStart: () -> Unit, askNotifications: () -> Unit) {
     val context = LocalContext.current
     var list by remember { mutableStateOf(Worries.all(prefs)) }
-    var draft by rememberSaveable { mutableStateOf("") }
+    val kept = rememberDraft(prefs, "worry")
+    var draft by kept::text
     var hour by remember { mutableIntStateOf(prefs.worryHour) }
     var minute by remember { mutableIntStateOf(prefs.worryMinute) }
     ToolScreen("Put the worry down", onBack) {
@@ -469,7 +470,7 @@ fun WorryScreen(prefs: QuotePrefs, onBack: () -> Unit, onStart: () -> Unit, askN
         item {
             OutlinedTextField(value = draft, onValueChange = { draft = it }, modifier = Modifier.fillMaxWidth(), placeholder = { Text("What's worrying you?") }, minLines = 2)
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                TextButton(enabled = draft.isNotBlank(), onClick = { Worries.add(prefs, draft); draft = ""; list = Worries.all(prefs) }) { Text("+ Put it down") }
+                TextButton(enabled = draft.isNotBlank(), onClick = { Worries.add(prefs, draft); kept.clear(); list = Worries.all(prefs) }) { Text("+ Put it down") }
             }
         }
         if (list.isNotEmpty()) {

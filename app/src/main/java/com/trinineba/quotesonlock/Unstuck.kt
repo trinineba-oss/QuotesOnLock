@@ -352,16 +352,18 @@ private fun DoneStage(
     var saved by rememberSaveable { mutableStateOf(false) }
     BackHandler(onBack = onDone)
     if (noting) {
+        fun keep() {
+            val q = finish?.let { (t, _) -> bundled.firstOrNull { it.text == t } }
+            Journal.add(prefs, q, title, note)
+            saved = true; noting = false
+        }
         AlertDialog(
-            onDismissRequest = { noting = false },
+            // Tapping outside or going back keeps what was written; only Cancel lets it go.
+            onDismissRequest = { if (note.isNotBlank()) keep() else noting = false },
             title = { Text("How did it go?") },
             text = { OutlinedTextField(note, { note = it }, minLines = 3, modifier = Modifier.fillMaxWidth(), placeholder = { Text("A few words, for you only") }) },
             confirmButton = {
-                TextButton(enabled = note.isNotBlank(), onClick = {
-                    val q = finish?.let { (t, _) -> bundled.firstOrNull { it.text == t } }
-                    Journal.add(prefs, q, title, note)
-                    saved = true; noting = false
-                }) { Text("Save to Notes") }
+                TextButton(enabled = note.isNotBlank(), onClick = { keep() }) { Text("Save to Notes") }
             },
             dismissButton = { TextButton(onClick = { noting = false }) { Text("Cancel") } },
         )

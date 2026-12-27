@@ -25,9 +25,10 @@ import androidx.compose.ui.unit.dp
 /** Write or change your note on a favourite: why it matters, where you met it, what it reminds you of. */
 @Composable
 fun FavoriteNoteDialog(quote: Quote, initial: String, onSave: (String) -> Unit, onDismiss: () -> Unit) {
-    var text by remember { mutableStateOf(initial) }
+    var text by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(initial) }
     AlertDialog(
-        onDismissRequest = onDismiss,
+        // Tapping outside or going back keeps what was written; only Cancel lets it go.
+        onDismissRequest = { if (text.isNotBlank() && text != initial) onSave(text) else onDismiss() },
         title = { Text("Your note") },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {

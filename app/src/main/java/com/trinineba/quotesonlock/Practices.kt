@@ -217,7 +217,7 @@ fun PracticeScreen(practice: Practice, repo: QuoteRepository, today: Quote?, onB
             else -> null
         }
     }
-    val answers = remember { mutableStateListOf(*Array(practice.questions.size) { "" }) }
+    val answers = practice.questions.indices.map { rememberDraft(prefs, "practice_${practice.key}_$it", hours = 12) }
     val key = "practice:" + practice.key
     DisposableEffect(Unit) { onDispose { if (QuoteVoice.speaking.value == key) QuoteVoice.stop() } }
     BackHandler { QuoteVoice.stop(); onBack() }
@@ -262,8 +262,8 @@ fun PracticeScreen(practice: Practice, repo: QuoteRepository, today: Quote?, onB
         practice.questions.forEachIndexed { i, question ->
             item(key = "q$i") {
                 OutlinedTextField(
-                    value = answers[i],
-                    onValueChange = { answers[i] = it },
+                    value = answers[i].text,
+                    onValueChange = { answers[i].text = it },
                     label = { Text(question) },
                     modifier = Modifier.fillMaxWidth(),
                     minLines = 2,
@@ -276,11 +276,12 @@ fun PracticeScreen(practice: Practice, repo: QuoteRepository, today: Quote?, onB
         item {
             Button(
                 onClick = {
-                    val text = practice.questions.indices.filter { answers[it].isNotBlank() }
-                        .joinToString("\n\n") { practice.questions[it] + "\n" + answers[it].trim() }
+                    val text = practice.questions.indices.filter { answers[it].text.isNotBlank() }
+                        .joinToString("\n\n") { practice.questions[it] + "\n" + answers[it].text.trim() }
                     if (text.isNotBlank()) {
                         Journal.add(prefs, line, practice.title, text)
                     }
+                    answers.forEach { it.clear() }
                     QuoteVoice.stop()
                     onFinished()
                 },
