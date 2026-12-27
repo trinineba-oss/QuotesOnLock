@@ -13,6 +13,10 @@ class PrivacyTest {
         assertEquals(File("../docs/privacy-policy.md").readText(), inApp)
     }
 
+    @Test fun `the policy gives the address the button writes to`() {
+        assertTrue(CONTACT_EMAIL.isNotEmpty() && "write to $CONTACT_EMAIL." in inApp)
+    }
+
     @Test fun `every section of the policy is shown`() {
         val (updated, sections) = PrivacyPolicy.parse(inApp)
         assertTrue(updated.startsWith("Last updated"))

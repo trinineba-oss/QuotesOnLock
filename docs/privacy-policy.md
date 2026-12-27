@@ -1,6 +1,6 @@
 # Quotes on Lock: privacy policy
 
-*Last updated: 25 December 2026*
+*Last updated: 27 December 2026*
 
 Quotes on Lock is a reading and quiet-moments app: quotes on your lock screen, books and essays to read, and calm tools such as breathing, sounds and guided sessions. It is built to keep everything on your phone.
 
@@ -62,4 +62,4 @@ Haven offers gentle companions for hard moments. It is not a replacement for car
 
 ## Changes and contact
 
-If this policy changes, the new version will come with the app and appear on its web page, with a new date. Questions can be raised as an issue on the app's GitHub repository.
+If this policy changes, the new version will come with the app and appear on its web page, with a new date. For questions, write to eveysoft@gmail.com. If you do, the developer will see your email address and whatever you send, and will use them only to answer you and to improve the app.
