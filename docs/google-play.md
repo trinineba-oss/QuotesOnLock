@@ -61,7 +61,7 @@ From the next push, the Play bundle is signed with this key. The build checks th
 - Short description (80 characters) and full description.
 - App icon 512 × 512, feature graphic 1024 × 500.
 - At least 2 phone screenshots (8 is best); 7-inch and 10-inch tablet screenshots help on tablets.
-- Category: Lifestyle (or Books & Reference). Contact email: required by Play and shown publicly.
+- Category: Lifestyle (or Books & Reference). Contact email: eveysoft@gmail.com (required by Play and shown publicly; the same address as in the privacy policy).
 
 The screenshots can be rendered from the app with the Robolectric setup used during development; ask Claude for a set.
 

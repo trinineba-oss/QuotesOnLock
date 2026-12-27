@@ -28,8 +28,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 
-/** Where notes to the developer go. While it is blank, they go to the project's page on GitHub. */
-internal const val CONTACT_EMAIL = ""
+/** Where notes to the developer go. If it is blank, they go to the project's page on GitHub. */
+internal const val CONTACT_EMAIL = "eveysoft@gmail.com"
 private const val CONTACT_PAGE = "https://github.com/trinineba-oss/QuotesOnLock/issues/new"
 
 /** Opens the phone's email app on a new note; with none set up, the address is copied instead. */
