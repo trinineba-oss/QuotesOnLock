@@ -1,0 +1,134 @@
+X8|My son, I carry on|right, boss?
+X37|I have always been consumed|before I die.
+X41|In compassion there are two|become inseparable.
+X47|Whatever we have not desired|take on a body.
+X51|"Don't worry, grandfather|many tears."
+X56|Every integral man|cosmic harmony.
+R|Nikos Kazantzakis|Reading Nikos Kazantzakis|Zorba, an almond tree, and a cry with commentary|3F6C86
+P|Nikos Kazantzakis was born in Crete in 1883, when the island was still under Turkish rule, and learned about freedom from a father who hardly ever spoke. He walked in monasteries and deserts, fell in turn for Christ, Buddha, Nietzsche and Lenin, and wrote a sequel to the Odyssey that's nearly three times as long as the original.
+P|The world knows him through a workman whom he had once met, and who could dance. Zorba really existed, and his name was George. The boss, who's always got a book in his hand and envies him, is Kazantzakis, and he spares himself nothing.
+S|Zorba and the boss
+Q0
+C|They've been sitting by the sea in the evening, and there's nothing there that would cost more than a few coins. "Wretched" is a lovely word for the brazier. He counts the things and stops at four. He says that he "felt once more", so he'd known it before and had forgotten, as one does.
+Q5
+C|It's an old complaint: we find out about happiness when we're looking back. Here, for once, there's a man who notices it in time. "I was happy, I knew that." The boss usually needs a book to tell him what he feels, and he has picked this up from Zorba, by sitting next to him.
+Q30
+C|We go after it as we'd go after a rare bird, up a mountain with field glasses. And it's been scratching about in the yard since breakfast. He says "made to the measure of man", as if it had been to the tailor's. It isn't a grand idea, and he had to go to Crete to have it.
+Q8
+C|Zorba tells of the old man of ninety, bent over, who was planting an almond tree because he lived as though he'd never die. Zorba lived as if he might at any minute. So which of them was right? The boss doesn't know. Both were out of doors, at any rate, and neither had been putting it off.
+Q14
+C|If you've got the time to write, then clearly you haven't been living, says Zorba, and if you've been living you haven't got the time. That's the boss dealt with. "D'you see?" is kindly meant. It took Kazantzakis some years to do it, but he wrote the book, and proved him wrong and right.
+Q4
+C|They have come to the end. The cable on the hill has collapsed, all the money's gone, and they've been laughing and dancing on the beach. Zorba likes the boss and tells him what's missing. He has everything but a little madness. The rope that he's talking about may be long, but it's a rope.
+Q7
+C|"Life is trouble": we'd expect him to go on and advise caution. Zorba undoes his belt. Death's the only place where one is left in peace. A widow has been looking at the boss in the village, and he'd rather read. Zorba can't bear to see it.
+Q11
+C|Zorba has done some foolish things in his time, he once cut off a finger since it got in his way at the potter's wheel. He says it as though he were recommending a hat. It isn't that folly is good. It's that a person without one has been standing outside all his life, holding other people's coats.
+Q18
+C|Zorba looks at a man as he'd look at a mill. In at the top go bread and radishes, and out come dreams. He's not got a theory about the soul. He just finds it a very remarkable machine. After a good dinner there's hardly a better argument against despair.
+Q39
+C|This is the boss on himself, and it's unsparing. Between a woman and a book about love he'd have picked the book. Those of us who read will wince. He'd noticed that when he was talking with people nobody else was there. It's what makes him go into a café at dawn, and that's where Zorba finds him.
+Q50
+C|Zorba sees a mule, or a glass of water, and stops short, as though somebody had just invented it. Children do it, says the boss, and great poets. We have seen it all before. "They do not really see it, they create it" goes rather far, but at seven in the morning one can almost do it.
+Q52
+C|An old man ought to be calming down by now. Zorba's in his sixties, with dyed hair, and he's furious about it. Conquering the world will mean, in his case, a few more dances and a disastrous engineering project. It's a cheering sentence to have by one on a birthday.
+Q2
+C|God goes about in disguise, says Zorba, as a glass of cold water, or as a child on your knee, or a good-looking woman, or just a morning walk. The trick's to recognise him. It would shock a bishop, and did. It can also make quite an ordinary day feel a little like a game of hide and seek.
+Q42
+C|Deep down the roots all run together, he says, and that's one of those things you only know at certain times, in company, late. He uses the word miracle about life itself. In daylight we're separate trees and drop our leaves on each other's lawns. It does no harm to have seen underneath.
+Q37
+C|He's quite happy where he is. He says so. And he'd still like to go, since there's so much of it and he'll be dead some day. To "touch and see" are a child's verbs. Those who always want to be off somewhere are asked what they're running from, and sometimes it's nothing at all.
+S|A cry, and a commentary
+Q25
+C|He'd written novels, plays, travel books and thirty-three thousand lines of verse, and he said that they were all footnotes. There had been a cry. He doesn't say what about. You can hear it in all of them if you listen, and it does make them rather loud.
+Q26
+C|He gives us his whole life in a line, and it's a war. "Merciless" is meant for both sides. He loved figs and the sea and women, and he fasted in a cell on Mount Athos. In him these two never made peace. It was tiring for him and it's been very good for his readers.
+Q33
+C|From the island he'd got the hero, and out of his mother's lives of the saints the other one. He'd wanted to be both. The second wish he kept hidden, like something disreputable. We usually go to some trouble to hide our vices. He was embarrassed at having wanted to be good.
+Q24
+C|All those hours at a desk, and the sun had been shining. "Balderdash" is a lovely thing for an author to say about books on page three hundred of one. He'd been thinking of Zorba. It's no use our nodding, since we're sitting there reading it. He'd perhaps like us to go out now.
+Q29
+C|He's gone over his life to see whom to thank. It's travels and dreams, and there were very few people. Zorba was among them, and Homer, and Buddha. It sounds a little cold, until one remembers what a solitary he was. He'd have been the first to be sorry about it.
+Q23
+C|There's homesickness for a village, and he'd got that as well. This other one can't be cured by a ticket. "Incurable" is a doctor's word, and he says it with some pride. If you've ever stood in a dark garden and had a wish to go home, though you were at home, you'll have it too.
+Q17
+C|These are the first words of The Saviors of God, which was his creed. It's dark in front of us and dark behind, and in the middle it is light. He might have called that a tragedy. He calls it "the luminous interval". Everything then depends on whether one looks at the dark or uses the light.
+Q44
+C|Mud and dream make a poor sort of brick. He doesn't deny it. Yet he has got the powers of the universe going round in him, like the sea in a shell. You feel ridiculous saying such a thing, and he went ahead and said it, which is one of the good things about him.
+Q1
+C|It's on his gravestone. He's buried on the wall above Heraklion, since the Church wouldn't have him in a cemetery, and one can see the sea. Anyone can manage not to fear if he has hopes. He's crossed them both out. People climb up in the evening and read it aloud to each other.
+Q3
+C|You could call it a military report. Wounds: many. Position: upright. It says that this is the only thing he knows, and it's quite a lot. A Cretan of his father's generation would have thought that even so much was talkative. There are weeks for which it's exactly the right length.
+S|What the almond tree said
+Q6
+C|You ask a tree about God and it could have said a good many things. It flowers. Almonds do so in January there, when it's still cold and nobody would have asked it to. No one's ever made a shorter sermon. He tells it as a small parable, and he calls the tree sister, as Francis might have done.
+Q10
+C|He'd been to Moscow, Peking and Toledo, and thought that this was luckier than all the rest. An early morning in the Aegean, a boat, and an island coming up. He says "before dying", since he liked to have death in the picture. It sets off the blue.
+Q13
+C|He puts knowledge, virtue, goodness and victory in a row, and then goes past them. At the top there's awe. That's a strange summit for so restless a man, because there's nothing to be done there. He calls it heroic and despairing. It's what is felt by someone who has taken off his hat and forgotten to put it back on.
+Q27
+C|His heart bounds like a calf, and we can see it, all legs. He mentions a sunrise, a painting, a woman and an idea as though they were of the same family. It's how he knows. He doesn't ask whether it'll last, or what it is for. A farmer's son knows a calf when he sees one.
+Q21
+C|You go to look at a beautiful thing, and it looks at you. He finds no kindness in its eyes. Rilke had felt the same in front of an old statue. It isn't telling us that we're ugly. It wants to know what we've been doing with our time, and won't take an excuse.
+Q49
+C|This is about Knossos, or a ship, or a jug from a Cretan workshop, on which somebody has painted an octopus. The people who had made it needed something to put the oil in. He liked it that they had not kept beauty in a separate room. It went out to work with everyone else.
+Q22
+C|Two people come back from the same week in Greece, and one of them has seen some stones. The perfect traveller, he says, makes the country as he goes along. He wrote books about Spain, Japan and England, and the people who live there may have been surprised. They'd have liked to visit it.
+Q12
+C|There it is, the best thing in the world, and there's too much of it. He doesn't tell us what it was he'd understood. It's credited to him everywhere, usually without saying where it's from. We'll each of us have our own idea of what our honey is.
+S|Wings, and the abyss
+Q46
+C|Wings aren't given to those who are sitting comfortably. You have to have got to the edge, and it's got to be a real one. It may be true. It's a dangerous thing to say to young people all the same, and those who have been there and come back might put it a bit differently.
+Q35
+C|It's a short definition of life on earth, and there's a colon in it like the click of a latch. Jesus says it in The Last Temptation, and he's thinking of something that itches between the shoulder blades. If you've ever watched somebody becoming more than he'd been, you will see what is meant.
+Q20
+C|You pick your road, and then it's your duty to go to the end of it. Hope will take us a part of the way. Beyond that there's something which can't be hoped for, and yet you don't get there without having hoped. He liked climbing, and mountaineers will follow this quite easily.
+Q15
+C|He was always throwing over one great love for the next, and each time he felt that he'd got free. Then he asks himself whether it wasn't just a better class of chain. The question's in Zorba. He never answered it. It speaks for him that he should have noticed.
+Q56
+C|Something in the middle holds everything else in its circle. For some it is love, he goes on, and for others it's knowledge, or gold. If you knew what yours was you'd be able to explain a great deal, including last Thursday. "Find or invent" is honest. He doesn't mind which.
+Q47
+C|Somebody who doesn't get what he wants can blame the world. He won't let us. We didn't want it enough. It's hard and it's frequently unfair, and there are people who've bled for a thing and not got it. He's talking about himself, though, and to himself, and there it's a spur.
+Q53
+C|You'd expect him to say courage or passion. It's discipline. He got up at dawn, ate very little, and wrote until dark. Strength and desire pull in different directions, and something's got to hold the reins. Without it, he thought, all that fire would've been good only for a blaze.
+Q9
+C|The roof's come off, and he's almost pleased. Now we'll see. Somebody very strong is against us, it may be God or it may be the Devil, one can't tell from here, and we're still standing. It's what Zorba feels on the beach. It wouldn't do for every day.
+Q34
+C|A young man who wants to put the whole world right is going to be disappointed, and he's to be congratulated. "Woe" is for the other one, the sensible fellow who began by looking into the pension. He was over seventy, and hadn't got sensible. He never did finish remaking the world.
+Q31
+C|A philosopher would turn pale. If it gives you wings then it's true, he says, and if it clips them it is false. It'd let in a lot of nonsense. But he isn't talking about whether the shop's open. He's talking about what one lives by, and there one does tend to judge by whether it can get off the ground.
+Q32
+C|When everybody's in despair he hopes. When they all start to hope, it makes him uneasy. He hasn't got a telephone line to heaven, he only knows that it goes round. This takes some of the mystery out of being a prophet and leaves the difficulty, which is to say so at the wrong moment.
+S|One, and not two
+Q41
+C|He counts. In compassion there are two, he says, and in kindness as well, somebody's up and somebody's down. And then in love there's only one. Francis tells this to Brother Leo. We couldn't keep it up for a whole day, and most of us will recall an hour or so.
+Q28
+C|The only way to be saved is to save someone. Then he considers how that generally turns out and he adds, just in time, that trying's enough. "Even that is sufficient" has been a great comfort to nurses, teachers and parents. He takes the result out of it and leaves the arm around the shoulder.
+Q45
+C|Jesus is looking at a crowd of people who are shouting at one another. If they only knew that they're brothers! He sees the party that there'd be. It isn't said in sorrow, or not only. He can already hear the glasses. They'd have been ashamed of themselves, and somebody would've sent out for more wine.
+Q36
+C|Judas wants the Romans out, and he has a knife. In Kazantzakis he's the strongest of the disciples and the closest friend. Jesus says to him that they're within. It's an old argument, and neither of them is a fool. You'd have to change both, and it's a question of which to do on Monday.
+Q38
+C|There are two doors next to each other, and they're both the same green. We'd like it if somebody had put up a sign. It's said in The Last Temptation, and that is what the entire book's about. The worst temptation looks like a house with a wife and children, and it looks like a blessing.
+Q48
+C|Love doesn't mind where there has been a fire. It takes off its shoes. It's a strange, almost playful thing to say in that solemn book. One thinks of people who'd been quite certain that they were done with all that, and who are seen one evening going for a walk.
+Q55
+C|He'd hated someone, and he watched it change, and he gives the stations in order as if it were a railway: understanding, mercy, sympathy. The last stop's love. "Tangibly" is the word of a man who's touched it. He was astonished. He doesn't tell us that it always runs on time.
+Q40
+C|In Homer the dead come up to the trench and have to drink blood before they're able to speak. He's moved the trench into the heart. We feed them. The ones whom we loved most take most, and that's why we are so tired. It's a savage picture of mourning and also a faithful one.
+Q43
+C|There's truth, and there's something that comes before it. He was brought up to be severe, and it must have cost him something to write it down. What that duty is he leaves to us. Anybody who's sat at a bedside and been asked a direct question will have a good idea.
+Q16
+C|Fire burns, and a woodcutter strikes. Each does what it's there for. The heart isn't being noble then, it is simply going about its business. The words are often passed round under his name, and one can't always find out from where. It has the sound of a folk song.
+S|The search for God
+Q54
+C|Francis has been walking for years, and it occurs to him that what he's looking for may be the looking. Pilgrims often say that about the road. It starts with "who knows" and "perhaps", and so nobody need be burnt for it. The Church did threaten to excommunicate the author, more than once.
+Q57
+C|We're used to being the children. He turns the family tree upside down, and God's what we may one day bring into the world, all of us together. It's a lot of responsibility. It would mean that he's still very small, and that one ought to be careful with him.
+Q58
+C|Here are three prayers of a bow. The first is afraid of rusting in the corner. The second's afraid of being used too hard, and most of us are there. And then there's the third. "Who cares if I break!" was his own, and he put it at the front of his last book, as though he'd made up his mind.
+Q19
+C|Whichever way it goes, someone's looking after him. You could take it for blind faith, or for a sly joke about people who always know what God has in mind. In Crete it might be both. What's certain is that nothing can now happen to him that he wouldn't be able to explain.
+Q51
+C|An old man's watching the river and sees his life go by. The young one says that it knows the way, all of them go to the sea. That's a nice thing to say. The old man has thought about it for longer. It's in a novel of the Greek civil war, and there had been a great deal of salt.
+P|He asked God for ten more years so as to be able to finish. He'd have liked to stand at the street corner, his wife relates, and hold out his hand to passers-by: a quarter of an hour, please, from each of you. He died in Germany in 1957, at seventy-four. When they brought him home a huge Cretan in boots and breeches helped to lift the coffin into the ground. He might have been sent by Zorba.

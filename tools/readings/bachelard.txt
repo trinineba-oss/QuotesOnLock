@@ -1,0 +1,95 @@
+X1|Memories of the outside|poetry that was lost.
+X3|Maybe it is a good thing|time to achieve it.
+X7|I think I am reading|right to be young.
+X8|If one were to give|entire life.
+X12|To go upstairs|found in words.
+X14|Immensity is within|a world that is immense.
+X15|In my Paris apartment|acacia tree."
+X27|At times we think|stability
+X30|And all the spaces|remain so.
+R|Gaston Bachelard|Reading Gaston Bachelard|A house with a cellar and an attic, and somebody dreaming in it|9A6B3F
+P|Gaston Bachelard came to philosophy by the back stairs. He'd worked for the post office, taught himself mathematics and physics, and then taught science at a school in the small town where he was born. He was a widower with a little daughter. In the end he was a professor at the Sorbonne, with an enormous white beard.
+P|He'd made his name with strict books on how science thinks. Then it struck him that a fire in a grate isn't only combustion. He began to collect what poets say about water, nests, drawers and corners, and to think about it as he had about physics. These books were written by a happy reader, and one becomes one oneself in going through them.
+S|The house
+Q0
+C|An estate agent would mention the roof and the heating. For Bachelard the best thing about a house is that one can sit in it and look into the air. It keeps the rain off a dreamer. If one sees it like that then the window seat isn't wasted space, and neither is the afternoon that's been spent on it.
+Q11
+C|We should be scattered otherwise, he believes. It rains on us, things happen to us, and there's this place that says "stay" and "again". He calls it a body and a soul. Before we'd been thrown out into the world, as other philosophers like to put it, we had been laid in the cradle of a house.
+Q24
+C|Thoughts, memories and dreams don't usually sit at the same table. The house brings them together, and what holds them there is daydreaming, of all things. He says "I must show", like a teacher with chalk on his sleeve. And one's own staircase comes into one's mind, the third step that creaked, and he's already shown it.
+Q13
+C|A box has length and breadth and height. As soon as somebody's lived in it that's no longer enough. There's the corner where one used to sulk. Nobody can measure how large that was. Those who've gone back to a childhood home and found it so small know that it wasn't the tape measure that had been wrong.
+Q3
+C|One ought to have a house for later on, he says, with a garden, and one should take good care never to build it. If it were finished one would only have serious thoughts in it. It's a delightful excuse and rather a wise one. The plan's in the drawer, and the verandah's been getting longer every year.
+Q35
+C|A bird's nest is never quite ready, and nor is ours, nor the world. You might find it annoying. He takes it as permission. There's always another twig, and it's the imagination that goes and gets it. It would be good to think of this when one's looking at the half of the hall that hasn't been painted.
+Q25
+C|The kitchen was pulled down long ago, and it's still there that we meet everybody. Where are they living, now that the house is gone? He puts it as a question, and wouldn't like us to answer it too fast. One could draw the plan, with each cupboard, and would be amazed at how much one's hand knows.
+Q1
+C|What happened to us outdoors will never have that sound, he says. When we think of home we aren't historians. We add something, and we're not lying. It's a poem that got lost and that shows through in this way. After reading it one's rather more patient with an aunt who tells it differently each Christmas.
+Q8
+C|All the doors that you've closed and opened, and those that you'd like to open again. He doesn't develop it any further. One's own begin to come up by themselves: a white one with a handle that was too high, a glass one, somebody's back. He's right, it would be the whole story.
+Q34
+C|He's come to chests and caskets. If you hide something then you've put part of yourself in there with it. "Silent as the grave", people say, and boast about it. One thinks of tins that children have buried in the garden. They've long forgotten what was in them, and still know exactly beneath which tree.
+Q27
+C|You believe that you remember your life in time, and it's really rooms. That summer is a balcony. Space, he says, has got little cells in it like a honeycomb, and time's been pressed into them. If you'd like to have an hour back, don't look at the calendar. Go and stand where it was.
+S|Corners, noises, solitude
+Q15
+C|A neighbour's hammering at an impossible hour. One could bang on the wall. The philosopher thinks of his garden in Dijon and decides that it's a woodpecker. He gives it as his own tried and tested method. It must be the most charming thing that's ever been written about living in a flat, and it does work, for about ten minutes.
+Q30
+C|There were rooms in which we were lonely. We've suffered in them, and we've also been rather glad. They don't fade, he says, and that's because we don't want them to. One wouldn't give up that attic, in spite of everything. It'd be like tearing out the only page that one had written oneself.
+Q14
+C|Life makes one careful, and one pulls oneself in. Then you're alone and sit still, and it starts to spread again. We needn't go to the ocean for it. The largest thing that we've ever been in, he claims, is this, with the eyes half closed and the tea going cold.
+Q5
+C|"Transports" is what trains do. A daydream needs no ticket, and a moment later one's in a place that has infinity stamped on it. He takes it entirely seriously, as he had once taken the atom. Teachers have always called on the boy who was looking out of the window. Here's one who'd have liked to know what he saw.
+Q17
+C|It had been out for years, one thought. A bit of wind, a tune, somebody running across a yard, and there it is, burning as brightly as anything. He doesn't warn us about it. One ought to have some dry wood lying ready. It's never too late to be found by it.
+Q18
+C|He sees childhood as water, coming out of the dark, and in no hurry. And there was not only one. We'd begun as so many people, he cries, the sailor, the nun, the one who talked to snails. They were springs, and they did run. It's a lovely "nevertheless", for all those whom we didn't become.
+S|Water and fire
+Q9
+C|It isn't your river and it hasn't got a name. You sit down beside it, and it knows everything already. He'd grown up among streams, in Champagne, and he said that he couldn't sit by one without falling into a deep reverie. One spring's like another. That's the reason why one can be at home by any of them.
+Q33
+C|He turns the arithmetic round. If you add up all of the ordinary days you won't get the person. It was three or four odd ones that did it, a night by a lake, perhaps, or a dog. One could write a different kind of curriculum vitae in this way, a very short one, and nobody would be able to file it.
+Q31
+C|People, it's said, discovered fire because they were cold. He doubts it. They'd have been rubbing two sticks for some quite other reason, out of pleasure, and there it was. Need gets us through the winter. But the flute, the cake and the hat were all made by somebody who didn't have to.
+Q23
+C|He's writing a scientific book on fire, and what he'd like best is for us to laugh at ourselves. Nobody gets any further without it, he says, in the laboratory either. He'd have shown how learned men had for centuries mistaken their own feelings for chemistry. The joke's always on us first. That's the method.
+S|A dreamer of words
+Q7
+C|He's reading, and a word gets in his way. It starts to stretch, and throws off its meaning like a coat that's been too heavy. Now it can be anything, it's young again. The page has been forgotten. We call it being distracted. It is quite possible that it's what words have been waiting for all day.
+Q12
+C|A word has got a cellar and a loft, and on the ground floor there's a shop. Most of us never go beyond the counter. If you go down you'll find old roots, and if you go up there's a view and hardly any furniture. Take the word "window", for instance, and see how far you get.
+Q28
+C|Poets run up and down the stairs in the words, and no one minds if they overdo it. Why should a philosopher have to stay on the ground floor? He's complaining about his colleagues, very politely. One can see him with a foot on the first step, looking round to see whether anybody from the faculty's about.
+Q4
+C|There's a bud, and it's trying to be a twig. He is sure that it isn't the writer who's dreaming, it's the pen. That takes a weight off one's mind. The white page, which has terrified so many, gives us a right here. One could write that at the top of it, and then it wouldn't be blank any more.
+Q32
+C|Say it: round. He's right, the mouth goes round, and so does the breath. A professor of the philosophy of science has got to the last chapter of his book and he's sitting there saying "round" to himself, delighted. It's one of those things that you can't read without trying, so it's best not done on the train.
+Q36
+C|He lets his thoughts off the lead, and they run to the letter A. It starts as a sigh and it doesn't stop at the horizon. In French it works a little better, he had words like "vaste" in his ear. But every singer knows it. When the doctor wants to look right down inside us he asks for the same one.
+Q29
+C|Friendships grow without one's noticing, and he says that words do as well, if somebody's fond of them. One syllable makes a loop, and there it swells like a bud. It's not to be found in any dictionary. One only knows that there's a word that one has liked since childhood, "lantern", perhaps, and that it's got fatter.
+S|The happy reader
+Q22
+C|He'd like a basket of new books to come down from heaven every day. It is a prayer, more or less, and further on he does ask: give us this day our daily hunger. Up there, he supposes, it's one huge library. Borges had the same idea. They'd probably be sharing a table by now and would not be saying much.
+Q10
+C|Nobody talks about it. We're reading, and secretly we have been writing along. "I'd have put it like that as well, if only I'd thought of it." He takes this envy as something quite tender. All who love to read, he says, have got it tucked away. It's been found out now, and one feels oneself blushing.
+Q19
+C|They'd learn something, he sighs. He'd done it himself, rather late, and it had cost him part of his reputation. For a certain feeling about corners there's no treatise, and there is a line of Rilke's. The exclamation mark's directed at the shelves next door. Nobody there had yet heard it.
+Q21
+C|When we're unhappy we read unhappy books, and it helps. Like cures like, in tiny doses. He's not a doctor, and says it with a wink. Whoever's been reading a sad novel under the blanket all weekend can now call it a treatment. The side effects are few, and on Monday one's generally able to get up.
+Q2
+C|It takes ten words and it's quite true. Somebody says something about the moon that nobody has said before, and then one goes outside and there's another moon. He doesn't mean that poets decorate things. Each time, the world starts over. That's the reason why one ought not to use the old ones for too long.
+Q6
+C|If you love somebody you're never through with telling them. He thinks that it goes better if one's done some dreaming beforehand, each for oneself. Two solitudes get something ready for each other, as one does before a visit. It sounds shy, and it's quite the opposite of what the magazines recommend.
+S|How images work
+Q37
+C|He needs a rather clinical sentence for it: something leaps up on the surface of the mind. It has causes, and they've not been looked into. But he's fascinated by the leap. A psychologist would like to know where it comes from. He'd first like to have jumped, together with the reader, and to hear how it landed.
+Q16
+C|The sea, a tower, a lamp in a window: you never see these for the first time. There's a legend in them, and a depth in which everybody has been dreaming, and only then comes one's own bit, he says, and adds some colour. That may be why one's holiday photographs of it are always so disappointing.
+Q20
+C|It doesn't ever stop, it gets richer by spending. He'd like to explore this wealth, as others go to the Amazon. Nobody owns it, and what's more it can't be taxed. If one wanted to know what someone's worth then one might ask what he sees when the light has just been turned off.
+Q26
+C|One has learned everything there is to learn about it, and then one's got to forget it, or the picture won't get painted. He calls it not-knowing, and it lies on the far side of knowledge. Beginners oughtn't to use this as an excuse. He'd say it with a smile: first you must have something to go beyond.
+P|He died in Paris in October 1962. His last book is about the flame of a candle. A solitary man's sitting at his table at night with a blank sheet in front of him, and there's this small light, and it's keeping him company. It's hardly philosophy any more. One closes it carefully, so as not to make a draught.

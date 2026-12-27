@@ -1,0 +1,79 @@
+X1|To love at all|not even to an animal.
+X2|Friendship is unnecessary|value to survival.
+X5|We are half-hearted creatures|holiday at the sea.
+X8|How often|time after time.
+X12|It is easy to say|really trusted it?
+X25|The sweetest thing|been born.
+R|C. S. Lewis|Reading C. S. Lewis|Friends by a fire, a grief observed, and the longing for the mountain|7A4F38
+P|C. S. Lewis was a red-faced, loud-voiced Oxford don who looked, people said, like a prosperous butcher. He taught medieval literature, walked across counties with his friends, and answered every letter by hand. He'd been an atheist till he was past thirty and never forgot what it is like on that side.
+P|At fifty-seven he married a dying woman, and she got better for three years. After her death he filled some old manuscript books with whatever came into his head, and he published it under another name. Friends who wanted to help him kept sending him copies of it.
+S|You too?
+Q0
+C|Everyone can recall the moment. It might have been about a book, or stamps, or a certain way of being afraid. Lewis had it as a boy, when he called on a sick neighbour and saw a copy of Norse myths on the bedside table. The dots in the middle are where the two of them began to talk at once.
+Q2
+C|He puts friendship with the things that nobody has asked for, philosophy, for instance, and art. We'd live without them. Then comes a turn of the wrist, and we see that it's they who make living worth the trouble. In the original he says first that nobody has a duty to be his friend.
+Q20
+C|Of course they will help. He puts it in brackets, since it's not worth talking about. What strikes him is what happens afterwards, which is nothing. No one is in anybody's debt. One goes back to whatever it was that one had been arguing about. It's a mark by which quite a few friendships could be told apart.
+Q21
+C|He has been comparing lovers, who look at each other, with friends, who look at something else. The one takes off its clothes. The other takes off rank and income and what one's father did. In his rooms on a Thursday evening nobody asked, and there was beer, and somebody read aloud about hobbits.
+Q22
+C|When Charles Williams died he found that he hadn't got more of Tolkien, now that there were only the two of them. He had less. There was a way of laughing at Charles's jokes that he'd never see again. It's an argument against jealousy, and it had to be learned at a funeral.
+Q19
+C|There are three kinds of love in his book, and one needs, and one gives. And then there's this, which stands there and holds its breath. It would sooner have seen her and lost her than not to have seen her at all. It's how one may feel about a woman, or about a certain hill.
+S|Mud pies
+Q1
+C|He goes on to describe what will happen to a heart that has been kept safe. It won't be broken. It will turn into something that can't be. Few people have made such a case for getting hurt. "Not even to an animal" is said by somebody who knew exactly what a dog can do to you.
+Q5
+C|One would have expected a preacher to say that we want too much. He thinks that it's too little. We sit there with our mud and someone's offering us the sea, and we can't imagine what he means. He said it in a church in Oxford in the summer of 1941, when the beaches had barbed wire on them.
+Q4
+C|It's his best-known sentence on suffering, and he wrote it at forty-one, from his chair. The picture is vivid: a whisper, a voice, and then a megaphone. Twenty years later he had to find out for himself whether it was true. He never took it back. But he didn't use it again.
+Q3
+C|It's meant for anyone who's ever been ashamed of reading a children's book on the train. If it's only good for ten-year-olds, he believed, then it isn't good. He'd put away childish things, he said elsewhere, including the fear of childishness. The Narnia books came out when he was past fifty.
+Q12
+C|You may say that a rope is strong when you're tying up a box. He asks you to hang from it. This was written when Joy was dead and he was looking down. The faith he'd explained so well to others had turned into a rope. He reports on how it felt, and doesn't tell us yet whether it held.
+S|A grief observed
+Q6
+C|It is how the book starts, and nobody had ever put it like that. He isn't afraid of anything, and still his stomach flutters and he swallows. People who have been widowed for a week read it and put the book down for a moment, since somebody's been there and has left a note. Even the yawning is in it.
+Q10
+C|They had told him to avoid the places where they'd been happy. He tried it, and it made no difference. It isn't here and there that she's missing. It's like the sky, he says. He'd written thousands of pages of prose by then, and he had perhaps never needed so few words.
+Q16
+C|He had always been short of time and now there's nothing else. Sitting down, getting up, lighting something. "Provisional" is the feeling of a railway waiting room, and it isn't clear whether there's a train. One needn't have been bereaved to know it, though that's the surest way of finding out.
+Q11
+C|Misery would be bad enough. But one lives it and at the same time looks at oneself living it, and that makes two. He notes it with some irritation, as a man of letters who can't leave off reading. That he called the book "observed" is explained here, and what it cost him.
+Q9
+C|People want to know whether he's getting over it. After an illness one gets well, he says. After an operation of this kind one may well walk again, though not on the same legs. It's not self-pity. It's a request for accuracy. He'll be learning how to get about for the rest of his life.
+Q8
+C|He'd thought that grief was a state and could be mapped. It isn't one, he finds, it's more like a road, and you come round to where you were. "The same leg is cut off time after time." If you are in it, and someone tells you that you ought to be further on by now, you might show him this.
+Q14
+C|It comes later, when he's a little calmer. You're going along, and round the bend there's something that you've never seen, and it's not always worse. Sometimes, he adds, you wonder if it isn't the very same country that you'd left behind miles ago. He's begun to look out of the window again.
+Q7
+C|He'd known that it was coming, for it's in the contract. The "program" was even read out. He's a fair man and he admits that he's got nothing to complain of. And then it turns out to be different when it's you. That small "of course" is the voice of somebody whose own arguments have stopped working.
+Q13
+C|He'll listen to you if you want to talk about truth, and also about duty. Only don't tell him that it's consoling. It's said with his jaw set. It would be a good thing to know by heart before ringing the bell of a house of mourning.
+Q18
+C|There was no answer when he'd knocked. A door was slammed, he had written, and there was the sound of bolts. After some weeks he wonders whether it hadn't been his own hammering. A man who's drowning gets hold of whoever's trying to save him. It isn't an explanation. It's a "perhaps", and he says so.
+Q15
+C|What he'd taken for God was a picture that he had made himself. It gets broken, and he makes another. Then he notices who it is that keeps on breaking them. It's from the last part of the book. There's something almost like a joke in it, and one feels that somebody's smiled for the first time in weeks.
+Q17
+C|He knew what she was like. Her mind was as quick as a leopard, he says elsewhere in the book, and it missed none of his nonsense. He was enchanted, and he saw through it, and it didn't stop. He calls it a miracle and not just luck. We tend to think that it has to be the one or the other, love or clear eyes.
+S|What is God like, then?
+Q23
+C|We come nearest to him when we're least like him. What's more unlike the Almighty than a cry for help? He's got a whole row of opposites, set out like a chessboard. It turns the ladder upside down on which people have been trying to climb up. One would have to begin by sitting on the floor.
+Q24
+C|A mirror that's proud of being bright is a comical thing. He says that it's easy to agree and that by teatime we've forgotten. "Impossible to realize for long" is typical of him. He's never above his readers. He's with them, looking for his glasses.
+S|Till we have faces
+Q25
+C|Psyche says it to her ugly sister, the night before she's to be given to the beast on the mountain. She has been homesick all her life for somewhere that she'd never been. He had felt it since he was six, when his brother made a toy garden on the lid of a biscuit tin. He called it joy.
+Q26
+C|Clear and thin like water: that was how the Greek slave had taught them to think. The old priest smells of blood, and he knows something else. Lewis gives him his due. It must have been a strange thing to write for a man who was so fond of clear water himself.
+Q28
+C|Orual has loved her sister, and her teacher, and her captain, and she's eaten them alive. She hears it said to her face at last. There's a love that needs the other one to need it. It never notices that it's changed. He was thinking of a mother whom he'd known, and we'd all be able to add somebody.
+Q29
+C|She says it bitterly, and still there's something like pride in it. If we're able to hold so much pain then we can't be small. The gods might or might not have noticed. It's not a consolation. It's more that a person who's been carrying a load for years should be told, by the way, how much it weighs.
+Q30
+C|She has written a long complaint against the gods, and when she's allowed to read it out it's quite short and she hardly knows the voice. How could they have answered? We go on babbling, and it isn't yet our own word. Till then we haven't got a face, and nobody can look us in it.
+Q31
+C|She had only meant to put down how it was. Then the writing began to do something to her. Whoever's thinking of writing his memoirs might like to know. Memory wakes up and doesn't want to go to bed again. "Will play the tyrant" has the sound of an old queen who's met one or two.
+Q27
+C|This is the end of it. Her first book had stopped at "no answer", and she's got no answer now, but it doesn't matter any more. If the person whom you wanted to ask is standing in front of you then you forget what it was. He'd been carrying the story about, he said, since he was an undergraduate.
+P|He died on the twenty-second of November 1963, an hour or so before President Kennedy, so that hardly anyone noticed. He was a week short of sixty-five. His brother found him. On the stone in Headington are words that had been on their father's calendar on the day when their mother died: men must endure their going hence. He would probably have added, in that booming voice, that this wasn't the end of the story, and offered to put the kettle on.

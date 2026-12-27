@@ -139,6 +139,8 @@ fun QuotePageSheet(
             if (QuotePage.SOURCE in sections) Column(Modifier.marks(QuotePage.SOURCE), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 PageHeading("About this line")
                 about?.split("\n\n")?.forEach { Text(it, style = MaterialTheme.typography.bodyMedium, lineHeight = 22.sp) }
+                val reading = remember(quote.text) { runCatching { Readings.comment(context, quote)?.second }.getOrNull() }
+                if (reading != null) TextButton(onClick = { onDismiss(); LibraryLinks.open.value = "essays:$reading" }) { Text("From the essay “$reading” ›") }
                 if (source != null) SourceText(quote)
             }
 

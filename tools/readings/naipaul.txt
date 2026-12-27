@@ -1,0 +1,85 @@
+X4|When you made a noise|more powerful than you.
+X6|How terrible it would|disintegrating and indifferent family;
+X7|What is good forgets|on the wing.
+X8|You stop grieving|walking on ground.
+X10|There had been no precise|Anand's future.
+X18|Mr Biswas saw himself|had a meaning.
+X22|You felt the land taking|there always.
+R|V. S. Naipaul|Reading V. S. Naipaul|A house for a father, and a town at a bend in the river|7B5A3A
+P|Vidia Naipaul was born in 1932 in Chaguanas, in Trinidad, where his grandfather's family had come from India to work in the cane. His father was a journalist who wanted to be a writer. At eighteen he left on a scholarship for Oxford and was desperately unhappy there. He sat down in a room at the BBC one day and wrote a sentence about a street in Port of Spain.
+P|He was a difficult man, and he hurt people, in print and at home, and nobody should pretend otherwise. Many in the Caribbean have never forgiven him for what he said about them. Yet he saw with fearful clearness, and never more tenderly than in the great comic novel about his father. One can quarrel with him all day, and go on reading.
+S|Miguel Street
+Q19
+C|Somebody on the street comes out with it, on a doorstep, in the voice of the place. Bishop Berkeley had needed a treatise. "You just thinking up everything else": there's a laugh in it and something a little dizzy. Philosophy, in Port of Spain, is what one does after the cricket.
+Q31
+C|Popo the carpenter is always busy and never finishes anything. A boy asks what he's making, and gets this answer. One could call him idle, and the street does. But the boy's going to be a writer, and he'll be remembering it, for it's as good a definition as he'll ever get of what he himself does all morning.
+S|A house for Mr Biswas
+Q21
+C|The first chapters have shown us everything, the hut, the unlucky sixth finger, the pond. Then he goes back as a man, and the oilfield has swallowed it all. There's no paper and no wall. Nobody could prove that he'd been a child. The book stands there in place of the witness.
+Q18
+C|He's reading Self-Help in a mud-walled room, full of improving stories about poor boys who invented the steam engine. He's young and he's poor, so far it fits. And then it doesn't. In what follows he wonders what one could possibly invent there. It's very funny, and there's a whole history of empire tucked into the joke.
+Q5
+C|In the big house of his wife's family the poor relations are being kind to each other, in low voices, after the real power has gone past. He sees it and winces, since he's one of them. We've all handed round such little comforts in some corridor. "Ridiculous" is unfair to it, and it's what one feels.
+Q10
+C|When did it stop, the feeling that the city was waiting for him? He can't find the day. It has all moved over to his son, without anyone's having signed for it. Parents will know the moment at which they notice that they have been looking forward to somebody else's life for some time.
+Q6
+C|It's the end of the prologue. He's dying, at forty-six, in a house that's badly built and that he hasn't paid for. How terrible it would have been without it! And worse, he thinks, to have lived and died as one was born, unnecessary and unaccommodated. To be accommodated: it's a thing which one can say of a hotel, or of a human being on earth.
+S|A bend in the river
+Q0
+C|He opens the novel like that, as you'd slam a door. Is it the author speaking, or a shopkeeper who's frightened? People have argued over it for years. "Allow themselves" is the cruel part, for not everyone was asked. It's a sentence that you're supposed to stand up to, and the rest of the book gives you the material.
+Q4
+C|At night on the river you hear your own paddle, and it sounds as if it were someone else's. We aren't used to being so small. He says that the forest and the water are "presences", and leaves it at that. Whoever has once turned off his torch in the country to save the battery will remember this.
+Q22
+C|By day there's a steamer and customs officers. At night the land takes you back, to a hundred years ago, and then to always. The narrator's family has come from elsewhere, he has no claim, and yet he finds it familiar. It frightens him rather more than it consoles him. The river's quite indifferent.
+Q2
+C|We become what we can picture. If nobody has ever shown a child a doctor who looks like her then it's a shorter list. He puts it without heat. "After all" makes it sound as if everybody knew. It'd be worth asking oneself where one had got one's own ideas from, and who had drawn the edge of the map.
+Q8
+C|One's friend explains how to deal with it. Go back often enough and it stops being a garden, he says, it's just ground. He believes that this will set him free. We aren't told that it's true. There's something dreadful about that trampling, and one looks involuntarily down at one's shoes.
+Q9
+C|It sounds as if somebody were teaching a recruit. The past isn't simply behind you, it's lying in wait. "Arm yourself", or it will get you, in a supermarket perhaps, by way of a tune. He's still the friend who believes that one can train for it. One's inclined to think that he has been caught already.
+Q24
+C|Everyone's moving, he says, and only pain comes of looking back. It's the creed of people who have had to leave more than once. One can live by that for a time, and travel light. The man who says it in the novel is always arriving from somewhere, and one wonders whether he's ever been at home.
+Q12
+C|"We had to live in the world as it existed": it could be on the coat of arms of all the small peoples whom the large ones have moved about. He's got no illusions, and he doesn't thank anybody. It's cold comfort. There's a kind of dignity in it, however, like that of someone who's been wearing the wrong size for years without a word.
+Q15
+C|At a party there's a record of a woman's voice, singing about injustice, and it's beautiful. He notices what everybody in the room can take for granted. In order to enjoy it you've got to have been treated fairly most of the time. After that sentence one doesn't listen to protest songs over a good dinner in quite the same way.
+Q17
+C|One day there's a road-block and the next day there isn't. You find yourself taking another street, saying other words, and nobody has decided it. He's writing about a town under a dictator. It's true on a small scale in every house where somebody has moods. "Without always knowing" is what makes one sit up.
+Q25
+C|You'd think that fear can't last. It can, he's found out, if it moves into the background like the noise of a fridge. That everything could go at any moment, one accepts that and does one's accounts. Those who've lived through such years will tell you that it was only afterwards, in safety, that their hands began to shake.
+Q32
+C|Peace is like being well. When you were lying there it was all that you wanted, and now you're cross about the bus. He doesn't blame us. It's only when things are going well that he sees how plain the town is. It might be a sentence for the evening of a day on which nothing's happened.
+S|The mimic men
+Q14
+C|He says that they overwhelm us "by their simplicity". It isn't always because they're right. An idea may be so clear that one doesn't look any further, and it was often that kind for which people marched. The narrator had been a politician. He's writing this in a hotel room, where there's time to consider it.
+Q16
+C|From the ship it was gold. Then you've got off, and it turns into land, with a post office. He knew it from both sides, since for islanders London had been the golden one. It needn't be the end of love. There are people who do quite well with lead, and it does at least keep the rain out.
+Q23
+C|We come to a city for the sake of The City. And then there we are, in a rented room, one unit among others. He calls it a god, and says that one's running after it in vain. You might be living there for forty years, and on some evening, on a bridge, with the lights coming on, very nearly catch it up.
+Q26
+C|A politician with that sort of power can't simply go home and grow roses. There's no staircase, only a window. He borrows the rhythm of the burial service and changes the words. "Fear to fear" is the best of them. One could pin it up in a number of palaces, at about eye level.
+Q29
+C|He's thinking of what we do to our own bodies, and of a cat that won't leave the wound alone. It's got nothing to do with vanity or with sin. It's a habit, and we don't understand it either. If you've ever picked at something that would have healed long since, he's looked over your shoulder.
+S|What a writer sees
+Q1
+C|You can take real facts and lay them in such an order that they lie. In a novel somebody's exposed, and it's the author. "Never" is going a bit far, and he knew that. But it is odd that we should learn more about the Trinidad of those years from a man who had been made up than from the reports of the governors.
+Q3
+C|You read a book, and now you know what you don't know. With each one the hole gets larger. It's meant comically, and it's kindly meant. It's the only sort of ignorance of which one can be a little proud.
+Q7
+C|What's good has forgotten its models. That's why we don't recognise it straight away, it isn't wearing the uniform. We've got to catch it "on the wing", he says, like something that's flying past and won't come again. It's said about literature. It could also be a hint about how to look at a new colleague.
+Q20
+C|One lived as one lived, and then one saw oneself through other people's eyes. He means his grandmother's village and the whole of India. "Rage" is what comes of it, and he had known enough of that. It's the price of waking up. Those who've been the centre of the map all along are never presented with that bill.
+Q28
+C|If people only talk in long words then nobody's got a cause any longer. They've still got enemies, though, and those are real. He'd gone to look at revolutions and listened very closely to how people spoke. It works as a test today. When the nouns get longer one ought to check who's standing against the wall.
+Q30
+C|To observe is hard work, and he thinks that most of us are spared it by our opinions. If you don't look you'll have an obsession, and it feels just like an idea from inside. He was accused of having some of his own. It's one of the hazards of making a good sentence, that it comes back and rings one's bell.
+Q27
+C|When someone tells us about his despair then he's still got a hand on the rail. The real thing, he says, hasn't got any words. He was travelling in India and had run out of them himself. It's a reason for paying attention to those who've gone quiet. Ask them. Don't wait for them to find a way of putting it.
+Q33
+C|We believe that ugliness is a question of taste. He sees what it does by the end of each day, to the nerves, to the voice in which one speaks to one's children, and how in the end the rage goes looking for somebody. Architects should have to live for a year in what they've drawn.
+S|Leaving
+Q11
+C|You go, and those who are staying look at the suitcase. You haven't said anything against them. But you're going. He knew it as one who'd got away from a small island at eighteen and was called ungrateful ever after. "A judgement": one could at least write, and say that it wasn't one.
+Q13
+C|When was that, grandfather? Before the flood, or after the wedding. In the stories there were no dates, and nobody had missed them. The past was a sort of pond. To him, who'd spend his life working out what had happened when, it seems strange and also enviable. One could ask one's own people while they're still there.
+P|His father died in Trinidad in 1953, at forty-seven, without having seen a book of his own printed in London or one by his son. They'd written to each other for three years, and the letters can be read. In them the father says over and over: go on, keep your centre. The son went on. He died in London in August 2018, a few days before he'd have been eighty-six, with the Nobel Prize behind him and a long row of enemies. The best thing that he made is a crooked house in St James, with a staircase outside and a man in it who owns his own front door.

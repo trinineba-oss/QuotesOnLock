@@ -1,0 +1,96 @@
+X5|The important thing is not to stop questioning|mystery each day.
+R|Albert Einstein|Reading Albert Einstein|Curiosity, stubbornness, and awe at a world that can be understood|4B6A8A
+P|Albert Einstein was a clerk in the Swiss patent office when, in 1905, he published the papers that changed physics. He was twenty-six. Fame came fourteen years later, almost overnight, and from then on people wrote to him about everything: God, war, children, homework. He answered a surprising number of them.
+P|He is also among the most misquoted people who ever lived. Several of the lines below are things he certainly wrote. Others are only credited to him, and where the evidence is thin the comment says so. It seems the least one can do for a man who cared so much about small truths.
+S|Holy curiosity
+Q5
+C|He said this to a visiting student a few months before his death, in a talk that Life magazine published in 1955. Notice how modest the assignment is. We are not asked to solve the mystery, only to understand a little of it each day. He had done precisely that for seventy years, and it had added up.
+Q3
+C|From a letter of 1952. It may sound like false modesty, but it is closer to a clue. Talent would let the rest of us off. Curiosity does not, for anyone can have some, and "passionately" tells us how much of it he used.
+Q34
+C|He is remembering his own schooling. In the Autobiographical Notes he adds that after cramming for his final examinations he could not think about physics with any pleasure for a year. Curiosity is a plant, he says, and a teacher has two duties to it, a little water and a great deal of room.
+Q6
+C|Children ask why the sky is blue and are not ashamed of it. Einstein thought that scientists and artists were simply those who had been allowed to go on. The word "permitted" is worth keeping in mind. Someone or something usually forbids it, and he was grateful that nobody had succeeded.
+Q37
+C|These words can be seen on a school observatory in California, for which he provided them. A teacher's supreme art, he says, is not to pass on what is known but to wake something. And the thing to be woken is not diligence. It is joy, which will see to the diligence by itself.
+Q22
+C|The story behind it is that a reporter asked him for the speed of sound, and that he did not carry it in his head because it was in the books. The wording has been tidied up since. The point stands. A mind is a workshop, not a warehouse, and needs its floor clear.
+Q42
+C|This comes from the last thing he was working on, a speech left unfinished on his desk in April 1955. A scientist learns early that a tiny error does not stay tiny. He thought the same of public life. Someone who shades a fact that hardly matters has shown you what he will do with one that does.
+Q18
+C|He was writing to a schoolgirl, Barbara, who had told him that maths was hard for her. He did not say that it was easy really. He told her that the trouble she had, he had too, and then some. It is hard to imagine a kinder use of being a genius.
+Q9
+C|From a short self-portrait of the 1930s. Solitude has not changed, only the person in it. When we are young, being alone feels like being left out, and later it can feel like being let off. He says delicious, a word one would use of fruit, which was also not ready until its season.
+S|The mystery that can be understood
+Q25
+C|We are struck by how strange the universe is. Einstein was struck by the reverse: that it makes sense, that marks on paper made in Bern can tell what light will do near the sun. There was no reason that he could see why it should. He never got over it, and he did not want to.
+Q2
+C|He wrote it in 1930, in an essay on how he saw the world. People often suppose that science drives mystery out. For him it was the cradle, the place where both art and science were born and slept. Those who can no longer pause to wonder, he goes on, are as good as dead.
+Q28
+C|From the same essay. We arrive without having been told why and will leave before we have found out. He does not pretend to know more. Yet at times, he says, one seems to make out a purpose, and for him it lay close by, in other people, and above all those on whose happiness his own depended.
+Q31
+C|He sets the two halves of a scientist's conscience in one sentence. Everything we know is a child's drawing beside the thing itself. And the drawing is the most precious thing that we possess. To hold only the first leads to despair, and only the second leads to arrogance.
+Q35
+C|From a lecture of 1921. A theorem about perfect triangles is quite certain and there are no perfect triangles. As soon as we point the mathematics at the world, certainty leaks out. It might have troubled someone else. He found it a clear statement of where the work begins.
+Q26
+C|His oldest friend, Michele Besso, had died, and Einstein wrote this to the family. Besso, he said, had gone on ahead a little, and it meant nothing. He was dying himself and lived only a few weeks longer. A result of relativity has rarely been asked to carry so much tenderness.
+Q29
+C|He was writing to his friend Max Born in 1926. Quantum theory gives odds and not certainties, and Einstein could not believe that nature was a gambler. Most physicists think that he was wrong. It is touching all the same to see so great a scientist listening, against the evidence, to an inner voice.
+Q20
+C|The words were reported by friends, and concern the reach of science. One could write down a Beethoven symphony as pressure in the air against time. Every bit of it would be correct. One would have left out only the music. He loved physics too well to ask it to do what it cannot.
+Q0
+C|He was talking to a journalist in 1929. Knowledge tells us what has been found so far, and its edges are where we stopped. Imagination has already gone round. In his own case it had ridden alongside a beam of light, at the age of sixteen, years before he had the mathematics to follow it.
+Q16
+C|It is thought to come from something he said to his stepdaughter after a bereavement, so it was meant as comfort as well as method. When people and events had stopped making sense to him, he looked at something that did not depend on them. A leaf will often do.
+S|God, and what he meant by it
+Q41
+C|A rabbi in New York sent a telegram in 1929 asking, "Do you believe in God?" and this was the reply. Spinoza's God is not someone who listens or punishes. It is the order of things itself. The answer annoyed believers and unbelievers in about equal measure.
+Q40
+C|From a letter near the end of his life. He declines to imagine a person behind the world, but he will not leave the space empty. Awe goes there. "Insofar as" is a scientist's humility: we feel it only as far as our senses reach, and they do not reach far.
+Q30
+C|He speaks of admiration and not of belief, and he finds the spirit in "slight details", not in thunder. A physicist would. The bend in a ray of light was a slight detail, and he had looked at it with what he calls here, without false shame, a frail and feeble mind.
+Q33
+C|He said this in Princeton in 1921, on hearing of an experiment that seemed to refute him. It did not worry him. Nature may hide her secrets well, he meant, but she does not cheat. The remark was later carved over a fireplace there, in German, for others to lean on when their results went wrong.
+Q39
+C|Among all the questions one could put, this is the one that he said truly interested him. Could the world have been otherwise? If the laws of nature are the only ones possible, then even God had his hands tied. It takes some nerve to wonder about it, and he did so with a straight face.
+Q1
+C|This was written for a conference in 1940. By religion he meant something particular, the faith that truth is worth having and that the world can be understood. Without it a scientist would have no reason to get up. Without science, that same faith would set off eagerly in the wrong direction.
+Q32
+C|He wrote this in the 1930s, when books were being burned in the country he had left. Religion, art and science are set out not as rivals but as branches, and the trunk is the wish to be more than an animal that eats and sleeps. Freedom is what he thought the tree was for.
+Q12
+C|A sorry lot, he says, sounding like somebody's uncle. If all that keeps us from hurting each other is a list of prizes and penalties, we are not good but only careful. He thought that decency should rest on sympathy and education. It would hold better there.
+S|A life with others in it
+Q8
+C|He gave this answer to a young people's magazine in 1932. Coming from one of the most solitary men of his time, it has some interest. He had few close ties and he admitted it. Perhaps he could see from where he stood what it was that made the others' lives worth while.
+Q14
+C|An old man is giving advice to a student, once more in that Life interview of 1955. He goes on to define a successful man as one who takes out of life more than he puts in. Someone of value does the opposite. It is a distinction that can be checked at the end of any week.
+Q27
+C|A severe opinion, from someone usually mild. He does not say that such a person is wrong, but that he is hardly equipped for living, like a man setting out to sea who does not believe in water. The sentence starts from pity, "unfortunate", and finds that it is not enough.
+Q24
+C|He wrote this in 1950 to a father whose son had died. We feel ourselves to be separate from everything, he said, and that is a kind of optical delusion, and a prison. The task is to widen the circle. Nobody quite succeeds, he admitted, but the trying is already a part of the freedom.
+Q7
+C|He says few, and one supposes that he had counted. It takes no special instrument to look for oneself, only the willingness to report something that the neighbours have not. It is harder than it seems with the eyes, and with the heart it is harder still.
+Q21
+C|He put it in a letter to his son Eduard in 1930, and the usual English is a fair rendering of it. Eduard was a gifted young man who was starting to be seriously ill. A bicycle stays up because it is going somewhere. A father, far away, was trying to tell his boy not to stop.
+Q19
+C|He told an interviewer this in 1929, and those who heard him play say that it was no affectation. He took his violin with him everywhere. When a problem would not move he would improvise at the piano, make a note, and go back upstairs. Some of physics may have been worked out in the key of G.
+Q17
+C|It was remembered by the man who helped him with his tax return. We may feel better knowing that the person who saw that time bends sat before the same form and was beaten by it. There is nothing in the universe, it seems, so mysterious as what people make up on purpose.
+Q15
+C|A reporter on board a ship asked him for his thoughts about the future in 1930, and this is what he got. It is a neat way to refuse a silly question. It is not bad advice, either, for a person lying awake. The future has never yet been late.
+Q23
+C|He may have wondered this about physics, politics, or merely a dull reception. Someone who holds an unpopular opinion for years has to ask it now and then, and those who never ask it are the ones to be careful of. "Hazy" lets us hear the smile.
+S|Against the drum
+Q4
+C|He wrote these words in 1940, not about himself but in defence of Bertrand Russell, who had been barred from teaching in New York on account of his opinions. People like to apply the sentence to their own case. Opposition does not make a great spirit, unluckily. It is only what great spirits tend to meet.
+Q10
+C|Slightly sharper in the original, a letter of 1901, when he was twenty-two, without a job, and had just found mistakes in the work of a well-known professor. He is annoyed, and he is right. Later, when he had become the authority himself, he called it a punishment from fate for having once despised it.
+Q38
+C|From the essay in which he sets down his beliefs. He is thinking about dictators and how reliably the first is followed by worse. Force needs hands, and the hands that offer themselves are seldom the best. He published this in 1930, and he did not have long to wait for the proof.
+Q36
+C|He compared nationalism to measles in 1929, when many thought it a fine and manly thing. It is an illness of childhood, catching and embarrassing, and we ought to have got over it. He had renounced his German citizenship at sixteen. Four years after the remark he had to leave the country for good.
+Q11
+C|Einstein said it in a speech in 1930. An enforced peace lasts while the arms that enforce it do, and everyone underneath is counting the days. Understanding is slower and there is no parade for it. He was well aware that he was asking for the less exciting of the two.
+Q13
+C|He had written to an American congressman about armament, and this is how the thought has come down to us. To get ready for a thing is to make it likelier, for the neighbours get ready too. He was not naive. He had urged Roosevelt to study the bomb, and he regretted it for the rest of his life.
+P|Einstein died in Princeton in April 1955. There was a page of equations by the bed, with a gap in it. For thirty years he had been looking for one theory to join up all the forces, and he had not found it. When people said that he had wasted those years, he replied that somebody ought to try, and that he could afford to. It might be his best answer to the question of what curiosity is for.

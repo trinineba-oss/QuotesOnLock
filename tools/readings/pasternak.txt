@@ -1,0 +1,66 @@
+X3|Consciousness is a poison|have a crash.
+X4|To belong to a type|grain of immortality.
+X5|You have always been|becomes part of it.
+X9|Oh, how one wishes|sound sleep,
+X17|Your health is bound|physical body,
+R|Boris Pasternak|Reading Boris Pasternak|February ink, a doctor, and a candle on the table|6A7F93
+P|Boris Pasternak's father was a painter who illustrated Tolstoy, and his mother was a pianist. He nearly became a composer, and then nearly a philosopher. As a young man he wrote poems in which the rain, the garden and the furniture all talk at once. During the worst years he lived from translating Shakespeare and Goethe.
+P|He wrote Doctor Zhivago after the war and gave it to an Italian publisher, as nobody at home would print it. In 1958 he was awarded the Nobel Prize, and such a hunt was opened on him that he turned it down. The novel is about a doctor who writes poems and wants to be left alone with those whom he loves, in a time that leaves nobody alone.
+S|February
+Q13
+C|"Get ink" is an order, and so's the next one. He was twenty-two. Slush is roaring by in the street, it's black, and that's meant to be spring. Other poets wait until the lilac's in flower. He goes out in the worst month of them all and takes a cab through it. Crying's no hindrance to writing, one just has to have enough ink in.
+Q18
+C|What's poetry? There follows a whistle and some ice that's cracking. He doesn't explain anything. He's like a boy who's emptying his pockets on to the table, and the last thing to come out is the tears of the universe. You could go on with the list yourself. It'd be a better exercise than writing a definition.
+Q25
+C|It's the end of a poem about a woman with snow on her eyelashes. Who are we, where do we come from? In a hundred years there'll only be some gossip left over from it all, and we shan't be anywhere. For the moment, though, she's standing there, and the snow's melting on her collar.
+S|To be alive
+Q1
+C|Yura's thinking this as a boy, or nearly. Two short sentences and a "but" in between them. One hadn't expected a reply, and in seven hundred pages he doesn't get one. It would be easy to say that the one has to be paid for with the other. He only wonders at it, and that's more honest.
+Q6
+C|A great many people are getting ready. After the exams, after the revolution, it'll begin. Zhivago says no, it's on already. He finds it breathtaking. In a country in which three generations were asked to be manure for the future that wasn't just a piece of wisdom. It was close to being a crime.
+Q8
+C|They wanted to remould life, and spoke of it as if it were clay. It isn't a material, he says, it's doing the moulding itself. He gets quite worked up about it, and the verbs come tumbling out. "Your or my obtuse theories" is fair, for he's put his own in with them. A birch tree would have said the same.
+Q21
+C|He's sitting by the bed of a sick woman who's afraid. You've done it once already, he tells her. You were nowhere, and then you were born, and it didn't even strike you. It isn't doctrine, and he's talking very fast in order to help. She does go to sleep, and she does get better.
+Q5
+C|Your soul isn't in a drawer somewhere inside you. It's in other people, there you've been all along, whenever you'd been kind or had made them laugh. So what's going to change? You'll go on being in them. It's from that same bedside. It would be a good thing to copy out for somebody who has just lost their mother.
+Q3
+C|If you watch yourself falling asleep you'll be awake till morning. He's got a picture for it: a locomotive's got its lamps in front. Anybody who turned them round so as to light up the driver would be off the rails quite soon. It's an excellent prescription, and one shouldn't think about it for too long.
+Q23
+C|You can lay down rules, and they may be quite right. There's always a bit that runs over the edge. He was living in a state which had measured out the cup and wouldn't admit that the tablecloth was wet. It's true of wedding seating plans as well, and of every description of somebody whom one loves.
+Q22
+C|He's writing at night in a snowed-up house with the wolves howling. He'd begun it himself, and after some time it's the language that is going on alone. He says that it doesn't get louder, it gets a current. It's the best hour in the entire book, and there's a stove and a clean table, and it won't last.
+S|Love that everything around them willed
+Q2
+C|The trees had wanted it and the clouds were in favour. He clears passion out of the way, that word out of novels. It's an odd claim, that a landscape could take sides. But there are couples of whom one feels just that, and one can see how even the bus stop is pleased for them.
+Q12
+C|What others have got to sing was what those two were thinking. It's Lara, who's standing beside his coffin and is talking to him. The exclamation mark is hers. She isn't comparing it with anything, she says that there isn't anything like it. Whoever thinks that this is exaggerated hasn't ever had to say it.
+Q0
+C|He's confessing it to Lara, who's ashamed of her past. If you had nothing to regret then I shouldn't be able to love you so much. People who have never stumbled bore him, as they've not seen what life looks like from the ground. It is a great kindness. It could be learned by heart for when somebody needs it.
+Q14
+C|If one really loves there's always some pity in it, he's found. One sees how easily the other could be hurt, the back of the neck, a glove that's been darned. He goes as far as "victim". One has watched someone sleeping and has been quite frightened, without there being anything the matter.
+Q10
+C|Lara's on her way across the fields and it smells of lime blossom. She's here in order to give things their right names. And if she can't then she'll have children who can. One doesn't often hear a purpose in life that's so large and so relaxed. It's said "for a moment", and that's long enough.
+Q15
+C|He'd like his life to look like everybody else's, with wood that needs chopping, and to disappear in it like water in water. A happiness that nobody knows about isn't one. It's said by someone who was cut off and longing for the ordinary. Those who've got it are complaining about the neighbours.
+S|Against types and herds
+Q4
+C|You'd put somebody in a box and he won't stay there. Good! says Pasternak. If a person's typical of something then he's finished. "Half of what's demanded of him" is very friendly. One has only got to surprise people now and then, and it's possible to begin by surprising oneself.
+Q20
+C|Always to be the same thing, and to mean the same thing: what a nobody one would have to be. A good many people in the novel have learned their parts and stick to them. We've been told to be consistent. He'd rather that a man should be a doctor before noon, and a poet, a fool and a woodcutter after that.
+Q11
+C|A herd's a place in which it doesn't show that you've got no talent. It needn't be a stupid herd, he's got Kant and Marx on his list. It's the hero's uncle who says so, who had once been a priest. The company of those who are looking for the truth is a small one, and it doesn't issue badges.
+Q17
+C|You have to say every day the opposite of what you feel, and then you wonder why your heart's giving out. Zhivago's a doctor and means it medically. In the original he goes on to say that the soul's got a place inside us, like the teeth. It has lost nothing for those who have a job in an open-plan office.
+Q7
+C|"Under any circumstances" is an order, and one straightens up. He doesn't say that it'll turn out well. In misfortune one has got two duties, and hoping comes before doing. To make hope a duty is unusual. If you can't manage it by yourself just now then it's allowed to be done in company.
+S|Art, and the riddle of death
+Q16
+C|He's coming home from a funeral and he'd like to write. Art's always thinking about death, he says, and as it does so there's something living again. It's not a contradiction for him. You can watch it in any old song: somebody has died, it's sad, and the whole table is singing.
+Q19
+C|What we call history isn't kings and battles, says his uncle. For two thousand years we've been trying to find out what death is and how one might get the better of it. That's why there are symphonies, and radio waves. It gives a certain lift to the idea of doing one's physics homework.
+Q24
+C|What's quite unknown is only odd. If something that you've seen a thousand times, a candle, a snowstorm, somebody who's ironing, is suddenly there as if for the first time, then a genius has been here. He'd got it from Pushkin and Chekhov. They had never needed any ghosts.
+Q9
+C|Such a lot of fine phrases were in the air. He's longing for something that can't talk, a forest or hard work, or a good night's sleep. In what follows he puts down music too, and two people who've understood each other and can't get out a word. It's a very eloquent sentence, and he'd be the first to smile at this.
+P|He died at the end of May 1960, in the writers' village of Peredelkino. The newspapers put in a few lines. There were handwritten notes at the Kiev station in Moscow to say when the funeral would be, and thousands of people came. They carried him across the field in an open coffin. Somebody began to say "Hamlet", the first of Zhivago's poems, which had never been printed there, and they all found that they knew it. Its last line is a proverb: living a life isn't like crossing a field.

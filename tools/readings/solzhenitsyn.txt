@@ -1,0 +1,61 @@
+X0|But the line dividing|his own heart?
+X2|In keeping silent|fold in the future.
+X5|Live with a steady|to overflowing.
+X15|But to the human being|no antidote.
+X19|There always is|everywhere on earth.
+X20|An intellectual is|in the face of them.
+X22|This line shifts.|good is retained.
+R|Aleksandr Solzhenitsyn|Reading Aleksandr Solzhenitsyn|The line through the heart|5C5A56
+P|Aleksandr Solzhenitsyn was a captain of artillery, twenty-six years old, and had made some jokes about Stalin in letters to a friend. They gave him eight years in the camps for it and then exile. He laid bricks. He composed thousands of lines in his head and learned them by heart, because paper could cost you your life.
+P|Later, in secret, he collected the stories of over two hundred other prisoners and made The Gulag Archipelago out of them. He was thrown out of his country for it in 1974. In the West he wasn't comfortable company either. He told Harvard what he thought of it. But he had once been entirely alone with one question, how people come to do such things, and he hadn't let himself off.
+S|The line
+Q22
+C|You'd expect a man who's been through that to know who the villains are. He looks for the border and finds it running through himself. And it moves. In the worst person there's still a little bridgehead left. In the best, he goes on, there's a small corner of evil that nobody has managed to pull up. It takes strength not to want to hear the end of that.
+Q0
+C|If only we could put all the wicked on an island! He'd have liked it too. But the line goes through each heart, and who's going to cut off a piece of his own? He remembered how he had behaved as a young officer, with his shiny epaulettes. It's one thing to say this in a lecture, and another after eleven years of it.
+Q14
+C|Nobody gets up in the morning and says that he'd like to be evil today. He's got a good reason. Shakespeare's villains stop after a dozen corpses, he remarks nearby, because they had no ideology. That's what helps you over the threshold. When one feels particularly in the right, it might be an occasion to check one's hands.
+Q11
+C|One ought to have shouted, when they were taking people away through the streets, and nobody did. He didn't either. There's always a reason. My turn will come, it would only make things worse, I've got children. A dozen, he says, and glib, and they're always handy. One recognises one's own collection, neatly folded.
+Q2
+C|If we don't talk about it then it'll be forgotten. No, it's been planted, he says. It was about the old men with their pensions who had done the interrogating, and nobody wanted to disturb them. It holds for countries and for families as well. What's been buried so tidily comes up in the grandchildren's garden.
+Q19
+C|You read what happened there and you think, it couldn't have happened here. That's exactly what they'd thought as well. He can tell us a great deal about it, and in the end he hasn't got much hope that a book can do it. He went on to write one of eighteen hundred pages. One owes it to him to feel rather less safe.
+S|Own only what you can carry
+Q1
+C|It's advice from the prison transport. They'll take your coat from you, and the bread, and the good boots. What you know they can't find. He'd seen professors in there giving lectures to each other in the cell. It's not bad for quieter times either, when one's standing in front of the wardrobe and wondering what one really needs.
+Q3
+C|Someone in the special prison says it to a minister. You've taken away everything, my freedom, my family, and now you can't frighten me any more. For a moment the other one's the poorer of the two, with his telephone and his carpet. It's a terrible way to become free. But those in power do well to remember that it exists.
+Q5
+C|Don't run after possessions, he has just said, they can all be taken from you in one night. And here's the rest of it. Neither the bitter nor the sweet stays for ever, and it never fills the cup. He isn't resigned. He's leaning on something. In the original he goes on to say that it's enough if you aren't freezing, and if thirst and hunger aren't clawing at you.
+Q7
+C|He blesses the prison, and one can hardly believe it. Lying there he'd understood what he hadn't as a successful young man, what it's all for. Then, a few lines on, he lets the dead speak: it's all very well for you to say that, you came through. He heard them. It's that which makes one able to stand the sentence.
+Q12
+C|To have eyes and not to see, it's in the Gospels. A hard life improves the eyesight, and you'll need no glasses for it. In the cancer ward they lie side by side, the official and the exile, and one of them had always overlooked the other. It's rather a drastic optician. One would wish people a milder one.
+S|Not through me
+Q4
+C|The lie's going to come and it'll probably win. He doesn't ask anyone to stop it. He asks you not to lend it your mouth. It's a very small thing, not to applaud, not to sign. In his Nobel lecture he went on to say that writers could do more than that. But this much is within the reach of anybody.
+Q10
+C|What's the most precious thing? It isn't happiness, and it isn't even justice, for you won't get that. It's to know that you had no part in the other thing. In the novel a man could have an easy life if he'd help to build a listening device. He'd rather go back to the camp. It's quite silent in one while one reads.
+Q8
+C|One might well think that it's power that does the damage. He looks at who's got it. If somebody small gets hold of something very large then others will have to pay. "Always" doesn't leave a crack open. It's valid for empires and for housing associations, and for the evening when one was left in charge of the little brother.
+Q15
+C|Power's a poison, and it's been known for thousands of years. There's one remedy, he thinks, if you believe that there is something above you. One needn't share his faith in order to follow that. It'd be enough to know somebody who'd laugh at you. Those who've got nothing over them at all have got no antidote either.
+Q6
+C|He'd met some careerists. They were in the camps as well and they'd been surprised to find themselves there. He doesn't say that they're wicked, he says that they're boring, and it's worse. "Decline to scramble" sounds almost gentlemanly. It might be a relief for those of us who've been standing on the second rung for years, talking to people.
+Q20
+C|It isn't the diploma, he says, or the good family, and not that you've read the right things. You're one if you can't leave the inner things alone, even when everyone and everything speaks against it. He'd met them with a wheelbarrow. Others with a chair at the university weren't any. It's a definition that would empty some rooms, and fill some others.
+S|What is inside me
+Q9
+C|An old man in the ward, who hasn't got long, is saying this to the man in the next bed. Not everything in me is me. There's something there that can't be destroyed, a splinter of something large. He says "sometimes" and "quite distinctly". One would like to be able to say as much. Perhaps it's got to be very quiet for that, as in a ward at night.
+Q16
+C|The moon's lying in a pond, and it mustn't be stirred up. Every person's been given such a picture, he thinks, and life means carrying it across without spilling it. "As far as possible" was put there by someone who knows what can be done to a pond. In the evening one might look to see whether it's still there.
+Q13
+C|If we had been born to be happy we wouldn't have been born to die. In 1978 he said that to the graduates at Harvard, in the rain, in Russian. They'd probably been expecting congratulations. He gives them a task instead. One can find that strict. It's also rather an honour to be thought capable of one.
+Q18
+C|It's not a chase, it's a ladder, he says, and one mustn't sit down on one rung and get comfortable. Nor must one fall off. He'd been given a prize for religion, in London, and it was an occasion for saying things like that. "Fruitlessly" allows for a short rest. One can look at the view from there, as long as one's going on up.
+Q17
+C|He'd learned from people who had nothing that it isn't about having. It's hearts, and how you look at the world. "No one can stop him" has rather a defiant ring, as if somebody were standing in the door with a list. And it's said in a hospital in which hardly anybody has much left to look forward to. They manage it at times.
+Q21
+C|You can only live your own life, and you'll never know how it had been for the other man. There's one single substitute. He said it on being given the Nobel Prize, and he hadn't been able to go to collect it. It's why one reads about a camp in a warm bed. It isn't the same as having been there. It's all that we've got.
+P|He went home in 1994, not to Moscow but to the far end, to Magadan and Vladivostok, and from there he travelled for weeks by train through the whole country and listened to people on the platforms. Some of what he said later on was hard to agree with, and one can say so. He died in August 2008, at eighty-nine. The line he'd found is still running, through each of us. It's shifted a bit even since this morning.

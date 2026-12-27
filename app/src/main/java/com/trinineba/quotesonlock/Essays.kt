@@ -47,6 +47,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
@@ -55,12 +57,14 @@ sealed class EssayPart {
     class Para(val text: String) : EssayPart()
     class Line(val text: String) : EssayPart()
     class Idea(val title: String) : EssayPart()
+    /** A section's name, in a reading of one writer. */
+    class Head(val text: String) : EssayPart()
 }
 
-class Essay(val title: String, val voices: String, val tint: Long, val path: String, val parts: List<EssayPart>) {
+class Essay(val title: String, val voices: String, val tint: Long, val path: String, val parts: List<EssayPart>, /** The one writer of a reading; empty when it takes a small group together. */ val writer: String? = null) {
     /** Reading time at about 200 words a minute, quotes included. */
     val minutes: Int get() = (parts.sumOf { p ->
-        when (p) { is EssayPart.Para -> p.text.split(' ').size; is EssayPart.Line -> p.text.split(' ').size; is EssayPart.Idea -> 40 }
+        when (p) { is EssayPart.Para -> p.text.split(' ').size; is EssayPart.Line -> p.text.split(' ').size; is EssayPart.Idea -> 40; is EssayPart.Head -> 2 }
     } / 200).coerceAtLeast(1)
 }
 
@@ -94,8 +98,66 @@ object Essays {
     fun resolve(bundled: List<Quote>, part: EssayPart): Quote? = when (part) {
         is EssayPart.Line -> bundled.firstOrNull { it.title == null && it.text == part.text }
         is EssayPart.Idea -> Learn.idea(bundled, part.title)
-        is EssayPart.Para -> null
+        is EssayPart.Para, is EssayPart.Head -> null
     }
+}
+
+/**
+ * Readings (res/raw/readings.txt): one writer at a time. Every quote is followed by a comment written for the app, so the
+ * whole reads as an essay, and the same comment is the quote's "About this line" note wherever it appears.
+ */
+object Readings {
+    @Volatile private var all: List<Essay>? = null
+    @Volatile private var comments: Map<String, Pair<String, String>>? = null
+
+    fun parse(lines: Sequence<String>): List<Essay> {
+        val out = mutableListOf<Essay>()
+        var head: List<String>? = null
+        var parts = mutableListOf<EssayPart>()
+        fun flush() { head?.let { h -> out += Essay(h[2], h[3], 0xFF000000 or (h[4].toLongOrNull(16) ?: 0L), "", parts, writer = h[1]) } }
+        lines.filter { it.isNotBlank() && !it.startsWith("#") }.forEach { line ->
+            val rest = line.substringAfter('|')
+            when (line.substringBefore('|')) {
+                "R" -> { flush(); head = line.split('|'); parts = mutableListOf() }
+                "S" -> parts += EssayPart.Head(rest)
+                "P", "C" -> parts += EssayPart.Para(rest)
+                "Q" -> parts += EssayPart.Line(rest.replace("\\n", "\n"))
+            }
+        }
+        flush()
+        return out
+    }
+
+    fun all(context: Context): List<Essay> = all ?: synchronized(this) {
+        all ?: context.applicationContext.resources.openRawResource(R.raw.readings).bufferedReader().useLines { parse(it) }.also { all = it }
+    }
+
+    /** The comment on a quote, and the title of the reading it comes from. */
+    fun comment(context: Context, quote: Quote): Pair<String, String>? {
+        val map = comments ?: buildMap {
+            all(context).forEach { e ->
+                e.parts.zipWithNext { a, b -> if (a is EssayPart.Line && b is EssayPart.Para) put(QuoteContext.key(a.text), b.text to e.title) }
+            }
+        }.also { comments = it }
+        return if (quote.isIdea) null else map[QuoteContext.key(quote.text)]
+    }
+
+    /** Whether the comments are read in already; until then, looking one up would hold the screen up. */
+    val ready: Boolean get() = comments != null
+}
+
+/** The comment on a quote for a screen that opens with the app: read in the background the first time, at once after that. */
+@Composable
+fun rememberComment(quote: Quote?): Pair<String, String>? {
+    val context = LocalContext.current
+    val now = remember(quote?.text) { if (quote != null && Readings.ready) Readings.comment(context, quote) else null }
+    var late by remember(quote?.text) { mutableStateOf<Pair<String, String>?>(null) }
+    LaunchedEffect(quote?.text) {
+        if (quote != null && now == null) {
+            late = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { Readings.comment(context, quote) }.getOrNull() }
+        }
+    }
+    return now ?: late
 }
 
 /**
@@ -114,6 +176,7 @@ object EssayListen {
             val add = mutableListOf<QuoteVoice.Segment>()
             when {
                 part is EssayPart.Para -> add += QuoteVoice.Segment(part.text, null, 450)
+                part is EssayPart.Head -> add += QuoteVoice.Segment("${part.text}.", null, 700)
                 q != null && q.isIdea -> {
                     q.title?.let { add += QuoteVoice.Segment("$it.", null, 300) }
                     add += QuoteVoice.Segment(q.brief ?: q.text, null, 450)
@@ -146,7 +209,7 @@ object EssayListen {
     /** Listening time at the chosen speed, a little longer than reading time for the pauses. */
     fun minutes(essay: Essay, prefs: QuotePrefs, fromPart: Int = 0): Int {
         val words = essay.parts.drop(fromPart).sumOf { p ->
-            when (p) { is EssayPart.Para -> p.text.split(' ').size; is EssayPart.Line -> p.text.split(' ').size + 6; is EssayPart.Idea -> 40 }
+            when (p) { is EssayPart.Para -> p.text.split(' ').size; is EssayPart.Line -> p.text.split(' ').size + 6; is EssayPart.Idea -> 40; is EssayPart.Head -> 2 }
         }
         val perMinute = 165f * prefs.voiceRate / 0.85f
         return Math.round(words / perMinute).coerceAtLeast(1)
@@ -158,10 +221,12 @@ object EssayListen {
 fun EssaysScreen(onBack: () -> Unit, onOpenAuthor: (String) -> Unit, onOpenPath: (String) -> Unit, start: String? = null) {
     val context = LocalContext.current
     val essays = remember { Essays.all(context) }
+    val readings = remember { Readings.all(context) }
     val prefs = remember { QuotePrefs(context) }
+    var oneWriter by rememberSaveable { mutableStateOf(false) }
     var open by rememberSaveable { mutableStateOf(start) }
     var listen by rememberSaveable { mutableStateOf(false) }
-    essays.firstOrNull { it.title == open }?.let { e ->
+    (essays + readings).firstOrNull { it.title == open }?.let { e ->
         EssayScreen(
             e, onBack = { listen = false; if (start != null) onBack() else open = null }, onOpenAuthor = onOpenAuthor, onOpenPath = onOpenPath,
             listenNow = listen, onListenStarted = { listen = false },
@@ -171,12 +236,19 @@ fun EssaysScreen(onBack: () -> Unit, onOpenAuthor: (String) -> Unit, onOpenPath:
     ToolScreen("Essays", onBack) {
         item {
             Text(
-                "One question, many voices. Each essay brings lines from the collection into conversation across the centuries.",
+                if (oneWriter) "One writer at a time. Each essay goes through their lines in the collection and says what they are doing."
+                else "One question, many voices. Each essay brings lines from the collection into conversation across the centuries.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        itemsIndexed(essays, key = { _, e -> e.title }) { _, e ->
+        item(key = "es-kind") {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                androidx.compose.material3.FilterChip(selected = !oneWriter, onClick = { oneWriter = false }, label = { Text("Many voices") })
+                androidx.compose.material3.FilterChip(selected = oneWriter, onClick = { oneWriter = true }, label = { Text("One writer") })
+            }
+        }
+        itemsIndexed(if (oneWriter) readings else essays, key = { _, e -> e.title }) { _, e ->
             val at = remember(open) { EssayListen.place(prefs, e) }
             RoomCard(
                 e.title, e.voices, "${e.minutes} min read", e.parts.filterIsInstance<EssayPart.Idea>().map { it.title },
@@ -312,10 +384,10 @@ internal fun EssayScreen(
             item { BackArrow(onBack) }
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text("Essay", style = MaterialTheme.typography.labelMedium, color = tint)
+                    Text(if (essay.writer != null) "One writer" else "Essay", style = MaterialTheme.typography.labelMedium, color = tint)
                     Text(essay.title, fontFamily = BookSerif, fontSize = 28.sp, lineHeight = 34.sp)
                     Text(
-                        "${essay.minutes} min · ${voices.size} voices · written for the app",
+                        "${essay.minutes} min · " + (if (essay.writer != null) "${essay.parts.count { it is EssayPart.Line }} lines" else "${voices.size} voices") + " · written for the app",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -340,6 +412,10 @@ internal fun EssayScreen(
                         item.text, fontFamily = BookSerif, fontSize = 17.sp, lineHeight = 27.sp,
                         modifier = if (now) Modifier.clip(RoundedCornerShape(10.dp)).background(tint.copy(alpha = 0.2f)).padding(horizontal = 8.dp, vertical = 4.dp) else Modifier,
                     )
+                    is EssayPart.Head -> Text(
+                        item.text, fontFamily = BookSerif, fontSize = 22.sp, lineHeight = 28.sp, color = if (now) tint else Color.Unspecified,
+                        modifier = Modifier.padding(top = 14.dp).semantics { heading() },
+                    )
                     else -> {
                         val q = Essays.resolve(bundled, item)
                         Row(
@@ -361,17 +437,21 @@ internal fun EssayScreen(
                                         fontSize = 16.sp,
                                         lineHeight = 24.sp,
                                     )
-                                    q.byline?.let { Text("$it ›", fontFamily = BookSerif, fontSize = 13.sp, color = tint) }
+                                    // in a reading of one writer, only the book needs naming
+                                    (if (!essay.writer.isNullOrEmpty()) q.byline?.substringAfter(", ", "")?.ifEmpty { null } else q.byline)?.let { Text("$it ›", fontFamily = BookSerif, fontSize = 13.sp, color = tint) }
                                 }
                             }
                         }
                     }
                 }
             }
-            item {
+            if (essay.writer == null) item {
                 Text("Voices in this essay", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 8.dp))
             }
-            itemsIndexed(voices) { _, (label, name) ->
+            if (!essay.writer.isNullOrEmpty()) item {
+                OutlinedButton(onClick = { onOpenAuthor(essay.writer) }, modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) { Text("All of ${essay.writer}") }
+            }
+            itemsIndexed(if (essay.writer != null) emptyList() else voices) { _, (label, name) ->
                 Row(
                     Modifier.fillMaxWidth().clickable(enabled = name != null) { name?.let(onOpenAuthor) }.padding(vertical = 6.dp),
                     verticalAlignment = Alignment.CenterVertically,

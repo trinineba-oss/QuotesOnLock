@@ -1,0 +1,90 @@
+X5|A book is more|in his memory.
+R|Jorge Luis Borges|Reading Jorge Luis Borges|Libraries, labyrinths, tigers, and the river that is ourselves|7A6A3C
+P|Jorge Luis Borges said that the chief event of his life had been his father's library, and that he sometimes thought he had never strayed outside it. He wrote no novel. He preferred to imagine that a vast book already existed and to offer a summary, or a note on it, in five or six pages.
+P|In 1955 he was made director of the National Library of Argentina, in the same years in which he finally lost his sight. He remarked on God's splendid irony in granting him at one time eight hundred thousand books and the dark.
+S|A kind of library
+Q0
+C|The line comes from the poem in which he writes about being given the library and blindness together. Others had thought of paradise as a garden or a palace. His version has shelves. It is a joke with a lump in its throat, since by then he could make out little beyond the colour yellow.
+Q2
+C|Most writers count their own pages. Borges, opening a poem called "A Reader", counts other people's. It is courtesy and it is also accurate. He thought that reading was the more civilised of the two activities, being more modest, more resigned, and a good deal more intellectual.
+Q7
+C|He taught literature for twenty years and told his students that if a book bored them they should put it down, for it had not been written for them. Compulsory reading, he used to say, makes no more sense than compulsory happiness. This is the creed of a very learned man who refused to be improved.
+Q10
+C|Aurelian is a theologian with a rival and a great many books. The guilt that he feels will be understood by anyone who has a pile beside the bed. Borges makes it a general law in a subordinate clause. He knew that a library is a portrait not of what we have read but of what we hope to.
+Q5
+C|The ink is the smallest part of it. A book, he says, is what happens between the page and someone's voice, and the pictures that remain afterwards. That is why it changes though its words do not. The Quixote that you read at fifteen is no longer to be found in any shop.
+Q29
+C|How could we ever run out of literature when we have not come to the end of one book? He is fond of proofs like this, brief and faintly mischievous. Every generation will open the same volume and find in it something that was not there before, having brought it along.
+Q4
+C|Asked about the afterlife, he offered the only one for which he had seen the evidence. The writer closes his eyes and turns up on a shelf in another town. "Not too bad" is English understatement, which he loved. It cannot have hurt that a book is never blind.
+Q26
+C|We suppose that the past makes the present. He points out that it goes the other way too. After Kafka, we notice something Kafka-like in a Chinese fable and in Browning, which nobody had seen till then. A great writer alters even the books that were on the shelf before he was born.
+Q23
+C|The narrator of "The Library of Babel" lives among books that contain every possible combination of letters. Somewhere there, this sentence is already printed. So what are we for? It is a dizzying fear and a familiar one, for whoever has sat down to write something and thought of everything that has been written.
+Q8
+C|He had been reading an English version of an Oriental tale by William Beckford and thought it the better of the two. The joke turns the ordinary complaint on its head. It also holds a serious opinion, that no text is sacred merely for having come first.
+Q13
+C|A dictionary assures us that this word is that word. Borges, who grew up with two languages in one house, knew that "moon" and "luna" do not weigh the same in the mouth. He calls the whole enterprise a hypothesis, "obviously an unproven one", in the tone of a man reviewing a doubtful novel.
+S|The river, the tiger, the fire
+Q3
+C|He had written an essay to prove that time does not exist, and at the last moment he lays down his cards. Three times he says what time does to him, and three times that it is himself. The next sentence begins with "unfortunately": the world is real, and he, unfortunately, is Borges.
+Q24
+C|He says "we are" twice and then calls it a museum. Not a warehouse, for things in museums have been arranged and somebody has lost the labels. By the third line it has gone to pieces. A broken mirror still reflects, but we get many small faces from it, and none of them is quite whole.
+Q20
+C|An old man in one of his stories has told his one adventure so often that the telling has worn away the event. All of us have such a story. We think that we are remembering the day itself, when what we remember is the last time we told it. He finds this neither sad nor funny, just the case.
+Q33
+C|From "The Immortal", whose narrator has lived for far too long. First the pictures go, and then there is only what one used to say about them. For Borges, who was losing his sight, words were what one had left in the end. He would not have thought them a small thing to be left with.
+Q25
+C|In the story, a Chinese scholar has written a novel in which every choice is taken and all the futures exist. A guest is told this courteously, over tea. In one of them he is an enemy, and we shortly find out which one we are in. It was printed in 1941, and physicists have been quoting it since.
+Q27
+C|It is said of a sergeant who in the middle of a skirmish sees that he is on the wrong side, throws down his cap and fights beside the outlaw. All that went before had been leading to it. A life has many days in it, he suggests, and perhaps just one in which we meet ourselves.
+Q16
+C|The thieves are a surprise. We think of our days and nights as things that were given to us, or that belong to us. He says that they are treasure, and that we have divided them as a gang does, quickly, in the dark, and without any right to them. The adjective is "amazing" all the same.
+Q28
+C|This is one of the schools of thought on the planet Tlön, where philosophers are not after truth but after astonishment. Everything has already happened, they say, and we live in the afterglow. It is an absurd theory. It is also what a good many Sunday evenings feel like.
+S|Mazes and mirrors
+Q30
+C|He is walking through a garden and lets his thoughts run on. A maze begins in a hedge and does not stop until it holds the past, the future and somehow the stars. With "somehow" he smiles at himself. The narrator, meanwhile, forgets for a while that he is being hunted, and we do the same.
+Q12
+C|The words are credited to a heresiarch in an encyclopaedia, by a friend at dinner. When they look it up, the entry is missing. One of the greatest stories of the century sets out from that gap. Borges was in fact afraid of mirrors as a child, and asked for his bedroom not to have one.
+Q39
+C|A magician comes ashore at a ruined temple with one task to accomplish. "Minute integrity" means that he has to dream every hair and every lash. It could describe a novelist's work, or a parent's anxiety. He wishes for more than an imagined man. He wants one who will walk out of the dream.
+Q17
+C|These are the last words of that same story. The dreamer walks into a fire and it does not burn him. Three feelings arrive in their order, and relief is the first. It is lonely to be the one who makes everything up. It may be a comfort to find that one is somebody else's idea.
+Q9
+C|A character has fallen among immortals and he makes this remark in passing. We ought to be more surprised by breakfast. That we are not may show that some part of us has suspected all along that it is only a stage set, and is too well brought up to mention it.
+Q18
+C|No one knows what a dragon means, and yet it turns up in every country, as though people could not do without it. He puts it next to the universe, a second thing that is impressive, widely reported and unexplained. The remark comes from his handbook of imaginary beings, where he saw no reason to leave anything out.
+Q15
+C|This serves as a warning to all who have found the key to everything. The machine has too many wheels for us. Borges adored systems and collected them as other people collect stamps, and he did not believe in one of them. He says it gently. Simplicity is not a crime, but only our size.
+Q32
+C|On Tlön everything has been worked out, and our world, tired of its muddle, begins to imitate it. The order is enchanting. But it was thought up by men, he reminds us, by chess players and not by angels. He was writing in 1940, when other perfectly orderly systems were on offer.
+Q31
+C|A cat is immortal, he says, because it has not heard the news. What is terrible is to know that one will not die. The people in his story who have drunk from that river lie in the sand and do nothing, since there will always be time. Death, it appears, was what had made things matter.
+Q19
+C|History might not be a tale of kings and battles but of a few comparisons, that life is a dream, or a river, said over again in another tone of voice. He says "it may be", having no wish to insist. The idea does have the advantage of making poets rather important.
+S|Being nobody in particular
+Q1
+C|He was asked who he was and gave a list of other people. It is modest and, if we think about it, enormous. Take away the books, the friends, the loves and the cities, and what remains is hard to find. He enjoyed that thought. "Actually" is the word of a man at a tea table.
+Q36
+C|From a poem to a minor writer whom no one remembers. We read the dead, answer them and quarrel with them, and we imagine that we are the living party. He places us, quite calmly, with them. For a reader four centuries from now, it will be the simple truth.
+Q22
+C|Jaromir Hladik is a writer in Prague, and he has this small and universal vanity. We judge other people by what they have done and hope to be judged by what we have in mind. Within a few pages he is standing before a firing squad, and is granted a year, in secret, to finish his play.
+Q6
+C|He was not able to imagine that an ordinary life, with its few unkindnesses and its tax returns, deserves an eternity of anything. It is an argument from proportion, such as an architect might use. He also found it a little vain of us to have supposed so.
+Q11
+C|A man on a dangerous errand finds a garden and music and knows that he cannot hate a whole country. One may hate a person, he says, or even an hour of his. But who could be an enemy of fireflies? The list goes on, and with each item war becomes harder to understand.
+Q21
+C|It belongs to a set of verses that he wrote after the Beatitudes. The first two blessings might have been expected. The third is the one that he slips in quietly for those who are at the edge of the room. He knew something about them. The love poems he wrote are seldom happy.
+Q35
+C|A librarian in "The South" is running up a staircase with a new book in his hands and grazes his forehead. From that everything follows. Fate, says Borges, will overlook our faults and be merciless to a moment's inattention. He had once hurt his own head in the same way and nearly died of it.
+S|The breathing of the mind
+Q14
+C|A man in Nîmes is trying to write Don Quixote again, word for word, out of his own head. He offers this in his defence. We treat a thought as an event to be congratulated on, he says, whereas it ought to be like breathing. Someday everyone will be capable of all ideas.
+Q34
+C|He gives it no rival: thinking is the most complex of the pleasures. We might have expected him to call it a duty or a labour. "Surrendered" is the vocabulary of love. We see two friends who have stayed up too late, and neither of them wants to be the first to say goodnight.
+Q37
+C|Funes, after a fall from a horse, can forget nothing. Each leaf on each tree is a separate fact to him, and it annoys him that a dog seen from the side should have the same name when it is seen from in front. The narrator suspects he was not very good at thinking. For that one needs to lose something.
+Q38
+C|If everything has been written already, then whoever opens his mouth repeats it. The librarian of Babel says so in the course of a long and beautiful piece of speaking. That is how Borges generally treats a dreadful idea. He states it with perfect clarity and goes on as if he had not heard.
+P|Borges died in Geneva in 1986, the city where he had been a schoolboy. For thirty years he had been read to by other people, and he composed in his head while walking. That is one reason for the stories being so short and the sentences so clean: he had to be able to carry them. When asked about his fame he said that it was a mistake, though a generous one, and that he hoped it would soon be corrected.

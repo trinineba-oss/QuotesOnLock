@@ -1,0 +1,114 @@
+X0|The freedom which|realism of compassion.
+X1|Then suddenly I observe|seems less important.
+X2|The self, the place|virtuous consciousness.
+X3|Most of all it exhibits|pity and justice.
+X4|Humility is not|all virtues.
+X5|The great artist sees|justice and mercy.
+X26|The fox heard|knew himself an artist.
+X27|Of course this chattering|moral failure.
+R|Iris Murdoch|Reading Iris Murdoch|A kestrel at the window, and love as the art of seeing|4F7470
+P|Iris Murdoch taught philosophy at Oxford and wrote twenty-six novels, in longhand, sending the publisher a manuscript in carrier bags. The philosophy is short, exact and unfashionable. The novels are long and crowded, with adulterers, enchanters, dogs, and people falling into the sea.
+P|They are about one thing. We go about wrapped in a fog of self, she thought, and now and then, thanks to a bird, a painting or another person, it clears. Moral life is what we do to make it clear more often.
+S|The kestrel
+Q1
+C|Before this she has been brooding at the window over some damage to her prestige. It is the best-known bird in modern philosophy. She has not reasoned herself out of her resentment or been improved. She has looked at something, and there was for a moment nobody there to be offended. Afterwards the matter has shrunk.
+Q2
+C|She calls the self a place where we live, and says that the windows are painted. Goodness begins with trying to see out. "Unself" was her own word, and she needed it, because English has plenty of terms for being self-centred and hardly one for its opposite that doesn't sound like a sermon.
+Q0
+C|We are used to thinking of freedom as a matter of more choices. She says that a person in the grip of a fantasy can choose all day and never touch the world. What frees us is seeing somebody properly. She calls it the realism of compassion, as though kindness were a kind of accuracy.
+Q4
+C|Humility gets a bad press. One thinks of someone apologising to the furniture. In the original she jokes that it is not "rather like having an inaudible voice". It is being able to let what is real be bigger than oneself, and it is a virtue for scientists and carpenters as much as for saints.
+Q6
+C|She has no quarrel with good habits. But they rest upon something, which is how we see things when we are not trying to be good. The last sentence is one of her plainest and most demanding. The world is there already. To see it as it is turns out to be work.
+Q7
+C|We picture moral choice as a crossroads and a man with his chin in his hand. She thinks that by then it has largely been settled, by all the small acts of noticing, or not, on the days before. How I've been thinking about my sister-in-law since Easter will decide what I say to her on the stairs.
+Q14
+C|Here she has learned from Freud and doesn't pretend to like it. We aren't clear bright wills, she says, issuing orders. We're more like weather. That is the reason for looking after what goes on between the big decisions, since it's from there that they will come.
+S|Love is knowledge
+Q15
+C|The word "extremely" ought to be underlined. We should all agree that other people are real. To realise it, as one realises that a stove is hot, is quite another thing, and there may be only two or three people in a lifetime about whom we manage it. She puts art next to love because it's the same discovery.
+Q13
+C|It is one of the shortest things she wrote. We often hear that love is blind, and she held that it is the only thing that sees. "The individual" is the important part. To love humanity needn't involve knowing anybody at all.
+Q18
+C|The Abbess says it in The Bell to Michael, who has been waiting until his love should be pure enough to be of use. She doesn't agree with waiting. There's no course that one could take beforehand. We begin badly, with what we've got, on whoever is there.
+Q21
+C|Bradley Pearson is fifty-eight, pompous and besotted. Even the way she coughs is a revelation. We smile at him, and Murdoch lets us, but she isn't only laughing. For a short while somebody has been looked at entirely, twitch of the nose and all, and she wonders whether that isn't how everyone ought to be seen.
+Q29
+C|From The Nice and the Good. We feel that a love as great as this must have an effect, as heat does. It should be putting the world to rights. And it can do nothing, not even make the telephone ring. That is what breaks the heart, she says, and not that love was too small.
+Q34
+C|Charles Arrowby is remembering a girl whom he lost at eighteen. The prepositions pile up, in, through, by, until there's no gap between the two of them. He is a theatre director, and an unreliable one. The question at the end sounds as though it had been surprised out of him.
+Q35
+C|She was drawn all her life to Plato's story of the prisoners who come up out of the cave. This is the other side of it. Suppose that one had really seen the light, and that it then went away? Never having seen it might have been easier. She doesn't say it would have been better.
+Q30
+C|This is spoken in The Green Knight by somebody with no skin left. There are times when even a friendly joke hurts. We might keep the line in mind when visiting people who have had bad news. They don't need us to be clever, and only the best kind of kindness will do.
+Q20
+C|She wrote this in 1961, when philosophers in Oxford were discussing the meaning of the word "good" as used of strawberries. She thought that something had been left out. To bring up love in that company was a little like taking off one's shoes, and she did it in a sober essay on the novel.
+S|What art does
+Q3
+C|We tend to think of realism as something hard. The great realists, she points out, are full of pity. Look at Rembrandt's old women. To see a person quite clearly and to feel for him are not two operations carried out one after the other. In a master they happen in the same stroke.
+Q5
+C|She doesn't say that he makes them beautiful. The subject can be absurd or disgusting. It's the light that is different. Justice gives a thing its due, and mercy knows what it's like. There are few of us who'd dare to ask for more than to be looked at in that way.
+Q8
+C|One stands before a good painting of a jug and is a bit ashamed. So that is how a jug looks. Good art doesn't scold, she says, it simply shows by comparison what we'd taken for seeing. It isn't a comfortable compliment to come away with from a museum.
+Q9
+C|Imagination is usually regarded as a way out. For Murdoch it's a way in. Children are told not to daydream and to look at what is in front of them, and she'd reply that you can't do that without imagination. The exhilaration is the kind you feel upon getting your ears back after a flight.
+Q19
+C|Most of what we read in bed is there to comfort us, and she didn't despise it. She read a good deal of Tolkien. But the very greatest things, King Lear, for example, give no comfort whatever, and one goes out into the street afterwards more alive than before. It's hard to explain, and she doesn't try to.
+Q39
+C|Bradley Pearson would like to write a great book and is about to pay for it. Terrible things in a play are lovely, and we go home humming. Is that a glory, he asks, or a curse? He can't decide. "Art is a doom" may be overdone, but by that stage he has a right to it.
+Q47
+C|A dictator can live with entertainment. He is nervous of anything that makes things plain, even a poem about a cockroach. She had worked with refugees in Europe just after the war, and she knew people from countries where novelists were in prison. It's a compliment that no critic could match.
+Q17
+C|A writer speaks here who has done it over and over. Before one starts, the book is shining and entire. Then come the words. With twenty-six wrecks to her name she might have been expected to be discouraged. Each time she had an idea for another, and rowed out.
+Q26
+C|He has been watching it hunt in the long grass. Then it looks round. We are given only the mask, the amber eyes, and nothing. It's the kestrel once again, in red. She thinks that an artist begins here, with something that he has seen, that didn't want him, and that he can't get over.
+Q12
+C|She takes philosophers down a step and everyone else up one. We're all of us arranging our experience into some sort of picture, and wondering what it is worth. They do it on purpose and for a salary. It means that you may join in without having been introduced.
+S|The sea, the sea
+Q43
+C|This is on the opening page. Charles has retired to a house on the rocks and sits down to write his memoirs. A shadow is already crossing it: "mechanical self-satisfaction" will do very well for the sea, and even better for him. He's been longing for emptiness, and he's going to be shown some.
+Q27
+C|He admits it himself in passing. The chatter, about lunches and swimming, is a face put on over jealousy and fear. We all know somebody who is being very amusing. He goes on to say that pretending may even produce a little courage, of an artificial sort, and that this can be better than none.
+Q16
+C|It is Charles again, and for once he's right about something. The treats that he has in mind are mostly odd dishes that he invents for himself. As a philosophy it hasn't got much to say about evil. But it's cheap, it is sound, and it will get a person through until Thursday.
+Q23
+C|A man of the theatre is speaking. A painter can point to the wall. All that he has made exists now in the memories of people who are getting on. "Oh all those" is a sigh and a flourish at once, and he still can't resist bringing the house down.
+Q36
+C|One of them wants to let the past alone and the other is loyal to it. It sounds noble. In the novel, loyalty to the past will lead to a woman's being locked in a room. She gives her best lines quite fairly to people who are about to do something dreadful with them.
+Q31
+C|We expect a first love to last. She adds that hatred can do the same, and is just as faithful. It began over something in a playground, or at a cousin's house at Christmas. It has sat there for fifty years and it hasn't aged, unlike the pair of us.
+Q40
+C|"Potentially demons" is not a thing one would like to have on a mug. She means that anybody can be made into a monster by another person's fear or fancy. What saves a few relationships, she doesn't say. From the rest of her books we may guess that it's having looked at each other often enough.
+Q46
+C|It's James who says this, Charles's cousin, a soldier and a Buddhist who may or may not be able to do magic. It is reassuring to hear it from him. After all the visions he recommends common sense. Being kind, for most people, isn't a flight. It's closer to not leaving the bath running.
+S|Demons and other neighbours
+Q24
+C|Bradley is in a bad temper, and it's a wicked remark. We go on having lunch with somebody for thirty years, and neither of us quite likes the other nor will ever say so. "Undeveloping" is what makes it sting. She had herself a great gift for friendship. It'd be interesting to know who asked.
+Q33
+C|We suppose that guilt must be good for us, since it hurts so much. She noticed how much of it is about oneself. The guilty man goes round and round in his cell, and the person whom he wronged is still waiting outside. To make amends one has to come out.
+Q41
+C|It can be put into practice by the end of the day. Things may be disapproved of as firmly as you like. With people it does something to us, she says, and it isn't that it's unfair. It cuts you off, in the way that you'd lose a telephone line.
+Q45
+C|We think of cruelty as something done on purpose. She has in mind a person alone in a room going over a remark that somebody else had forgotten before he had got to his car. We've sat in that room. That we may also have driven off in that car takes a moment longer to sink in.
+Q28
+C|Bradley's view of the world has Schopenhauer in it, and she had a good deal of sympathy for it. It comes in the course of a comic novel. People in her books suffer in the middle of dinner parties and while looking for their glasses. It's one of the reasons why they seem so real.
+Q37
+C|There was a fashion at the time for living at the edge, and finding out the truth about oneself there. She's having none of it. At the edge you'll find what is at the edge. It would be odd to judge a house by what it's like when on fire.
+Q38
+C|We feel hurt at not being understood, as though somebody had broken a contract. It's no one's right, she reminds us, and then goes one further: we have no claim to be understood even by ourselves. Said in the right voice this can be a relief. One might get on with something else.
+Q32
+C|To fall asleep is to be let off being oneself till morning. She calls it merciful. Imagine having to be Bradley Pearson without a break. The "little holidays" are given to everybody, regardless of merit, and it's among the few arrangements in the world that nobody has yet thought of improving.
+S|Handle with care
+Q10
+C|If something comforts me I'm not the right person to check whether it's true. She applies the rule to God, without sneering, for she was sorry to have lost him. It works just as well for theories, and for what we tell ourselves about our children. A warm idea will need looking at twice.
+Q11
+C|I say something in fun and it's repeated for years. I do a kindness and it is taken for a claim. What I've done belongs to me only until it's done. She was a novelist, and it's what plots are made of. She was a moralist too, so she doesn't let us off, even so.
+Q22
+C|Politics ought to give us freedom, and there she was in no doubt. In our private lives it's a different matter. To be free of ties may simply be a name for not caring. The speaker in The Unicorn says it flatly, and is not altogether to be trusted, which was generally how she tried out an idea.
+Q42
+C|Someone has been telling the truth for years and there's been no answer. After a time he wonders whether he has gone mad. She'd noticed how it happens, first tiredness, then silence, then doubt. If you know a person like that, it might be a good moment for sending a postcard.
+Q44
+C|She'd spent her life in looking for the truth and was in favour of it. All the same there's a kind of cleverness that pulls at every veil. Sometimes it's better manners to leave it. The face is there, one can see its outline, and it may have reasons of its own.
+Q25
+C|This closes a paragraph in her first novel. We live among moments that have already gone, she says, and hover over them like somebody who has lost an earring in the grass. "The final chop" is brutal and comes from the kitchen. She was thirty-four, and Jake, who's speaking, was having a splendid time in Paris.
+P|In her last years Alzheimer's disease took away the words, and then most of the rest. Her husband, John Bayley, wrote about it, and there were people who thought that he should not have. He tells how they'd sit watching the Teletubbies, and how there was in her face, when everything else had gone, a look of pure attention and goodwill. It was what she'd recommended. She had practised it for so long, perhaps, that it had become the last thing to go.

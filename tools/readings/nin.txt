@@ -1,0 +1,108 @@
+X13|You have a vehement silence|earth itself.
+X21|I only feel close to people|courage, or my toughness.
+X37|I believe one writes|world of politics.
+X41|We do not grow absolutely|childish in another.
+R|Anaïs Nin|Reading Anaïs Nin|A diary begun as a letter, and the dream that ran ahead|9A5F6E
+P|Anaïs Nin began her diary at eleven, on the boat that was taking her with her mother from Spain to New York. It was meant as a letter to the father who had left them. She never sent it and she never stopped. By the end there were well over a hundred volumes, kept for years in a bank vault.
+P|When they started to appear, in 1966, she was sixty-three and all at once famous. She had edited them, and not everything in them happened as she said. She'd had two husbands at one time, on opposite coasts. It would be a mistake to go to her for the facts. What she knew about was the weather inside.
+S|Courage
+Q0
+C|It's the line for which she's best known, and it's usually found on a picture of a mountain. She was thinking of smaller things, a letter posted, a door knocked at. The measure is ours to alter, and it goes both ways. Anybody can try it out by saying yes to something this week.
+Q1
+C|We'd like to get to the good part and stay there. She calls it a kind of death. Everyone has met somebody who's gone on being twenty-six for decades, or who had once been very hurt and has remained so. "Combination of states" is a bit like chemistry. Nothing is meant to settle.
+Q3
+C|With a kite there's always a string, and so she isn't talking about giving up on the ground. You let it out and see what tugs. The list is rather a jumble, a friend, a love, a country. She had herself crossed the ocean several times, and she'd come back with all of those.
+Q4
+C|She's defending excess, and it was a subject on which she could speak. Great works, she says, weren't produced by being balanced. They were how somebody who was very much out of balance put it right. It might be some comfort to the inhibited to find themselves on that list.
+Q17
+C|The person who's holding back is worn out by evening, and hasn't done anything. We put it down to a poor constitution. She noticed that it takes all one's strength to keep a lid on. Living is tiring as well, no doubt, but there's something to show for it.
+Q42
+C|This is Djuna, in The Four-Chambered Heart, talking to her lover on a houseboat on the Seine. A mermaid can go to the bottom, but there's the other side to it, which she doesn't mention: she isn't good at the beach. The deep people find it difficult to talk about the weather.
+Q44
+C|Four of the six things on this list are what we try our best to avoid. She recommends suffering, making mistakes, taking risks and losing. It keeps death waiting. If someone's dying day has been put off by so much life, she'd say, there will be precious little left for it to take.
+S|Dreams
+Q15
+C|You could see it as a dog that won't come back when called. For most of the time the dream's ahead and one's out of breath. Every so often, for an afternoon, the two are running side by side. She calls that a miracle, and has the good sense not to say that it'll last.
+Q10
+C|A dream which doesn't lead to anything goes stale, and doing things without one is only being busy. She wants them to be woven, and that's work done with the hands. She had been in analysis with Otto Rank. She took from it that dreams weren't there merely to be interpreted.
+Q16
+C|She'd found that the neurotic and the romantic want the same thing. Both of them ask the world for something absolute, and the world hasn't got it in stock. They then turn against themselves. She knew both conditions well, and it's in the tone of somebody who's just recognised a family likeness.
+Q5
+C|"Ordinary life does not interest me": one can see why some people couldn't stand her. She was writing it in Paris, among painters who went looking for wonders at the flea market. She did in fact spend a great deal of time sewing curtains and paying other people's rent, and it's all in the diary.
+Q32
+C|These are among the first sentences of House of Incest, her first piece of fiction. It's a book that takes place under water. She looks at everything through that curtain. The word "race" is used for people who are related by the way they see, and she's calling to see whether there are any others.
+Q24
+C|It isn't a boast. There's a crack in the window and she knows where, and sometimes something comes through that isn't light. She wrote this at about thirty. Many people have a place like that, which they walk round with care. She thought it better to mark it on the plan.
+Q9
+C|Proust says that happiness is when the fever's gone, and she decides that then she'd rather be ill. She counts off what she's got it for: to know things, to have things happen, to make things. It's a cheerful sort of despair. You can tell that she wouldn't thank you for an aspirin.
+S|People, and the worlds they bring
+Q12
+C|Before I met this friend, there was a person in me who'd never been spoken to. That is what she's saying. We tend to think that we bring ourselves complete to our friendships. She thought that some rooms get built only when the visitor's standing at the door.
+Q7
+C|Company isn't a cure, for there's company that makes it worse. She can't say why. Two people can be equally kind and well-read, and with one of them you go home feeling that you've been out in the rain. It would save a lot of trouble if one were allowed to say so on invitations.
+Q8
+C|She's lonely and would love to find someone like herself, and she's horrified that she might. Then she'd no longer be the ruler of her universe. It's in the early diary, and it's wonderfully frank. Not many people who say that they are looking for a soulmate have read the small print.
+Q21
+C|Some of us want to be spared. She feels that being spared is an insult. She'd like to be given something hard to do by somebody who hasn't for a moment doubted whether she could. She looked delicate, and people were always opening doors for her. One can feel it behind this.
+Q13
+C|Most silences between two people ask to be filled up. This one is "vehement", an adjective for speeches. She compares it with a trap over a well, and at the bottom one can hear the earth murmuring. It's a great deal to have heard in someone who was perhaps only thinking about supper.
+Q22
+C|Sabina goes from one man to another in this novel, and is always acting. What she had prayed for, at an age when the others were asking for good looks, was that he'd be kind. It doesn't fit her image, and she's puzzled by it. It is easily the least fashionable of wishes, and the most sensible.
+Q28
+C|If I've fallen in love with a face, I'll have seen it in a year or two. A mind goes on having thoughts. She was quite young when she wrote this and had a way of putting things as though to a jury. One might object that some thoughts don't change every day, or indeed every decade.
+Q30
+C|As long as he's a hero we aren't dealing with him at all. She has spent whole volumes on making myths of men, and so it's something to hear her say that love starts where that breaks down. With flaws, she says. It's a human being. It sounds as though it had come as a surprise.
+Q34
+C|You're having an argument with your husband, and in fact it's with your father. A ghost has been sitting in that chair for years. She'd learned from her analysts to look behind people for whoever else might be there. It wouldn't be a bad idea to ask now and then who it is that we've married.
+Q31
+C|She'd tried to save rather a lot of people, with money, meals and typewriters. Here she's crying since it cannot be done. You may love them and console them, and that's all. It took her years to see it, and she doesn't pretend that it's enough. It is what there is, though.
+Q35
+C|This looks like a saying about death, and what she's really against is putting things off. "The vice of procrastination, the sin of postponement": she makes it sound like the catechism. If I thought that you mightn't be there tomorrow I would tell you today, and very likely I'd be nicer about the washing-up.
+Q20
+C|She was praised all her life for being generous. It wasn't a virtue, she says, for she'd been too ashamed to take anything. That's honest, and not many of the generous would like to look into it. A person who can't be given a present is keeping something from us.
+Q14
+C|Things have been burnt, broken and torn, and someone has gone round afterwards collecting them. "Indissoluble" is a fine long word for what's left when it has all been destroyed. It's one of those speeches that one makes to a person who has already gone down the stairs.
+S|The house within
+Q19
+C|We'd been taught to be good at parties, she says. She was speaking to American students around 1970, and they filled the halls. We are supposed to be outgoing, and nobody ever got a prize for being "ingoing". She thought that a whole country had mislaid its centre and would have to look for it on foot.
+Q25
+C|Introspection is an animal in this one. If there's nothing for it to eat, it'll start on you. She recommends giving it people, places and loves by the plateful. It's an unexpected warning from someone who had filled a bank vault with her inner life, and it should be taken seriously for that reason.
+Q18
+C|Everything has been arranged for an evening at home, and the list is so good that one would like to join her. It's no use. Outside there's a world with people in it that she's not met. This isn't discontent, quite. It is how it feels to be interested in more than will fit.
+Q29
+C|She's supposed to say who she is, and can't find any walls. "Illimitable space", she says, and one could envy her. But there are people who feel it and are terrified, and would give a good deal for just one wall. She was both sorts, on different days, and wrote it all down.
+Q41
+C|A man may be wise about politics and be eight years old where his mother is concerned. She puts an end to the idea that we grow up evenly, like a radish. It's a help with other people. It's also a help when one has just behaved badly and had thought that one was past all that.
+Q33
+C|A judge would only ask what we did. We take into account what we'd been thinking while we did it. She has a "lie detector" walk about in that novel, following Sabina from place to place. No court would convict us on such evidence as a passing curse, and we do it to ourselves daily.
+Q23
+C|She'd been accused of thinking about nothing but herself, and this was her defence. If you go down far enough into one life, you'll come out into everybody's. It isn't always so. It depends upon that "deeply". But it's what has happened with her own diary, and she had bet everything on it.
+S|Why one writes
+Q40
+C|We taste it first as it goes by, usually while thinking of something else. Then in the evening one sits down and tastes it again. It could be said of remembering in general. She did it nightly and sometimes tasted it a third time, adding a little salt.
+Q37
+C|She couldn't live in the worlds on offer, she tells us, and she lists them: her parents', the war's, the politicians'. So one has to be made. She goes on to say that it's like a climate, or a country, somewhere in which she could breathe. It's a more urgent reason than wishing to be published.
+Q36
+C|She tells it as advice and it's in fact a report. She had written her first book, on D. H. Lawrence, before she was thirty. It brought her Henry Miller and everything that followed. Make the place first, she says, and then people will be able to find you.
+Q38
+C|There was a good husband, a house near Paris with a garden, and she was suffocating. "Beautiful prison" does him an injustice, and she knew it. The bars were hardly visible. Writing was the file, and she kept it hidden in the cake, so to speak, for he did sometimes ask to see the diary.
+Q2
+C|Anyone can say what we can all say. The writer's of use when there's something that everybody has felt and nobody has got the words for. That may be why we underline. It isn't that we have learned something. We've been caught out, and we are thankful.
+Q11
+C|We've walked past that house every day and couldn't say what colour the door is. Art, she thinks, gives the familiar a shake like a snow globe, and we look up. She learned to write in a way that some people found precious. It was never, at any rate, the way in which one writes to the bank.
+Q27
+C|It's a good question to put to oneself in a bookshop. There are those who are looking for evidence that it's all as bad as they'd thought, and it can always be found. Others go in as one would go up to a lighthouse. The same book has been known to serve for both.
+S|Seeing
+Q39
+C|It's attributed to all sorts of people and to the Talmud, and it does stand in her novel Seduction of the Minotaur, where a character says it as if quoting. We go about with ourselves as with a pair of tinted glasses. It isn't a reason for giving up on looking. It's a reason for asking somebody else what they see.
+Q6
+C|People are afraid that if one knows how the trick is done the pleasure's gone. She didn't think so. Mystery isn't a thing of which there's only a certain amount. An astronomer has got more of it than we have, and not less. She says it twice, simply, like someone patting a horse.
+Q26
+C|She disliked short answers. A person who says that it's all quite simple has taken something away, she thinks, and hopes that we shan't notice. Coming from someone who needed thirty-five thousand pages, it's at least consistent. And yet she said it in two sentences.
+Q46
+C|Paul on the road to Damascus was an exception. The rest of us get the truth in very small bits, like someone laying a floor. "Cellularly" is an odd word, and she liked it, since growth goes on like that and can't be seen from one day to the next. We're allowed to be slow.
+Q45
+C|It isn't religion or politics that she's against, but the "blindly". It's so restful to be told. She'd known people who had put on a system like a suit of armour, and in time there was no one in it. We needn't throw out our beliefs. We might knock on them now and then.
+Q43
+C|She doesn't think that there's one great meaning, and it doesn't seem to upset her. There's a book for each person. She'd say so, being a novelist. It does lay on us the duty of not living in somebody else's, however well written it may be.
+P|She died in Los Angeles in 1977, and her ashes were scattered from a plane over the Pacific, at a place called Mermaid Cove. Since then the diaries have come out again, without the cuts, and it's plain how much she'd left out and how much she had made up. Some readers felt cheated. Others weren't surprised. She had been saying since she was a girl that one has to create a world in which one can live, and nobody can claim that she hadn't warned us.

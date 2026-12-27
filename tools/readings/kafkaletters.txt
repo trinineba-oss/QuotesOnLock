@@ -1,0 +1,140 @@
+X0|Basically it is nothing|all that is fearful.
+X6|At the same time|only truth is longing.
+X12|Sometimes I have|closed his door behind him
+X17|Milena - what a rich|marvellously a woman,
+X39|I am incapable|scarcely talk.
+X41|If I want the impossible|concentration, in you.
+X44|For writing means|he is in his right mind
+X45|I have often thought|cellar's outermost door.
+X46|I read the letter once|put it aside, and read it again;
+X49|When I look into myself|dislike I feel for myself.
+X51|Needless to say|I can lie still.
+X56|I would stand outside|all tension!
+R|Franz Kafka|Reading Kafka's Letters|To Felice, to Milena, and to himself|4B4F63
+P|Franz Kafka worked in an insurance office in Prague and wrote at night. In 1912 he met Felice Bauer, who sold dictating machines in Berlin, and he wrote her more than five hundred letters in five years. They were engaged twice and never married. He was at his best by post. When they met it generally went wrong.
+P|In 1920 there came Milena Jesenská, a journalist in Vienna, who'd translated one of his stories into Czech. She was married, he was ill. She understood what he was writing better than anyone. They had four days together in Vienna, and he had been happy. The letters weren't meant for us. One should read them with one's hat off.
+S|The post
+Q46
+C|There's a letter and he has read it, and he puts it away and reads it again. In the original he goes on to confess that he takes it out at the office, while he's dictating, and is as hungry afterwards as before. We've got it easier, it's in the telephone. The hand goes to the pocket in just the same way.
+Q57
+C|A second letter to someone he had met only once. She's answered! He's "absurdly happy", and he lays his hand on it in order to make sure that it's his. And then right away: another one, please, soon. It takes four sentences until one's caught. One knows the man who'll be waiting for the postman from now on.
+Q29
+C|He'd been sensible. Not every day, it isn't good for us. And he sticks to it, he repeats it with emphasis, and then he simply falls over it: don't listen to me and write every day anyway. You can see a serious man in a hat trip on a kerb. There's hardly a more charming about-turn in all of literature.
+Q56
+C|He'd like to be the postman in her street. He'd ring and ring and go on ringing, purely for pleasure. In real life he hardly dared to ring once. One laughs, and it's got something of his novels in it, with the doors. But here somebody's standing outside of his own accord, and is beaming.
+Q54
+C|All three directors could be standing round the table and looking at his pen, and he'd write to her regardless. He was a very conscientious official. The letter's come from the clouds, after three weeks. So he's been looking up all that time. One would like to know what the directors had thought that he was writing.
+Q53
+C|She'd laughed on the telephone, and he's full of admiration. He himself forgets how as soon as he looks at the thing. It must have been one with a crank, on a wall. There are people today who let it ring and then send a message, and they may appeal to Kafka. "Very accomplished telephonist" is a compliment that one should bring back.
+Q33
+C|You'd think that words were rather thin. He says that nothing binds two people so completely, if it's all they have. He was in Prague and she was in Berlin, and there was a night train. Those who've loved somebody at a distance will know how large the words became. It didn't get easier when they were sitting opposite each other.
+S|Yours
+Q4
+C|He was called Franz and signed with it, then with F., and now it's only "Yours". His name's getting shorter, he remarks, till there's nothing left of him but that he belongs to somebody. It's a joke in brackets, right at the end of a letter. One might look at how one's been signing off lately, and to whom.
+Q52
+C|He's tried everything, and it all comes down to the simplest thing that one can say. And it isn't strong enough. He was someone who could describe a machine down to the last screw, and here he's standing with empty hands. It's a comfort for everyone who has sat in front of a card and has written "love" on it.
+Q2
+C|One adverb after another, and each of them opens up a floor below the last. "Senselessly" is the honest one. "Terribly" brings it home again, for people simply say that. He isn't composing anything there. It's how one says it when one's been walking up and down in the room for some time.
+Q3
+C|He's tired, and there's nothing clever left in him. He'd like to put his face in her lap, and there should be a hand on his head, and it should stay like that. No castle, no trial. One could give that to those who find Kafka gloomy. Everybody's wanted that at some time towards nine in the evening.
+Q13
+C|He doesn't know what to write, so he goes for a walk between the lines. It's light there, from her eyes. It stays a fine day, he says, even with a headache, and he usually did have one. You can see a man in a dark suit strolling about in a letter with his hands behind his back.
+Q26
+C|He'd like to have all the time there is, and he'd know what to do with it. Thinking of you, breathing in you. He was a man who fought for every hour of his nights, because of the writing. So he's giving away something that he'd never spare for anyone else. A clerk is asking for eternity as unpaid leave.
+Q23
+C|It's a sentence like a child's at the seaside, with the water running out between its fingers. There's always more of you than I'm able to hold. He says "hands", though they'd only got paper. One can think of anyone here whom one's ever wanted to keep, and of how a train is setting off.
+Q24
+C|He was somebody who doubted everything, his health, his work, and whether he'd shut the window. And here he doesn't need any proof. It's quite still there, in the middle of him. One reads it twice, as one doesn't often find Kafka without a "but". It must have done him good to be able to put it down.
+Q28
+C|"Despite everything" is there twice, and it's got two different faces. The first time it's surprised and the second time it's grateful. She'd taken his side, and she'd known exactly who he was. It isn't blindness, that's what counts. For someone who'd written about being on trial it was no small thing to have a witness.
+S|Eyes
+Q18
+C|He can't remember her face. He only knows how she walked off between the tables in the café, and the dress. It's one of the first letters. One would think that that's a pity. But nobody makes up something of the kind, it's how it is: the face is too bright, and what one's kept is a back and a chair being moved.
+Q16
+C|He'd been looking into someone's eyes, and he had thought that he was only looking. Later one knows that it had all been written there already. The line's passed round among people in love, and one can't say for sure in which of the letters it's to be found. It's got the right postmark, one would like to believe it.
+Q25
+C|If one wants to look down into the depths, then one closes one's eyes. He goes straight on and is nearly drowned. It's dizziness, and he isn't holding on to the railing. He was a good swimmer, by the way, and went to the river baths in Prague.
+Q27
+C|He's looking at her picture, and it looks back when he's walking about the room. That's how he lives now. "That I am allowed to": this one's got to read slowly. He's not proud of being loved. He's proud that he's been given permission. One thinks of all the doors in his books at which nobody ever said, do come in.
+Q31
+C|Her eyes are waiting for a miracle, and he'd be honoured. He bows a little as he says it. It's a compliment of the old school, with a flower in its buttonhole. One hears so much about his fear and so little of his charm. He could be delightful, his friends have all said so, and one could laugh till one cried with him.
+Q38
+C|If I look then I won't be able to stop. So I mustn't look too much. It's the logic of someone on a diet in front of a cake shop. For once he isn't afraid of something awful, he's afraid of something nice. One's caught oneself at it, on the other side of a table, taking a great interest in the salt cellar.
+Q20
+C|She's standing by a tree, quite steady, and she's shining so that the world's suffering has to be quiet. And he's on a road that's not at all safe. It's as if someone had cut two photographs apart and pasted them next to each other. There's admiration in it, and distance. He could see her so clearly because he wasn't standing there.
+S|The heart, and other weather
+Q8
+C|She calms him down and she upsets him, and it's all at the same time. Now imagine the heartbeat, he says, like a doctor who wants a second opinion. It's to Felice. Anybody who's been in love has had this contradictory pulse, and it isn't usually put so neatly. One would have liked to see him with his fingers on his wrist.
+Q1
+C|You'd expect a rose. He says a knife, and that he's turning it himself. "My dear" makes it no better, he says it so politely. He isn't accusing her of anything, he's the one who has hold of the handle. It's true of a certain sort of love. One needn't take it for the only sort because it's so well put.
+Q10
+C|He'd got tuberculosis, and he's thinking of nothing but his health. That's how the ill are. And then he turns it round: both of them are you. It makes a declaration of love out of a temperature chart. She'd have read it in Vienna and probably didn't know whether she should be glad or send for a doctor.
+Q19
+C|The world's so small or else we're so big, and at any rate there's no more room. That's how it is in the first weeks. Two people go down a street and there isn't anyone else in it. He was a thin man who usually took up as little space as possible. For once he's as large as a continent, and it's agreeing with him.
+Q17
+C|He's turning her name over like a piece of fruit. It had seemed too heavy to him at the beginning, a Roman who'd lost her way in Bohemia. But it's a woman, he goes on, whom one carries in one's arms, out of the world or out of the fire, he doesn't know which. Whoever's fond of somebody has done this with a name, when alone, under his breath.
+Q41
+C|He doesn't want to be alone with her at some corner table. The whole earth's got to be empty, and the sky too. If it's impossible anyway, then please all of it. It's splendid, and one can understand that Felice, who'd have liked a flat with proper furniture, was taking her time over the answer.
+Q36
+C|She could make somebody out of him! He sees him quite clearly, that other one. It's a promise, and it's a small piece of blackmail as well. "If you wanted it" lays the whole business at her door. One's said that oneself, at about twenty, and had meant every word. The other one did not turn up as a rule.
+S|Love against itself
+Q21
+C|It isn't you, he says, it's what I've become through you. That's not a very gallant thing to say. It's honest, and it's true oftener than people admit. We love somebody and we're also in love with who we are when they walk in. Milena was a clever woman. She'll have been able to stand that, and may have smiled.
+Q30
+C|You're in love with your love, and I don't come into it. One's got to read it slowly, it's put together like a clock. He's telling her that she only wishes that she could love him. It can't be answered at all. He had a gift for shutting himself in like that, and for describing the lock very beautifully.
+Q7
+C|I'm too heavy for myself and too light for you. It's as if someone had been trying out scales all over town. There isn't one on which he'd come out right. It takes one line, and it'd be a sad story in a novel of six hundred pages. One would like to tell him that they'd got the weights wrong.
+Q11
+C|I don't mean to hurt you, and I've done it, and I'll do it again. He's telling Felice this quite calmly, like a weather forecast. It's more truthful than any promise. It doesn't help her, though. One wonders whether somebody who can see it so clearly couldn't also have done something else. He wondered about that too, all his life.
+Q12
+C|Two doors, one room, and each of them has a hand on the handle. If one so much as blinks the other's gone. And he'll be back, he says afterwards, as it's perhaps a room that one can't leave. You could put that on the stage just as it is. People who've been together for some time will even know which of the doors sticks.
+Q48
+C|You can love somebody as much as you like, if you don't understand each other then it's no use. It's a very sober sentence, and one doesn't hear it at weddings. It could be a help, though. For understanding's something that one can practise: one can ask. Love's supposed to come by itself, and it's then left to do all the work.
+Q6
+C|That was exaggerated, he says, and it's a lie, everything's an exaggeration. He'd just been talking about eyes being torn out. And then he does find something that's true, and it's longing. The rest of it he takes back and that he leaves standing. If one strikes out all the grand words in one's own old letters, that's what's still legible.
+Q40
+C|There are times when he can think of her only with his teeth clenched. It's no sigh, it's the whole jaw. One seldom reads of longing as something so physical, and nearly furious. The rest has been left out there, with those little dots. One can fill it in, if one's ever stood on a platform when the last carriage had gone.
+S|Fear
+Q0
+C|He'd like to explain it and he can't. It's fear, of large things and small, down to pronouncing a word. And then he says that it might be longing as well, for something greater. That's where one stops. It could be that what's trembling there isn't only running away from something. It wants to go somewhere, and doesn't dare.
+Q22
+C|He puts his hand on his chest and it's fear that's beating there. What am I supposed to do? It's a proper question and he'd really like to know. A good many people have had such nights and would've been glad to hear that a person can live with that, and fall in love, and go to the office. If it goes on for long, do say it to somebody.
+Q9
+C|If he slept as much as he was frightened he'd be dead. It's a sum, by a man who's been lying awake. He suffered from it for years, noise, thoughts. And he makes something elegant out of it at half past three. It isn't a joke, but he'll have been a little pleased with it, and that's worth something at that hour.
+Q5
+C|He says that he's dirty, and she'd never have thought so. It's why he's so particular about being clean. And then there's this about the singing: we think that it's angels, and it comes from down there. One needn't take over his verdict on himself. But one has heard such voices, and wouldn't have wished to do without them.
+Q15
+C|Don't ask me to be sincere, I ask it of myself more strictly than you ever could. And even so things slip away from him, maybe everything does. It's the most sincere thing that one can say. We generally present ourselves as if we'd got the plans of the building. He's just walking round it with a lamp.
+Q42
+C|There are some horrible corners in me, he writes, you haven't seen them yet. It's a sort of house tour, by an owner who's determined to spoil the sale. Everybody's got such a cupboard. Most people keep quiet about it till the furniture has arrived. She answered him all the same.
+Q14
+C|Someone's being tortured by his own demons, and who gets it? The next man who comes round the corner. "Blindly" is the word that does it. It isn't an excuse, but it's a help to know that, when one's been shouted at by someone for no reason. And when it's oneself who has been shouting, one might look inside, to see who'd started it.
+Q32
+C|It's falling down and it's being built up. You'd think that he'd be mourning over the ruins, but it's the rebuilding that he can't bear. To begin again, with so little strength! People who've been ill know that. "How you (meaning me) survive it" is a small dry aside, as if he'd met himself on the scaffolding.
+Q34
+C|He's telling her that at times he's convinced of it, he's no good for people. It's said in a letter to somebody he couldn't live without. "There are times" is important. They pass. He'd got friends who adored him and he played with their children. One shouldn't believe everything that one's sure of on a bad day.
+Q43
+C|So many questions, and no way out, and he could lie there for ever on the sofa and open and shut his eyes. It's all the same to him. It's a very exact description of a state that other people know by the name of the month of November. If it lasts too long for you, don't stay lying there on your own with it. Ring somebody.
+Q47
+C|He could settle things for others, claims, accidents, he was good at it. With himself he's powerless. It's one line, and it stands there like a sign on a counter: closed. One's surprised at how many capable people would sign this. It may be that the others would be good at dealing with us. One would have to go to their counter.
+Q49
+C|He looks into himself and it's dark there and it's moving. He can't even accept properly that he doesn't like himself, since that isn't certain either. There's something hopeful in that, if one turns it to the light. The verdict isn't final. It's still in flux, and so perhaps one oughtn't to have it carved in stone just yet.
+Q39
+C|I can't think, he writes, I can't tell stories, and I can hardly even speak. He's writing it in German sentences of which there are no better. In the rest of that passage he takes his memory to pieces as well. One should keep it for the evenings when one's convinced that one can't do anything. The judge isn't always well informed.
+S|Writing, and the cellar
+Q37
+C|Everyone's got some way of getting out of the underworld, he writes to Felice, and mine is this. Not rest, and not sleep. He'd tried sanatoriums. It's not a hobby that he's speaking of, it's a rope. One could ask oneself what one's own is. It might be running, or bread, and one would treat it with more respect from then on.
+Q45
+C|A cellar, a lamp, and food's put down outside the farthest door. That's how he'd like to live. In what follows he describes how he'd walk there in his dressing gown, as his only exercise. He's writing it to the woman he wants to marry! She's said to have proposed sitting beside him while he wrote. It wasn't what he'd meant.
+Q44
+C|To write means to open oneself up too far, he says, and anyone in his right mind would shrink back from it. And it isn't enough, by a long way, he goes on. If you've ever thrown away a letter because it was too honest, you've been standing at that spot. He went on, and one notices that at every page of his.
+Q50
+C|He's looking for quiet, and it avoids him. And then there's that fish, on the beach, and the water that draws back from it. It's quite a silly picture and it takes your breath away. In his day they were beating carpets in the yard and somebody was playing the piano. It'd be worth finding out what he'd have written about leaf blowers.
+S|The future, and other people
+Q51
+C|They'd asked about his prospects, with a view to marriage. He hasn't got any. He can fall into the future, he can roll into it and stumble. Walk, no. And what he does best is to lie still. It's desperate, and one can't help laughing at the way in which the list goes on. Uncles and fathers-in-law don't find that sort of thing funny.
+Q55
+C|If you kneel before each little impossible thing, you'll never even catch sight of the large ones. So it isn't said in order to cheer you up. He'd like to get on to the really hopeless matters! There's a grim sort of energy in it. The form that can't be filled in and the drawer that sticks are, seen from there, just a warm-up.
+Q35
+C|You can take people as they are or leave them as they are. If you try to change them you'll only make them lose their balance. One can't take out a piece and put in another, he says. It's as though he'd been to a workshop. For everybody who's just about to improve somebody it's a well-meant sign at the door.
+P|He died in June 1924, in a sanatorium near Vienna, a month before he'd have been forty-one. By then he was with Dora Diamant, with whom at last he'd managed to live under one roof. Milena wrote the obituary. He'd been too clear-sighted, she wrote, and too wise, to be able to live. She herself died twenty years later in the camp at Ravensbrück, where she was a prop to a great many other people. Felice had kept his letters, all of them, and had carried them with her as far as America. One can only guess why. They'd be quite a weight in a suitcase.

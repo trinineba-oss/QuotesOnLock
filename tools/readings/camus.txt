@@ -1,0 +1,181 @@
+X57|It happens that the stage sets collapse|sleep,
+R|Albert Camus|Reading Albert Camus|The absurd, the plague, and an invincible summer|B5803A
+P|Albert Camus grew up poor and happy in Algiers, in a flat without books, with a mother who was partly deaf and hardly spoke. His father had been killed in the first months of the Great War. What the boy had, he said later, was the sea and the sun, and they kept him from resentment.
+P|He became a journalist, an editor in the French Resistance, a novelist and a playwright, and won the Nobel Prize at forty-three. The lines below follow the path he laid out himself, from the discovery that life does not explain itself, through revolt, to something he was not embarrassed to call love.
+S|The silence of the world
+Q27
+C|This is the definition on which The Myth of Sisyphus rests. Notice that the world by itself is not absurd, and neither are we. The absurd is what happens between the two, like a quarrel, when a creature who needs reasons calls out and nothing answers.
+Q34
+C|A first truth is one you start from, not one you finish with. Camus was impatient with readers who took the absurd for his conclusion. He wanted to know what could honestly be built on it, as an engineer asks what the ground will bear.
+Q56
+C|Reason is usually asked either to explain everything or to step aside for faith. Camus gives it a third task, which is to mark on the map the exact line where it stops. There is no defeat in that. To know one's limits clearly is also a form of clear sight.
+Q57
+C|Tuesday to Friday follow Monday, and the list goes on in the original until even the reader is tired. Then one day, he says, the "why" arises. What interests Camus is that nothing dramatic causes it. The scenery simply falls over, on an ordinary street, and we see that it was scenery.
+Q42
+C|It is a remark about order. By the time anyone thinks to ask whether life is worth the trouble, the body has been voting yes for years, by eating, sleeping and crossing the road with care. Camus takes that vote seriously. The habit of living knows something the argument does not.
+Q54
+C|Here he turns from the world's silence to his own. He can touch his heart and be sure of it, yet the moment he tries to say what he is, the description slides off. It is a gentler thought than it looks. If I am a stranger to myself, I might be more patient with other strangers.
+Q52
+C|He is writing about thinkers who gave up looking for one great key and turned to things one by one. The loss is real, and "comes to a stop" says so. But a world no longer arranged around a single explanation can be looked at. Each object has its own lamp.
+Q51
+C|To think, on this account, is not to climb above things but to look again, as if one had never seen a glass or a face. Any image may become a "privileged place" if attention falls on it. It is close to what a painter does, or a child at a window.
+Q50
+C|Camus separates two things that go under one name. An experiment can be arranged. An experience arrives and has its way with us. People who set out to collect experiences are often disappointed for this reason. They have come with a list, and life was planning something else.
+Q79
+C|From the opening pages of The Rebel, where he follows the idea of a meaningless world to its worst consequence. If nothing matters, then neither does murder. Camus had lived through years in which people acted on that logic. He states it plainly in order to refuse it.
+Q59
+C|Dostoevsky's Ivan feared that without God everything would be allowed. Camus answers that the absence of a judge does not cancel the consequences of an act. The absurd takes away our excuses, not our responsibilities. What is left weighs on us more, since no one else will carry it.
+Q14
+C|It looks obvious until you count how often we test an idea by whether we would like it to be so. Camus asks it of himself first. If the truth turned out to be cold, he wanted to know it cold, and then see what warmth could be made.
+Q39
+C|He is thinking of someone who would behave decently with no heaven watching. Rules are useful for those who are looking for the edge of what is permitted. A person of integrity is not looking for the edge, and so hardly notices the fence.
+S|Sisyphus, happy
+Q25
+C|The gods condemned Sisyphus to roll a rock uphill for ever, and thought nothing could be worse. Camus follows him down the slope to fetch it. In that walk, knowing everything and going back anyway, he is stronger than his punishment. The last word is not a report but a decision: we must imagine it.
+Q41
+C|People often think happiness comes after the difficulty of life has been solved. Camus makes them brothers, raised in one house. The same clear sight that shows us how little is promised makes the morning, the coffee and the friend at the door astonishing.
+Q55
+C|Listen to how we talk: a disaster was "meant to be", but a lovely afternoon was only luck. Camus finds this habit tiresome. If we insist on calling misfortune fate, we ought in fairness to say that joy had been on its way to us all along.
+Q38
+C|This is his answer to those who find this world disappointing by comparison with another. The word he chooses is "implacable". Life is grand and it makes no concessions. To hope for a softer version later on is, for Camus, a way of being rude to the one that is here.
+Q35
+C|It can sound like a sad sentence. In its place it is almost exhilarating. Someone who has stopped expecting to be paid tomorrow gets back the use of today. Camus thought of the condemned man, for whom a patch of sky at the window has become enormous.
+Q32
+C|He was a man of the south and did not say this lightly. The shadow is not there to be overcome. It is what shows that there is a light. "Essential" is the strong word. He does not say we may have to know the night, but that we had better.
+Q19
+C|Among his bleakest themes this is a small act of kindness. We see the colleague who is always on time and the neighbour who always says good morning, and we never see what it costs. The sentence has comforted many people who had thought that they were the only ones.
+Q18
+C|It is given to a character in A Happy Death, the novel Camus wrote in his twenties and did not publish. The line keeps faith with those who have been in the dark place, for it calls staying what it is, an act of courage, and not merely the thing that everybody else does without thinking.
+Q76
+C|Nothing about Camus is more often misunderstood. He opened The Myth of Sisyphus by asking whether life is worth living, and his answer, repeated here years later, was yes. To leave would be to end the conversation. The point is to stay in it, asking, although the other party says nothing.
+S|The Stranger
+Q23
+C|The narrator, Meursault, has had a telegram from the old people's home and it does not make clear which day she died. That is all he means. But readers have been shocked by the flatness for eighty years, just as the court in the novel is shocked. We expect grief to use certain words.
+Q21
+C|Meursault says this of the chaplain's conversation, and with him it is not wit. He is simply unable to say more than he feels. Most of us, asked whether we are interested, say yes. The novel is about what happens to a man who does not.
+Q63
+C|Maman had a saying, as mothers do, and he took no notice of it until he was in prison. There is no lesson drawn. The sky goes red, the light comes in, and he reports that she was right. It is one of the few times in the book when he agrees with anyone.
+Q64
+C|Locked in a cell, Meursault learns to pass the time by remembering his bedroom, object by object, down to a crack in the wood. Each time he finds more. It is a comic idea and a dizzying one. A single day, properly looked at, has no bottom.
+X65|So close to death, Maman|live it all again too.
+Q65
+C|On the last night he at last understands why his mother, near the end, had taken a fiancé and begun again. Refusing to weep for her had been held against him at the trial. Now it becomes a kind of respect. She was not a sad old woman. She was somebody starting out.
+Q10
+C|The logic is perfect and the voice is terrible. Meursault in his cell is trying to reason himself out of terror, and for a few lines it nearly works. Camus lets us hear how thin the comfort is. If when did not matter, he would not be listening for footsteps at dawn.
+Q20
+C|He says it after the prison chaplain has offered, once too often, to pray for him. It is not contempt so much as arithmetic. The evening is short and there are the stars, the smell of earth, the memory of a girl's laugh. He wants to spend it on what he can touch.
+Q13
+C|The adjective is what makes this unforgettable. All through the book the world has been indifferent, and it has seemed like cruelty. Now, emptied by anger, he finds the same indifference tender. It asks for nothing. It is, he says next, so like himself, so like a brother.
+S|The Fall
+Q22
+C|Clamence, a Paris lawyer who has lost his good opinion of himself, tells his story to a stranger in an Amsterdam bar. He is charming, and here he explains how it is done, which ought to put us on our guard. We go on listening, of course. That is his point.
+Q12
+C|If I am the one pointing, nobody will look at me. Clamence has practised this all his life, in court and out of it, and now says it aloud. It is a useful thing to remember when we feel a judgement forming with unusual speed.
+Q72
+C|Each of us, when accused, has special circumstances to mention. Clamence finds it funny that everyone in the world is asking for the same exception. The joke turns grim at the end, where he imagines us ready to convict the whole race, and heaven too, for the sake of one acquittal.
+Q16
+C|A bitter piece of observation: nobody quite believes in our pain until we are no longer able to describe it. Clamence, being Clamence, exaggerates. Still, it is a sound reason for taking the living at their word and not leaving our belief for the funeral.
+Q73
+C|Clamence does not think that friends owe each other every opinion. A passion for telling the truth can be a way of enjoying oneself at somebody's expense. He is a dishonest man and has his own reasons for saying so, but many kind people have quietly come to the same conclusion.
+Q71
+C|He likes them because they are in two places, and he is too. Camus was a man of the theatre, and there is an actor's affection in this for anyone caught rehearsing on a park bench. To be wholly here all the time might even be a little dull.
+Q70
+C|It is an unusual confession, to be ashamed of loving life. Clamence calls it a weakness because it once made him a coward: he heard someone fall into the Seine, and walked on. The sentence is beautiful, and in his mouth it is evidence for the prosecution.
+Q74
+C|Only a few weeks separate the man who will live for ever from the one who hopes to reach Friday. Clamence tells it lightly, as people often do tell their worst discoveries. The verb is well chosen. Being immortal is something we play at, like children, until someone calls us in.
+Q11
+C|We imagine a great day on which everything will be weighed. Clamence says that it is a weekday. The verdict is in the glance of a colleague, the thing we did not do on the bridge, the face in the mirror. No trumpet, and no end to it either.
+S|Those who say no
+Q4
+C|The Rebel opens with this question and the shortest possible reply. A slave who has obeyed for years suddenly will not. Camus goes on to say that such a no contains a yes. There is something in the man, which he had never named, that he now finds worth defending.
+Q78
+C|Until the moment of refusal, the injustice was simply how things were. Saying no lights up the room. Camus notes that what the rebel discovers is not only his own dignity but a dignity he shares, since he is prepared to risk himself for it.
+Q1
+C|A cat has no difficulty in being a cat. We alone are dissatisfied, wanting to be better, or other, or for ever. Camus means it neither as praise nor as blame. The same refusal gives us cathedrals and prison camps, and The Rebel is an attempt to tell when it goes wrong.
+Q46
+C|We are used to thinking of rebels as people who hate. Camus finds underneath, if the rebellion is a true one, a love for those who are being hurt. He calls it strange since it may never be mentioned, and because, once it is forgotten, the rebel begins to resemble what he fights.
+Q75
+C|Behind the shout there is homesickness. The rebel feels that things were not meant to be like this, though he could not say when they were otherwise. Camus takes the feeling seriously without believing in the lost garden. It is a longing for an innocence we would have to make.
+Q33
+C|The opening words of The Rebel, published in 1951. A man who kills in a rage at least knows that he has done it. Camus was thinking of the other kind, planned at a desk, with a theory in its favour. What worries him most is that the border between them had become so hard to see.
+Q8
+C|It is a paraphrase, passed on by others, of what Camus argued after the war in a series of articles called Neither Victims nor Executioners. He asks for very little here, and he knew how few had managed it. Thinking people, he had noticed, are remarkably good at finding reasons.
+Q3
+C|This stands near the end of The Rebel. Camus had watched whole generations told to suffer now so that others could be happy later. He thought that anyone who truly loved the future would show it today, to the people actually in the room.
+Q31
+C|He wrote it in the Resistance newspaper Combat in August 1945, two days after Hiroshima, when much of the press was marvelling at the science. The phrase borrows the language of war for the one cause he thought still deserved it. He knew it would be a battle and did not say it would be won.
+Q80
+C|Camus grants the hard-headed their point: a poem has never taken a barracks. Then he looks further on. Once the barracks has been taken, people will need some reason to be glad they are alive. A revolution that has despised beauty will find it has nothing to offer them.
+Q62
+C|The thought comes from an essay that contrasts the Greeks, who respected limits, with modern Europe, which wants everything. He wrote it in the grey years after the war. "Pretends" is worth a second look. Even those who say that beauty is a luxury go quiet when they come upon it.
+X77|The words that reverberate|courage and intelligence
+Q77
+C|After three hundred pages on murder committed in the name of justice, he has no cheerful message, and he says so. What he offers is smaller and will last longer. Courage and intelligence are ordinary words. Set against that shoreline, he thinks, they may turn out to be enough.
+S|The plague
+Q9
+C|This is one of the central claims of The Plague. Camus did not think that most people were wicked. He thought they did not know, and that not knowing, joined to a good conscience, could kill as surely as malice. The remedy is therefore less heroic than we would like. It is to see clearly.
+Q66
+C|Tarrou, who has organised volunteers in the stricken town, tells Dr Rieux why he does it. He is suspicious of large principles, having once seen what they lead to. So he has cut his morality down to something he can check each evening: whose side was I on today?
+Q48
+C|Rambert, a journalist trapped in the town, is trying to escape to the woman he loves. He has fought for ideas before and seen where they lead. The doctors do not argue. In the end he stays to help, for a reason just as personal: he would be ashamed to be happy alone.
+Q68
+C|Tarrou has asked whether one can be a saint without God, and the doctor gives this tired and lovely answer. He is not trying to rise above other people, only to be fully one of them. Tarrou's reply is that they are after the same thing, but that he himself is the less ambitious.
+Q49
+C|The narrator says it of Dr Rieux and his friends, months into the epidemic, when even good people run out of goodness. There is no reproach in it. Duty may be what gets us through the day, and it is still not what we were living for. Sooner or later one simply wants to see a face.
+Q69
+C|The gates of the town have been opened and the trains are running. Those who asked for something greater than people, the narrator remarks, got no answer. The ones who asked only for each other sometimes did. The "sometimes" is what makes him believable.
+Q40
+C|An old patient says it to Dr Rieux at the end, when the crowds outside are celebrating as if they had won a medal. He has spent years in bed counting dried peas from one pan to another, and he is not impressed. The plague was life with the lid off. It is an awkward remark, and nobody contradicts it.
+Q47
+C|What frightens the narrator is not the townspeople's misery but the day they get used to it. A sharp pain still has some hope in it, since it objects. Habit objects to nothing. Many people who have lived through long bad times know exactly which month he is describing.
+Q67
+C|In the beginning, he observes, people in disaster make speeches. In the thick of it they stop. He joins truth and silence with a mere "in other words". Those who have sat with the dying or the bereaved will understand why there was nothing to add.
+Q30
+C|He is describing Oran, a town so busy with commerce that no one has time to notice the sea. The habits are harmless enough: cards, cafés, bathing on Sundays. They only become frightening when the plague arrives, and one sees what they had been covering up.
+Q43
+C|It sounds like a riddle, and the way through it is to refuse both halves. Despair lets us off too lightly, and easy hope is no better, for neither has to do anything next. The line circulates without a page number, but the man who created Dr Rieux might have stood behind it.
+S|How to live, then
+Q2
+C|An entry from his notebooks, addressed to himself. It is not advice to be miserable. The point he means is the one where joy and grief are close enough to touch, at a concert, a railway station, or beside a cot. Most days pass at some distance from it. He wanted to go nearer.
+Q5
+C|Camus first wrote this at twenty-two and stood by it all his life. Only what we could not bear to lose can make us despair, so the two feelings keep each other company. Someone who claims the love without the fear has perhaps not looked at the price tag.
+Q44
+C|A definition you could carry in a coat pocket. It does not mention success or pleasure or even love. It speaks of fitting, as a door fits its frame. It also explains how someone with very little may be happy, and why someone with a great deal, living another person's life, is not.
+Q29
+C|He gives it to a character in his first novel, who is finding out how to be happy and needs time to do it. The claim is provocative on purpose. An empty afternoon only shows us what we bring to it. For those with the sea and a mind of their own, he suggests, it is wealth.
+Q45
+C|Philosophy usually hopes to make us braver. Camus had seen it do the opposite, supplying excellent arguments for keeping quiet. The remark circulates without a source, but it fits a man who broke with friends over what they were ready to explain away. A fear dressed as a theory is still a fear.
+Q24
+C|"Incumbent" is a word from offices and obligations. Hope here is not a mood we wait for. It is a job that falls to whoever is present. The remark is widely credited to Camus without a page, and it catches his tone. If the shelf is empty, one had better start making something.
+Q61
+C|He is defending Don Juan, of all people, who went from one love to the next with a whole heart each time. The question is meant to make respectable readers uncomfortable. Yet it can be lifted out of its setting and asked of friendship, music or landscapes. Who told us that love runs short?
+Q17
+C|A modest sentence on a large subject. We speak of passion as something that sweeps us along, and forget how much of it is resistance, against circumstances, against the other person, and against ourselves. If there had been nothing in the way, we might have called it a preference.
+Q53
+C|A great book knows more than its author does. Camus says that this is true of feelings also. We say "I am fine" or "I was only a little sad", and the feeling itself goes on meaning things that we shall discover in ten years' time.
+Q58
+C|Camus came from a family of few words, and it left him with a respect for silence. The sentence runs against everything our age advises about sharing. He does not recommend secrecy. He notices that what a person chooses not to say, and never boasts about, may be the best of them.
+Q37
+C|This comes from The Rebel, and it is one of the wisest things in the book. He starts by including himself. Nobody is without ravages. What can be decided is what becomes of them, whether we let them loose upon other people or do the slow work of turning them into something else.
+Q81
+C|Advice to himself, from the notebooks. To seem requires an audience and constant upkeep. To be requires neither. He was already famous when many of these entries were written, and he had good reason to remind himself of the difference.
+Q15
+C|He says it in praise of an ugly provincial town surrounded by desert, a place with nothing to interest the mind. Going away from things may be a method. One turns round again and they have come back into focus. A walk will do, if there is no desert to hand.
+S|The sky will last longer
+Q6
+C|We say that a landscape smiles. Camus, looking at the same hills, notices how little they have to do with us. The stones and the sky go back to being themselves, and the meaning we had draped over them slips off. It is not horror that he feels so much as a kind of cold respect.
+Q28
+C|He is a young man among Roman ruins by the sea, full of sunlight, and this is what he knows. "Simply" keeps it from being tragic. That the sky will be here when he is not seems to him a good reason for looking at it now.
+Q26
+C|Anyone who has been near tears at a sunset knows what he means. The glimpse is given and taken back within a minute. From the notebooks of his youth comes this very exact account of why beauty hurts. It shows us what we would like to keep, and it does not let us keep it.
+Q60
+C|For Camus the artist does not explain life but lives it a second time. He takes Proust as his example, that invalid with his flowers and wallpapers. It was not a retreat from the world. Proust was having it all again, more slowly, and this time missing nothing.
+Q36
+C|Camus wrote this in 1958, in a preface to his first book, when he had had every honour and felt he was only starting. For him the images were a silent mother, poverty and light. All the long journey through art, he says, is made in order to get home to them.
+Q7
+C|This is a popular version of a thought from one of his plays, usually given in a slightly different form. We take spring to be the season of beginnings and autumn that of endings. He only asks us to look at the trees. Something is being offered there, even as it comes down.
+Q82
+C|He wrote this in 1944, in an imaginary letter to a German friend who had concluded that if the world has no meaning, force must decide. Camus begins from the same place and turns the other way. We are the creatures who insist that things should make sense. That insistence is the meaning, and it is worth protecting.
+Q0
+C|From "Return to Tipasa", written when Camus, at almost forty, went back to the ruins he had loved as a boy and found them behind barbed wire. The summer is not a mood that arrives when things improve. It was already there underneath, and it took the winter for him to find it out.
+P|Camus was killed in a car accident in January 1960, aged forty-six. In the wreck was the unfinished manuscript of a novel about his childhood, dedicated to the mother who would never be able to read it. He had said that a man's work is a slow walk back to two or three images. He was nearly there.

@@ -1,0 +1,59 @@
+X2|And since the possession|to himself as a man
+X5|This is true even|stopping to wonder at it
+X6|He felt at times|no objective.
+X17|Every advance is|way to quit.
+R|Robert Musil|Reading Robert Musil|A man without qualities, and an unfinished sentence|5B5470
+P|Robert Musil was trained as an officer and as an engineer, and took his doctorate in psychology. Then he sat down to a novel and it never came to an end. The Man Without Qualities is set in Vienna in the year before the First World War, among people who are planning a grand celebration for the Emperor in 1918. They're looking for a great idea for it, and can't find one.
+P|He worked on it for twenty years. He was elegant, proud, very poor in the end and easily hurt, and he revised everything ten or twenty times. There's hardly a page in it on which one doesn't laugh, in a thoughtful way. He called what he was after "precision and soul", and his hero proposes a world secretariat for it.
+S|Without qualities
+Q2
+C|The end of it is the title of the book, "without qualities". If you've got a quality you must take a bit of pleasure in being real. Ulrich can't manage that. He's clever, rich and good looking, and all of it might belong to somebody else. Most people have had it for an hour or so, in a hotel, in front of a strange basin.
+Q3
+C|He's been reflecting on the fact that he isn't a character, and it's done so very much in his own way. He's caught himself at it. The smile's the best part. One can deny everything about oneself, and the manner of the denial's got one's handwriting on it. One's friends had known it for ages.
+Q0
+C|There's one door for people who want the truth, and one for those who'd like to let themselves go. And there he is, standing in the corridor. What's a man to do who wants something in between? It's the question that this whole enormous novel lives on. He couldn't find the door, so he built the corridor out, and it's got a splendid view.
+Q6
+C|He's got a gift, only there's nothing at present that it would be for. That's really something to be unhappy about. He might have been a saint in some other century, or something with sails. It could be put up on the wall in many careers offices. "At present" leaves a little room, though. The thing might yet be invented.
+S|Stupidity
+Q1
+C|If stupidity looked stupid there'd be none. From inside it feels like talent, and from outside it looks like progress. He later gave a whole lecture about it, in Vienna in 1937, and he'd got good reason to. One laughs, and then goes hot and cold. How would one notice it, then? He doesn't tell us that, he's merely asking.
+Q13
+C|A great idea can't protect itself against being put on by fools like a coat. Stupidity's got all the wardrobe of the truth to choose from. The truth has a single dress and only one way to go. It always gets there late, and it's wet. That's how it is in newspapers and at round tables. It doesn't mean that one ought to stop waiting up for it.
+Q11
+C|By himself, man's a sensible creature. It's when three more of them come in that it gets difficult. He says it like an engineer who's reporting a fault. "Indisputably" is mocking us already. One has sat in such meetings, four clever people, and in the end there's a decision that none of them would've been capable of alone.
+Q18
+C|The mad have one illness, and the healthy have all of them, and that keeps the balance. As a definition of being normal it isn't flattering. But there's some comfort in it. A little of everything, a pinch of fear, a bit of delusion of grandeur on a Thursday. It's when one of them wants to do all the talking that one should go and see somebody.
+Q16
+C|A man climbs up over the dead. Whether he's called a monster or great is decided by how high he gets. Musil says it without any heat, as one gives a formula. He'd seen some of them before they had succeeded, and that's quite a different sight. One could test it on the monuments, when walking through any capital.
+S|Under the skin
+Q10
+C|It acts as if it couldn't be otherwise, this life. The trams run and one says good morning. And underneath, something's pounding. He's writing about 1913, and we know what's coming, and they don't. But the picture holds for any ordinary Tuesday. One can put one's hand on the table and feel it, if one's quiet.
+Q5
+C|Walking's a series of small falls, forwards, and we trust that there'll be a floor. If you were to wonder about it for one moment, he goes on, you could no longer stand upright. He's thinking of more than legs. All that we do leans into the future like that, he's explained before this. Philosophers should be careful on stairs, and the same goes for insomniacs with their own breathing.
+Q17
+C|Each step forward wins something and at the same time drives things apart. We can do more and more, and we've got less and less idea what it's for. One can't get off, he says. It's the lament of an engineer who'd really understood something about machines. It isn't against progress. It's by somebody who has read the bill right through.
+Q9
+C|We're sitting there and patching two thoughts together with a great deal of trouble. And life's standing beside us and does it with its left hand: a dog, a hat and somebody's laugh, and it all fits. "Kaleidoscopic" is the right word. He'd have liked to write like that. He sat over it for years, and at moments it looks as if it had cost nothing.
+Q14
+C|We used to lie under the tree and look at the sky through our toes. That's over, now it's steak and get moving. He's exact, it's between the big toe and the second one. You've only got to read it to notice that you haven't seen your toes from there since you were eight. We've gained reality. He'd like to be shown the receipt.
+Q15
+C|You can be furious with your own time, there's cause enough. But you're living in it, and it's as if one was shouting at the boat. You'll come to some harm yourself. He was speaking from experience. He doesn't recommend being content. One might be angry as one's angry with one's family, that's to say, and still turn up for dinner.
+S|That mysterious fire
+Q7
+C|Nobody can live the whole time at the highest pitch, or only fanatics. The rest of us content ourselves with a spark. But without that it wouldn't be worth it. He's drawing a line between being on fire and being warm. It's a relief for people who had thought that they were lukewarm. The pilot light's on. One can hear it if one bends down.
+Q4
+C|He's devoted himself to science like a monk, and there's something he can't forget. People aren't good or beautiful through what they know. It's from what they believe. He says it against himself, and that makes it weigh more. One thinks of a grandmother who hadn't known much, and of how the room had looked when she was in it.
+Q12
+C|You can't put the truth in your pocket. It's a river and you fall into it head first. It doesn't sound like a professor, it sounds like somebody who's just come up out of it, with his hair all wet. Those who carry theirs about with them as a small hard stone will find it practical. It just doesn't get them anywhere.
+Q8
+C|One's got contradictions, and one would have liked to solve them. Happy people don't, they look down the avenue, and the gaps between the trees close up. It's a trick of perspective. It isn't meant altogether as a compliment, nor quite as a reproach. For an evening on a bench at the near end one might accept it.
+S|Young Törless
+Q19
+C|He's at boarding school and each night's a small death. Others lie down, and tomorrow's another day. He hasn't learned that yet. Musil was twenty-five when it came out, and he remembered it exactly. Children who won't go to bed are not always being naughty, then. It may be they've noticed something that we've got used to.
+Q20
+C|What otherwise holds the day together is putty, timetables, soup, whose turn it is. And at times it falls out, and the hours are lying about singly. It happens at school when you're looking out of the window. It happens to grown-ups too. It's a bit frightening, and light can get in between the pieces.
+Q21
+C|You've understood it, all at once, like a genius! And you hold it in your hand and by the evening it's withered. It's still got the shape. It's what notebooks are full of. One needn't be sad about it, as one had been in the meadow, after all. It's a good reason for not picking everything right away.
+Q22
+C|One would have said that you're lonely because you're in love. It's the other way round, he finds. You don't understand the world and it doesn't understand you, and so you run, and into someone's arms. And there you're two lonely people. It's bitter, and he was young. Now and then two of that kind do begin to talk.
+P|He died in Geneva in April 1942, in exile, almost forgotten, after doing his morning exercises. Eight people are said to have come to the cremation. On his desk there was a chapter that he'd been revising again, called "Breaths of a Summer Day", in which nothing happens but blossom drifting down in a garden. The great novel breaks off there. He'd have probably said that life hasn't got a last page either, there's merely one after which somebody has stopped correcting.

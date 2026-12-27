@@ -1,0 +1,68 @@
+X4|Nothing exists|immense abyss.
+X12|A book is a fragile|no longer exist.
+X14|To read fiction|in the actual world.
+R|Umberto Eco|Reading Umberto Eco|A library, a labyrinth, and a good joke|7A5A32
+P|Umberto Eco was a professor of signs. He'd written about Thomas Aquinas, about Superman and about blue jeans, and at forty-eight he brought out a detective story set in a monastery in 1327. His publishers were hoping for a respectable little edition. It sold in millions, in a great many languages, Latin passages and all.
+P|He is said to have owned some fifty thousand books between his two homes, and visitors would ask whether he'd read them all. The unread ones, he thought, were the point. He loved lists, forgeries, whisky and bad jokes. What frightened him was people who never laugh.
+S|The abbey library
+Q0
+C|A monk is telling his pupil how to read. A book isn't there to be believed, it's there to be questioned. What it says is only the beginning, and then one asks what it's up to. In the novel people have died over one particular volume. It's good advice for scripture, and quite indispensable for anything that arrives on a phone.
+Q3
+C|Adso is young and has thought that books are windows. Now he sees that they're talking to each other behind his back. This one quotes that one, which was answering a third. Eco built his whole novel out of such conversations. Anyone who has followed one footnote into another at midnight knows how a library can seem to be murmuring.
+Q12
+C|Mice eat it, damp gets into it, and people turn the pages with greasy thumbs. The more it's read, the sooner it's gone. So the librarian's in a fix: he can keep the book or he can share it. In this abbey they chose to keep it, and that's how the trouble started. Every library has to settle it afresh.
+Q6
+C|It's a monk's vow in a single line, and he's a little ashamed of how happy it makes him. Outside there are heretics and plague and popes in the wrong city. In here somebody's sharpening a pen. It's a sweet life, though not quite an innocent one, as the book goes on to show.
+Q9
+C|Dreams used to be read like holy books, for what they meant. William of Baskerville agrees, and then he turns the sentence round with a perfectly straight face. A good many holy books are only somebody's dream. In 1327 that could get one into serious difficulties. He's saying it to a novice, quietly, and with some affection.
+Q11
+C|Learned people can spend whole lives among ideas and never look at a horse. William had just worked out from a few tracks in the snow which horse had gone by. The word "horse" is a sign. This one has a small head and has broken a twig. Real knowledge ends with the particular creature, warm and looking back at you.
+Q13
+C|It's how the novel ends, in Latin, and it gave the book its title. The rose has gone, and we've still got the word. It could be sad, for a name isn't a flower. It could also be a wonder: say it aloud, and something red is there for a moment in a room without any.
+S|Love, laughter, and prophets
+Q5
+C|William has seen what people do who are certain. They're ready to die for the truth, and it generally turns out that others get to go first. He's an ex-inquisitor, so he speaks from experience. It's one of the few warnings in the book which hasn't aged by a day since the fourteenth century, or since 1980.
+Q25
+C|Everybody in that abbey has been told that laughter is dangerous. William concludes that it's the best thing one could do for people. To make the truth laugh: it sounds like something one might do to a strict aunt. He isn't against truth. He's against being mad about it, and he has just watched a library burn.
+Q10
+C|A novice has fallen in love and wants to know what he should do. His master sets out all the advantages of being without it: safe, tranquil. He goes through them like a doctor. And then come three little words at the end, and one sees that he's on the boy's side, whatever his habit may say.
+Q4
+C|He'd been warned about it as others are warned of the plague. Nothing gets into the heart like that, and there's no floor. As a warning it has a drawback. One reads it and would like to go at once. People who've been in love will nod, and add that the falling was the good part.
+Q17
+C|They were in the right, the Greeks, or was it the Trojans? A war was fought about it, and a city burned. The woman's dust by now, and nobody has kept the minutes. He's an old man who's looking back at the furious quarrels of his youth. One could think of last week's, and give them a century or so.
+Q19
+C|It isn't enough that all these different things belong together, the leaf and the star and the beetle. The one thing they belong to is also never the same twice. The sentence has its two halves like a pair of scales. The old monks saw that in the carving above a church door, where no two of the faces are alike.
+S|The ladder
+Q15
+C|You need a plan in order to get up there. And when you're up you see that the plan was wrong, and without it you'd still be sitting at the bottom. William solved the case by following a pattern that wasn't there. It's humbling, and it's true of most theories, and of a great many first drafts.
+Q2
+C|The world isn't trying to tell us something. It's a riddle that does no harm, until somebody comes along who absolutely must solve it. In that novel three editors invent a conspiracy for fun, and then other people begin to believe in it. He'd published it in 1988. One reads it nowadays with a slight chill at the back of the neck.
+Q20
+C|If you pretend every day that you believe something, there's a morning when you do. It could be a warning, and in this story it is one. It could also be a method. Pascal had recommended it to doubters, just kneel down. One might want to be rather careful about what one pretends for fun.
+Q1
+C|Fathers prepare their speeches, and the children are looking out of the window. What stays is how he folded the newspaper, or what he muttered when the car wouldn't start. Little scraps, he calls them. It takes some of the pressure off bringing people up, and it puts quite another sort of pressure on the ride to the dentist.
+Q21
+C|Everyone gets the wrong sign. So one doesn't read the horoscope, one corrects it, each morning, with a pencil. He didn't think much of astrologers, and he's got a use for them here. If it says that you'll be cautious in money matters today, you can cross out "money matters", for a start.
+Q22
+C|To be homesick for a country that never existed: it's silly, he says so himself. Nobody had sent him away. But people know that feeling at some parties, and in some whole decades. One can't get a passport for the place. There do seem to be a surprising number of citizens, though, and they recognise each other by the books.
+S|Novels as mountains
+Q8
+C|The first hundred pages of his book were hard going, and he'd been advised to shorten them. He wouldn't. Those who want to get up to the abbey must learn how to breathe on the way. It's a little arrogant, and he's right about mountains. Some books have a pace, and one's only out of breath as long as one fights it.
+Q18
+C|Readers want to know what it means, and he's standing there with his mouth closed. A novel's a machine that makes meanings, and if the inventor goes on explaining then it stops. He said that in a small book in which he explained quite a lot about his novel. He'd have been the first to point that out.
+Q14
+C|Things happen all day long and they don't add up. In a story they do. It's a game, he says, with rules, and it's played because the real world has none that one could look up. In what follows he calls it a consolation. That may be why children ask for the same one again tonight, and correct you when you get it wrong.
+Q7
+C|It's a sigh that people have been breathing since the ancient Greeks. Here it's in a novel about a magnificent liar who has talked an emperor and half of the Middle Ages into believing things. So it's a fair question, who's sighing. In such company even a shadow of a dream has to show its papers.
+S|Islands and lost memories
+Q16
+C|Most skills improve with practice, and here one gets a single go. So you'd better begin early, says the philosopher in the book, and keep at it. It's meant with a smile and in earnest. The old writers advised it too: think about it now and then on a good day, and the good day gets rather better.
+Q24
+C|A man's marooned on a ship and can't swim, and his beloved's in Paris. So he has time to love her. Eco lets the sentence stroll along in lace cuffs, with all its capital letters, as they'd have written it in 1643. It's quite true, even so. Half the pleasure of a visit is in looking out for it.
+Q23
+C|He has lost his memory. He knows every book that he's ever read, and doesn't know his wife. So he goes back to the house where he was a child, and it's strange, and it's supposed to be his. "Someone else's house" is what gives one a pang. Some people have that without any illness, on visiting the old street.
+Q26
+C|If we could step back into last summer we wouldn't need to remember it. Memory's a patch, a bit of string, and it's what we've got because time won't stand still. He's an old bookseller who has lost his own, so he knows what string is worth. Perhaps angels don't need photograph albums.
+Q27
+C|Winners know one thing, and that's how they win. Those who've come to grief know Etruscan and how to repair a radio. It's said by a hack who hasn't got very far and has read a great deal. One finds oneself among the losers at once, and in excellent company. It might be the kindest thing that's been said about people with too many books.
+P|He died at home in Milan in February 2016. His last novel had been about a newspaper that was never going to appear, filled with news that somebody had made up. He'd spent his life showing how people come to believe things, and he never got tired of being amused by it. If you'd like to do something in his memory, then go to a library and look for a book, and take home the one that was standing next to it.

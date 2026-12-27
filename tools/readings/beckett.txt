@@ -1,0 +1,127 @@
+X33|We are no longer the same|egg collection,
+X43|There, now there is no one|ever been.
+X44|There has to be one|life alone is enough.
+X52|Then I went back|not raining.
+R|Samuel Beckett|Reading Samuel Beckett|Boots, dust, a heap of grain, and going on|565A5C
+P|Samuel Beckett was a tall, courteous Irishman who played cricket well enough to be in Wisden, joined the French Resistance, and hid for two years in a village in the south, digging potatoes. After the war he shut himself up in a room in Paris and wrote for four years or so in a language that wasn't his own. He'd chosen it, he said, because in French it was easier to write without style.
+P|What came out was a play in which nothing happens and three novels in which less does. People expect to be depressed. A good many come out laughing, and with a lighter step. He leaves nothing standing except the voice, and it turns out that one can go on for a remarkably long time with that.
+S|Going on
+Q3
+C|They're the last words of The Unnamable, after a sentence of several pages with only commas to breathe by. You must, I can't, I'll. Each of the three is true. It's been copied into notebooks in hospitals and barracks. He doesn't say how it's done or what for, and nobody's ever asked.
+Q0
+C|It hangs in the offices of start-up companies, and tennis players have had it tattooed. It'd have surprised him. In the late text that it comes from, failing better isn't a step towards success. There won't be any. One fails with more care. That's a rather sterner sort of comfort, and it lasts longer.
+Q26
+C|There are only two lines, and the first is what everybody has said to somebody. The second's an entire philosophy, delivered while looking the other way. That's what you think. It's nearly rude, and it has a peculiar kindness in it. He'd noticed that people do go on like this.
+Q18
+C|One would like to stay where he is, and the other thinks that it might be a little better round the corner. "Slightly less horrible" is all the hope he'll allow. We know them both. They've been arguing in us since we learned to walk, and he calls them fools without taking sides.
+Q19
+C|He's heard that those who're lost go in circles, so he tries to go in one, in the hope that it'll come out straight. Molloy's on crutches and is quite serious about it. As a method it's faultless. It makes one feel better about several plans of one's own.
+Q30
+C|If somebody's trying to find the words with which to stop, he'll have to keep talking. It's the joke on which the whole book runs. It's also what happens at the end of telephone calls. He'd wished all his life to get to silence, and there are some forty volumes that show how he went about it.
+Q42
+C|Everything's been taken away, and there's still someone asking. Where, who, what, he can't go, he can't be, he has no voice. So who says this? A philosopher might have built a tower on it. In the Texts for Nothing it's just what one hears at night when everything else has been switched off.
+Q39
+C|He writes it like a letter: "Dear incomprehension". Others are grateful for the gift of insight. Since he hasn't understood what they were trying to tell him he's been spared from becoming one of them. Anyone who was slow at school may take it as a belated prize.
+S|Waiting
+Q5
+C|A critic wrote of the play that in it nothing happens, twice. Estragon has said so already, in the middle. "It's awful" gets the laugh. In 1953 people walked out, and they were perfectly right in thinking that they had been shown an evening like their own.
+Q13
+C|Vladimir's looking at his friend, who's asleep, and for a moment he sees it all from outside. Someone may be looking at me too, he goes on, and saying, he's sleeping, he knows nothing. The clowns have stopped. It's one of the quietest and most serious places in the theatre of that century.
+Q10
+C|Someone has fallen down and is calling for help. Vladimir's so pleased by the idea of being needed that he makes a speech about it, and meanwhile the man lies there. It's funny and we ought to blush. The first sentence is nonetheless as good an exhortation as any that was ever meant in earnest.
+Q9
+C|Estragon can't get his boot off. He pulls, and it's the boot's fault. Vladimir watches and comes out with this. We've all got a boot. It may be the weather, or the government, or the way in which one was brought up. It's a comfort that he should have been so quick to see it in someone else.
+Q12
+C|Pozzo, who has gone blind, says it in a fury as he leaves. The whole of a life's been put between a cradle and a hole, and there's a gleam. It's horribly beautiful. A little later Vladimir says it over to himself, more slowly. It's worth seeing that he keeps "we have time to grow old".
+Q15
+C|He's taking up what Pozzo had said, and he adds the air, full of cries. Then he goes back to something that Beckett had believed since he was young: we get used to it. Without that one couldn't bear a single day. With it one hardly hears. It cuts both ways and is said without a trace of blame.
+Q2
+C|Pozzo has a system. There's a certain amount of weeping in the world, and it only gets passed about. He might be explaining the drains. It's a dreadful theory and he takes some pride in it. One leaves the theatre thinking that somebody may have stopped just now because one had started.
+Q1
+C|Estragon says it, and it's put so neatly that one agrees before having thought about it. He doesn't tell us which of us are which. The people who've got it all worked out must have been cured of something. The other lot are sitting under a tree and arguing about a carrot.
+Q14
+C|He says "his little cross", as one says it of someone's cold. Then come two very short sentences, and they put the lid on it. The original stage direction has him sigh. It's a whole sermon and a funeral, with no hymn, and it's over in about four seconds.
+Q25
+C|They've been trying on boots, and it had passed the time nicely. That proves it: we exist. Vladimir's impatient and says yes, yes, we're magicians. If one looks at what one has done since breakfast in order to have this impression, the word doesn't seem too strong.
+Q27
+C|This is how it goes when we've been hurt by someone. Keep off, and don't leave me. He hasn't got it in the wrong order. It'd take a long novel to explain what they are to one another. Beckett needs four cries, a question and an answer that puts the blame back where it was.
+Q28
+C|They're listening to the dead, who make a noise like leaves. It seems that they haven't finished. To have lived wasn't enough, they've got to talk about it. We smile, and then it occurs to us that we're at the theatre, or have a book open, and that it's to be hoped that they won't stop.
+Q51
+C|They agree to talk so that they won't think. They admit to it quite openly. Most conversation at dinner has the same reason and is less frank. Then "all the dead voices" comes up between them, and one understands what it was that they hadn't wanted to hear.
+Q37
+C|You're expecting comfort, and he says instead that they'll be alone again in the middle of nothing. But he does say "we". It's a small word to set against so much emptiness. In this play it's the one thing that's never taken away, though it's often cursed.
+S|Finished, nearly finished
+Q36
+C|If you put one grain on another, at what point is it a heap? The Greeks had asked. Clov thinks of his life like that, day on day, and one evening there it'll be. The sentence itself counts, and gets stuck, and goes on. They're the first words of the play and they'd like to be the last.
+Q23
+C|Hamm's being unreasonable, and he's quite right. "You're on earth, there's no cure for that!" It ought to be crushing. In the theatre people laugh, because someone's said it loudly at last. All the things that we've been taking for complaints have been put together into one, and it's got a name.
+Q6
+C|Nell says it, who lives in a dustbin. She goes on that it is like the funny story that one's heard too often: it's still funny, but we don't laugh any more. It's perhaps the best account there is of how he wrote. He called it the most important sentence in the play.
+Q7
+C|Clov is a servant and has only got the words that Hamm's given him. If they're worn out, he can't help it. It's what a child could say to its parents, or any of us to our age. The last bit's a request, "or let me be silent", and it hasn't been granted yet.
+Q32
+C|He asks as a vicar would. Then he answers for himself, and it takes a second to see what he's said. His whole life had been the life to come. He'd been waiting for it. Many of us could put up our hand at that. It's one of the saddest jokes that anybody ever got into six words.
+Q46
+C|Hamm plays his last move as one does at the end of a game of chess, when it's been lost for some time. Beckett loved chess and wasn't bad at it. What Hamm would like isn't to win any more. It's to have finished with losing. He takes out his handkerchief, and covers his face.
+Q48
+C|He's found something dripping in his head. It's his heart, he thinks, a heart in the head, and he's told it to one other person, who found it very funny. It's in the wrong place. For anyone who has lain awake and listened to himself it'll need no explaining at all.
+Q20
+C|Clov is tidying up, and that's what he dreams of. Each thing "in its last place, under the last dust". It begins as housework and it ends as the end of the world. People who like to straighten pictures might stop for a moment over this, with a hand still on the frame.
+Q8
+C|Krapp is sixty-nine and listens to a tape that he made at thirty-nine. The younger man is very sure of himself: there may have been a chance of happiness, he wouldn't want it back, not with the fire in him now. Then the tape runs on in silence. No play has ever been crueller to a confident voice.
+Q49
+C|Winnie's up to her waist in the ground, and in the second act up to her neck. She has got her bag and her toothbrush, and she's being cheerful. Once in a while a sentence like this gets through. It's what one thinks at the mirror. She'll put on some lipstick and say that it's going to be another happy day.
+S|Molloy, Malone, and the others
+Q17
+C|To forget one's own name happens to people. He forgot that he was there. "Forgot to be" sounds like a thing that one might've left on the stove. He doesn't say whether it was dreadful or a holiday. There's a tone of slight regret, as in someone who's been asked to come back in.
+Q21
+C|What are you doing? It's a policeman who asks it, or an aunt. Molloy's never been able to make up an answer, and he's quite good at making things up. Most of us have got one ready and hope that nobody's going to look at it closely. He dreads the question more than any other, and he may be right.
+Q35
+C|Some have been made for the great light. He's been given a dim lamp. And patience without end, he adds, and that's no small thing. All he's to do is to shine it on empty shadows. Few writers have ever described their job so modestly, or for that matter that of a night nurse.
+Q38
+C|Grammar has got a past and a present. He'd need something for what's over and still going on. Is there a tense for that? It's a real question, and a language teacher might take it up. Old people know what he means, and so do those who have just come home from a long illness.
+Q45
+C|We're told that we grow. He'd be satisfied if at the end there were a little less of him. It's not despair. It's more like someone who has been clearing out a house. "And the middle" is a nice touch, as if he'd looked over the whole of it so as to be fair.
+Q54
+C|Looking out from his head he has the impression that there are several windows. Or perhaps there's only one, that's been opened differently. And the universe goes by like a parade. It's half a theory of knowledge, and he drops it like somebody who's remembered that he had a stone to suck.
+Q52
+C|He's sitting down to write his report. He has begun by telling us that it's midnight and raining, and here, at the end, he takes both of them back. It's a very quiet explosion. We'd believed it for a hundred pages. After that one looks somewhat differently at any sentence beginning with "it is".
+Q11
+C|He'd found something like it in an old Greek, Democritus, who's called the laughing philosopher. You might read it as gloom. Or else you could read it as a finding: when all of it has been taken away, there's something there that can't be. One feels it in an empty house, just after the van's gone.
+Q31
+C|There's a riot going on in his head, and he can tell that behind it there is a great calm. He'll be there soon, for Malone's dying, and he's looking forward to it a little. It has the exactness of something that somebody has really seen, in the pause between two bouts of fever.
+Q40
+C|There are those who go through life on tiptoe. He's one of them, and gives his reasons: he's got nothing to say and nowhere to go. We don't have to believe him. He says it at some length and very beautifully. If you meet a quiet person at a party, it might be as well to remember it.
+Q56
+C|People had been putting language on trial. He's for letting it off. It's no worse than the goods it's selling. "Shoddier" and "peddle" come from the market, and he makes language into a tired salesman with a suitcase. One feels almost sorry for having blamed him.
+Q34
+C|First he'd had to act as if he weren't there and then as if he were, and all of that in order to be let in where neither's the case. "It's a lot to ask", he says, twice, like someone in a queue. It's as funny as it's desperate, and those who have been in a government office will know the tone.
+Q43
+C|He's been filling the dark with people for three novels, and now he sends them home. "Give me back the pains I lent them." He says after this that there never was anybody. Every novelist must have felt it when the last page was done. It's just that nobody else has said it so rudely, or so sadly.
+Q44
+C|One would like one's life to be a story. He'd wanted that as well, and he says that it was a mistake. A life will do. He says it wearily and it comes as a relief. There's no need for it to have had a turning point, or for anybody to be able to say what the second act was about.
+S|Early words and last words
+Q4
+C|It's the first sentence of his first published novel, and everything is there. The Preacher had said that there's nothing new under the sun. Beckett feels for the sun. It hasn't got a choice. He sent the book round to forty-two publishers, and it's a good opening for anyone who has to get up.
+Q16
+C|We laugh at the ostrich. It never seems to have struck anyone that it might be looking at something. He was fond of those who are thought stupid. The question's left lying there, in a novel about a man who ties himself to a rocking chair to see what can be seen with one's eyes shut.
+Q29
+C|Celia's in love with a man who talks like this. Each word's wiped out by the next one, and at the end she's got nothing to hold. It's very funny if you think of the author, and he may have been thinking of him. "Difficult music heard for the first time" is what one could tell a beginner to expect.
+Q33
+C|One of them's wiser and the other's only sadder. The speaker is relieved at that, for sorrow can be collected, he says, like stamps, and doesn't take up much room. Watt was written in hiding, in the war, in order to keep sane. One wouldn't have thought it of the tone, or perhaps one would.
+Q47
+C|Watt's been upset by something that he couldn't explain. He goes on talking to himself until it has been turned into words, and then he can lie down on it. "A pillow of old words" is what we all make when we tell somebody at night what had happened. It needn't be true. It must only be soft enough.
+Q22
+C|It's in the little book on Proust that he wrote at twenty-four, so as to earn some money. We think that we live, and mostly we've got into the way of it. And then one habit breaks off, and before the next one's formed there's a gap. It's in the gap, he thought, that something gets in.
+Q50
+C|He wants to say that habit protects us, and piles up the learned words like a clever student. "The guarantee of a dull inviolability": it's insured, and so nothing ever happens to it. On the following page it's a ballast, that chains the dog to his vomit. He'd later learn to do it with fewer syllables.
+Q41
+C|Proust didn't believe in friendship, and Beckett explains what he thinks it's for. It's to deny something that can't be helped. He was twenty-four. He became, by all accounts, one of the most faithful friends that anybody ever had, sending money, and answering letters by hand. We needn't hold him to it.
+Q24
+C|He said it to an interviewer in 1961. The mess is there, he said, one need only open one's eyes. He'd no wish to tidy it up. What he was after was a form that lets it in without pretending that it's something else. It's still the most useful thing that's been said on modern art, and it's one sentence.
+Q53
+C|There aren't any commas. A man's crawling through mud, in the dark, and he's got this to say about love. "A little", he says, "a little", and then "leave it vague leave it dark". It's all that's left when everything's gone, and it isn't nothing. It's a good deal like how people talk when they are almost asleep.
+Q55
+C|In his last years he wrote as if each word had to be paid for. There's an old woman, a cabin, some stones, and it's evening. One needn't understand it. One can say it slowly and look at it: embers on one hand, ashes on the other, and the day between the two of them, won and lost.
+P|He gave away the Nobel money. At the end he lived in a nursing home in Paris, in a bare room that looked out on a small tree. A friend had asked him whether there'd been much in the journey that was worth it. "Precious little," he's said to have answered. In the last poem he's looking for a word, and he can't find it. It's called "What is the word". He died in December 1989 and was buried quietly, with nobody told until it was over.

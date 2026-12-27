@@ -1,0 +1,17 @@
+X0|Evil is to be found|change their value judgments,
+X2|From the point|present in one's mind,
+X3|Politics cannot be|founds both people's love for one another
+R|Pierre Hadot|Reading Pierre Hadot|Philosophy as something one does|6B6245
+P|Pierre Hadot was a French scholar of Greek and Latin who'd begun as a priest and left the Church, and ended at the Collège de France. He'd been puzzled by a simple thing. Why do the ancient philosophers contradict themselves so often? Theirs are only badly written books, he found, as long as one takes them for books.
+P|They were exercises. Marcus Aurelius was writing to himself at night, as one does scales. Philosophy had been a way to live, with a teacher and friends, and with practice each day. Hadot said it so quietly and with so many footnotes that it took a while until one noticed that he'd given it back to everybody.
+S|Therapy
+Q0
+C|It isn't things that are bad, the old philosophers agreed, it's what we say about them. So that's where one's got to start. A cancelled train is only a train that isn't there. He goes on to say that all of these schools wanted to heal. It's surprising to find Stoics and Epicureans in one waiting room, and they were on speaking terms about this at least.
+Q2
+C|If you were to die tonight, what would be important? One thing, he says. In the rest of the passage it's got three parts: watch what you're telling yourself, do what's of use to the others, and accept what comes. He's reading Marcus Aurelius, and that's his whole system, on a postcard. The emperor needed to be reminded of it every evening as well.
+S|The view from above
+Q1
+C|Nature has made stones, and then plants and animals, and in the end someone who's looking at all of that. That's what it was for, the Stoics thought, and so contemplation isn't a day off. One's fulfilling something when one's sitting on a bench and watching the ducks. Then comes "a way of living", and one has to get up again.
+Q3
+C|One would think that politics was about roads and money. He says that there's a sky belonging to it. The old Stoics held that the same reason runs through all of us and through the stars, and that people are fond of one another because of that. In the evening news there's hardly any of it to be seen. An emperor had believed it, on campaign, in the mud.
+P|As a boy he'd come home from school one evening, and there were stars, and he was seized by the feeling that he was there, and that the world was. He told of it as an old man, and said that he'd been a philosopher from then on, if that means anything. All of the learning came later. It's quite a good idea to go out for a moment before going to bed.

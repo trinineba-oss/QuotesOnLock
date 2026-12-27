@@ -1570,6 +1570,16 @@ private fun QuotesScreen(
                         )
                     }
                     Folk.paletteFor(quote)?.let { FolkChip(it) }
+                    // A quote with a comment of its own carries the start of it, so the line never arrives without it.
+                    rememberComment(quote)?.let { comment ->
+                        Column(
+                            Modifier.fillMaxWidth().clickable(onClickLabel = "Read the comment") { quotePage = quote to "About" }.padding(vertical = 4.dp),
+                            verticalArrangement = Arrangement.spacedBy(4.dp),
+                        ) {
+                            Text(comment.first, style = MaterialTheme.typography.bodyMedium, color = QuietRoom.INK.copy(alpha = 0.82f), maxLines = 3, overflow = TextOverflow.Ellipsis)
+                            Text("Read on ›", style = MaterialTheme.typography.labelLarge, color = QuietRoom.GOLD)
+                        }
+                    }
                     if (quote.isIdea) {
                         Text(
                             if (quote.explained) "Written for the app" else "Explanation written for the app",
@@ -3217,9 +3227,11 @@ private fun QuotesScreen(
                 Text(
                     "Public-domain authors are cut word for word from the editions listed below, mostly from " +
                         "Project Gutenberg and the Internet Archive. Lines marked \"(tr. Claude)\" are new, plain " +
-                        "translations from the original language. Authors still in copyright appear as short " +
-                        "excerpts gathered from Goodreads and checked by hand; they can be switched off together " +
-                        "in Quotes and authors.",
+                        "translations from the original language. Authors still in copyright appear as brief excerpts, " +
+                        "never more than 300 characters, gathered from Goodreads and checked by hand. Each one comes " +
+                        "with a comment written for this app: see About this line on the quote's page, or read a writer " +
+                        "through under Library, Essays, One writer. A cut that ends mid-sentence shows \u201c\u2026\u201d. " +
+                        "They can be switched off together in Quotes and authors.",
                     style = MaterialTheme.typography.bodyMedium,
                 )
             }

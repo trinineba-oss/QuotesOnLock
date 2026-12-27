@@ -1,0 +1,154 @@
+X33|This is what you mean|there is only the present,
+X34|But my one concern|reverence.
+X42|But every man is not only|never again.
+X44|Many people experience|around us.
+X46|Man is not|nature and spirit.
+X48|The way I see it|breathe as well;
+X50|Two people can go|cannot do.
+X52|But what is frail|compassion too.
+X53|There are blue|it will be over;
+X54|I could not have used|spoiled my game.
+X62|As long as you go|what peace is.
+X64|But of those things|To be silent.
+R|Hermann Hesse|Reading Hermann Hesse|The road to oneself, by way of a river, a wolf and a tramp|6B7F4E
+P|Hermann Hesse ran away from the seminary where he was meant to become a pastor, and was a bookseller's apprentice, a mechanic in a clock factory and at last a writer. He wrote for the young and the unsettled, partly because he never entirely stopped being both. The Nobel Prize came in 1946. He did not travel to collect it.
+P|Several of the passages here were translated for this app from the German. They come from thirty years of books, and they tell one story in many costumes: someone leaves the place that had been prepared for him, and looks for his own.
+S|The road to oneself
+Q41
+C|This is from the preface to Demian, which Hesse published in 1919 under another name, and which shell-shocked young men returning from the war took as addressed to them. He keeps retreating to a more modest word, road, attempt, hint. Nobody arrives. The striving is what he asks us to respect in each other.
+Q42
+C|The same preface explains why anyone's story is worth telling. Each of us is a crossroads that the world will come through once. It is a large claim for a small person, and Hesse means it without exception. Bear it in mind in a crowded waiting room and the faces change.
+Q8
+C|These lines stand at the front of Demian like a sigh. What he asks for sounds so little, only to live by what truly came from himself. The second sentence is the reason for the whole book, and for most of the others that he wrote afterwards.
+Q9
+C|We suppose people would love to find themselves. Sinclair, the young man in Demian, finds that they will do nearly anything else first. The path has no company on it and no signposts. It is much more agreeable to walk a road that others have already flattened.
+Q10
+C|A dream of a bird leads Sinclair to this message, left in a book in his classroom. It is violent, as hatching is. The egg was warm and it was a whole world, and it has to be broken from inside. People who have left a faith or a family at nineteen know the sound.
+Q23
+C|Abraxas is an old Gnostic name that Hesse met through his analysis with a pupil of Jung's. A god who holds the dark and the light together was what a boy needed who had been taught that half of himself belonged to the devil. It is less a doctrine than a permission.
+Q4
+C|He is still a seeker, he tells us, but he has changed libraries. Stars and books may be read by anybody. What the blood whispers is meant for one person and is easily drowned out. "Begun" is honest. The man who says it is not a master, only someone who has recently started to listen.
+Q18
+C|Prophet, poet, painter: Sinclair decides that these were only by-products. Nobody is here to become one of them. The real calling is to find one's own way and go along it, "no matter where it led". Hesse makes it a duty, the only one, and does not claim that it is a pleasant one.
+Q30
+C|Siddhartha says it in good spirits. He has been a priest's son, a beggar, a rich man and a drunk, and is once more sleeping under a tree. The path looks foolish on any map. He has stopped wishing it straight and will follow it because it is his, and that is what has changed.
+Q14
+C|Young Siddhartha is turning down the Buddha himself, very politely. He does not doubt that the teaching is true. He only says that he has to find out on his own account. To judge for oneself and to leave everyone else's life alone are, for him, one and the same modesty.
+Q45
+C|Sinclair hears this from Frau Eva, and there is a sting in "as long as". Dreams last a while and give way to others, and no one should try to hold on to them. While one of them is yours, though, be loyal to it. The advice combines faithfulness with a readiness to be moved on.
+Q44
+C|Being born does not happen just once, Hesse thought. Childhood breaks up under us, and we are out in the cold. In the original he adds that many people never leave that ledge, and cling to a lost paradise. He is not mocking them. He had looked over that edge himself.
+Q17
+C|Fear, Demian tells his friend, comes of being divided. If I have handed over to someone a piece of myself that I am ashamed of, he has a hold on me. The cure is not to be stronger than he is. It is to take back the piece.
+Q1
+C|What annoys us in others is worth studying, since so much else about them leaves us cold. Hesse was in analysis while he wrote Demian, and this is one of the things he brought back. The next time someone sets your teeth on edge, there is a question to be asked, and not of them.
+S|By the river
+Q12
+C|A line out of the old Hindu scriptures that Siddhartha knew as a boy and could recite. It takes him the whole novel to find that he had never understood it. We may have the answer by heart for years, and it goes on sounding like something in a book.
+Q13
+C|A merchant has asked the ragged Siddhartha what he is able to do, and this is the reply. It gets him the job. He explains later that to be able to go without, and to wait, puts a man beyond the reach of most pressures. As a list of qualifications it has never been bettered.
+Q35
+C|Siddhartha says this to the courtesan Kamala, who is fond of him and sees that he does not love her. The leaf is lovely, and a star is cold. Hesse allows us to notice the pride in it. Not many years later the speaker will find that he too has been blown about like all the rest.
+Q26
+C|He is being asked by the merchant to write something down, and produces a neat little saying that praises writing and then goes one better than it. The rhythm is that of a proverb. Patience is given the last place, and that, from a young man, is remarkable.
+Q24
+C|His old friend Govinda has spent a lifetime as a monk, searching, and does not recognise him. Siddhartha tells him, kindly, what has gone wrong. A person with his eyes fixed upon the goal walks straight past everything else. Finding calls for looser hands and a wider gaze.
+Q2
+C|A teacher can hand over a fact, as one gives a coin. Wisdom does not survive the handing over. What was hard-won in him becomes a platitude in our ears. Siddhartha calls this the most important thing he has learned, and it leaves the reader of a wise book in an amusing position.
+Q5
+C|The thought is hardly out of the mouth before it has altered. Everyone who has tried to explain a dream at breakfast has seen it happen. Hesse, who lived by words for sixty years, says it without bitterness. A slight foolishness is simply the price of the ticket.
+Q21
+C|He is still talking with Govinda, who likes his teachings tidy. Anything that can be thought and said is one-sided, he explains, a half. That is not a licence for lying. It is a reminder that when we have got hold of something true we should look round for the other half that has slipped behind the sofa.
+Q36
+C|We sort people into saints and sinners because it saves time. The world itself, says Siddhartha, does not come sorted. Samsara, the wheel of trouble, and nirvana, the way out of it, are never found pure. It means that no one is ever quite as good, or as lost, as the label says.
+Q27
+C|Perfection generally lies at the end, after much improvement. He proposes that it is here already, at every moment. The child has the old man inside him, and the sinner a saint. It is not that nothing need be done. It is that nothing needs to be finished before we may love it.
+Q33
+C|Siddhartha is asking the ferryman whether he, too, has learned this from the river. We see it going by, but the whole of it is there at one time, source and mouth together. If a life were like that, the boy and the old man would merely be different places along the bank.
+Q37
+C|Take away time, he says, and the distance between suffering and peace goes with it. It is a hard idea, and Govinda finds it so. One can try it on a small scale. On the worst day of last year, the good evening that you are now remembering was already in the world.
+Q38
+C|He has just had this thought beside the river, and the string of questions comes tumbling out in delight. All dread is about what comes next and all remorse is about what has been. For a second, with neither of them, there is nothing at all to be afraid of.
+Q39
+C|His son has run away from him, just as he once left his own father. There is nobody to blame and nothing to be done. Hesse gives him no cure for it. The wound is there, and he is only told what it is not for. It is not to be picked over. It has to open into something.
+Q31
+C|What he had been looking for proves not to be a secret but a skill, the ability to think and feel the oneness of things at any given moment, on an ordinary Tuesday. "Slowly grew and ripened" are gardener's words. Wisdom had come to him in the way that an apple does.
+Q32
+C|Knowledge usually sits in the head. He says here that it went round in him like blood, warm, unnoticed, and reaching the fingertips. Unity is not a proposition that one agrees with. It is a feeling of being supplied from the same source as everything else.
+Q40
+C|We have a habit of lifting things up to look for the meaning underneath. The young Siddhartha, walking away from every teacher, sees all at once how blue and how yellow the world is. There was nothing hidden. A stone, a river, a face: what it means is what it is, thoroughly looked at.
+Q34
+C|He is speaking to Govinda at the end of the book. In the lines before, he leaves the explaining of the world, and the despising of it, to great thinkers. All he wants is to be able to love it, and himself along with it. After so long a search it is an almost comically simple ambition, and it took everything he had.
+Q16
+C|Siddhartha has tried starving himself and gazing past the world for something better behind it. Here he puts away the hammer. What he had been treating as ruins was a person. Many who have been harsh with themselves for the sake of some improvement will know the relief of this sentence.
+Q28
+C|What looks like luck, he suggests, has been a long time in preparation. A strong enough want changes what we notice, whom we talk to and which street we take. When at last the thing turns up, we call it chance and overlook all the walking that we did.
+S|The wolf of the steppes
+Q46
+C|In Steppenwolf a man with grey hair is given a little pamphlet about himself. Harry Haller thinks that he is half man and half wolf. He is told that this is much too simple. A person is not a shape at all but a bridge, narrow and swaying, with a different country at each end.
+Q47
+C|Two souls were already one too many for Goethe's Faust. Hesse says that the count has hardly begun. The onion is a comic picture and not a flattering one, for we may go on peeling and never come to the middle. Yet there is a certain freedom in it. No one skin has the last word.
+Q7
+C|Haller has got what he wanted, and it is cold. He reports this as if from an expedition: the thermometer first, and then the view. He neither boasts of his solitude nor asks for pity. The stars turn in that stillness, and it is beautiful there, though not to be recommended for long.
+Q22
+C|Hesse draws up the bargain in three columns. In each the middle-class man has chosen the milder thing, and he is not wrong to, for a house needs an even temperature. The Steppenwolf looks through the window at the polished stairs with contempt, and also, he admits, with homesickness.
+Q3
+C|Haller has a long list, and he puts each good thing beside its cheap copy: music and noise, joy and pleasure, soul and gold. He is right about every pair. The novel, however, does not leave him there. It sends him to a dance hall to learn the foxtrot, for his own good.
+Q48
+C|Hermine, who has taught him to dance, turns out to know precisely what he suffers from. There are people with "one dimension too many", who cannot breathe the air that is provided. She does not tell them to adapt. There is another air, she says, and calls it eternity, where what is genuine is kept.
+Q49
+C|A kindness nobody saw may seem to be lost. Hermine says that it is not. It belongs already to eternity, along with Mozart, and does not need to be written down. No posterity up there will hand out prizes. There are only contemporaries, all of the good deeds in one room.
+Q15
+C|Haller dreams of visiting old Goethe and complains that he had been too solemn. Goethe, who has a scorpion about him and is very cheerful, answers with this. The great, it seems, are not so serious about themselves as we are about them. An instant is enough if the joke is good.
+Q0
+C|Mozart gives this order to Haller near the end, over a wheezing radio that is playing Handel badly. He is not to run away from the crackle but to hear the music through it. To know which is which, what to honour and what to laugh at, is the entire examination, and he will have to sit it again.
+Q19
+C|It takes a certain height to see oneself as funny, since it means having been, for a moment, somewhere else. Hesse did not find it easy. He was a melancholy man with a bad back. He came to regard humour as a form of courage, and the last thing that one learns.
+Q20
+C|"In a higher sense" is important. He is not recommending illness, of which he had seen more than enough at home. But to see through what everybody agrees on may look, to start with, very like going mad. Those who come back from it sometimes have something to tell.
+Q29
+C|This is the wakefulness he admired: not to be free from the dark forces in oneself, but to know that they are there and to allow for them, as a sailor allows for a current. "Reckon with" is a bookkeeper's phrase. Self-knowledge, he thinks, ought to include the debts.
+Q11
+C|He would not have us disregard the world outside. He says that we take its pictures so completely for the real thing that the world within never gets a word in. A life lived wholly in response to others' images is unreal, however busy it may be.
+S|Two souls, side by side
+Q6
+C|Narcissus the monk tells this to the boy Goldmund, who worships him and would like to be the same. It is a loving refusal. A friend need not turn into us, nor we into him. The sun and the moon do very well at the distance they have, and each gives the other something to look at.
+Q50
+C|Knulp is a tramp whom everyone likes, and he has thought about why he never stayed. Two people may stand very near each other, he says. But each has roots. It is said as a matter of botany and not as a complaint, in the mild tone of a man who has often been waved off at the gate.
+Q51
+C|He goes on with the thought. The flowers do what they can: they scent the air and let go of their seed. The rest is up to the wind. Those who have loved someone and could not make it come right may find that there is some comfort in so impersonal a messenger.
+Q43
+C|Here he distinguishes between being pulled and doing the pulling. Love that is unsure of itself runs after its object and begs. When it has grown certain within, Frau Eva tells Sinclair, it stays where it is and things come to it. She may be thinking of someone in particular.
+Q56
+C|From a story written in one hot summer in 1919, about a painter who is burning himself up. Klingsor does not mind where the fire is lit. A monastery will do, and so will a Paris café. What he could not forgive in monk or man of the world would be never to have been seized by anything.
+S|What cannot stay
+Q52
+C|If a beautiful thing were certain to be there tomorrow, Knulp says just before this, he would look at it more coldly. It is because it is frail that he feels sorry for it as well as glad. We sometimes think that knowing it will end spoils it. For him, that is what completes the feeling.
+Q53
+C|Fireworks are Knulp's favourite example. One watches the light go up with joy, and is afraid already for its little curve downwards. The two feelings, he says, belong together, and it is lovelier so than if it lasted. He is a man with no house and a weak chest and he knows what he is talking about.
+Q54
+C|Knulp is dying in the snow and has been asking God whether he ought not to have made something of himself. This is the answer. He has been useful, just as he was. Wherever he went he had left behind, among people who were settled, a slight itch for the open road.
+Q63
+C|A short poem about spring, and an odd one, because what stays the same in it each year is the knowledge that nothing stays. The wind that carries off the blossom has no power over that. He is left holding, quite firmly, the one fact that everything else will slip away.
+Q55
+C|A headmaster says it to a gifted boy, meaning well. Hans must keep up his Latin and his Greek, and not flag. By the end he has indeed gone under. Hesse had been such a boy, and the novel is his complaint against every kind of education that takes a child for a horse.
+S|Listening for the lost notes
+Q25
+C|Hesse gardened all his life and wrote of trees as others do of saints. They have no advice to give and they do not generalise. A beech lives the law that is in it, and lets us draw our own conclusions. "Sanctuary" is exact: a place where one lowers one's voice and is not pursued.
+Q57
+C|These are the opening thoughts of a fairy tale about a man who as a child could look into the blue iris and see a path. Everything here is a gate, for those who are ready. Growing up closes most of them. The rest of the story is about how long it takes to find one's way back.
+Q58
+C|Iris tells this to Anselm, a learned man who wishes to marry her and has forgotten something, he cannot say what. She thinks that we are here for just that: to listen for lost notes. She will not marry him until he has remembered. It is the strangest and most serious of all dowries.
+Q59
+C|She explains what divides them. To him music and flowers are a pleasant extra after a day's work. To her they are the work. It is a brave speech to make to somebody who has just proposed. Many couples have parted over this without ever finding the words for it.
+Q61
+C|A whole library is put on one side of the scale and a single minute of tears on the other. Hesse, who once made his living by selling books, does not really mean that they are worthless. He says it from inside the minute. When feeling comes in like that, one is not thinking about catalogues.
+Q60
+C|A boy has been sent from a gentle country and has strayed on to a battlefield in another world. This is his farewell to its weary king. Hesse wrote the tale in 1915, when he was being called a traitor in the newspapers for asking poets not to sing of hatred. The world remains whole, the boy insists, even now.
+Q62
+C|The hunt is what keeps the prey away. This is the first half of a poem that goes on to recommend giving up each wish, and even the word happiness, before the heart will come to rest. One need not go so far to feel the truth of these lines. "Goals" and "no rest" stand very close together.
+Q64
+C|A master of poetry offers in the poem to teach a pupil all the merry things first, ladies and dragons and words that laugh like silver. Then come these lines. There is something else, which comes up at night, and it is the only thing the soul really wants to sing. That lesson is in how to say nothing.
+Q65
+C|At noon the boat has stopped moving, and so has everything else. Joy and sorrow are lumped together as "all that moves you", asleep at the bottom of the lake. The heart is a child again. He does not say for how long, but anyone who has lain in a boat will know that it feels like always.
+P|Hesse spent his last forty years in a village in the south of Switzerland, painting small bright watercolours and burning leaves. On his gate there was a notice asking visitors, politely, to go away. They came, and they wrote to him, thousands of them, asking how to live. He answered nearly all the letters. As a rule he told them that he did not know, and that they were on the right road.

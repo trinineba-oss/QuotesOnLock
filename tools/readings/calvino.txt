@@ -1,0 +1,102 @@
+X3|The second is risky|give them space.
+X10|You're the sort of person|But not you.
+X14|Your house, being|drug,
+X20|The city, however|flags,
+X21|Perhaps everything lies|the pleasure of others
+X22|A person's life consists|not chronological
+X24|I would say that|occasional discoveries.
+X26|In ancient times|inevitability of death.
+X31|Rarely does the eye|end of winter.
+X37|It makes no sense|erased by it.
+X40|Or perhaps the knowledge|hidden in mine.
+R|Italo Calvino|Reading Italo Calvino|Invisible cities, a boy in the trees, and the lightness of being exact|3E7C74
+P|Italo Calvino's parents were botanists. They named him after a homeland they'd left behind, and he grew up on the Ligurian coast among grapefruit trees and avocados which his father had brought from the tropics. As a young man he fought in the mountains with the partisans. He came down with a lifelong dislike for heaviness.
+P|He wrote about a viscount who's been cut in half, about a baron who climbs a tree at twelve and doesn't come down, and about a suit of armour with no one in it. He was shy, worked for a publisher and liked rules, the more difficult the better. Everything of his looks as if it had been easy.
+S|Invisible cities
+Q4
+C|Marco Polo is telling the emperor about cities that aren't on any map. They've been built out of what people want and what they are afraid of, and that's why one gets lost there. If you look at your own town like this, the multi-storey car park becomes quite interesting.
+Q5
+C|You've seen the sights, and it's something else that you'll remember. There was a question in you, and that place had the answer. For somebody it may be the harbour, and for the next a stairway with a cat. It's why it's so difficult to recommend a city. One doesn't know what the other has asked.
+Q2
+C|We go abroad to see something new, and there round the corner is who we might have been. A courtyard, somebody at a window: that could have been mine. He says that the foreign lies in wait for us. It's a gentle sort of ambush, and no guidebook has got a word for it.
+Q15
+C|Everywhere else is a mirror, but it shows what's missing. He sees the little that's his, and he sees it since there's so much that isn't. The emperor has asked whether he travels in order to live his past again. What he has not had, Marco tells him. One brings this home in one's luggage as well.
+Q16
+C|He counts how many cities there are, though it's the same one. There's one for whoever goes past it, and one for whoever's never got away. And there's the first evening, and the last morning. If we're quite honest we have lived in each of them, and we've always written down the same address.
+Q20
+C|A city doesn't tell you its past. It's got it all over it, like the lines on a hand. Look at the banister, it's been worn down by somebody. He goes on with the scratches and the notches. After reading this one runs one's thumb along the next railing and feels rather like a palm reader.
+Q31
+C|Among the trees and stones we see only what means something: a footprint, that's the tiger. The rest is just there and doesn't say a word. In the town that he comes to it's worse, for it's all signs. One might ask oneself how long it's been since one saw a tree that didn't stand for anything.
+Q37
+C|Is it a happy city? That's the wrong question, he says. You ought to ask whether people's wishes are still giving it a shape. In some they do, over all the years. In others the wishes and the town have rubbed each other out. Town planners could have it over the door, and so might couples.
+Q12
+C|What didn't happen isn't somewhere else, waiting. He says that it belongs to the past, and hangs there without any leaves. It's said by way of answering the emperor. It sounds hard. But one can stop watering them, and then there's more for the branch that has got something on it.
+Q9
+C|After a certain birthday one knows more dead people than living ones. And the head's full. When there's a new face it simply puts one of the old masks on it. That man has my uncle's forehead. It isn't unfriendly. It's the way in which a town that has run out of building land makes do.
+Q11
+C|You can check a sentence. But a thing may be lying there, quite solid, and deceiving you. He puts it in a city of which there are two descriptions, and both are right. We're usually on our guard against talk. He'd suggest taking a second look at the house front, and the handshake, and the smile.
+Q18
+C|Marco has told of all these cities, and the emperor asks him why he never mentions Venice. He's afraid that he'd lose it. As soon as you've put it into words there'll only be the words. It's happened to everybody with the story of how they met. One should perhaps keep back a canal or two.
+Q33
+C|"In the morning you wake": and we wait for the relief, and it doesn't come. He rarely allows himself to be so dark, and then it's in one line. One can hear the alarm clock in it. By the end of the book he'll have something to say about this.
+Q3
+C|This is the last thing that Marco says. We've got hell already, he has told the emperor, we make it by living together. One way of not suffering from it is to get used to it, and that's easy. Here's the other. It's among the most useful instructions of its century, and it doesn't ask for any heroism except attention.
+S|A traveller, a book
+Q10
+C|It's you that he means. You've just sat down with the new Calvino, and you don't expect anything any more, neither from travel nor from people nor from tomorrow. He's teasing us, and it hurts a little. The rest of the book is devoted to proving, with great tenderness, that it isn't so.
+Q7
+C|There's something that's about to exist, and we're walking towards it with our finger on the line. The author doesn't quite know either. It's a more exciting picture than somebody in an armchair. He makes ten beginnings in that novel, and breaks them off, so that we may remain in that state for as long as possible.
+Q6
+C|The harbour's shut, somebody is after him, the library is still open. One comes in out of the wind and there's a table with a lamp. He says "securely". It isn't quite true, as he knew very well, for books have been bombed and burned. It's true as a feeling, at five on a November afternoon.
+Q27
+C|There are two people in the same bed, and each of them has got a book. They're quite close, and they're a thousand miles apart. He finds this neither sad nor cosy. It's how it is. There's hardly another way of being alone that's as well tolerated by the person beside one.
+Q14
+C|He's come into your flat and he's looking at the shelves while you're in the kitchen. Do you use them as a wall, or as a bed? He'd prefer it if they were bridges, he adds in what follows. It's quite enough to make one go and put one or two of them somewhere else before he comes in.
+Q23
+C|All of the books that he's read are chapters of one. It's one reader among several in a library who says so, and each of them does it in a different way. This one hardly needs a book any longer. If somebody promises him that he'll be allowed to read then that's sufficient. We know people like that. They've got a bag full of them.
+Q19
+C|He'd rather that you didn't meet him. You've got an idea of the author, from the book, and then somebody comes in who has a cold and talks about train connections. It's quite good advice. He gave few interviews and was awkward in them, and thought that the better one of the two was at home, in print.
+Q13
+C|You walk through a door in Paris and you get out in Tokyo, and in between there wasn't anything. That's not a journey, he feels. You've agreed not to be anywhere for eleven hours. And then you're there, and your soul's still at the check-in desk. It's among the best things that one can read during it.
+Q25
+C|One opens a book, and just as it gets going it's all over, and one's already in the next. "Shortly after the end of the world" is where the reader of this novel arrives, again and again. It's funny, and there's something else in it as well. It could be somebody who's getting older and is reading the newspaper.
+Q30
+C|A diary or a story within the story, and somebody finds that one can do without. It's only the first thing that's hard. After that it goes by itself, down and down. He says it as calmly as if he were selling something. One isn't quite sure whether to clear out the wardrobe or to ring for help.
+Q26
+C|They got married or they died. In the old stories there wasn't any other way out. He looks at what is behind these two doors, and it's the same with all of them: that life goes on, and that it ends. After that remark the reader in the novel decides on the spot to propose to her.
+Q40
+C|He dreams of a mirror in which it all comes together. Then he wonders whether it isn't in there already, in him, and he'd only need to put up enough mirrors in order to see it. It's said by a millionaire who's surrounded himself with glass because he's afraid. It's also a very old piece of mysticism.
+S|Why read the classics?
+Q0
+C|It's one of his fourteen definitions. You've read it, and you go back after ten years and it's telling you something else. You could say that it's you who've changed. That's true, but there are books to which one goes back and they've got nothing to add. This one's been waiting politely with its hand up.
+Q39
+C|In old times one had an amulet with the whole of heaven on it, and one wore it round one's neck. Some books are like that. They're quite small and everything's in there. He may have been thinking of Dante, or perhaps of a thin volume that he'd had in his coat pocket in the mountains.
+Q36
+C|You needn't. If there's no spark then put it back, and nobody's going to be offended. He makes an exception for school, where they've got to show you a certain number so that you'll be able to find your own. It's a relief to have it from someone who had read them all.
+Q24
+C|Half of the shelf is for what we've read and what counted. The other half's for what we intend to. And he'd leave a gap, for surprises. It's a very good plan for a library and also, now that one thinks of it, for a week. Most people have got only the gap.
+S|Lightness
+Q1
+C|Sadness has put on weight, and he takes it off again. What's left floats. It's from the lectures that he was going to give at Harvard, and lightness is the subject of the first. He means the sort that a bird has and not a feather. One can carry such a melancholy about in one's breast pocket, like a flower.
+Q35
+C|Cosimo has been living up in the trees for years. He's got a bed there, and books, and a sort of stove. And still he isn't near enough. He'd like to be tied to every leaf. It isn't enough to go to where one had wished to be, it seems. The wish comes up the ladder after you.
+Q32
+C|It's shortly before sunrise. Things have been shadows, and they are coming back, and they haven't quite decided. He calls it the hour at which one's least sure that there is a world. Agilulf, who's an empty suit of armour, is counting pine cones in order to hold on to himself. We might recall that with some fellow feeling.
+Q38
+C|Marcovaldo sleeps on a park bench, as it's hot at home and there are six of them. He'd like to be a bird and to stick his head under. It's comical, and it's a great longing. Then the author adds a remark in a dry voice: if you once start not putting up with things there's no saying where it'll end.
+Q21
+C|It needn't be a great deal. Someone does a thing for the pure joy of it, and it spreads to the others, and the whole of the town's like glass for a moment, he goes on, as clear as a dragonfly. We have seen that happen. It might've been a busker, or somebody who was decorating a cake.
+S|Choices, stories, silence
+Q29
+C|If you take this then you've let that go. He doesn't separate them. In the castle nobody's able to speak and they tell each other their lives with tarot cards. Each card that one puts down covers another. It isn't tragic. It only means that we should stop looking for a way of choosing that won't cost anything.
+Q22
+C|What happens last can change what everything was. A life is not a row but a house. You add a balcony, and the hall's different. Palomar, who likes to observe things, thinks of it in connection with being dead. For the time being it means that there's still something to be done about the first few rooms.
+Q34
+C|You think that it's the one who's talking. Marco knows better, he's noticed what the emperor hears. The same tale is about war to one listener and about water to the next. It should make a speaker modest. It ought to make a listener a bit more so, seeing how much he's been putting in.
+Q17
+C|There's an ambiguous sound to it, as language is where he's got to say this. If it's true then we shouldn't believe it. He leaves the little knot as it is. In that city the signs mean something other than what the traveller is used to, and he has to begin again like a child. One gets used to counting the change.
+Q28
+C|Amerigo's sitting in a polling station in Turin, on a wet day, in a hospital for the incurable. He's a communist and is beginning to have his doubts. Don't have too many illusions, he tells himself, and do your bit all the same. It's not going to be on a banner. One could spend quite a decent life on it.
+Q8
+C|He lived for some years in Paris, where nobody knew him. At home everyone wants something of you, and they know your grandmother. If you're a foreigner you may look. He'd like that to be the natural state. "The ideal place" isn't one to which you could buy a ticket, but there's usually a café with a corner table.
+P|He had written five of his six lectures and had only got the title of the last, "Consistency", when he had a stroke in the garden, in September 1985. He was sixty-one. The surgeon who operated said that he'd never seen a brain so finely made. He's buried on a hill above the sea among rosemary and arbutus. The sixth lecture's never been found, naturally. It has given a great many people the pleasure of thinking about what might have been in it.

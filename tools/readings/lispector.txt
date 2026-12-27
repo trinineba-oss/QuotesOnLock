@@ -1,0 +1,79 @@
+X3|A note exists|sense that exists between senses
+X8|Holding someone's hand|holding my hand
+X21|Reality is the raw material|instantly recognise.
+R|Clarice Lispector|Reading Clarice Lispector|The instant, the mirror, and what has no name|8E4A5E
+P|Clarice Lispector was carried to Brazil as a baby by parents who were running from the pogroms in Ukraine. At twenty-three she published a first novel that nobody could account for, and people decided that it had been written by a man, or under a false name. One of her translators said that she looked like Marlene Dietrich and wrote like Virginia Woolf. She hadn't read Woolf yet.
+P|She was a diplomat's wife for years, and bored. Then she lived in Rio with two sons, a typewriter on her knees and the children running in and out. She doesn't tell stories so much as stand beside the thing with her finger on her lips. One ought to read her slowly, and not too much at a time.
+S|Yes
+Q1
+C|It's the first sentence of her last book. She has gone right back to the beginning, and there's a molecule there, and another, and they've been introduced. It sounds as if two people had met at a dance. All that we've heard about the struggle for life looks a bit bad-tempered after that.
+Q17
+C|She asks herself the big question and then waves it off like a second helping. That she lives, that's certain, and she's sincere about it. Who she is, well, that's a bit much. It's funny, and she was twenty-three. Whole schools of philosophy have run aground on the same sandbank without being half so polite.
+Q14
+C|She lets herself happen. We usually make plans for ourselves and are disappointed. "Rudely alive" is like a child that's walked in with muddy feet while there are guests. If you're obscure to yourself then you may as well be interested. It's something to try out before breakfast.
+Q16
+C|Beauty's coming down like water and she's got only her two hands. Nearly all of it runs through. She doesn't cry out for a jug. The sentence is itself in a hurry, with a colon and commas and no full stop till it has gone. You've had a mouthful. It's as much as anybody ever gets.
+Q20
+C|To be born once was not enough. She'd like to cut off all that she's learned, and to breathe as though nobody had ever done so. It's Joana, a girl who's been called a viper. The rest of us get to something like it on the first day of a journey, for about an hour.
+Q27
+C|She's happy and she knows that she'll forget. She ties a knot in the handkerchief, and later she looks at the knot. "Being happier than one can be" makes no sense and it's quite right. One could leave oneself a note. It's doubtful whether one would recognise the handwriting.
+Q24
+C|"How awful" comes at the end, like someone who's sat down on a pin. She's thinking of a poor girl from the north-east who had been beaten by her aunt. Even that had a glow, for she'd been a child. We don't get to choose what is going to shine when we look back.
+S|The mirror
+Q0
+C|She asks it in a voice in which one might ask the time. We've all had the thought, and generally believe that we're the only one. That "or" is what's so good. It could be that the monster and the person are the same, and that everybody's been walking about with the secret under his coat.
+Q6
+C|You're walking past a mirror, and there's somebody in there with edges. She'd forgotten that she had any. She had been in the trees and the other people and the air. It frightens her to see that she stops at the elbow. Most of us are used to it. It's worth being startled again.
+Q5
+C|There's no jailer, and that's the trouble. She has been running after herself for years and is out of breath. It's a frightening thing to write down, and it's also clear and orderly. Those who look free to everyone else may find it a relief to see that somebody has noticed the bars.
+Q22
+C|I know quite well who I am, and as soon as I open my mouth it's gone. She calls it "curious", as if it were a coin she had found. It's like a taste that one can't describe to someone who's never had it. One isn't lying when one says, "I don't know." One only means, not like that.
+Q19
+C|She'd been given another name at birth, Chaya, and in Brazil they changed it. It means "life" in Hebrew. She tells us only that a name's been put on her like a label on a jar, and that ever since she's been standing outside. It's an old quarrel between things and words, and she has it with her passport.
+Q9
+C|Living pinches. The body wants something and the mind won't be quiet. She compares it with being dead tired and not able to sleep. She says "uncomfortable" of what others would've called tragic. It's as if she were wearing it, and it had been made for someone with fewer elbows.
+Q28
+C|It comes out of nowhere and there's no reason for it. She's homesick for a time that she has never lived in. There's a word for something like that in Portuguese, and it's well known. She leaves it out. She just lets us see how it goes over a face, like a cloud over a yard.
+Q23
+C|It's one line and there's a whole person in it. If you touch her she'll cry, and not because she's sad. One has met such people. It might be a great-aunt, or a girl behind a counter. "Bordering" is excellent. It's a frontier along which one oughtn't to drive too fast.
+S|Hear me with your whole body
+Q7
+C|If you're trying to work out what it means, you've already lost the tune. She'd like to be heard as we hear a cello. The book has no plot and no people, only somebody who's speaking to you. It's a good notice to have at the door. Leave your umbrella here, and your understanding.
+Q18
+C|She doesn't want it to be read. That's awkward, since we've got it in our hands. She'd like us to stand in it as one does in the rain. She had thought of calling the book "Behind the Thought" and then "Screaming Object". What it says to us is mostly: here I am, and it's now.
+Q30
+C|Most of us feel stupid when we don't understand something. In her it's a pleasure, like looking over the edge of something. "Sweet and abysmal" would do for a sort of wine. She was asked by the clever for explanations and did not have any. It takes away a good deal of the fear of modern poetry.
+Q3
+C|Between two notes there's a note, and between grains of sand there's still some space. She has got her eye right down on it. In the original she says that this in-between is how the world breathes, and that it's what we call silence. After that one's a little less inclined to turn the radio on.
+Q11
+C|A child might ask it, or a physicist. It's a good question where the music goes. She gives an answer that isn't one, and offers her nerves as strings for a harp, after she's dead. It's both macabre and generous. "Disarmed" must mean that she'd had some weapon ready, probably a clever remark.
+Q12
+C|We're fated, and it's up to us. That won't go into one's head and she says it calmly. It's as if you'd been handed a part and could still not turn up. The book is about a woman in a servant's room with a cockroach. It turns out to be there that she's been expected.
+S|Someone's hand
+Q8
+C|Going to sleep takes courage, and she would like to be holding somebody's hand. If nobody's there she pretends. She was over forty and thought a formidable woman. In the rest of the sentence she goes off into that "enormous absence of form". A child would have said that it was dark.
+Q10
+C|She'd like to be with him and not be locked in. She would like to have things without their having her. She puts both of the questions in one breath, a man and the furniture. It's 1943 and she's just been married. She never did get an answer that would fit into a house.
+Q25
+C|What could I give you? She goes through her pockets, and at the bottom there's this. You'd think that nobody would want it. If two people have really given each other their solitude, though, there's nothing more to be hidden, and one may go on sitting there with the light off.
+Q26
+C|She's inviting us and she doesn't make it attractive. It's a long road and it hurts. "But it's lived" is all that's said in its favour, and one gets up and looks for one's shoes. There are some guides whom one trusts because they've told you at the outset about the blisters.
+S|Writing, to save a life
+Q4
+C|She was dying when she wrote this. "Probably my own" is dropped in as though it had only just occurred to her. That we might be the place in which the dead live is quite an old thought. She gives a cheer for them. It sounds less like a cemetery than like a railway platform with a band.
+Q29
+C|One line's enough, sometimes. She doesn't say that it has to be good. It'd be a kindness to tell this to the people who are ashamed of the notebook in their drawer. A heart isn't saved for ever by it. It's been got through the night, and in the morning there it is, in ink.
+Q2
+C|If she'd known the answers she would have stopped. It is a modest reason for writing books, and a tireless one. She says "so long as", and we may be quite easy about it. The questions weren't going to run out. She couldn't sleep, and used to be at the typewriter before the milk came.
+Q13
+C|There's a legend that she wrote in a trance. She'd like to put that right. It's quarry work, and there are splinters. She'd really been burnt once, when she fell asleep with a cigarette, and her right hand never fully got better. She knew something about sparks. It was that hand that she typed with.
+Q15
+C|You go down there for a word and something's been woken up. "Anyone who's tried, knows." She doesn't mean fame or the critics. It's all down in the roots, under the sea, and it had been lying quite peacefully. One might say the same of asking a relative about the old days.
+Q21
+C|She goes out with language in order to look for what's real, and she doesn't find it. But there's something that she wouldn't have come across if she had stayed at home. In the original she calls this her fate, to search and come back with nothing in her hands. We've seen the hands, and it isn't so.
+S|The password
+Q31
+C|Real life has a password, and no one's told her what it is. She's dying of something and hasn't been informed. It could come from a spy story. We have a feeling that everyone else has been let in, and it's one of her great kindnesses to have said out loud that they haven't.
+Q32
+C|There isn't any word for what's truest in me. She stops short of it, and what one hears is a heart that has nothing more to ask for and goes on beating. It's her last novel, and she's writing about a typist who lives on hot dogs. One can be as deep as that and work in an office.
+P|She was taken to hospital in Rio at the end of 1977, and in the taxi she said that they should all pretend that they weren't going there. They were off to Paris. The driver asked whether he could come too. Of course he could, she told him, and he might bring his girlfriend. She died in December, the day before she'd have been fifty-seven. She'd said once that when she isn't writing she is dead. Whoever opens one of her books now will find that somebody's looking up.
