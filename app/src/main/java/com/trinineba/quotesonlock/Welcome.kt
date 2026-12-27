@@ -93,7 +93,8 @@ internal fun WelcomeFlow(
         }
     }
 
-    Box(Modifier.fillMaxSize()) {
+    // (The picture themes' soft shadow belongs under pale words on a dark picture; here it only smudges dark ones.)
+    androidx.compose.material3.ProvideTextStyle(androidx.compose.ui.text.TextStyle(shadow = androidx.compose.ui.graphics.Shadow.None)) { Box(Modifier.fillMaxSize()) {
         if (step != 2) Box(Modifier.fillMaxSize().clearAndSetSemantics { }) { SketchBackground(AppTheme.HAVEN, moving) }
         when (step) {
             0 -> Arrive(ink) { step = 1 }
@@ -110,7 +111,7 @@ internal fun WelcomeFlow(
                 { onDone(true) },
             ) { onDone(false) }
         }
-    }
+    } }
 }
 
 /** A page of the welcome: [content] scrolls if it must (small screens, large type), and the button stays at the foot. */
@@ -151,8 +152,12 @@ private fun Said(ink: Ink, tall: androidx.compose.ui.unit.Dp, title: String, bod
 /** One: the lake as it is now, and what this is. */
 @Composable
 private fun Arrive(ink: Ink, onNext: () -> Unit) {
-    Page(ink, "Begin", "No account. No ads. Everything stays on your phone.", onClick = onNext) { tall ->
+    Page(ink, "Begin", "No account. No ads. No tracking.", onClick = onNext) { tall ->
         Said(ink, tall, "A line a day,\nsomewhere quiet.", "Good words, painted into a new picture each morning. A still lake for the hard days. And a dog called Evey.")
+        Text(
+            "What you save stays on your phone. Only reading aloud may go online, for the most natural voice. You can turn that off in Settings.",
+            color = ink.text, fontFamily = UiSans, fontSize = 14.sp, lineHeight = 20.sp, modifier = Modifier.padding(start = 28.dp, end = 44.dp, top = 4.dp, bottom = 16.dp),
+        )
     }
 }
 

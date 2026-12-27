@@ -136,6 +136,8 @@ internal fun QuoteAction(
     tint: Color? = null,
     /** Each time this goes up, the button gives a small press: it dips and comes back, confirming the tap. */
     pulse: Int = 0,
+    /** The widest its name may be before it takes a second line. */
+    wide: Int = 64,
     onClick: () -> Unit,
 ) {
     val color by androidx.compose.animation.animateColorAsState(
@@ -168,7 +170,7 @@ internal fun QuoteAction(
             color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = if (enabled) 1f else 0.5f),
             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
             maxLines = 2,
-            modifier = Modifier.padding(top = 4.dp).widthIn(max = 64.dp),
+            modifier = Modifier.padding(top = 4.dp).widthIn(max = wide.dp),
         )
     }
 }
@@ -636,7 +638,7 @@ internal fun FloatingTabBar(items: List<TabItem>, selected: Int, onSelect: (Int)
             Modifier.fillMaxWidth().height(66.dp)
                 .shadow(10.dp, shape, ambientColor = Color.Black.copy(alpha = 0.4f), spotColor = Color.Black.copy(alpha = 0.4f))
                 .clip(shape)
-                .background(MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.92f))
+                .background(MaterialTheme.colorScheme.surfaceContainer) // solid: words scrolling under it would show through the names
                 .border(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f), shape)
                 .onGloballyPositioned { barAt = it.positionInRoot() },
         ) {

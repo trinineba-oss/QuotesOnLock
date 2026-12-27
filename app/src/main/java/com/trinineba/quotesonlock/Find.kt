@@ -560,7 +560,7 @@ private fun FindChip(text: String, on: Boolean, onClick: () -> Unit) {
         Modifier.clip(RoundedCornerShape(16.dp))
             .then(if (on) Modifier.background(MaterialTheme.colorScheme.primary) else Modifier.border(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.5f), RoundedCornerShape(16.dp)))
             .clickable(onClick = onClick).padding(horizontal = 12.dp, vertical = 6.dp),
-    ) { Text(text, style = MaterialTheme.typography.labelLarge, color = if (on) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.primary) }
+    ) { Text(text, style = MaterialTheme.typography.labelLarge.let { if (on) it.copy(shadow = null) else it }, color = if (on) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.primary) }
 }
 
 @Composable

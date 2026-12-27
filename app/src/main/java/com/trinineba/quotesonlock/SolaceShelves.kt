@@ -38,10 +38,14 @@ import androidx.compose.ui.unit.dp
 private val SHELF_W = 140.dp
 private val SHELF_H = 100.dp
 
+/** Cards of a set size grow with the phone's own type size, so their words still fit. */
+@Composable
+internal fun grown(): Float = androidx.compose.ui.platform.LocalDensity.current.fontScale.coerceIn(1f, 1.6f)
+
 /** One card on a shelf: a title, a short line, and a footnote (minutes) in the accent colour. */
 @Composable
 private fun ShelfCard(title: String, line: String, foot: String?, onClick: () -> Unit) {
-    SoftCard(onClick = onClick, modifier = Modifier.width(SHELF_W).height(SHELF_H)) {
+    SoftCard(onClick = onClick, modifier = Modifier.width(SHELF_W * grown()).height(SHELF_H * grown())) {
         Column(Modifier.padding(12.dp)) {
             Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, maxLines = 2)
             Text(line, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
@@ -95,11 +99,11 @@ fun LookingShelf(onOpen: (String) -> Unit) {
         items(scenes.size, key = { scenes[it].key }) { i ->
             val s = scenes[i]
             Box(
-                Modifier.width(SHELF_W).height(SHELF_H).clip(RoundedCornerShape(16.dp))
+                Modifier.width(SHELF_W * grown()).height(SHELF_H * grown()).clip(RoundedCornerShape(16.dp))
                     .clickable(onClickLabel = "Look at ${s.title}") { onOpen(s.key) },
             ) {
                 Image(painterResource(Looking.image(s.key)), contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
-                Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.35f to Color.Transparent, 1f to Color.Black.copy(alpha = 0.75f))))
+                Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.1f to Color.Transparent, 0.55f to Color.Black.copy(alpha = 0.5f), 1f to Color.Black.copy(alpha = 0.8f))))
                 Column(Modifier.align(Alignment.BottomStart).padding(10.dp)) {
                     Text(s.title, style = MaterialTheme.typography.labelLarge.copy(shadow = null), color = Color.White, fontWeight = FontWeight.SemiBold, maxLines = 2)
                     Text("${s.minutes} min", style = MaterialTheme.typography.labelSmall.copy(shadow = null), color = Color.White.copy(alpha = 0.8f))

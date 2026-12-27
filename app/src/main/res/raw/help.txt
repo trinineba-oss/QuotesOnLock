@@ -160,6 +160,7 @@ R|listen,share,favourites
 
 A|listen|today|Hear a quote read aloud|Read aloud, and changing the voice|read aloud voice speak speech tts speaker listen audio speed pitch
 P|Tap the speaker beside the quote on Today, or More and then Read aloud on a quote anywhere else. The words light up as they're read.
+P|The most natural voices are online ones: the words being read go over the internet to your phone's voice service. To keep to voices on the phone, turn off Use online voices when connected in Settings › Reading voice.
 N|To change the voice, its speed or pitch, open Settings › Reading voice.
 P|Guided sessions in Haven use a recorded voice kept in the app; that is in Settings › Reading voice too.
 GO|Settings › Reading voice|appearance:3

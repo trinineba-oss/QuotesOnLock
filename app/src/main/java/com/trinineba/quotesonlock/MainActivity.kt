@@ -58,6 +58,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -102,6 +103,7 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
@@ -391,6 +393,10 @@ private fun QuotesTheme(
                     val light = ThemeGroups.light(shownTheme)
                     Box(Modifier.fillMaxSize().background((if (light) Color.White else Color.Black).copy(alpha = (if (light) 0.5f else 0.5f) * amount)))
                 }
+                if (shownTheme == AppTheme.HAVEN && !HavenLake.dark()) Box(Modifier.fillMaxSize().drawBehind {
+                    val m = Backdrop.mist.floatValue * .56f * pageAlpha
+                    if (m > 0f) drawRect(androidx.compose.ui.graphics.Brush.verticalGradient(0f to Color.White.copy(alpha = m), .68f to Color.White.copy(alpha = m), .77f to Color.White.copy(alpha = m * (1f - Backdrop.bank.floatValue)), 1f to Color.White.copy(alpha = m * (1f - Backdrop.bank.floatValue))))
+                })
                 Box(Modifier.fillMaxSize().graphicsLayer { alpha = pageAlpha }) { content() }
                 if (aside) PageAside(shownTheme)
             }
@@ -407,6 +413,12 @@ internal object Backdrop {
 
     /** Whether the picture can be seen, and so touched: not under a page to read, nor behind a folktale's own colours. */
     val showing get() = !recede.value && Folk.shown.value == null
+
+    /** By day a mist comes up on Haven's lake as the page is scrolled, so the headings on the water can be read (0 to 1). */
+    val mist = androidx.compose.runtime.mutableFloatStateOf(0f)
+
+    /** How much of the near bank is in view at the foot of Haven, where the mist stays off Evey (0 to 1). */
+    val bank = androidx.compose.runtime.mutableFloatStateOf(0f)
 
     /** Something opaque is painted over the whole picture, so it need not be drawn. */
     val covered = mutableStateOf(false)
@@ -2145,7 +2157,7 @@ private fun QuotesScreen(
                             }
                             .padding(vertical = 10.dp),
                         contentAlignment = Alignment.Center,
-                    ) { Text(label, fontWeight = if (on) FontWeight.SemiBold else FontWeight.Normal, color = if (on) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface) }
+                    ) { Text(label, style = androidx.compose.material3.LocalTextStyle.current.let { if (on) it.copy(shadow = null) else it }, fontWeight = if (on) FontWeight.SemiBold else FontWeight.Normal, color = if (on) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface) }
                 }
             }
             Text(
@@ -2922,20 +2934,20 @@ private fun QuotesScreen(
             ) {
                 if (apPreview) AppearancePreview(onHide = { apPreview = false; prefs.raw.edit().putBoolean("ap_preview", false).apply() })
                 // Three tabs that always fit, so none hides off the edge.
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+                Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
                     listOf("Picture", "Text and card", "Lock screen").forEachIndexed { i, label ->
                         val on = apTab == i
                         val pill = RoundedCornerShape(18.dp)
                         Box(
-                            Modifier.weight(if (i == 1 || i == 2) 1.3f else 1f).clip(pill)
+                            Modifier.weight(if (i == 1 || i == 2) 1.3f else 1f).fillMaxHeight().clip(pill)
                                 .background(if (on) MaterialTheme.colorScheme.primary else Color.Transparent)
                                 .border(1.dp, if (on) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.25f), pill)
                                 .selectable(selected = on, role = androidx.compose.ui.semantics.Role.Tab) { apTab = i; prefs.raw.edit().putInt("ap_tab", i).apply() }
-                                .padding(vertical = 9.dp),
+                                .padding(horizontal = 6.dp, vertical = 9.dp),
                             contentAlignment = Alignment.Center,
                         ) {
                             Text(
-                                label, maxLines = 1, style = MaterialTheme.typography.labelLarge,
+                                label, maxLines = 2, textAlign = TextAlign.Center, style = MaterialTheme.typography.labelLarge.let { if (on) it.copy(shadow = null) else it },
                                 color = if (on) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,
                             )
                         }
@@ -3713,7 +3725,18 @@ private fun QuotesScreen(
     }
     // While Haven scrolls, its lake lifts a little, more slowly than the cards.
     LaunchedEffect(page) {
-        if (page != Page.TOOLBOX) { HavenLake.lift = 0f; return@LaunchedEffect }
+        if (page != Page.TOOLBOX) { HavenLake.lift = 0f; Backdrop.mist.floatValue = 0f; Backdrop.bank.floatValue = 0f; return@LaunchedEffect }
+        launch {
+            androidx.compose.runtime.snapshotFlow {
+                val info = listState.layoutInfo; val screen = info.viewportSize.height.coerceAtLeast(1)
+                val gone = if (listState.firstVisibleItemIndex == 0) listState.firstVisibleItemScrollOffset else null
+                val group = info.visibleItemsInfo.firstOrNull { it.key == "tb-practices" }?.offset
+                val foot = info.visibleItemsInfo.firstOrNull { it.key == FOOT }
+                // it rises as the first heading comes up the water, and is all there by the middle of the screen
+                val up = if (group != null) (.86f - group.toFloat() / screen) / .3f else if (gone != null || info.visibleItemsInfo.any { it.key == "hv-sos" }) 0f else 1f
+                up.coerceIn(0f, 1f) to (foot?.let { (info.viewportEndOffset - it.offset).toFloat() / (it.size + info.afterContentPadding) } ?: 0f).coerceIn(0f, 1f)
+            }.collect { (up, bank) -> Backdrop.mist.floatValue = up; Backdrop.bank.floatValue = bank }
+        }
         var top = -1
         androidx.compose.runtime.snapshotFlow { listState.layoutInfo.visibleItemsInfo.firstOrNull { it.key == "hv-sos" }?.offset ?: Int.MIN_VALUE }.collect { o ->
             val screen = listState.layoutInfo.viewportSize.height.takeIf { it > 0 } ?: return@collect

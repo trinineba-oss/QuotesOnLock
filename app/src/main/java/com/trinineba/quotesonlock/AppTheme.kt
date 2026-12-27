@@ -613,8 +613,8 @@ fun AppTheme.colorScheme(cardOpacity: Float): ColorScheme? = when (this) {
         outlineVariant = Color(0x664B3A9C),
     )
     AppTheme.HAVEN -> when (HavenLake.part()) {
-        HavenLake.Part.MORNING -> calmScheme(false, 0xFF8A5A6E, 0xFFFFFBF7, 0xFF3A3350, 0xFF5E5672, cardOpacity.coerceAtMost(0.72f))
-        HavenLake.Part.AFTERNOON -> calmScheme(false, 0xFF3F7A73, 0xFFFCFBF5, 0xFF24363A, 0xFF4C6064, cardOpacity.coerceAtMost(0.72f))
+        HavenLake.Part.MORNING -> calmScheme(false, 0xFF774860, 0xFFFFFBF7, 0xFF3A3350, 0xFF5E5672, cardOpacity.coerceAtMost(0.72f))
+        HavenLake.Part.AFTERNOON -> calmScheme(false, 0xFF255750, 0xFFFCFBF5, 0xFF24363A, 0xFF4C6064, cardOpacity.coerceAtMost(0.72f))
         else -> if (HavenLake.dark()) calmScheme(true, 0xFFE9BD73, 0xFF1C2546, 0xFFF2EAD8, 0xFFC3BDB0, cardOpacity.coerceAtMost(0.7f))
         else calmScheme(false, 0xFF8A5A3E, 0xFFFFF8F0, 0xFF3A2E28, 0xFF5E5048, cardOpacity.coerceAtMost(0.72f))
     }

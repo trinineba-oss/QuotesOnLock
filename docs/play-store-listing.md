@@ -61,7 +61,7 @@ MADE TO BE YOURS
 • Back everything up to a file you choose
 
 PRIVATE BY DESIGN
-No account. No ads, ever: the lock screen and widgets show only your quote. No tracking. Quotes on Lock collects no data and has no internet access: everything you save stays on your phone.
+No account. No ads, ever: the lock screen and widgets show only your quote. No tracking. Quotes on Lock collects no data and has no internet access: everything you save stays on your phone. Reading aloud uses your phone's own voice service, which may go online for its most natural voices; you can turn that off.
 
 Take a breath. Find a line. Carry it with you.
 

@@ -100,7 +100,7 @@ fun ReadAloudSettings(prefs: QuotePrefs, onLockScreenChanged: () -> Unit) {
             }
             SwitchRow(
                 "Use online voices when connected",
-                "The most natural sound. Off: always the on-phone voice, which never waits for a signal.",
+                "The most natural sound. The words being read go over the internet to your phone's voice service. Off: only voices kept on the phone.",
                 online,
             ) { online = it; prefs.onlineVoices = it; sample() }
             if (needsData) Row(
@@ -250,7 +250,7 @@ private fun Segmented(options: List<String>, selected: Int, onSelect: (Int) -> U
             Text(
                 label,
                 textAlign = TextAlign.Center,
-                style = MaterialTheme.typography.labelLarge,
+                style = MaterialTheme.typography.labelLarge.let { if (on) it.copy(shadow = null) else it },
                 color = if (on) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier
                     .weight(1f)

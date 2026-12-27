@@ -162,7 +162,7 @@ fun MoreLikeThisSheet(start: Quote, onDismiss: () -> Unit, onFavoritesChanged: (
                         ) {
                             Text(
                                 authorName(q.byline) ?: q.title ?: "…",
-                                style = MaterialTheme.typography.labelMedium,
+                                style = MaterialTheme.typography.labelMedium.let { if (here) it.copy(shadow = null) else it },
                                 color = if (here) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,
                                 modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
                             )
@@ -224,7 +224,7 @@ fun MoreLikeThisAction(quote: Quote?, onFavoritesChanged: () -> Unit = {}) {
     val available = remember(quote?.text) { quote != null && MoreLikeThis.has(context, quote) }
     // Always in its place and drawn like Save and More (a dimmed button looked switched off);
     // when nothing is close to this quote, it says so instead.
-    QuoteAction(R.drawable.ic_hub, "More like this", enabled = quote != null) {
+    QuoteAction(R.drawable.ic_hub, "More like this", enabled = quote != null, wide = 108) {
         if (available) open = true
         else android.widget.Toast.makeText(context, "Nothing close to this one yet. Swipe for the next quote.", android.widget.Toast.LENGTH_SHORT).show()
     }
