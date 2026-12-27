@@ -141,6 +141,23 @@ object Readings {
         }.also { comments = it }
         return if (quote.isIdea) null else map[QuoteContext.key(quote.text)]
     }
+
+    /** Whether the comments are read in already; until then, looking one up would hold the screen up. */
+    val ready: Boolean get() = comments != null
+}
+
+/** The comment on a quote for a screen that opens with the app: read in the background the first time, at once after that. */
+@Composable
+fun rememberComment(quote: Quote?): Pair<String, String>? {
+    val context = LocalContext.current
+    val now = remember(quote?.text) { if (quote != null && Readings.ready) Readings.comment(context, quote) else null }
+    var late by remember(quote?.text) { mutableStateOf<Pair<String, String>?>(null) }
+    LaunchedEffect(quote?.text) {
+        if (quote != null && now == null) {
+            late = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { Readings.comment(context, quote) }.getOrNull() }
+        }
+    }
+    return now ?: late
 }
 
 /**

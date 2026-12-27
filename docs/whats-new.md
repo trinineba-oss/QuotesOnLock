@@ -9,9 +9,9 @@ Paste into Play Console › the release › Release notes (500 characters at mos
 • Simple or Everything: start with the essentials, switch any time
 • Help you can search, and "What else can it do?"
 • Carry on where you left off, and new things to try each day
-• New reading: essays, short courses, curiosity trails, dialogues, 40 myths and folktales, 90 great ideas
+• New reading: 125 writers with a comment on every line, essays, courses, trails and folktales
 • Read aloud: choose the voice, its pace and warmth, and listen to essays
-• Today's quote on your home-screen wallpaper
+• A new lock-screen picture each morning
 </en-US>
 
 ## In the app

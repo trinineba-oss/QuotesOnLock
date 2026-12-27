@@ -1,6 +1,6 @@
 # Google Play store listing
 
-Ready to paste into Play Console › Grow users › Store presence › Main store listing. Every number was checked against the app's own data on 12 December 2026; recheck them if the collection changes a lot.
+Ready to paste into Play Console › Grow users › Store presence › Main store listing. Every number was checked against the app's own data on 27 December 2026; recheck them if the collection changes a lot.
 
 ## App name (30 characters at most)
 
@@ -10,27 +10,29 @@ Quotes on Lock
 
 A quiet line on your lock screen each day, with living paintings and calm tools.
 
-## Full description (4,000 characters at most; this is 3560)
+## Full description (4,000 characters at most; this is 3726)
 
 Quotes on Lock puts a beautiful line on your lock screen every day, and gives you a quiet place to go when the day is loud.
 
-Nearly 15,000 lines from poets, philosophers and storytellers across thousands of years: Marcus Aurelius and Lao Tzu, Rumi and Tagore, Shakespeare and Emily Dickinson, Seneca, Gibran, Bashō, the Psalms, and hundreds more. Every line is credited, and many come with a short note on where they come from and what they mean.
+Nearly 15,000 lines from poets, philosophers and storytellers across thousands of years: Marcus Aurelius and Lao Tzu, Rumi and Tagore, Shakespeare and Emily Dickinson, Seneca, Gibran, Bashō, the Psalms, and hundreds more. Every line is credited, and thousands come with a short comment on where they come from and what they mean.
 
 A NEW LINE, WHEREVER YOU LOOK
 • On your lock screen, changing as often as you like
+• A new lock-screen picture each morning, with the day's line painted in
 • A daily quote and an optional morning affirmation
 • Home-screen widgets, large and small
 • A live wallpaper with the day's quote on your painting of choice
 • Swipe through quotes, save the ones that stay with you, and make collections of your own
 
 THEMES THAT MOVE
-76 themes to set the mood. Van Gogh's Starry Night gently swirling. Northern lights rippling across the sky. A jellyfish drifting through the deep. Rain on the window. Living paintings where wind runs through a lavender field, snow falls under the moon and a candle flickers on the table. Or keep it still, with nine oil-painted landscapes. Themes can follow the time of day, from dawn to starry night.
+91 themes to set the mood. Van Gogh's Starry Night gently swirling. Northern lights rippling across the sky. A jellyfish drifting through the deep. Rain on the window. Living paintings where wind runs through a lavender field, snow falls under the moon and a candle flickers on the table. Or keep it still, with nine oil-painted landscapes. Themes can follow the time of day, from dawn to starry night.
 
 MYTHS, FOLKTALES AND GREAT IDEAS
-• Nearly 1,000 great ideas, from Plato's cave to the butterfly effect, told simply, and how everyday things work
+• More than 1,100 great ideas, from Plato's cave to the butterfly effect, told simply, and how everyday things work
 • More than 350 myths and folktales from around the world, from Greece and Japan to the Caribbean. Meet Anansi, Papa Bois and Mama Dlo, and see many folktales in their country's colours
 • Curiosity trails that lead from one idea to the next: from a falling apple to the edge of the universe
-• Essays that bring many voices together on grief, kindness, solitude, walking, laughter and more
+• More than 50 essays that bring many voices together on grief, kindness, solitude, walking, laughter and more
+• 125 readings of one writer at a time, with a comment on every line
 • Reading paths, a short lesson each day, short courses, and "On this day" in history
 
 A SMALL LIBRARY
@@ -71,4 +73,4 @@ Take a breath. Find a line. Carry it with you.
 | `feature_graphic_1024x500.png` | Feature graphic | 1024 × 500, no transparency |
 | `screenshot_1.png` … `screenshot_8.png` | Phone screenshots, in this order | 1080 × 1920 (9:16) |
 
-Screenshot captions: 1 A quiet line on your lock screen · 2 Van Gogh's sky, gently swirling · 3 Discover: essays, courses and curiosity trails · 4 Haven: a gentle place for harder days · 5 20 guided sessions: calm, sleep and hard moments, read aloud · 6 Tales from around the world, in their country's colours · 7 Search the way you think, typos and all · 8 76 themes: paintings, living scenes and fonts to make it yours. Rendered from the app on 12 December 2026. The phone screens are rendered from the app itself; no quotes from authors still in copyright appear in them.
+Screenshot captions: 1 A quiet line on your lock screen · 2 Van Gogh's sky, gently swirling · 3 Discover: essays, courses and curiosity trails · 4 Haven: a gentle place for harder days · 5 20 guided sessions: calm, sleep and hard moments, read aloud · 6 Tales from around the world, in their country's colours · 7 Search the way you think, typos and all · 8 91 themes: paintings, living scenes and fonts to make it yours. Rendered from the app on 12 December 2026. The phone screens are rendered from the app itself; no quotes from authors still in copyright appear in them. **To redo before release:** screenshot 8 shows an older theme count, and none shows the morning picture yet.

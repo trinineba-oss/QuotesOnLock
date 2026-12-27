@@ -1799,7 +1799,7 @@ private fun QuotesScreen(
                     }
                     // A quiet question to think with, inside the card where it reads easily; writing stays on the phone.
                     // A quote with a comment of its own carries it here instead, so the line never arrives without it.
-                    val comment = remember(quote?.text) { quote?.let { q -> runCatching { Readings.comment(context, q) }.getOrNull() } }
+                    val comment = rememberComment(quote)
                     if (comment != null) quote?.let { q ->
                         HorizontalDivider(color = MaterialTheme.colorScheme.primary.copy(alpha = 0.2f))
                         Column(Modifier.fillMaxWidth().clickable(onClickLabel = "Read the comment") { quotePage = q to "About" }.padding(vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
