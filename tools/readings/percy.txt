@@ -1,0 +1,65 @@
+X5|But if he sees a movie|not Anywhere.
+X11|You live in a deranged|what he is doing.
+X12|A stranger approaching|spent a lifetime with yourself,
+X13|Why do people often|poorest of the poor?
+X16|Music ransoms us|old puzzles.
+X22|Not once had he been|miss a plane?
+X24|Yes. It was possible|afraid of silence.
+R|Walker Percy|Reading Walker Percy|How to be a person on a Wednesday afternoon|4C7A6D
+P|Walker Percy was a doctor in New York when he caught tuberculosis from the bodies that he was dissecting. He lay in bed for the best part of three years and read Kierkegaard and Dostoevsky. He'd believed that science would explain everything, and it did, he noticed, everything apart from what it's like to be the one who is lying there.
+P|So he went back to the South and became a novelist and a Catholic, and lived in a small Louisiana town which he had chosen because it was nothing in particular. His father and grandfather had both killed themselves. He wrote about despair as other people do about the weather, precisely, and with such good jokes that it's a while before one notices what one has been given.
+S|The search
+Q0
+C|Binx Bolling sells shares and goes to the pictures. One morning he's struck by the things on his dresser, as if he'd been washed up on an island. That's the beginning of it. One's "onto something". He doesn't tell us what, and he can't. He merely says that the other people are in despair and haven't been informed.
+Q3
+C|It's an awful thing to ask, and one knows what he means. The day before one had been making small talk with somebody. And then there's a hurricane, and he's standing at the door with a lamp, and he's really there. Percy worried about that all his life. Couldn't we manage it on an ordinary Wednesday? That would be the thing.
+Q5
+C|You live in a quarter and it seems that there's nothing to it. Then it's in a film, and all at once it's a place. Nowadays you hold up a telephone and it's the same thing. He calls it certification, further up. It's very comical, and one feels a bit caught. One might try it for once without a camera and just say: here.
+Q6
+C|In New Orleans there's a street called Elysian Fields, with a petrol station. And desire comes howling down it like a cold wind from France. The heaven of the Greeks, a tram named after the thing itself, and the mistral: he's got all that in one line. It's how it feels to be thirty on a Wednesday, he says. There's rarely been a better meteorologist.
+Q10
+C|It's what his hero has decided on for the time being, and he's borrowed the name for it from a saint. St Thérèse had meant something else by her Little Way. No great search, then, and a small, slightly sad happiness, with a nice car. It's very tempting. One can hear that the author likes him, and that he isn't letting it go at that.
+Q4
+C|Binx knows about shares, and he speaks of happiness in the same tone. If you go in high you can lose a great deal. "Malaise" is his word for when the colour goes out of a day and nothing's happened. Somebody's in love on an outing to the coast and it's lying in wait behind the picnic basket. Those who don't risk it have got it already.
+Q8
+C|He's been sent to Chicago and he can't bear the sky there. It's got nothing on it and no one behind it. For someone from the Gulf, where the clouds are on familiar terms with you, that's hard. People from Illinois may protest. They'll be doing so from the basement, however, he'd point out, with some sympathy.
+Q9
+C|He gets off the train in the North, and something's wrung out of him like a cloth. Only a Southerner knows that, he claims. Everyone's got such a place, where the bricks are the wrong colour and the wind's too honest. "Wrenching rinsing" one ought to say aloud. It has the sound of a laundry on a Sunday when it's closed.
+Q7
+C|His aunt says so, and she's splendid. She's a Stoic of the old school, white gloves, and going down with the ship. One might well salute. Percy had been brought up by such a man himself and loved him, and he didn't quite believe it any longer. If goodness must be beaten, then who's all the bravery for? He leaves it standing there, and it stands very straight.
+S|Depressed, and quite right
+Q11
+C|He asks you to assume that you're right. You're depressed because there's reason for it! In the rest of the passage he says that no animal would put up with your life for a day. It's meant to be funny, and it takes a weight off one: one isn't defective. If it's got a real grip on you then see somebody about it as well. He was a doctor, and he'd have told you the same.
+Q1
+C|To lose hope is bad. To lose it and go on smiling, and not notice it oneself, is worse. It isn't there in order to scare anyone. It's the relief of getting an exact description. If it's come to that then one can say so, to a friend or a doctor, and it's already no longer hidden. That's precisely the point at which something may begin.
+Q13
+C|You're in a first-class hotel, everything's right, and you feel dreadful. And in a leaking tent you'd sung. He finds that this can't be explained if we're only organisms with an environment. We've got a world and that's something else. He'd ask his readers questions like this for a whole book long, like a mad quiz, and there were tick boxes.
+Q12
+C|You've known yourself for fifty years and couldn't say what you're like. And somebody comes along the pavement and has it in one second. It's really unfair. He was fascinated by that, that there's a blind spot and it's just where you're sitting. It could make one a little more curious about what others say about one, and a little less indignant.
+Q14
+C|They used to take a canary down the mine. If it fell off its perch then one knew. Artists are like that, he says, they're no wiser than others, they've only got thinner skins. He puts "possibly" with it. It would be a reason for not saying to somebody who's sensitive that he should pull himself together. One might ask what he's been smelling.
+S|Love in the ruins
+Q20
+C|Dr Tom More is a bad Catholic, and he's drawn up the order of precedence in all honesty. God comes in fourth, after the whiskey. And the neighbour's nowhere. According to the Gospel it ought to be exactly the other way about, and he knows that. It's a confession, with ice in it. One might quickly write down one's own and then burn it.
+Q21
+C|He'd had enough of the great explanations of why it's all gone to the dogs. It was the lifts. Things stopped working, and no one wanted to be the one who mends them. It's a joke from 1971. One hears it now with the telephone clamped under one's chin, in the queue for the service line, and looks at one's own two hands.
+Q15
+C|What do you need? Somebody to love, some work for your head and your hands, a drink and a book. And birds in the autumn. He puts in the bird's destination as well, the Amazon. We haven't been made for lying awake and sweating. It isn't quite as simple as that, he knew it better than anyone. But it's a good list to check through.
+Q16
+C|What's been hurting is tenderness, he's just said, for what's over and never made any sense. Music can't clear it up. It declares an amnesty. The old puzzles are put into brackets, and one's allowed to go without having solved them. That's a legal term, and it's exact. One's sometimes been standing in the kitchen with the radio on, and was pardoned.
+Q17
+C|Tuesday, midnight, in the autumn, and he's sitting over his instruments and doesn't miss anything. The ghosts have been driven out by love and by music. It's modelled on the Bible, "Blessed is the man". One reads it as someone who isn't there yet. But it's good to be told that there are such nights, and that it's on a Tuesday.
+Q18
+C|You've asked for a miracle, and it's been granted. And tomorrow's Thursday. How do you go on from there? He asks it dryly and it's bottomless. We always imagine it only up to the moment of the rescue, and then the credits roll. Somebody who's been let out of hospital may know the feeling, in the car park, with a bag.
+Q19
+C|It's a scientist's prayer, and it gets smaller at each step. First he'd like to help mankind. If that can't be done, then at least not wipe it out. And if that isn't possible either, then please let the article appear first. One laughs and turns a little pale. It might be hung up in every laboratory and also in publishers' offices.
+S|To be present
+Q22
+C|He's fallen into a greenhouse, out of a cave, and all of a sudden he's there. And he sees that he's never been before. Can one miss one's life like a plane? It's a dreadful question and there's daylight in it, since the man who's asking has just caught it, with his coat torn. One looks up from the page to see what's going from which gate.
+Q23
+C|If there's nothing wrong with me then it's the world. And if the world's all right then I've been an idiot. The young man's in a tight corner, and he's as polite as ever. Percy often writes these small logical machines, and at the end there's a trapdoor. Most people get out by finding that it's a little of both.
+Q24
+C|Can one simply stand there, he has asked, with no drink, and no noise? One can. He listens and there isn't anything. And then it occurs to him what he'd been afraid of. The man who's telling us this is not to be trusted in other matters. But this experiment may be repeated by anybody, at home. Nothing happens.
+Q2
+C|You ask somebody how it's going, and you really wait. He describes the face, it isn't quick, it "dawns" on them. They don't believe it at first. It costs one nothing apart from a quarter of an hour. Doctors could do it, and hairdressers do it anyway. One would need to have met it once oneself in order to know what one's handing out.
+P|He lived in Covington, Louisiana, until he died in May 1990, and is buried among the Benedictine monks nearby. When a woman turned up with the smudged carbon copy of a novel by her dead son and wouldn't go away, he read it, at first with the hope that it would be bad enough. It was A Confederacy of Dunces. That's how he helped a book into the world which its author hadn't lived to see. If you've ever thought as his father did, please tell somebody. He made a whole life's work out of the fact that one can stay, and be curious.

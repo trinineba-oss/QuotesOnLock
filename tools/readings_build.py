@@ -75,7 +75,8 @@ for c in sorted(files, key=lambda c: c):
             if k == "C" and prev != "Q": problems.append(f"{c}: comment without a quote: {l[:50]}")
             if k == "C" and len(l) < 90: problems.append(f"{c}: thin comment: {l}")
             if "—" in l or "–" in l: problems.append(f"{c}: dash: {l[:70]}")
-            out.append(curly(l))
+            if k == "R": w = l.split("|"); out.append("|".join(w[:2] + [curly(x) for x in w[2:]]))   # the writer's name stays as the byline has it
+            else: out.append(curly(l))
         elif k != "X": problems.append(f"{c}: {l[:60]}")
         if prev == "Q" and k != "C": problems.append(f"{c}: Q{seen[-1]} without a comment")
         if k != "X": prev = k

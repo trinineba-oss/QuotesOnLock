@@ -1,0 +1,71 @@
+X0|Make New Mistakes.|or life.
+X1|Each person who ever|with our voices,
+X3|Adults follow paths.|spaces between fences.
+R|Neil Gaiman|Reading Neil Gaiman|Dragons can be beaten|4B4468
+P|These lines come from novels, comics, stories and speeches, and most of them have to do with one question. What are stories for? They're lies, he says cheerfully, and we'd be lost without them. The places in them are familiar ones: a lane, a flat with a bricked-up door, a station on the Underground. Somebody opens a door, and the rest of the world's behind it.
+P|A good many of the lines are spoken by a character in the middle of some trouble. So you shouldn't take them as proverbs. They've got a scene round about them, a frightened child, or a man who's talking to a lime. That's where they're at their best.
+S|Children and adults
+Q3
+C|Children go through the hedge, and adults go round by the gate. The narrator remembers how many ways there were of getting out of the garden, and he goes on to say that none of them led down the drive. You could look at a map of your day with that in mind. It'd be the same three lines. There's still a gap in the fence behind the bins, probably.
+Q26
+C|"As I have said": he's repeating himself, because it's important. There's an official path with a lamp on it, and there's another. Children know that one. It isn't better, there are nettles. But that's where things happen, in books at least. Adults find it again now and then when they've missed the bus.
+Q13
+C|Coraline's telling it to a cat, about her father and a wasps' nest. He'd run back for his glasses although he'd known what was waiting for him there. The first time wasn't brave, he'd told her, since he hadn't had any idea. It's the clearest explanation of courage that a child could be given, and it's got stings in it.
+Q12
+C|It goes back to Chesterton, who'd put it a little differently, and the thought is his. Every child knows already that there are dragons. You needn't tell them. What they don't know yet is that something can be done about it. It's the best argument there is for leaving the wolf in the story, and not making him a vegetarian.
+Q23
+C|Some children live in a house and others live in books, and only come down for meals. It's said without any pride. He'd had a birthday party and nobody had come. You could move in there at any time, and the people didn't laugh at you. It's a homecoming to read that, for all who've been looked for and were lying behind the sofa.
+Q25
+C|When it got too hard he went away in his head, into a book. Grown-ups call it running away. He says that he went there, it's a place with a door. It's "inflexible" that you notice, for reality can be like that, like a new shoe. You come back afterwards. And as a rule you've brought something along that'll fit.
+S|What stories are
+Q4
+C|They're lies, that's clear, nobody disputes it. But they say something true while they're at it. And then he gets down to earth: sometimes they even pay the rent. You can hear the relief in it, of somebody who has had to work it out. It puts the storyteller somewhere between a priest and a market trader, and he's comfortable there.
+Q19
+C|We owe it to each other to tell stories. He doesn't say that it's nice, he says that it's a debt. It's as near as he'll come to a creed. You needn't have written a book for that. It'll do if you explain to somebody at supper why you've come home with only one glove. Then it's the other person's turn.
+Q5
+C|Someone's sad that it's over, and he's sad too. But if it didn't stop then it'd have no shape. It's the last page that turns back and makes the others mean something. It's a comfort that you don't want to hear just then. You might take it out again later, when you're putting the book back and your hand's still lying on it.
+Q24
+C|Myths haven't got an age written on them. They aren't for children and they aren't for grown-ups, they're simply there, like hills. The boy in the novel likes them for that. Nobody explains anything, and people are turned into trees. "They just were" is as short as the thing that he'd like to praise.
+Q21
+C|You sit down there and think that it's your own house. Then you look at the beams. Somebody else had put them up, Homer or a grandmother. It takes some of the pride out of it and a good deal of the fear. You needn't lay the foundations. It's all right if you only put in a window, and leave the key under the mat for the next one.
+Q2
+C|You put one word down and then another until it's done. He knows very well that it isn't any help. It's like explaining how to cross the Atlantic: you row. "That easy, and that hard." There isn't a trick that they've been keeping from you. That may be bad news, and it does mean that you can begin.
+Q20
+C|We think that art copies from life. It's the other way about, and life does it clumsily, like someone who's learning to dance in front of the television. It only dares when it thinks that nobody's watching. You'll have seen it at some airports, how two people run towards each other. They'd got that from somewhere.
+S|Endings, and new times
+Q7
+C|"The world is always ending", you hear that and you duck. And then come two more words, "for someone". So it's going on at the moment, behind one of those windows. It isn't in the news. It might make you a bit more careful with the man who's standing so long in front of the cereals. You don't know what day it is for him.
+Q8
+C|If you reckon it up you've got a hundred years at the most, more likely it's rather fewer, and then your world comes to an end. He's just as calm about it as a landlady. So we needn't wait for a comet. It's quite a useful way of looking at a Tuesday. What had you been going to do when there was time?
+Q28
+C|Somebody's telling Loki that it hasn't worked. He'd wanted the end of everything, and it's only the end of the old times. The new ones are already getting up. It sounds grand, and you can also say it of a kitchen after a party. "You have failed" comes right at the end. It's rather satisfying to hear that said to destruction.
+Q11
+C|Gods live on being thought of. If the last person's forgotten them they're dead, and nobody comes to the funeral. And ideas, he goes on, are tougher than people, though they aren't immortal. It's quite a serious warning in a novel with so much motorway in it. Some ideas you've got to keep feeding, a little each day, like a stove.
+Q15
+C|It's a graveyard, and there someone knows about these things. The names go first, right after the breath. We'd have thought it was the other way round and have it chiselled in stone. You keep what you remember for longer. You've perhaps got somebody like that, a man who mended a kite once, and what was he called again?
+S|Things that are
+Q10
+C|Until now it was all like something. Now it is something, and he's got to deal with it. It's what happens when you've been reading about the sea, and then it comes into your shoes. It's changing him, and he can feel it. Whoever has had a child, or has buried somebody, has crossed that line. You leave the comparisons at the cloakroom.
+Q16
+C|There's reality and there's reality, and the one's more real than the other. As logic it's a scandal. But you know precisely what he means: there was that one afternoon, and round about it there are eight years of which you couldn't say what they were made of. It'd be good to be there when it's of the first sort.
+Q6
+C|A child's shouting out that the emperor's got nothing on, and in the fairy tale that's where it stops. He asks how it went on. The emperor's still emperor, and the one who said it's still a fool. That's a good deal less pretty. It doesn't mean that you shouldn't say it. You just mustn't expect that they'll be giving you a coat for it.
+Q22
+C|They've seen it with their own eyes, and by the next morning it was fog, or a trick of the light. It isn't stupidity, they'd like to be safe. A world without the impossible has got a lock on the door. You'll have something of the kind yourself that you had better not tell anyone. It was at the end of a corridor, and it looked at you.
+S|Good hearts
+Q9
+C|An old woman's reading his palm, and she says something nice. You've got a good heart, and sometimes that's enough. And then she shakes her head: mostly it isn't. So it isn't a proverb after all, and that's to its credit. A good heart ought to have a torch with it as well, and sensible shoes, and know somebody who can pick a lock.
+Q18
+C|It's a list and it goes from glass to hearts. People break so easily, he says, and so do dreams. It isn't a complaint. It's more like the label on a parcel. We're walking about among each other the whole day with our elbows out. If you think of it then you'll set a sentence down a bit more softly than you'd been going to.
+Q17
+C|A man's in despair and he's speaking to a lime, and then he's sorry. It's only a lime. It's doing the best it can! You're suddenly fond of the lime, and of him. It could be said about a great many people from whom we'd wanted help, and they were just standing there, small and green. It isn't often that somebody apologises to fruit.
+Q14
+C|You wish for it and there it is, and again, and again. It sounds like paradise. He, or the child who's saying it, sees after a moment that it wouldn't mean anything any more. "What then?" There's got to be a bit of road between wanting it and getting it. You could tell that to the man who's bringing the parcel on the same day.
+Q27
+C|It's from the old Norse stories and it's about a god who doesn't say much. Those who don't say anything seldom make a mistake. "Seldom", though. You know people who've kept quiet and it was one. For meetings after four in the afternoon it's an excellent rule. You can look out of the window at the same time.
+S|A song, and mistakes
+Q1
+C|Everybody's got a song, and it's got its own tune and its own words. Hardly anyone gets to sing it, he goes on. We're afraid that it's too silly or too honest. And so people live it instead. You could listen for it on the bus, one's got quite a slow one. If you've got yours on the tip of your tongue, the bathroom's always free.
+Q0
+C|It was a message for one New Year's Eve. You'd expect to be wished success. He's wishing you mistakes, new ones, splendid ones, for then you'll have been doing something. In what follows he goes through it all, love and work and life. You might write it in the front of a diary, and by the third of January it'll have come true.
+P|What's left when you've shut the book? Mostly it's something small, a cat that talks as though it was doing you a favour, or a door that you hadn't noticed. These lines have been copied out by people who were having a bad time, and by some who were just beginning something. Whatever you may do with them, begin by one of them that you've understood without wanting to. There's the lime, for instance. It's doing the best it can.

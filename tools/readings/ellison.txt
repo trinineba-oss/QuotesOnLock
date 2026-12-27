@@ -1,0 +1,59 @@
+X1|I am invisible|distorting glass.
+X2|I was pulled|called myself.
+X21|The blues is an impulse|near-comic lyricism.
+R|Ralph Ellison|Reading Ralph Ellison|On the lower frequencies|2F3E5C
+P|Ralph Ellison was named by his father after Ralph Waldo Emerson. The father sold ice and coal in Oklahoma City and died when the boy was three. He learned the trumpet, went to Alabama on a goods train to study music, and in New York he got to know Richard Wright, who told him that he should try writing.
+P|One day in 1945 he was sitting in a barn in Vermont and typed, "I am an invisible man." He didn't know who was speaking. It took him seven years to find out. The novel won the National Book Award, and he worked on a second for the other forty years of his life. Two thousand pages of it were there and it never got finished.
+S|Invisible
+Q1
+C|He isn't a ghost, he says straight away, he's got bones. The others look at him and see a mirror, and what's in it is their own idea. You can bump into someone like that and be angry with him for it. It's about being Black in America. And whoever's been overlooked for whatever reason will know the mirrors, too.
+Q2
+C|Everyone had a direction for him, the college, the factory, the party. They all of them meant well by him, for their own ends. And no one ever asked what he called himself. We aren't told the name throughout the entire book. You notice it at some point and are ashamed, because you hadn't asked either.
+Q3
+C|He's been asking everybody who he is, and they were very willing to tell him. The answer can only be got from one person. He calls it a boomerang, it kept coming back and hit him on the head. "Everyone else appears to have been born with" it, he believes. They haven't. They've only not been asked yet.
+Q0
+C|It's a clear sentence, and he says it at a point where he's lying in a machine after an accident and doesn't know his own name. It isn't "when they let me go". Who I am, that's the key. It sounds simple, and he'll need three hundred more pages. One's allowed to take one's time over it.
+Q18
+C|He's looking for himself in his own veins, as if one could find it under a microscope. Perhaps I'm only this darkness and this pain. And then his mind joins in: that sounds like something I've read. Even in such a state he can hear when it isn't his own. That's possibly the answer that he was looking for.
+Q8
+C|He's come to Harlem and can't find his way about, and he sees that it's got to do with more than streets. If one doesn't know where one is, then who's that? People who've moved a long way will nod. They hold on to a shop, or a tree. It isn't sentimental. One's keeping one's own name dry.
+S|Yams
+Q9
+C|He's eating a hot baked yam on a street corner in the cold, with butter. He'd never have dared to, since it's what they eat down South. And he begins to do the sum, all the things he had not allowed himself, so that they'd respect him. "I yam what I am," he says. For some it's a food, and for others it's a tune they've been hiding.
+Q12
+C|He wants to have all of it, what he loves and what can't be loved. "The whole unhappy territory" is where he comes from. Others tell you to leave it behind you. He says yes, because it's part of him. It isn't forgiving. It's how one takes over a house in which one had also been beaten, and puts a lamp in the window.
+Q19
+C|If it'd cost him his eyes he would still have looked. It's about somebody dancing, and he's very young and is standing there with his knees shaking, among powerful men who are laughing. The scene's a cruel one. But the sentence has gone out of it on its own feet. There are things that one looks at, whatever the price.
+S|Play the game
+Q17
+C|An old doctor's telling him this, who's supposed to be mad, on a bus. He's the only one who tells him the truth. Play, but don't believe in it. And then: your own way, at least some of the time. It's a crash course for everybody who's starting a new job on Monday. The attendant's sitting next to them and pretending to be asleep.
+Q5
+C|You can't get life under control, he's found, all you can do is live it. We're going to lose, that's settled, and we go on playing. That's just what makes human beings of us. He was a musician and it isn't hard to hear it. No one stops a solo because he knows that it's going to come to an end.
+Q11
+C|You've got to live, that isn't up for discussion. But you can stroke your illness, or else burn it out and go on. The next phase isn't going to be harmony, either, it's only the next one. "Make passive love to your sickness" is so accurate that one takes one's hand away. If one can't manage it alone, then one's to fetch help.
+Q13
+C|He's just found out about Rinehart, who's a preacher and a gambler and a lover, depending on the hat. Nobody can make him out, and they all believe him. So perhaps truth had been a lie all the time? For a moment it makes him giddy, and it's rather a temptation too. The next day he's still got only the one head.
+Q14
+C|They're all shouting in there, his grandfather, the college president, the party. He'd be content if they would sing, and it wouldn't matter to him what. It's the wish of somebody who knows what a big band can do. With so many people talking in one's head it's worth asking who'd been given the first trumpet, and why.
+Q20
+C|If you're invisible you see round corners, it's a side effect. But if you hear round them too, then you won't get anything done. He's been listening to Louis Armstrong in his cellar and had smoked something. It's one of his jokes, and it's true for people who can hear what everyone's thinking. They stand there and don't dare to ring the bell.
+S|Chaos, and a plan
+Q4
+C|You've got a plan for your life, very nice. Don't forget what you made it against. If you do, then it'll go stiff, and one day it gets knocked in from outside. He says that it's true of whole countries as well. The hedge ought to know what sort of forest it had once been cut from.
+Q7
+C|He's not letting anybody off, not even himself. You can be a victim and still share the responsibility. It's quite an uncomfortable thing to say, coming from a man who's been treated like that. The dreamers have to pay too. But there's something of dignity in it. Whoever's responsible is somebody. Then he does exist after all.
+Q10
+C|He accuses, because he's been hurt until he couldn't be seen any more. And he defends, because in spite of it all he finds that he loves. "I find" is so quiet. He's looked, and there it was. One doesn't have to choose between the two, he says. It's been carried about for years by a good many people who'd thought that they were the only ones.
+Q16
+C|He's been told it with some mockery, and it's still true. There's a crack in the door. "If only you'll" sounds as when somebody's holding the coat out to you. He's going to be disappointed a good many times yet. The world remains a possibility nevertheless, one just can't have it delivered.
+Q15
+C|Someone would like to have everything one colour, and he's protesting. There are many strands, and you've got to be able to see each of them. To be one and to be many: it's on the coins, in Latin. He took it more seriously than those who'd had it stamped there. A rope doesn't hold because its threads have agreed.
+S|The blues
+Q21
+C|You keep touching the place where it hurts, like a tooth. The blues don't forget it, they finger the jagged edge until there's something there that's half sad and half funny. It isn't comfort. It's a way of getting the upper hand. He'd grown up in a town with Jimmy Rushing's voice in the air, and there's hardly a better definition.
+Q22
+C|He was living among noisy neighbours, a drunk in the courtyard and a singer who practised overhead. So he bought the best gramophone that they could afford, or couldn't. Music or noise, it had come to that. "Rather desperately" is lovely. In the end the essay is rather grateful to the singer, who'd driven him to it.
+S|For you
+Q6
+C|The whole time he'd been telling us about himself. And in the last sentence he turns his head: who knows, maybe I'm speaking for you. On the lower frequencies, there where one doesn't listen so much as feel it in one's chest. One had believed that one was looking at him. It's a double bass, and it's been going all along.
+P|He died in April 1994 in New York, in Harlem, where he'd lived for most of his life with his wife Fanny, who used to type out his manuscripts. There'd been a fire in their country house, and a part of the second novel was burned. People asked him about it for thirty years at every party. But one book like that's enough, and it's got a cellar in it with 1,369 light bulbs, all of them burning. He'd wanted to be seen. One should switch on the light, and look.

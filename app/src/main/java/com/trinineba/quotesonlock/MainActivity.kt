@@ -3492,9 +3492,11 @@ private fun QuotesScreen(
                 Text(
                     "Public-domain authors are cut word for word from the editions listed below, mostly from " +
                         "Project Gutenberg and the Internet Archive. Lines marked \"(tr. Claude)\" are new, plain " +
-                        "translations from the original language. Authors still in copyright appear as short " +
-                        "excerpts gathered from Goodreads and checked by hand; they can be switched off together " +
-                        "in Quotes and authors.",
+                        "translations from the original language. Authors still in copyright appear as brief excerpts, " +
+                        "never more than 300 characters, gathered from Goodreads and checked by hand. Each one comes " +
+                        "with a comment written for this app: see About this line on the quote's page, or read a writer " +
+                        "through under Discover, Essays, One writer. A cut that ends mid-sentence shows \u201c\u2026\u201d. " +
+                        "They can be switched off together in Quotes and authors.",
                     style = MaterialTheme.typography.bodyMedium,
                 )
             }

@@ -42,4 +42,14 @@ class ReadingsTest {
             if (!r.writer.isNullOrEmpty()) assertTrue(r.writer!!, bundled.any { authorName(it.byline) == r.writer })
         }
     }
+
+    /** Authors still in copyright are only ever quoted briefly, and never without a comment. */
+    @Test fun everyModernQuoteIsShortAndHasAComment() {
+        val modern = bundled.filter { it.category in Category.MODERN && !it.isIdea }
+        assertTrue(modern.size > 3000)
+        val long = modern.filter { it.text.length > 300 }
+        assertTrue("too long: " + long.map { it.text.take(60) }, long.isEmpty())
+        val bare = modern.filter { Readings.comment(context, it) == null }
+        assertTrue("no comment: " + bare.map { it.text.take(60) }, bare.isEmpty())
+    }
 }

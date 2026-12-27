@@ -67,7 +67,7 @@ The screenshots can be rendered from the app with the Robolectric setup used dur
 
 ## Before you submit: decisions still open
 
-- **Modern authors.** Short excerpts from authors still in copyright (Camus, Murakami, Morrison and others) are the main legal risk on a public store. Options: ship them switched off by default, leave them out of the Play build, or keep them as brief credited quotation.
+- **Modern authors.** Decided: they stay, as brief credited quotation. No excerpt is longer than 300 characters, and every one has a comment written for the app (`tools/readings/`, checked by `ReadingsTest`). This strengthens a fair-use or fair-dealing case but does not settle it: they are still the main legal risk on a public store. The weakest cases are verse and song lyrics (Larkin, Auden, Bishop, Leonard Cohen), where a few lines can be a large part of the work. If a rights holder writes, take the lines out in the next release.
 - **Crisis lines.** Done: "Talk to someone" (text first) covers the US, Canada, the UK, Ireland, Australia and New Zealand, and findahelpline.com elsewhere. Recheck the numbers before each release (SOURCES.md lists them).
 - **Test on real phones.** At least one older budget phone, one recent phone and a tablet, through the internal testing track.
 - **The app's name.** Pick one spelling and use it everywhere (launcher label, store listing, privacy policy, shared-picture credit): "Quotes on Lock" or "Quotes On Lock".

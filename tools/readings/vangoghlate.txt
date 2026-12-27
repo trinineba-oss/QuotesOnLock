@@ -1,0 +1,88 @@
+X1|If only you pay|forget-me-not brilliance.
+X14|To express hope|isn't it?
+X19|The world concerns me|drawings and paintings
+X24|Well, then|such a nobody.
+X29|I am doing my very best|and perseverance.
+R|Vincent van Gogh|Reading Van Gogh's Letters|Lemon-yellow stars and a long patience|C9962B
+P|Vincent van Gogh was twenty-seven when he decided to be an artist. He'd failed as an art dealer, a teacher and a lay preacher among the miners. Ten years were left to him. In that time he made some two thousand works, and he wrote his brother Theo hundreds of letters, often late at night, with small drawings in the margins.
+P|People who know him only as the madman with the ear are astonished by the letters. They're clear, well read and practical. He's worried about the price of paint. He explains, again and again, what he's trying to do, and whoever has tried to do anything at all will find something in there to pin above the desk.
+S|Night
+Q0
+C|He wrote this in Arles, where he'd gone for the light, and what he discovered was the dark. Most of us call night black and leave it there. He'd stood out in it with an easel and found violet, green and a blue for which he had no name. After reading it one goes to the window and gives the night a second look.
+Q1
+C|He's telling his sister that if you look carefully the stars aren't white at all. One is lemon, one is pink, one's the blue of a forget-me-not. An astronomer would back him up, since stars do have colours. It takes a few minutes for the eyes to get used to it, and most people have gone in by then.
+Q2
+C|He'd been a preacher once, and very sure. Now he says that he knows nothing, and goes on to the one thing that still works on him. In the same letter he wonders why we can't travel to a star as we take a train to a town on the map. It's not a creed. It's what's left when one has given up pretending, and it shines.
+Q3
+C|"Almost" and "after all": he puts two small brakes on his happiness, as a careful man would. He isn't saying that life is enchanted, only that it can look that way if you remember what's overhead. It's an exercise more than an opinion. One could do it tonight, while putting out the bins.
+Q4
+C|He can hardly get the word out. Religion had been his father's work and then his own, and it had ended badly with the church. The need hadn't ended. So he takes it outdoors and gives it something to do. For anyone who has left a faith and still feels the pull on certain evenings, here's one honest way of answering.
+S|Yellow
+Q6
+C|Other painters had the peony or the hollyhock, he says, and this one's his. "In a way" is shy, and quite unnecessary as it turned out. He'd painted them to hang in the room where his friend Gauguin was to sleep. They were a welcome. One seldom thinks of that when standing in front of them in a crowded museum.
+Q14
+C|He wanted colour to do what words do. Two lovers would be two colours that need each other, he's just explained, and here he goes on to hope, which is a star, and passion, which is the sun going down. It isn't a trick to fool the eye. He asks at the end whether it's real, and one can tell that he knows.
+Q30
+C|He never painted it. He'd carried the picture about in his heart, a bookshop at dusk, pink and yellow, with its light falling on the pavement. He loved books almost as much as paint. Everyone who has walked home in winter past a lit shop window has seen what he meant, and might stop for a moment on his behalf.
+Q5
+C|A camera gives everything the same attention. He doesn't. He pushes what matters until it nearly shouts, and what everybody knows already he leaves lying there in a few strokes. It's a rule for painters, and it isn't bad for telling a story at dinner. People rarely need to be told what day of the week it was.
+Q13
+C|His figures had been called wrongly drawn, and he answers that he'd be desperate if they were right. A photograph of a man digging isn't a man digging. He wants the mistake that lets you feel the weight of the spade. "More true than the literal truth" has been a comfort to artists ever since, and an excuse to a few.
+S|Learning to draw
+Q7
+C|That's how a child learns to walk, and at some point most of us stop doing it. We do what we can do. He'd started late and had no time to be embarrassed. It's a rather uncomfortable way to spend a day, always at the edge of one's ability, and it explains how he got so far in ten years.
+Q25
+C|He can feel it, and he can't draw it, and between the two there's an iron wall which nobody else can see. He goes on to say that hammering is no use, one has to file through it slowly. If you've ever had a tune in your head and ten thumbs on the keyboard, then you've stood at that wall too.
+Q35
+C|He's cheering somebody up here, and one suspects that it's himself as well. The first line on white paper is the worst one. "Keep heart" is an old-fashioned expression, and one would like to have it back. He doesn't say that it'll be easy later on, only that it'll come out all right, and he was working while he said it.
+Q29
+C|He's longing to make beautiful things. Then he gives the price list: hard work, disappointment, and going on. There's no complaint in it. We often look at the sunflowers and think of a gift from heaven. He'd have shown us the pile of drawings behind the door, all those hands and boots and potato eaters that had come first.
+Q21
+C|It's three short steps, and with each one he's a little further in. He'd been asked why he went on with it when nobody was buying. Other people have a career, he had this. It's a good sentence to say quietly before starting something in the morning, before one has had time to find reasons against it.
+Q27
+C|Woe is me sounds like the Old Testament, and he means it nearly as seriously. If he stops looking he's done for. He'd tried standing still and it had made him ill. "Come what may" doesn't sound like a cheerful hiker. It sounds like somebody who leans into the wind because he'd fall over otherwise.
+Q12
+C|One had been imagining a saint who lived on crusts. Quite often he did, and he knew very well that it was bad for the pictures. So here's the sensible Vincent, asking for a decent dinner, a pipe and some peace with his coffee. Whoever's trying to live on inspiration alone might read it twice and then put the kettle on.
+S|What there is in such a heart
+Q24
+C|He goes through what the neighbours think of him, a nobody, a crank, and he doesn't argue. Suppose that it's all true. Then he'd like to show what such a nobody has got in his heart. It might be the finest answer to contempt that anybody's ever given. He didn't live to see it arrive, and we did.
+Q22
+C|He was drawing a woman who sat with her head on her arms, and he'd hoped that people would notice something. It wasn't that they should say how well it was drawn. "He feels tenderly" is quite a thing for a grown man to wish to hear said of him. It's now said every day, in all languages, in front of glass.
+Q19
+C|He'd turned thirty, and had been thinking that perhaps he hadn't very long. He doesn't ask what the world owes him. He's been allowed to walk about on it, and he'd like to leave a small present for that, some drawings, as one leaves flowers for one's hosts. Thanks have seldom been so generously overpaid.
+Q20
+C|Wheat looks like grass at first and nobody makes a fuss of it. But it's wheat the whole time. He's telling Theo that you don't become worth something on the day when others notice it. It's meant for every person whose field is still green and who's being asked by relatives when there'll be bread.
+Q26
+C|It's easy to look upright when the wind's behind you. He'd met with a good deal of the other kind of weather, and he had started to value people according to how they stand in it. He's comforting somebody. It isn't that trouble makes you better, only that sincerity in fair weather hasn't yet been tested.
+Q34
+C|He was a man who thought about art from morning to night, and he puts this above it. Loving people is the real thing, and pictures come after. He wasn't always easy to love himself, nor very skilful at it. That's perhaps how he knew that it was an art, and that one could practise all one's life.
+S|Looking
+Q8
+C|You ripen by looking, as fruit does by hanging in the sun. It isn't something one can hurry. He could sit in front of the same field for days. We look at a painting in a gallery for a few seconds on average, so they say, and then at the label. It might be worth choosing one, and staying until something ripens.
+Q18
+C|We say that we can read, see and live, as if we'd passed the exam at school. He thinks that all three have to be learned, and he puts them next to each other, as though they were the same subject. Reading was what he'd done in the bad years. One gets the impression that he never thought of himself as having finished.
+Q32
+C|Many people are proud of being hard to please. He'd rather that you admired as much as you could, and he means it as advice for your health. In his letters he admires all day long: Rembrandt, a road-mender, an old pair of boots. It costs nothing, and one has a more interesting walk home than the critic does.
+Q28
+C|If you remember what you've seen then you've got a gallery in your head, and it's open at night. He was lonely a great deal, and he's found something against it here. It isn't a cure. But when one can't sleep, it's nice to be able to walk up and down for a while in front of a picture that one has really looked at.
+Q33
+C|Below there's misery, and he doesn't deny it. Further down there's something calm, and there's music. He wrote it at a time when he had scarcely any money and his family were in despair about him. And it drives him towards the poorest cottages, since that's where he sees the pictures. He's got it exactly the wrong way round for a career.
+Q10
+C|There are days when nature's so beautiful that it frightens him. He isn't sure of himself any more, and the pictures come as in a dream. "Frightening" and "clarity" one doesn't often see side by side. One's glad for him and worried about him in the same moment, and that's how Theo must have read a good many of the letters.
+S|Small captains
+Q11
+C|We believe that our principles are in command. He's had a look at the bridge, and standing there is a small irritation, or a bit of vanity, giving orders. It happens without our noticing. The advice isn't to throw them overboard. It's enough to turn round now and again and salute, so that they know they've been seen.
+Q9
+C|He'd had his fill of clever people who are above everything. That gets tiring in the long run, he thinks, and then one would like to live a bit more like a melody. It's a prediction, and it hasn't quite come true. Everyone can bring it forward, though, for one evening, and leave the smart remark unsaid.
+Q23
+C|He's got two sorts of sadness to choose from, and picks the one that works. It isn't cheerfulness, he doesn't ask that of himself. It's still melancholy, only it's got its boots on. It would be a help to know, on a grey morning, that one needn't be happy in order to begin. If you can't choose at all, tell someone, a friend or a doctor.
+Q31
+C|Someone had told him to look after his health, and he agrees. For that you need a garden, and need to do something in it, and to see the flowers growing. Doctors have been recommending it again lately, with studies. He's thinking of it as a patient. A pot on the windowsill counts as well.
+S|The illness
+Q15
+C|He can manage without God, he says, and one hears that it hasn't been easy for him. But he can't do without the other thing, the power to make something, since it's greater than he is. He's ill, and he's holding on to that. Many people have something of the kind, and don't have a word for it either.
+Q16
+C|It's said almost as a joke, and it's braver than any lament. If he'd been asked he wouldn't have chosen madness. It's an illness, it's got hold of him, and that's not his fault or his doing. There was a great deal of shame about such things in his day. He writes of it as others would of a bad lung.
+Q17
+C|A broken leg heals, everybody knows that. He'd had something break in his head, and to his own surprise it mended as well. He says it with wonder, like somebody reporting news from a far country. It's worth passing on to people who are in the middle of it and can't imagine any such thing. It does happen, and it helps to have someone with you.
+P|He died in July 1890, at thirty-seven, and Theo followed him half a year later. That we've got the letters is thanks to Theo's widow, Jo, who kept them all, put them in order and spent years showing people the pictures. She was a widow in her twenties, with a baby and a house full of canvases that nobody wanted. If you're struggling as he did, please tell somebody today. He had thought that he was a burden, and he was wrong about it.

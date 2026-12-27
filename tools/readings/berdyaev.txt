@@ -1,0 +1,53 @@
+X17|To be in love|utter degradation.
+X18|It is a prejudice|by intellection;
+R|Nikolai Berdyaev|Reading Nikolai Berdyaev|Freedom, bread, and one single soul|7A4B3A
+P|Nikolai Berdyaev came of a noble family in Kiev, was a Marxist as a student and was banished for it to the north. Afterwards he became a Christian, and wasn't a comfortable one: the church was going to try him too. In 1922 Lenin had him put on a ship with other philosophers and sent abroad. Before that he'd been arrested, and had explained his views at length to the head of the secret police himself.
+P|He lived near Paris from then on, in a house at Clamart, with an open door on Sundays. He wrote as he spoke, in bursts, one assertion after another, and proving things bored him. All of it's about freedom. He loved it so much that he suspected even heaven of wanting to organise it.
+S|Bread
+Q1
+C|If I'm hungry that's a matter for the stomach. If my neighbour's hungry it concerns my soul. It couldn't be said more briefly why one can't separate the two. It takes the wind out of the sails of the pious and the materialists alike. After that one can no longer say, when somebody's asking for food, that one is more interested in spiritual things.
+Q0
+C|One soul, and in the other pan of the scales the whole of history, with all its battles and cathedrals. He finds that it goes down on the side of the soul. He'd lived through two revolutions and a couple of wars in which it was reckoned the other way. It isn't meant as poetry. It's meant as an objection.
+Q20
+C|Nations and states are nothing larger than you, he says, they're smaller. They'd like you to think that you're a part of them, as a finger is of a hand. He came from a country in which that had been tried. One can love where one comes from, and he did, he was homesick to the end. Only one mustn't kneel.
+Q8
+C|He's set such store by the individual that one might think he'd let them off everything else. Not at all. Everyone's got a share in how it goes with the world, and has to take up his portion. "His own portion" makes it bearable. It isn't all of it. But it's got your name on, and nobody else is going to collect it.
+S|God wants company
+Q4
+C|God would rather not be alone, and so there are people. One's surprised that it can be said so simply. It means that being lonely isn't an accident, it's what the whole story is about. To find somebody with whom one's at home is then no private hobby. It's what the world was made for.
+Q10
+C|People ask why he lets it happen. Berdyaev says that he isn't in charge there. In the machinery, in what must be, he isn't to be found. He's in what's done freely, in goodness and in beauty. It doesn't answer the question entirely. But it gets rid of a certain picture, of someone sitting at the controls and looking on.
+Q13
+C|He'd had enough of masters. If God's just another one, only larger, then one would have to rebel against him as well. For him Christianity meant that this was over, and that something between friends begins. He got into trouble with the authorities of both kinds. He thought, probably, that it was a good sign.
+Q11
+C|You could think that history was about frontiers and grain. He sees a love story in it, in which neither of the two can be forced. That's why it's going so badly, and why it isn't finished. If one looks at it like that then a good deal remains dark. But it's got characters in it again, and not only dates.
+Q9
+C|If you go and look for spirit as one looks for a stone you won't find it. And so it's quite easy to say that there isn't any. It isn't a thing, he says, it's someone. You can't lay the person who's just laughing on the table next to his laugh. The eye doesn't see itself either, and it isn't regarded as unproved.
+S|Fear and slavery
+Q3
+C|It's always got a reason, it speaks so sensibly, and it means well by you. He wouldn't take its advice, never. To get the better of it is the first duty, he says, even before being good. Perhaps because nothing else will work until then. One might ask of any decision who'd been speaking just before that in such a low voice.
+Q6
+C|We'd set out to rule the world, and now we've got to run in order to keep up with what we've built for the purpose. He saw it between the wars. The apprentice sweeps and sweeps. One notices it whenever an appliance is beeping and one gets up and goes. He would only have asked, quite courteously, which of the two belongs to the other.
+Q2
+C|The pure truth, without anything added, would burn up the world. That's why it always comes to us a little diluted. It's tragic, he thinks, and not anybody's fault. One's met it on a small scale, when somebody was really saying everything, at Christmas dinner. One needs it, and one needs an oven door.
+Q19
+C|We say that he's in love with himself, and he perhaps can't stand himself at all. And that's why he begrudges the others everything. It's a fine piece of observation, and it makes one more patient with certain colleagues. Somebody who's really on good terms with himself hardly takes up any room. He doesn't need the window seat.
+S|To know with the heart
+Q18
+C|You often know something about a person before you've got a reason for it. That's knowledge too, he says, and there's more of it than of the other. He even allows hatred to count: an enemy's got sharp eyes. In the original it ends with the heart, which is the centre of the whole person. The head's a very good secretary.
+Q17
+C|Someone changes from hour to hour, is tired, or vain, and comes to grief. And someone else sees who it is, through all of that, and the whole time. That's what being in love is, he says. It isn't blindness, it's a particularly good pair of eyes. One's got one or two people who look at one in this way, and one's lived up to it now and then.
+Q14
+C|There are two people who are meant to meet, he believes it firmly. He and his wife Lydia stayed together until she died. One can doubt that it isn't chance. From the inside it doesn't feel like it, at any rate. No one's ever said to somebody, on a golden wedding day, what luck that the bus had been late.
+Q16
+C|There's nobody who hasn't got any philosophy. The man who says that he can't be doing with such stuff has just come out with one. It may be a childish one, or he's never noticed it. It's like an accent. One can't choose whether to have one. One can only listen for it at some time, and that's a bit of a shock.
+Q15
+C|Philosophy isn't a science, he says, and it needn't be ashamed of that. It isn't there to tell us what there is. It's to wake us up, to the question of what we're doing here and what we could make out of it. "Creative" is his favourite word. He'd have liked us to leave a lecture wanting to begin something.
+Q12
+C|He doesn't want to abolish reason, only to show it where it ends. It's quite willing to do sums as far as the fence. And at the fence it generally says that there's nothing behind it. A good philosopher's somebody who leans over. He's got to be able to do sums as well, or nobody'll believe what he's seen there.
+S|To create
+Q7
+C|You've got to have your roots in what doesn't pass away, or else you'll only turn out something new and not create anything. He says "only", and it's strict. One thinks of some who believed in nothing and made wonderful things. Perhaps they had the roots without knowing it. Trees don't know it either.
+Q5
+C|There aren't any bare facts of history lying about, he says, it's a myth. By that he doesn't mean a lie. It's what a people tells itself in order to know who it is, and it's alive. One might look at one's own family for it. There's the story of grandfather and the horse, and nobody asks any more what colour it had been.
+P|He died in March 1948 at Clamart, at his desk. There'd been years when he had scarcely known what they were to live on, and then an English friend had left them the money for the house. He took it as a present and went on writing. In Russia he was forbidden for decades, and people used to copy him out by night. It must have been hard work with all those repetitions. They wanted to be told once more that one single soul's worth more than the whole of it.
