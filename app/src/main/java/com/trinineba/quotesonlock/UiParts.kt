@@ -252,10 +252,10 @@ internal fun FoldingCard(
     }
 }
 
-/** "Hide ⌃" on an open card, "Show ⌄" on a folded one: a word, so it can't be mistaken for "back to top". */
+/** "Hide" on an open card, "Show" on a folded one: a word, so it can't be mistaken for "back to top". */
 @Composable
 internal fun FoldWord(folded: Boolean) {
-    Text(if (folded) "Show ⌄" else "Hide ⌃", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+    Text(if (folded) "Show" else "Hide", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
 }
 
 @Composable

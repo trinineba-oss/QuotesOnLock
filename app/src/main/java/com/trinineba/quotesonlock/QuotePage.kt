@@ -130,6 +130,7 @@ fun QuotePageSheet(
             ReadAtLength(quote, onGo = onDismiss)
             WhereNext(quote, onGo = onDismiss)
             quote.title?.let { t -> if (Diagrams.of(t) != null) LessonDiagram(t) }
+            quote.title?.let { SpiritAdvice(it) }
 
             // 2. Where it comes from: the passage around it, then how it is backed.
             if (QuotePage.CONTEXT in sections) Column(Modifier.marks(QuotePage.CONTEXT), verticalArrangement = Arrangement.spacedBy(10.dp)) {

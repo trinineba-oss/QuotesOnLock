@@ -2473,7 +2473,7 @@ private fun QuotesScreen(
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    ColorSwatch("System default", null, quoteColor == null) {
+                    ColorSwatch("The theme's own colour", null, quoteColor == null) {
                         hex = ""
                         chooseColor(null)
                     }
@@ -2501,7 +2501,7 @@ private fun QuotesScreen(
                     TextButton(onClick = { customOpen = true }, contentPadding = PaddingValues(0.dp)) { Text("Custom colour…") }
                 }
                 Text(
-                    "On the Classic lock-screen theme, \"System default\" always stays readable.",
+                    "A uses the theme's own colour, which always stays readable.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
