@@ -225,6 +225,21 @@ class DiscoverFilesTest {
         }
     }
 
+    @Test fun anEssayBelongsToTheRightNamesake() {
+        val faith = "Pascal, Kierkegaard, William James, Tolstoy, Dostoevsky, Rilke, Gibran and Keats"
+        assertTrue(AuthorPages.isVoice("William James", faith))
+        assertTrue(AuthorPages.isVoice("Blaise Pascal", faith))
+        assertTrue(AuthorPages.isVoice("John Keats", faith))
+        assertTrue("another James", !AuthorPages.isVoice("C. L. R. James", faith) && !AuthorPages.isVoice("Henry James", faith))
+        assertTrue(AuthorPages.isVoice("Vincent van Gogh", "Julia Cameron, Van Gogh, Leonardo and Keats"))
+        // Two people with one surname: the essay has to say which.
+        val names = quotes.mapNotNull { authorName(it.author) }.toSet()
+        raw("essays.txt").useLines { Essays.parse(it) }.forEach { e ->
+            val bySurname = names.filter { it !in e.voices && AuthorPages.isVoice(it, e.voices) }
+            assertEquals("${e.title}: which one?", bySurname.size, bySurname.map { it.substringAfterLast(' ') }.toSet().size)
+        }
+    }
+
     @Test fun leonardoHighlightsAreCompleteAndUnderlineTheCollection() {
         val book = raw("leonardo.txt").useLines { Leonardo.parse(it) }
         val all = book.all

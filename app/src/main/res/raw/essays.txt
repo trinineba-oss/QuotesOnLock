@@ -257,7 +257,7 @@ Q|Perfection is a stick with which to beat the possible.
 P|Hope, she argued, is not optimism; it is an acknowledgement that the future is not yet written and that what we do still matters. Martin Luther King Jr., on the eve of his death, in a Memphis church, said the most hopeful thing anyone can say about despair.
 Q|But I know, somehow, that only when it is dark enough can you see the stars.
 P|Perhaps that is why hope stayed in Pandora's jar. Not to taunt us, but because it was the one thing that had to survive everything else.
-E|What we fear|Seneca, Roosevelt, Mark Twain, Shakespeare, Khayyam and the mind's tricks|8A5A3A|The Stoics in a week
+E|What we fear|Seneca, Franklin D. Roosevelt, Mark Twain, Shakespeare, Khayyam and the mind's tricks|8A5A3A|The Stoics in a week
 P|Fear is meant to save us. It quickens the heart and sharpens the eyes when there is a lion in the grass. The trouble is that most of what we fear is not in the grass but in our heads, and the body cannot tell the difference. The wisest writers about fear have mostly been trying to help us tell the difference ourselves.
 P|Seneca, writing to a young friend who was anxious about troubles that had not yet arrived, made the distinction in a single line.
 Q|We suffer more often in imagination than in reality.
@@ -278,7 +278,7 @@ I|Learned Helplessness
 P|The good news in that research is that what has been learned can be unlearned. Omar Khayyam, in Edward FitzGerald's famous version, offered the oldest remedy of all: to live in the day we actually have.
 Q|Ah, my Beloved, fill the Cup that clears\nTO-DAY of past Regrets and future Fears:\nTo-morrow—Why, To-morrow I may be\nMyself with Yesterday's Sev'n thousand Years.
 P|Not as an escape, but as a recovery of proportion. Today is real; most of tomorrow's fears are not yet. It is in today that courage has its only chance to act.
-E|Growing old|Cicero, Browning, Montaigne, La Rochefoucauld, Seneca, Yeats, Homer and Zhuangzi|6E6A8C|The examined life
+E|Growing old|Cicero, Robert Browning, Montaigne, La Rochefoucauld, Seneca, Yeats, Homer and Zhuangzi|6E6A8C|The examined life
 P|Our culture has very little good to say about growing old. Advertising promises to delay it; conversation treats it as a series of losses. It is worth knowing that some of the greatest minds who ever lived thought otherwise, and that one of the most beautiful books of antiquity is a defence of old age.
 P|Cicero wrote On Old Age in his sixties, in the last turbulent years of the Roman Republic, putting his arguments in the mouth of the elder Cato. He answers each complaint against age in turn, and begins by placing the trouble where it belongs.
 Q|Men, of course, who have no resources in themselves for securing a good and happy life find every age burdensome. But those who look for all happiness from within can never think anything bad which nature makes inevitable.
