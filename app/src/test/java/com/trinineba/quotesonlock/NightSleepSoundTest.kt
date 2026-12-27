@@ -15,7 +15,7 @@ class NightSleepSoundTest {
             assertTrue("${s.key} plays at $played LUFS", kotlin.math.abs(played - SoundLevels.TARGET_LUFS) <= 1.5f)
         }
         // Louder recordings are turned down more.
-        assertTrue(Soundscape.WAVES.gain < Soundscape.FIRE.gain)
+        assertTrue(Soundscape.RAIN.gain < Soundscape.FIRE.gain)
     }
 
     @Test fun theSleepTimerFadesSlowly() {

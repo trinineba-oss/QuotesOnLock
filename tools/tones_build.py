@@ -1,6 +1,6 @@
 """Steady tones made in code: binaural beats and soft drones. freq.py <out.wav> <kind> <seconds>"""
 import sys, numpy as np, wave
-SR = 44100
+SR = 48000
 rng = np.random.default_rng(3)
 def pink(n):
     X = np.fft.rfft(rng.standard_normal((n, 2)), axis=0); f = np.fft.rfftfreq(n, 1 / SR); f[0] = 1
