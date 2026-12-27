@@ -689,7 +689,7 @@ private fun QuotesScreen(
                 backupStatus = "Restored ${result.favoritesAdded} favourite" + (if (result.favoritesAdded == 1) "" else "s") +
                     " and ${result.customAdded} of your own quote" + (if (result.customAdded == 1) "" else "s") +
                     " (ones you already had were kept as they are)." +
-                    if (result.writingAdded) " Your lifeline, worries, kept lines and reading places were added to what is here." else ""
+                    if (result.writingAdded) " Your lifeline, contacts, worries, kept lines and reading places were added to what is here." else ""
                 if (result.hasSettings) pendingSettings = text
             } catch (e: Exception) {
                 backupStatus = e.message ?: "Couldn't read that file."
@@ -992,7 +992,7 @@ private fun QuotesScreen(
             text = {
                 Text(
                     "The backup also has settings: which authors are on, the theme and lock-screen look, the schedule " +
-                        "and text style. Replace your current settings with them?"
+                        "and text style. Replace your current settings with them?\n\nYour lifeline, contacts, worries and notes are kept either way."
                 )
             },
             confirmButton = {
