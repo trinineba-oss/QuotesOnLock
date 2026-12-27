@@ -34,6 +34,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -82,7 +83,7 @@ internal fun SceneStill(ref: String, scene: HowScene, modifier: Modifier, words:
     val measurer = rememberTextMeasurer()
     val cs = MaterialTheme.colorScheme
     val at = remember(ref) { if (ref in HowScenes.tales) 3.4f else 6f }
-    Canvas(modifier.aspectRatio(HowMotion.W / HowMotion.H).clearAndSetSemantics { }) {
+    Canvas(modifier.aspectRatio(HowMotion.W / HowMotion.H).clipToBounds().clearAndSetSemantics { }) {
         scene.draw(HandPen(this, measurer, cs.onSurface, cs.primary, cs.onSurfaceVariant, size.width / HowMotion.W, 3, words), at)
     }
 }

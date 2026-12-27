@@ -15,7 +15,8 @@ internal const val PF = PI.toFloat()
 
 object HowScenes {
     /** The scenes that tell a myth or folktale rather than show how a thing works. */
-    val tales = setOf("Papa Bois", "La Diablesse", "The Soucouyant", "How Anansi Got the Stories", "Persephone and the Seasons")
+    val tales = setOf("Papa Bois", "La Diablesse", "The Soucouyant", "How Anansi Got the Stories", "Persephone and the Seasons",
+        "The Douens", "The Lagahoo", "Mama Dlo", "The Moko Jumbie", "The Rolling Calf", "The Moongazer", "Gang Gang Sara", "Baba Yaga", "Sisyphus")
 
     val all: Map<String, HowScene> by lazy {
         mapOf(
@@ -206,6 +207,22 @@ object HowScenes {
             "La Diablesse" to HowTales.diablesse,
             "The Soucouyant" to HowTales.soucouyant,
             "How Anansi Got the Stories" to HowTales.anansiStories,
+            "The Douens" to HowTales2.douens,
+            "The Lagahoo" to HowTales2.lagahoo,
+            "Mama Dlo" to HowTales2.mamaDlo,
+            "The Moko Jumbie" to HowTales2.mokoJumbie,
+            "The Rolling Calf" to HowTales2.rollingCalf,
+            "The Moongazer" to HowTales2.moongazer,
+            "Gang Gang Sara" to HowTales2.gangGangSara,
+            "Baba Yaga" to HowTales2.babaYaga,
+            "Schrödinger's Cat" to HowIdeas3.schrodingersCat,
+            "The Trolley Problem" to HowIdeas3.trolley,
+            "The Doppler Effect" to HowIdeas3.doppler,
+            "Murmurations" to HowIdeas3.murmurations,
+            "Kintsugi" to HowIdeas3.kintsugi,
+            "The Blind Men and the Elephant" to HowIdeas3.blindMen,
+            "The Bridges of Königsberg" to HowIdeas3.konigsberg,
+            "Sisyphus" to HowIdeas3.sisyphus,
             // END
         )
     }

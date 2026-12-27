@@ -29,7 +29,9 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
@@ -37,6 +39,7 @@ import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -91,7 +94,8 @@ class HandPen internal constructor(
     private val words: Boolean = true,
 ) {
     var seed = 0
-    val bright = Color(0xFFFFF6DD)
+    /** Light itself: cream at night, and a deep gold on pale pages, where cream couldn't be seen. */
+    val bright = if (ink.luminance() > 0.5f) Color(0xFFFFF6DD) else Color(0xFFD9A036)
 
     private fun hash(n: Double): Double { val v = sin(n * 127.1 + 311.7) * 43758.5453; return v - floor(v) }
     private fun jit(x: Float, y: Float, k: Int, amp: Float): Offset {
@@ -151,6 +155,12 @@ class HandPen internal constructor(
     fun dot(x: Float, y: Float, r: Float, col: Color = acc, alpha: Float = 1f) {
         if (alpha <= 0.003f) return
         ds.drawCircle(col, r * s, Offset(x * s, y * s), alpha = alpha.coerceIn(0f, 1f))
+    }
+
+    /** A small ring or oval, for things too little for the wobbly pen: chain links, a round mouth. */
+    fun ring(x: Float, y: Float, rx: Float, ry: Float = rx, col: Color = ink, w: Float = 1.4f, alpha: Float = 1f) {
+        if (alpha <= 0.003f) return
+        ds.drawOval(col, Offset((x - rx) * s, (y - ry) * s), Size(rx * 2 * s, ry * 2 * s), alpha = alpha.coerceIn(0f, 1f), style = Stroke(width = w * s))
     }
 
     /** A flat filled shape through [pts] (no wobble), for lit sides and water. */
@@ -243,7 +253,7 @@ fun HowMotionView(ref: String, scene: HowScene, steps: List<String>, caption: St
     SoftCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Canvas(
-                Modifier.fillMaxWidth().aspectRatio(HowMotion.W / HowMotion.H)
+                Modifier.fillMaxWidth().aspectRatio(HowMotion.W / HowMotion.H).clipToBounds()
                     .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClickLabel = if (paused) "Play" else "Pause") { paused = !paused }
                     .semantics { contentDescription = if (ref in HowScenes.tales) "A moving drawing of the story" else "A moving drawing of how it works" },
             ) {
