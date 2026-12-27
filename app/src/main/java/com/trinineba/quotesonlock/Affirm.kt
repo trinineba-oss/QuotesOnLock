@@ -321,7 +321,8 @@ fun AffirmScreen(prefs: QuotePrefs, onBack: () -> Unit, onFinished: () -> Unit, 
 
         AffirmStage.WRITE -> {
             BackHandler { stage = if (setKey == null) AffirmStage.SETS else AffirmStage.LINES }
-            var draft by rememberSaveable(sayText) { mutableStateOf("") }
+            val writing = rememberDraft(prefs, "affirm")
+            var draft by writing::text
             var saved by remember { mutableStateOf(false) }
             ToolScreen("Make it mine", onBack = { stage = if (setKey == null) AffirmStage.SETS else AffirmStage.LINES }) {
                 if (sayText.isNotBlank()) item {
@@ -334,7 +335,7 @@ fun AffirmScreen(prefs: QuotePrefs, onBack: () -> Unit, onFinished: () -> Unit, 
                     Text("Start with “I”, keep it in the present tense, and make it something you can believe.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 6.dp))
                 }
                 item {
-                    Button(enabled = draft.isNotBlank() && !saved, onClick = { Affirm.write(context, draft); saved = true; refresh++ }) { Text(if (saved) "Saved to My own" else "Save to My own") }
+                    Button(enabled = draft.isNotBlank() && !saved, onClick = { Affirm.write(context, draft); writing.clear(); saved = true; refresh++ }) { Text(if (saved) "Saved to My own" else "Save to My own") }
                 }
                 item { AffirmSettings(prefs, askNotifications) }
             }

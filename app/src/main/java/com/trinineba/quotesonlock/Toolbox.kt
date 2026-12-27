@@ -462,40 +462,29 @@ fun ReframeScreen(prefs: QuotePrefs, onBack: () -> Unit) {
 /** My lifeline: a letter to yourself, kept thoughts, what helps, and a few of your favourites. */
 @Composable
 fun LifelineScreen(prefs: QuotePrefs, repo: QuoteRepository, onBack: () -> Unit) {
-    var letter by rememberSaveable { mutableStateOf(prefs.lifelineLetter) }
-    var helps by rememberSaveable { mutableStateOf(prefs.lifelineHelps) }
-    var people by rememberSaveable { mutableStateOf(prefs.lifelinePeople) }
-    var places by rememberSaveable { mutableStateOf(prefs.lifelinePlaces) }
-    var reasons by rememberSaveable { mutableStateOf(prefs.lifelineReasons) }
+    var letter by remember { mutableStateOf(prefs.lifelineLetter) }
+    var helps by remember { mutableStateOf(prefs.lifelineHelps) }
+    var people by remember { mutableStateOf(prefs.lifelinePeople) }
+    var places by remember { mutableStateOf(prefs.lifelinePlaces) }
+    var reasons by remember { mutableStateOf(prefs.lifelineReasons) }
     var notes by remember { mutableStateOf(prefs.lifelineNotes) }
-    var saved by remember { mutableStateOf(false) }
     val favourites = remember { repo.favorites().shuffled().take(3) }
     ToolScreen("My lifeline", onBack) {
-        item { Text("Things to hold on to, in your own words. They stay on this phone.", style = MaterialTheme.typography.bodyMedium) }
+        item { Text("Things to hold on to, in your own words. They stay on this phone, and are saved as you type.", style = MaterialTheme.typography.bodyMedium) }
         item { TalkCard() }
         item {
             SettingsBlock("A letter to myself") {
                 Text("Write it on a good day, for a hard one.", style = MaterialTheme.typography.bodySmall)
-                OutlinedTextField(value = letter, onValueChange = { letter = it; saved = false }, modifier = Modifier.fillMaxWidth().heightIn(min = 120.dp))
+                OutlinedTextField(value = letter, onValueChange = { letter = it; prefs.lifelineLetter = it }, modifier = Modifier.fillMaxWidth().heightIn(min = 120.dp))
             }
         }
         item {
             SettingsBlock("What helps me") {
-                OutlinedTextField(value = helps, onValueChange = { helps = it; saved = false }, label = { Text("Things that help me feel better") }, modifier = Modifier.fillMaxWidth())
-                OutlinedTextField(value = people, onValueChange = { people = it; saved = false }, label = { Text("People I can reach out to") }, modifier = Modifier.fillMaxWidth())
-                OutlinedTextField(value = places, onValueChange = { places = it; saved = false }, label = { Text("Places that calm me") }, modifier = Modifier.fillMaxWidth())
-                OutlinedTextField(value = reasons, onValueChange = { reasons = it; saved = false }, label = { Text("What keeps me going") }, modifier = Modifier.fillMaxWidth())
+                OutlinedTextField(value = helps, onValueChange = { helps = it; prefs.lifelineHelps = it }, label = { Text("Things that help me feel better") }, modifier = Modifier.fillMaxWidth())
+                OutlinedTextField(value = people, onValueChange = { people = it; prefs.lifelinePeople = it }, label = { Text("People I can reach out to") }, modifier = Modifier.fillMaxWidth())
+                OutlinedTextField(value = places, onValueChange = { places = it; prefs.lifelinePlaces = it }, label = { Text("Places that calm me") }, modifier = Modifier.fillMaxWidth())
+                OutlinedTextField(value = reasons, onValueChange = { reasons = it; prefs.lifelineReasons = it }, label = { Text("What keeps me going") }, modifier = Modifier.fillMaxWidth())
             }
-        }
-        item {
-            Button(onClick = {
-                prefs.lifelineLetter = letter
-                prefs.lifelineHelps = helps
-                prefs.lifelinePeople = people
-                prefs.lifelinePlaces = places
-                prefs.lifelineReasons = reasons
-                saved = true
-            }, enabled = !saved, modifier = Modifier.fillMaxWidth()) { Text(if (saved) "Saved" else "Save") }
         }
         if (notes.isNotEmpty()) {
             item { Text("Thoughts I kept", style = MaterialTheme.typography.titleMedium) }
