@@ -9,27 +9,27 @@ import kotlin.math.sin
 
 /** Hand-drawn moving pictures for myths and folktales (see HowScenes): each tells the story in a few drawings. */
 internal object HowTales {
-    private val fire = Color(0xFFF0803C)
-    private val leaf = Color(0xFF7DB48A)
+    val fire = Color(0xFFF0803C)
+    val leaf = Color(0xFF7DB48A)
 
-    private fun rnd(n: Float): Float = (sin(n) * 43758.547f).let { it - floor(it) }
-    private fun mix(a: Float, b: Float, f: Float) = a + (b - a) * f
+    fun rnd(n: Float): Float = (sin(n) * 43758.547f).let { it - floor(it) }
+    fun mix(a: Float, b: Float, f: Float) = a + (b - a) * f
 
     /** Points given around ([x], [y]), scaled by [s] and turned to face left when [flip]. */
-    private fun at(x: Float, y: Float, s: Float, flip: Boolean, vararg p: Float): List<Offset> =
+    fun at(x: Float, y: Float, s: Float, flip: Boolean, vararg p: Float): List<Offset> =
         List(p.size / 2) { Offset(x + p[it * 2] * s * (if (flip) -1f else 1f), y + p[it * 2 + 1] * s) }
 
-    private fun HandPen.moon(x: Float, y: Float, r: Float, a: Float) {
+    fun HandPen.moon(x: Float, y: Float, r: Float, a: Float) {
         dot(x, y, r * 1.9f, bright, .07f * a); dot(x, y, r * 1.4f, bright, .10f * a); dot(x, y, r, bright, .85f * a)
         dot(x - r * .3f, y - r * .2f, r * .22f, mut, .35f * a); dot(x + r * .35f, y + r * .3f, r * .16f, mut, .3f * a)
     }
 
-    private fun HandPen.stars(a: Float, n: Int = 14, below: Float = 90f) {
+    fun HandPen.stars(a: Float, n: Int = 14, below: Float = 90f) {
         for (k in 0 until n) dot(rnd(k * 3.7f) * 325f + 4f, rnd(k * 8.1f) * below + 6f, .8f + rnd(k * 1.3f), bright, a * (.35f + .4f * rnd(k * 5.9f)))
     }
 
     /** A forest tree: trunk, buttress roots and a loose crown. */
-    private fun HandPen.tree(x: Float, y: Float, h: Float, a: Float, k: Int, crown: Color = leaf) {
+    fun HandPen.tree(x: Float, y: Float, h: Float, a: Float, k: Int, crown: Color = leaf) {
         line(pts(x - 9f, y, x - 4f, y - 12f, x - 4f, y - h), mut, w = 1.6f, frac = a, k = k, single = true)
         line(pts(x + 10f, y, x + 4f, y - 13f, x + 4f, y - h), mut, w = 1.6f, frac = a, k = k + 3, single = true)
         for (j in 0 until 5) {
@@ -40,7 +40,7 @@ internal object HowTales {
     }
 
     /** A person in ink: [walk] swings the legs, [hat] is a straw hat, [gun] a hunter's. */
-    private fun HandPen.man(x: Float, y: Float, s: Float, walk: Float, flip: Boolean = false, a: Float = 1f, gun: Boolean = false, look: Float = 0f) {
+    fun HandPen.man(x: Float, y: Float, s: Float, walk: Float, flip: Boolean = false, a: Float = 1f, gun: Boolean = false, look: Float = 0f) {
         val d = sin(walk) * 7f
         line(at(x, y, s, flip, 0f, -26f, d, -13f, d * 1.3f - 1f, 0f, d * 1.3f + 4f, 0f), ink, alpha = a, w = 1.9f, single = true)
         line(at(x, y, s, flip, 0f, -26f, -d, -13f, -d * 1.3f - 1f, 0f, -d * 1.3f + 4f, 0f), ink, alpha = a, w = 1.9f, single = true, k = 5)
@@ -197,7 +197,7 @@ internal object HowTales {
 
     // ---- The Soucouyant ----
 
-    private fun HandPen.hut(x: Float, y: Float, s: Float, a: Float, k: Int, lit: Boolean) {
+    fun HandPen.hut(x: Float, y: Float, s: Float, a: Float, k: Int, lit: Boolean) {
         line(at(x, y, s, false, -24f, -10f, -24f, -40f, 24f, -40f, 24f, -10f, -24f, -10f), ink, w = 1.7f, frac = a, k = k)
         line(at(x, y, s, false, -31f, -38f, 0f, -62f, 31f, -38f, -31f, -38f), ink, w = 1.8f, frac = a, k = k + 3)
         for (j in 0 until 3) line(at(x, y, s, false, -20f + j * 20f, -10f, -20f + j * 20f, 0f), mut, w = 1.7f, frac = a, single = true, k = k + j)
