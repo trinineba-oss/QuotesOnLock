@@ -460,6 +460,11 @@ enum class AppTheme(
     HAVEN(
         "haven_lake", "Haven lake", "The light breathes on still water", R.drawable.notif_frame_haven, 0xFF141C38.toInt(),
         0xFFFFFFFF.toInt(), 0xFFE9BD73.toInt(),
+    ),
+    /** Discover's own place: an endless library whose shelves wind up into a galaxy (see SketchCosmicLibrary.kt). */
+    LIBRARY(
+        "library_galaxy", "Library galaxy", "Endless shelves wind up into the stars", R.drawable.notif_frame_library, 0xFF1C1428.toInt(),
+        0xFFF8F0E4.toInt(), 0xFFF6CD8E.toInt(),
     );
 
     /** A name short enough for a small tile; the full [label] shows where there is room. */
@@ -703,6 +708,7 @@ fun AppTheme.colorScheme(cardOpacity: Float): ColorScheme? = when (this) {
     AppTheme.MELTING -> calmScheme(true, 0xFFF2C46A, 0xFF2A1A10, 0xFFFFF4E2, 0xFFE6D2BC, cardOpacity)
     AppTheme.NIGHT_TRAIN -> calmScheme(true, 0xFFE0B878, 0xFF22120C, 0xFFF6E8CF, 0xFFDCC8A6, cardOpacity)
     AppTheme.LIGHTHOUSE -> calmScheme(true, 0xFFF2D08A, 0xFF08101C, 0xFFE9F0F7, 0xFFB9C8D8, cardOpacity)
+    AppTheme.LIBRARY -> calmScheme(true, 0xFFF6CD8E, 0xFF1C1428, 0xFFF8F0E4, 0xFFD2C6D6, cardOpacity)
     AppTheme.ORRERY -> calmScheme(true, 0xFFD9B060, 0xFF1C160E, 0xFFF3E3C3, 0xFFD4BF98, cardOpacity)
     AppTheme.WHALE -> calmScheme(true, 0xFF9FD4E6, 0xFF041422, 0xFFE4F2F6, 0xFFA9CBD6, cardOpacity)
     AppTheme.MORNING -> calmScheme(false, 0xFF9A5A2E, 0xFFFFF8EC, 0xFF4A301C, 0xFF6E5038, cardOpacity)
@@ -805,7 +811,7 @@ fun AppTheme.typography(base: Typography): Typography = when (this) {
     )
     AppTheme.STARRY, AppTheme.AURORA, AppTheme.SPACE, AppTheme.WATER, AppTheme.RAIN, AppTheme.RAIN_NIGHT, AppTheme.NOOK,
     AppTheme.CYANOTYPE, AppTheme.PUPPETS, AppTheme.NEON, AppTheme.WOODCUT, AppTheme.DECO, AppTheme.SUNSET, AppTheme.FIREFLY_SHAPES, AppTheme.GLASS, AppTheme.LIGHTBOX,
-    AppTheme.BOOKSHOP, AppTheme.ATTIC, AppTheme.MOORS, AppTheme.RABBIT_HOLE, AppTheme.STUDY, AppTheme.WIZARD, AppTheme.EVEY, AppTheme.MELTING, AppTheme.NIGHT_DRIVE, AppTheme.TERMINAL, AppTheme.CHAKRA, AppTheme.LOTUS, AppTheme.OM, AppTheme.ASHRAM, AppTheme.YANTRA, AppTheme.NIGHT_TRAIN, AppTheme.LIGHTHOUSE, AppTheme.ORRERY, AppTheme.WHALE, AppTheme.WORDS, AppTheme.AFFIRM, AppTheme.YOU_ARE, AppTheme.IRON_HOUR, AppTheme.PAPA_BOIS, AppTheme.LA_DIABLESSE, AppTheme.SOUCOUYANT, AppTheme.DIVALI,
+    AppTheme.BOOKSHOP, AppTheme.ATTIC, AppTheme.MOORS, AppTheme.RABBIT_HOLE, AppTheme.STUDY, AppTheme.WIZARD, AppTheme.EVEY, AppTheme.MELTING, AppTheme.NIGHT_DRIVE, AppTheme.TERMINAL, AppTheme.CHAKRA, AppTheme.LOTUS, AppTheme.OM, AppTheme.ASHRAM, AppTheme.YANTRA, AppTheme.NIGHT_TRAIN, AppTheme.LIGHTHOUSE, AppTheme.ORRERY, AppTheme.WHALE, AppTheme.WORDS, AppTheme.AFFIRM, AppTheme.YOU_ARE, AppTheme.IRON_HOUR, AppTheme.PAPA_BOIS, AppTheme.LA_DIABLESSE, AppTheme.SOUCOUYANT, AppTheme.DIVALI, AppTheme.LIBRARY,
     AppTheme.SNOW, AppTheme.CANDLE, AppTheme.FIREFLIES, AppTheme.LAVENDER, AppTheme.WAVES, AppTheme.DROP, AppTheme.JELLY, AppTheme.MOUNTAINS, AppTheme.LANTERNS, AppTheme.LEAVES, AppTheme.SEA, AppTheme.P_TETONS, AppTheme.P_MAROON, AppTheme.P_BIGSUR, AppTheme.P_MONUMENT, AppTheme.P_LAKEDUSK, AppTheme.P_AUTUMN, AppTheme.P_SNOW, AppTheme.P_SUNFLOWERS, AppTheme.P_PLAINS, AppTheme.L_BLOSSOM, AppTheme.L_LANTERNS, AppTheme.L_MEADOW, AppTheme.L_CANDLE, AppTheme.L_SPACE, AppTheme.L_BAR, AppTheme.L_KISS -> base.map(
         headings = { it.copy(fontFamily = BookSerif) },
         all = { it.copy(shadow = Shadow(Color(0xE6000000), Offset(0f, 2f), 8f)) },
@@ -893,7 +899,7 @@ private fun ThemeArtwork(theme: AppTheme, animate: Boolean, auroraIntensity: Flo
         AppTheme.PINKFLIES -> ButterflyBackground(animate)
         AppTheme.BUTTERFLY, AppTheme.ONE_LINE, AppTheme.CYANOTYPE, AppTheme.PUPPETS, AppTheme.NEON, AppTheme.WOODCUT, AppTheme.ENGRAVING, AppTheme.DECO, AppTheme.MANUSCRIPT, AppTheme.RISO, AppTheme.SUNSET, AppTheme.INK_WASH, AppTheme.FIREFLY_SHAPES, AppTheme.WIND, AppTheme.GLASS, AppTheme.WOODBLOCK, AppTheme.LIGHTBOX,
         AppTheme.BOOKSHOP, AppTheme.ATTIC, AppTheme.MOORS, AppTheme.RABBIT_HOLE, AppTheme.STUDY, AppTheme.SECRET_GARDEN, AppTheme.WIZARD, AppTheme.EVEY, AppTheme.MELTING, AppTheme.NIGHT_DRIVE, AppTheme.TERMINAL, AppTheme.CHAKRA, AppTheme.LOTUS, AppTheme.OM, AppTheme.ASHRAM, AppTheme.YANTRA, AppTheme.L_BAR,
-        AppTheme.NIGHT_TRAIN, AppTheme.LIGHTHOUSE, AppTheme.ORRERY, AppTheme.WHALE, AppTheme.MORNING, AppTheme.CRANES, AppTheme.WORDS, AppTheme.AFFIRM, AppTheme.YOU_ARE, AppTheme.IRON_HOUR, AppTheme.PAPA_BOIS, AppTheme.LA_DIABLESSE, AppTheme.SOUCOUYANT, AppTheme.DIVALI, AppTheme.HAVEN -> SketchBackground(theme, animate)
+        AppTheme.NIGHT_TRAIN, AppTheme.LIGHTHOUSE, AppTheme.ORRERY, AppTheme.WHALE, AppTheme.MORNING, AppTheme.CRANES, AppTheme.WORDS, AppTheme.AFFIRM, AppTheme.YOU_ARE, AppTheme.IRON_HOUR, AppTheme.PAPA_BOIS, AppTheme.LA_DIABLESSE, AppTheme.SOUCOUYANT, AppTheme.DIVALI, AppTheme.HAVEN, AppTheme.LIBRARY -> SketchBackground(theme, animate)
         AppTheme.SPACE -> SpaceBackground(animate)
         AppTheme.WATER -> WaterBackground(animate)
         AppTheme.DROP -> DropBackground(animate)

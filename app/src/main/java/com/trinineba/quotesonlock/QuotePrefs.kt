@@ -296,6 +296,11 @@ class QuotePrefs(context: Context) {
         get() = AppTheme.fromKey(prefs.getString("calm_theme", AppTheme.HAVEN.key)).takeIf { it != AppTheme.CLASSIC } ?: AppTheme.HAVEN
         set(value) = prefs.edit().putString("calm_theme", value.key).apply()
 
+    /** Discover shows its own wallpaper, the library galaxy; off, it keeps the app theme. */
+    var discoverScene: Boolean
+        get() = prefs.getBoolean("discover_scene", true)
+        set(value) = prefs.edit().putBoolean("discover_scene", value).apply()
+
     /** Keep Calm's wallpaper still instead of gently moving. */
     var calmStill: Boolean
         get() = prefs.getBoolean("calm_still", false)

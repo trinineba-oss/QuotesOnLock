@@ -100,10 +100,11 @@ P|Some phones (Samsung and Xiaomi among them) only show a live wallpaper on the 
 GO|Appearance › Lock screen|appearance:2
 R|widget,locktheme
 
-A|locktheme|lock|A different theme on the lock screen|Separate pictures for the lock screen, widget and Haven|lock screen theme picture different separate widget solace haven scene
+A|locktheme|lock|A different theme on the lock screen|Separate pictures for the lock screen, widget, Haven and Discover|lock screen theme picture different separate widget solace haven discover library galaxy scene
 P|The app, the lock screen, the widget and Haven can each have their own picture.
 N|Open Appearance › Lock screen.
 N|Under "Where it shows", tap the lock screen, the widget or Haven and pick a theme.
+P|Discover has a picture of its own, the library galaxy. Switch it off in the same place to keep your app theme there. You can also choose it for the whole app, under Literary.
 GO|Appearance › Lock screen|appearance:2
 R|look,wallpaper
 

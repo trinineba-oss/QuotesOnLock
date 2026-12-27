@@ -601,6 +601,8 @@ Ten more motion wallpapers were designed as phone mockups for the app and are dr
 
 Their card frames (`night_train_frame.webp`, `lighthouse_frame.webp`, `orrery_frame.webp`, `whale_frame.webp`, `morning_frame.webp`, `cranes_frame.webp`, `words_frame.webp`, `affirm_frame.webp`, `you_are_frame.webp`, `iron_hour_frame.webp`) are crops of the same drawings.
 
+Library galaxy, the picture behind Discover, is an original scene drawn in code for the app; its card frame (`library_frame.webp`) is a crop of the same drawing.
+
 Calm water, Rainy day and Rainy night are made in code too. Calm water is a GPU drawing of a sunrise sky on rippling water; its still pictures (`water.webp`, `water_frame.webp`) are frames of the same drawing. Rainy day and Rainy night draw rain on a window over a view outside, and that view is a picture made for the app, not a photograph: grey hills and houses reflected in still water by day (`rain_scene.webp`, with its fogged copy `rain_fog.webp`) and coloured city lights out of focus at night (`rain_night_scene.webp`, `rain_night_fog.webp`). Their still pictures (`rain_still.webp`, `rain_night_still.webp` and the frames) are rendered from the same maths. They use no outside pictures, so there is nothing to license.
 
 ## Talk to someone

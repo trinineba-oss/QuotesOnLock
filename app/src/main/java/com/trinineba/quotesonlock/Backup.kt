@@ -38,7 +38,7 @@ object Backup {
     /** Settings that joined the backup later: one that isn't in an older backup is left as it is, not reset. */
     private val LATER = listOf(
         "affirm_hour", "affirm_minute", "affirm_today", "ritual_on_today", "ritual_bowl", "ritual_sound", "theme_by_time", "night_light",
-        "vincent_visits", "sound_muffle_music", "traced_only", "reveal_mode", "wallpaper_double_tap",
+        "vincent_visits", "discover_scene", "sound_muffle_music", "traced_only", "reveal_mode", "wallpaper_double_tap",
         "worry_hour", "worry_minute", // an older backup must not switch off the worry reminder
     ) + RitualKind.entries.flatMap { listOf("ritual_steps_${it.key}", "ritual_nudge_${it.key}") }
     private val PLACES = listOf("path_step:", "essay_place_")
