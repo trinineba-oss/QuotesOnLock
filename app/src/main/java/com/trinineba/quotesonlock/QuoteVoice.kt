@@ -144,9 +144,9 @@ object QuoteVoice {
         partOffset = 0
         // Every line already recorded in the natural voice (guided sessions, practices, Wind down): play those.
         if (parts.isNotEmpty() && QuotePrefs(app).naturalVoice) {
-            val ids = parts.map { recordings()[normal(it.text)] }
-            if (ids.all { it != null }) {
-                playRecorded(key, parts, ids.map { it!! })
+            val files = parts.mapNotNull { recordings()[normal(it.text)] }
+            if (files.size == parts.size) {
+                playRecorded(key, parts, files)
                 return
             }
         }
@@ -169,22 +169,19 @@ object QuoteVoice {
         done()
     }
 
-    // ---- the natural voice: lines recorded for the app (res/raw/voice_index.txt), played in place of the phone's voice
+    // ---- the natural voice: lines recorded for the app (res/raw/voice_index.txt lists them), played in place of the phone's voice
 
-    private var recorded: Map<String, Int>? = null
+    private var recorded: Map<String, String>? = null
     private var player: MediaPlayer? = null
 
     /** A line as the recordings are keyed: line breaks and runs of spaces become one space. */
     fun normal(text: String): String = text.replace("\\n", " ").replace(Regex("\\s+"), " ").trim()
 
-    private fun recordings(): Map<String, Int> = recorded ?: runCatching {
-        val res = app.resources
-        res.openRawResource(R.raw.voice_index).bufferedReader().useLines { lines ->
-            lines.filter { it.isNotBlank() && !it.startsWith("#") }.mapNotNull { line ->
-                @Suppress("DiscouragedApi")
-                val id = res.getIdentifier(line.substringBefore('|'), "raw", app.packageName)
-                if (id == 0) null else normal(line.substringAfter('|')) to id
-            }.toMap()
+    private fun recordings(): Map<String, String> = recorded ?: runCatching {
+        app.resources.openRawResource(R.raw.voice_index).bufferedReader().useLines { lines ->
+            lines.filter { it.isNotBlank() && !it.startsWith("#") }.associate { line ->
+                normal(line.substringAfter('|')) to "voice/${line.substringBefore('|')}.webm"
+            }
         }
     }.getOrDefault(emptyMap()).also { recorded = it }
 
@@ -193,8 +190,8 @@ object QuoteVoice {
         player = null
     }
 
-    /** Plays the recordings [ids] for [parts] one after another, with each part's pause between them. */
-    private fun playRecorded(key: String, parts: List<Segment>, ids: List<Int>) {
+    /** Plays the recordings [files] for [parts] one after another, with each part's pause between them. */
+    private fun playRecorded(key: String, parts: List<Segment>, files: List<String>) {
         tts?.stop()
         releasePlayer()
         pending = null
@@ -207,11 +204,18 @@ object QuoteVoice {
         partNow.value = null
         // The recordings are at a calm pace already; the speed setting (0.85 by default) moves them from there.
         val speed = (QuotePrefs(app).voiceRate / 0.85f).coerceIn(0.75f, 1.3f)
-        val manager = app.getSystemService(AudioManager::class.java)
+        val session = app.getSystemService(AudioManager::class.java).generateAudioSessionId()
         fun play(i: Int) {
             if (gen != generation) return
             val seg = parts[i]
-            val mp = runCatching { MediaPlayer.create(app, ids[i], attributes, manager.generateAudioSessionId()) }.getOrNull()
+            val mp = runCatching {
+                MediaPlayer().apply {
+                    setAudioAttributes(attributes)
+                    audioSessionId = session
+                    AudioFiles.feed(app, this, files[i])
+                    prepare()
+                }
+            }.getOrNull()
             if (mp == null) {
                 done()
                 return

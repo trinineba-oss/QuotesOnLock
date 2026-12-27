@@ -9,7 +9,8 @@ ORIGINALS holds one file per name (birds.flac, falls.mp3 and so on). Each become
   3. sudden moments (a pop, a knock, a peak of thunder) are eased down by a slow look-ahead gain that both channels
      share, so nothing startles a sleeper, nothing pumps, and the stereo picture stays where it was;
   4. the end is crossfaded into the start at equal power;
-  5. it is set to -26 LUFS (or lower where the peaks need the room) and encoded as Opus in WebM.
+  5. it is set to -26 LUFS (or lower where the peaks need the room) and encoded as Opus in WebM. 56 kbps measures the
+     same as 96 for these, the stereo picture included; below 48 it narrows, so nothing goes under 56.
 Needs numpy and ffmpeg.
 """
 import os, re, subprocess, sys
@@ -21,12 +22,12 @@ CEILING = -3.0   # dB, the highest peak
 
 # name: seconds to skip, seconds kept, high-pass Hz, dB over the running level before easing, kbps
 RECIPES = {
-    "birds": (4, 268, 90, 9, 96), "cafe": (2, 162, 70, 9, 80), "chimes": (4, 278, 90, 12, 80),
-    "forest": (6, 248, 90, 8, 80), "frogs": (4, 248, 80, 9, 80), "leaves": (4, 232, 60, 8, 96),
-    "river": (4, 218, 50, 8, 80), "storm": (20, 330, 40, 8, 80), "tent": (6, 218, 60, 8, 80),
-    "waves": (6, 278, 40, 9, 80), "falls": (6, 218, 45, 8, 80), "fire": (2, 140, 50, 13, 96),
-    "nightstorm": (60, 330, 40, 8, 80), "stream": (4, 218, 60, 8, 80), "train": (4, 184, 48, 8, 80),
-    "umbrella": (2, 125, 60, 8, 96), "wind": (4, 185, 50, 8, 96),
+    "birds": (4, 214, 90, 9, 64), "cafe": (2, 162, 70, 9, 56), "chimes": (4, 228, 90, 12, 56),
+    "forest": (6, 188, 90, 8, 64), "frogs": (4, 188, 80, 9, 56), "leaves": (4, 188, 60, 8, 56),
+    "river": (4, 158, 50, 8, 56), "storm": (20, 248, 40, 8, 56), "tent": (6, 158, 60, 8, 56),
+    "waves": (6, 218, 40, 9, 56), "falls": (6, 158, 45, 8, 56), "fire": (2, 140, 50, 13, 64),
+    "nightstorm": (60, 248, 40, 8, 56), "stream": (4, 158, 60, 8, 56), "train": (4, 184, 48, 8, 56),
+    "umbrella": (2, 125, 60, 8, 56), "wind": (4, 185, 50, 8, 64),
 }
 NOTCH = {"tent": (120, 6)}   # hum and how many harmonics
 
@@ -109,14 +110,14 @@ def build(name, src, out):
     start, secs, hp, over, kbps = RECIPES[name]
     path = next(os.path.join(src, name + e) for e in (".flac", ".mp3") if os.path.exists(os.path.join(src, name + e)))
     x = shape(read(path, start, secs), hp, NOTCH.get(name))
-    x = loop(x, 8 if secs > 200 else 6)
+    x = loop(x, 8 if secs > 180 else 6)
     x, most = ease(x, over)
     wav = os.path.join(out, name + ".wav")
     x *= 0.25 / (np.abs(x).max() + 1e-9)
     write(x, wav)
     x *= 10 ** ((TARGET - lufs(wav)[0]) / 20)
     write(limit(x, CEILING), wav)
-    webm = os.path.join(out, f"snd_{name}.webm")
+    webm = os.path.join(out, f"{name}.webm")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", wav, "-map_metadata", "-1", "-c:a", "libopus", "-b:a", f"{kbps}k", "-vbr", "on",
                     "-compression_level", "10", "-frame_duration", "60", "-application", "audio", webm], check=True)
     i, p = lufs(webm)

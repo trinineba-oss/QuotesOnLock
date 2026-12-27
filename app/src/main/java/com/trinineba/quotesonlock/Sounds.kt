@@ -20,7 +20,6 @@ import android.os.IBinder
 import android.os.Looper
 import android.os.SystemClock
 import androidx.annotation.DrawableRes
-import androidx.annotation.RawRes
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
@@ -46,7 +45,8 @@ enum class SoundKind(val heading: String) {
 enum class Soundscape(
     val key: String,
     val label: String,
-    @RawRes val raw: Int,
+    /** The recording, in its own pack under packs/ (see [AudioFiles]). */
+    val file: String,
     @DrawableRes val art: Int,
     val scene: AppTheme,
     val kind: SoundKind = SoundKind.NATURE,
@@ -55,39 +55,39 @@ enum class Soundscape(
     /** How loud the recording is (integrated loudness in LUFS, measured with ffmpeg's ebur128), so all can play equally loud. */
     val loudness: Float = SoundLevels.TARGET_LUFS,
 ) {
-    RAIN("rain", "Rain on the window", R.raw.snd_rain, R.drawable.rain_night_frame, AppTheme.RAIN_NIGHT, note = "drops on the glass on a rainy night", loudness = -23.8f),
-    TENT("tent", "Rain on a tent", R.raw.snd_tent, R.drawable.rain_frame, AppTheme.RAIN, note = "a campground in California", loudness = -25.9f),
-    LEAVES("leaves", "Rain on leaves", R.raw.snd_leaves, R.drawable.paint_autumnriver_frame, AppTheme.P_AUTUMN, note = "a valley of fallen leaves, Lithuania", loudness = -26.0f),
-    STORM("storm", "Distant storm", R.raw.snd_storm, R.drawable.space_frame, AppTheme.RAIN_NIGHT, note = "summer thunder on the Rhine", loudness = -26.0f),
-    WAVES("waves", "Waves on the shore", R.raw.snd_waves, R.drawable.paint_bigsur_frame, AppTheme.P_BIGSUR, note = "the Baltic at Rewal", loudness = -26.0f),
-    STREAM("stream", "Mountain stream", R.raw.snd_stream, R.drawable.water_frame, AppTheme.WATER, note = "near Talasnal, Portugal", loudness = -26.0f),
-    FALLS("falls", "Waterfall", R.raw.snd_falls, R.drawable.paint_maroon_frame, AppTheme.P_MAROON, note = "Bull Creek, Texas", loudness = -26.0f),
-    WIND("wind", "Wind in the trees", R.raw.snd_wind, R.drawable.paint_plains_frame, AppTheme.P_PLAINS, note = "dry oak leaves, Yorkshire", loudness = -26.0f),
-    FIRE("fire", "Campfire", R.raw.snd_fire, R.drawable.candle_frame, AppTheme.CANDLE, note = "at dusk, British Columbia", loudness = -26.0f),
-    FOREST("forest", "Night crickets", R.raw.snd_forest, R.drawable.fireflies_frame, AppTheme.FIREFLIES, note = "a summer night in Provence", loudness = -26.0f),
-    FROGS("frogs", "Frogs on a summer night", R.raw.snd_frogs, R.drawable.paint_lakedusk_frame, AppTheme.P_LAKEDUSK, note = "a lake in Lithuania", loudness = -25.9f),
-    BIRDS("birds", "Dawn chorus", R.raw.snd_birds, R.drawable.paint_tetons_frame, AppTheme.P_TETONS, note = "a forest in North Carolina", loudness = -26.0f),
-    CAFE("cafe", "Café in the afternoon", R.raw.snd_cafe, R.drawable.bookshop_frame, AppTheme.BOOKSHOP, SoundKind.PLACES, "Malá Strana, Prague", loudness = -26.0f),
-    TRAIN("train", "Night train", R.raw.snd_train, R.drawable.lanterns_frame, AppTheme.LANTERNS, SoundKind.PLACES, "a couchette, Munich to Rome", loudness = -26.0f),
-    UMBRELLA("umbrella", "Rain on an umbrella", R.raw.snd_umbrella, R.drawable.clouds_frame, AppTheme.CLOUDS, SoundKind.PLACES, "a street in Innsbruck", loudness = -26.0f),
-    CHIMES("chimes", "Glass wind chimes", R.raw.snd_chimes, R.drawable.blossom_frame, AppTheme.BLOSSOM, SoundKind.PLACES, "Byōdō-ji temple, Japan", loudness = -26.0f),
-    RIVER("river", "River at night", R.raw.snd_river, R.drawable.moors_frame, AppTheme.MOORS, SoundKind.PLACES, "the River Holme, Yorkshire", loudness = -25.9f),
-    NIGHTSTORM("nightstorm", "Night storm", R.raw.snd_nightstorm, R.drawable.rain_night_frame, AppTheme.RAIN_NIGHT, SoundKind.PLACES, "rain and thunder, Minas Gerais, Brazil", loudness = -26.0f),
-    LOFI_WINDOW("lofi_window", "Rainy window", R.raw.lofi_window, R.drawable.nook_frame, AppTheme.NOOK, SoundKind.LOFI, "slow, warm keys · 72 bpm", loudness = -26.0f),
-    LOFI_NIGHT("lofi_night", "Late night", R.raw.lofi_night, R.drawable.attic_frame, AppTheme.ATTIC, SoundKind.LOFI, "soft and dusky · 78 bpm", loudness = -26.0f),
-    LOFI_SUNDAY("lofi_sunday", "Sunday morning", R.raw.lofi_sunday, R.drawable.living_kiss_frame, AppTheme.L_KISS, SoundKind.LOFI, "light, a little brighter · 84 bpm", loudness = -26.0f),
-    BROWN("brown", "Brown noise", R.raw.snd_brown, R.drawable.aurora_frame, AppTheme.SPACE, SoundKind.QUIET, "deep and even, for focus or sleep", loudness = -28.0f),
-    BOWL("bowl", "Singing bowls", R.raw.snd_bowl, R.drawable.zen_frame, AppTheme.ZEN, SoundKind.QUIET, "slow rings that fade away", loudness = -27.0f),
-    DELTA("delta", "Delta · for sleep", R.raw.tone_delta, R.drawable.space_frame, AppTheme.SPACE, SoundKind.FREQUENCY, "binaural, 2 Hz beat · headphones", loudness = -26.0f),
-    THETA("theta", "Theta · drifting", R.raw.tone_theta, R.drawable.aurora_frame, AppTheme.AURORA, SoundKind.FREQUENCY, "binaural, 6 Hz beat · headphones", loudness = -26.0f),
-    ALPHA("alpha", "Alpha · calm focus", R.raw.tone_alpha, R.drawable.starry_frame, AppTheme.STARRY, SoundKind.FREQUENCY, "binaural, 10 Hz beat · headphones", loudness = -26.0f),
-    HZ432("hz432", "Drone at 432", R.raw.tone_432, R.drawable.lavender_frame, AppTheme.LAVENDER, SoundKind.FREQUENCY, "a warm, slowly breathing chord", loudness = -26.0f),
-    HZ528("hz528", "Drone at 528", R.raw.tone_528, R.drawable.bamboo_frame, AppTheme.BAMBOO, SoundKind.FREQUENCY, "bright and open", loudness = -26.0f),
-    OM("om", "Om", R.raw.tone_om, R.drawable.candle_frame, AppTheme.CANDLE, SoundKind.FREQUENCY, "a low hum at 136 Hz, like a held chant", loudness = -26.0f),
-    SATIE("satie", "Satie: Gymnopédie No. 1", R.raw.mus_satie, R.drawable.lavender_frame, AppTheme.LAVENDER, SoundKind.MUSIC, "Gregor Horvath, piano", loudness = -25.0f),
-    BACH("bach", "Bach: Aria from the Goldberg Variations", R.raw.mus_bach, R.drawable.starry_frame, AppTheme.AURORA, SoundKind.MUSIC, "Kimiko Ishizaka, piano", loudness = -25.0f),
-    NOCTURNE("nocturne", "Chopin: Nocturne Op. 9 No. 2", R.raw.mus_nocturne, R.drawable.starry_frame, AppTheme.STARRY, SoundKind.MUSIC, "Aaron Dunn, piano", loudness = -25.0f),
-    MOONLIGHT("moonlight", "Beethoven: Moonlight Sonata", R.raw.mus_moonlight, R.drawable.snow_frame, AppTheme.SNOW, SoundKind.MUSIC, "Paul Pitman, piano", loudness = -25.9f);
+    RAIN("rain", "Rain on the window", "sounds/rain.webm", R.drawable.rain_night_frame, AppTheme.RAIN_NIGHT, note = "Drops on the glass on a rainy night", loudness = -23.8f),
+    TENT("tent", "Rain on a tent", "sounds/tent.webm", R.drawable.rain_frame, AppTheme.RAIN, note = "A campground in California", loudness = -25.9f),
+    LEAVES("leaves", "Rain on leaves", "sounds/leaves.webm", R.drawable.paint_autumnriver_frame, AppTheme.P_AUTUMN, note = "A valley of fallen leaves, Lithuania", loudness = -26.0f),
+    STORM("storm", "Distant storm", "sounds/storm.webm", R.drawable.space_frame, AppTheme.RAIN_NIGHT, note = "Summer thunder on the Rhine", loudness = -26.0f),
+    WAVES("waves", "Waves on the shore", "sounds/waves.webm", R.drawable.paint_bigsur_frame, AppTheme.P_BIGSUR, note = "The Baltic at Rewal", loudness = -26.0f),
+    STREAM("stream", "Mountain stream", "sounds/stream.webm", R.drawable.water_frame, AppTheme.WATER, note = "Near Talasnal, Portugal", loudness = -26.0f),
+    FALLS("falls", "Waterfall", "sounds/falls.webm", R.drawable.paint_maroon_frame, AppTheme.P_MAROON, note = "Bull Creek, Texas", loudness = -26.0f),
+    WIND("wind", "Wind in the trees", "sounds/wind.webm", R.drawable.paint_plains_frame, AppTheme.P_PLAINS, note = "Dry oak leaves, Yorkshire", loudness = -26.0f),
+    FIRE("fire", "Campfire", "sounds/fire.webm", R.drawable.candle_frame, AppTheme.CANDLE, note = "At dusk, British Columbia", loudness = -26.0f),
+    FOREST("forest", "Night crickets", "sounds/forest.webm", R.drawable.fireflies_frame, AppTheme.FIREFLIES, note = "A summer night in Provence", loudness = -26.0f),
+    FROGS("frogs", "Frogs on a summer night", "sounds/frogs.webm", R.drawable.paint_lakedusk_frame, AppTheme.P_LAKEDUSK, note = "A lake in Lithuania", loudness = -25.9f),
+    BIRDS("birds", "Dawn chorus", "sounds/birds.webm", R.drawable.paint_tetons_frame, AppTheme.P_TETONS, note = "A forest in North Carolina", loudness = -26.0f),
+    CAFE("cafe", "Café in the afternoon", "sounds/cafe.webm", R.drawable.bookshop_frame, AppTheme.BOOKSHOP, SoundKind.PLACES, "Malá Strana, Prague", loudness = -26.0f),
+    TRAIN("train", "Night train", "sounds/train.webm", R.drawable.lanterns_frame, AppTheme.LANTERNS, SoundKind.PLACES, "A couchette, Munich to Rome", loudness = -26.0f),
+    UMBRELLA("umbrella", "Rain on an umbrella", "sounds/umbrella.webm", R.drawable.clouds_frame, AppTheme.CLOUDS, SoundKind.PLACES, "A street in Innsbruck", loudness = -26.0f),
+    CHIMES("chimes", "Glass wind chimes", "sounds/chimes.webm", R.drawable.blossom_frame, AppTheme.BLOSSOM, SoundKind.PLACES, "Byōdō-ji temple, Japan", loudness = -26.0f),
+    RIVER("river", "River at night", "sounds/river.webm", R.drawable.moors_frame, AppTheme.MOORS, SoundKind.PLACES, "The River Holme, Yorkshire", loudness = -25.9f),
+    NIGHTSTORM("nightstorm", "Night storm", "sounds/nightstorm.webm", R.drawable.rain_night_frame, AppTheme.RAIN_NIGHT, SoundKind.PLACES, "Rain and thunder, Minas Gerais, Brazil", loudness = -26.0f),
+    LOFI_WINDOW("lofi_window", "Rainy window", "sounds/lofi_window.ogg", R.drawable.nook_frame, AppTheme.NOOK, SoundKind.LOFI, "Slow, warm keys, 72 bpm", loudness = -26.0f),
+    LOFI_NIGHT("lofi_night", "Late night", "sounds/lofi_night.ogg", R.drawable.attic_frame, AppTheme.ATTIC, SoundKind.LOFI, "Soft and dusky, 78 bpm", loudness = -26.0f),
+    LOFI_SUNDAY("lofi_sunday", "Sunday morning", "sounds/lofi_sunday.ogg", R.drawable.living_kiss_frame, AppTheme.L_KISS, SoundKind.LOFI, "Light, a little brighter, 84 bpm", loudness = -26.0f),
+    BROWN("brown", "Brown noise", "sounds/brown.webm", R.drawable.aurora_frame, AppTheme.SPACE, SoundKind.QUIET, "Deep and even, for focus or sleep", loudness = -28.0f),
+    BOWL("bowl", "Singing bowls", "sounds/bowl.webm", R.drawable.zen_frame, AppTheme.ZEN, SoundKind.QUIET, "Slow rings that fade away", loudness = -27.0f),
+    DELTA("delta", "Delta · for sleep", "sounds/delta.ogg", R.drawable.space_frame, AppTheme.SPACE, SoundKind.FREQUENCY, "Binaural, 2 Hz beat, headphones", loudness = -26.0f),
+    THETA("theta", "Theta · drifting", "sounds/theta.ogg", R.drawable.aurora_frame, AppTheme.AURORA, SoundKind.FREQUENCY, "Binaural, 6 Hz beat, headphones", loudness = -26.0f),
+    ALPHA("alpha", "Alpha · calm focus", "sounds/alpha.ogg", R.drawable.starry_frame, AppTheme.STARRY, SoundKind.FREQUENCY, "Binaural, 10 Hz beat, headphones", loudness = -26.0f),
+    HZ432("hz432", "Drone at 432", "sounds/hz432.ogg", R.drawable.lavender_frame, AppTheme.LAVENDER, SoundKind.FREQUENCY, "A warm, slowly breathing chord", loudness = -26.0f),
+    HZ528("hz528", "Drone at 528", "sounds/hz528.ogg", R.drawable.bamboo_frame, AppTheme.BAMBOO, SoundKind.FREQUENCY, "Bright and open", loudness = -26.0f),
+    OM("om", "Om", "sounds/om.ogg", R.drawable.candle_frame, AppTheme.CANDLE, SoundKind.FREQUENCY, "A low hum at 136 Hz, like a held chant", loudness = -26.0f),
+    SATIE("satie", "Satie: Gymnopédie No. 1", "sounds/satie.webm", R.drawable.lavender_frame, AppTheme.LAVENDER, SoundKind.MUSIC, "Gregor Horvath, piano", loudness = -25.0f),
+    BACH("bach", "Bach: Aria from the Goldberg Variations", "sounds/bach.webm", R.drawable.starry_frame, AppTheme.AURORA, SoundKind.MUSIC, "Kimiko Ishizaka, piano", loudness = -25.0f),
+    NOCTURNE("nocturne", "Chopin: Nocturne Op. 9 No. 2", "sounds/nocturne.webm", R.drawable.starry_frame, AppTheme.STARRY, SoundKind.MUSIC, "Aaron Dunn, piano", loudness = -25.0f),
+    MOONLIGHT("moonlight", "Beethoven: Moonlight Sonata", "sounds/moonlight.ogg", R.drawable.snow_frame, AppTheme.SNOW, SoundKind.MUSIC, "Paul Pitman, piano", loudness = -25.9f);
 
     val music: Boolean get() = kind == SoundKind.MUSIC
 
@@ -351,7 +351,7 @@ class SoundService : Service() {
     private fun newPlayer(s: Soundscape, loop: Boolean): MediaPlayer? = runCatching {
         MediaPlayer().apply {
             setAudioAttributes(ATTRIBUTES)
-            resources.openRawResourceFd(s.raw).use { setDataSource(it.fileDescriptor, it.startOffset, it.length) }
+            AudioFiles.feed(this@SoundService, this, s.file)
             isLooping = loop
             setVolume(0f, 0f)
             prepare()
