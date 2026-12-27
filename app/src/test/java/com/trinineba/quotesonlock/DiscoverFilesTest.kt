@@ -209,14 +209,19 @@ class DiscoverFilesTest {
         }
     }
 
-    @Test fun whereToStartNamesRealAuthors() {
-        val names = quotes.mapNotNull { authorName(it.author) }.toSet()
+    @Test fun everyAuthorHasSomewhereToStart() {
+        val authors = quotes.mapNotNull { authorName(it.author) }.toSet()
+        val pages = authors + raw("ideas.txt").useLines { QuoteData.parseIdeas(it) }.mapNotNull { authorName(it.author) }
         val lines = raw("authorstart.txt").readLines().filter { !it.startsWith("#") && '|' in it }
-        assertTrue("too few authors with a place to start: ${lines.size}", lines.size >= 30)
+        val names = lines.map { it.substringBefore('|') }
+        assertEquals("an author has two suggestions", names.size, names.toSet().size)
+        assertEquals("authors of quotes with nowhere to start", emptySet<String>(), authors - names.toSet())
         lines.forEach { l ->
             val name = l.substringBefore('|')
-            assertTrue("no such author: $name", name in names)
-            assertTrue("$name: no suggestion", l.substringAfter('|').length > 40)
+            val text = l.substringAfter('|')
+            assertTrue("no such author page: $name", name in pages)
+            assertTrue("$name: ${text.length} characters", text.length in 41..330)
+            assertTrue("$name: a long dash", '\u2014' !in text && '\u2013' !in text)
         }
     }
 

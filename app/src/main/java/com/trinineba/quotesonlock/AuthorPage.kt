@@ -26,7 +26,7 @@ import androidx.compose.ui.unit.sp
 object AuthorPages {
     @Volatile private var starts: Map<String, String>? = null
 
-    /** "Where to start" for the major authors (res/raw/authorstart.txt). */
+    /** "Where to start" for every author of a quote, and for many of the sources of the ideas (res/raw/authorstart.txt). */
     fun start(context: Context, name: String): String? = (starts ?: synchronized(this) {
         starts ?: context.applicationContext.resources.openRawResource(R.raw.authorstart).bufferedReader().useLines { lines ->
             lines.filter { !it.startsWith("#") && '|' in it }.associate { it.substringBefore('|') to it.substringAfter('|') }
