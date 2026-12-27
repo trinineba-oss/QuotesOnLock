@@ -158,7 +158,7 @@ editions below, or a translation made for this app and labelled `(tr. Claude)`.
 | Sir Thomas Browne | Religio Medici; Hydriotaphia; Letter to a Friend; Christian Morals | original English | Project Gutenberg #586, #39962 |
 | Miguel de Unamuno | The Tragic Sense of Life (1921); Essays and Soliloquies (1925) | J. E. Crawford Flitch | Internet Archive `thetragicsenseof00unamuoft`, `essayssoliloquie0000unam` |
 | William James | Varieties of Religious Experience; Principles of Psychology; The Will to Believe; Pragmatism; Talks to Teachers | original English | Project Gutenberg #621, #57628, #57634, #26659, #5116, #16287 |
-| Marcel Proust | Swann's Way; Within a Budding Grove; The Guermantes Way; The Captive; Cities of the Plain | C. K. Scott Moncrieff (1922–30) | Project Gutenberg #7178, #63532, #73425; Internet Archive `captiveprou00prou`, `citiesofplaincap0002marc` |
+| Marcel Proust | Swann's Way; Within a Budding Grove; The Guermantes Way; The Captive; Cities of the Plain; The Sweet Cheat Gone | C. K. Scott Moncrieff (1922–30; *The Sweet Cheat Gone*, 1930, public domain in the United States since 2026) | Project Gutenberg #7178, #63532, #73425; Internet Archive `captiveprou00prou`, `citiesofplaincap0002marc`, `sweetcheatgone0000marc` (lines from the scanned volumes kept only where two independent scans agree word for word, or checked by hand) |
 | C. P. Cavafy | Poems published before 1931 | Greek original, **translated for this app** (`(tr. Claude)`) | el.wikisource.org |
 | Donne, Herbert & the metaphysical poets | Donne (Grierson ed.; *Devotions*), Herbert (*The Temple*), Marvell, Vaughan | original English | Project Gutenberg #48688, #23772, #2619–2622, #34331; Internet Archive `temple00herb_0` |
 | Gerard Manley Hopkins | Poems (ed. Robert Bridges, 1918) | original English | Project Gutenberg #22403 |
@@ -353,42 +353,57 @@ Legge's Tao Teh King marks words he supplied with parentheses; the app drops tho
 
 ### Artwork
 
-The Starry Night theme uses Vincent van Gogh's *The Starry Night* (1889), public domain, from the Google Art Project scan on Wikimedia Commons. The Van Gogh's clouds theme uses his *Wheat Field with Cypresses* (1889), The Metropolitan Museum of Art (1993.132), from the Met's Open Access image (public domain); the sky was separated from the hills and cypresses for the app, and a seamless loop made from van Gogh's own sky drifts behind them. The northern-lights frame is generated for this app. The Old book's rag paper is drawn for the app by a shader written for it (tools/paper_scene.html: the texture with `?edge=0` and its main reduced to the bare sheet gives paper_texture.webp; the full page at 720×1280 gives paper.webp); in the app the folded corners and the tear are drawn at the screen's edges by BookPaper.kt.
+The Vitruvian Man theme uses Leonardo da Vinci's drawing (about 1490, Gallerie dell'Accademia, Venice), public domain, from the Library of Congress's photograph of a 1949 facsimile (Prints and Photographs Division, LC-USZ62-66656, cph 3g07740), cropped to the sheet and dimmed; the glow along the circle and square is drawn for the app. The Starry Night theme uses Vincent van Gogh's *The Starry Night* (1889), public domain, from the Google Art Project scan on Wikimedia Commons. The Van Gogh's clouds theme uses his *Wheat Field with Cypresses* (1889), The Metropolitan Museum of Art (1993.132), from the Met's Open Access image (public domain); the sky was separated from the hills and cypresses for the app, and a seamless loop made from van Gogh's own sky drifts behind them. The Kiss theme uses Gustav Klimt's *The Kiss* (*Der Kuss*, 1907–08, Österreichische Galerie Belvedere, Vienna), public domain, from the Google Art Project scan on Wikimedia Commons ("The Kiss - Gustav Klimt - Google Cultural Institute.jpg"), cropped close on the couple; the light passing over the gold and the glints on its flecks are drawn for the app. The northern-lights frame is generated for this app. The Old book's rag paper is drawn for the app by a shader written for it (tools/paper_scene.html: the texture with `?edge=0` and its main reduced to the bare sheet gives paper_texture.webp; the full page at 720×1280 gives paper.webp); in the app the folded corners and the tear are drawn at the screen's edges by BookPaper.kt.
 
-### Calm: guided sessions and practices
+### Solace: guided sessions and practices
 
-The guided sessions (breathing space, body scan, letting go of tension, loving-kindness, into sleep, a gentle start to the day, a kind hand for a hard day, leaves on a stream, riding the wave of a strong feeling, back to sleep in the night, walking slowly, the mountain, gratitude and a safe place) are written for the app, drawing on common, freely described relaxation, mindfulness and self-compassion exercises, and are read in the recorded natural voice (below). The practices quote their sources word for word: Seneca, *On Anger* III (tr. Aubrey Stewart, *Minor Dialogues*, Gutenberg #64576); Marcus Aurelius, *Meditations*; Epictetus, *Enchiridion* (tr. Higginson); Defoe, *Robinson Crusoe*; Seneca, *Moral Letters* 13 (tr. Richard M. Gummere); Marcus Aurelius, *Meditations* IV.17; the *Zhuangzi* (the use of the useless); Thoreau, *Walden*; Epictetus, *Enchiridion* 5 (tr. Higginson); John Muir, *My First Summer in the Sierra*; John Stuart Mill, *Autobiography*; Marcus Aurelius, *Meditations* V.1. Wind down reads passages already in the collection (Thoreau, Annie Dillard, Kamo no Chōmei, Kenkō, John Muir, Wordsworth, John Clare, George Gissing, Han Shan, Knut Hamsun, Goethe, Mark Twain, Sara Teasdale, Keats, Lucretius, Matthew Arnold and Langston Hughes, Hölderlin, George Eliot, Max Ehrmann, Yeats, Matthew Arnold, Van Gogh's letters and Wordsworth).
+The guided sessions (breathing space, body scan, letting go of tension, loving-kindness, into sleep, a gentle start to the day, a kind hand for a hard day, leaves on a stream, riding the wave of a strong feeling, back to sleep in the night, walking slowly, the mountain, gratitude, a safe place, worry time, after a hard conversation, five senses, forgiving yourself, counting down to sleep and before something big) are written for the app, drawing on common, freely described relaxation, mindfulness and self-compassion exercises, and are read in the recorded natural voice (below). The practices quote their sources word for word: Seneca, *On Anger* III (tr. Aubrey Stewart, *Minor Dialogues*, Gutenberg #64576); Marcus Aurelius, *Meditations*; Epictetus, *Enchiridion* (tr. Higginson); Defoe, *Robinson Crusoe*; Seneca, *Moral Letters* 13 (tr. Richard M. Gummere); Marcus Aurelius, *Meditations* IV.17; the *Zhuangzi* (the use of the useless); Thoreau, *Walden*; Epictetus, *Enchiridion* 5 (tr. Higginson); John Muir, *My First Summer in the Sierra*; John Stuart Mill, *Autobiography*; Marcus Aurelius, *Meditations* V.1. Wind down reads passages already in the collection (Thoreau, Annie Dillard, Kamo no Chōmei, Kenkō, John Muir, Wordsworth, John Clare, George Gissing, Han Shan, Knut Hamsun, Goethe, Mark Twain, Sara Teasdale, Keats, Lucretius, Matthew Arnold and Langston Hughes, Hölderlin, George Eliot, Max Ehrmann, Yeats, Matthew Arnold, Van Gogh's letters and Wordsworth).
 
 ### The natural voice
 
-The recorded voice in Calm (the guided sessions, the practices' lines and the Wind down passages) was made for the app with Kokoro-82M (by hexgrad, Apache License 2.0), using its "Heart" voice, run offline once when the app was built: about 31 minutes of speech in 332 short recordings (res/raw/v_*.ogg, listed in voice_index.txt). Lines that are not recorded, such as your favourites in Slow reading and every quote elsewhere, are read by the phone's own voice; Read aloud settings can switch the recorded voice off.
+The recorded voice in Solace (the guided sessions, the practices' lines and the Wind down passages) was made for the app with Kokoro-82M (by hexgrad, Apache License 2.0), using its "Heart" voice, run offline once when the app was built: about 43 minutes of speech in 487 short recordings (res/raw/v_*.webm, Opus, listed in voice_index.txt). Lines that are not recorded, such as your favourites in Slow reading and every quote elsewhere, are read by the phone's own voice; Read aloud settings can switch the recorded voice off.
 
 ### Inside the temple
 
-The "Inside the temple" theme, shown behind the singing bowls in Calm, was drawn for the app (a zen hall at night, made with a small script from simple shapes), so it uses no outside picture. The candle flames, the lantern's flicker, the incense smoke and the drifting dust are drawn by the app as it runs.
+The "Inside the temple" theme, shown behind the singing bowls in Solace, was drawn for the app (a zen hall at night, lit only by candles and the moon, made with a small script from simple shapes: `tools/temple_scene.html`), so it uses no outside picture. The candle flames, the incense smoke and the drifting dust are drawn by the app as it runs.
 
 ### Calming sounds
 
-The nature sounds are field recordings in the public domain (Creative Commons Public Domain Mark) from radio aporee (Internet Archive), each made into a seamless stereo loop of two to four minutes (the end crossfaded into the start), levelled to an even loudness and re-encoded for the app:
+The nature sounds are field recordings in the public domain (Creative Commons Public Domain Mark) from radio aporee (Internet Archive), each made from the original full-quality file by `tools/nature_build.py` into a seamless 48 kHz stereo loop of two to five and a half minutes: low rumble rolled off, sudden pops and peaks eased down, the end crossfaded into the start over six or eight seconds, set to an even loudness and encoded as Opus:
 
 - Rain on a tent: Ackerman Campground, California (`aporee_70996_82798`), with a steady 120 Hz electrical hum (and its harmonics) notched out.
-- Distant storm: a summer thunderstorm, Andernach, Germany (`aporee_72422_84570`), softened with a gentle low-pass filter and compression.
+- Rain on leaves: rain in a valley full of fallen leaves, Sirutėnai, Lithuania (`aporee_66409_76780`).
+- Distant storm: a summer thunderstorm, Andernach, Germany (`aporee_72422_84570`).
 - Waves on the shore: sea waves at Rewal, Poland (`aporee_64598_74549`).
 - Mountain stream: a stream near Talasnal, Lousã, Portugal (`aporee_73898_86428`).
+- Waterfall: Lower Bull Creek waterfall, Austin, Texas (`aporee_45481_51637`).
 - Wind in the trees: strong wind in dry oak leaves, Ackworth, West Yorkshire (`aporee_26999_31125`).
 - Campfire: a campfire at dusk, Rolley Lake, British Columbia (`aporee_51228_58465`).
 - Night crickets: Moulin de Cost, Buis-les-Baronnies, France (`aporee_70552_82256`).
 - Frogs on a summer night: frog chorus, Utena, Lithuania (`aporee_56913_65097`).
 - Dawn chorus: a forest in Henderson County, North Carolina, recorded by Pete Nichols (`aporee_70023_81561`).
-- Brown noise and the singing bowls are generated by the app's build scripts, not recorded.
-- The single bowl ring that can open and close a ritual is the first strike of those generated singing bowls, faded out.
+- Brown noise and the singing bowls are made in code by `tools/quiet_build.py`, not recorded: four bronze bowls worked out from the way a real one rings, each tone a close pair that slowly beats.
+- The single bowl ring that can open and close a ritual is one stroke of the same made bowl, faded out.
 - Rain on the window is made entirely in code by `tools/rain_window.py`, not recorded: rain outside heard through the glass, drops ticking on the pane, a slow drip on the sill and a quiet room, built as a seamless three-minute loop. It uses no recordings, so there is nothing to license.
+
+Places, from the same radio aporee archive (Creative Commons Public Domain Mark), made into seamless loops in the same way:
+
+- Café in Prague: a café in Prague, Czech Republic (`aporee_63547_73136`).
+- Night train: a night train from Munich to Rome, recorded by Benjamin Trimoreau (`aporee_41149_46961`).
+- Rain on an umbrella: Innsbruck, Austria, recorded by Vinzenz Mell (`aporee_42286_48219`).
+- Glass wind chimes: three thousand glass wind chimes at Byōdō-ji, Japan, recorded by Thomas Martin Nutt (`aporee_52729_60241`).
+- River at night: the River Holme at night, West Yorkshire, recorded by RorySmith (`aporee_28792_33166`).
+- Night storm: rain and thunder at night, Brazil (`aporee_42979_49032`).
+
+Lofi (Rainy window, Late night and Sunday morning) is composed and played entirely in code by `tools/lofi_build.py`: an electric piano, bass, soft drums, a small bell melody, tape wobble and vinyl crackle, built as seamless loops. It uses no samples or recordings.
+
+Frequencies are generated by `tools/tones_build.py`: three binaural beats (delta at 2 Hz, theta at 6 Hz, alpha at 10 Hz, over a soft pink-noise bed), and drones at 432 Hz, 528 Hz and 136.1 Hz ("Om"). The app's note on them is honest: they are calm, steady sounds, and the stronger claims often made for particular frequencies are not supported by good evidence.
 
 Music, each played whole and repeated after a short pause:
 
 - Satie, *Gymnopédie No. 1*: performed by Gregor Horvath on a 1919 Bösendorfer (Internet Archive `satie_gymnopedieI_20251213`), licensed CC BY-SA 4.0; the app's encoded copy is shared under the same licence.
 - Bach, Aria from the *Goldberg Variations*: performed by Kimiko Ishizaka, *The Open Goldberg Variations* (Internet Archive `jamendo-113109`), licensed CC BY 3.0.
-- Chopin, Nocturne in E flat major, Op. 9 No. 2: performed by Aaron Dunn for Musopen, *The Complete Chopin Collection* (Internet Archive `musopen-chopin`), CC0; mixed to mono.
+- Chopin, Nocturne in E flat major, Op. 9 No. 2: performed by Aaron Dunn for Musopen, *The Complete Chopin Collection* (Internet Archive `musopen-chopin`), CC0.
 - Beethoven, Piano Sonata No. 14 "Moonlight", Op. 27 No. 2, 1st movement: performed by Paul Pitman for Musopen (Wikimedia Commons), public domain; mixed to mono.
 
 ## About this line, and more context
@@ -415,4 +430,189 @@ Latin American literature, translated for the app ("tr. Claude") from the origin
 
 Learn's lessons (`lessons.txt`: a takeaway, one question with three choices, and a note on the answer, for about 320 ideas and myths) and topics and courses (`topics.txt`) are written for the app from the ideas' own explanations and standard reference knowledge. Notes are your own writing, kept on the phone.
 
-Occasions (`occasions.txt`) are hand-picked from the quotes above. Lines added for them, each cut word for word: the King James Bible (Project Gutenberg #10: Luke 2, Isaiah 9 and 61, Matthew 2, John 14, 1 Thessalonians 4, Psalms 118, 127, 147 and 150, Proverbs, Ecclesiastes 4, 8 and 9, Genesis 31); the Qur'an in Pickthall's translation (Tanzil, as above: 2:152, 2:185, 16:18, 89:27–30, 97:3–5); Longfellow, "Christmas Bells", from *The Complete Poetical Works* (#1365); Christina Rossetti, "A Christmas Carol" ("In the bleak mid-winter"), from *Poems* (#19188); Dickens, *A Christmas Carol* (#46); Nietzsche, *Thus Spake Zarathustra* (tr. Thomas Common, #1998); Lincoln's letter to Fanny McCullough, 1862, from *The Papers and Writings of Abraham Lincoln* (#3253); George Eliot, *Adam Bede* (#507); Washington Irving, "Rural Funerals", *The Sketch-Book* (#2048); Tennyson, "Break, Break, Break", from *The Early Poems* (#8601); Seneca, Letter 63 (tr. Gummere, Wikisource); Plutarch, *Consolatory Letter to His Wife* (tr. A. R. Shilleto, #23639).
+## Folklore
+
+Tales quoted word for word: Aesop's fables in George Fyler Townsend's translation (#21); the Brothers Grimm in the translation by Edgar Taylor and Marian Edwardes (#2591); Andersen's *Fairy Tales* (#1597, #27200); Nasreddin Hodja from *The Turkish Jester*, translated by George Borrow (#16244); the Akan tale of how Anansi got the stories from *West African Folk-Tales*, compiled by W. H. Barker (#66923); and the Jamaican Anansi ending from *Jamaican Song and Story*, collected by Walter Jekyll (#35410). The other folktales, including all of the Caribbean folklore figures, are retold briefly for the app from the traditions as commonly told, and every fuller account ("More about this") is written for the app. Folklore varies from village to village and teller to teller; the versions here are common ones, not the only ones.
+
+More lines for authors who had few, each cut word for word from the edition named: Bunyan, *The Pilgrim's Progress* (#131); Kate Chopin, *The Awakening* (#160); Charlotte Perkins Gilman, *Herland* (#32); Edith Wharton, *The Age of Innocence* (#541); Olive Schreiner, *The Story of an African Farm* (#1441); Elizabeth Gaskell, *Cranford* (#394); George Meredith, *The Egoist* (#1684); Thomas More, *Utopia* (tr. Gilbert Burnet, #2130); Erasmus, *The Praise of Folly* (tr. John Wilson, #9371); Tacitus, *Germania* and *Agricola* (#7524); Wilkie Collins, *The Moonstone* (#155); Faraday, *The Chemical History of a Candle* (#14474); Zitkala-Ša, *American Indian Stories* (#10376); Stephen Crane, *The Black Riders* (#40786); Machiavelli, *The Prince* (tr. W. K. Marriott, #1232); Locke, *Second Treatise of Government* (#7370); Herodotus (tr. G. C. Macaulay, #2707); Pepys (#4200); Zola, *Germinal* (tr. Havelock Ellis, #56528); Sienkiewicz, *Quo Vadis* (tr. Jeremiah Curtin, #2853); Livy (tr. D. Spillan, #19725); and Spenser, *The Faerie Queene* and *An Hymne in Honour of Beautie* (#6930). Spenser's "Sleepe after toyle … death after life does greatly please" was removed: in the poem it is Despair's speech urging the knight to take his own life.
+
+## Van Gogh's letters
+
+The letters section (`res/raw/letters.txt`) gives whole letters to Theo from *The Letters of Vincent van Gogh to His Brother, 1872–1886* (translated by Mrs J. van Gogh-Bonger, 1927; Internet Archive `bwb_C0-BNZ-746_1` and `bwb_C0-BNZ-755_2`), and passages from *The Letters of a Post-Impressionist* (translated by Anthony M. Ludovici, 1913; Project Gutenberg #40393). Both are in the public domain. The 1927 text was taken from the Internet Archive's OCR, compared word by word with a second, independent OCR of the same page scans (Tesseract), and the remaining differences corrected by hand against the page images. Editors' footnotes, page headers and the drawings' captions are left out, as are postscripts after the signature. A few letters written mostly in French were not included. The notes on where he was, the titles of the Ludovici passages and their dates are written for the app.
+
+## Leonardo's notebooks
+
+The notebooks section (`res/raw/leonardo.txt`) quotes *The Notebooks of Leonardo da Vinci*, translated by Jean Paul Richter (1883; Project Gutenberg #5000), word for word, with Richter's passage numbers. Richter's footnotes, line references and editorial introductions are left out; his own words in square brackets, which clarify the text, are kept, and "…" marks where passages from one page or letter were skipped. The titles, themes and notes are written for the app.
+
+## Wit & humour
+
+Douglas Adams, Terry Pratchett and Kurt Vonnegut are still in copyright, so they appear only as short lines, each checked against published sources and labelled with its book; one Adams line whose book is disputed is labelled with his name alone, and popular lines that could not be traced to the books were left out. P. G. Wodehouse's lines are quoted word for word from his public-domain texts on Project Gutenberg (Right Ho, Jeeves #10554; My Man Jeeves #8164; The Man Upstairs #6768; Something New #2042); he is grouped with the modern authors because his work is still in copyright outside the United States. The Wit & humour subject also gathers wry lines already in the collection from Mark Twain, Oscar Wilde, Jerome K. Jerome, Samuel Butler, G. K. Chesterton and Ambrose Bierce.
+
+## Plato's dialogues
+
+The Plato section (`res/raw/plato.txt`) quotes Benjamin Jowett's translations from Project Gutenberg word for word: Euthyphro (#1642), Apology (#1656), Crito (#1657), Phaedo (#1658), Meno (#1643), Symposium (#1600), Phaedrus (#1636) and the Republic (#1497). Each scene is a run of whole paragraphs, except Aristophanes' speech in the Symposium, which is cut to its best-known part. Jowett's introductions and notes are left out; the scene titles, the introductions to each dialogue, the guides (Reading the …) and the notes are written for the app.
+
+## The Library
+
+The Library gathers the long reads (Plato's dialogues, Van Gogh's letters, Leonardo's notebooks) with whole public-domain books, read in one shared reader. Each book is a file `res/raw/book_<id>.txt`; its text is copied word for word from Project Gutenberg, and its introduction, guide and questions are written for the app.
+
+- *Tao Te Ching*, Lao Tzu, tr. James Legge (1891), Project Gutenberg #216 (`book_tao.txt`): all 81 chapters, with Legge's chapter titles.
+- *Meditations*, Marcus Aurelius, tr. George Long (1862), Project Gutenberg #15877 (`book_meditations.txt`): all twelve books. Long's footnotes, Greek words and bracket marks are left out; words he supplied in brackets are kept without the brackets.
+- *The Prophet*, Kahlil Gibran (New York: Knopf, 1923; public domain in the United States), Project Gutenberg #58585 (`book_prophet.txt`): all 28 sections, without the illustrations.
+- *Gitanjali*, Rabindranath Tagore, translated by the author (1912), Project Gutenberg #7164 (`book_gitanjali.txt`): all 103 songs. Yeats's introduction is not included.
+
+Great ideas from the Library: 31 ideas quote the Library's own texts word for word (Meditations in Long's translation, the Tao Te Ching in Legge's, *The Prophet*, *Gitanjali*, Van Gogh's letters in Jo van Gogh-Bonger's translation and Leonardo in Richter's); their briefs and fuller explanations are written for the app. The app finds where each idea and quote sits in the Library by comparing words, so an idea's page can open its chapter and a chapter can underline the lines that are in the collection.
+
+## Slow looking
+
+The paintings in Solace › Slow looking were painted for the app, as oil brushstrokes laid over by a small program, from photographs by Carol M. Highsmith, who gave her archive to the Library of Congress for the public domain (Carol M. Highsmith Archive, Prints and Photographs Division, "no known restrictions on publication"): the Teton Range reflected in a stream, Grand Teton National Park (LC-DIG-highsm-35450); the Maroon Bells and Maroon Lake, Colorado (LC-DIG-highsm-33695); the Pacific coast at Big Sur, California (LC-DIG-highsm-13822); and Monument Valley, Arizona (LC-DIG-highsm-04002); and, cropped from the Painted themes, pines glazed with snow in Yellowstone (LC-DIG-highsm-47701), a sunflower field near Beloit, Wisconsin (16064), and autumn along the Colorado River (35078). The scenes themselves are unchanged. The steps are written for the app; the closing lines are from the collection.
+
+## Down the well (Murakami essay)
+
+F. Scott Fitzgerald's *The Great Gatsby* (1925, public domain in the United States) is quoted word for word from Project Gutenberg #64317. Haruki Murakami's works are in copyright, so the essay uses only short lines, each checked against its book and now credited to it: *Kafka on the Shore* (tr. Philip Gabriel), *Norwegian Wood* (tr. Jay Rubin), *Blind Willow, Sleeping Woman*, and *What I Talk About When I Talk About Running* (tr. Philip Gabriel), where "Pain is inevitable. Suffering is optional." is a runner's mantra Murakami quotes. The essay itself is written for the app.
+
+## Curiosity trails and On this day
+
+The fifteen curiosity trails (`res/raw/trails.txt`) are written for the app: each stop is a great idea already in the collection, and the sentence joining it to the stop before is written for the app.
+
+On this day (`res/raw/onthisday.txt`): a birth or death date of one of the collection's authors is kept only when Wikidata and Wikipedia (through DBpedia) give the same day, Wikidata's birth year matches the app's own timeline, and the date falls in or after 1752, when Britain and its colonies joined the Gregorian calendar. Dates in the Russian Empire before 1918 were checked by hand against the New Style calendar; any that could not be settled were left out. The short descriptions are the app's own author notes. The famous days (Pascal's night of fire, the publication of On the Origin of Species, the Pale Blue Dot photograph and more than a hundred others, so that every date of the year has something) are described in notes written for the app, each date checked against Wikipedia. Days before 1752 keep the date used at the time and place.
+
+## Naming the book
+
+1,204 public-domain lines that named only their author now name their book and translator too (for example "Rabindranath Tagore, Stray Birds" or "Confucius, The Analects (tr. James Legge)"). The book was taken from the source passage each line is checked against, and only when that passage is from the author's own work; lines found in anthologies, or quoted in another writer's book, keep their author alone.
+
+## Checking the modern authors' lines
+
+Lines by authors still in copyright are kept short and, where possible, credited to their book. Each line that named only its author was looked up on the author's Wikiquote page; when it was found under one of their books (not under "Misattributed", "Disputed" or "About"), it now names that book, checked by hand (281 lines). Unverified passages longer than forty words were removed (347), except where an essay, path or note uses them. Haruki Murakami's lines were all kept, including those not yet traced to a book.
+
+Marcus Aurelius: 169 lines are word for word from George W. Chrystal's translation (1902, Project Gutenberg #55317, a new rendering based on the Foulis translation of 1742) and now say so; four are Meric Casaubon's; and three popular modern wordings (one from a translation still in copyright) were replaced with George Long's text of the same passages.
+
+## More modern voices, and Shakespeare's places
+
+New lines by authors still in copyright were taken only from their Wikiquote pages, from sections headed by a book, story, essay or lecture (never "Misattributed", "Disputed" or "About"), kept short and credited to that work: Toni Morrison (15 more), Neil Gaiman (24 more, now a theme of his own), and Ursula K. Le Guin, James Baldwin, Kurt Vonnegut, Annie Dillard, Rebecca Solnit, Maya Angelou and Carl Sagan (41 between them). The Coraline line about dragons is Gaiman's paraphrase of G. K. Chesterton and says so.
+
+Shakespeare's lines now name the play, act and scene, or the sonnet, located in the Project Gutenberg Complete Works (#100); 34 more passages were cut word for word from the same text.
+
+The essay "The stories that hold us" is written for the app and quotes only lines already in the collection.
+
+
+## More French and Russian literature
+
+All cut word for word from Project Gutenberg texts:
+
+| Author | Work | Translation | Where |
+|---|---|---|---|
+| Anton Chekhov | Note-Book; Letters; Three Sisters and The Cherry Orchard; Ward No. 6, Ariadne | S. S. Koteliansky and Leonard Woolf; Constance Garnett; Julius West; Constance Garnett | Project Gutenberg #12494, #6408, #7986, #57333 |
+| Maxim Gorky | Twenty-Six Men and a Girl, Chelkash, My Fellow-Traveller; Twenty-six and One | J. K. M. Shirazi; anonymous | Project Gutenberg #1466, #14480 |
+| Alexander Herzen | My Past and Thoughts, vols. 3–6 | Constance Garnett | Project Gutenberg #78336, #78360, #78361, #78377 |
+| Leo Tolstoy | The Death of Ivan Ilyitch; Family Happiness | Constance Garnett | Project Gutenberg #79990 |
+| Ivan Turgenev | Fathers and Sons | C. J. Hogarth | Project Gutenberg #47935 |
+| Jean de La Bruyère | Characters | Henri Van Laun | Project Gutenberg #46633 |
+| Jean de La Fontaine | Fables | Elizur Wright | Project Gutenberg #7241 |
+| Anatole France | The Crime of Sylvestre Bonnard | Lafcadio Hearn | Project Gutenberg #2123 |
+| George Sand | The Devil's Pool | Ellery Sedgwick | Project Gutenberg #21993 |
+| Edmond Rostand | Cyrano de Bergerac | Gladys Thomas and Mary F. Guillemard | Project Gutenberg #1254 |
+| Guy de Maupassant | Bel-Ami | anonymous | Project Gutenberg #3733 |
+| Alexandre Dumas | The Three Musketeers; The Count of Monte Cristo | anonymous | Project Gutenberg #1257, #1184 |
+| Émile Zola | Germinal | Havelock Ellis | Project Gutenberg #56528 |
+
+Lines were chosen from these books directly and from the authors' Wikiquote pages, always taking the wording of the Gutenberg translation.
+
+## More of the great lines
+
+Word for word from Project Gutenberg texts: *The Oxford Book of English Verse* (#66619) and *The Golden Treasury* (#32373) for Marlowe, Marvell, Donne, Herbert, Keats, Wordsworth, Shelley and Shakespeare's Sonnet 66; Blake's *Songs of Innocence and of Experience* (#1934) and *The Marriage of Heaven and Hell* (#45315); Emily Dickinson's *Poems, Three Series* (#12242); Christina Rossetti's *Goblin Market … and Other Poems* (#16950); Housman's *A Shropshire Lad* (#5720); Rupert Brooke's *Collected Poems* (#262); Wilfred Owen's *Poems* (1920, #1034); John McCrae's *In Flanders Fields* (#353); Edna St. Vincent Millay's *Poems* (#59167) and *The Harp-Weaver* (#59474); Langston Hughes, *The Weary Blues* (1926, #74745); Whitman's *Leaves of Grass* (#1322); Hopkins's *Poems* (#22403); Kant's *Critique of Practical Reason* (tr. Abbott, #5683); Nietzsche's *Beyond Good and Evil* (tr. Zimmern, #4363) and *The Twilight of the Idols* (tr. Ludovici, #52263); Pope's *An Essay on Criticism* (#7409); and the King James Bible (#10), with verse numbers left out. In "Mother to Son" the Gutenberg text's misprint "a-cimbin’" is printed as in the 1926 edition, "a-climbin’".
+
+The essays "The work of attention" and "The pity of war" are written for the app and quote only lines already in the collection; Wilfred Owen's preface lines are from his *Poems* (1920, Project Gutenberg #1034).
+
+## More of the Stoics
+
+Zeno of Citium, Cleanthes and Chrysippus are quoted from Diogenes Laertius, *The Lives and Opinions of Eminent Philosophers* (tr. C. D. Yonge, 1853; Project Gutenberg #57342), which records their sayings; Cleanthes's *Hymn to Zeus* and other verses, and two maxims of Musonius Rufus, are from E. Vernon Arnold's translations in *Roman Stoicism* (1911, #64488); two more Musonius sayings are as Epictetus reports them (Crossley, #871; Long, #10661). No public-domain translation of Hierocles was found, so his circles appear as a great idea rather than a quotation.
+
+The Library's *Enchiridion* is Thomas Wentworth Higginson's translation (1865) as reprinted by the Liberal Arts Press in 1948 (#45109), with that edition's introduction and editor's notes left out. The essay "What the Stoics knew", the curiosity trail "How would a Stoic face it?" and the eleven new Stoic ideas are written for the app.
+
+## Julia Cameron and creative block
+
+Julia Cameron's books are in copyright, so she appears only in short lines, each found on her Wikiquote page under the book it comes from (*The Artist's Way*, 1992; *Inspirations: Meditations from The Artist's Way*, 2001; *Blessings*, 1998). Her ideas (morning pages, the artist date, filling the well, the inner censor, shadow artists) are described in the app's own words. The Morning pages practice and the essay "Getting something down" are written for the app; its other voices are lines already in the collection.
+
+Unstuck (Solace), for writer's and creative block, is written for the app: the six kinds of block, the reasons and things to try draw on common advice from working writers and artists and on Cameron's *The Artist's Way*; the prompt cards are the app's own; each block's line is from the collection.
+
+## Myths of creation and ending
+
+Quoted myths are word for word from: the King James Bible (Project Gutenberg #10); Ralph T. H. Griffith's *Hymns of the Rigveda*, vol. IV (1892, Internet Archive `india.history.resource.112166`); Rasmus B. Anderson's *Younger Edda* (#18947); Henry Callaway's *Religious System of the Amazulu* (1870, `relamazulu00calluoft`, OCR checked by hand); the *Egyptian Book of the Dead* (Renouf and Naville, #69566); E. W. West's *Bundahishn* in *Pahlavi Texts* I (SBE 5, 1880, `pahlavitexts01west`); and Ovid's *Metamorphoses* (Riley, #21765). Bumba, Purusha, the days of Brahma, Kalki and Maitreya are told in the app's own words. The essay "How it began, how it ends" is written for the app.
+
+## Words to stand on (affirmations)
+
+The affirmations are first-person lines already in the collection, word for word, chosen for the app and grouped by need; the ones you write are saved as your own quotes. Their lines are recorded in the same natural voice as the rest of Solace.
+
+## Fonts
+
+Quotes and headings are set in Cormorant Garamond (Christian Thalmann) and the interface in Inter (Rasmus Andersson), both under the SIL Open Font License 1.1, bundled as static instances subset to Latin, Greek and Cyrillic. The handwritten labels in the How things work drawings are set in Caveat (Pablo Impallari), also under the SIL Open Font License 1.1, subset to Latin.
+
+## The Painted themes
+
+The nine Painted themes are oil-brushstroke paintings made for the app, at full phone resolution, from photographs by Carol M. Highsmith in the Library of Congress (public domain): Grand Teton (LC-DIG-highsm-35450), Maroon Bells (33695), Big Sur (13822), Monument Valley (04002), Emerald Bay on Lake Tahoe at dusk (23364), autumn along the Colorado River (35078), trees glazed with snow in Yellowstone (47701), a sunflower field near Beloit, Wisconsin (16064), and the Colorado River near Kremmling in autumn sun (35083).
+
+Seven of the living themes are painted the same way (Mystic Mountain is the photograph itself) and then set moving (gusts across the field, falling snow, surf running up the sand):
+
+- Lavender field: Hood River Lavender Farm, Oregon, photographed by Bonnie Moreland and released into the public domain (Wikimedia Commons, "Hood River Lavender Farm, Oregon - Flickr - Bonnie Moreland (free images).jpg").
+- Snowy night: the Yellowstone pines above (LC-DIG-highsm-47701), recoloured to dusk with a rising moon.
+- Waves at sunrise: the last moments of a wave on Ocracoke Island, North Carolina, by Carol M. Highsmith (Library of Congress, LC-DIG-highsm-44775, public domain), recoloured to a sunrise.
+- Blossom by the water: cherry blossoms around the Tidal Basin, Washington, D.C., by Carol M. Highsmith (Library of Congress, LC-DIG-highsm-16063, public domain).
+- Lanterns on the lake: sunset over Chocorua Lake, Tamworth, New Hampshire, by Carol M. Highsmith (LC-DIG-highsm-48294, public domain), recoloured to dusk.
+- Butterfly meadow: wildflowers in the Lyndon B. Johnson National Historical Park, Johnson City, Texas, by Carol M. Highsmith (LC-DIG-highsm-29527, public domain), with a warmer sky.
+- Mystic Mountain: "Hubble Captures Spectacular 'Landscape' in the Carina Nebula" (2010), NASA, ESA, M. Livio and the Hubble 20th Anniversary Team (STScI), released by NASA; shown as the photograph, not painted.
+
+- Candle on the table: a scene painted for the app (a pillar candle on a wooden table against a warm wall), finished with the same light brushwork; its flame is drawn live.
+
+The earlier drawn versions of Falling blossoms, Floating lanterns, Butterflies, Space and Candlelight are kept alongside these.
+
+## Themes drawn in code
+
+Sixteen themes, and the Butterfly garden (beside the earlier drawn Monarchs & glasswings), are drawn entirely in code for the app, from sketches made for it: One line, Cyanotype, Shadow puppets, Neon in the rain, Woodcut, Copper engraving, Art deco, Illuminated manuscript, Risograph, Sunset silhouettes, Ink wash, Gathering fireflies, Wind lines, Stained glass, Woodblock print and Paper-cut lightbox. They use no outside pictures, so there is nothing to license; each has a small still picture for the widget and the lock-screen card, cut from its own drawing.
+
+Seven more are drawn the same way, from sketches made for the app: the literary themes Bookshop after dark, Writer's attic, Wuthering moors, Down the rabbit hole, Baker Street study and The secret garden, and the Wizard's library. They are original scenes that nod to public-domain books (Emily Brontë's *Wuthering Heights*, Lewis Carroll's *Alice's Adventures in Wonderland*, Arthur Conan Doyle's Sherlock Holmes stories and Frances Hodgson Burnett's *The Secret Garden*); nothing in them is taken from a film, an illustrated edition or any other work, and the Wizard's library uses no names, places or marks from any book series. They use no outside pictures, so there is nothing to license.
+
+Evey is drawn the same way: the developer's own dog, drawn from family photos shared by the developer. She is painted in code (EveyPainter, with the tests) and shipped as finished pictures that the app moves. The photos themselves are not in the app.
+
+Four motion wallpapers were designed as phone mockups for the app and are drawn the same way, with their painted backgrounds made by a small program from those drawings and shipped as pictures:
+
+- Melting hours: an original surreal desert with soft, melting clocks, drawn in code. It is made in the spirit of the surrealists and copies no painting: the scene, its clocks, tree, stone block, hourglass, floating stone and long-legged elephant were all drawn for the app.
+- Night drive: an original scene from the driver's seat on an empty road under the Milky Way.
+- Terminal glow: a green phosphor terminal with a globe of dots. It shows the browwwsers mark (an eye with a power symbol), redrawn in code from the logo shared by its owner, Allan, a supporting tester of the app, with permission.
+- The Green Bartender: a cocktail bar drawn for the app, with the Green Bartender logo, shared by the developer's family and used with permission, redrawn as a neon sign. The lettering is set in Cinzel by Natasha Raissa Jacobs (SIL Open Font License 1.1), drawn into the sign's picture; the font itself is not in the app.
+
+Five yoga wallpapers were designed as phone mockups for a tester who practises yoga, and are drawn in code the same way:
+
+- Chakra rise: an original figure in meditation by still water, with the seven chakra lights climbing the spine on each breath.
+- Lotus pond at dawn: an original pond at sunrise where a lotus opens and closes, with koi, dew and a dragonfly.
+- Om in breath: a gold Om paced to 4-7-8 breathing, with a mala of 108 beads. The Om is set in Tiro Devanagari Sanskrit by John Hudson and Fiona Ross of Tiro Typeworks (SIL Open Font License 1.1) and ships as two pictures, the polished glyph (`om_gold.webp`) and its glow (`om_glow.webp`); the font itself is not in the app.
+- Himalayan ashram: an original snow peak at sunrise seen from an ashram roof, with prayer flags, prayer wheels and butter lamps.
+- Sri Yantra: the traditional figure, drawn line by line in gold from its centre. The yantra is a sacred geometric form in the public domain; its proportions here were drawn for the app.
+
+Their card frames (`chakra_frame.webp`, `lotus_frame.webp`, `om_frame.webp`, `ashram_frame.webp`, `yantra_frame.webp`) are crops of the same drawings.
+
+Ten more motion wallpapers were designed as phone mockups for the app and are drawn in code the same way. All are original scenes; the words, affirmations, compliments and workout phrases were written for the app.
+
+- Night train, Lighthouse keeper, Brass orrery and Whale at moonrise: night scenes from a sleeper carriage, a lighthouse lamp room, a study with a brass orrery, and under the sea.
+- Morning pour-over and Paper cranes: a sunny kitchen table with coffee, and folded cranes in front of a curtained window.
+- Motivational words and Affirmations: one word at a time spelled by a swarm of sparks, and one affirmation per breath inside a breathing halo.
+- You are: compliments written in lipstick on a vanity mirror. The handwriting is set in Great Vibes by Robert Leuschke (SIL Open Font License 1.1), bundled as `great_vibes.ttf`.
+- Iron hour: workout phrases in a gym at dawn, set in Bebas Neue by Ryoichi Tsunekawa (SIL Open Font License 1.1), bundled as `bebas_neue.ttf`. Both licences are in `docs/fonts/`.
+
+Their card frames (`night_train_frame.webp`, `lighthouse_frame.webp`, `orrery_frame.webp`, `whale_frame.webp`, `morning_frame.webp`, `cranes_frame.webp`, `words_frame.webp`, `affirm_frame.webp`, `you_are_frame.webp`, `iron_hour_frame.webp`) are crops of the same drawings.
+
+Calm water, Rainy day and Rainy night are made in code too. Calm water is a GPU drawing of a sunrise sky on rippling water; its still pictures (`water.webp`, `water_frame.webp`) are frames of the same drawing. Rainy day and Rainy night draw rain on a window over a view outside, and that view is a picture made for the app, not a photograph: grey hills and houses reflected in still water by day (`rain_scene.webp`, with its fogged copy `rain_fog.webp`) and coloured city lights out of focus at night (`rain_night_scene.webp`, `rain_night_fog.webp`). Their still pictures (`rain_still.webp`, `rain_night_still.webp` and the frames) are rendered from the same maths. They use no outside pictures, so there is nothing to license.
+
+## Talk to someone
+
+Solace's "Talk to someone" offers free, confidential crisis services that can be reached by text or online chat as well as by phone, so nobody has to call. Each was checked on its official website on 28 November 2026:
+
+- United States: 988 Suicide & Crisis Lifeline, text or call 988, chat at chat.988lifeline.org (988lifeline.org); Crisis Text Line, text HOME to 741741 (crisistextline.org).
+- Canada: 9-8-8, call or text 988 (988.ca).
+- United Kingdom: Shout, text SHOUT to 85258 (giveusashout.org); Samaritans, call 116 123 (samaritans.org).
+- Ireland: 50808, free 24/7 text service (textaboutit.ie); Samaritans, call 116 123.
+- Australia: Lifeline, text 0477 13 11 14, crisis chat online, call 13 11 14 (lifeline.org.au).
+- New Zealand: 1737, call or text 1737 (1737.org.nz).
+- Everywhere else: Find A Helpline (findahelpline.com), which lists free helplines in over 130 countries and shows which can be reached by text or chat.
+
+Numbers change; check them again before each release.
