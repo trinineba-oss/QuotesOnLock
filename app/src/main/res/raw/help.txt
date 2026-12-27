@@ -216,7 +216,7 @@ R|playlist,backup
 A|backup|settings|Back up your favourites|One small file, kept wherever you choose|backup back up save restore export import file transfer new phone drive move
 N|Open Settings › About and backup.
 N|Under Backup & restore, tap Save backup file and choose where to keep it (Downloads, Drive…).
-N|On a new phone, tap Restore… and pick the file. Favourites and your own quotes are added; nothing is overwritten.
+N|On a new phone, tap Restore… and pick the file. Favourites, your own quotes, your notes, and your lifeline letter, contacts and worries are added to what is there; nothing you wrote is overwritten.
 GO|Backup & restore|page:about
 R|favourites,mine
 

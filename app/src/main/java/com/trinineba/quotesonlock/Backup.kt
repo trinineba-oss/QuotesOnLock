@@ -17,8 +17,8 @@ object Backup {
      * a backup made before any of this existed must not cost you your lifeline.
      */
     private val WRITING = mapOf(
-        "lifeline_letter" to ::joinText, "lifeline_helps" to ::joinText, "lifeline_people" to ::joinText,
-        "lifeline_places" to ::joinText, "lifeline_reasons" to ::joinText,
+        "lifeline_letter" to ::joinLetters, "lifeline_helps" to ::joinLines, "lifeline_people" to ::joinLines,
+        "lifeline_places" to ::joinLines, "lifeline_reasons" to ::joinLines,
         "lifeline_notes" to ::joinLists, "affirm_kept" to ::joinLists, "fav_collections" to ::joinLists,
         "worries" to ::joinWorries, "calm_log" to ::joinLog, "saved_mixes" to ::joinMixes, "loved_themes" to ::joinKeys,
         "reader_recent" to ::joinPlaces, "trail_progress" to ::joinProgress, "letters_last" to ::keepMine, "help_country" to ::keepMine,
@@ -32,23 +32,35 @@ object Backup {
         "motion_speed", "aurora_intensity", "animate_background", "wallpaper_show_quote", "wallpaper_quote_position", "wallpaper_quote_on_words",
         "swipe_card", "ideas_mix", "myths_mix", "random_theme", "sound_volume", "sound_timer", "breathe_sound", "calm_wallpaper", "calm_theme",
         "calm_evey", "wishes", "picture_low", "calm_still", "winddown_minutes", "winddown_sound", "voice_rate", "voice_name", "natural_voice",
-        "notif_read", "reflect_prompt", "daily_enabled", "daily_hour", "daily_minute", "reader_scale", "worry_hour", "worry_minute",
+        "notif_read", "reflect_prompt", "daily_enabled", "daily_hour", "daily_minute", "reader_scale",
     )
 
     /** Settings that joined the backup later: one that isn't in an older backup is left as it is, not reset. */
     private val LATER = listOf(
         "affirm_hour", "affirm_minute", "affirm_today", "ritual_on_today", "ritual_bowl", "ritual_sound", "theme_by_time", "night_light",
         "vincent_visits", "sound_muffle_music", "traced_only", "reveal_mode", "wallpaper_double_tap",
+        "worry_hour", "worry_minute", // an older backup must not switch off the worry reminder
     ) + RitualKind.entries.flatMap { listOf("ritual_steps_${it.key}", "ritual_nudge_${it.key}") }
     private val PLACES = listOf("path_step:", "essay_place_")
 
-    private fun joinText(mine: String, theirs: String): String = when {
-        mine.isBlank() || theirs.contains(mine.trim()) -> theirs
-        theirs.isBlank() || mine.contains(theirs.trim()) -> mine
-        else -> {
-            val have = mine.lines().map { it.trim() }.toSet()
-            (mine.trimEnd() + "\n" + theirs.lines().filter { it.isNotBlank() && it.trim() !in have }.joinToString("\n")).trimEnd()
-        }
+    private fun blockIn(whole: String, part: String): Boolean {
+        fun tidy(s: String) = "\n" + s.trim().lines().joinToString("\n") { it.trimEnd() } + "\n"
+        return tidy(whole).contains(tidy(part))
+    }
+
+    /** Two letters are both kept whole, yours first, unless one already holds the other. */
+    private fun joinLetters(mine: String, theirs: String): String = when {
+        theirs.isBlank() || blockIn(mine, theirs) -> mine
+        mine.isBlank() || blockIn(theirs, mine) -> theirs
+        else -> mine.trimEnd() + "\n\n" + theirs.trim()
+    }
+
+    /** People, places and what helps: your lines as they are, then the backup's that aren't among them. Only a whole line counts as the same: "Ana 555" is not "Tía Ana 555". */
+    private fun joinLines(mine: String, theirs: String): String {
+        if (mine.isBlank()) return theirs
+        val have = mine.lines().map { it.trim() }.toSet()
+        val more = theirs.lines().map { it.trim() }.filter { it.isNotEmpty() && it !in have }.distinct()
+        return if (more.isEmpty()) mine else mine.trimEnd() + "\n" + more.joinToString("\n")
     }
     private fun keepMine(mine: String, theirs: String): String = mine.ifBlank { theirs }
     private fun joinKeys(mine: String, theirs: String): String = (mine.split(',') + theirs.split(',')).filter { it.isNotBlank() }.distinct().joinToString(",")
@@ -146,6 +158,9 @@ object Backup {
     fun restoreQuotes(context: Context, text: String): Result {
         val json = parse(text)
         val prefs = QuotePrefs(context)
+        // First what you wrote (lifeline, contacts, worries), so trouble with anything else in the file can't hold it back.
+        val settings = json.optJSONObject("settings")
+        val writing = settings != null && mergeWriting(prefs, settings)
 
         val favorites = prefs.favoritesJson?.let { JSONArray(it) } ?: JSONArray()
         val haveFav = (0 until favorites.length()).map { favorites.getJSONObject(it).optString("text") }.toMutableSet()
@@ -200,8 +215,6 @@ object Backup {
             Notes.merge(prefs, (0 until arr.length()).mapNotNull { arr.optJSONObject(it)?.let(Note::fromJson) })
         }
         json.optJSONObject("learn")?.let { Learn.merge(prefs, it) }
-        val settings = json.optJSONObject("settings")
-        val writing = settings != null && mergeWriting(prefs, settings)
         QuoteWidgets.refresh(context)
         return Result(favAdded, customAdded, settings != null && settings.keys().asSequence().any { it in SETTINGS || it in LATER }, writing)
     }

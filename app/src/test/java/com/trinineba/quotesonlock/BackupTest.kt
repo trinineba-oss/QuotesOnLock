@@ -65,7 +65,7 @@ class BackupTest {
         prefs.lifelineLetter = "You wrote this in spring."; prefs.lifelineHelps = "Music\nTea"; Worries.add(prefs, "The car"); prefs.addLifelineNote("It passes")
         Trails.reached(prefs, "sea", 5); prefs.setPathStep("Grief", 1)
         Backup.restoreQuotes(context, file); Backup.restoreSettings(context, file)
-        assertEquals("You wrote this in spring.\nHold on until morning.", prefs.lifelineLetter)
+        assertEquals("You wrote this in spring.\n\nHold on until morning.", prefs.lifelineLetter)
         assertEquals("Music\nTea\nA walk", prefs.lifelineHelps)
         assertEquals(setOf("The rent", "The car"), Worries.all(prefs).map { it.text }.toSet())
         assertEquals("each can be put down by itself", 2, Worries.all(prefs).map { it.id }.toSet().size)
@@ -79,5 +79,43 @@ class BackupTest {
         o.getJSONObject("settings").getJSONObject("worries").put("value", "[{broken"); o.getJSONObject("settings").getJSONObject("lifeline_notes").put("value", "")
         Backup.restoreQuotes(context, o.toString())
         assertEquals(listOf("The rent"), Worries.all(prefs).map { it.text }); assertEquals(listOf("I have been here before"), prefs.lifelineNotes)
+    }
+
+    @Test fun aContactInsideALongerOneIsKept() {
+        prefs.lifelinePeople = "Tía Ana 555\nMum"; val file = Backup.export(context); clear()
+        prefs.lifelinePeople = "Ana 555\nMum"
+        Backup.restoreQuotes(context, file); Backup.restoreSettings(context, file)
+        assertEquals("Ana 555\nMum\nTía Ana 555", prefs.lifelinePeople)
+        // and the other way round, when the backup's is the shorter
+        clear(); prefs.lifelinePeople = "Ana 555"; val short = Backup.export(context); clear()
+        prefs.lifelinePeople = "Tía Ana 555"
+        Backup.restoreQuotes(context, short)
+        assertEquals("Tía Ana 555\nAna 555", prefs.lifelinePeople)
+        assertFalse(Backup.restoreQuotes(context, short).writingAdded)
+    }
+
+    @Test fun bothLettersAreKeptWhole() {
+        val theirs = "Dear me,\n\nBreathe.\nBreathe.\n\nLove, me"; val mine = "Dear me,\n\nIt passed before.\n\nLove, me"
+        prefs.lifelineLetter = theirs; val file = Backup.export(context); clear()
+        prefs.lifelineLetter = mine
+        Backup.restoreQuotes(context, file)
+        assertEquals(mine + "\n\n" + theirs, prefs.lifelineLetter)
+        assertFalse(Backup.restoreQuotes(context, file).writingAdded)
+    }
+
+    @Test fun anOldBackupLeavesTheWorryReminderOn() {
+        Worries.add(prefs, "The rent"); prefs.worryHour = 17; prefs.worryMinute = 30
+        val old = """{"app":"quotes-on-lock","format":1,"settings":{"theme":{"type":"string","value":"snow"}}}"""
+        Backup.restoreQuotes(context, old); Backup.restoreSettings(context, old)
+        assertEquals(17, prefs.worryHour); assertEquals(30, prefs.worryMinute)
+        assertEquals(listOf("The rent"), Worries.all(prefs).map { it.text })
+    }
+
+    @Test fun aProblemWithTheFavouritesDoesNotHoldBackWhatYouWrote() {
+        write(prefs); val file = Backup.export(context); clear()
+        prefs.raw.edit().putString("favorites", "[broken").commit()
+        runCatching { Backup.restoreQuotes(context, file) }
+        assertEquals("Hold on until morning.", prefs.lifelineLetter); assertEquals("Ana 555", prefs.lifelinePeople)
+        assertEquals(listOf("The rent"), Worries.all(prefs).map { it.text })
     }
 }
