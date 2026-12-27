@@ -74,7 +74,7 @@ internal fun PrivacyScreen(onBack: () -> Unit) {
             SoftCard(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("What you do here stays on your phone.", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
-                    Text("No account, no ads, no tracking. Nobody else can read what you save or write.", style = MaterialTheme.typography.bodyMedium)
+                    Text("No account, no ads, no tracking. Nobody else can read what you save or write. Only reading aloud may go online, if you leave online voices on.", style = MaterialTheme.typography.bodyMedium)
                     Text(updated, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }

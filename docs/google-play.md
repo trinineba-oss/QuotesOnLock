@@ -49,7 +49,7 @@ From the next push, the Play bundle is signed with this key. The build checks th
 ## 4. App content forms (Policy › App content)
 
 - **Privacy policy:** a public web address for `docs/privacy-policy.md`. The simplest is GitHub Pages: repository › Settings › Pages › Deploy from a branch › your main branch, `/docs` folder. The policy is then at `https://<your-user>.github.io/<repo>/privacy-policy`.
-- **Data safety:** "No data collected" and "No data shared". The Play build has no internet permission. Backups go only where the user saves them. No encryption-in-transit question applies, because nothing is transmitted.
+- **Data safety:** "No data collected" and "No data shared". The Play build has no internet permission. Backups go only where the user saves them. No encryption-in-transit question applies, because the app itself transmits nothing. Reading aloud is done by the phone's own text-to-speech service (often Google's), which may send the words being read over the internet when an online voice is used. The welcome, Settings and the privacy policy all say so, and one switch turns it off. When filling in the form, check Google's current definition of "shared" against this.
 - **Ads:** no ads.
 - **Content rating:** fill in the questionnaire honestly. The app has quotations and myths that mention death, war and grief, and no violence, sexual content, gambling or user-to-user interaction.
 - **Target audience:** 13 and over (it is not designed for children).

@@ -415,20 +415,24 @@ object QuoteVoice {
         previewVoice = null
         val all = runCatching { engine.voices.orEmpty() }.getOrDefault(emptySet())
         val list = choices()
-        val pick = list.firstOrNull { it.id == wanted }
-            ?: all.firstOrNull { it.name == wanted && wanted.isNotEmpty() }?.let { engine.voice = it; return true }
-            ?: list.firstOrNull()
-        if (pick != null) {
-            val online = prefs.onlineVoices && SystemClock.elapsedRealtime() >= offlineUntil
-            val v = if (online && pick.network != null) pick.network else if (pick.localInstalled) pick.local else pick.network
-            if (v != null) {
-                engine.voice = v
-                return true
-            }
-        }
+        val byName = all.firstOrNull { it.name == wanted && wanted.isNotEmpty() && (prefs.onlineVoices || !it.isNetworkConnectionRequired) }
+        if (byName != null && list.none { it.id == wanted }) { engine.voice = byName; return true }
+        voiceFrom(list, wanted, prefs.onlineVoices, SystemClock.elapsedRealtime() >= offlineUntil)?.let { engine.voice = it; return true }
         val here = Locale.getDefault()
         val result = engine.setLanguage(here)
-        return result >= TextToSpeech.LANG_AVAILABLE || engine.setLanguage(Locale.ENGLISH) >= TextToSpeech.LANG_AVAILABLE
+        val speaks = result >= TextToSpeech.LANG_AVAILABLE || engine.setLanguage(Locale.ENGLISH) >= TextToSpeech.LANG_AVAILABLE
+        // the engine's own choice may be an online one
+        return speaks && (prefs.onlineVoices || runCatching { engine.voice?.isNetworkConnectionRequired }.getOrNull() != true)
+    }
+
+    /**
+     * The voice for the choice [wanted], or the best one. With online voices not [allowed] only a voice kept on the
+     * phone will do, even if that means a different one: nothing being read may then go over the internet.
+     */
+    internal fun voiceFrom(list: List<VoiceChoice>, wanted: String, allowed: Boolean, reachable: Boolean): Voice? {
+        if (!allowed) return (list.firstOrNull { it.id == wanted && it.localInstalled } ?: list.firstOrNull { it.localInstalled })?.local
+        val pick = list.firstOrNull { it.id == wanted } ?: list.firstOrNull() ?: return null
+        return if (reachable && pick.network != null) pick.network else if (pick.localInstalled) pick.local else pick.network
     }
 
     // ---- Warmth: a soft EQ and a little room, attached to the voice's own audio so the highlighting stays in step

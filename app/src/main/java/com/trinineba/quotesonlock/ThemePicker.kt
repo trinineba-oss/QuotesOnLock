@@ -102,7 +102,7 @@ object ThemeGroups {
 private fun LakeCard(selected: Boolean, onClick: () -> Unit) {
     val shape = RoundedCornerShape(14.dp)
     Box(
-        Modifier.fillMaxWidth().height(116.dp).clip(shape)
+        Modifier.fillMaxWidth().height(116.dp * grown()).clip(shape)
             .border(if (selected) 3.dp else 1.dp, if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant, shape)
             .clickable(onClickLabel = "See ${AppTheme.HAVEN.label}", onClick = onClick),
     ) {

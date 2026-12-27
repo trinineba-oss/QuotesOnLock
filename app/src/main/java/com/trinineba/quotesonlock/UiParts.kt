@@ -597,7 +597,7 @@ internal fun FloatingTabBar(items: List<TabItem>, selected: Int, onSelect: (Int)
             Modifier.fillMaxWidth().height(66.dp)
                 .shadow(10.dp, shape, ambientColor = Color.Black.copy(alpha = 0.4f), spotColor = Color.Black.copy(alpha = 0.4f))
                 .clip(shape)
-                .background(MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.92f))
+                .background(MaterialTheme.colorScheme.surfaceContainer) // solid: words scrolling under it would show through the names
                 .border(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f), shape)
                 .onGloballyPositioned { barAt = it.positionInRoot() },
         ) {

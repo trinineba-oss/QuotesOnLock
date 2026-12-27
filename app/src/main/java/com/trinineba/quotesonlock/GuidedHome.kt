@@ -34,6 +34,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -158,7 +159,7 @@ private fun Guide.minutesLine() = "$shortMinutes or $longMinutes min"
 private fun NewBadge() {
     Text(
         "New",
-        style = MaterialTheme.typography.labelSmall,
+        style = MaterialTheme.typography.labelSmall.copy(shadow = null),
         fontSize = 11.sp,
         fontWeight = FontWeight.Bold,
         color = Color(0xFF2A1C10),
@@ -176,7 +177,7 @@ private fun PlayDisc(size: Int, filled: Boolean, onClick: () -> Unit, label: Str
     ) {
         Icon(
             painterResource(R.drawable.ic_play_arrow), contentDescription = null,
-            tint = if (filled) Color(0xFF2A1C10) else Color(0xFFE8B878),
+            tint = if (filled) Color(0xFF2A1C10) else MaterialTheme.colorScheme.primary,
             modifier = Modifier.size((size * 0.5f).dp),
         )
     }
@@ -238,7 +239,7 @@ fun GuidedNeedShelf(onOpen: (String) -> Unit) {
 private fun GuideTile(g: Guide, onClick: () -> Unit) {
     val context = LocalContext.current
     val isNew = remember(g.key) { GuideShelf.isNew(context, g.key) }
-    Box(Modifier.width(140.dp).height(108.dp).clip(RoundedCornerShape(16.dp)).clickable(onClickLabel = "Open ${g.title}", onClick = onClick)) {
+    Box(Modifier.width(140.dp * grown()).height(108.dp * grown()).clip(RoundedCornerShape(16.dp)).clickable(onClickLabel = "Open ${g.title}", onClick = onClick)) {
         Image(painterResource(GuideShelf.art(g.key)), contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
         Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.15f to Color.Transparent, 1f to Color.Black.copy(alpha = 0.8f))))
         if (isNew) Box(Modifier.align(Alignment.TopEnd).padding(7.dp)) { NewBadge() }
@@ -268,7 +269,7 @@ private fun GuideListRow(g: Guide, line: String, foot: String?, onOpen: () -> Un
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(g.title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f, fill = false))
                 if (isNew) NewBadge()
-                if (helped) Text("✓ helped", style = MaterialTheme.typography.labelSmall, color = Color(0xFF7FC98C), modifier = Modifier.semantics { contentDescription = "You said this helped" })
+                if (helped) Text("✓ helped", style = MaterialTheme.typography.labelSmall, color = if (MaterialTheme.colorScheme.surface.luminance() > .5f) Color(0xFF2E6B3A) else Color(0xFF7FC98C), modifier = Modifier.semantics { contentDescription = "You said this helped" })
             }
             Text(line, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
             if (foot != null) Text(foot, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
@@ -372,7 +373,7 @@ private fun PictureCard(art: Int, label: String, title: String, line: String, sm
             .semantics { contentDescription = "$label. $title. $line" },
     ) {
         Image(painterResource(art), contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
-        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.15f to Color.Transparent, 1f to Color.Black.copy(alpha = 0.82f))))
+        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0f to Color.Black.copy(alpha = 0.5f), 0.32f to Color.Black.copy(alpha = 0.1f), 1f to Color.Black.copy(alpha = 0.82f))))
         Text(
             label, style = MaterialTheme.typography.labelSmall, color = Color(0xFFFFE2B4),
             modifier = Modifier.align(Alignment.TopStart).padding(14.dp),

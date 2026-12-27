@@ -162,7 +162,7 @@ fun MoreLikeThisSheet(start: Quote, onDismiss: () -> Unit, onFavoritesChanged: (
                         ) {
                             Text(
                                 authorName(q.byline) ?: q.title ?: "…",
-                                style = MaterialTheme.typography.labelMedium,
+                                style = MaterialTheme.typography.labelMedium.let { if (here) it.copy(shadow = null) else it },
                                 color = if (here) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,
                                 modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
                             )
