@@ -54,6 +54,7 @@ internal object SketchArt {
         AppTheme.YOU_ARE -> YouAreScene()
         AppTheme.IRON_HOUR -> IronHourScene()
         AppTheme.HAVEN -> HavenLakeScene()
+        AppTheme.LIBRARY -> CosmicLibraryScene()
         AppTheme.PAPA_BOIS -> PapaBoisScene()
         AppTheme.LA_DIABLESSE -> DiablesseScene()
         AppTheme.SOUCOUYANT -> SoucouyantScene()
@@ -88,6 +89,23 @@ internal object SketchArt {
         while (live.size > 2) live.remove(live.keys.first())
         return s
     }
+
+    /**
+     * Paints [theme]'s slow layers ahead of time for a [w] x [h] screen, so it opens without a stutter. Call it on a
+     * background thread: the scenes on the screen are not held up, and never make way for it.
+     */
+    fun prepare(theme: AppTheme, w: Float, h: Float) {
+        fun wanted() = synchronized(this) { theme !in live && live.size < 2 }
+        if (w <= 0f || h <= 0f || !wanted()) return
+        val s = make(theme) ?: return
+        val dot = Canvas(android.graphics.Bitmap.createBitmap(1, 1, android.graphics.Bitmap.Config.ARGB_8888))
+        for (t in floatArrayOf(0f, 1f)) s.render(Sk(Canvas()), dot, w, h, t, -1f)
+        synchronized(this) { if (wanted()) live[theme] = s }
+    }
+
+    /** Whether [theme]'s scene is painted and waiting. */
+    @Synchronized
+    internal fun isLive(theme: AppTheme) = theme in live
 
     /** The time of the theme's still picture. */
     @Synchronized

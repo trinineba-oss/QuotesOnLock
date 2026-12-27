@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.AlertDialog
@@ -397,6 +398,10 @@ private fun QuotesTheme(
                     val m = Backdrop.mist.floatValue * .56f * pageAlpha
                     if (m > 0f) drawRect(androidx.compose.ui.graphics.Brush.verticalGradient(0f to Color.White.copy(alpha = m), .68f to Color.White.copy(alpha = m), .77f to Color.White.copy(alpha = m * (1f - Backdrop.bank.floatValue)), 1f to Color.White.copy(alpha = m * (1f - Backdrop.bank.floatValue))))
                 })
+                Box(Modifier.fillMaxSize().drawBehind {
+                    val d = Backdrop.dusk.floatValue * .62f * pageAlpha
+                    if (d > 0f) drawRect(Color(0xFF0A0712).copy(alpha = d))
+                })
                 Box(Modifier.fillMaxSize().graphicsLayer { alpha = pageAlpha }) { content() }
                 if (aside) PageAside(shownTheme)
             }
@@ -416,6 +421,9 @@ internal object Backdrop {
 
     /** By day a mist comes up on Haven's lake as the page is scrolled, so the headings on the water can be read (0 to 1). */
     val mist = androidx.compose.runtime.mutableFloatStateOf(0f)
+
+    /** On Discover the stars dim as the page is scrolled, so the headings that pass over them can be read (0 to 1). */
+    val dusk = androidx.compose.runtime.mutableFloatStateOf(0f)
 
     /** How much of the near bank is in view at the foot of Haven, where the mist stays off Evey (0 to 1). */
     val bank = androidx.compose.runtime.mutableFloatStateOf(0f)
@@ -508,7 +516,13 @@ private fun QuotesScreen(
     var page by rememberSaveable { mutableStateOf(if (openUpdates) Page.ABOUT else Page.HOME) }
     var solaceScene by remember { mutableStateOf(false) }
     // Calm and its tools show the calm wallpaper.
-    LaunchedEffect(page, tool) { CalmScene.active.value = (page == Page.TOOLBOX || tool != null) && tool?.startsWith("ritual") != true }
+    LaunchedEffect(page, tool) {
+        CalmScene.active.value = (page == Page.TOOLBOX || tool != null) && tool?.startsWith("ritual") != true
+        CalmScene.discover.value = page == Page.DISCOVER
+    }
+    // Discover has a wallpaper of its own, unless that is switched off (or the app is pure black).
+    val discoverOn by CalmScene.discoverOn.collectAsState()
+    val discoverSky = CalmScene.ownDiscover(if (TimeOfDay.on.value) AppTheme.STARRY else theme, discoverOn)
     // After a Calm tool, one optional "how do you feel now?" (when it was used for at least a minute).
     var rateTool by remember { mutableStateOf<String?>(null) }
     // A ritual that opened one of the tools as a step, to go back to when that tool closes.
@@ -539,7 +553,7 @@ private fun QuotesScreen(
             lastTool = null
         }
     }
-    DisposableEffect(Unit) { onDispose { CalmScene.active.value = false } }
+    DisposableEffect(Unit) { onDispose { CalmScene.active.value = false; CalmScene.discover.value = false } }
     val scope = rememberCoroutineScope()
     val currentBuild = remember { Updater.currentBuild(context) }
     var updateCheck by remember { mutableStateOf(prefs.updateCheck) }
@@ -889,9 +903,12 @@ private fun QuotesScreen(
     val folkNow = if (onToday) Folk.paletteFor(current) else null
     // Haven's own page keeps its lake clear too; its tools step back from it.
     val onHaven = quotePage == null && !welcome && tool == null && browse.isEmpty() && page == Page.TOOLBOX
+    // So does Discover, with its own wallpaper.
+    val onDiscover = discoverSky && quotePage == null && !welcome && tool == null && browse.isEmpty() && page == Page.DISCOVER
     SideEffect {
-        Backdrop.recede.value = !onToday && !onHaven
-        if (!onToday && !onHaven) Backdrop.cleared.value = false
+        val clear = onToday || onHaven || onDiscover
+        Backdrop.recede.value = !clear
+        if (!clear) Backdrop.cleared.value = false
         Folk.shown.value = folkNow
     }
     // The day's first look at Today: a short reveal of the quote, skipped with a tap.
@@ -1945,7 +1962,7 @@ private fun QuotesScreen(
 
     /** Simple Discover: search, three ways to begin, one thing to read today, and More to explore. */
     fun LazyListScope.simpleDiscoverPage() {
-        tabHeader("Discover")
+        tabHeader("Discover", greeting = if (discoverSky) "What are you curious about today?" else null)
         item(key = "ds-search") {
             SoftCard(Modifier.fillMaxWidth(), onClick = { browse = listOf("find") }) {
                 Row(Modifier.padding(start = 18.dp, end = 10.dp).heightIn(min = 52.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -1954,6 +1971,7 @@ private fun QuotesScreen(
                 }
             }
         }
+        if (discoverSky) item(key = "ds-sky") { Spacer(Modifier.height(DISCOVER_SKY_DP.dp)) }
         item(key = "ds-begin") { DiscoverLabel("Where would you like to begin?") }
         item(key = "ds-m1") { MoodCard("I have two minutes", "One small idea to keep, and a question") { browse = listOf("learn") } }
         item(key = "ds-m2") { MoodCard("I want something to read", "Short essays: many voices, one question") { browse = listOf("essays") } }
@@ -1984,7 +2002,7 @@ private fun QuotesScreen(
 
     fun LazyListScope.discoverPage() {
         if (simple && !discoverMore) return simpleDiscoverPage()
-        tabHeader("Discover")
+        tabHeader("Discover", greeting = if (discoverSky) "What are you curious about today?" else null)
         item(key = "d-search") {
             SoftCard(Modifier.fillMaxWidth(), onClick = { browse = listOf("find") }) {
                 Row(Modifier.padding(start = 18.dp, end = 10.dp).heightIn(min = 52.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -1998,6 +2016,7 @@ private fun QuotesScreen(
                 }
             }
         }
+        if (discoverSky) item(key = "d-sky") { Spacer(Modifier.height(DISCOVER_SKY_DP.dp)) }
         // New here? A card until "Start here" has been opened once; after that, a small link at the end of the page.
         if (!prefs.raw.getBoolean("start_seen", false)) item(key = "d-start") { StartHereCard { browse = listOf("start") } }
         item(key = "d-resume") {
@@ -2832,6 +2851,21 @@ private fun QuotesScreen(
                     Text(if (solaceOpen) "⌃" else "›", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
                 }
                 if (solaceOpen) CalmWallpaperSettings()
+                Row(
+                    Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.8f))
+                        .toggleable(value = discoverOn, role = androidx.compose.ui.semantics.Role.Switch) { CalmScene.saveDiscover(context, it) }
+                        .padding(horizontal = 14.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Column(Modifier.weight(1f).padding(end = 12.dp)) {
+                        Text("Discover", style = MaterialTheme.typography.titleSmall)
+                        Text(
+                            if (theme == AppTheme.BLACK) "Pure black keeps Discover black too" else "The library galaxy behind the Discover tab. Off, it keeps your app theme.",
+                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    Switch(checked = discoverOn, onCheckedChange = null)
+                }
             }
         }
         item(key = "t-wallpaper") {
@@ -3746,6 +3780,25 @@ private fun QuotesScreen(
             listState.animateScrollBy(listState.layoutInfo.viewportSize.height * 0.8f)
         }
     }
+    // Its picture is painted while another tab is open, so Discover opens smoothly.
+    val screen = androidx.compose.ui.platform.LocalView.current
+    if (discoverSky) LaunchedEffect(page) {
+        if (page != Page.HOME && page != Page.YOURS) return@LaunchedEffect
+        kotlinx.coroutines.delay(1500)
+        val w = screen.width.toFloat(); val h = screen.height.toFloat()
+        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { SketchArt.prepare(AppTheme.LIBRARY, w, h) }
+    }
+    // While Discover scrolls, its stars dim behind the page.
+    LaunchedEffect(page, discoverSky) {
+        if (page != Page.DISCOVER || !discoverSky) { Backdrop.dusk.floatValue = 0f; return@LaunchedEffect }
+        androidx.compose.runtime.snapshotFlow {
+            val sky = listState.layoutInfo.visibleItemsInfo.firstOrNull { it.key == "d-sky" || it.key == "ds-sky" }
+            // all there by the time the open sky under the search has gone
+            val top = listState.layoutInfo.viewportStartOffset
+            if (listState.firstVisibleItemIndex == 0 && listState.firstVisibleItemScrollOffset == 0) 0f
+            else if (sky == null) 1f else 1f - ((sky.offset + sky.size - top).toFloat() / (sky.size * 2f)).coerceIn(0f, 1f)
+        }.collect { Backdrop.dusk.floatValue = it }
+    }
     // While Haven scrolls, its lake lifts a little, more slowly than the cards.
     LaunchedEffect(page) {
         if (page != Page.TOOLBOX) { HavenLake.lift = 0f; Backdrop.mist.floatValue = 0f; Backdrop.bank.floatValue = 0f; return@LaunchedEffect }
@@ -3774,6 +3827,9 @@ private fun QuotesScreen(
 /** Haven's last item, clear of cards, where the lake's bank and Evey show; Today leaves the same room under its quote. */
 private const val FOOT = "hv-foot"
 private const val FOOT_DP = 176
+
+/** The open room under Discover's search, where the galaxy shows. */
+private const val DISCOVER_SKY_DP = 146
 
 /** The pages reachable from the home screen's tiles. */
 private enum class Page(val title: String) {

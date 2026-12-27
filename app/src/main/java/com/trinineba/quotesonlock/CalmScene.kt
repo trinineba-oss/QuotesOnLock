@@ -27,6 +27,18 @@ object CalmScene {
     /** Whether Calm is on screen; set by the Calm page and its tools. */
     val active = MutableStateFlow(false)
 
+    /** Whether the Discover tab is on screen, and whether it shows its own wallpaper there (a setting). */
+    val discover = MutableStateFlow(false)
+    val discoverOn = MutableStateFlow(true)
+
+    /** Whether Discover has its own wallpaper over the app's theme [base]. Pure black is the battery saver, and stays black. */
+    fun ownDiscover(base: AppTheme, on: Boolean): Boolean = on && base != AppTheme.BLACK
+
+    fun saveDiscover(context: Context, on: Boolean) {
+        QuotePrefs(context).discoverScene = on
+        discoverOn.value = on
+    }
+
     /** The user's wallpaper settings, mirrored here so the theme can react when they change. */
     data class Settings(val mode: String = "follow", val theme: AppTheme = AppTheme.HAVEN, val still: Boolean = false, val evey: Boolean = true)
 
@@ -35,6 +47,7 @@ object CalmScene {
     fun load(context: Context) {
         val prefs = QuotePrefs(context)
         settings.value = Settings(prefs.calmWallpaper, prefs.calmTheme, prefs.calmStill, prefs.calmEvey)
+        discoverOn.value = prefs.discoverScene
     }
 
     fun save(context: Context, s: Settings) {
@@ -53,18 +66,21 @@ object CalmScene {
         AppTheme.FIREFLIES, AppTheme.LAVENDER, AppTheme.CLOUDS, AppTheme.BAMBOO, AppTheme.AURORA, AppTheme.STARRY, AppTheme.SPACE,
         AppTheme.PINKFLIES, AppTheme.BUTTERFLY, AppTheme.ONE_LINE, AppTheme.CYANOTYPE, AppTheme.PUPPETS, AppTheme.NEON, AppTheme.WOODCUT, AppTheme.ENGRAVING, AppTheme.DECO, AppTheme.MANUSCRIPT, AppTheme.RISO, AppTheme.SUNSET, AppTheme.INK_WASH, AppTheme.FIREFLY_SHAPES, AppTheme.WIND, AppTheme.GLASS, AppTheme.WOODBLOCK, AppTheme.LIGHTBOX,
         AppTheme.BOOKSHOP, AppTheme.ATTIC, AppTheme.MOORS, AppTheme.RABBIT_HOLE, AppTheme.STUDY, AppTheme.SECRET_GARDEN, AppTheme.WIZARD, AppTheme.EVEY, AppTheme.MELTING, AppTheme.NIGHT_DRIVE, AppTheme.TERMINAL, AppTheme.CHAKRA, AppTheme.LOTUS, AppTheme.OM, AppTheme.ASHRAM, AppTheme.YANTRA,
-        AppTheme.NIGHT_TRAIN, AppTheme.LIGHTHOUSE, AppTheme.ORRERY, AppTheme.WHALE, AppTheme.MORNING, AppTheme.CRANES, AppTheme.WORDS, AppTheme.AFFIRM, AppTheme.YOU_ARE, AppTheme.IRON_HOUR, AppTheme.PAPA_BOIS, AppTheme.LA_DIABLESSE, AppTheme.SOUCOUYANT, AppTheme.DIVALI,
+        AppTheme.NIGHT_TRAIN, AppTheme.LIGHTHOUSE, AppTheme.ORRERY, AppTheme.WHALE, AppTheme.MORNING, AppTheme.CRANES, AppTheme.WORDS, AppTheme.AFFIRM, AppTheme.YOU_ARE, AppTheme.IRON_HOUR, AppTheme.PAPA_BOIS, AppTheme.LA_DIABLESSE, AppTheme.SOUCOUYANT, AppTheme.DIVALI, AppTheme.LIBRARY,
     )
 
     /**
      * The theme to draw now and whether it moves: the app's own ([base], [baseAnimate]) outside Calm or with
-     * the wallpaper off; otherwise the calm scene.
+     * the wallpaper off; the calm scene in Calm; and Discover's own on Discover, moving only if the app's themes do.
      */
     @Composable
     fun shown(base: AppTheme, baseAnimate: Boolean): Pair<AppTheme, Boolean> {
         val on by active.collectAsState()
         val s by settings.collectAsState()
         val sound by SoundPlayer.state.collectAsState()
+        val onDiscover by discover.collectAsState()
+        val own by discoverOn.collectAsState()
+        if (!on && onDiscover && ownDiscover(base, own)) return AppTheme.LIBRARY to baseAnimate
         // Pure black is the battery saver: Calm keeps it black and still too.
         if (!on || s.mode == "off" || base == AppTheme.BLACK) return base to baseAnimate
         val scene = if (s.mode == "follow") sound.sound?.takeIf { !sound.forBreathe || sound.playing }?.scene ?: s.theme else s.theme

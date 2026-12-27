@@ -374,6 +374,7 @@ internal fun themePicture(option: AppTheme): Int? = when (option) {
     AppTheme.NIGHT_TRAIN -> R.drawable.night_train_frame
     AppTheme.LIGHTHOUSE -> R.drawable.lighthouse_frame
     AppTheme.ORRERY -> R.drawable.orrery_frame
+    AppTheme.LIBRARY -> R.drawable.library_frame
     AppTheme.WHALE -> R.drawable.whale_frame
     AppTheme.MORNING -> R.drawable.morning_frame
     AppTheme.CRANES -> R.drawable.cranes_frame
