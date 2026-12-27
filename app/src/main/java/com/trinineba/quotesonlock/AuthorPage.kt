@@ -26,7 +26,7 @@ import androidx.compose.ui.unit.sp
 object AuthorPages {
     @Volatile private var starts: Map<String, String>? = null
 
-    /** "Where to start" for the major authors (res/raw/authorstart.txt). */
+    /** "Where to start" for every author of a quote, and for many of the sources of the ideas (res/raw/authorstart.txt). */
     fun start(context: Context, name: String): String? = (starts ?: synchronized(this) {
         starts ?: context.applicationContext.resources.openRawResource(R.raw.authorstart).bufferedReader().useLines { lines ->
             lines.filter { !it.startsWith("#") && '|' in it }.associate { it.substringBefore('|') to it.substringAfter('|') }
@@ -53,11 +53,25 @@ object AuthorPages {
         else -> null
     }
 
+    /**
+     * Whether an essay's list of voices names this author: in full, or by surname alone. A surname with somebody else's
+     * first name before it is somebody else, so "William James" isn't C. L. R. James.
+     */
+    fun isVoice(author: String, voices: String): Boolean {
+        if (voices.contains(author)) return true
+        val words = author.split(' ')
+        val last = words.last()
+        if (last.length <= 3) return false
+        return Regex("(?:([^\\s,]+) )?(?<![\\p{L}])${Regex.escape(last)}(?![\\p{L}])").findAll(voices).any { m ->
+            val before = m.groupValues[1]
+            before.isEmpty() || !before.first().isUpperCase() || words.any { it.equals(before, ignoreCase = true) }
+        }
+    }
+
     /** Essays in which the author is one of the voices. */
     fun essays(context: Context, author: String): List<String> {
-        val last = author.substringAfterLast(' ')
         return runCatching { Essays.all(context) }.getOrDefault(emptyList())
-            .filter { e -> e.voices.contains(author) || (last.length > 3 && Regex("\\b${Regex.escape(last)}\\b").containsMatchIn(e.voices)) }
+            .filter { isVoice(author, it.voices) }
             .map { it.title }
             .let { found -> runCatching { Readings.all(context) }.getOrDefault(emptyList()).filter { it.writer == author }.map { it.title } + found }
     }

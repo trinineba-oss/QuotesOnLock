@@ -1,4 +1,4 @@
-# Where to start reading each major author (written for the app): name|suggestion
+# Where to start reading each author (written for the app, from general knowledge): name|suggestion. Every author of a quote has one; so do the myths, books and thinkers behind the ideas where there is something to read.
 Kahlil Gibran|Start with The Prophet (1923): twenty-six short sermons you can read one at a time, and the whole of it is in the Library. Then Sand and Foam, a book of aphorisms, and The Madman, his strange early parables.
 Vincent van Gogh|Start with his letters to his brother Theo, in the Library, read a few at a time from the miners' villages to Arles. The essay A great fire in the soul is a short way in.
 Friedrich Nietzsche|Start with The Gay Science (also translated The Joyful Wisdom), the most playful of his books, then Beyond Good and Evil. Thus Spake Zarathustra is his most famous, but best read once you know his voice.
@@ -39,3 +39,888 @@ Lao Tzu|Start with the Tao Te Ching, in the Library: 81 short chapters, with a g
 Baruch Spinoza|Start with a good introduction before the Ethics itself, which is written like geometry; then read Part Five, on freedom.
 David Hume|Start with the short autobiography My Own Life, then An Enquiry Concerning Human Understanding.
 Charles Baudelaire|Start with the prose poems in Paris Spleen, then The Flowers of Evil.
+Marcel Proust|Start with Swann's Way, the first volume of In Search of Lost Time, and give it fifty pages to teach you its pace. The middle part, Swann in Love, can be read by itself.
+Theragatha|Start with a selection, a few poems at a sitting: they are the verses of the first Buddhist monks, many only four lines long. Then read their companion, the Therigatha, by the nuns.
+The Dhammapada|Start at the beginning, with the Twin Verses: 'mind goes first'. It has 423 short verses, so a page a day is plenty. It is the best first book of Buddhist scripture.
+Miguel de Unamuno|Start with the short novel San Manuel Bueno, Martyr, about a priest who cannot believe. Then Mist, where a character argues with his author, and The Tragic Sense of Life.
+John Keats|Start with the odes of 1819: To a Nightingale, On a Grecian Urn and To Autumn. Then read the letters, which are as good as the poems.
+Fernando Pessoa|Start with The Book of Disquiet, opened anywhere; it is a diary of fragments with no right order. Then the poems he wrote as Alberto Caeiro, the plainest of his invented poets.
+The Qur'an|Start with the opening prayer, Al-Fatihah, and the short chapters near the end, which are the earliest and most lyrical. A translation with notes helps, and so does hearing it recited.
+Kabir|Start with Songs of Kabir, in Tagore's version: a hundred short poems. Read one or two aloud. Newer translations from the Hindi show a rougher, funnier poet.
+Haruki Murakami|Start with Norwegian Wood if you like a love story, or Kafka on the Shore if you like talking cats. What I Talk About When I Talk About Running is a short way to meet the man.
+Nikos Kazantzakis|Start with Zorba the Greek, full of dancing, food and argument. Then Report to Greco, the story of his own search, written at the end of his life.
+Sir Thomas Browne|Start with the last chapter of Urn Burial, a few pages on death and forgetting in some of the grandest prose in English. Then Religio Medici, his gentle statement of faith.
+Thomas Hardy|Start with Far from the Madding Crowd, the sunniest of the novels, before Tess of the d'Urbervilles. For the poems, read the ones he wrote for his wife Emma in 1912 and 1913.
+Victor Hugo|Start with Les Misérables, and feel free to skim Waterloo and the sewers the first time. The Last Day of a Condemned Man is very short and just as fierce.
+Erich Fromm|Start with The Art of Loving, a small book that treats love as something you practise. Then Escape from Freedom, on why people give their freedom away.
+Samuel Beckett|Start with Waiting for Godot, seen or heard if you can: it is far funnier aloud. Then the short, late piece Company, and Molloy when you want the novels.
+T. S. Eliot|Start with The Love Song of J. Alfred Prufrock, read aloud. Then The Waste Land, once for the sound before looking at any notes, and Four Quartets when you want something quieter.
+Zhuangzi|Start with the first chapters, called the Inner Chapters: the great bird, the useless tree, the cook and the butterfly dream. Read them as stories, and laugh when they are funny.
+Lucretius|Start with Book One of On the Nature of Things and its hymn to Venus, then the end of Book Three, on why death is nothing to us. A verse translation keeps the music.
+Samuel Johnson|Start with Rasselas, a short tale about looking for happiness, then a few essays from The Rambler. Boswell's Life of Johnson is where you hear him talk.
+Thomas Mann|Start with Death in Venice or Tonio Kröger, both short. Then Buddenbrooks, the story of a family going down, and The Magic Mountain when you have a long winter.
+Hannah Arendt|Start with Men in Dark Times, her portraits of people she admired, or Eichmann in Jerusalem, her most argued-over book. The Human Condition is the one to grow into.
+Henri-Frédéric Amiel|Start anywhere in the Journal Intime, a private diary of nearly seventeen thousand pages, read today in selections. A few entries at bedtime is about right.
+Miyamoto Musashi|Start with the Dokkōdō, twenty-one short rules he set down shortly before his death. Then The Book of Five Rings, which is about the sword and about paying attention.
+Sappho|Start with the one poem that survives whole, the Hymn to Aphrodite, then 'He seems to me equal to the gods'. A translation that shows the gaps lets you see how little we have.
+William Hazlitt|Start with the essay On Going a Journey, then On the Pleasure of Hating and My First Acquaintance with Poets. He writes the way a good talker talks.
+G. K. Chesterton|Start with the Father Brown stories, or The Man Who Was Thursday, a thriller that turns into a dream. For the essays, try On Running After One's Hat.
+Joseph Campbell|Start with The Power of Myth, a long conversation with Bill Moyers that you can also watch. Then The Hero with a Thousand Faces.
+Virginia Woolf|Start with A Room of One's Own, or the essay Street Haunting, a walk across London to buy a pencil. Then Mrs Dalloway, a single day in June.
+Dante Alighieri|Start with Inferno in a modern translation with notes, one canto a day. Don't stop there: Purgatorio is the most human part, and people who go on are always glad.
+John Ruskin|Start with Unto This Last, four short essays on work and wealth that changed Gandhi's life. Then the chapter The Nature of Gothic from The Stones of Venice.
+Georg Christoph Lichtenberg|Start anywhere in The Waste Books, his notebooks of jokes, doubts and observations. Most entries are a line or two long. Keep a pencil by you.
+Jean-Jacques Rousseau|Start with Reveries of the Solitary Walker, his last and gentlest book, above all the Fifth Walk, on lying in a drifting boat. Then the Confessions.
+Michelangelo|Start with the sonnets to Vittoria Colonna and Tommaso Cavalieri, in a selection. Then his letters, full of money troubles, sore eyes and family quarrels.
+Thomas Traherne|Start with Centuries of Meditations, short numbered paragraphs that were lost for two hundred years. The Third Century, on seeing the world as a child, is the most loved.
+Augustine|Start with the Confessions. Books One to Nine tell his life, stolen pears and all; Book Eleven has the famous pages on time. Choose a modern translation.
+Albert Einstein|Start with Ideas and Opinions, a collection of short pieces and letters. For the physics, his own little book Relativity was written for people without the mathematics.
+Carl Sagan|Start with Cosmos, the book or the series. Then Pale Blue Dot, and The Demon-Haunted World, on how to think clearly when someone wants to fool you.
+Francis Bacon|Start with the Essays, most only two or three pages: Of Studies, Of Friendship and Of Gardens. New Atlantis is his unfinished story of an island run by scientists.
+John Donne|Start with the love poems The Good-Morrow, The Sun Rising and A Valediction: Forbidding Mourning. Then the Holy Sonnets, and Meditation XVII, where the bell tolls.
+Mikhail Lermontov|Start with A Hero of Our Time, a short novel of five linked stories about a man who is bored by his own charm. Then a handful of the poems, such as The Sail.
+Rudyard Kipling|Start with Kim, his best novel, or the Just So Stories, read aloud. For grown-up stories, try The Gardener and They, both about loss.
+Simone de Beauvoir|Start with Memoirs of a Dutiful Daughter, the story of how she got away. Then the introduction to The Second Sex, and A Very Easy Death, on losing her mother.
+Thich Nhat Hanh|Start with Peace Is Every Step, made of short chapters you can use the same day. The Miracle of Mindfulness has the exercises, and washing the dishes.
+Aristotle|Start with Books Eight and Nine of the Nicomachean Ethics, on friendship: clear, practical and warm. Then Book One, on happiness. The Poetics is short, and good for anyone who tells stories.
+Friedrich Hölderlin|Start with the short poem Half of Life, fourteen lines, half summer and half winter. Then Bread and Wine, and Hyperion, a novel in letters.
+Iris Murdoch|Start with The Bell, or The Sea, the Sea, about a vain man by the sea who can't let go. The Sovereignty of Good holds her philosophy in three essays.
+Knut Hamsun|Start with Hunger, a young writer starving in Oslo, startlingly modern for 1890, then Pan. He later supported the Nazis, which is worth knowing as you read.
+Saadi|Start with the Gulistan, short tales with a verse to close each one: kings, dervishes and cheeky boys. Open it anywhere and read three at a time.
+Ernest Becker|Start with The Denial of Death, which argues that much of what we do is a way of not thinking about dying. Read it slowly, and in daylight.
+Mark Twain|Start with Adventures of Huckleberry Finn, or The Diaries of Adam and Eve if you want something short that ends beautifully. Life on the Mississippi is his own youth.
+Alfred, Lord Tennyson|Start with Ulysses, Tears, Idle Tears and Crossing the Bar. In Memoriam, written over seventeen years for a friend who died young, can be read a section a day.
+Anaïs Nin|Start with the first published volume of The Diary of Anaïs Nin, set in Paris in the early 1930s. Her diaries are her real life's work.
+Federico García Lorca|Start with Gypsy Ballads, or the Lament for Ignacio Sánchez Mejías, on the death of a bullfighter. Of the plays, begin with Blood Wedding.
+Leonardo da Vinci|Start with his notebooks, in the Library: jottings on water, birds, shadow and painting, in no order at all. Read a page, then look at one of the drawings.
+Rollo May|Start with The Courage to Create, short and drawn from lectures. Then Man's Search for Himself, on feeling empty and what to do about it.
+Petrarch|Start with a selection of the sonnets to Laura, reading the ones from after her death as well. His letter on climbing Mont Ventoux is a few pages long and very alive.
+Simone Weil|Start with Gravity and Grace, short notes put together by a friend after her death. Then Waiting for God, whose essay on school studies is really about attention.
+Susan Sontag|Start with On Photography, or the later and shorter Regarding the Pain of Others. The essay Notes on 'Camp' shows how much fun she could be.
+Toni Morrison|Start with Song of Solomon or Sula if you'd like a way in, then Beloved, her masterpiece. Her Nobel Lecture is short, and you can hear her read it.
+Ursula K. Le Guin|Start with A Wizard of Earthsea, or The Left Hand of Darkness if you prefer other planets. The short story The Ones Who Walk Away from Omelas takes ten minutes and stays for years.
+Henri Bergson|Start with Laughter, a short book on why things are funny. Then An Introduction to Metaphysics, a brief essay with his main idea about time in it.
+Irvin Yalom|Start with Love's Executioner, ten true tales from therapy that read like short stories. Staring at the Sun is his book on the fear of death.
+Milan Kundera|Start with The Unbearable Lightness of Being, then The Book of Laughter and Forgetting. The Art of the Novel explains, in short essays, what he was up to.
+Omar Khayyam|Start with FitzGerald's Rubáiyát, about a hundred four-line verses, which is as much his poem as Khayyam's. Then a plainer modern translation, to see the difference.
+Sun Tzu|Start with The Art of War, which has thirteen very short chapters and can be read in an evening. Read it for the parts about not fighting.
+William Wordsworth|Start with Lines Composed a Few Miles above Tintern Abbey, then the first two books of The Prelude, on his boyhood: the skating, and the stolen boat.
+Cicero|Start with On Old Age and On Friendship, two short dialogues that still sound like good company. His letters show the worried man behind the speeches.
+Emily Dickinson|Start with a selection of fifty or so poems, one or two a day. Try 'Hope is the thing with feathers', 'Because I could not stop for Death' and 'I dwell in Possibility'.
+Horace|Start with the Odes in a good modern translation: 'seize the day' is Book One, number eleven, and only eight lines. Then the Satire about the town mouse and the country mouse.
+Italo Calvino|Start with Invisible Cities, tiny chapters in which Marco Polo describes cities to Kublai Khan. Then The Baron in the Trees, about a boy who climbs up and never comes down.
+Ludwig Wittgenstein|Start with Culture and Value, his scattered remarks on music, faith and work. A good life of him, such as Ray Monk's, makes the harder books much easier to enter.
+Robert Burton|Start by dipping: The Anatomy of Melancholy was made for it. Try the pages on idleness and solitude, and his long preface as Democritus Junior.
+C. P. Cavafy|Start with Ithaka, Waiting for the Barbarians and The God Abandons Antony. There are only 154 poems in his own collection, so you can come to know them all.
+Sigmund Freud|Start with The Psychopathology of Everyday Life, on slips and forgetting, or the brief essay On Transience. Civilization and Its Discontents is short, too, and darker.
+Baltasar Gracián|Start with The Art of Worldly Wisdom: three hundred maxims, each a short paragraph. One a day will last you most of a year.
+Czesław Miłosz|Start with the poems Gift, Encounter and A Song on the End of the World. Then The Captive Mind, on how clever people talk themselves into obeying.
+E. M. Cioran|Start with The Trouble with Being Born, aphorisms so bleak that they turn funny. Take them in small doses, on a good day.
+Homer|Start with The Odyssey in a modern translation; it is an adventure story, and it moves. Then The Iliad, and look out for Book Twenty-Four, where Priam comes to ask for his son.
+Richard Feynman|Start with Surely You're Joking, Mr. Feynman!, his stories about safes, drums and radios. Then Six Easy Pieces for the physics.
+Voltaire|Start with Candide, which you can read in an afternoon. Then the Philosophical Dictionary, short entries in alphabetical order, best opened at random.
+W. B. Yeats|Start with The Lake Isle of Innisfree, When You Are Old and The Wild Swans at Coole. Then the later, tougher poems: Easter, 1916, The Second Coming and Sailing to Byzantium.
+Yoshida Kenkō|Start with Essays in Idleness, 243 passages, some of one line and some of a few pages. Number 137, on seeing the blossom when it has fallen, is the heart of it.
+Boethius|Start with The Consolation of Philosophy, written in prison: Philosophy comes to his bedside as a woman and argues him out of despair. The first two books are the easiest.
+Elizabeth Barrett Browning|Start with Sonnets from the Portuguese, forty-four love poems, and the letters that she and Robert Browning wrote before they eloped. Then Aurora Leigh, a novel in verse.
+James Joyce|Start with Dubliners, and with its last story, The Dead. Then A Portrait of the Artist as a Young Man. Leave Ulysses until you have a friend to read it with.
+José Saramago|Start with Blindness, in which a whole city loses its sight. The full stops are few, but the voice soon carries you. Death with Interruptions is lighter.
+Novalis|Start with Hymns to the Night, six short pieces written after the death of the girl he was engaged to. Then the fragments called Pollen.
+Angelus Silesius|Start with a selection from The Cherubinic Wanderer: rhymed couplets, two lines each. 'The rose is without why' is the one to begin with.
+Charles Bukowski|Start with the novel Post Office, or the collection The Pleasures of the Damned, chosen from all his poems. He is rude on purpose, and tender when he thinks no one is looking.
+James Baldwin|Start with the essay Notes of a Native Son, on his father's funeral, then The Fire Next Time. Of the novels, Go Tell It on the Mountain or Giovanni's Room.
+Jorge Luis Borges|Start with the stories in Ficciones: The Library of Babel, Funes the Memorious and The Garden of Forking Paths. Each is only a few pages, and larger inside.
+Neil deGrasse Tyson|Start with Astrophysics for People in a Hurry, a dozen short chapters. If you like it, his series Cosmos carries on where Carl Sagan's left off.
+Viktor Frankl|Start with Man's Search for Meaning. The first half tells what he saw in the camps, and the second what he made of it. It can be read in a day.
+W. G. Sebald|Start with The Emigrants, four lives told quietly with old photographs, or The Rings of Saturn, a walk along the Suffolk coast. Austerlitz is the great one.
+Attar|Start with The Conference of the Birds, in which the birds set out to find their king. Read it for the little stories that the hoopoe tells along the way.
+Gustave Flaubert|Start with Madame Bovary, or A Simple Heart, the short tale of a servant and her parrot. His letters to George Sand are wonderful company.
+Robert Frost|Start with Stopping by Woods on a Snowy Evening, Mending Wall and The Road Not Taken, reading the last one twice: it is slyer than it looks. Then the long poem Home Burial.
+Therigatha|Start with the short poems at the beginning and Ambapali's poem on growing old. They are by early Buddhist nuns, and among the oldest poems by women anywhere.
+Wisława Szymborska|Start with the poems The End and the Beginning, Cat in an Empty Apartment and Possibilities. Her Nobel Lecture, on saying 'I don't know', takes ten minutes.
+Gabriel García Márquez|Start with Chronicle of a Death Foretold, short and gripping, or Love in the Time of Cholera. Then One Hundred Years of Solitude, with the family tree marked.
+Gaston Bachelard|Start with The Poetics of Space, and with its chapters on drawers, nests and corners. You can read it in any order, ideally in a house you are fond of.
+Gerard Manley Hopkins|Start with Pied Beauty, God's Grandeur and Spring and Fall, and say them aloud: he wrote for the ear. The dark sonnets come from a very low time, and are among his best.
+Jean-Paul Sartre|Start with the lecture Existentialism Is a Humanism, or the play No Exit, where hell is other people. Words, about his childhood, is short and very funny.
+John Milton|Start with the first two books of Paradise Lost, read aloud, and don't stop for every name. The sonnet on his blindness is fourteen lines, and Lycidas is a lament for a friend.
+John of the Cross|Start with the poem The Dark Night, eight short stanzas about slipping out of the house by night to meet someone. His own long commentary on it can come later.
+Plutarch|Start with the paired Lives of Alexander and Caesar, or Antony, which Shakespeare used. Then the essay On Contentedness of Mind, and his letter to his wife on the death of their daughter.
+Sutta Nipata|Start with the Discourse on Loving-kindness, the Metta Sutta, and the Rhinoceros verses on walking alone. They are thought to be among the oldest of the Buddha's teachings.
+Annie Dillard|Start with Pilgrim at Tinker Creek, a year of looking hard at one valley in Virginia. For something short, the essay Total Eclipse, or The Writing Life.
+Immanuel Kant|Start with the short essay What Is Enlightenment?, a few plain pages. Then the Groundwork of the Metaphysics of Morals. Leave the Critiques until you have a guide.
+Martin Buber|Start with Tales of the Hasidim, tiny stories of rabbis and their pupils. The Way of Man is a few dozen pages long. Then I and Thou, slowly.
+Paul Celan|Start with Death Fugue, and then the short speech he gave in Bremen, on language that went through the darkness. Read the late poems a few at a time.
+Georg Büchner|Start with Woyzeck, a play in short fierce scenes left unfinished when he died at twenty-three, or Lenz, a story about a mind coming apart in the mountains.
+Hafiz|Start with a translation made from the Persian, such as Gertrude Bell's or Dick Davis's, since many popular 'Hafiz' poems are modern inventions. In Iran, people open him at random for advice.
+Percy Bysshe Shelley|Start with Ozymandias, Ode to the West Wind and To a Skylark. Then Adonais, his elegy for Keats, and A Defence of Poetry.
+The Bhagavad Gita|Start with Chapters One and Two: Arjuna puts down his bow, and Krishna begins to answer. It has eighteen short chapters; choose a translation with brief notes.
+The Upanishads|Start with the Katha, in which a boy goes to the house of Death and asks him questions. Then the Isha, which is only a page or two, and the salt in the water in the Chandogya.
+Marina Tsvetaeva|Start with the early Poems to Blok and Poem of the End, about a last walk through Prague. Earthly Signs, her diary of the Moscow famine, shows how she lived.
+Mary Oliver|Start with Wild Geese and The Summer Day. Devotions is the selection she made herself from her whole life's work. Upstream collects the essays.
+Psalms|Start with 23, 121 and 139 for comfort, 22 and 88 for the dark, and 104 for the whole of creation. They were made to be said aloud or sung.
+Rebecca Solnit|Start with A Field Guide to Getting Lost, or Wanderlust, her history of walking. Hope in the Dark is the short one to read when the news is bad.
+Charles Dickens|Start with A Christmas Carol, then Great Expectations, his best-made novel. They came out in instalments, so there is nothing wrong with a chapter or two a night.
+La Rochefoucauld|Start anywhere in the Maxims: a few hundred sentences, each a small sting. Five at a time is enough, and it is best not to apply them to friends.
+Luigi Pirandello|Start with Six Characters in Search of an Author, a play in which the characters walk in on a rehearsal. Then The Late Mattia Pascal, about a man reported dead.
+Teresa of Ávila|Start with the Life, written because her confessors asked for it, and full of humour and self-reproach. Then The Interior Castle, with its seven sets of rooms.
+Thomas Merton|Start with New Seeds of Contemplation, short chapters on silence and the self. The Seven Storey Mountain tells how he came to be a monk.
+Tomas Tranströmer|Start with a selected poems, such as The Great Enigma. Try Allegro and The Half-Finished Heaven. He wrote very little, and you can read all of it.
+V. S. Naipaul|Start with Miguel Street, funny linked stories of Port of Spain, then A House for Mr Biswas, the great novel about wanting a roof of one's own.
+Vasily Rozanov|Start with Solitaria, a book of scraps and thoughts jotted down in cabs, in bed and on the soles of his slippers. Read with care, for some of his views, on Jews above all, are ugly.
+C. S. Lewis|Start with The Screwtape Letters, advice from a senior devil to a junior one. A Grief Observed is a short, raw notebook, written after his wife's death.
+Clarice Lispector|Start with The Hour of the Star, her last and shortest novel, about a poor typist in Rio. Then the short stories, before the strange Água Viva.
+Antoine de Saint-Exupéry|Start with The Little Prince, and read it again if you only knew it as a child. Then Wind, Sand and Stars, about flying the mail and nearly dying in the desert.
+Pablo Neruda|Start with Twenty Love Poems and a Song of Despair, written at nineteen. Then the Elemental Odes, to socks, onions and salt.
+Stefan Zweig|Start with Chess Story, his last, which takes an evening. Then Letter from an Unknown Woman, and The World of Yesterday, a farewell to the Europe he had known.
+Dag Hammarskjöld|Start with Markings, the notebook found after his death, which never mentions that he ran the United Nations. It is best read a page at a time.
+George Herbert|Start with Love (III), 'Love bade me welcome', then The Collar and The Pulley. The poems are short, and quieter than they look.
+Gustavo Adolfo Bécquer|Start with the Rimas, brief love poems that Spanish schoolchildren know by heart. Then the Leyendas, ghostly tales for a dark evening.
+Jane Austen|Start with Pride and Prejudice, and then Persuasion, the last and tenderest. Emma is the cleverest of them, and is even better the second time.
+Leonard Cohen|Start with the songs: Suzanne, Anthem and Famous Blue Raincoat. Then Book of Longing, the poems and drawings of his years on the mountain.
+Ecclesiastes|Start at the first line and go on to the end; it has twelve short chapters. 'A time to be born, and a time to die' is in the third, and the best advice is in the ninth.
+Epicurus|Start with the Letter to Menoeceus, three or four pages on how to live without fear. Then the Principal Doctrines, forty short sayings. Hardly anything else survives.
+Han Shan|Start with a small selection of the Cold Mountain Poems; Gary Snyder's has twenty-four. They were written, the story goes, on rocks, trees and walls.
+Joseph Joubert|Start with a short selection of his notebooks, such as Paul Auster's. He never wrote a book, only these perfectly made sentences on the way to one.
+Lev Shestov|Start with All Things Are Possible, brief paragraphs against certainty of every sort. Then Athens and Jerusalem, his last large book.
+Miguel de Cervantes|Start with Don Quixote in a lively modern translation, and read it as the comedy it is. The Second Part, written ten years later, is wiser than the first.
+Samuel Taylor Coleridge|Start with The Rime of the Ancient Mariner, aloud and at night. Then Frost at Midnight, written beside his sleeping son, and Kubla Khan.
+Anna Akhmatova|Start with Requiem, a few pages written for the women who queued outside the prison with her. Then the short early love poems.
+J. R. R. Tolkien|Start with The Hobbit, then The Lord of the Rings. Leaf by Niggle, a short story about a painter and one tree, says most about the man himself.
+Mikhail Bulgakov|Start with The Master and Margarita, in which the devil comes to Moscow with a large cat. Heart of a Dog is short, and very funny until it isn't.
+Neil Gaiman|Start with Coraline, a short and properly frightening tale, or The Graveyard Book. Neverwhere is a good way into the novels for grown-ups.
+Ocean Vuong|Start with On Earth We're Briefly Gorgeous, a novel written as a letter to a mother who can't read. Then the poems of Night Sky with Exit Wounds.
+Wendell Berry|Start with the poem The Peace of Wild Things, then Jayber Crow, a novel told by a village barber. His essays are gathered in The World-Ending Fire.
+August Strindberg|Start with Miss Julie, a play that takes one midsummer night in a kitchen. Then A Dream Play, and Inferno, his strange account of a breakdown.
+George Gissing|Start with The Private Papers of Henry Ryecroft, a tired writer's four seasons in Devon with his books. New Grub Street is the great novel about writing for money.
+J. Krishnamurti|Start with Freedom from the Known, a short book taken from his talks. You can also watch or listen to him, which gives a better idea of the pauses.
+John Steinbeck|Start with Of Mice and Men or Cannery Row, both short. Then The Grapes of Wrath, and East of Eden, which he considered his real book.
+Matthew Arnold|Start with Dover Beach, his one unforgettable poem, then The Buried Life and The Scholar-Gipsy.
+Seamus Heaney|Start with Digging, Mid-Term Break and Postscript, which is about being caught off guard by swans. Then his translation of Beowulf.
+Umberto Eco|Start with The Name of the Rose, a murder story in a monastery, and let the Latin wash over you. The essays in How to Travel with a Salmon are very funny.
+Virgil|Start with Books Two, Four and Six of the Aeneid: the fall of Troy, Dido, and the underworld. Then the Georgics, on farming, with the bees in Book Four.
+Aldous Huxley|Start with Brave New World, then Island, his picture of a good society, written thirty years later. The Doors of Perception is a short account of one afternoon.
+Emily Brontë|Start with Wuthering Heights in a week of bad weather. Then the poems, No Coward Soul Is Mine and Remembrance first.
+Heraclitus|Start with the Fragments: about a hundred and thirty sentences are all that we have. Read them in an hour, and then for the rest of your life.
+Mary Shelley|Start with Frankenstein, begun when she was eighteen, and forget the films: the creature talks, and talks well. The Last Man is set in a world emptied by plague.
+Mencius|Start with the well-known passages: the child about to fall into a well, Ox Mountain, and the man who pulled up his rice shoots to help them grow.
+Octavio Paz|Start with The Labyrinth of Solitude, on Mexico and masks, and then Sunstone, one long circling poem of 584 lines, a number taken from the Aztec calendar.
+Paul Verlaine|Start with Chanson d'automne, 'Il pleure dans mon coeur' and Clair de lune, and listen to the French if you can: the sound is the point.
+Sophocles|Start with Antigone, short and still argued over, then Oedipus the King. Philoctetes, about a wounded man left on an island, is less known and very moving.
+The Cloud of Unknowing|Start with the first seven chapters, which are very short, as they all are. An unknown English priest of the fourteenth century is writing to a young friend about prayer.
+Boris Pasternak|Start with Doctor Zhivago, and don't skip the poems at the end. My Sister, Life is the early book of poems that made his name.
+George Bernard Shaw|Start with Pygmalion, the play behind My Fair Lady, then Major Barbara or Saint Joan. Read the prefaces afterwards; they are sometimes as long as the plays.
+Martin Heidegger|Start with the lecture Building Dwelling Thinking, or The Question Concerning Technology, before Being and Time. He joined the Nazi party in 1933, which his readers still have to reckon with.
+Chamfort|Start with a selection of his Maxims and Anecdotes. He was the wittiest guest at the old court, and then sided with the Revolution. A page or two is a good dose.
+Héloïse|Start with her first two letters to Abelard, written from the convent, which are among the frankest love letters ever sent. Read his History of My Calamities just before them.
+Ivan Goncharov|Start with Oblomov, whose hero takes a very long time to get out of bed. The chapter Oblomov's Dream, about his childhood, can be read alone.
+Jack Gilbert|Start with The Great Fires, then Refusing Heaven. Try A Brief for the Defense, on being glad in spite of everything, and Failing and Flying.
+Jean de La Bruyère|Start with the Characters, brief sketches of people at the court of Louis XIV: the absent-minded man, the glutton, the collector of tulips. You will know several of them.
+Paul Tillich|Start with The Shaking of the Foundations, a book of sermons, and in it 'You Are Accepted'. Then The Courage to Be.
+Proverbs|Start with Chapter Ten, where the short sayings begin, and read a chapter a day: there are thirty-one, one for each day of a long month.
+Walker Percy|Start with The Moviegoer, about a stockbroker in New Orleans who is on a search. Lost in the Cosmos is a self-help book that makes fun of self-help books.
+Alan Watts|Start with The Wisdom of Insecurity, a short book on living in the present. Then The Way of Zen. His recorded talks are the best way to hear how he laughed.
+Derek Walcott|Start with Love After Love and Sea Grapes, then The Schooner Flight. His Nobel Lecture, The Antilles, is a fine piece about home. Omeros is the long voyage.
+Fyodor Tyutchev|Start with Silentium!, on why no one can quite say what they feel, then the poems of night and spring storms. They are short, and there aren't many.
+Aleksandr Solzhenitsyn|Start with One Day in the Life of Ivan Denisovich, a single day in a camp, read in an evening. Then Cancer Ward, before The Gulag Archipelago.
+Alexander Pushkin|Start with The Queen of Spades, a perfect short story, and then Eugene Onegin, a novel in verse, in a rhymed translation. Russians will tell you that he can't be translated.
+Chinua Achebe|Start with Things Fall Apart, short and clear, then Arrow of God, which he thought more of himself. The essays are gathered in Hopes and Impediments.
+José Ortega y Gasset|Start with On Love, essays you can read one by one, then The Revolt of the Masses. He wrote for newspapers, and it shows in the best way.
+Maurice Maeterlinck|Start with The Life of the Bee, natural history written by a poet. The Treasure of the Humble has his essay on silence, and The Blue Bird is a play for children and others.
+Po Chü-i|Start with Arthur Waley's translations: poems about baldness, naps, his small daughter and old friends. He is said to have tried his lines out on an old woman, and changed what she didn't understand.
+Ralph Ellison|Start with the prologue to Invisible Man, a man in a cellar with 1,369 light bulbs, and you will want to go on. Shadow and Act holds the essays on jazz and writing.
+Robert Musil|Start with The Confusions of Young Törless, a short novel about a boarding school. The Man Without Qualities is long and unfinished, and can be read for its sentences.
+Thomas Bulfinch|Start with The Age of Fable, the Greek and Roman myths told plainly so that poems and paintings make sense. Read a chapter whenever a name puzzles you.
+W. H. Auden|Start with Lullaby, Musée des Beaux Arts and As I Walked Out One Evening. Then the essays in The Dyer's Hand, and his choice of other people's lines, A Certain World.
+Charlotte Brontë|Start with Jane Eyre, in which a plain governess says exactly what she thinks. Villette, lonelier and stranger, is the one that many readers love best in the end.
+Italo Svevo|Start with Zeno's Conscience, also called Confessions of Zeno, beginning with the chapter about his last cigarette, of which there are a great many.
+Joseph Brodsky|Start with Watermark, a short book about Venice in winter. Then the essay In a Room and a Half, on his parents, from Less Than One.
+Kamo no Chōmei|Start with An Account of My Hut, about twenty pages: fires, an earthquake, a famine, and then a tiny house in the hills. It was written in 1212.
+Karl Jaspers|Start with Way to Wisdom, twelve talks that he gave on the radio. The Question of German Guilt is brief, and still useful wherever a country has something to face.
+Meister Eckhart|Start with a small selection of the German sermons, which he preached to ordinary people. Look for the one on Martha and Mary, where Martha comes off better.
+Nikolai Gogol|Start with The Overcoat and The Nose, two short stories set in St Petersburg. Then Dead Souls, a comic journey to buy up peasants who no longer exist.
+Stendhal|Start with The Red and the Black, about a carpenter's son who means to get on. Then The Charterhouse of Parma, written in about seven weeks.
+Douglas Adams|Start with The Hitchhiker's Guide to the Galaxy, the book or the radio series, which came first. Last Chance to See, about animals nearly gone, was the one he was proudest of.
+Honoré de Balzac|Start with Father Goriot, set in a shabby Paris boarding house, and then Eugénie Grandet. There are around ninety more, and the same people keep turning up.
+James Allen|Start with As a Man Thinketh, a very small book that takes about an hour. If you like it, he wrote others in the same vein; this is the one that lasted.
+Martin Luther King Jr.|Start with the Letter from Birmingham Jail, then Strength to Love, his sermons. Listen to the last speech, I've Been to the Mountaintop, as well as the famous one.
+Nikolai Berdyaev|Start with his autobiography, Dream and Reality, and then Slavery and Freedom. He repeats himself like someone thinking aloud, so you can dip.
+Ovid|Start with the Metamorphoses, and with stories that you half know: Echo and Narcissus, Orpheus, Baucis and Philemon. Each is a few pages. Then his sad letters from exile.
+Willa Cather|Start with My Ántonia, about a girl on the Nebraska prairie. Then Death Comes for the Archbishop, and A Lost Lady, which is very short.
+William Faulkner|Start with As I Lay Dying, a family taking their mother to be buried, or the story A Rose for Emily. Then The Sound and the Fury, and don't worry about being lost.
+Ben Okri|Start with The Famished Road, about a spirit child who decides to stay. Astonishing the Gods is a short fable, and A Way of Being Free holds the essays.
+Euripides|Start with Medea or The Bacchae, both quick and terrifying. The Trojan Women, about what is left after a victory, has never been out of date.
+Julia Cameron|Start with The Artist's Way and its two habits: three pages by hand every morning, and an outing by yourself every week. You can begin tomorrow.
+Mahatma Gandhi|Start with his autobiography, The Story of My Experiments with Truth, told in short chapters and unsparing about himself. Hind Swaraj is his early argument, in the form of a dialogue.
+Pierre Teilhard de Chardin|Start with Hymn of the Universe, which opens with The Mass on the World, written in a desert without bread or wine. The Phenomenon of Man is the big argument.
+Vladimir Nabokov|Start with Speak, Memory, his memoir of a vanished Russia, or Pnin, a tender comic novel. Then Pale Fire, a poem with very odd footnotes.
+Charles Darwin|Start with The Voyage of the Beagle, a young man's travel book, or the short Autobiography he wrote for his children. Then the last chapter of On the Origin of Species.
+Hans Christian Andersen|Start with The Snow Queen, The Little Mermaid and The Steadfast Tin Soldier in a full translation. The Shadow is his best story for grown-ups.
+Osip Mandelstam|Start with a selection that has 'Tristia' and the Voronezh poems in it. Then Hope Against Hope, the memoir by his wife Nadezhda, who kept his poems by learning them by heart.
+Ernest Hemingway|Start with the short stories Hills Like White Elephants and A Clean, Well-Lighted Place. Then The Old Man and the Sea, or A Moveable Feast, about being poor in Paris.
+Julian of Norwich|Start with the short version of Revelations of Divine Love, and the pages about the hazelnut. It is the earliest surviving book in English known to be by a woman.
+Henry James|Start with The Turn of the Screw or Daisy Miller, both short, then The Portrait of a Lady. The late novels are splendid, and are best left for later.
+Laurence Sterne|Start with A Sentimental Journey, which is short, then Tristram Shandy, whose hero takes several volumes to get born. Don't look for the plot.
+Richard Jefferies|Start with The Story of My Heart, a short and burning book about lying on a hill under the sky. Bevis is the one about being a boy.
+Arthur Rimbaud|Start with The Drunken Boat, then A Season in Hell. He had written it all by about twenty-one, and then he stopped.
+Bertrand Russell|Start with The Conquest of Happiness, sensible and funny, then The Problems of Philosophy, still the friendliest introduction there is.
+E. M. Forster|Start with A Room with a View, light and sunny, then Howards End and A Passage to India. The Machine Stops, a story from 1909, foresees our screens.
+Eugène Ionesco|Start with The Bald Soprano, a play made out of phrase-book sentences, then Rhinoceros, in which a whole town turns into them, one by one.
+Frederick Douglass|Start with the Narrative of the Life of Frederick Douglass, about a hundred pages. Then the speech What to the Slave Is the Fourth of July?
+John Stuart Mill|Start with On Liberty, and its second chapter, on letting others speak. Then the chapter in his Autobiography about a breakdown, and what Wordsworth did for him.
+Lord Byron|Start with She Walks in Beauty and So We'll Go No More a Roving, then the first canto of Don Juan, which is much funnier than people expect.
+Philip Larkin|Start with The Trees, The Whitsun Weddings and An Arundel Tomb. High Windows, the last collection, is a slim book. Required Writing has the grumpy, very good prose.
+Sa'di|Start with the Gulistan, or Rose Garden: short tales, each closed with a verse. The Bustan, his other great book, tells its stories in poetry.
+Samuel Smiles|Start with Self-Help, and dip into it for the lives: potters, engineers and gardeners who kept at it. It came out in 1859 and gave the whole shelf its name.
+Thomas à Kempis|Start with Book One of The Imitation of Christ, short chapters of plain advice for people who live close together. A page a day is how it has always been read.
+Ambrose Bierce|Start with The Devil's Dictionary, opened at any letter. Then the story An Occurrence at Owl Creek Bridge, which takes twenty minutes, and mind the ending.
+Christina Rossetti|Start with Remember, Up-Hill and 'In the bleak midwinter'. Then Goblin Market, a strange long poem about two sisters and some fruit.
+F. Scott Fitzgerald|Start with The Great Gatsby, and read the last page twice. Then the story Babylon Revisited, and The Crack-Up, essays about going to pieces.
+Gabriel Marcel|Start with the essay On the Ontological Mystery, or Homo Viator, on hope. Being and Having is a diary of ideas, good for dipping.
+John Muir|Start with My First Summer in the Sierra, the journal of a young man minding sheep. Then Stickeen, a short tale of a glacier and a small dog.
+José Martí|Start with the Simple Verses, some of which you'll know from the song Guantanamera. Then the essay Our America, only a few pages long.
+Li Po|Start with Drinking Alone by Moonlight, Quiet Night Thought and The River-Merchant's Wife, in Ezra Pound's version. Read them next to Tu Fu, who was his friend.
+Maya Angelou|Start with I Know Why the Caged Bird Sings, the first of seven memoirs. Then the poems Still I Rise and Phenomenal Woman, which should be heard in her own voice.
+Muhammad Ali|Start by watching him: the interviews of the 1960s and 70s, and the film When We Were Kings. Then The Soul of a Butterfly, written late, with his daughter Hana.
+Nathaniel Hawthorne|Start with the short stories Young Goodman Brown and Wakefield, about a man who moves one street away for twenty years. Then The Scarlet Letter.
+Nelson Mandela|Start with Long Walk to Freedom, his own account, begun in secret on Robben Island. His statement from the dock in 1964 is the speech to read first.
+Sara Teasdale|Start with There Will Come Soft Rains and Barter. Flame and Shadow is the collection to read through: short, clear poems that could be sung.
+Terry Pratchett|Start with Guards! Guards!, Mort or Wyrd Sisters rather than the very first Discworld book. For younger readers, and everybody else, The Wee Free Men.
+William Makepeace Thackeray|Start with Vanity Fair, and enjoy Becky Sharp. He called it a novel without a hero. It came out in monthly parts, so take your time.
+John O'Donohue|Start with Anam Cara, on friendship and the Celtic world, or To Bless the Space Between Us, blessings for particular days. Hearing him speak is a treat.
+Kurt Vonnegut|Start with Slaughterhouse-Five or Cat's Cradle, both short and quick. A Man Without a Country gathers the late essays, Uncle Alex included.
+Ryōkan|Start with One Robe, One Bowl, a small book of his poems in translation: rain on the hut, playing ball with children, and a thief who left the moon behind.
+Dionne Brand|Start with A Map to the Door of No Return, part memoir and part search. Then the novel What We All Long For, set in Toronto, or the poems of Land to Light On.
+Friedrich Schiller|Start with the Ode to Joy, with Beethoven playing, then the play Mary Stuart, in which two queens finally meet. The letters on aesthetic education come later.
+George Santayana|Start with Soliloquies in England, short pieces from the years of the First World War. Then his memoir Persons and Places.
+Henrik Ibsen|Start with A Doll's House, and its famous door. Then An Enemy of the People, and Hedda Gabler. They are quick to read, and better still on a stage.
+Ikkyū|Start with a small selection of his poems, such as Crow with No Mouth. He was a Zen master who preferred taverns to abbots, and he said so.
+Isaiah|Start with Chapter Forty, 'Comfort ye, comfort ye my people', and read on for a while. Handel used many of these words in Messiah.
+Japanese hokku|Start with a small anthology that takes you through the four seasons. Read two or three, and stop. Bashō, Buson and Issa are the names to look for.
+Joseph Addison and Richard Steele|Start with the Spectator papers about Sir Roger de Coverley, a kindly old squire. They were written to be read over a cup of coffee, and still can be.
+Maxim Gorky|Start with My Childhood, his memoir of a hard grandfather and a grandmother who told stories. Then Twenty-Six Men and a Girl, a short story from a bakery.
+Peter Abelard|Start with The History of My Calamities, his own short and rather proud account. Then the letters between him and Héloïse, in which she has the better of it.
+Robert Browning|Start with My Last Duchess, a chilling poem of fifty-six lines, then Fra Lippo Lippi and Two in the Campagna. Imagine an actor speaking them.
+Robert Louis Stevenson|Start with Treasure Island or Strange Case of Dr Jekyll and Mr Hyde. For the man himself, Travels with a Donkey, and the essay An Apology for Idlers.
+Aeschylus|Start with Agamemnon and go on through the other two plays of the Oresteia: a murder, a revenge, and the first trial by jury.
+Alexandre Dumas|Start with The Three Musketeers, or The Count of Monte Cristo, the greatest of all revenge stories, in an unabridged translation. They are long, and nobody notices.
+Elizabeth Bishop|Start with One Art, The Fish and Filling Station. She published only about a hundred poems, and it is quite possible to know them all.
+Helen Keller|Start with The Story of My Life, written when she was a student, with the water pump in Chapter Four. The World I Live In describes what touch and smell told her.
+Japanese poem|Start with the Hundred Poets, One Poem Each, a small anthology that is also a card game played at New Year. Every poem has five lines.
+Julio Cortázar|Start with the stories: Continuity of Parks is two pages, and House Taken Over a few more. Then Hopscotch, in whichever order you please.
+Marilynne Robinson|Start with Gilead, a letter from an old minister to his small son. Then Housekeeping, her first novel. The essays are thoughtful, and take their time.
+Mary Wollstonecraft|Start with her Letters Written in Sweden, Norway and Denmark, a travel book in low spirits and lovely prose. Then A Vindication of the Rights of Woman.
+Sylvia Plath|Start with Morning Song, Tulips and Blackberrying, then the novel The Bell Jar. If you are struggling yourself just now, leave these for another time, and tell someone how you are.
+Thucydides|Start with Pericles' funeral speech and the plague that follows it, in Book Two. Then the Melian Dialogue, a few cold pages on power, in Book Five.
+Yasunari Kawabata|Start with Snow Country, or the Palm-of-the-Hand Stories, most of them only two or three pages. The Master of Go is about a single long game.
+A. E. Housman|Start with A Shropshire Lad: 'Loveliest of trees', 'When I was one-and-twenty' and 'To an Athlete Dying Young'. The poems are short, and stick in the head.
+Alexander Herzen|Start with an abridged My Past and Thoughts, one of the great autobiographies: a Moscow childhood, prison, exile, and everyone he quarrelled with.
+Book of Job|Start with the first two chapters, then Job's own speeches, and then Chapter Thirty-Eight, where the answer comes out of a whirlwind. You may skim the friends.
+C. L. R. James|Start with Beyond a Boundary, which is about cricket, Trinidad and everything else. Then The Black Jacobins, the story of the revolution in Haiti.
+Daniel Defoe|Start with Robinson Crusoe, for the lists of what he saves from the ship as much as for the footprint. A Journal of the Plague Year reads like reporting.
+Geoffrey Chaucer|Start with the General Prologue of The Canterbury Tales in a modern version, then the Wife of Bath. Try a few lines of the original aloud; you'll follow more than you expect.
+George MacDonald|Start with The Light Princess or The Golden Key, fairy tales for any age. Then Phantastes, the book that C. S. Lewis said had baptised his imagination.
+Henry Fielding|Start with Tom Jones, a big, good-humoured novel of the road. The narrator chats to you at the start of each book, and is the best company in it.
+J. J. Thomas|Start with Froudacity, his reply of 1889 to an English historian who had been rude about the West Indies. He was a Trinidadian schoolmaster who had taught himself, and he wins.
+J. P. Jacobsen|Start with Mogens, a short story that begins on a hot day, just before the rain. Then Niels Lyhne, a novel that Rilke told his young poet to read.
+Matsuo Bashō|Start with The Narrow Road to the Deep North, a walk of five months told in a few dozen pages, with haiku along the way. Any small selection of the haiku is a good start, too.
+P. G. Wodehouse|Start with Right Ho, Jeeves, or The Code of the Woosters, where the cow-creamer is. Then Blandings: Leave It to Psmith. There are some ninety, and it is always summer.
+Yukio Mishima|Start with The Sound of Waves, a simple love story on an island, then The Temple of the Golden Pavilion. If the later books weigh on you, put them down.
+Abraham Lincoln|Start with the Gettysburg Address, about two minutes long, and the Second Inaugural, not much more. Then the letter to young Fanny McCullough, on grief.
+Adam Smith|Start with The Theory of Moral Sentiments, on sympathy and the wish to be lovely, and then the first chapters of The Wealth of Nations, with the pin factory.
+Auguste Rodin|Start with Art, conversations with Paul Gsell in the studio among the statues. Then the short book on him by Rilke, who was for a time his secretary.
+Brother Lawrence|Start with The Practice of the Presence of God: a few conversations and letters by a monastery cook. It takes an hour, and suits people who have washing up to do.
+César Vallejo|Start with The Black Heralds, and its title poem, then 'Black Stone on a White Stone', where he foresees his death in Paris. Trilce is the difficult one.
+Gabriela Mistral|Start with a selection translated by Ursula K. Le Guin or Langston Hughes. The lullabies in Ternura first, and then the Sonnets of Death.
+John Locke|Start with Some Thoughts Concerning Education, practical letters to a friend about his son. Then the Second Treatise of Government.
+Matthew|Start with the Sermon on the Mount, Chapters Five to Seven, and read it at one sitting: the Beatitudes, the lilies of the field, and the house built on rock.
+Michael Faraday|Start with The Chemical History of a Candle, six lectures he gave to children at Christmas. Have a candle burning while you read.
+Molière|Start with Tartuffe or The Misanthrope in a rhymed translation, and read the parts aloud with someone. The Imaginary Invalid was his last; he fell ill while playing it.
+Natsume Sōseki|Start with Kokoro, a quiet novel about a student and the man he calls Sensei. Then Botchan, which is short and funny, or Kusamakura for the mountains.
+Oliver Goldsmith|Start with The Vicar of Wakefield, a short novel in which everything goes wrong for a very nice family. She Stoops to Conquer still gets its laughs.
+T'ao Ch'ien|Start with Peach Blossom Spring, a page or two about a fisherman who finds a hidden village. Then Returning to the Fields and the Drinking Wine poems.
+W. E. B. Du Bois|Start with The Souls of Black Folk, above all the first chapter and Of the Passing of the First-Born, on the death of his baby son.
+Washington Irving|Start with The Sketch-Book, which has Rip Van Winkle and The Legend of Sleepy Hollow in it. They are best read in autumn.
+Zeno of Citium|Nothing that he wrote has survived, so start with his life in Diogenes Laertius, a few pages full of anecdotes. Then go on to Epictetus, who taught what Zeno had begun.
+Al-Ghazali|Start with Deliverance from Error, the short story of his own crisis of doubt, when he could not speak for months. Then The Alchemy of Happiness.
+Benjamin Franklin|Start with the Autobiography, for his plan to become perfect and how it went. The Way to Wealth is a few pages of proverbs.
+Book of Wisdom|Start with Chapters Two and Three, 'the souls of the righteous are in the hand of God', and then the praise of Wisdom in Chapter Seven.
+Cleanthes|Start with the Hymn to Zeus, one short poem and nearly all of his that is left. He is said to have carried water by night so that he could study by day.
+Edward Thomas|Start with Adlestrop, sixteen lines about a train stopping for no reason, then Rain and Lights Out. He wrote all his poems in about two years.
+Eleanor Roosevelt|Start with You Learn by Living, eleven chapters of plain advice that she wrote in her seventies. Then the Autobiography.
+Johann Wolfgang von Goethe|Start with The Sorrows of Young Werther, then Faust, Part One. The Maxims and Reflections are for dipping, and the short Wanderer's Nightsong takes ten seconds.
+Kokinshū|Start with the poems of spring and autumn, and the preface by Ki no Tsurayuki, which says that poetry has its seed in the human heart. Every poem has five lines.
+Max Ehrmann|Start with Desiderata, 'Go placidly amid the noise and haste', which is less than a page long. It was written in the 1920s, and not found in an old church.
+Maxwell Philip|Start with Emmanuel Appadocca, a pirate story of 1854 by a Trinidadian lawyer, and one of the first novels from the Caribbean. The hero has a great deal to say for himself.
+Niccolò Machiavelli|Start with The Prince, brief and still shocking. Then his letter to Vettori of December 1513, on dressing up in the evening to read the ancients.
+Tacitus|Start with Agricola, a short life of his father-in-law, with a rebel's great speech in it. Then the Annals, on Tiberius and Nero.
+The Buddha|Start with the Dhammapada and the Discourse on Loving-kindness. In the Buddha's Words, chosen by Bhikkhu Bodhi, is a good guide to the long early collections.
+The Dalai Lama|Start with The Art of Happiness, conversations with an American psychiatrist. Ethics for the New Millennium is written for people of any belief or none.
+The Poetic Edda|Start with Hávamál, Odin's advice on guests, ale and friendship, and then Völuspá, in which a seeress tells how the world begins and ends.
+Theodore Roosevelt|Start with the speech Citizenship in a Republic, from 1910, which has the man in the arena in it. Then his Autobiography, for the ranch and the birds.
+Alexander Pope|Start with The Rape of the Lock, a mock war over a lock of hair. Then An Essay on Criticism, which is full of lines you didn't know were his.
+Erasmus|Start with The Praise of Folly, in which Folly gives a speech in her own honour. He is said to have written it in about a week, at Thomas More's house.
+George Seferis|Start with Mythistorema, twenty-four short poems about a voyage that doesn't end, and The King of Asine. The Nobel Lecture is brief and warm.
+H. G. Wells|Start with The Time Machine, which takes an evening, then The War of the Worlds. The Door in the Wall is a perfect short story.
+Ingrid Persaud|Start with Love After Love, a novel told in three Trinidadian voices. The prize-winning story The Sweet Sop is a good taste of her.
+Jami|Start with the story of Yusuf and Zulaikha, or the short tales of the Baharistan, his Abode of Spring. An abridged translation is enough for a first visit.
+Jerome K. Jerome|Start with Three Men in a Boat, and don't read it where laughing aloud would be a problem. Then Idle Thoughts of an Idle Fellow.
+Kenneth Grahame|Start with The Wind in the Willows, and try reading it to somebody. The chapter Dulce Domum, on Mole finding his old home, is the one that catches people out.
+Langston Hughes|Start with The Negro Speaks of Rivers, Mother to Son and Harlem. Then The Weary Blues, his first book, and the comic stories about Simple.
+Sirach|Start with Chapter Six on friendship, Chapter Thirty-Eight on doctors and craftsmen, and Chapter Forty-Four, 'Let us now praise famous men'.
+Stephen Crane|Start with The Red Badge of Courage, a boy's first battle, then The Open Boat, about four men in a dinghy. The Black Riders holds the odd little poems.
+Thomas Carlyle|Start with the lectures On Heroes, or a chapter of The French Revolution, which reads like someone shouting from a rooftop. Sartor Resartus is for later.
+Thomas Paine|Start with Common Sense, the pamphlet that argued America into independence, in under a hundred pages. Then the first number of The American Crisis.
+Wassily Kandinsky|Start with Concerning the Spiritual in Art, short, and sure that yellow makes a noise. Have some of his paintings from about 1911 beside you.
+Alexander von Humboldt|Start with Views of Nature, essays on steppes, waterfalls and the life of the jungle at night. Andrea Wulf's The Invention of Nature is a fine modern life of him.
+Anatole France|Start with The Crime of Sylvestre Bonnard, about an old scholar and his books. Then the story The Procurator of Judaea, and mind the last line.
+Anne Brontë|Start with Agnes Grey, short and drawn from her own time as a governess. Then The Tenant of Wildfell Hall, about a woman who shuts the door on her husband.
+Anthony Trollope|Start with The Warden, which is short, and go on to Barchester Towers. The Autobiography tells you how many words he wrote before breakfast.
+Desmond Tutu|Start with No Future Without Forgiveness, his account of the truth commission. The Book of Joy records a week of talk and laughter with the Dalai Lama.
+Edith Wharton|Start with Ethan Frome, short and snowbound, then The Age of Innocence. Roman Fever is a short story with one of the best last lines there is.
+Elizabeth Gaskell|Start with Cranford, gentle and very funny, about a small town run by its ladies. Then North and South.
+François Rabelais|Start with Gargantua, for his education and the Abbey of Thélème, whose only rule is 'Do what thou wilt'. It is rude, learned and enormous. Skip as you like.
+Henry Wadsworth Longfellow|Start with A Psalm of Life, The Day Is Done and The Tide Rises, the Tide Falls. Then read Hiawatha aloud, for the drum in it.
+Izaak Walton|Start with The Compleat Angler, which is about fishing, songs, milkmaids and clean sheets at an inn. You needn't care about the fish.
+James McNeill Whistler|Start with the Ten O'Clock lecture, on what a painter sees at dusk. It is in The Gentle Art of Making Enemies, together with all his quarrels.
+Jean de La Fontaine|Start with the fables you know: the grasshopper and the ant, the fox and the crow, the oak and the reed. Marianne Moore put all of them into English verse.
+John Bunyan|Start with the first part of The Pilgrim's Progress, a dream told in plain English, with the Slough of Despond and Vanity Fair on the way.
+José Rizal|Start with Noli Me Tangere, the novel that helped to make a nation of the Philippines. Then My Last Farewell, the poem he left hidden in an alcohol stove.
+Lewis Carroll|Start with Alice's Adventures in Wonderland, then Through the Looking-Glass, with Tenniel's pictures. The Hunting of the Snark is best aloud.
+Louisa May Alcott|Start with Little Women. Hospital Sketches is a short, brisk book about her weeks as a nurse in the Civil War.
+Marianne Williamson|Start with A Return to Love, where the famous passage about our deepest fear comes from. It is often credited to Nelson Mandela, who never said it.
+Marie Curie|Start with Pierre Curie, the life she wrote of her husband, which has her own short notes about herself in it. Then Madame Curie, by their daughter Eve.
+Martial|Start anywhere in the Epigrams: there are about fifteen hundred, and most are two to eight lines. Look for the ones on the good life, and the small girl Erotion.
+Murasaki Shikibu|Start with the first chapters of The Tale of Genji, in a modern translation with a list of characters. Her diary is short, and shows how sharp she was.
+René Descartes|Start with the Discourse on Method, which is short and tells how he came to doubt everything. Then the first two Meditations.
+Robert Burns|Start with To a Mouse, A Red, Red Rose and A Man's a Man for A' That, aloud, or sung. A few notes on the Scots words are all you need.
+Sam Selvon|Start with The Lonely Londoners, a short novel told in a Trinidad voice. Then Ways of Sunlight, stories from both sides of the sea.
+The Prose Edda|Start with the first part, Gylfaginning, in which a king asks three strangers everything there is to know about the gods, and is told.
+Thomas Hobbes|Start with Chapter Thirteen of Leviathan, the few pages on life without a government: 'nasty, brutish, and short'. Then the chapters on either side.
+Thomas More|Start with Book Two of Utopia, the traveller's report on the island, and decide for yourself how much he means. The letters to his daughter Margaret are very fine.
+William Cowper|Start with The Diverting History of John Gilpin, and then The Task, for winter evenings and tea. The Castaway is his last poem, and the darkest.
+Wole Soyinka|Start with the play Death and the King's Horseman, or Aké, his memoir of being a very inquisitive child. The Man Died is his book from prison.
+Zitkala-Ša|Start with American Indian Stories, above all the first three pieces, on her childhood and the school that cut her hair.
+Aesop|Start with any good selection of the fables, a few at a time. Try covering up the moral, and see whether you'd have come to the same one.
+Alessandro Manzoni|Start with The Betrothed, the great Italian novel: two villagers who want to marry, and everything that gets in the way, including a plague.
+Austin Kleon|Start with Steal Like an Artist, ten ideas with drawings that you can read in an hour. Then Show Your Work! and Keep Going.
+Catullus|Start with the poems on Lesbia's sparrow and on counting kisses, and 'I hate and I love', which is two lines long. Then the one at his brother's grave.
+Charles Lamb|Start with Essays of Elia: A Dissertation upon Roast Pig for fun, and Dream-Children, which is about what he never had. Old China is lovely, too.
+Claude McKay|Start with Harlem Shadows, with If We Must Die and The Tropics in New York in it. Then Banana Bottom, a novel set in the Jamaica he grew up in.
+Empedocles|Start with the fragments of On Nature, a few dozen pages, in which Love and Strife take turns with the world. He wrote it all in verse.
+Ferdowsi|Start with the story of Rostam and Sohrab, a father and a son who don't know each other, and then the rest of the Shahnameh, in Dick Davis's prose.
+Galileo Galilei|Start with The Sidereal Messenger, a short report of his first months with a telescope: mountains on the Moon, and four new moons round Jupiter.
+George Meredith|Start with Modern Love, sixteen-line poems about a marriage that's failing. Then The Egoist, a comedy that takes some getting into.
+Giovanni Boccaccio|Start with The Decameron, a hundred tales told by ten young people hiding from the plague. Read one from each day. The one about the falcon is a favourite.
+Harriet Beecher Stowe|Start with Uncle Tom's Cabin, and read it with its time in mind. For slavery told by those who lived it, go on to Frederick Douglass and Harriet Jacobs.
+Heinrich Heine|Start with the Book of Songs, short love poems that Schumann set to music, and Germany: A Winter's Tale, which is funny and homesick.
+Henry Vaughan|Start with The Retreat, 'They are all gone into the world of light' and The World, which opens: 'I saw Eternity the other night'.
+Kalidasa|Start with Shakuntala, a play about a king, a girl and a lost ring. The Cloud-Messenger is a short poem in which an exile sends word home by a cloud.
+Lafcadio Hearn|Start with Kwaidan, a small book of Japanese ghost stories. Then Glimpses of Unfamiliar Japan, for his very first day in Yokohama.
+Machado de Assis|Start with The Posthumous Memoirs of Brás Cubas, told by a dead man in very short chapters, or The Alienist, about a doctor who locks up the town.
+Margaret Fuller|Start with Woman in the Nineteenth Century, which grew out of an essay for a magazine she edited. Her letters from Rome in the revolution of 1848 are vivid.
+Monique Roffey|Start with The Mermaid of Black Conch, a short novel about a fisherman and a very old mermaid. Then The White Woman on the Green Bicycle.
+Nizami|Start with Layla and Majnun, the story of a boy who goes mad for love, in a prose version. Haft Paykar, with its seven princesses and seven tales, comes next.
+Olaudah Equiano|Start with The Interesting Narrative, his own life, published in 1789: kidnap, the sea, and buying his freedom. An abridged edition is a fair way in.
+Olive Schreiner|Start with The Story of an African Farm, and then Dreams, very short allegories, one of which a suffragette leader recited to the others in Holloway prison.
+Ray Bradbury|Start with Fahrenheit 451 or the stories in The Martian Chronicles. Zen in the Art of Writing is a cheerful push for anyone who writes. Dandelion Wine is for summer.
+Robert Herrick|Start with Hesperides, and in it 'Gather ye rosebuds', Delight in Disorder and Corinna's Going a-Maying. Many of the poems are no more than four lines.
+Rubén Darío|Start with Songs of Life and Hope, and the poem Lo fatal. The sound is half of it, so an edition with the Spanish alongside helps.
+Samuel Pepys|Start with the Great Fire, the first days of September 1666, in a selection from the Diary. After that, any week: theatre, eels, quarrels and new coats.
+Stephen King|Start with On Writing, half memoir and half toolbox. Of the stories, the novellas in Different Seasons are a good way in if you don't like horror.
+Steven Pressfield|Start with The War of Art, chapters of a page or so on the thing that stops you from working. Then sit down and work, as he would say.
+The Thousand and One Nights|Start with the frame story of Shahrazad, and then the Fisherman and the Jinni and the Hunchback's Tale. A selected modern translation is best.
+Tulsidas|Start with the Sundar Kand, the 'beautiful book' of the Ramcharitmanas, in which Hanuman leaps to Lanka. The Hanuman Chalisa is forty short verses.
+Walter Pater|Start with the Conclusion to The Renaissance, a few pages on burning with a 'hard, gem-like flame'. Then the essay in it on Leonardo da Vinci.
+Wilkie Collins|Start with The Woman in White, or The Moonstone, one of the first detective novels. Several people tell the story, and not all of them should be trusted.
+Émile Zola|Start with Germinal, about a strike in a coal mine. Then The Ladies' Paradise, on a department store that swallows a street. Each novel stands alone.
+1 Corinthians|Start with Chapter Thirteen, 'charity suffereth long, and is kind', which takes two minutes. Then Chapter Fifteen, on the last enemy, death.
+Algernon Charles Swinburne|Start with The Garden of Proserpine, and read it aloud for the tune before you ask what it means. Then A Forsaken Garden.
+André Malraux|Start with Man's Fate, a novel of a few nights in Shanghai in 1927. Anti-Memoirs mixes what happened with what he'd have liked to happen.
+Antonio Machado|Start with Fields of Castile, and in it the short verses that begin 'Traveller, there is no road'. An edition with the Spanish alongside is a pleasure.
+Booker T. Washington|Start with Up from Slavery, his own story, from a cabin to the founding of a school whose students made the bricks. Then read Du Bois, who disagreed with him.
+Charlotte Perkins Gilman|Start with The Yellow Wallpaper, a story of about twenty pages, and an unsettling one. Then Herland, about a country in which there are only women.
+Christopher Marlowe|Start with Doctor Faustus, short, and read for its last hour. Then the poem The Passionate Shepherd to His Love, and Raleigh's dry answer to it.
+Edmond Rostand|Start with Cyrano de Bergerac in a verse translation, for the balcony scene and the last act, or watch one of the films first.
+Elizabeth Gilbert|Start with Big Magic, on making things without suffering for them. Then Eat, Pray, Love, or the novel The Signature of All Things.
+Fanny Burney|Start with Evelina, a novel in letters about a girl let loose in London. Her journals are better still: she met everyone, and she missed nothing.
+George Sand|Start with The Devil's Pool, a short country tale, or Story of My Life in an abridged version. Her letters to Flaubert show how good a friend she was.
+Guy de Maupassant|Start with the stories: The Necklace, Boule de Suif and Moonlight. Each takes under an hour, some only ten minutes. Then the novel Bel-Ami.
+Henryk Sienkiewicz|Start with Quo Vadis, set in Nero's Rome. If you like his galloping style, With Fire and Sword opens the trilogy that Poles grow up on.
+Hesiod|Start with Works and Days, advice to a lazy brother about ploughs, oxen and when to sail. Then the Theogony, for how the gods came to be.
+Jean Racine|Start with Phaedra, about a woman who can't stop loving the wrong person. It takes under two hours to read, and the violence all happens out of sight.
+John Cage|Start with Silence, and with the little stories scattered through it, each to be told in a minute. Then sit through 4'33'' once, and listen to the room.
+John Clare|Start with I Am, written in the asylum, then his bird and nest poems, such as The Nightingale's Nest. He knew every hedge that he wrote about.
+Naguib Mahfouz|Start with Palace Walk, the first book of the Cairo Trilogy, a whole family under one roof, or the short novel Midaq Alley. The Thief and the Dogs is quick and dark.
+Phillis Wheatley|Start with On Being Brought from Africa to America, eight lines written while she was still enslaved, and To S. M., a Young African Painter.
+Pierre Hadot|Start with Philosophy as a Way of Life, essays that show how the ancients used philosophy every day. Then The Inner Citadel, on Marcus Aurelius.
+Samuel Butler|Start with Erewhon, about a country where illness is a crime and crime an illness. The Note-Books are for dipping, and The Way of All Flesh is the big novel.
+Sei Shōnagon|Start with the lists in The Pillow Book: hateful things, things that make the heart beat faster, things that have lost their power. Then write one of your own.
+Stéphane Mallarmé|Start with Sea Breeze, one of the clearest poems, and The Afternoon of a Faun, with Debussy's music. He is meant to be a little out of reach.
+William Law|Start with A Serious Call to a Devout and Holy Life, for its sketches of characters as much as its advice. Samuel Johnson said that it caught him by surprise.
+Xenophon|Start with the Anabasis, ten thousand Greeks walking home through enemy country. Then the Memorabilia, his plain memories of Socrates.
+Anaxagoras|Start with the fragments, which fill only a few pages, and with the idea The Phases of the Moon here in the app. Aristotle said he seemed like a sober man among babblers.
+Andrew Marvell|Start with To His Coy Mistress and then The Garden, his praise of being left alone among plants. An Horatian Ode shows him balancing on a political tightrope.
+Anne Lamott|Start with Bird by Bird, which is funny about writing and about life. Operating Instructions is the journal of her son's first year.
+Arthur Hugh Clough|Start with Say Not the Struggle Nought Availeth, and then Amours de Voyage, a novel in verse letters about a man who can't make up his mind.
+Benito Pérez Galdós|Start with Doña Perfecta or Tristana, which are short. Fortunata and Jacinta is his masterpiece, with half of Madrid in it.
+Earl Lovelace|Start with The Dragon Can't Dance, a short novel of Carnival and the hill above Port of Spain. Then Salt, or the stories in A Brief Conversion.
+Edna St. Vincent Millay|Start with First Fig, which is four lines, then Recuerdo and the sonnet 'What lips my lips have kissed'. Renascence is the poem that made her known, at twenty.
+Eça de Queirós|Start with The Maias, a long, elegant novel of a Lisbon family, or The Yellow Sofa, which you can read in an evening.
+Georgia O'Keeffe|Start with the paintings: the flowers, the bones, and the door in the wall at Abiquiú. Then her letters to Alfred Stieglitz, or a good illustrated life.
+Gotthold Ephraim Lessing|Start with Nathan the Wise, a play set in Jerusalem, and with the story of the three rings in its third act.
+Herodotus|Start with Book One of The Histories, for Croesus, Solon and what happiness is. Then Book Two, on Egypt, where he believes nearly everything, or says that he doesn't.
+Isaac Newton|Start with the ideas on gravity and motion here in the app, before the Principia, which is hard going even for mathematicians. James Gleick's short life of him is a good read.
+J. M. Synge|Start with The Aran Islands, his journal of summers among fishermen, and Riders to the Sea, a play that lasts half an hour. Then The Playboy of the Western World.
+Jonathan Swift|Start with Gulliver's Travels, and go on past Lilliput to the horses at the end. A Modest Proposal is a few pages, and still the fiercest joke in English.
+Kate Chopin|Start with The Story of an Hour, a thousand words long, then The Awakening, a short novel set by the sea in Louisiana.
+Leonhard Euler|Start with the ideas about him here in the app: the bridges, the polyhedron and the identity. His Letters to a German Princess explain physics to a girl of about fifteen.
+Madeleine L'Engle|Start with A Wrinkle in Time, whatever your age. A Circle of Quiet is a journal about family, writing and needing to get away to a brook.
+Mirabai|Start with a small selection of her songs, by a translator who gives the background, for many of the songs known as hers were added by singers later on. Listen to one being sung.
+Musonius Rufus|Start with his Lectures and Sayings, a slim book of plain Stoic advice on food, exile and marriage. He taught Epictetus, and held that daughters should study philosophy too.
+Paul Laurence Dunbar|Start with We Wear the Mask and Sympathy, the poem that gave Maya Angelou her title. Then his poems in dialect, which were written to be performed.
+Pedro Calderón de la Barca|Start with Life Is a Dream, about a prince who's been locked in a tower. His great speech at the end of the second act is known by heart in Spain.
+Sarojini Naidu|Start with The Golden Threshold, her first book: songs of weavers, palanquin bearers and bazaars. Read them aloud, for they were made for the ear.
+Selma Lagerlöf|Start with The Wonderful Adventures of Nils, a school geography book that turned into a flight with wild geese. Then Gösta Berling's Saga.
+Song of Songs|Start at the beginning, and read it straight through: it is eight short chapters, and takes a quarter of an hour. Two lovers are speaking, by turns.
+The Kalevala|Start with the opening, where the world comes out of a duck's egg, and the story of Lemminkäinen's mother, who rakes her son out of a river. The Sampo is here in the app.
+The Mahabharata|Start with a retelling, such as R. K. Narayan's, which is short. The story of Savitri and Yama is here in the app, and the Bhagavad Gita comes from the middle of it.
+Tu Fu|Start with Spring View, Moonlit Night and The Little Rain, in a selection with notes on when each was written. He is often called China's greatest poet.
+Wilfred Owen|Start with Dulce et Decorum Est, Anthem for Doomed Youth and Futility. Nearly all the great poems come from about a year. He was killed a week before the end.
+Yosa Buson|Start with a selection of the haiku next to Bashō's: Buson was a painter, and it shows. Look for 'The spring sea, all day long'.
+Alan Turing|Start with Computing Machinery and Intelligence, a paper from 1950 that begins with a party game and is quite readable. Andrew Hodges wrote the best life of him.
+Ben Jonson|Start with the poem On My First Son, twelve lines on the death of a boy of seven. Then Volpone, a comedy about people waiting for a legacy.
+Daniel Kahneman|Start with Thinking, Fast and Slow, a chapter at a time, and do the little puzzles in it. You will get them wrong, and that's the point.
+E. B. White|Start with Charlotte's Web, and then the essay Once More to the Lake. Here Is New York is a small book about a very hot summer in the city.
+Edmund Spenser|Start with Prothalamion and Epithalamion, his two wedding poems. Then the first book of The Faerie Queene, with the knight, the lady and the dragon.
+Emmy Noether|Start with the ideas about her here in the app, on symmetry and on thinking in structures. Einstein's letter about her to the New York Times, in 1935, is short and moving.
+Enrico Fermi|Start with a Fermi problem, such as how many piano tuners there are in a city, on the back of an envelope. Atoms in the Family, by his wife Laura, is a delightful book.
+Euclid|Start with Book One of the Elements, with a ruler and compasses: the first proposition draws a triangle. Oliver Byrne's edition of 1847 does it all in colours.
+G. W. F. Hegel|Start with the introduction to his Lectures on the Philosophy of History, the most readable thing by him. A short guide helps. The ideas on the owl and the dialectic are here in the app.
+George Orwell|Start with Animal Farm, and then the essays Shooting an Elephant, Politics and the English Language and Why I Write. Nineteen Eighty-Four can come after that.
+Heinrich von Kleist|Start with the short essay On the Marionette Theatre, and then the story The Earthquake in Chile, which hardly lets you breathe.
+Herbert Marcuse|Start with the opening chapters of One-Dimensional Man, on comfort and on not noticing. The ideas from it are set out here in the app first.
+James Fenimore Cooper|Start with The Last of the Mohicans, for the forest and the chase. Then read Mark Twain's very rude essay about Cooper's style.
+Joan Didion|Start with Slouching Towards Bethlehem, for the essays Goodbye to All That and On Keeping a Notebook. Then The Year of Magical Thinking, on losing her husband.
+John Henry Newman|Start with the poem 'Lead, Kindly Light', written on a ship becalmed at sea. Then the Apologia Pro Vita Sua, his defence of his own life.
+José Enrique Rodó|Start with Ariel, a short book in the form of an old teacher's farewell speech to his students. Read it with José Martí's essay Our America.
+Jürgen Habermas|Start with the ideas here in the app, on the public sphere and on talking so as to agree. He is hard going in the original, and a short introduction is a kindness to yourself.
+Livy|Start with Book One, for Romulus and the kings, and then Book Twenty-One, where Hannibal takes his elephants over the Alps.
+Louis Pasteur|Start with the ideas on chance and on rising bread here in the app. A good short life of him, with the swan-necked flasks and the boy bitten by a dog, is the best next step.
+Ludwig van Beethoven|Start with the Heiligenstadt Testament, a letter to his brothers about going deaf, a few pages long. Then listen to the slow movement of the Quartet Opus 132.
+Luís de Camões|Start with the sonnets, 'Love is a fire that burns unseen' first. Then The Lusiads, the voyage of Vasco da Gama as an epic, with sea nymphs.
+Max Weber|Start with the lecture Science as a Vocation, given to students in 1917, and with the last pages of The Protestant Ethic, where the iron cage is.
+O. Henry|Start with The Gift of the Magi, ten minutes long, and then The Last Leaf and The Cop and the Anthem. The endings always have a twist.
+Parmenides|Start with the opening of his poem, in which a goddess receives a young man at the gates of day and night. The fragments take half an hour, and thinking about them rather longer.
+Pindar|Start with the First Olympian, 'Water is best', and the end of the Eighth Pythian, on people as 'things of a day'. Have a few notes at hand for the names.
+Robert K. Merton|Start with the ideas here in the app: the self-fulfilling prophecy, and the Matthew effect. On the Shoulders of Giants is his playful book about one famous phrase.
+Sor Juana Inés de la Cruz|Start with the poem 'Foolish men', still quoted, and then the Reply to Sor Filotea, in which she defends her right to read and to think.
+Su Shi|Start with the mid-autumn poem that begins 'How long has the bright moon been here?', written for his brother far away. Then the two pieces on the Red Cliff.
+Sándor Petőfi|Start with 'Freedom and love', which is six lines, and At the End of September, written on his honeymoon. The National Song started a revolution in 1848.
+The Kojiki|Start with the first book, the age of the gods: Izanagi and Izanami, and the sun goddess in her cave. Both are told here in the app.
+The Ramayana|Start with a short retelling, such as R. K. Narayan's. The stories of Rama's promise and Hanuman's leap are here in the app.
+Valmiki|Start with a retelling of the Ramayana and then try one book in full; the fifth, called Sundara Kanda, follows Hanuman to Lanka and is the best loved.
+Walter Benjamin|Start with Unpacking My Library, on being a collector, then The Work of Art in the Age of Mechanical Reproduction. The angel of history is in his last essay.
+Xenophanes|Start with the fragments, a few pages, for the horses and oxen who would draw gods like horses and oxen. He sang them himself, as a travelling poet.
+Émile Durkheim|Start with the ideas here in the app on anomie and on what crowds feel. The Elementary Forms of Religious Life is the most rewarding of the books themselves.
+Adam Mickiewicz|Start with Pan Tadeusz, a novel in verse about a quarrel over a castle, mushroom picking and the last of an old way of life. A good translation makes it gallop.
+Alexander Fleming|Start with the ideas on antibiotics here in the app. Then his short Nobel Lecture of 1945, where he already warns of germs that learn to resist.
+Alexis de Tocqueville|Start with an abridged Democracy in America: the chapters on associations and on the tyranny of the majority. He was twenty-five when he made the journey.
+Arthur Schnitzler|Start with Lieutenant Gustl, a single night inside a foolish young officer's head, and then Dream Story, which became the film Eyes Wide Shut.
+Brahmagupta|Start with the ideas on zero and negative numbers here in the app. He called the positive ones fortunes and the others debts, which is still the best way to explain them.
+Cao Xueqin|Start with the Penguin translation of his novel, called The Story of the Stone, and its first volume. Keep the family tree open, and let the garden grow on you.
+Chikamatsu Monzaemon|Start with The Love Suicides at Sonezaki, a short puppet play from 1703 about two people with nowhere to go. It is sad; pick your day for it.
+Chrysippus|Start with the ideas on the Stoics here in the app, and then Epictetus. He is said to have written over seven hundred books, and not one has come down to us whole.
+E. T. A. Hoffmann|Start with The Sandman, a truly eerie short story, and The Nutcracker and the Mouse King, which is much odder than the ballet.
+Edmund Burke|Start with the opening parts of his book on the Sublime and Beautiful, written in his twenties. Then a selection from the Reflections on the Revolution in France.
+Edward Jenner|Start with the idea of vaccination here in the app. His Inquiry of 1798 is a short book of cases, milkmaids and a gardener's boy included.
+Frida Kahlo|Start with the paintings: The Two Fridas, The Broken Column, and the self-portraits with monkeys. Then her illustrated diary, and Hayden Herrera's life of her.
+Hebrews|Start with Chapter Eleven, on faith, which tells over the old stories one by one, and go on to the 'cloud of witnesses' at the start of the next.
+Henri Matisse|Start with Jazz, a book of cut paper pictures with his own handwritten notes, made when he was ill in bed. Then Notes of a Painter, a brief essay from 1908.
+Ibn al-Haytham|Start with the ideas on testing and doubting here in the app. He wrote his great Book of Optics while under house arrest in Cairo, so the story goes.
+Ida B. Wells|Start with Southern Horrors, a pamphlet from 1892 that is short and hard to read, as it should be. Then her autobiography, Crusade for Justice.
+Igor Stravinsky|Start with the ballets Petrushka and The Rite of Spring, loud. Then Poetics of Music, six lectures on why an artist needs rules.
+James Weldon Johnson|Start with The Autobiography of an Ex-Colored Man, a short novel, and then God's Trombones, seven sermons turned into poems. He also wrote Lift Every Voice and Sing.
+Jaroslav Hašek|Start with The Good Soldier Švejk, opened at almost any chapter. He is a fool, or else the only sane man in the army, and the book won't tell you which.
+Johannes Kepler|Start with The Six-Cornered Snowflake, a New Year's present to a friend and hardly longer than a letter. The ideas on his laws are here in the app.
+John Nash|Start with the ideas on equilibrium here in the app. A Beautiful Mind, by Sylvia Nasar, tells his life more fully, and more truly, than the film.
+Juvenal|Start with the Third Satire, on how awful it is to live in Rome, and the Tenth, on what to pray for, which has the healthy mind in a healthy body.
+Kaga no Chiyo|Start with the haiku of the morning glory that has taken the well bucket, so that she goes next door for water. There are small selections of her work in English.
+Karel Čapek|Start with R.U.R., the play that gave us the word 'robot', or War with the Newts, which is very funny and then very alarming. The Gardener's Year is pure pleasure.
+Karl Popper|Start with Conjectures and Refutations, and the lecture in it on how to tell science from what only looks like it. The ideas on falsifiability and tolerance are here in the app.
+Lamentations|Start with Chapter Three, where the hope is: 'they are new every morning'. The whole book is five poems on a ruined city, and takes twenty minutes.
+Leon Festinger|Start with the idea of cognitive dissonance here in the app. When Prophecy Fails, about a group waiting for the end of the world, reads like a novel.
+Lev Vygotsky|Start with the ideas on thinking out loud here in the app. Then the last chapter of Thought and Language, on how a thought finds its words.
+Li Qingzhao|Start with 'Searching, seeking' and 'Last night the rain was light', in a selection of her lyrics. The late poems, written after she had lost everything, are the deepest.
+Max Horkheimer|Start with the ideas on critical theory here in the app. Eclipse of Reason, from lectures that he gave in New York, is clearer than most of what he wrote.
+Pierre-Simon Laplace|Start with A Philosophical Essay on Probabilities, which he wrote without formulas. His all-knowing demon turns up in the first few pages.
+Robin Dunbar|Start with the ideas on gossip and the number 150 here in the app, then his book Grooming, Gossip, and the Evolution of Language, or the later Friends.
+Rupert Brooke|Start with The Soldier, then The Old Vicarage, Grantchester, with its clock and its honey. Read him beside Wilfred Owen, who saw more of the war.
+Socrates|He wrote nothing himself, so start with Plato: the Apology and the Crito are in the Library, with guides. Then Xenophon, who knew him as well.
+The Egyptian Book of the Dead|Start with Chapter 125, the weighing of the heart, where the dead person lists all the things they have not done. The pictures in the Papyrus of Ani tell it beautifully.
+The Epic of Gilgamesh|Start with a modern version that you can read in an evening. It is about friendship, and about being afraid to die, and it's some four thousand years old.
+The Mabinogion|Start with the First Branch, where Pwyll changes places with the king of the otherworld and meets Rhiannon. There are eleven tales, and each is a sitting.
+Theodor W. Adorno|Start with Minima Moralia, short pieces written in exile, each a page or two: on presents, doors and staying awake. Read one, then walk about for a while.
+Thomas De Quincey|Start with Confessions of an English Opium-Eater, for the dreams, and for Ann, whom he lost in Oxford Street. Then The English Mail-Coach.
+Thomas Hood|Start with 'I remember, I remember' and The Song of the Shirt, on a woman sewing for almost nothing. Then the poems full of dreadful puns.
+Toru Dutt|Start with Our Casuarina Tree, about a tree in Calcutta and the brother and sister she had lost. Ancient Ballads and Legends of Hindustan came out after her death at twenty-one.
+Twyla Tharp|Start with The Creative Habit, which has exercises, a cardboard box for each project, and a taxi at half past five in the morning.
+Wang Wei|Start with Deer Park, four short lines about an empty mountain. Eliot Weinberger's little book on nineteen ways of translating it is a treat.
+William Ernest Henley|Start with Invictus, and then In Hospital, the poems he wrote during the long stay in Edinburgh that saved his foot.
+Abraham Maslow|Start with the idea of the hierarchy of needs here in the app. Toward a Psychology of Being is his own warmest book, and he never drew the pyramid himself.
+Al-Farabi|Start with the idea of the virtuous city here in the app, and then a short introduction to Islamic philosophy. He was called 'the second teacher', after Aristotle.
+Aldo Leopold|Start with A Sand County Almanac, a year on a worn-out farm, month by month. The brief piece Thinking Like a Mountain is in it, with the wolf's eyes.
+Alfred Korzybski|Start with the idea that the map is not the territory, here in the app. His own big book is heavy going; Language in Thought and Action, by S. I. Hayakawa, passes it on clearly.
+Alfred Wegener|Start with the idea of continental drift here in the app. The Origin of Continents and Oceans is his own case for it, and a map you can cut up helps.
+Anaximander|A single sentence of his has survived, and it is here in the app. Start there, then read about the first Greek philosophers together, since they were answering one another.
+Antoine Lavoisier|Start with the preface to his Elements of Chemistry, a few clear pages on words, facts and learning. Look up the portrait of him with his wife Marie-Anne as well, for she did half the work.
+Antonio Gramsci|Start with the Letters from Prison, to his mother, his wife and his small sons: about sparrows, books and patience. The notebooks come after that, in a selection.
+Arakida Moritake|Start with his one famous verse, the fallen blossom that flies back to its branch and is a butterfly. Any anthology of early haiku will have it.
+Arne Næss|Start with the idea of deep ecology here in the app. Ecology of Wisdom is a collection of his essays, and has the one on the mountain hut he lived in.
+Arthur Pigou|Start with the idea of externalities here in the app: who pays for the smoke? His Economics of Welfare is for students, but the thought is simple.
+Axel Honneth|Start with the idea of recognition here in the app: love, rights and respect. The book is The Struggle for Recognition.
+Baldassare Castiglione|Start with Book One of The Book of the Courtier, conversations over four evenings in the palace of Urbino, where sprezzatura is explained.
+Barry Schwartz|Start with The Paradox of Choice, which opens with him trying to buy a pair of jeans. His talk of the same name takes twenty minutes.
+Benoît Mandelbrot|Start by looking at the Mandelbrot set and zooming in. Then his essay How Long Is the Coast of Britain?, and The Fractalist, his memoir.
+C. Northcote Parkinson|Start with Parkinson's Law, a small and very dry comic book about offices, committees and the size of the bicycle shed.
+Carol Dweck|Start with Mindset, and with the chapter on parents and teachers if you are either. It is written for everybody, not for psychologists.
+Charles Goodhart|Start with Goodhart's Law here in the app, and look for it in school league tables and step counters. He first put it into a footnote about money.
+Charles Horton Cooley|Start with the idea of the looking-glass self here in the app. Human Nature and the Social Order is his readable book, partly drawn from watching his own children.
+Charles Mackay|Start with Extraordinary Popular Delusions and the Madness of Crowds, and with its chapters on the tulips and the South Sea Bubble.
+Chuang Tzu|Start with The Butterfly Dream here in the app, and then the first seven chapters of his book. You will find more of him under the other spelling, Zhuangzi.
+Claude Shannon|Start with the idea of information here in the app. A Mind at Play, by Jimmy Soni and Rob Goodman, is a good life of a man who juggled on a unicycle.
+David Hilbert|Start with the infinite hotel here in the app, which always has room for one more. Constance Reid's life of him needs very little mathematics.
+David Ricardo|Start with the idea of comparative advantage here in the app, with its cloth and wine. The Worldly Philosophers, by Robert Heilbroner, has a lively chapter on him.
+Dmitri Mendeleev|Start with the idea of the periodic table here in the app. Then Oliver Sacks's memoir Uncle Tungsten, about a boy who falls in love with that table.
+E. O. Wilson|Start with Naturalist, his life story, from a boy who lost the sight of one eye fishing to the man who knew everything about ants. Then Biophilia, which is short.
+Edward Lorenz|Start with the butterfly effect here in the app. The Essence of Chaos is his own book for general readers, and has a sled on a bumpy slope in it.
+Edward Thorndike|Start with the idea of the halo effect here in the app, and try catching yourself at it. His own papers are for specialists.
+Elinor Ostrom|Start with the idea that commons can be governed, here in the app. Her Nobel Lecture of 2009 is a friendly way in to Governing the Commons.
+Emmanuel Levinas|Start with Ethics and Infinity, a short book of radio conversations in which he explains, in plain words, what he means by a face.
+Francisco de Quevedo|Start with El Buscón, the short and savage comedy of a swindler. Then the sonnet on love that lasts beyond death, 'dust they will be, but dust in love'.
+Frank Benford|Start with Benford's Law here in the app, and then try it: take the first digits of all the numbers in a newspaper, and count the ones.
+Frank Jackson|Start with What Mary Didn't Know here in the app, about a scientist in a black and white room. The original paper is short. He later changed his mind, which is worth knowing.
+Franklin D. Roosevelt|Start with the first inaugural address of 1933 and a recording of one of the fireside chats, where he explains banking to people sitting in their kitchens.
+Frédéric Bastiat|Start with What Is Seen and What Is Not Seen, which begins with a broken window. The Candlemakers' Petition, against the sun, is two pages of good fun.
+Fujiwara no Kintsune|Start with his poem in the Hundred Poets, One Poem Each: it isn't snow that is falling but blossom, and what is growing old is himself.
+Georg Cantor|Start with the idea of different sizes of infinity here in the app. Everything and More, by David Foster Wallace, is a chatty and demanding next step.
+George Berkeley|Start with the Three Dialogues between Hylas and Philonous, a garden conversation in which he answers every objection. They are easier than the Treatise.
+Gregor Mendel|Start with the idea of heredity here in the app, and his peas. His one great paper of 1866 is short, clear and quite readable in translation.
+Gustave Le Bon|Start with The Crowd, which is short, and argue with it as you go. Much of it is prejudice, and politicians have been studying it ever since.
+Hartmut Rosa|Start with the idea of resonance here in the app. The Uncontrollability of the World is his shortest book, and opens with the first snow.
+Hillel the Elder|Start with the Ethics of the Fathers, Pirkei Avot, a few short chapters of sayings, where 'If not now, when?' is found.
+Ibn 'Arabi|Start with the poem 'My heart has become capable of every form', from The Interpreter of Desires, a book of love poems with his own notes to them.
+Ibn Khaldun|Start with the idea of asabiyya here in the app. The Muqaddimah, in an abridged translation, is his great introduction to history: cities, nomads, taxes and teachers.
+Ibn Rushd|Start with the idea that philosophy and faith agree, here in the app. The Decisive Treatise, his argument for it, is only a few dozen pages.
+Ibn Sina|Start with the Floating Man here in the app: would you know you existed if you could feel nothing? His own short autobiography, about being a clever boy, is good fun.
+Inscription at the Temple of Apollo at Delphi|Two words are all there is. Start with them, and then see what Socrates makes of them in Plato's Apology, in the Library.
+Isaac Newton and Gottfried Leibniz|Start with the idea of calculus here in the app. Then Infinite Powers, by Steven Strogatz, which tells the story of it for people who were afraid of it at school.
+Ivan Pavlov|Start with the idea of conditioning here in the app. He won his Nobel Prize for work on digestion, and it was the dogs who led him on to the rest.
+J. L. Austin|Start with How to Do Things with Words, twelve short lectures, dry and playful. The idea is set out here in the app.
+Jacob Bernoulli|Start with the law of large numbers here in the app, and with a coin and some patience. The logarithmic spiral that he loved is on his tombstone, only the mason carved the wrong sort.
+James|Start at the beginning; it is five short chapters, the most practical letter in the New Testament. Chapter Three is about the tongue.
+James Clerk Maxwell|Start with the idea that light is electromagnetism, here in the app. He wrote comic verse as well. The Man Who Changed Everything, by Basil Mahon, is a short life.
+James Hutton|Start with the idea of deep time here in the app, and John Playfair's few pages about the day in a boat at Siccar Point, when the mind 'seemed to grow giddy'.
+James Lovelock and Lynn Margulis|Start with Gaia: A New Look at Life on Earth, his short first book on the idea. Then her Symbiotic Planet, which is just as brief, and more argumentative.
+John McCrae|Start with In Flanders Fields, fifteen lines written in 1915, the day after he had buried a friend. Then go on to Wilfred Owen.
+John Rawls|Start with the veil of ignorance here in the app, and play it at the dinner table. Justice as Fairness is a shorter way in than A Theory of Justice.
+John Searle|Start with the Chinese Room here in the app, and then Minds, Brains and Science, six short radio lectures.
+Joseph Schumpeter|Start with the idea of creative destruction here in the app. It is one short chapter in Capitalism, Socialism and Democracy, and can be read by itself.
+José Hernández|Start with the first cantos of Martín Fierro, the song of a gaucho with a guitar and a grievance. Many Argentines can go on from any line.
+Karl Marx and Friedrich Engels|Start with The Communist Manifesto, about forty pages. Then a short modern introduction, to see what the argument has been about since.
+Ki no Tomonori|Start with his poem in the Hundred Poets, One Poem Each, which asks why, on so calm a spring day, the cherry blossoms are in such a hurry.
+Kurt Gödel|Start with the idea of incompleteness here in the app. Then When Einstein Walked with Gödel, by Jim Holt, or the short Gödel's Proof, by Nagel and Newman.
+Lady Gregory|Start with Gods and Fighting Men, the old Irish stories told as people told them near her house. The Children of Lir is here in the app.
+Ludwig Boltzmann|Start with the arrow of time here in the app. Then The Order of Time, by Carlo Rovelli, where he is something of a hero. His formula is on his grave in Vienna.
+Lynn Margulis|Start with Symbiotic Planet, a short book on how our cells began as a partnership. The idea is here in the app.
+Marcel Mauss|Start with the idea of the gift here in the app. The Gift is a short book, and after it you'll never again think of a dinner invitation as simple.
+Martin Seligman|Start with Learned Optimism, which has a test in it, before Flourish. He began with helplessness and ended with its opposite.
+Micah|Start with Chapter Six, verse eight, which asks for three things: to do justly, to love mercy, and to walk humbly. There are only seven chapters.
+Mihaly Csikszentmihalyi|Start with Flow, and its pages on rock climbers, surgeons and a welder called Joe. Creativity is a good second.
+Montesquieu|Start with the Persian Letters, in which two visitors are puzzled by Paris. It is short and funny. The Spirit of the Laws is for dipping.
+Nicolaus Copernicus|Start with the idea of a sun in the middle, here in the app. The Book Nobody Read, by Owen Gingerich, follows the copies of his great work round the world.
+Nikolai Lobachevsky|Start with the idea of another geometry here in the app, and an orange: draw a triangle on it. Flatland, by Edwin Abbott, is a lovely neighbouring book.
+Noam Chomsky|Start with the idea of a universal grammar here in the app. On Language, or the interviews in Understanding Power for his politics, are the most approachable.
+Nāgārjuna|Start with the idea of emptiness here in the app, and a commentary to hold on to. The Fundamental Verses of the Middle Way are short and very hard.
+Ole Rømer|Start with the speed of light here in the app: he worked it out from a moon of Jupiter that kept turning up late.
+Pablo Picasso|Start with the pictures: the Blue Period, Guernica, and the bulls drawn with a torch. Picasso Speaks, an interview from 1923, takes ten minutes.
+Paul Samuelson|Start with the idea of public goods here in the app, and a lighthouse. His Economics taught several generations, and old copies are easy to find.
+Peter Dirichlet|Start with the pigeonhole principle here in the app, and then use it to prove that two people in London have exactly the same number of hairs.
+Philippa Foot|Start with the trolley problem here in the app, which began as one example in a short paper. Natural Goodness is her own late and clear book.
+Protagoras|Start with his one great sentence, and then Plato's dialogue Protagoras, where he is given a very fair hearing, and tells a good myth.
+Rachel Carson|Start with The Sense of Wonder, on walking by the sea with a small boy, and The Sea Around Us. Then Silent Spring, whose first chapter is two pages long.
+Raymond Carver|Start with the stories Cathedral and A Small, Good Thing. Then What We Talk About When We Talk About Love. The essay On Writing is a few pages.
+Robert Nozick|Start with the experience machine here in the app: would you plug in? The Examined Life is his gentlest book, written for anyone.
+Robert Zajonc|Start with the idea of mere exposure here in the app: we come to like what we keep seeing. Notice it the next time that a song grows on you.
+Rokujōshū|Start with the verse about the frogs here in the app, and then an anthology of Japanese poems that is arranged by season.
+Roland Barthes|Start with Mythologies, short pieces on wrestling, steak and soap powder. Camera Lucida, on a photograph of his mother, is his last and most moving book.
+Rudolf Clausius|Start with the idea of entropy here in the app, and a cup of tea going cold. Peter Atkins's Four Laws That Drive the Universe is a slim next step.
+Saigyō|Start with a selection of his poems, such as Poems of a Mountain Home. He gave up a soldier's life at twenty-two to walk, and to look at blossom and the moon.
+Santiago Ramón y Cajal|Start with his drawings of brain cells, collected in The Beautiful Brain. Then Advice for a Young Investigator, which is kind and sly.
+Shunryu Suzuki|Start with Zen Mind, Beginner's Mind, short talks that you can take in any order. Its first page has the famous sentence.
+Squire Bill Widener|Little is known of him but this one line, which Theodore Roosevelt passed on in his Autobiography. Start there, in the chapter on the outdoors and indoors.
+Takarai Kikaku|Start with his verses in an anthology of Bashō and his pupils: he was the clever, tipsy one from the city, and his master teased him for it.
+Thomas Bayes|Start with Bayes' theorem here in the app. The Theory That Would Not Die, by Sharon Bertsch McGrayne, tells what became of a minister's private puzzle.
+Thomas Gilovich|Start with the spotlight effect here in the app: fewer people noticed your shirt than you think. How We Know What Isn't So is his clear and useful book.
+Thomas Gresham|Start with Gresham's Law here in the app, on how bad money drives out good. If you're in the City of London, look up: the golden grasshopper is his.
+Thomas Kuhn|Start with the idea of paradigm shifts here in the app. The Structure of Scientific Revolutions is short, and can be read without knowing much science.
+Thomas Malthus|Start with the first edition of An Essay on the Principle of Population, from 1798, which is the short one. See how the argument has turned out since.
+Thorstein Veblen|Start with The Theory of the Leisure Class, and its chapters on dress and on conspicuous consumption. It is a joke told with a perfectly straight face.
+Torquato Tasso|Start with an episode or two from Jerusalem Delivered: Tancred and Clorinda, who fight in the dark without knowing each other, or Armida's garden.
+Viktor Shklovsky|Start with the idea of making things strange here in the app. The essay is called Art as Device, and Zoo, or Letters Not about Love is his odd and charming novel.
+Vilfredo Pareto|Start with the Pareto principle here in the app, and see if a fifth of your clothes are what you wear most days.
+Werner Heisenberg|Start with the uncertainty principle here in the app, and then Physics and Beyond, conversations with friends on walks and by lakes.
+William of Ockham|Start with Occam's razor here in the app. For the world he lived in, The Name of the Rose is a good companion: its detective is an admirer of his.
+Yamazaki Sōkan|Start with his verse here in the app, and an anthology that shows how haiku began, as a rather cheeky party game.
+Yokoi Yayū|Start with his verse here in the app. He was a samurai who retired in his fifties to a hut in Nagoya and wrote light, humorous prose, of which a little has been translated.
+Zeno of Elea|Start with the paradoxes here in the app: the arrow, and Achilles and the tortoise. Walk across the room afterwards, to be on the safe side.
+Zera Yacob|Start with the Hatata, his short inquiry, said to have been written after two years in a cave in Ethiopia. Scholars still argue over who really wrote it, and it's worth reading either way.
+Ōe no Chisato|Start with his moon poem in the Hundred Poets, One Poem Each: the autumn isn't his alone, and yet it makes him sad.
+Aesop's Fables|Start with the tortoise and the hare, the fox and the grapes, and the wind and the sun, and then the ones you've never heard of. They are a few lines each.
+The Brothers Grimm|Start with The Twelve Dancing Princesses, Hans My Hedgehog and The Fisherman and His Wife, in a full edition. They're darker, and funnier, than you were told.
+Brothers Grimm|Start with The Twelve Dancing Princesses, Hans My Hedgehog and The Fisherman and His Wife, in a full edition. They're darker, and funnier, than you were told.
+Charles Perrault|Start with his Tales of Mother Goose from 1697, only a handful of stories: Cinderella, Bluebeard and Puss in Boots. Each ends with a dry little moral.
+Tales of Nasreddin Hodja|Start with any small collection of the Hodja, and read two or three a day. Tell one to somebody; that's how they've got about for some seven hundred years.
+Panchatantra|Start with the first book, on losing friends, told by a wise old man to three hopeless princes. The stories open inside each other, so go slowly.
+Genesis|Start with the first three chapters, then the story of Joseph and his brothers, from Chapter Thirty-Seven on, which reads like a novel.
+John|Start with the first eighteen verses, then the woman at the well in Chapter Four and the breakfast on the beach in Chapter Twenty-One.
+Luke|Start with Chapter Fifteen, the lost sheep, the lost coin and the prodigal son. Then the Christmas story, in Chapter Two.
+Romans|Start with Chapter Eight, 'neither death, nor life', and Chapter Twelve, on how to live together. The rest is a close argument, and rewards a guide.
+Revelation|Start with the last two chapters, where every tear is wiped away, and then go back to the beginning for the beasts and trumpets. Notes help a great deal.
+Book of Ruth|Start at the beginning: it is four short chapters, about a young widow who stays with her mother-in-law, and takes a quarter of an hour.
+1 John|Start with Chapter Four, on love that casts out fear. The whole letter is five short chapters.
+1 Thessalonians|Start with the last chapter, which has some of the shortest advice in the Bible. It may be the oldest piece of writing in the New Testament.
+2 Timothy|Start with the last chapter, a farewell: 'I have finished my course'. The letter is four chapters long.
+Rig Veda|Start with the hymn of creation, Book Ten, number 129, which ends by wondering if even the gods know. Wendy Doniger's selection has notes.
+Popol Vuh|Start with the Hero Twins, who play ball against the lords of the underworld, and then go back to the creation. Dennis Tedlock's translation is a lively one.
+The Younger Edda|Start with the first part, Gylfaginning, in which a king asks three strangers everything there is to know about the gods, and is told.
+Snorri Sturluson|Start with the first part of the Prose Edda, his handbook of the Norse gods, written in Iceland around 1220. Without it we'd know very little of them.
+Poetic Edda|Start with Thrymskvida, in which Thor has to dress up as a bride to get his hammer back, and then Hávamál, for Odin's advice.
+Gottfried Wilhelm Leibniz|Start with the Monadology, ninety short numbered paragraphs, and with the ideas here in the app. Voltaire makes fun of him in Candide.
+Patanjali|Start with the first chapter of the Yoga Sutras, fifty-one very short lines on quieting the mind, in a translation with a plain commentary.
+Patañjali|Start with the first chapter of the Yoga Sutras, fifty-one very short lines on quieting the mind, in a translation with a plain commentary.
+Peter Kropotkin|Start with Memoirs of a Revolutionist, about a prince who escaped from prison, and then Mutual Aid, on how animals and people help each other.
+Karl Marx|Start with The Communist Manifesto, which he wrote with Engels, and the early essay on estranged labour. A short introduction will help before Capital.
+Ada Lovelace|Start with her Notes on the Analytical Engine from 1843, or at least Note G, in which she wonders what such a machine could never do.
+Florence Nightingale|Start with Notes on Nursing, a short and very sharp book on fresh air, noise and the cruelty of chattering visitors.
+William Morris|Start with News from Nowhere, a dream of a kinder England, or the lecture The Beauty of Life, which has the advice about having nothing useless in your house.
+William Harvey|Start with the idea about the heart here in the app. His book of 1628 is short, and builds its case like a good detective.
+Stephen Hawking|Start with A Brief History of Time, or Brief Answers to the Big Questions, his last book, which is the easier one.
+Richard Dawkins|Start with The Selfish Gene, where the word 'meme' comes from. The Blind Watchmaker is the clearest book on how eyes and wings came about.
+Paulo Freire|Start with the second chapter of Pedagogy of the Oppressed, on teaching as if one were filling a bank account.
+Edward Said|Start with Out of Place, his memoir of Jerusalem, Cairo and never quite fitting, and then the introduction to Orientalism.
+René Girard|Start with the idea of borrowed desire here in the app. I See Satan Fall Like Lightning is the shortest full account in his own words.
+Erving Goffman|Start with The Presentation of Self in Everyday Life, on waiters, guests and keeping up a front. You'll recognise everyone in it.
+Marshall McLuhan|Start with The Medium Is the Massage, a short picture book, and yes, that is how it's spelt.
+Zeami Motokiyo|Start with a Noh play in translation, such as Atsumori, and then the first pages of his teaching on the flower, written for his own sons.
+Thales of Miletus|Nothing he wrote has survived, if he wrote at all. Start with the stories: the well that he fell into, and the olive presses that he bought up.
+Pythagoras|He left nothing in writing. Start with the ideas about him here in the app, the triangle and the music of the strings, and keep an open mind about the beans.
+Diogenes of Sinope|Start with his chapter in Diogenes Laertius's Lives of the Philosophers: a jar, a lamp, and telling Alexander to get out of his sun.
+Hypatia|None of her own books has come down to us. Start with her idea here in the app, and then the letters of her pupil Synesius, who wrote to her to the end.
+Giordano Bruno|Start with The Ash Wednesday Supper, a quarrelsome dialogue in which the stars turn into other suns.
+Sir Gawain and the Green Knight|Start with Simon Armitage's translation, aloud, around Christmas. A green man rides in, is beheaded, picks up his head, and leaves.
+Journey to the West|Start with the first seven chapters, on the Monkey King's rise and fall, or Arthur Waley's shorter version, called Monkey.
+The Tale of the Bamboo Cutter|Start at the first page; the whole story takes half an hour. A tiny girl is found in a stalk of bamboo, and she doesn't belong here.
+The Epic of Sundiata|Start with D. T. Niane's Sundiata, a short prose version, as he heard it from a griot in Guinea.
+The Heart Sutra|Start with the text itself, which fits on one page, and Thich Nhat Hanh's little commentary on it. It is usually chanted, so listen to it too.
+Lotus Sutra|Start with the parables: the burning house in the third chapter, and the lost son in the fourth.
+Dale Carnegie|Start with How to Win Friends and Influence People, whose oldest advice is the best: use people's names, and listen. It came out in 1936.
+Nassim Nicholas Taleb|Start with Fooled by Randomness, his most personal book, then The Black Swan. Antifragile is the fullest, and the most argumentative.
+E. F. Schumacher|Start with Small Is Beautiful, and in it the essay Buddhist Economics, which is only a few pages.
+Donella Meadows|Start with Thinking in Systems, with its bathtubs and thermostats. Her essay Leverage Points is a good taste of it.
+Don Norman|Start with The Design of Everyday Things, after which you'll blame the door, and not yourself.
+Robin Wall Kimmerer|Start with Braiding Sweetgrass, one essay at a time: The Gift of Strawberries, and then The Honorable Harvest.
+Carlo Rovelli|Start with Seven Brief Lessons on Physics, which is tiny, and then The Order of Time.
+Pema Chödrön|Start with When Things Fall Apart, short chapters written from her own hard times. Read one, and leave it at that for the day.
+Eckhart Tolle|Start with The Power of Now, written as questions and answers, so that you can stop wherever a sentence holds you.
+Neil Postman|Start with Amusing Ourselves to Death, and with the brief foreword that sets Orwell beside Huxley. It was written about television.
+Oliver Burkeman|Start with Four Thousand Weeks, on how little time there is and why that's a relief. Meditations for Mortals is built as twenty-eight short days.
+Katherine May|Start with Wintering, on the times when life goes cold and slow, and with its first chapter. Any month will do.
+Ross Gay|Start with The Book of Delights: short essays, about one a day for a year, on small things that pleased him.
+David Graeber|Start with Bullshit Jobs, or the short essay from 2013 that it grew out of. Debt: The First 5,000 Years is the bigger book.
+Jared Diamond|Start with the prologue to Guns, Germs, and Steel, in which a man on a beach in New Guinea asks him one question.
+Yuval Noah Harari|Start with Sapiens, and with its first part, on what telling stories did for us. There's a graphic version of it, too.
+Daniel Goleman|Start with Emotional Intelligence, the book that made the phrase famous, above all its early chapters on the brain and on anger.
+Robert Sapolsky|Start with Why Zebras Don't Get Ulcers, on stress, which is funnier than its subject. A Primate's Memoir, about years among baboons, is a joy.
+Bessel van der Kolk|Start with The Body Keeps the Score, slowly, and perhaps not alone: it tells of hard things. The later part, on what helps, can be read first.
+Brené Brown|Start with The Gifts of Imperfection, her shortest, or the talk on vulnerability that made her known. Then Daring Greatly.
+Tara Brach|Start with Radical Acceptance, and its guided pauses. Many of her talks and meditations can be heard for nothing.
+Marshall B. Rosenberg|Start with Nonviolent Communication, for its four steps: what I see, what I feel, what I need, and what I'm asking for.
+Susan Cain|Start with Quiet, for anyone who has ever been told to speak up more. Bittersweet, on sad songs and longing, is a good second.
+Paulo Coelho|Start with The Alchemist, a short fable about a shepherd and a treasure. It takes an evening or two.
+Cal Newport|Start with Deep Work if you can't concentrate, or Digital Minimalism if it is the phone's fault.
+Jonathan Haidt|Start with The Happiness Hypothesis, which tests ten old ideas against new research. Then The Righteous Mind, on why good people disagree.
+Adam Grant|Start with Think Again, on the pleasure of finding out that you were wrong. Then Give and Take.
+James Clear|Start with Atomic Habits, and with the first chapter, on getting one per cent better. Then try just one of the ideas for a month.
+Malcolm Gladwell|Start with Outliers or The Tipping Point, a chapter at a time, as good stories. His critics are worth reading, too.
+Ryan Holiday|Start with The Obstacle Is the Way, short chapters with a life in each. Then go to his sources: Marcus Aurelius and Epictetus are in the Library.
+Angela Duckworth|Start with Grit, and take the short test in it with a pinch of salt. Her talk of six minutes gives you the heart of it.
+Anna Lembke|Start with Dopamine Nation, on pleasure, pain and why one more never helps. The stories come from her patients, and from herself.
+Morgan Housel|Start with The Psychology of Money, nineteen short essays that have more to do with patience than with sums.
+Hans Rosling|Start with Factfulness, and do the quiz at the front before you read on. Chimpanzees do better than most of us.
+Numbers|Start with Chapter Six, for the blessing at its end, 'the Lord bless thee, and keep thee'. Then Chapter Twenty-Two, where Balaam's donkey talks back.
+Greek myth|Start with Stephen Fry's Mythos or Edith Hamilton's Mythology for the stories in order. Then go to the sources: Homer, Hesiod and Ovid all have pages here.
+Egyptian myth|Start with the story of Isis and Osiris, which holds the rest together. Geraldine Pinch's Egyptian Myth: A Very Short Introduction is brief and reliable.
+Irish myth|Start with Lady Gregory's Gods and Fighting Men, or The Táin in Thomas Kinsella's translation, for Cú Chulainn. Then the voyage tales, for a quieter magic.
+Japanese folktale|Start with The Crane Wife and Urashima Tarō. Royall Tyler's Japanese Tales is a big, well-chosen collection to keep by the bed.
+Chinese myth|Start with the story of Chang'e and the moon, and Nüwa mending the sky. The old source for many of the creatures is The Classic of Mountains and Seas.
+Hindu myth|Start with the stories of Ganesha and Krishna, as told in Devdutt Pattanaik's or R. K. Narayan's retellings. Then the two epics, the Ramayana and the Mahabharata.
+Hindu tradition|Start with the Bhagavad Gita, and with the stories behind the festivals, Divali and Holi among them. Ask someone who keeps them, if you can.
+Norse myth|Start with Neil Gaiman's Norse Mythology, which is quick and funny. Then the two Eddas, where nearly all of it comes from.
+Russian folktale|Start with Vasilisa the Beautiful and the Firebird. Alexander Afanasyev collected the tales in the nineteenth century, and his collection is the one to look for.
+Aztec myth|Start with the story of the Five Suns, and Quetzalcoatl going down to fetch the bones. Camilla Townsend's Fifth Sun tells the history from the Aztecs' own books.
+Aztec legend|Start with Popocatépetl and Iztaccíhuatl, two lovers who became two volcanoes. Then look at a photograph of them from Mexico City.
+Caribbean folklore|Start with the soucouyant, La Diablesse and Papa Bois, all here in the app. Gérard Besson's Folklore and Legends of Trinidad and Tobago is a good next step.
+Trinidad and Tobago folklore|Start with Papa Bois, the soucouyant and the douens here in the app. Gérard Besson's Folklore and Legends of Trinidad and Tobago is a good next step, and so is anyone's grandmother.
+Tobago folklore|Start with the story here in the app, and then ask in Tobago, where the best tellers are. The Heritage Festival, every July, puts many of the stories on a stage.
+Trinidad Carnival tradition|Start by seeing it, or a film of it: J'ouvert before dawn, and then the old characters. Earl Lovelace's The Dragon Can't Dance is the novel to read.
+Trinidad and Tobago Carnival tradition|Start by seeing it, or a film of it: J'ouvert before dawn, and then the old characters. Earl Lovelace's The Dragon Can't Dance is the novel to read.
+Trinidad calypso tradition|Start by listening: Lord Kitchener, the Mighty Sparrow and Calypso Rose. Gordon Rohlehr's Calypso and Society in Pre-Independence Trinidad is the great study.
+Jamaican folklore|Start with Anansi, who came over from West Africa and stayed. Louise Bennett told the stories in the language they belong in, and recordings of her exist.
+Jamaican Anansi story|Start with Louise Bennett's Anancy and Miss Lou, or a recording of her. Walter Jekyll's Jamaican Song and Story, from 1907, has the tunes as well.
+Guyanese folklore|Start with the bacoo and Ol' Higue here in the app. Many of the stories came from Africa, India and the first peoples of Guyana, and met there.
+Haitian folklore|Start with the story here in the app, and then Diane Wolkstein's The Magic Orange Tree, Haitian tales with notes on the people who told them.
+Yoruba tradition|Start with the orishas, Oshun and Shango among them. Wole Soyinka's essays and plays are full of them, and so is Trinidad.
+Yoruba myth|Start with how Obatala came down on a chain to make the earth. Then follow Oshun and Shango across the sea to Brazil, Cuba and Trinidad.
+Akan folktale|Start with how Anansi won all the stories in the world from the sky god. Then see what became of him in Jamaica and Trinidad.
+Akan tradition|Start with the adinkra symbols, small signs that each hold a proverb. Sankofa, the bird looking over its shoulder, is the best known.
+Zulu tradition|Start with the Nursery Tales, Traditions, and Histories of the Zulus, which Henry Callaway wrote down from tellers in the 1860s, in Zulu and English.
+English folktale|Start with Joseph Jacobs's English Fairy Tales, for Jack and the Beanstalk, Tom Tit Tot and Cap o' Rushes. They were written down to be read aloud.
+Irish folklore|Start with Fairy and Folk Tales of the Irish Peasantry, which Yeats put together when he was young. Then Lady Gregory.
+Welsh myth|Start with the Mabinogion, in Sioned Davies's translation, which was made to be spoken aloud.
+Arthurian legend|Start with T. H. White's The Once and Future King. Then Malory's Le Morte d'Arthur, which nearly all the later versions go back to.
+Slavic folklore|Start with Baba Yaga, whose hut stands on chicken legs. Afanasyev's Russian Fairy Tales has several stories of her, and she isn't always wicked.
+Korean tradition|Start with the story of Shim Cheong, the faithful daughter, and the brothers Heungbu and Nolbu. Both are also sung, in the long form called pansori.
+Māori myth|Start with Māui, who fished up an island and slowed down the sun. Then the parting of Rangi and Papa, earth and sky.
+Polynesian myth|Start with Māui, whose stories are told from Hawaii to New Zealand, a little differently on every island.
+Hawaiian myth|Start with Pele, who lives in the volcano, and her sister Hi'iaka. The chants are the heart of it, so listen to one.
+Inuit myth|Start with Sedna, the woman at the bottom of the sea. Knud Rasmussen wrote down many of the stories as he crossed the Arctic by dog sled.
+Mesopotamian myth|Start with Inanna going down to the underworld, giving something up at each of seven gates. Stephanie Dalley's Myths from Mesopotamia has most of the others.
+Chinese folktale|Start with the Butterfly Lovers and the White Snake. Pu Songling's Strange Tales from a Chinese Studio is the classic collection, full of foxes and ghosts.
+Chinese folk tradition|Start with the festivals and the stories behind them: the lanterns, the dragon boats, the mooncakes. Each has a tale that takes five minutes.
+Cherokee story|Start with the story here in the app. James Mooney's Myths of the Cherokee, from 1900, is the large collection, written down from Cherokee tellers.
+Haudenosaunee creation story|Start with Sky Woman, who fell and was caught by birds. Robin Wall Kimmerer retells it beautifully at the opening of Braiding Sweetgrass.
+Middle Kingdom tale|Start with the Tale of the Eloquent Peasant and the Shipwrecked Sailor, both about four thousand years old, and both short.
+Buddhist teaching|Start with the Dhammapada, a page a day. Then Thich Nhat Hanh's The Heart of the Buddha's Teaching, which explains things simply.
+Buddhist tradition|Start with the Dhammapada, a page a day. Then Thich Nhat Hanh's The Heart of the Buddha's Teaching, which explains things simply.
+Zen Buddhism|Start with Zen Flesh, Zen Bones, a small book of stories and puzzles, or Shunryu Suzuki's Zen Mind, Beginner's Mind.
+Zen Buddhist tradition|Start with Zen Flesh, Zen Bones, a small book of stories and puzzles, or Shunryu Suzuki's Zen Mind, Beginner's Mind.
+Sufi tradition|Start with the teaching stories in Idries Shah's Tales of the Dervishes. Then the poets who have pages here: Rumi, Attar and Hafiz.
+Stoic tradition|Start with the Enchiridion of Epictetus and the Meditations of Marcus Aurelius, both in the Library. Then Seneca's letters.
+Seneca and the Stoics|Start with Seneca's letters, one at a time. The Enchiridion of Epictetus and the Meditations of Marcus Aurelius are in the Library.
+Seneca and Epictetus|Start with Seneca's letters, one at a time, and the Enchiridion of Epictetus, which is in the Library.
+Zeno of Citium and Chrysippus|Their own books are lost. Start with the Enchiridion of Epictetus, in the Library, which teaches what they began.
+Zeno of Citium and his followers|Their own books are lost. Start with the Enchiridion of Epictetus, in the Library, which teaches what they began.
+Japanese aesthetics|Start with In Praise of Shadows, by Jun'ichirō Tanizaki: a few dozen pages on lacquer, candlelight and old houses. Then The Book of Tea.
+Japanese tea tradition|Start with The Book of Tea, by Okakura Kakuzō, written in English in 1906 and very short. It is about much more than tea.
+Sen no Rikyū|Start with The Book of Tea, by Okakura Kakuzō, whose last pages tell how he died. His own teaching comes to us through his pupils.
+Laozi|Start with the Tao Te Ching, which is in the Library: eighty-one short chapters. You'll find more under the other spelling, Lao Tzu.
+Xunzi|Start with his chapters on learning and on music, in Burton Watson's translation. Read him beside Mencius, with whom he disagreed about human nature.
+Mozi|Start with the chapters on caring for everyone alike, in Burton Watson's selection. He argues plainly, and says each thing three times.
+Wang Yangming|Start with the idea here in the app, that to know and to act are one thing. Instructions for Practical Living is the book of his talks with his students.
+Adi Shankara|Start with the idea here in the app, and then the short poem Bhaja Govindam, which is still sung, before his commentaries on the Upanishads.
+Guru Nanak|Start with the Japji, the morning prayer that opens the Guru Granth Sahib. It is short, and was made to be recited, so listen to it too.
+Bṛhadāraṇyaka Upaniṣad|Start with the talk between Yajnavalkya and his wife Maitreyi, on what can be kept and what can't. It is only a couple of pages.
+Mahabharata|Start with a retelling, such as R. K. Narayan's, which is short. The Bhagavad Gita comes from the middle of it.
+Ramayana|Start with a short retelling, such as R. K. Narayan's, and then go on to a full translation if you want more of it.
+Sumerian poem|Start with the poems about Inanna and about Gilgamesh, some of the oldest writing there is. The University of Oxford has put translations of hundreds of them online.
+Enuma Elish|Start with the first tablet, where there's nothing but two kinds of water. The whole poem is about a thousand lines long, on seven tablets.
+Memphite Theology|Start with the text itself, which is a few pages long, cut into a black stone that is now in the British Museum. Ptah thinks the world, and then says it.
+Atrahasis epic|Start with Stephanie Dalley's translation in Myths from Mesopotamia. It has a flood, a boat and a warning whispered through a reed wall.
+Homeric Hymn to Hermes|Start at the beginning, where a baby invents the lyre before lunch and steals fifty cows by evening. It takes half an hour, and is meant to be funny.
+Archilochus; Isaiah Berlin|Start with Berlin's essay The Hedgehog and the Fox, a short book about Tolstoy that grew from one line of an old Greek poet.
+Plato and Aristotle|Start with Plato's Apology, in the Library, and then Aristotle on friendship, Books Eight and Nine of the Nicomachean Ethics.
+Socrates; Aristotle|Start with Plato's Apology, in the Library, and then Aristotle on friendship, Books Eight and Nine of the Nicomachean Ethics.
+Erwin Schrödinger|Start with What Is Life?, from lectures that he gave in Dublin in 1943. It is short, and sent several young physicists off to look for DNA.
+Niels Bohr|Start with the ideas here in the app. Michael Frayn's play Copenhagen, on his meeting with Heisenberg in 1941, is a lively way to go on.
+Paul Dirac|Start with the ideas here in the app, and then The Strangest Man, Graham Farmelo's life of him, which is full of his silences.
+Max Planck|Start with the idea here in the app, and then his Scientific Autobiography, which is brief, and in which he says that new truths win when their opponents die.
+Srinivasa Ramanujan|Start with the ideas here in the app, and then The Man Who Knew Infinity, by Robert Kanigel. G. H. Hardy's A Mathematician's Apology is by his great friend.
+George Gamow|Start with One Two Three... Infinity, or Mr Tompkins, about a bank clerk who dreams about physics. Gamow drew the pictures himself.
+Paul Erdős|Start with The Man Who Loved Only Numbers, Paul Hoffman's life of a man who lived out of a suitcase and did mathematics with everybody.
+Katherine Johnson|Start with her memoir, My Remarkable Journey, or Hidden Figures, by Margot Lee Shetterly, which is also a film.
+Grace Hopper|Start with one of her talks, which can be watched, where she hands out pieces of wire as long as light travels in a billionth of a second.
+Richard Wagner|Start with the overtures and the end of Die Walküre before the whole Ring. He wrote hatefully about Jews, and his listeners still have to face that.
+Johann Sebastian Bach|Start with the first Cello Suite, and then the Goldberg Variations. John Eliot Gardiner's Music in the Castle of Heaven is a fine book about him.
+Bertolt Brecht|Start with The Threepenny Opera for the songs, then Mother Courage. The short poem Questions from a Worker Who Reads takes a minute.
+Marcel Duchamp|Start with the bicycle wheel and the urinal, and then his conversations with Pierre Cabanne, in which he is very relaxed about it all.
+Kazimir Malevich|Start with the Black Square, and then see the pictures from before and after it, with their farmers. It makes more sense in company.
+Mikhail Bakhtin|Start with the ideas here in the app, on carnival and on many voices. The introduction to Rabelais and His World is the most enjoyable of his own pages.
+Theodor W. Adorno and Max Horkheimer|Start with the ideas here in the app. The chapter on the culture industry in Dialectic of Enlightenment is the one that most people read first.
+Hilary Putnam|Start with the idea here in the app. Reason, Truth and History opens with the brains in a vat, and that chapter can be read alone.
+Thomas Nagel|Start with What Is It Like to Be a Bat?, a short essay, and then What Does It All Mean?, an introduction to philosophy of about a hundred pages.
+Pierre Bourdieu|Start with the idea here in the app, and then On Television, two short lectures, which are far easier than Distinction.
+Georg Simmel|Start with the essay The Metropolis and Mental Life, on what living in a city does to the nerves. It is about a dozen pages long, from 1903.
+Zygmunt Bauman|Start with Liquid Love, or the first chapter of Liquid Modernity, on why nothing seems to keep its shape.
+Benedict Anderson|Start with the first chapters of Imagined Communities, on newspapers, maps and why strangers feel like a family.
+C. Wright Mills|Start with the first chapter of The Sociological Imagination, 'The Promise', which can be read by itself.
+Harold Bloom|Start with How to Read and Why, his friendly book, before The Anxiety of Influence, his famous one.
+John Maynard Keynes|Start with the essay Economic Possibilities for Our Grandchildren, from 1930, in which we all work fifteen hours a week by now.
+James Madison|Start with Number Ten of The Federalist, on factions, and then Number Fifty-One: 'if men were angels'. Each is a few pages.
+Alex Soojung-Kim Pang|Start with Rest, which looks at the working days of people like Darwin, and finds about four hard hours and a great many walks.
+Ali Abdaal|Start with Feel-Good Productivity, and with the part on play. It has a small experiment to try at every step.
+Annie Duke|Start with Thinking in Bets, by a former poker champion, on telling a bad decision from bad luck. Then Quit.
+BJ Fogg|Start with Tiny Habits, and with the first exercise, which takes five days and hardly any effort. That is the whole idea.
+Brianna Wiest|Start with The Mountain Is You, on getting in your own way, a chapter at a time.
+Charles Duhigg|Start with The Power of Habit, whose appendix, on changing one habit of your own, is the most useful part. Then Supercommunicators.
+Chip Heath and Dan Heath|Start with Made to Stick, on why some ideas are remembered, or The Power of Moments.
+Chris Voss|Start with Never Split the Difference, and try the easiest trick in it: repeat the last few words that the other person said.
+Dan Buettner|Start with The Blue Zones, on places where many people grow old. Researchers have since questioned some of the ages, so take the numbers lightly.
+Daniel Pink|Start with Drive, on what makes people want to work, or When, on the best hour of the day for things.
+David Allen|Start with Getting Things Done, and with one part of it: write everything down, and do at once whatever takes two minutes.
+David Epstein|Start with Range, for people who took a while to find their way. Its first chapter sets Roger Federer beside Tiger Woods.
+Don Miguel Ruiz|Start with The Four Agreements, which is short, and choose one of the four to try for a week.
+Eric Ries|Start with The Lean Startup, whose first part is useful even if you're only trying something out in the kitchen.
+Gary Chapman|Start with The 5 Love Languages, and do the quiz with whoever you live with. The talk afterwards matters more than the result.
+Greg McKeown|Start with Essentialism, on doing less, but better. It has a good chapter on how to say no kindly.
+Ichiro Kishimi and Fumitake Koga|Start with The Courage to Be Disliked, five evenings of talk between a philosopher and an angry young man.
+Jenny Odell|Start with How to Do Nothing, which begins in a rose garden and has a good deal about birds.
+Johann Hari|Start with Lost Connections, on causes of sadness outside the brain. If you take medicine for depression, talk to your doctor before you change anything.
+John Koenig|Start with The Dictionary of Obscure Sorrows, opened anywhere. He made the words up, and one or two will fit you.
+Julia Galef|Start with The Scout Mindset, on wanting to see what is there and not only to win.
+Mark Manson|Start with The Subtle Art of Not Giving a F*ck, which is ruder than most of the shelf, and has a good deal of old Stoic advice in it.
+Mel Robbins|Start with The Let Them Theory if other people wear you out, or The 5 Second Rule if getting up does.
+Michael A. Singer|Start with The Untethered Soul, and its first chapter, on the voice that never stops talking in your head.
+Nicholas Carr|Start with The Shallows, on what the internet does to the way we read. It is best on paper, with the phone in another room.
+Nir Eyal|Start with Indistractable, whose first point is that most distraction starts inside you.
+Peter Attia|Start with Outlive, and with the chapters on exercise. It is detailed, and not a substitute for your own doctor.
+Peter C. Brown|Start with Make It Stick, on how to learn: test yourself, leave gaps, and mix things up.
+Peter Thiel and Blake Masters|Start with Zero to One, a short book that grew out of a student's lecture notes. Read it as an argument to have, not as rules.
+Philip Tetlock and Dan Gardner|Start with Superforecasting, on ordinary people who were good at guessing the future, and changed their minds often.
+Priya Parker|Start with The Art of Gathering before your next party or meeting, above all the first chapter: decide why you are really meeting.
+Richard Thaler and Cass Sunstein|Start with Nudge, in the later edition, which they called the final one. Thaler's Misbehaving is the funnier book.
+Robert Cialdini|Start with Influence, and then watch for his principles in every shop and advert for a week.
+Robert Greene|Start with Mastery, a book of lives and long apprenticeships. It is gentler than The 48 Laws of Power.
+Simon Sinek|Start with his talk on how great leaders inspire action, which takes eighteen minutes, and then Start with Why.
+Stephen R. Covey|Start with The 7 Habits of Highly Effective People, and with the second habit, which asks what you'd like said at your funeral.
+Steven C. Hayes|Start with A Liberated Mind, his book for general readers, or Get Out of Your Mind and Into Your Life, a workbook.
+Steven D. Levitt and Stephen J. Dubner|Start with Freakonomics, a chapter at a time. Some of its claims have been argued over since, which is half the fun.
+Wendy Wood|Start with Good Habits, Bad Habits, by one of the scientists whose work the other habit books lean on.
+Amos Tversky and Daniel Kahneman|Start with Kahneman's Thinking, Fast and Slow. Then The Undoing Project, by Michael Lewis, the story of their friendship.
+Daniel Kahneman and Amos Tversky|Start with Kahneman's Thinking, Fast and Slow. Then The Undoing Project, by Michael Lewis, the story of their friendship.
+Daniel Simons and Christopher Chabris|Start by watching their film of people passing a ball, if nobody has spoiled it for you. The Invisible Gorilla is the book.
+George Lakoff and Mark Johnson|Start with the first chapters of Metaphors We Live By, which are very short, and you will hear them in every sentence afterwards.
+Peter Berger and Thomas Luckmann|Start with the idea here in the app. The Social Construction of Reality is the book, and Berger's Invitation to Sociology is an easier way in.
+Daniel J. Siegel|Start with Mindsight for yourself, or The Whole-Brain Child, written with Tina Payne Bryson, if you have small ones.
+Kristin Neff|Start with Self-Compassion, and the exercises on her website, which are free. The first is to write to yourself as you would to a friend.
+Lisa Feldman Barrett|Start with Seven and a Half Lessons About the Brain, which is tiny, and then How Emotions Are Made.
+Walter Mischel|Start with The Marshmallow Test, his own book, which is more careful than the story that's usually told about it.
+Ethan Kross|Start with Chatter, on the voice in your head and what quietens it.
+Karl von Frisch|Start with the idea here in the app, and then The Dancing Bees, which he wrote for ordinary readers.
+Pyrrho and Sextus Empiricus|Pyrrho wrote nothing. Start with the opening of Sextus's Outlines of Scepticism, a few clear pages on how to stop worrying about being right.
+Trinidad and Tobago folklore and the French Caribbean|Start with La Diablesse here in the app, and look at her feet. Gérard Besson's Folklore and Legends of Trinidad and Tobago is a good next step.
+Trinidad and Tobago folklore and the eastern Caribbean|Start with the soucouyant here in the app, and keep some rice by the door. Gérard Besson's Folklore and Legends of Trinidad and Tobago is a good next step.
+Trinidad and Tobago folklore and the Caribbean|Start with the moko jumbie here in the app, and then go and see one, at Carnival, from underneath.
+Trinidad and Tobago tradition|Start by doing it: no book will help. Failing that, Sam Selvon's The Lonely Londoners is a whole novel of people liming.
+St Lucian and French Creole folklore|Start with the story here in the app, and then Derek Walcott's play Ti-Jean and His Brothers, which is short, with songs, a cricket and a frog.
+Guyanese and Caribbean folklore|Start with the Moongazer here in the app, on a night with a full moon. Then the bacoo and Ol' Higue.
+Guyanese and Surinamese folklore|Start with the bakru here in the app, and compare him with the bacoo next door in Guyana. They are close relations.
+African American folklore|Start with Brer Rabbit here in the app. Virginia Hamilton's The People Could Fly is a beautiful collection, and Zora Neale Hurston's Mules and Men gathers the tales where they were told.
+Medieval European folklore|Start with Reynard here in the app. James Simpson's lively modern version of Reynard the Fox is the one to go on to.
+German folklore|Start with Till Eulenspiegel here in the app, and then the short orchestral piece about him by Richard Strauss.
+Jewish folklore|Start with the Golem here in the app. Howard Schwartz has gathered hundreds of the tales, and Isaac Bashevis Singer tells them best.
+Japanese folklore|Start with the fox here in the app, and then Lafcadio Hearn's Kwaidan, a small book of ghost stories.
+Scottish and Irish folklore|Start with the selkie here in the app. The People of the Sea, by David Thomson, is a lovely book about the seals and the people who told of them.
+Charles Perrault and the Brothers Grimm|Start with Perrault's few tales from 1697, and then the Grimms' versions of the same ones, which are darker. Angela Carter's The Bloody Chamber answers them both.
+Nasreddin Hodja|Start with any small collection of the Hodja, and read two or three a day. Tell one to somebody; that's how they've got about for some seven hundred years.
+Tenali Raman|Start with the story here in the app. In India the tales are told to children, and there are plenty of small collections of them.
+Winston "Spree" Simon|Start by listening to a steelband, a big one, close up. Stephen Stuempfle's The Steelband Movement tells how the pan came to be made.
