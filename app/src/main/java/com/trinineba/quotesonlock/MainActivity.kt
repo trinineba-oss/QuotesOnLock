@@ -765,7 +765,7 @@ private fun QuotesScreen(
         val quote = repo.advance() ?: return
         current = quote
         canGoBack = repo.hasPrevious()
-        QuoteWake.wakeInApp()
+        QuoteWake.newQuoteInApp(prefs)
         VincentVisits.newQuoteInApp(prefs, theme, quote.text, moving = animate && Motion.allowed(context))
         if (enabled) QuoteNotifier.show(context, quote)
     }
@@ -1728,7 +1728,7 @@ private fun QuotesScreen(
                     }
                     current = q
                     canGoBack = repo.hasPrevious()
-                    QuoteWake.onReaderNext()
+                    QuoteWake.newQuoteInApp(prefs)
                     // Van Gogh now and then, where the quote is short enough to leave him room.
                     VincentVisits.newQuoteInApp(
                         prefs, ReaderPicture.override.value ?: theme, q.text,
