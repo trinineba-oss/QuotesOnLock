@@ -782,7 +782,7 @@ private fun QuotesScreen(
         val quote = repo.advance() ?: return
         current = quote
         canGoBack = repo.hasPrevious()
-        QuoteWake.wakeInApp()
+        QuoteWake.newQuoteInApp(prefs)
         VincentVisits.newQuoteInApp(prefs, theme, quote.text, moving = animate && Motion.allowed(context))
         if (enabled) QuoteNotifier.show(context, quote)
     }

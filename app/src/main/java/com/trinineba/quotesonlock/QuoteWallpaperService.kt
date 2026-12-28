@@ -396,7 +396,7 @@ class QuoteWallpaperService : WallpaperService() {
             canvas.drawBitmap(b, coverMatrix(b), paint)
         }
 
-        // The scene wakes when a new quote appears (see QuoteWake): straight away if it changes while this is on
+        // The scene wakes on every third new quote (see QuoteWake): straight away if it changes while this is on
         // screen (a double-tap, the notification or the widget), otherwise the next time it is seen.
         private var wakeQuote: String? = null
         private var wakeStart = 0L
@@ -404,7 +404,7 @@ class QuoteWallpaperService : WallpaperService() {
         private fun noticeNewQuote() {
             val text = prefs.currentText
             if (wakeQuote != null && text != wakeQuote && visible) {
-                wakeStart = SystemClock.uptimeMillis()
+                if (QuoteWake.counts(prefs, "wallpaper")) wakeStart = SystemClock.uptimeMillis()
                 mayVisit = true
             }
             wakeQuote = text
