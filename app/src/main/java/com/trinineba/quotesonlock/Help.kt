@@ -521,7 +521,9 @@ fun LockStatusLine(on: Boolean, blocked: Boolean, every: String, picture: Boolea
                 else -> "Not on your lock screen"
             },
             style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurface,
+            // The button takes its room first; the message has what is left, and wraps if it must.
+            modifier = Modifier.weight(1f, fill = false),
         )
-        if (!ok) Text(if (on) "Fix" else "Turn on", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)
+        if (!ok) Text(if (on) "Fix" else "Turn on", maxLines = 1, softWrap = false, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)
     }
 }

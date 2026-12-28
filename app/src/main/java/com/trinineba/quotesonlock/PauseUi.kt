@@ -125,12 +125,12 @@ fun TodayPauseLine(until: Long) {
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Icon(painterResource(R.drawable.ic_pause), contentDescription = null, tint = accent, modifier = Modifier.size(16.dp))
-        Text(Pause.label(until), style = MaterialTheme.typography.labelLarge, color = accent)
+        Text(Pause.label(until), style = MaterialTheme.typography.labelLarge, color = accent, modifier = Modifier.weight(1f, fill = false))
         Button(
             onClick = { Pause.resume(context) },
             contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 14.dp),
             modifier = Modifier.height(32.dp),
             colors = ButtonDefaults.buttonColors(),
-        ) { Text("Resume", fontSize = 13.sp) }
+        ) { Text("Resume", fontSize = 13.sp, maxLines = 1, softWrap = false) }
     }
 }
