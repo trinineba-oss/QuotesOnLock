@@ -283,8 +283,8 @@ internal fun ReaderLine(text: String, action: String?, onClick: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Text(text, style = MaterialTheme.typography.bodySmall, color = Color.White.copy(alpha = 0.85f), maxLines = 1, overflow = TextOverflow.Ellipsis)
-        action?.let { Text(it, style = MaterialTheme.typography.labelLarge, color = QuietRoom.GOLD) }
+        Text(text, style = MaterialTheme.typography.bodySmall, color = Color.White.copy(alpha = 0.85f), maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
+        action?.let { Text(it, maxLines = 1, softWrap = false, style = MaterialTheme.typography.labelLarge, color = QuietRoom.GOLD) }
     }
 }
 
