@@ -385,7 +385,7 @@ internal object CalmArt {
         val scale = maxOf(h / fg.height, w / fg.width)
         val fw = fg.width * scale
         val fh = fg.height * scale
-        val left = (w / 2f - 0.72f * fw).coerceIn(w - fw, 0f)
+        val left = (w / 2f - 0.72f * fw).coerceIn(minOf(w - fw, 0f), 0f)
         // The part of the painting on screen, at screen size (the hills sit at the bottom).
         val visible = Bitmap.createBitmap(max(1, w.toInt()), max(1, h.toInt()), Bitmap.Config.ARGB_8888)
         Canvas(visible).drawBitmap(fg, null, RectF(left, h - fh, left + fw, h), bitmapPaint)
@@ -458,8 +458,9 @@ internal object CalmArt {
         val scale = maxOf(h / pic.height, w / pic.width)
         val pw = pic.width * scale
         val ph = pic.height * scale
-        val left = (w / 2f - 0.5f * pw).coerceIn(w - pw, 0f)
-        val top = (h / 2f - 0.5f * ph).coerceIn(h - ph, 0f)
+        // Rounding can leave the scaled picture a hair smaller than the screen, so the range must never be empty.
+        val left = (w / 2f - 0.5f * pw).coerceIn(minOf(w - pw, 0f), 0f)
+        val top = (h / 2f - 0.5f * ph).coerceIn(minOf(h - ph, 0f), 0f)
         val bg = Bitmap.createBitmap(max(1, w.toInt()), max(1, h.toInt()), Bitmap.Config.ARGB_8888)
         Canvas(bg).drawBitmap(pic, null, RectF(left, top, left + pw, top + ph), bitmapPaint)
         zenS = pw / 1080f
