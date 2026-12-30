@@ -61,7 +61,7 @@ class FocusScreenTest {
         assumeTrue(System.getenv("FOCUS_SHEET") != null)
         runCatching { androidx.work.WorkManager.initialize(context, androidx.work.Configuration.Builder().setExecutor { it.run() }.build()) }
         prefs.apply {
-            welcomeDone = true; this.theme = theme; animateBackground = false
+            welcomeDone = true; WhatsNew.markPage(this); this.theme = theme; animateBackground = false
             raw.edit().putBoolean("update_check", false).putLong("focus_breath_day", if (breathed) java.time.LocalDate.now().toEpochDay() else -1L).apply()
         }
         QuoteRepository(context, prefs).let { r -> r.show(if (long) r.bundled().filter { !it.explained && !it.isIdea }.maxBy { it.text.length } else r.bundled().first { it.author != null && !it.explained && it.text.length in 90..130 && Readings.comment(context, it) == null }) }

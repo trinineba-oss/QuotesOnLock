@@ -53,6 +53,17 @@ class WelcomeFlowTest {
 
     @After fun back() { DailyPicture.turnOff(context); RuntimeEnvironment.setFontScale(1f) }
 
+    private fun openNews() {
+        prefs.welcomeDone = true
+        rule.setContent {
+            WelcomeFlow(
+                prefs, QuoteRepository(context, prefs).bundled(), false, card, rememberCoroutineScope(),
+                { picture = it }, { line = it }, { card = it && allowed }, { done = it }, news = true, now = Quote("My own line for today.", "Me"),
+            )
+        }
+        see("There's more"); see("Everything you saved is where you left it.")
+    }
+
     private fun open() = rule.setContent {
         WelcomeFlow(
             prefs, QuoteRepository(context, prefs).bundled(), false, card, rememberCoroutineScope(),
@@ -140,6 +151,37 @@ class WelcomeFlowTest {
         card = true
         toTheLock(); rule.onNodeWithText("A new picture each morning").performScrollTo().performClick(); tap("Put it on my lock screen"); see("Press the power button")
         assertNotNull(lock()); rule.runOnIdle { assertTrue(!card) }
+    }
+
+    @Test fun someoneBackCanGoStraightToTheirLine() {
+        openNews(); tap("Go to today's line")
+        assertEquals(false, done); assertNull(lock()); assertNull(picture); assertNull(line)
+    }
+
+    @Test fun someoneBackKeepsTheirLineLookAndCard() {
+        card = true; openNews(); tap("Show me the morning picture"); see("Wake up to it"); tap("Keep things as they are")
+        assertEquals(false, done); assertNull(lock()); assertTrue(card); assertNull(picture); assertNull(line)
+    }
+
+    @Test fun someoneBackPutsTheirOwnLineOnTheLockScreen() {
+        openNews(); tap("Show me the morning picture"); see("Wake up to it"); tap("Put it on my lock screen"); see("Press the power button")
+        assertNotNull(lock()); assertEquals("My own line for today.", DailyPicture.today(prefs)!!.second.text)
+        assertNull("their look stays", picture); assertNull(line)
+        tap("Read today's line"); assertEquals(false, done)
+    }
+
+    @Test fun someoneBackWhoHasThePictureAlreadyIsNotAskedAgain() {
+        DailyPicture.turnOn(context, AppTheme.EVEY, QuoteRepository(context, prefs).bundled().first { DailyPicture.fits(it) })
+        openNews()
+        assertEquals(0, rule.onAllNodesWithText("Show me the morning picture").fetchSemanticsNodes().size)
+    }
+
+    @Test fun theNewsIsToldOnceAndNeverToNewPeople() {
+        prefs.welcomeDone = false; assertTrue(!WhatsNew.pageDue(prefs))
+        prefs.welcomeDone = true; assertTrue(WhatsNew.pageDue(prefs))
+        WhatsNew.markPage(prefs); assertTrue(!WhatsNew.pageDue(prefs))
+        // it isn't part of a backup, so restoring an old one doesn't bring it back
+        assertTrue(!Backup.export(context).contains("whats_new_page"))
     }
 
     @Test fun largeTypeStillReachesEveryButton() {

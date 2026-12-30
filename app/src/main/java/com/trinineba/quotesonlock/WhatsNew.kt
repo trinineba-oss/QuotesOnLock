@@ -37,16 +37,23 @@ object WhatsNew {
 
     private const val SEEN = "whats_new_seen_build"
 
-    fun notesFor(build: Long, notes: List<Notes> = NOTES): Notes? = notes.firstOrNull { it.build == build }
+    /** A big update is told once on a page of its own, with pictures (the first page of [WelcomeFlow] for someone who knows the app). Raise it for the next one. */
+    private const val PAGE = 1
+    private const val PAGE_SEEN = "whats_new_page"
+
+    /** Someone who used the app before this update and has not been told about it. New people get the welcome instead. */
+    fun pageDue(prefs: QuotePrefs): Boolean = prefs.welcomeDone && prefs.raw.getInt(PAGE_SEEN, 0) < PAGE
+
+    fun markPage(prefs: QuotePrefs) = prefs.raw.edit().putInt(PAGE_SEEN, PAGE).apply()
+
+    /** The newest notes up to this [build] that came after the build last [seen]: someone who skips a build still hears of it. */
+    fun notesFor(build: Long, seen: Long, notes: List<Notes> = NOTES): Notes? = notes.filter { it.build in seen + 1..build }.maxByOrNull { it.build }
 
     /**
      * The build the person last saw the card for. A person who has used the app before, but never saw this card,
      * counts as having seen nothing; a fresh install counts as having seen the build it installed.
      */
     fun seenBuild(stored: Long?, welcomeDone: Boolean, current: Long): Long = stored ?: if (welcomeDone) 0L else current
-
-    /** Show the card when this build has notes and the person has not dismissed them yet. */
-    fun shows(current: Long, seen: Long, hasNotes: Boolean): Boolean = hasNotes && seen < current
 
     fun seen(prefs: QuotePrefs): Long? = prefs.raw.getLong(SEEN, -1L).takeIf { it >= 0L }
 

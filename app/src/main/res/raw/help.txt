@@ -56,6 +56,15 @@ P|It's a still picture, so it uses almost no battery. A long list of notificatio
 GO|Settings|page:settings
 R|lockon,wallpaper,often
 
+A|putup|lock|Set today's quote as your wallpaper|On your lock screen, your home screen, or both|set quote picture wallpaper lock home screen both this theme put
+N|On Today, tap Wallpaper under the quote. If you turned swiping off, it is under More, as "Use as wallpaper".
+N|Choose Lock screen, Home screen or both. For the home screen you can leave the words off and keep only the picture.
+N|Tap "Set on your lock screen" (or whichever you chose).
+P|It stays until you change it. If "A new picture each morning" is on, the next morning's picture follows it.
+P|It takes the place of the wallpaper you have there, and the app can't put that one back, so keep a copy if you'd miss it.
+GO|Today|page:today
+R|picture,wallpaper
+
 A|often|lock|Change how often the quote changes|Every 15 minutes up to once a day|interval frequency hourly hour daily minutes schedule repeats repeat
 N|Open Settings › Lock screen.
 N|Under "Change the quote every", pick from 15 minutes to Daily.
@@ -70,10 +79,10 @@ N|Turn on "A quote each day" and tap the time to change it.
 GO|Lock screen|page:schedule
 R|often,pause
 
-A|playlist|lock|A playlist of your favourites on the lock screen|Only the quotes you saved, in order or shuffled|playlist favourites favorites collection cycle loop saved only
+A|playlist|lock|A playlist of your saved quotes on the lock screen|Only the quotes you saved, in order or shuffled|playlist favourites favorites collection cycle loop saved only
 N|Save some quotes first: tap ♡ on any quote.
 N|Open Settings › Lock screen › Lock-screen playlist.
-N|Turn on "Play my saved quotes", choose From (all favourites or one collection) and the Order.
+N|Turn on "Play my saved quotes", choose From (all saved quotes or one collection) and the Order.
 P|It changes as often as the rest of the lock screen.
 GO|Lock screen|page:schedule
 R|favourites,often
@@ -211,7 +220,7 @@ N|Add a note to say why it matters to you.
 GO|Saved quotes|page:favorites
 R|playlist,backup
 
-A|backup|yours|Back up your favourites|One small file, kept wherever you choose|backup back up save restore export import file transfer new phone drive move
+A|backup|yours|Back up what you've saved|One small file, kept wherever you choose|backup back up save restore export import file transfer new phone drive move
 N|Open Settings › About and backup.
 N|Under Backup & restore, tap Save backup file and choose where to keep it (Downloads, Drive…).
 N|On a new phone, tap Restore… and pick the file. Favourites, your own quotes, your notes, and your lifeline letter, contacts and worries are added to what is there; nothing you wrote is overwritten.
@@ -284,6 +293,7 @@ N|Picture picks the theme. Text and card sets the card, the font, its size and c
 N|Lock screen gives the lock screen, widget and Haven their own themes. How quotes are read aloud is in Settings › Reading voice.
 P|A small preview stays at the top while you change things.
 P|In Starry Night, Van Gogh's clouds, Sunflower field and Lavender field, a new quote now and then brings a small cartoon Van Gogh along, for a few seconds and never more than once a day. In Starry Night he only visits the live wallpaper. "Van Gogh drops in" under Appearance › Picture › Movement turns him off.
+P|In Deep space, while the picture is moving, Evey drifts past in her spacesuit every other day, after a lamb gyro.
 GO|Appearance|appearance:0
 R|timeofday,locktheme
 
@@ -302,10 +312,10 @@ R|lockon,daily
 
 A|modes|settings|Simple or Everything|How much each page shows|simple everything mode advanced basic less more too much cluttered busy hide show all missing where gone
 P|Simple keeps the essentials on each page: the quote on Today; search and three ways to begin on Discover; Breathe, Sounds and Sleep a tap away and one suggestion on Haven; and the main settings.
-P|Nothing is removed. In Simple, "More to explore" on Discover, "All tools" on Haven and "More settings" in Settings show the whole page.
+P|Nothing is removed. In Simple, "More to explore" on Discover and "All tools" on Haven open the rest on a page of its own, and "More about this line" does the same for a quote.
 N|Open Settings and scroll to the bottom.
 N|Under "How much the app shows", choose Simple or Everything. Everything lists what will appear before it changes.
-P|Your quotes, favourites and settings stay exactly as they are in both.
+P|Your own quotes, what you saved and your settings stay exactly as they are in both.
 GO|Settings|page:settings
 R|features,around,look
 

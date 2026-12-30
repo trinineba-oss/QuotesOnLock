@@ -186,7 +186,7 @@ fun MoreLikeThisSheet(start: Quote, onDismiss: () -> Unit, onFavoritesChanged: (
                             val saved = current.text in favorites
                             ListAction(
                                 if (saved) R.drawable.ic_favorite else R.drawable.ic_favorite_border,
-                                if (saved) "Remove from favourites" else "Add to favourites",
+                                if (saved) "Remove from saved quotes" else "Save this quote",
                                 tint = if (saved) Color(0xFFE0566B) else null,
                             ) {
                                 repo.toggleFavorite(current)

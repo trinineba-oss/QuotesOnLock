@@ -44,7 +44,7 @@ class HavenAwayTest {
         HavenLake.testHour = 14f
         val context = ApplicationProvider.getApplicationContext<android.content.Context>()
         runCatching { androidx.work.WorkManager.initialize(context, androidx.work.Configuration.Builder().setExecutor { it.run() }.build()) }
-        QuotePrefs(context).apply { welcomeDone = true; calmStill = true; calmEvey = evey; raw.edit().putBoolean("haven_hint_seen", true).putBoolean("update_check", false).apply() }
+        QuotePrefs(context).apply { welcomeDone = true; WhatsNew.markPage(this); calmStill = true; calmEvey = evey; raw.edit().putBoolean("haven_hint_seen", true).putBoolean("update_check", false).apply() }
         ActivityScenario.launch(MainActivity::class.java).use {
             compose.waitForIdle()
             compose.onAllNodesWithText("Haven").onFirst().performClick()

@@ -1049,7 +1049,7 @@ private fun SpaceBackground(animate: Boolean) {
     val trip by SpaceTrip.leg
     val leg = trip ?: start
     val opened = remember { android.os.SystemClock.uptimeMillis() }
-    val time: State<Float> = if (animate) rememberSkyClock(SkyPace.SPACE) { SpaceTrip.leg.value?.moving(android.os.SystemClock.uptimeMillis()) == true } else remember { mutableFloatStateOf(40f) }
+    val time: State<Float> = if (animate) rememberSkyClock(SkyPace.SPACE) { art.visited || SpaceTrip.leg.value?.moving(android.os.SystemClock.uptimeMillis()) == true } else remember { mutableFloatStateOf(40f) }
     // The name of a sight is for Today, where nothing lies over it.
     val foot = when {
         !Backdrop.today.value || !Backdrop.showing -> 0f
@@ -1061,7 +1061,7 @@ private fun SpaceBackground(animate: Boolean) {
     Canvas(Modifier.fillMaxSize()) {
         val t = time.value
         pictures
-        drawIntoCanvas { art.draw(it.nativeCanvas, size.width, size.height, t, leg, animate, foot, maxOf(opened, SkyPace.opened)) }
+        drawIntoCanvas { art.draw(it.nativeCanvas, size.width, size.height, t, leg, animate, foot, maxOf(opened, SkyPace.opened), lane = if (foot > 0f) SpaceArt.LANE else 0f) }
     }
 }
 

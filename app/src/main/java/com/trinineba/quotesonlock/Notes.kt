@@ -609,7 +609,7 @@ private fun NoteReader(
                 Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
                     Text(
                         when (source) {
-                            "fav" -> "No favourites yet. Tap ♡ on a quote to keep it here."
+                            "fav" -> "No saved quotes yet. Tap ♡ on a quote to keep it here."
                             "search" -> if (query.trim().length < 2) "Type a few letters to search." else "Nothing found."
                             else -> "Nothing here yet."
                         },

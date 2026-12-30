@@ -62,11 +62,12 @@ object DailyPicture {
     /** The lake is always seen just after sunrise. */
     private const val DAWN = 7.2f
 
-    fun render(context: Context, quote: Quote?, theme: AppTheme, prefs: QuotePrefs, w: Int, h: Int, spot: Float = spot(theme, false)): Bitmap {
+    fun render(context: Context, quote: Quote?, theme: AppTheme, prefs: QuotePrefs, w: Int, h: Int, spot: Float = spot(theme, false), inView: Boolean = false): Bitmap {
         val b = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
         val c = Canvas(b)
         HavenLake.posed(HavenLake.Pose(DAWN, if (prefs.calmEvey) 1f else 0f, 74f)) {
-            QuoteShare.scene(context, c, theme, prefs, apart = true)
+            // Deep space with what is in view there now, or its open sky
+            if (inView && theme == AppTheme.SPACE) SpaceArt.now(context, c, prefs) else QuoteShare.scene(context, c, theme, prefs, apart = true)
             if (theme == AppTheme.EVEY) lowerMoon(b, c)
             WallpaperPlace.drawShade(c, w, h, theme)
             if (quote != null) words(context, c, quote, theme, spot)
@@ -116,7 +117,8 @@ object DailyPicture {
         var size = when { text.length <= 50 -> 36f; text.length <= 85 -> 32f; text.length <= 120 -> 28f; else -> 25f }
         p.textSize = size * d
         var q = lay(text, p, 1.02f)
-        while (q.height > h * .27f && size > 18f) { size *= .94f; p.textSize = size * d; q = lay(text, p, 1.02f) }
+        val most = if (text.length > LONGEST) .36f else .27f
+        while (q.height > h * most && size > (if (text.length > LONGEST) 15f else 18f)) { size *= .94f; p.textSize = size * d; q = lay(text, p, 1.02f) }
         val by = quote.author?.substringBefore(',')?.trim()?.let { lay(it, TextPaint(p).apply { textSize = 19f * d }, 1f) }
         val gap = 14f * d
         val tall = q.height + (by?.let { it.height + gap } ?: 0f)
@@ -220,6 +222,15 @@ object DailyPicture {
         schedule(app)
     }
 
+    /**
+     * Puts [quote] on [theme]'s picture on the lock screen because the person asked for it on Today. With the morning
+     * picture on it is simply today's picture, and tomorrow's follows; otherwise it stays until they change it.
+     */
+    fun putNow(context: Context, theme: AppTheme, quote: Quote): Boolean {
+        val app = context.applicationContext; val prefs = QuotePrefs(app)
+        return put(app, prefs, theme, quote, inView = true)
+    }
+
     /** Another picture and line for today. */
     fun another(context: Context): Boolean {
         val app = context.applicationContext; val prefs = QuotePrefs(app)
@@ -266,11 +277,11 @@ object DailyPicture {
     }
 
     @Synchronized
-    private fun put(app: Context, prefs: QuotePrefs, theme: AppTheme, quote: Quote): Boolean = runCatching {
+    private fun put(app: Context, prefs: QuotePrefs, theme: AppTheme, quote: Quote, inView: Boolean = false): Boolean = runCatching {
         val wm = WallpaperManager.getInstance(app)
         if (!wm.isWallpaperSupported || !wm.isSetWallpaperAllowed) return false
         val (w, h) = screen(app)
-        val b = render(app, quote, theme, prefs, w, h, spot(theme, low(prefs)))
+        val b = render(app, quote, theme, prefs, w, h, spot(theme, low(prefs)), inView)
         val id = try { wm.setBitmap(b, null, true, WallpaperManager.FLAG_LOCK) } finally { b.recycle() }
         if (id == 0) return false
         // Remembered only if the phone reports it back, so a phone that keeps no count never looks as if it had been changed.

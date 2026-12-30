@@ -18,13 +18,18 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
@@ -41,9 +46,9 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /** The colours of the welcome over the lake, by day and by night. */
-private class Ink(val text: Color, val soft: Color, val panel: Color, val chosen: Color, val button: Color, val onButton: Color, val onText: Color)
-private val DAY = Ink(Color(0xFF222C47), Color(0xFF3B4460), Color(0x8CFFFFFF), Color(0xF2FFFFFF), Color(0xFF26324F), Color(0xFFFFF7EA), Color.White)
-private val NIGHT = Ink(Color(0xFFFFF9EF), Color(0xFFD3D8EA), Color(0x24FFFFFF), Color(0xE61F2B52), Color(0xFFE9BD73), Color(0xFF1B2138), Color(0xFF1B2138))
+private class Ink(val text: Color, val soft: Color, val panel: Color, val chosen: Color, val button: Color, val onButton: Color, val onText: Color, val mist: Color)
+private val DAY = Ink(Color(0xFF222C47), Color(0xFF3B4460), Color(0x8CFFFFFF), Color(0xF2FFFFFF), Color(0xFF26324F), Color(0xFFFFF7EA), Color.White, Color(0x73F6F2F8))
+private val NIGHT = Ink(Color(0xFFFFF9EF), Color(0xFFD3D8EA), Color(0x24FFFFFF), Color(0xE61F2B52), Color(0xFFE9BD73), Color(0xFF1B2138), Color(0xFF1B2138), Color(0x59101830))
 
 /** The pictures offered for the first line. */
 internal val FIRST_PICTURES = listOf(AppTheme.HAVEN, AppTheme.EVEY, AppTheme.STARRY, AppTheme.LAVENDER, AppTheme.SNOW)
@@ -57,29 +62,32 @@ internal fun WelcomeFlow(
     prefs: QuotePrefs, all: List<Quote>, moving: Boolean, cardOn: Boolean, scope: CoroutineScope,
     onPicture: (AppTheme) -> Unit, onLine: (Quote) -> Unit, onCard: (Boolean) -> Unit, onDone: (showAround: Boolean) -> Unit,
     startStep: Int = 0,
+    /** For someone who knows the app and is back after a big update: what is new, and then their own line and picture on the lock screen. */
+    news: Boolean = false, now: Quote? = null,
 ) {
     val context = LocalContext.current
-    var step by rememberSaveable { mutableIntStateOf(startStep) }
+    var step by rememberSaveable { mutableIntStateOf(if (news) NEWS else startStep) }
     var chosen by rememberSaveable { mutableStateOf(Wish.of(prefs).map { it.key }) }
     val wishes = remember(chosen) { Wish.entries.filter { it.key in chosen }.toSet() }
     // (While the collection is still being read, the words alone: nobody has got as far as this page yet.)
     val lines = remember(wishes, all) { Wish.firstLines(all, wishes).ifEmpty { Wish.ANYONE.map { Quote(it, null) } } }
     var lineAt by rememberSaveable { mutableIntStateOf(0) }
-    val line = lines[lineAt.mod(lines.size)]
-    var pictureKey by rememberSaveable { mutableStateOf(prefs.theme.takeIf { it in FIRST_PICTURES && prefs.welcomeDone }?.key ?: FIRST_PICTURES[0].key) }
+    val line = now?.takeIf { news && it.text.length <= DailyPicture.LONGEST } ?: lines[lineAt.mod(lines.size)]
+    var pictureKey by rememberSaveable { mutableStateOf(prefs.theme.takeIf { (it in FIRST_PICTURES || news && DailyPicture.suits(it)) && prefs.welcomeDone }?.key ?: FIRST_PICTURES[0].key) }
     val picture = AppTheme.fromKey(pictureKey)
     var putting by remember { mutableStateOf(false) }
     val state by DailyPicture.state.collectAsState()
     // The picture is offered first, except to someone seeing the welcome again who already has the card.
-    var daily by rememberSaveable { mutableStateOf(!cardOn || state == DailyPicture.State.ON) }
+    var daily by rememberSaveable { mutableStateOf(news || !cardOn || state == DailyPicture.State.ON) }
     val ink = if (HavenLake.dark()) NIGHT else DAY
 
-    BackHandler(step in 1..3) { step-- }
+    BackHandler(step in 1..3) { if (news) step = NEWS else step-- }
+    BackHandler(step == NEWS) { onDone(false) }
     BackHandler(step == 4) { onDone(false) }
     // Evey is on the near bank of the lake behind the welcome
     DisposableEffect(Unit) { HavenLake.evey = 1f; onDispose { HavenLake.evey = 0f } }
 
-    fun keep() { onPicture(picture); onLine(line) }
+    fun keep() { if (!news) { onPicture(picture); onLine(line) } } // someone back keeps the look and the line they have
     fun put() {
         keep(); putting = daily; step = 4
         if (daily) {
@@ -100,7 +108,8 @@ internal fun WelcomeFlow(
             0 -> Arrive(ink) { step = 1 }
             1 -> Wishes(ink, wishes, { w -> chosen = if (w.key in chosen) chosen - w.key else chosen + w.key; lineAt = 0 }) { Wish.save(prefs, wishes); step = 2 }
             2 -> FirstLine(line, picture, prefs, { pictureKey = it.key }, { lineAt++ }) { step = 3 }
-            3 -> OnTheLock(ink, line, picture, prefs, daily, { daily = it }, { put() }) { keep(); onDone(false) }
+            NEWS -> News(ink, line, picture, prefs, there = state == DailyPicture.State.ON, onPicture = { step = 3 }) { onDone(false) }
+            3 -> if (news) OnTheirs(ink, line, picture, prefs, cardOn, { put() }) { onDone(false) } else OnTheLock(ink, line, picture, prefs, daily, { daily = it }, { put() }) { keep(); onDone(false) }
             else -> ItIsThere(
                 ink,
                 when {
@@ -114,13 +123,26 @@ internal fun WelcomeFlow(
     } }
 }
 
+/**
+ * Mist on the water, so that small words can be read there ([band]). If a page's words run on over the grass and Evey (large type,
+ * a small phone), it is thicker and goes down to where they end, at the button.
+ */
+private fun DrawScope.mist(c: Color, band: Boolean, area: Int, words: Int) {
+    val h = size.height; val none = c.copy(alpha = 0f)
+    if (words > h * .735f && area > 0) {
+        val thick = c.copy(alpha = .90f)
+        drawRect(Brush.verticalGradient(0f to none, .16f to thick, .985f to thick, 1f to none, startY = h * .24f, endY = area.toFloat()), Offset(0f, h * .24f), Size(size.width, area - h * .24f))
+    } else if (band) drawRect(Brush.verticalGradient(.28f to none, .46f to c, .665f to c, .735f to none))
+}
+
 /** A page of the welcome: [content] scrolls if it must (small screens, large type), and the button stays at the foot. */
 @Composable
-private fun Page(ink: Ink, label: String, under: String? = null, onUnder: (() -> Unit)? = null, onClick: () -> Unit, content: @Composable ColumnScope.(tall: androidx.compose.ui.unit.Dp) -> Unit) {
-    BoxWithConstraints(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing), contentAlignment = Alignment.TopCenter) {
+private fun Page(ink: Ink, label: String, under: String? = null, onUnder: (() -> Unit)? = null, onClick: () -> Unit, mist: Boolean = false, content: @Composable ColumnScope.(tall: androidx.compose.ui.unit.Dp) -> Unit) {
+    var area by remember { mutableIntStateOf(0) }; var words by remember { mutableIntStateOf(0) }
+    BoxWithConstraints(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing).drawBehind { mist(ink.mist, mist, area, words) }, contentAlignment = Alignment.TopCenter) {
         val tall = maxHeight
         Column(Modifier.widthIn(max = 520.dp).fillMaxSize()) {
-            Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())) { content(tall) }
+            Column(Modifier.weight(1f).fillMaxWidth().onSizeChanged { area = it.height }.verticalScroll(rememberScrollState())) { Column(Modifier.fillMaxWidth().onSizeChanged { words = it.height }) { content(tall) } }
             Foot(ink, label, under, onUnder, onClick)
         }
     }
@@ -158,6 +180,57 @@ private fun Arrive(ink: Ink, onNext: () -> Unit) {
             "What you save stays on your phone. Only reading aloud may go online, for the most natural voice. You can turn that off in Settings.",
             color = ink.text, fontFamily = UiSans, fontSize = 14.sp, lineHeight = 20.sp, modifier = Modifier.padding(start = 28.dp, end = 44.dp, top = 4.dp, bottom = 16.dp),
         )
+    }
+}
+
+/** The page of [News], before the lock screen step. */
+private const val NEWS = 10
+
+/** For someone back after a big update: what is new, each with its own picture, and that their things are safe. */
+@Composable
+private fun News(ink: Ink, line: Quote, picture: AppTheme, prefs: QuotePrefs, there: Boolean, onPicture: () -> Unit, onToday: () -> Unit) {
+    Page(ink, if (there) "Read today's line" else "Show me the morning picture", if (there) null else "Go to today's line", if (there) null else onToday, if (there) onToday else onPicture, mist = true) { tall ->
+        Box(Modifier.heightIn(min = tall * .315f).padding(start = 28.dp, end = 20.dp, top = 36.dp, bottom = 16.dp)) {
+            Text("There's more\nhere now.", color = ink.text, fontFamily = BookSerif, fontWeight = FontWeight.Medium, fontSize = 40.sp, lineHeight = 45.sp)
+        }
+        Column(Modifier.padding(horizontal = 24.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            val (w, h) = LocalContext.current.applicationContext.let { remember { DailyPicture.screen(it) } }
+            Fresh(ink, "A new picture each morning", "On your lock screen, with the day's line painted in.") { PictureOf(picture, line, prefs, w / 3, h / 3, DailyPicture.spot(picture, false)) }
+            Fresh(ink, "A dog called Evey", "In Yours. She naps, digs at her bed, and likes a belly rub.") { Close(R.drawable.first_evey, 1.45f, .40f, .90f) }
+            // whoever chose a scene of their own for Haven still has it
+            val scene = CalmScene.settings.collectAsState().value
+            val lake = scene.let { it.mode != "off" && it.theme == AppTheme.HAVEN }
+            Fresh(ink, "A still lake for the hard days", if (lake) "Haven looks new. Every tool is still in it." else "A new scene you can choose for Haven. Every tool is still in it.") { Close(R.drawable.first_haven, 1.25f, .5f, .07f) }
+            Fresh(ink, "How things work, drawn", "In Discover. 143 everyday things, sketched as you watch.") {
+                Box(Modifier.fillMaxSize().background(Color(0xFF2A3459)), contentAlignment = Alignment.Center) {
+                    androidx.compose.material3.MaterialTheme(androidx.compose.material3.darkColorScheme(primary = Color(0xFFE9BD73), onSurface = Color(0xFFFFF9EF), onSurfaceVariant = Color(0xFFD3D8EA))) {
+                        HowMotion.of("The Hot-Air Balloon")?.let { SceneStill("The Hot-Air Balloon", it, Modifier.requiredWidth(100.dp).offset(x = 17.dp), words = false) }
+                    }
+                }
+            }
+        }
+        Text("Everything you saved is where you left it.", color = ink.text, fontFamily = UiSans, fontSize = 15.sp, lineHeight = 21.sp, modifier = Modifier.padding(start = 28.dp, end = 28.dp, top = 16.dp, bottom = 10.dp))
+    }
+}
+
+/** A small look at one part of a picture: [by] times larger, around the point [x], [y] of it. */
+@Composable
+private fun Close(id: Int, by: Float, x: Float, y: Float) = Image(
+    painterResource(id), null,
+    Modifier.fillMaxSize().graphicsLayer { scaleX = by; scaleY = by; transformOrigin = androidx.compose.ui.graphics.TransformOrigin(x, .5f) },
+    alignment = androidx.compose.ui.BiasAlignment(0f, y * 2 - 1), contentScale = ContentScale.Crop,
+)
+
+/** One new thing: its picture, its name, and a line about it. */
+@Composable
+private fun Fresh(ink: Ink, title: String, about: String, picture: @Composable () -> Unit) {
+    val big = androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.2f
+    Row(Modifier.fillMaxWidth(), verticalAlignment = if (big) Alignment.Top else Alignment.CenterVertically) {
+        Box(Modifier.size(66.dp, 68.dp).clip(RoundedCornerShape(14.dp)).background(Color(0xFF1C2440)).clearAndSetSemantics { }) { picture() }
+        Column(Modifier.padding(start = 16.dp)) {
+            Text(title, color = ink.text, fontFamily = BookSerif, fontWeight = FontWeight.Medium, fontSize = 21.sp, lineHeight = 25.sp)
+            Text(about, color = ink.text, fontFamily = UiSans, fontSize = 14.sp, lineHeight = 19.sp)
+        }
     }
 }
 
@@ -261,6 +334,20 @@ private fun OnTheLock(ink: Ink, line: Quote, picture: AppTheme, prefs: QuotePref
             Choice(ink, "A new picture each morning", "It takes the place of your lock screen wallpaper. Keep a copy of that one if you'd miss it.", daily) { onDaily(true) }
             Spacer(Modifier.height(8.dp))
             Choice(ink, "Only a small card", "A quiet notification with a line that changes through the day, over the wallpaper you have now.", !daily) { onDaily(false) }
+        }
+    }
+}
+
+/** The same for someone back after a big update: one thing to say yes or no to, and what becomes of what they have now. */
+@Composable
+private fun OnTheirs(ink: Ink, line: Quote, picture: AppTheme, prefs: QuotePrefs, cardOn: Boolean, onSet: () -> Unit, onSkip: () -> Unit) {
+    Page(ink, "Put it on my lock screen", "Keep things as they are", onSkip, onSet, mist = true) { tall ->
+        Column(Modifier.fillMaxWidth().padding(horizontal = 28.dp).padding(top = 20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            Text("Wake up to it", color = ink.text, fontFamily = BookSerif, fontWeight = FontWeight.Medium, fontSize = 35.sp, lineHeight = 40.sp, textAlign = TextAlign.Center)
+            LockPreview(line, picture, prefs, true, (tall * .455f).coerceIn(230.dp, 440.dp))
+            val said: @Composable (String, androidx.compose.ui.unit.Dp) -> Unit = { it, under -> Text(it, color = ink.text, fontFamily = UiSans, fontSize = 15.sp, lineHeight = 22.sp, textAlign = TextAlign.Center, modifier = Modifier.padding(bottom = under)) }
+            said("A new picture each morning, in place of your lock screen wallpaper. Keep a copy of that one if you'd miss it.", 6.dp)
+            if (cardOn) said("The small card steps aside. You can bring it back in Settings.", 10.dp)
         }
     }
 }

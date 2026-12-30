@@ -42,7 +42,7 @@ class HavenSheetTest {
         val context = ApplicationProvider.getApplicationContext<android.content.Context>()
         runCatching { androidx.work.WorkManager.initialize(context, androidx.work.Configuration.Builder().setExecutor { it.run() }.build()) }
         val prefs = QuotePrefs(context)
-        prefs.welcomeDone = true
+        prefs.welcomeDone = true; WhatsNew.markPage(prefs)
         prefs.calmStill = true
         System.getenv("HAVEN_THEME")?.let { prefs.theme = AppTheme.fromKey(it) }
         System.getenv("HAVEN_SCENE")?.let { prefs.calmWallpaper = "fixed"; prefs.calmTheme = AppTheme.fromKey(it) }

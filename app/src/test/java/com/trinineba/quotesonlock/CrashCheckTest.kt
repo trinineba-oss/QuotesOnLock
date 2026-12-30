@@ -33,7 +33,7 @@ class CrashCheckTest {
         val context = ApplicationProvider.getApplicationContext<android.content.Context>()
         runCatching { androidx.work.WorkManager.initialize(context, androidx.work.Configuration.Builder().setExecutor(java.util.concurrent.Executors.newSingleThreadExecutor()).build()) } // (another test may have started it)
         val prefs = QuotePrefs(context)
-        prefs.welcomeDone = true
+        prefs.welcomeDone = true; WhatsNew.markPage(prefs)
         prefs.updateCheck = false
         prefs.animateBackground = false
         prefs.calmStill = true

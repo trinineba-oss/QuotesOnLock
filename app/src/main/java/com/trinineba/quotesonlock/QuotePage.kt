@@ -1,5 +1,6 @@
 package com.trinineba.quotesonlock
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -25,6 +26,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
@@ -69,12 +71,40 @@ fun QuotePageSheet(
     var tab by remember(quote.text) { mutableStateOf(startTab?.takeIf { it in tabs } ?: tabs.first()) }
     var saved by remember(quote.text) { mutableStateOf(repo.isFavorite(quote)) }
     var note by remember(quote.text) { mutableStateOf(repo.favoriteInfo()[QuoteData.wordsKey(quote.text)]?.note.orEmpty()) }
+    // Simple opens with what the line means or where it comes from; the rest is one tap away.
+    val simple = remember { AppMode.simple(prefs) }
+    var whole by remember(quote.text) { mutableStateOf(!simple || startTab != null) }
     var editingNote by remember { mutableStateOf(false) }
     var writing by remember { mutableStateOf(false) }
     var noting by remember { mutableStateOf(false) }
     var sharing by remember { mutableStateOf(false) }
     var following by remember { mutableStateOf<Quote?>(null) }
     val speaking by QuoteVoice.speaking.collectAsState()
+
+    // Every action: along the bottom, or in Simple three of them right under the quote, where they are in sight at once.
+    val actions: @Composable () -> Unit = {
+        Row(Modifier.fillMaxWidth().padding(top = 6.dp), horizontalArrangement = Arrangement.SpaceAround) {
+            QuoteAction(
+                if (saved) R.drawable.ic_favorite else R.drawable.ic_favorite_border,
+                if (saved) "Saved" else "Save",
+                tint = if (saved) Color(0xFFE0566B) else null,
+            ) {
+                saved = repo.toggleFavorite(quote)
+                onChanged()
+            }
+            QuoteAction(
+                if (speaking == quote.text) R.drawable.ic_stop else R.drawable.ic_volume_up,
+                if (speaking == quote.text) "Stop" else "Listen",
+            ) { QuoteVoice.toggle(context, quote) }
+            if (whole) QuoteAction(R.drawable.ic_edit_note, "Journal") { writing = true }
+            if (whole) QuoteAction(R.drawable.ic_edit, "Note") { noting = true }
+            Box {
+                QuoteAction(R.drawable.ic_share, "Share") { sharing = true }
+                ShareMenu(quote, sharing) { sharing = false }
+            }
+            if (whole) onShowOnLock?.let { show -> QuoteAction(R.drawable.ic_lock, "Lock screen") { show(quote); onDismiss() } }
+        }
+    }
 
     ModalBottomSheet(onDismissRequest = onDismiss) {
         Column(
@@ -93,6 +123,7 @@ fun QuotePageSheet(
                     modifier = if (name != null && onOpenAuthor != null) Modifier.clickable { onDismiss(); onOpenAuthor(name) } else Modifier,
                 )
             }
+            if (simple) actions()
             quote.brief?.let { Text("In brief: $it", style = MaterialTheme.typography.bodyMedium) }
             quote.more?.let { MoreAbout(quote.text, it) }
             ReadAtLength(quote, onGo = onDismiss)
@@ -100,16 +131,17 @@ fun QuotePageSheet(
             quote.title?.let { t -> if (Diagrams.of(t) != null) LessonDiagram(t) }
             quote.title?.let { SpiritAdvice(it) }
 
-            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (whole) Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 tabs.forEach { t -> FilterChip(selected = t == tab, onClick = { tab = t }, label = { Text(t) }) }
             }
-            when (tab) {
+            when (if (!whole && tab == "My note") "" else tab) {
+                "" -> {}
                 "About" -> about?.let {
                     AboutNote(it)
                     val reading = remember(quote.text) { runCatching { Readings.comment(context, quote)?.second }.getOrNull() }
                     if (reading != null) TextButton(onClick = { onDismiss(); LibraryLinks.open.value = "essays:$reading" }) { Text("From the essay “$reading” ›") }
                 }
-                "Source" -> SourceNote(quote)
+                "Source" -> SourceNote(quote, short = !whole)
                 "Context" -> ContextPassage(quote)
                 "More like this" -> {
                     val found = remember(quote.text) { MoreLikeThis.of(context, quote) }
@@ -162,28 +194,24 @@ fun QuotePageSheet(
                 }
             }
 
-            // Every action, along the bottom.
-            Row(Modifier.fillMaxWidth().padding(top = 6.dp), horizontalArrangement = Arrangement.SpaceAround) {
-                QuoteAction(
-                    if (saved) R.drawable.ic_favorite else R.drawable.ic_favorite_border,
-                    if (saved) "Saved" else "Save",
-                    tint = if (saved) Color(0xFFE0566B) else null,
+            if (!whole) {
+                val rest = listOfNotNull("the passage around it".takeIf { hasContext }, "lines like it".takeIf { hasMatches }, "your notes")
+                val line = (if (rest.size > 1) rest.dropLast(1).joinToString(", ") + " and " + rest.last() else rest.last()).replaceFirstChar { it.uppercase() }
+                Row(
+                    Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f))
+                        .clickable(onClickLabel = "More about this line") { whole = true; tabs.firstOrNull { it != "About" && it != "Source" }?.let { tab = it } }
+                        .padding(horizontal = 14.dp, vertical = 11.dp),
+                    verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
                 ) {
-                    saved = repo.toggleFavorite(quote)
-                    onChanged()
+                    Column(Modifier.weight(1f)) {
+                        Text("More about this line", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
+                        Text(line, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    Text("›", fontSize = 18.sp, color = MaterialTheme.colorScheme.primary)
                 }
-                QuoteAction(
-                    if (speaking == quote.text) R.drawable.ic_stop else R.drawable.ic_volume_up,
-                    if (speaking == quote.text) "Stop" else "Listen",
-                ) { QuoteVoice.toggle(context, quote) }
-                QuoteAction(R.drawable.ic_edit_note, "Journal") { writing = true }
-                QuoteAction(R.drawable.ic_edit, "Note") { noting = true }
-                Box {
-                    QuoteAction(R.drawable.ic_share, "Share") { sharing = true }
-                    ShareMenu(quote, sharing) { sharing = false }
-                }
-                onShowOnLock?.let { show -> QuoteAction(R.drawable.ic_lock, "Lock screen") { show(quote); onDismiss() } }
             }
+
+            if (!simple) actions()
         }
     }
 

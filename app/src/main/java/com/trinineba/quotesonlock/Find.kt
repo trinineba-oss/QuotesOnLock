@@ -42,6 +42,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.layout.size
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
@@ -504,7 +505,7 @@ private fun LazyListScope.findResults(
             items(r.related.take(6), key = { "rel-" + it.text.hashCode() }) { rq -> FindQuote(rq, null, "") { onQuote(rq) } }
         }
         if (!all && r.quotes.size > 300) item(key = "f-q-more") {
-            FindRow("Show all ${"%,d".format(r.quotes.size)} in the quote browser", "With favourites, copying and the lock screen") { onOpenPage(BrowsePage.SEARCH + q) }
+            FindRow("Show all ${"%,d".format(r.quotes.size)} in the quote browser", "With saving, copying and the lock screen") { onOpenPage(BrowsePage.SEARCH + q) }
         }
     }
     if ((all || kind == FindKind.LETTERS) && r.letters.isNotEmpty()) {
@@ -673,15 +674,16 @@ fun StartHereScreen(
 }
 
 @Composable
-internal fun MoodCard(title: String, subtitle: String, onClick: () -> Unit) {
+internal fun MoodCard(title: String, subtitle: String, icon: Int? = null, tint: Color? = null, onClick: () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.72f))
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(tint?.copy(alpha = 0.92f) ?: MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.72f))
             .clickable(onClickLabel = title, onClick = onClick).padding(horizontal = 14.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
+        if (icon != null) Icon(painterResource(icon), contentDescription = null, tint = Color.White, modifier = Modifier.padding(end = 14.dp).size(26.dp))
         Column {
-            Text(title, fontFamily = BookSerif, fontSize = 20.sp)
-            Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(title, fontFamily = BookSerif, fontSize = 20.sp, color = if (tint != null) Color.White else Color.Unspecified)
+            Text(subtitle, style = MaterialTheme.typography.bodySmall, color = if (tint != null) Color.White.copy(alpha = 0.9f) else MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }

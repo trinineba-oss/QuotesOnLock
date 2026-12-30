@@ -46,7 +46,7 @@ class LibraryGalaxyTest {
     private fun discover(theme: AppTheme, on: Boolean = true, simple: Boolean = true, name: String = "", then: () -> Unit) {
         runCatching { androidx.work.WorkManager.initialize(context, androidx.work.Configuration.Builder().setExecutor { it.run() }.build()) }
         val prefs = QuotePrefs(context)
-        prefs.welcomeDone = true; prefs.calmStill = true; prefs.animateBackground = false; prefs.updateCheck = false; prefs.theme = theme; prefs.discoverScene = on
+        prefs.welcomeDone = true; WhatsNew.markPage(prefs); prefs.calmStill = true; prefs.animateBackground = false; prefs.updateCheck = false; prefs.theme = theme; prefs.discoverScene = on
         AppMode.set(prefs, simple)
         ActivityScenario.launch(MainActivity::class.java).use { a ->
             compose.waitForIdle()

@@ -179,6 +179,52 @@ class NightSkiesTest {
         assertEquals("the name has gone again", seen, at(SpaceTrip.Leg(1f, 2, 0L), .84f, 25_000).light())
     }
 
+    // ---- Evey ----
+
+    /** Deep space at [t] seconds, the last quote having come [t] seconds before. */
+    private fun space(art: SpaceArt, t: Float, leg: SpaceTrip.Leg = SpaceTrip.Leg(1f, 1, 0L), lane: Float = SpaceArt.LANE, w: Int = 360, h: Int = 780) =
+        shot(w, h) { art.draw(it, w.toFloat(), h.toFloat(), t, leg, now = (t * 1000).toLong(), lane = lane) }
+
+    /** Whether something pale, as her suit is, and wide crosses the picture. */
+    private fun Bitmap.suited(): Boolean = (height / 10 until height * 35 / 100).any { y -> (0 until width).count { x -> val c = getPixel(x, y); (c shr 16 and 255) > 150 && (c shr 8 and 255) > 150 && (c and 255) > 190 } > width / 24 }
+
+    @Test fun eveyPassesEveryOtherDay() {
+        SpaceTrip.load(prefs); val today = Discovery.today()
+        assertTrue(SpaceTrip.eveyDue())
+        SpaceTrip.eveyCame(context)
+        assertFalse(SpaceTrip.eveyDue()); assertFalse(SpaceTrip.eveyDue(today + 1)); assertTrue(SpaceTrip.eveyDue(today + 2))
+        // kept through a restart
+        SpaceTrip.forget(); SpaceTrip.load(prefs); assertFalse(SpaceTrip.eveyDue(today + 1)); assertTrue(SpaceTrip.eveyDue(today + 2))
+    }
+
+    @Test fun eveyChasesHerGyroAcrossOnce() {
+        SpaceTrip.load(prefs); val art = SpaceArt(context)
+        assertFalse("not at once", space(art, 1f).suited())
+        assertFalse(space(art, 3f).suited()); assertTrue(SpaceTrip.eveyDue())
+        assertTrue("on her way", space(art, 3f + 5.5f).suited())
+        assertTrue("hardly begun, so not yet counted", SpaceTrip.eveyDue())
+        assertTrue(space(art, 3f + 7.5f).suited()); assertFalse("she has been", SpaceTrip.eveyDue())
+        assertTrue("and still finishes", space(art, 3f + 9.5f).suited())
+        assertFalse(space(art, 3f + 15f).suited()); assertFalse(space(art, 3f + 17f).suited())
+    }
+
+    @Test fun eveyWaitsForAQuietStretch() {
+        SpaceTrip.load(prefs)
+        fun passes(leg: SpaceTrip.Leg, lane: Float = SpaceArt.LANE): Boolean { val art = SpaceArt(context); var t = 1f; while (t < 24f) { space(art, t, leg, lane, 90, 195); t += .5f }; return !SpaceTrip.eveyDue() }
+        assertFalse("beside a nebula", passes(SpaceTrip.Leg(1f, 2, 0L)))
+        assertFalse("other pages", passes(SpaceTrip.Leg(1f, 1, 0L), lane = 0f))
+        assertTrue(passes(SpaceTrip.Leg(0f, 1, 0L)))
+    }
+
+    /** Opt-in: her visit, in app/build/skies/. Run with SKIES=1. */
+    @Test fun eveyFrames() {
+        assumeTrue(System.getenv("SKIES") != null)
+        val out = File("build/skies").apply { mkdirs() }; SpaceTrip.load(prefs)
+        val art = SpaceArt(context); var n = 0
+        space(art, 3f, w = 540, h = 1170)
+        for (q in listOf(1f, 2.5f, 4.5f, 6.05f, 7.5f, 9.05f, 10.6f, 12f)) FileOutputStream(File(out, "EVEY-${n++}.png")).use { space(art, 3f + q, w = 540, h = 1170).compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
+
     /** Opt-in: every sight, and the way between, in app/build/skies/. Run with SKIES=1. */
     @Test fun frames() {
         assumeTrue(System.getenv("SKIES") != null)

@@ -40,6 +40,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -225,13 +227,16 @@ object CheckInWords {
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun CheckInCard(onOpen: (String) -> Unit, onWords: (Feeling) -> Unit, linesFor: (Feeling) -> List<Quote>) {
+fun CheckInCard(short: Boolean = false, onOpen: (String) -> Unit, onWords: (Feeling) -> Unit, linesFor: (Feeling) -> List<Quote>) {
     val context = LocalContext.current
     var feeling by remember { mutableStateOf(CalmLog.feeling) }
     var quiet by remember { mutableStateOf(false) }
+    // Simple starts with the few most people reach for; the rest are one tap away, and stay once one of them is chosen.
+    var all by remember { mutableStateOf(false) }
+    val few = short && !all && (feeling == null || feeling in FEW_FEELINGS)
     SettingsCard("How are you right now?") {
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Feeling.entries.forEach { f ->
+            (if (few) FEW_FEELINGS else Feeling.entries).forEach { f ->
                 FilterChip(
                     selected = f == feeling,
                     onClick = { feeling = if (feeling == f) null else f; quiet = false; CalmLog.pick(feeling) },
@@ -239,6 +244,10 @@ fun CheckInCard(onOpen: (String) -> Unit, onWords: (Feeling) -> Unit, linesFor: 
                 )
             }
             FilterChip(selected = quiet, onClick = { quiet = !quiet; feeling = null; CalmLog.pick(null) }, label = { Text("Just want quiet") })
+            if (few) FilterChip(
+                selected = false, onClick = { all = true }, border = null,
+                label = { Text("More ›", color = MaterialTheme.colorScheme.primary, modifier = Modifier.semantics { contentDescription = "More feelings" }) },
+            )
         }
         if (feeling != null || quiet) {
             // The words have their own place below, so they aren't offered twice.
@@ -288,6 +297,8 @@ private fun FeelingWords(feeling: Feeling, linesFor: (Feeling) -> List<Quote>, o
         }
     }
 }
+
+private val FEW_FEELINGS = listOf(Feeling.ANXIOUS, Feeling.SAD, Feeling.OVERWHELMED, Feeling.SLEEP)
 
 private fun suggestionName(context: Context, tool: String, feeling: Feeling?): String =
     if (tool == "words") "Gentle words" + (feeling?.let { "" } ?: "") else CalmLog.name(context, tool)

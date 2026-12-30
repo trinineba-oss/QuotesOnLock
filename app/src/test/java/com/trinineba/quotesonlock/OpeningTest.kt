@@ -43,9 +43,10 @@ class OpeningTest {
     }
     @After fun after() { gate.countDown(); QuoteRepository.beforeReading = null }
 
-    private fun open(fresh: Boolean) {
+    private fun open(fresh: Boolean, updated: Boolean = false) {
         val prefs = QuotePrefs(context)
         prefs.updateCheck = false; prefs.animateBackground = false; prefs.revealMode = "off"; prefs.welcomeDone = !fresh
+        if (!updated) WhatsNew.markPage(prefs)
         if (!fresh) {
             prefs.currentText = "Our strength grows out of our weakness."; prefs.currentAuthor = "Ralph Waldo Emerson, Essays: First Series"
             prefs.favoritesJson = """[{"text":"The unexamined life is not worth living.","author":"Socrates"}]"""
@@ -63,4 +64,9 @@ class OpeningTest {
     }
 
     @Test fun theWelcomeDoesNotWaitEither() { open(fresh = true); assertEquals("the welcome waited at", emptyList<String>(), waits) }
+
+    @Test fun thePageAfterTheUpdateDoesNotWaitAndShowsOnce() {
+        open(fresh = false, updated = true); assertEquals("the page waited at", emptyList<String>(), waits)
+        assertTrue(rule.onAllNodesWithText("There's more", substring = true).fetchSemanticsNodes().isNotEmpty())
+    }
 }

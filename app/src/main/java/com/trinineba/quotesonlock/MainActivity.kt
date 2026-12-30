@@ -105,6 +105,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
@@ -519,6 +521,7 @@ private fun QuotesScreen(
     // The quote page (a tap on a quote), with the tab it opens on.
     var quotePage by remember { mutableStateOf<Pair<Quote, String?>?>(null) }
     var cardMenu by remember { mutableStateOf(false) }
+    var puttingUp by remember { mutableStateOf<Quote?>(null) }
     var sendingTo by remember { mutableStateOf<Quote?>(null) }
     val pausedUntil by Pause.until.collectAsState()
     // Each new quote, however it came, is a step on through Deep space.
@@ -672,7 +675,13 @@ private fun QuotesScreen(
     // Leaving the app: draw any look changes onto the home-screen widgets.
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { QuoteWidgets.refresh(context) }
 
-    var welcome by rememberSaveable { mutableStateOf(!prefs.welcomeDone) }
+    // The welcome for someone new, or a page of what is new for someone back after a big update.
+    var news by rememberSaveable { mutableStateOf(WhatsNew.pageDue(prefs)) }
+    var welcome by rememberSaveable { mutableStateOf(!prefs.welcomeDone || news) }
+    // Someone who came for something (a shortcut, a reminder) gets that alone; the news waits for the next time the app is simply opened.
+    LaunchedEffect(toolRequest, learnRequest, worryRequest, affirmRequest) {
+        if (news && (toolRequest != null || learnRequest > 0 || worryRequest > 0 || affirmRequest > 0)) { news = false; welcome = !prefs.welcomeDone }
+    }
     // Simple or Everything: how much each page shows. Settled once, before the welcome (see AppMode).
     var simple by remember { AppMode.settle(prefs); mutableStateOf(AppMode.simple(prefs)) }
     // In Simple, "More" on a page shows that page in full until you leave it.
@@ -680,11 +689,10 @@ private fun QuotesScreen(
     var solaceMore by rememberSaveable { mutableStateOf(false) }
     // Asks Haven's list to glide down to its tools (the All tools shortcut in Everything).
     var havenToTools by remember { mutableIntStateOf(0) }
-    var settingsMore by rememberSaveable { mutableStateOf(false) }
     var askEverything by remember { mutableStateOf(false) }
     fun setSimple(on: Boolean) {
         AppMode.set(prefs, on); simple = on
-        discoverMore = false; solaceMore = false; settingsMore = false
+        discoverMore = false; solaceMore = false
     }
     var widgetTheme by remember { mutableStateOf(prefs.widgetTheme) }
     var lastBackup by remember { mutableStateOf(prefs.lastBackup) }
@@ -946,6 +954,7 @@ private fun QuotesScreen(
     }
     revealing?.let { q -> DailyRevealOverlay(q) { revealing = null } }
 
+    puttingUp?.let { PutOnPhoneSheet(it, theme, prefs, cardOn = enabled, onCardOff = { onToggle(false) }) { puttingUp = null } }
     quotePage?.let { (q, startTab) ->
         QuotePageSheet(
             quote = q,
@@ -1053,7 +1062,8 @@ private fun QuotesScreen(
     if (welcome && tool == null) {
         fun done(around: Boolean) {
             prefs.welcomeDone = true
-            welcome = false
+            WhatsNew.markPage(prefs)
+            welcome = false; news = false
             if (current == null) nextQuote()
             page = Page.HOME
             if (around) tool = "help:around"
@@ -1064,6 +1074,7 @@ private fun QuotesScreen(
             onLine = { current = repo.show(it); canGoBack = repo.hasPrevious(); refreshNotification() },
             onCard = { if (it) onToggle(true) else turnOff() },
             onDone = { done(it) },
+            news = news, now = current,
         )
         return
     }
@@ -1446,14 +1457,13 @@ private fun QuotesScreen(
 
     fun up(): Page = if (page == Page.THEMES && appearanceFromTab) lastTab else parentOf(page, lastTab)
     BackHandler(enabled = page != Page.HOME) { page = up() }
-    BackHandler(enabled = simple && ((page == Page.DISCOVER && discoverMore) || (page == Page.TOOLBOX && solaceMore) || (page == Page.SETTINGS && settingsMore))) {
-        when (page) { Page.DISCOVER -> discoverMore = false; Page.TOOLBOX -> solaceMore = false; else -> settingsMore = false }
+    BackHandler(enabled = simple && ((page == Page.DISCOVER && discoverMore) || (page == Page.TOOLBOX && solaceMore))) {
+        when (page) { Page.DISCOVER -> discoverMore = false; else -> solaceMore = false }
     }
     // Leaving a page shown in full folds it back to its simple form.
     LaunchedEffect(page) {
         if (page != Page.DISCOVER) discoverMore = false
         if (page != Page.TOOLBOX) solaceMore = false
-        if (page !in setOf(Page.SETTINGS, Page.QUOTES, Page.THEMES, Page.SCHEDULE, Page.ABOUT)) settingsMore = false
     }
     if (askEverything) {
         AlertDialog(
@@ -1471,7 +1481,7 @@ private fun QuotesScreen(
                             style = MaterialTheme.typography.bodyMedium,
                         )
                     }
-                    Text("Your quotes, favourites and settings stay exactly as they are.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text("Your own quotes, everything you saved and your settings stay exactly as they are.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             },
             confirmButton = { TextButton(onClick = { askEverything = false; setSimple(false) }) { Text("Show everything") } },
@@ -1544,13 +1554,14 @@ private fun QuotesScreen(
 
     /** The title of a tab, with the settings gear. */
     @OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
-    fun LazyListScope.tabHeader(title: String, greeting: String? = null) {
+    fun LazyListScope.tabHeader(title: String, greeting: String? = null, said: (@Composable () -> String)? = null) {
         item(key = "tab-header-$title") {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                if (greeting == null) Text(title, style = MaterialTheme.typography.headlineMedium, modifier = Modifier.weight(1f))
+                val under = greeting ?: said?.invoke()
+                if (under == null) Text(title, style = MaterialTheme.typography.headlineMedium, modifier = Modifier.weight(1f))
                 else Column(Modifier.weight(1f)) {
                     Text(title, style = MaterialTheme.typography.headlineMedium)
-                    Text(greeting, fontFamily = BookSerif, fontStyle = androidx.compose.ui.text.font.FontStyle.Italic, fontSize = 17.sp, color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.8f))
+                    Text(under, fontFamily = BookSerif, fontStyle = androidx.compose.ui.text.font.FontStyle.Italic, fontSize = 17.sp, color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.8f))
                 }
                 // Search everything, from any tab. Discover has its own search bar, so not twice there.
                 if (page != Page.DISCOVER) Box(
@@ -1834,25 +1845,34 @@ private fun QuotesScreen(
                                 }
                             }
                         }
-                        // Simple keeps three actions: Save, Next and More.
+                        // Simple has Next where Everything has More like this.
                         if (!simple) MoreLikeThisAction(quote) { refreshFavorites() }
                         else if (swipeCard) QuoteAction(R.drawable.ic_arrow_forward, "Next") { nextQuote() }
                         // With Previous and Next in the row there is no room for a sixth, so Focus moves into More.
                         if (swipeCard) QuoteAction(R.drawable.ic_format_quote, "Focus", enabled = quote != null) { focusing = true }
+                        if (swipeCard) QuoteAction(R.drawable.ic_wallpaper, "Wallpaper", enabled = quote != null) { puttingUp = quote }
                         Box {
+                            var sharingCard by remember { mutableStateOf(false) }
                             QuoteAction(R.drawable.ic_more_horiz, "More", enabled = quote != null) { cardMenu = true }
                             if (quote != null) androidx.compose.material3.DropdownMenu(expanded = cardMenu, onDismissRequest = { cardMenu = false }) {
                                 if (!swipeCard) androidx.compose.material3.DropdownMenuItem(text = { Text("Focus") }, onClick = { cardMenu = false; focusing = true })
+                                if (!swipeCard) androidx.compose.material3.DropdownMenuItem(text = { Text("Use as wallpaper") }, onClick = { cardMenu = false; puttingUp = quote })
                                 androidx.compose.material3.DropdownMenuItem(text = { Text("Open the quote page") }, onClick = { cardMenu = false; quotePage = quote to null })
-                                if (QuoteContext.has(context, quote)) androidx.compose.material3.DropdownMenuItem(text = { Text("Read it in context") }, onClick = { cardMenu = false; quotePage = quote to "Context" })
-                                androidx.compose.material3.DropdownMenuItem(text = { val reading by QuoteVoice.speaking.collectAsState(); Text(if (reading == quote.text) "Stop reading" else "Read aloud") }, onClick = { cardMenu = false; QuoteVoice.toggle(context, quote) })
-                                if (swipeCard && canGoBack) androidx.compose.material3.DropdownMenuItem(text = { Text("Previous quote") }, onClick = { cardMenu = false; previousQuote() })
-                                androidx.compose.material3.DropdownMenuItem(text = { Text("Copy text") }, onClick = { cardMenu = false; QuoteClipboard.copy(context, quote) })
-                                androidx.compose.material3.DropdownMenuItem(text = { Text("Share as a picture") }, onClick = { cardMenu = false; QuoteShare.share(context, quote) })
-                                androidx.compose.material3.DropdownMenuItem(text = { Text("Share as a story (tall)") }, onClick = { cardMenu = false; QuoteShare.share(context, quote, story = true) })
-                                androidx.compose.material3.DropdownMenuItem(text = { Text("Share as text") }, onClick = { cardMenu = false; shareText(context, quote) })
-                                androidx.compose.material3.DropdownMenuItem(text = { Text("Send to someone…") }, onClick = { cardMenu = false; sendingTo = quote })
+                                if (simple) {
+                                    androidx.compose.material3.DropdownMenuItem(text = { Text("Previous quote") }, enabled = canGoBack, onClick = { cardMenu = false; previousQuote() })
+                                    androidx.compose.material3.DropdownMenuItem(text = { Text("Share or copy…") }, onClick = { cardMenu = false; sharingCard = true })
+                                } else {
+                                    if (QuoteContext.has(context, quote)) androidx.compose.material3.DropdownMenuItem(text = { Text("Read it in context") }, onClick = { cardMenu = false; quotePage = quote to "Context" })
+                                    androidx.compose.material3.DropdownMenuItem(text = { val reading by QuoteVoice.speaking.collectAsState(); Text(if (reading == quote.text) "Stop reading" else "Read aloud") }, onClick = { cardMenu = false; QuoteVoice.toggle(context, quote) })
+                                    if (swipeCard && canGoBack) androidx.compose.material3.DropdownMenuItem(text = { Text("Previous quote") }, onClick = { cardMenu = false; previousQuote() })
+                                    androidx.compose.material3.DropdownMenuItem(text = { Text("Copy text") }, onClick = { cardMenu = false; QuoteClipboard.copy(context, quote) })
+                                    androidx.compose.material3.DropdownMenuItem(text = { Text("Share as a picture") }, onClick = { cardMenu = false; QuoteShare.share(context, quote) })
+                                    androidx.compose.material3.DropdownMenuItem(text = { Text("Share as a story (tall)") }, onClick = { cardMenu = false; QuoteShare.share(context, quote, story = true) })
+                                    androidx.compose.material3.DropdownMenuItem(text = { Text("Share as text") }, onClick = { cardMenu = false; shareText(context, quote) })
+                                    androidx.compose.material3.DropdownMenuItem(text = { Text("Send to someone…") }, onClick = { cardMenu = false; sendingTo = quote })
+                                }
                             }
+                            if (quote != null) ShareMenu(quote, sharingCard) { sharingCard = false }
                             sendingTo?.let { q -> SendToSomeoneDialog(q) { sendingTo = null } }
                         }
                     }
@@ -1916,9 +1936,7 @@ private fun QuotesScreen(
                 // The Play build's one-time What's new card, for a build that has notes and has not been dismissed.
                 var whatsNew by remember {
                     mutableStateOf(
-                        if (BuildConfig.UPDATES) null else WhatsNew.notesFor(BuildConfig.VERSION_CODE.toLong())?.takeIf {
-                            WhatsNew.shows(BuildConfig.VERSION_CODE.toLong(), WhatsNew.seenBuild(WhatsNew.seen(prefs), prefs.welcomeDone, BuildConfig.VERSION_CODE.toLong()), true)
-                        },
+                        if (BuildConfig.UPDATES) null else BuildConfig.VERSION_CODE.toLong().let { WhatsNew.notesFor(it, WhatsNew.seenBuild(WhatsNew.seen(prefs), prefs.welcomeDone, it)) },
                     )
                 }
                 // Whichever card holds this spot fades out when it's dismissed, and what's below slides up into its place.
@@ -1989,6 +2007,20 @@ private fun QuotesScreen(
         item(key = "home-end") { Spacer(Modifier.height(28.dp)) }
     }
 
+    /** The top of a page opened from Simple's "More to explore" or "All tools": its own name, and a way back. */
+    fun LazyListScope.moreHeader(title: String, onBack: () -> Unit) {
+        item(key = "more-header-$title") {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(
+                    Modifier.size(48.dp).clip(CircleShape).background(MaterialTheme.colorScheme.surfaceContainerHighest)
+                        .clickable(onClickLabel = "Back", onClick = onBack),
+                    contentAlignment = Alignment.Center,
+                ) { Icon(painterResource(R.drawable.ic_arrow_back), contentDescription = "Back") }
+                Text(title, style = MaterialTheme.typography.headlineMedium, modifier = Modifier.padding(start = 14.dp))
+            }
+        }
+    }
+
     /** Simple Discover: search, three ways to begin, one thing to read today, and More to explore. */
     fun LazyListScope.simpleDiscoverPage() {
         tabHeader("Discover", greeting = if (discoverSky) "What are you curious about today?" else null)
@@ -2001,10 +2033,10 @@ private fun QuotesScreen(
             }
         }
         if (discoverSky) item(key = "ds-sky") { Spacer(Modifier.height(DISCOVER_SKY_DP.dp)) }
-        item(key = "ds-begin") { DiscoverLabel("Where would you like to begin?") }
-        item(key = "ds-m1") { MoodCard("I have two minutes", "One small idea to keep, and a question") { browse = listOf("learn") } }
-        item(key = "ds-m2") { MoodCard("I want something to read", "Short essays: many voices, one question") { browse = listOf("essays") } }
-        item(key = "ds-m3") { MoodCard("I'm going through something", "Gentle words, a breathing space") { page = Page.TOOLBOX } }
+        item(key = "ds-begin") { Text("Where would you like to begin?", fontFamily = BookSerif, fontSize = 22.sp, color = MaterialTheme.colorScheme.onBackground, modifier = Modifier.semantics { heading() }) }
+        item(key = "ds-m1") { MoodCard("I have two minutes", "One small idea to keep, and a question", R.drawable.ic_schedule, Color(0xFF7A5524)) { browse = listOf("learn") } }
+        item(key = "ds-m2") { MoodCard("I want something to read", "Short essays: many voices, one question", R.drawable.ic_menu_book, Color(0xFF3F4A8C)) { browse = listOf("essays") } }
+        item(key = "ds-m3") { MoodCard("I'm going through something", "Gentle words, a breathing space", R.drawable.ic_spa, Color(0xFF7A3F63)) { page = Page.TOOLBOX } }
         item(key = "ds-read") {
             val essay = remember { AppMode.ofTheDay(runCatching { Essays.all(context) }.getOrDefault(emptyList()), java.util.Calendar.getInstance().get(java.util.Calendar.DAY_OF_YEAR)) }
             // Partway through something come back to on two or more days: the same card offers to carry on.
@@ -2031,8 +2063,9 @@ private fun QuotesScreen(
 
     fun LazyListScope.discoverPage() {
         if (simple && !discoverMore) return simpleDiscoverPage()
-        tabHeader("Discover", greeting = if (discoverSky) "What are you curious about today?" else null)
-        item(key = "d-search") {
+        if (simple) moreHeader("More to explore") { discoverMore = false }
+        else tabHeader("Discover", greeting = if (discoverSky) "What are you curious about today?" else null)
+        if (!simple) item(key = "d-search") {
             SoftCard(Modifier.fillMaxWidth(), onClick = { browse = listOf("find") }) {
                 Row(Modifier.padding(start = 18.dp, end = 10.dp).heightIn(min = 52.dp), verticalAlignment = Alignment.CenterVertically) {
                     Icon(painterResource(R.drawable.ic_search), contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -2045,7 +2078,7 @@ private fun QuotesScreen(
                 }
             }
         }
-        if (discoverSky) item(key = "d-sky") { Spacer(Modifier.height(DISCOVER_SKY_DP.dp)) }
+        if (discoverSky && !simple) item(key = "d-sky") { Spacer(Modifier.height(DISCOVER_SKY_DP.dp)) }
         // New here? A card until "Start here" has been opened once; after that, a small link at the end of the page.
         if (!prefs.raw.getBoolean("start_seen", false)) item(key = "d-start") { StartHereCard { browse = listOf("start") } }
         item(key = "d-resume") {
@@ -2254,62 +2287,88 @@ private fun QuotesScreen(
         }
     }
 
-    /** Simple Settings: the lock screen with how often, the picture, Pause, backup, Help, More settings and the mode. */
+    /** One row of a Simple Settings group. */
+    @Composable
+    fun SettingRow(icon: Int, title: String, subtitle: String, first: Boolean = false, onClick: () -> Unit) {
+        if (!first) HorizontalDivider(Modifier.padding(start = 40.dp), color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f))
+        Row(Modifier.fillMaxWidth().clickable(onClickLabel = title, onClick = onClick).padding(vertical = 13.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icon(painterResource(icon), contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(26.dp))
+            Column(Modifier.weight(1f).padding(start = 14.dp)) {
+                Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            Text("›", fontSize = 18.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(start = 10.dp))
+        }
+    }
+
+    /** Rows that belong together under one name. */
+    fun LazyListScope.settingGroup(key: String, title: String, rows: @Composable () -> Unit) = item(key = key) {
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            DiscoverLabel(title)
+            SoftCard(Modifier.fillMaxWidth()) { Column(Modifier.padding(horizontal = 16.dp)) { rows() } }
+        }
+    }
+
+    /** Simple Settings: the same places as Everything, in three groups, with Help and the mode under them. */
     fun LazyListScope.simpleSettingsPage() {
-        item(key = "ss-picture") { SoftCard(Modifier.fillMaxWidth()) { Box(Modifier.padding(16.dp)) { MorningPictureSetting(prefs, enabled, onCardOff = { turnOff() }) { current = repo.current(); canGoBack = repo.hasPrevious() } } } }
-        item(key = "ss-lock") {
+        settingGroup("ss-lock", "Lock screen") {
+            Box(Modifier.padding(vertical = 13.dp)) { MorningPictureSetting(prefs, enabled, onCardOff = { turnOff() }) { current = repo.current(); canGoBack = repo.hasPrevious() } }
+            HorizontalDivider(Modifier.padding(start = 40.dp), color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f))
+            Column(Modifier.padding(vertical = 13.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(painterResource(R.drawable.ic_lock), contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(26.dp))
+                    Column(Modifier.weight(1f).padding(horizontal = 14.dp)) {
+                        Text("A quote card", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                        Text(if (enabled) "On · over your own wallpaper" else "Off · a small card over your own wallpaper", style = MaterialTheme.typography.bodySmall)
+                    }
+                    Switch(checked = enabled, onCheckedChange = { switchCard(it) })
+                }
+                if (enabled) Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    INTERVALS.filter { it.first in setOf(30L, 60L, 180L, 1440L) }.forEach { (minutes, label) ->
+                        FilterChip(
+                            selected = interval == minutes,
+                            onClick = {
+                                interval = minutes
+                                prefs.intervalMinutes = minutes
+                                if (enabled || QuoteWidgets.hasAny(context)) QuoteScheduler.schedule(context, minutes)
+                            },
+                            label = { Text(label) },
+                        )
+                    }
+                }
+                val pausedUntil by Pause.until.collectAsState()
+                if (enabled || pausedUntil != 0L) PauseLine()
+            }
+            // Only once something is on the lock screen: before that there is nothing to time.
+            if (enabled || QuoteWidgets.hasAny(context)) SettingRow(R.drawable.ic_schedule, "Schedule and daily quote", "When quotes change, and the first of the day") { page = Page.SCHEDULE }
+        }
+        settingGroup("ss-look", "Make it yours") {
+            val typeCount = Category.entries.count { it != Category.CUSTOM && countOf(it) > 0 }
+            val onCount = Category.entries.count { it in categories && countOf(it) > 0 }
+            SettingRow(R.drawable.ic_palette, "Appearance", theme.label + " · picture, text and wallpaper", first = true) { prefs.raw.edit().putInt("ap_tab", 0).apply(); appearanceFromTab = false; page = Page.THEMES }
+            SettingRow(R.drawable.ic_volume_up, "Reading voice", "Who reads aloud, and how fast") { prefs.raw.edit().putInt("ap_tab", 3).apply(); appearanceFromTab = false; page = Page.THEMES }
+            SettingRow(R.drawable.ic_format_quote, "Quotes and authors", if (onCount == typeCount) "Choose which kinds you see" else "$onCount of $typeCount kinds are on") { page = Page.QUOTES }
+        }
+        item(key = "ss-help") {
             SoftCard(Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(painterResource(R.drawable.ic_lock), contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(26.dp))
-                        Column(Modifier.weight(1f).padding(start = 14.dp)) {
-                            Text("Lock screen quote", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
-                            Text(if (enabled) "On · a quiet card that changes on its own" else "Off · a quiet card over your own wallpaper", style = MaterialTheme.typography.bodySmall)
-                        }
-                        Switch(checked = enabled, onCheckedChange = { switchCard(it) })
-                    }
-                    if (enabled) Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        INTERVALS.filter { it.first in setOf(30L, 60L, 180L, 1440L) }.forEach { (minutes, label) ->
-                            FilterChip(
-                                selected = interval == minutes,
-                                onClick = {
-                                    interval = minutes
-                                    prefs.intervalMinutes = minutes
-                                    if (enabled || QuoteWidgets.hasAny(context)) QuoteScheduler.schedule(context, minutes)
-                                },
-                                label = { Text(label) },
-                            )
-                        }
-                    }
-                    val pausedUntil by Pause.until.collectAsState()
-                    if (enabled || pausedUntil != 0L) PauseLine()
+                Column(Modifier.padding(horizontal = 16.dp)) {
+                    SettingRow(R.drawable.ic_help, "Help", "Search help, common questions", first = true) { tool = "help" }
+                    SettingRow(R.drawable.ic_info, "About and backup", "Keep what you've saved, what's new, privacy") { page = Page.ABOUT }
                 }
             }
         }
-        item(key = "ss-look") {
-            ToolRow(R.drawable.ic_palette, "Appearance", theme.label + " · the picture, text and card") { prefs.raw.edit().putInt("ap_tab", 0).apply(); appearanceFromTab = false; page = Page.THEMES }
-        }
-        item(key = "ss-voice") {
-            ToolRow(R.drawable.ic_volume_up, "Reading voice", "Who reads aloud, and how fast") { prefs.raw.edit().putInt("ap_tab", 3).apply(); appearanceFromTab = false; page = Page.THEMES }
-        }
-        item(key = "ss-wallpaper") {
-            ToolRow(R.drawable.ic_wallpaper, "Use as my wallpaper", "Today's quote behind your apps") { openWallpaperPicker(context) }
-        }
-        item(key = "ss-backup") { ToolRow(R.drawable.ic_favorite_border, "Back up my favourites", "Save one small file, or restore it on a new phone") { page = Page.ABOUT } }
-        item(key = "ss-help") { ToolRow(R.drawable.ic_help, "Help", "Search help, common questions") { tool = "help" } }
-        item(key = "ss-more") { ToolRow(R.drawable.ic_more_horiz, "More settings", "Quotes and authors, the lock screen schedule") { settingsMore = true } }
         item(key = "ss-mode") { ModeSwitch() }
     }
 
     fun LazyListScope.settingsPage() {
-        if (simple && !settingsMore) return simpleSettingsPage()
+        if (simple) return simpleSettingsPage()
         item(key = "s-picture") { SoftCard(Modifier.fillMaxWidth()) { Box(Modifier.padding(16.dp)) { MorningPictureSetting(prefs, enabled, onCardOff = { turnOff() }) { current = repo.current(); canGoBack = repo.hasPrevious() } } } }
         item(key = "s-lock") {
             SoftCard(Modifier.fillMaxWidth(), onClick = { page = Page.SCHEDULE }) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(painterResource(R.drawable.ic_lock), contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(26.dp))
-                        Column(Modifier.weight(1f).padding(start = 14.dp)) {
+                        Column(Modifier.weight(1f).padding(horizontal = 14.dp)) {
                             Text("Lock screen", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
                             Text(
                                 (if (enabled) "On · every " + (INTERVALS.firstOrNull { it.first == interval }?.second?.lowercase() ?: "$interval min") else "Off") + " · today's quote, schedule",
@@ -3073,7 +3132,7 @@ private fun QuotesScreen(
         item(key = "sch-playlist") {
             ToolRow(
                 R.drawable.ic_favorite_border, "Lock-screen playlist",
-                if (favoritesOnly) (prefs.playlistSource.ifEmpty { "All favourites" }) + " · " + (if (prefs.playlistInOrder) "in order, repeating" else "shuffled")
+                if (favoritesOnly) (prefs.playlistSource.ifEmpty { "All saved quotes" }) + " · " + (if (prefs.playlistInOrder) "in order, repeating" else "shuffled")
                 else "Off · cycle through quotes you've saved",
             ) { page = Page.FAVORITES }
         }
@@ -3266,7 +3325,7 @@ private fun QuotesScreen(
                     Text("From", style = MaterialTheme.typography.labelLarge)
                     @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        (listOf("" to "All favourites") + collections.map { it to it }).forEach { (k, label) ->
+                        (listOf("" to "All saved quotes") + collections.map { it to it }).forEach { (k, label) ->
                             FilterChip(
                                 selected = source == k,
                                 onClick = { source = k; prefs.playlistSource = k; refreshNotification() },
@@ -3325,7 +3384,7 @@ private fun QuotesScreen(
                         repo.deleteCollection(favFilter!!)
                         favFilter = null
                         refreshFavorites()
-                    }) { Text("Delete this collection (its quotes stay in favourites)") }
+                    }) { Text("Delete this collection (its quotes stay saved)") }
                 }
             }
         }
@@ -3373,7 +3432,7 @@ private fun QuotesScreen(
                         ContextListAction(quote)
                         MoreLikeThisListAction(quote, similar) { similar = !similar }
                         ShareListAction(quote)
-                        ListAction(R.drawable.ic_favorite, "Remove from favourites", tint = Color(0xFFE0566B)) { toggleFavorite(quote) }
+                        ListAction(R.drawable.ic_favorite, "Remove from saved quotes", tint = Color(0xFFE0566B)) { toggleFavorite(quote) }
                     }
                     if (similar) MoreLikeThisRow(quote) { refreshFavorites() }
                 }
@@ -3384,7 +3443,7 @@ private fun QuotesScreen(
     /** The top of Haven in both modes: the greeting over the lake, four shortcuts, then the three cards. */
     fun LazyListScope.havenTop() {
         val part = HavenLake.part()
-        tabHeader("Haven", greeting = part.greeting)
+        tabHeader("Haven", said = { if (CalmScene.shown(theme, true).first == AppTheme.HAVEN) part.greeting else part.away })
         havenHint()
         item(key = "hv-shortcuts") {
             HavenShortcuts(
@@ -3411,19 +3470,17 @@ private fun QuotesScreen(
         }
         // The most important thing on this page, so it's the first card in both modes.
         item(key = "hv-sos") { HavenSosCard { tool = "sos" } }
-        item(key = "hv-hour") { HavenHourCard(part) { guideBack = null; tool = it } }
-        item(key = "hv-checkin") { CheckInCard(onOpen = { tool = it }, onWords = { browse = listOf(BrowsePage.feeling(it)) }, linesFor = { Comfort.quotes(context, repo, it) }) }
+        item(key = "hv-hour") {
+            // Simple has this one suggestion, so when a session has helped at this part of the day, it is the one offered.
+            val helped = remember { if (simple && Adapt.on(prefs)) GuideShelf.helpedPick(context, runCatching { Guides.all(context) }.getOrDefault(emptyList())) else null }
+            HavenHourCard(part, helped?.let { (g, why) -> HourOffer(g.title, why, "guide:" + g.key) } ?: hourOffer(part)) { guideBack = null; tool = it }
+        }
+        item(key = "hv-checkin") { CheckInCard(short = simple, onOpen = { tool = it }, onWords = { browse = listOf(BrowsePage.feeling(it)) }, linesFor = { Comfort.quotes(context, repo, it) }) }
     }
 
     /** Simple Haven: the top, one guided session for right now, and a person to talk to. */
     fun LazyListScope.simpleToolboxPage() {
         havenTop()
-        item(key = "ts-now") {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                DiscoverLabel("For right now")
-                ListenNowCard(adapt = Adapt.on(prefs)) { guideBack = null; tool = it }
-            }
-        }
         // A person to talk to stays in sight in both modes.
         item(key = "ts-talk") { TalkCard() }
         item(key = "ts-end") { Spacer(Modifier.height(28.dp)) }
@@ -3433,7 +3490,7 @@ private fun QuotesScreen(
     fun LazyListScope.toolboxPage() {
         if (simple && !solaceMore) return simpleToolboxPage()
         val part = HavenLake.part()
-        havenTop()
+        if (simple) moreHeader("All tools") { solaceMore = false } else havenTop()
         item(key = "tb-practices") { HavenGroupTitle("Practices") }
         // Guided sessions, read aloud, by need.
         item(key = "tb-listen") {
@@ -3584,6 +3641,9 @@ private fun QuotesScreen(
                 }
             }
         }
+        item(key = "a-news") {
+            ToolRow(R.drawable.ic_sunny, "What's new", "The morning picture, Evey, the lake, and drawings") { news = true; welcome = true }
+        }
         item(key = "a-privacy") {
             ToolRow(R.drawable.ic_lock, "Privacy", "What stays on your phone, and what each permission is for") { tool = "privacy" }
         }
@@ -3669,7 +3729,7 @@ private fun QuotesScreen(
 
     // Each page opens at its top (About starts at the update card, not wherever the home screen was scrolled to).
     val listState = androidx.compose.foundation.lazy.rememberLazyListState()
-    LaunchedEffect(page) { listState.scrollToItem(0) }
+    LaunchedEffect(page, discoverMore, solaceMore) { listState.scrollToItem(0) }
     // A new Appearance tab opens at its top, with the preview in view.
     LaunchedEffect(apTab) { if (page == Page.THEMES) listState.scrollToItem(0) }
     // Haven's lake: it settles while you stay, drifts toward the water inside a tool, keeps a light for each thing
@@ -3846,8 +3906,10 @@ private fun QuotesScreen(
         kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { SketchArt.prepare(AppTheme.LIBRARY, w, h) }
     }
     // While Discover scrolls, its stars dim behind the page.
-    LaunchedEffect(page, discoverSky) {
+    LaunchedEffect(page, discoverSky, discoverMore) {
         if (page != Page.DISCOVER || !discoverSky) { Backdrop.dusk.floatValue = 0f; return@LaunchedEffect }
+        // "More to explore" is a page to read, without the open sky.
+        if (discoverMore) { Backdrop.dusk.floatValue = 1f; return@LaunchedEffect }
         androidx.compose.runtime.snapshotFlow {
             val sky = listState.layoutInfo.visibleItemsInfo.firstOrNull { it.key == "d-sky" || it.key == "ds-sky" }
             // all there by the time the open sky under the search has gone

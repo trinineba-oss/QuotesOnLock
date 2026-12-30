@@ -351,11 +351,12 @@ internal object HavenLake {
     /** Cards and words go dark over the night lake, light over the day's. */
     fun dark(h: Float = hourNow()): Boolean = h >= 18.5f || h < 5.5f
 
-    enum class Part(val greeting: String, val label: String) {
-        MORNING("Good morning. The lake is still.", "For this morning"),
-        AFTERNOON("Good afternoon. Rest here a while.", "For this afternoon"),
-        EVENING("Good evening. The light is low now.", "For this evening"),
-        NIGHT("It's late. The lake is quiet.", "For tonight"),
+    /** [greeting] over the lake; [away] over any other scene. */
+    enum class Part(val greeting: String, val away: String, val label: String) {
+        MORNING("Good morning. The lake is still.", "Good morning. Take your time.", "For this morning"),
+        AFTERNOON("Good afternoon. Rest here a while.", "Good afternoon. Rest here a while.", "For this afternoon"),
+        EVENING("Good evening. The light is low now.", "Good evening. Rest here a while.", "For this evening"),
+        NIGHT("It's late. The lake is quiet.", "It's late. Rest here a while.", "For tonight"),
     }
 
     fun part(h: Float = hourNow()): Part = when {

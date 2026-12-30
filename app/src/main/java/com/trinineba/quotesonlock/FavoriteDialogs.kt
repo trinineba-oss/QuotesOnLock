@@ -74,7 +74,7 @@ fun FavoriteCollectionsDialog(
             Column(Modifier.verticalScroll(rememberScrollState())) {
                 if (names.isEmpty()) {
                     Text(
-                        "Group favourites your own way, for example \"For hard days\", \"Work\" or \"Read again\".",
+                        "Group saved quotes your own way, for example \"For hard days\", \"Work\" or \"Read again\".",
                         style = MaterialTheme.typography.bodySmall,
                     )
                 }

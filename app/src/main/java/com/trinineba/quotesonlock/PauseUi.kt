@@ -50,11 +50,11 @@ fun PauseLine() {
     Column {
         HorizontalDivider(color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f))
         Row(Modifier.padding(top = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-            Icon(painterResource(R.drawable.ic_pause), contentDescription = null, tint = accent, modifier = Modifier.size(22.dp))
-            Column(Modifier.weight(1f).padding(start = 16.dp)) {
+            Icon(painterResource(R.drawable.ic_pause), contentDescription = null, tint = accent, modifier = Modifier.size(26.dp))
+            Column(Modifier.weight(1f).padding(start = 14.dp)) {
                 Text(
                     if (paused) Pause.label(until) else "Need a quiet spell?",
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold,
                 )
                 Text(
                     when {

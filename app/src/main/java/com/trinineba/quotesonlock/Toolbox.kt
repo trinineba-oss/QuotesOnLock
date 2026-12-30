@@ -500,7 +500,7 @@ fun LifelineScreen(prefs: QuotePrefs, repo: QuoteRepository, onBack: () -> Unit)
             }
         }
         if (favourites.isNotEmpty()) {
-            item { Text("From your favourites", style = MaterialTheme.typography.titleMedium) }
+            item { Text("From your saved quotes", style = MaterialTheme.typography.titleMedium) }
             favourites.forEach { q ->
                 item {
                     SoftCard(Modifier.fillMaxWidth()) {

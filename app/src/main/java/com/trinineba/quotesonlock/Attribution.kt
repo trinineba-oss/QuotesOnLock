@@ -76,14 +76,14 @@ internal object Attribution {
 
 /** The quote page's "Source" tab: how the line is backed, in plain words. */
 @Composable
-fun SourceNote(quote: Quote) {
+fun SourceNote(quote: Quote, short: Boolean = false) {
     val context = LocalContext.current
     val level = remember(quote.text) { Attribution.levelOf(context, quote) } ?: return
     val note = remember(quote.text) { Attribution.noteFor(context, quote) }
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(level.label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
         val body = when (level) {
-            SourceLevel.TEXT -> "We found this line in a public-domain edition of ${authorName(quote.author) ?: "the author"}'s work. Context shows the passage around it and names the edition."
+            SourceLevel.TEXT -> "We found this line in a public-domain edition of ${authorName(quote.author) ?: "the author"}'s work." + if (short) "" else " Context shows the passage around it and names the edition."
             SourceLevel.WORK -> "The byline names where it comes from: ${quote.author}."
             SourceLevel.NAME_ONLY -> "This line is widely credited to ${quote.author ?: "its author"}, and nothing we know of says otherwise, but we haven't yet traced it to a book, letter or recorded talk. We are working through these one by one."
             SourceLevel.PARAPHRASE, SourceLevel.DOUBTFUL -> note?.text.orEmpty()

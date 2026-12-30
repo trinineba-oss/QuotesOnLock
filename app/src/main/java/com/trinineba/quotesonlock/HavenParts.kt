@@ -111,8 +111,7 @@ internal fun hourOffer(part: HavenLake.Part): HourOffer = when (part) {
 }
 
 @Composable
-internal fun HavenHourCard(part: HavenLake.Part, onOpen: (String) -> Unit) {
-    val offer = hourOffer(part)
+internal fun HavenHourCard(part: HavenLake.Part, offer: HourOffer = hourOffer(part), onOpen: (String) -> Unit) {
     SoftCard(onClick = { onOpen(offer.tool) }, modifier = Modifier.fillMaxWidth()) {
         Row(Modifier.padding(start = 18.dp, end = 14.dp, top = 14.dp, bottom = 16.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {

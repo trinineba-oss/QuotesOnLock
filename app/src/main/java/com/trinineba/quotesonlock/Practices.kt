@@ -195,7 +195,7 @@ object Practices {
         Practice(
             "slowread", "Slow reading", "One line, read three times",
             null, null,
-            "An old way of reading, used by monks for centuries: one short passage, read slowly three times, listening for the word that speaks to you. The line is one of your saved favourites, or today's quote.",
+            "An old way of reading, used by monks for centuries: one short passage, read slowly three times, listening for the word that speaks to you. The line is one of your saved quotes, or today's quote.",
             questions = listOf("Which word or phrase stays with you?", "What does it say to you today?"),
             minutes = 5,
         ),
