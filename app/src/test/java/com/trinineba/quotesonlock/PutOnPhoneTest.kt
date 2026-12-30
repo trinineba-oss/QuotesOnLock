@@ -112,4 +112,48 @@ class PutOnPhoneTest {
         rule.waitUntil(30_000) { shadowOf(android.os.Looper.getMainLooper()).idle(); closed }
         assertNotNull(lock); assertNull(home)
     }
+
+    @Test fun movingIsSetUpAndHandedToThePhone() {
+        prefs.lockTheme = AppTheme.AURORA; prefs.animateBackground = false; prefs.wallpaperMotion = "still"
+        var closed = false; var live = false
+        rule.setContent { PutOnPhoneSheet(quote, AppTheme.STARRY, prefs, cardOn = false, onCardOff = {}, onLive = { live = true }) { closed = true } }
+        rule.onNodeWithText("Moving").performClick()
+        assertEquals(0, rule.onAllNodesWithText("Set on your lock screen").fetchSemanticsNodes().size)
+        assertEquals("nothing changes until the preview is opened", AppTheme.AURORA, prefs.lockTheme)
+        rule.onNodeWithText("Open my phone's preview").performScrollTo().performClick()
+        rule.runOnIdle { assertTrue(live); assertTrue(closed) }
+        assertNull(prefs.lockTheme); assertTrue(prefs.animateBackground); assertEquals("all", prefs.wallpaperMotion)
+        val app = context as android.app.Application
+        assertTrue(generateSequence { shadowOf(app).nextStartedActivity }.any { it.action == WallpaperManager.ACTION_CHANGE_LIVE_WALLPAPER })
+        assertNull("nothing painted", lock)
+    }
+
+    @Test fun movingOnTheLockScreenOnlyIsKeptIfItWasChosen() {
+        PutOnPhone.readyToMove(prefs, AppTheme.STARRY); assertEquals("not chosen, so everywhere", "all", prefs.wallpaperMotion)
+        prefs.wallpaperMotion = "lock"; PutOnPhone.readyToMove(prefs, AppTheme.STARRY); assertEquals("lock", prefs.wallpaperMotion)
+    }
+
+    @Test fun aPictureThatKeepsStillSaysChanging() {
+        val still = AppTheme.entries.first { it.motionLabel == null }
+        prefs.animateBackground = false
+        rule.setContent { PutOnPhoneSheet(quote, still, prefs, cardOn = false, onCardOff = {}) {} }
+        rule.onNodeWithText("Changing").performClick(); rule.onNodeWithText("The words change with each quote. This picture itself keeps still.").assertExists()
+        PutOnPhone.readyToMove(prefs, still); assertFalse(prefs.animateBackground)
+    }
+
+    @Test fun theMorningPictureCanGiveWay() {
+        DailyPicture.turnOn(context, AppTheme.EVEY, quote)
+        rule.setContent { PutOnPhoneSheet(quote, AppTheme.STARRY, prefs, cardOn = false, onCardOff = {}) {} }
+        rule.onNodeWithText("Moving").performClick(); rule.onNodeWithText("Turn it off").performScrollTo().performClick()
+        rule.waitUntil(20_000) { DailyPicture.stored(prefs) == DailyPicture.State.OFF }
+        assertEquals(0, rule.onAllNodesWithText("Turn it off").fetchSemanticsNodes().size)
+    }
+
+    @Test fun batterySaverIsSaidAndCanBeOverruled() {
+        shadowOf(context.getSystemService(Context.POWER_SERVICE) as android.os.PowerManager).setIsPowerSaveMode(true)
+        rule.setContent { PutOnPhoneSheet(quote, AppTheme.STARRY, prefs, cardOn = false, onCardOff = {}) {} }
+        rule.onNodeWithText("Moving").performClick(); rule.onNodeWithText("Let it move").performScrollTo().performClick()
+        rule.waitForIdle(); assertTrue(Motion.allowed(context))
+        assertEquals(0, rule.onAllNodesWithText("Let it move").fetchSemanticsNodes().size)
+    }
 }

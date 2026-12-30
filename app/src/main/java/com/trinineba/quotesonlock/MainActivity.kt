@@ -954,7 +954,7 @@ private fun QuotesScreen(
     }
     revealing?.let { q -> DailyRevealOverlay(q) { revealing = null } }
 
-    puttingUp?.let { PutOnPhoneSheet(it, theme, prefs, cardOn = enabled, onCardOff = { onToggle(false) }) { puttingUp = null } }
+    puttingUp?.let { PutOnPhoneSheet(it, theme, prefs, cardOn = enabled, onCardOff = { onToggle(false) }, onLive = { lockTheme = prefs.lockTheme; wallpaperMotion = prefs.wallpaperMotion; onAnimate(prefs.animateBackground) }) { puttingUp = null } }
     quotePage?.let { (q, startTab) ->
         QuotePageSheet(
             quote = q,
