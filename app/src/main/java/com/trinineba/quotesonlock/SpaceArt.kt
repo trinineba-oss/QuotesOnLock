@@ -59,8 +59,9 @@ internal class SpaceArt(private val context: Context) {
      * Draws the view [t] seconds into the scene's clock over a [w] x [h] canvas. [moving] is false for a still picture.
      * A sight's name is written at [foot] (a fraction of the height), or not at all if that is 0; [shown] is when the
      * picture was last brought up (uptime ms), after which the name shows again for a while.
+     * [lane] is the height (a fraction) at which Evey may pass on her day, or 0 where she doesn't come.
      */
-    fun draw(canvas: Canvas, w: Float, h: Float, t: Float, leg: SpaceTrip.Leg, moving: Boolean = true, foot: Float = 0f, shown: Long = 0L, now: Long = SystemClock.uptimeMillis()) {
+    fun draw(canvas: Canvas, w: Float, h: Float, t: Float, leg: SpaceTrip.Leg, moving: Boolean = true, foot: Float = 0f, shown: Long = 0L, now: Long = SystemClock.uptimeMillis(), lane: Float = 0f) {
         if (w < 2f || h < 2f) return
         val at = if (moving) leg.at(now) else leg.to.toFloat()
         val leap = if (moving && leg.moving(now)) (leg.at(now + 50) - leg.at(now - 50)) * STAR_STEP * 10f else 0f
@@ -87,9 +88,39 @@ internal class SpaceArt(private val context: Context) {
             if (x <= -1f || x >= 1f) { if (abs(x) < 3f) fetch(s); continue }
             if (s == Sight.FIGURE) figure(canvas, x, t, n, moving) else sight(canvas, s, x, t - (reached[n] ?: t) - 2f)
         }
+        if (moving) visit(canvas, w, h, at, leg, now, max(leg.start, shown), lane)
         // The nearest pass in front of whatever is in view.
         stars(canvas, w, h, flown, if (moving) FLIGHT + leap else 0f, 0f, NEARER)
         if (foot > 0f) caption(canvas, w, h, h * foot, leg, now, max(leg.start, shown), moving)
+    }
+
+    // ---- Evey, every other day ----
+
+    private var evey: EveyInSpace? = null
+
+    /** When she set out (uptime ms); 0 while she isn't here. By the real clock, so she is never left hanging when the sky comes to rest. */
+    private var cameAt = 0L
+
+    /** Evey is passing, which wants a few more frames. */
+    val visited get() = cameAt != 0L
+
+    private fun visit(canvas: Canvas, w: Float, h: Float, at: Float, leg: SpaceTrip.Leg, now: Long, since: Long, lane: Float) {
+        // Away from the page she passes on, a visit that had hardly begun is still to come.
+        if (lane <= 0f) { cameAt = 0L; return }
+        if (cameAt == 0L) {
+            // She comes a few seconds after a quote, on a quiet stretch, with time to pass before the sky comes to rest.
+            if (now - since !in 2_500L..18_000L || leg.moving(now) || SpaceTrip.sight(leg.to) != null || !SpaceTrip.eveyDue()) return
+            cameAt = now
+        }
+        val q = (now - cameAt) / 1000f
+        if (q < 0f || q > EveyInSpace.ENDS) { cameAt = 0L; return }
+        if (q > EveyInSpace.BONK) SpaceTrip.eveyCame(context)
+        // Nothing passes in front of the seated figure.
+        val figure = (floor(at).toInt()..ceil(at).toInt()).minOfOrNull { if (SpaceTrip.sight(it) == Sight.FIGURE) abs(at - it) else 1f } ?: 1f
+        val e = evey ?: EveyInSpace().also { evey = it }
+        val saved = canvas.save()
+        runCatching { e.draw(canvas, w, h * lane, u / 720f, q, ((figure - .5f) * 2f).coerceIn(0f, 1f)) }
+        canvas.restoreToCount(saved)
     }
 
     /** Whether a picture for what is in view is still being read, so a still view should be drawn once more. */
@@ -334,6 +365,10 @@ internal class SpaceArt(private val context: Context) {
         /** Where a sight's name is written in the app, down the screen: under the quote, above the tabs. */
         const val FOOT = .79f
 
+        /** The height at which Evey passes: in the app above the quote, on the live wallpaper between the clock and the quote. */
+        const val LANE = .222f
+        const val LANE_LOCK = .44f
+
         /** Counts the pictures as they come in, so a view that is keeping still is drawn again with them. */
         val arrived = androidx.compose.runtime.mutableIntStateOf(0)
 
@@ -377,6 +412,13 @@ internal class SpaceArt(private val context: Context) {
 
         /** For tests and pictures painted off the screen: wait for each picture instead of drawing without it. */
         @Volatile var waits = false
+
+        /** What is in view on the journey just now, keeping still, for a picture that is painted once. Not on the main thread. */
+        fun now(context: Context, canvas: Canvas, prefs: QuotePrefs) {
+            val before = waits
+            waits = true
+            try { SpaceArt(context).draw(canvas, canvas.width.toFloat(), canvas.height.toFloat(), 40f, SpaceTrip.load(prefs), moving = false) } finally { waits = before }
+        }
     }
 
     private fun fetch(s: Sight) = fetch(s.picture).also { if (s == Sight.FIGURE) fetch(R.drawable.sky_halo) }

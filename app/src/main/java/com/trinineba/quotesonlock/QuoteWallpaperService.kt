@@ -89,7 +89,7 @@ class QuoteWallpaperService : WallpaperService() {
         /** Milliseconds to the next frame. */
         private fun gap(): Long = when {
             !SkyPace.has(theme) || !moving() -> 33L
-            waking() || theme == AppTheme.SPACE && SpaceTrip.load(prefs).moving(SystemClock.uptimeMillis()) -> SkyPace.QUICK_MS
+            waking() || theme == AppTheme.SPACE && (space.visited || SpaceTrip.load(prefs).moving(SystemClock.uptimeMillis())) -> SkyPace.QUICK_MS
             else -> SkyPace.CALM_MS
         }
 
@@ -339,7 +339,7 @@ class QuoteWallpaperService : WallpaperService() {
                 }
                 AppTheme.SPACE ->
                     if (stillOnly) SpaceArt(this@QuoteWallpaperService).draw(canvas, width.toFloat(), height.toFloat(), 40f, SpaceTrip.Leg(0f, -9, 0L), moving = false)
-                    else space.draw(canvas, width.toFloat(), height.toFloat(), t, SpaceTrip.load(prefs), moving(), if (onHome()) 0f else NAME_AT, shownAt)
+                    else space.draw(canvas, width.toFloat(), height.toFloat(), t, SpaceTrip.load(prefs), moving(), if (onHome()) 0f else NAME_AT, shownAt, lane = SpaceArt.LANE_LOCK)
                 else -> if (StarryArt.tall(width.toFloat(), height.toFloat())) {
                     (if (stillOnly) StarryArt(this@QuoteWallpaperService) else starry).draw(canvas, width.toFloat(), height.toFloat(), t, if (moving()) StarryStars.progress(wakeStart) else -1f, moving())
                 } else drawStarry(canvas, t * 2f * PI.toFloat() / 6f)

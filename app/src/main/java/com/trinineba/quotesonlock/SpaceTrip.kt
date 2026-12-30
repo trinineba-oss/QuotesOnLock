@@ -112,6 +112,7 @@ internal object SpaceTrip {
             if (!p.contains("space_seed")) p.edit().putInt("space_seed", Random.nextInt(1, 1_000_000)).putLong("space_day", Discovery.today()).apply()
             seed = p.getInt("space_seed", 1)
             figureAt = p.getInt("space_figure", NEVER)
+            eveyDay = p.getLong("space_evey", 0L)
             val n = p.getInt("space_step", 1)
             Leg(n.toFloat(), n, 0L).also { leg.value = it }
         }
@@ -155,6 +156,20 @@ internal object SpaceTrip {
     fun still(context: Context): Set<String> = lines ?: context.applicationContext.resources.openRawResource(R.raw.stillness).bufferedReader()
         .useLines { all -> all.filter { it.isNotBlank() && !it.startsWith("#") }.map { it.replace("\\n", "\n") }.toSet() }.also { lines = it }
 
+    // ---- Evey ----
+
+    /** The day Evey last passed (see [EveyInSpace]). */
+    @Volatile private var eveyDay = 0L
+
+    /** Whether it is her day: she comes every other day, once, to the app or the live wallpaper, whichever is looked at first. */
+    fun eveyDue(today: Long = Discovery.today()): Boolean = today - eveyDay >= EveyInSpace.EVERY_DAYS || today < eveyDay
+
+    fun eveyCame(context: Context, today: Long = Discovery.today()) {
+        if (eveyDay == today) return
+        eveyDay = today
+        QuotePrefs(context).raw.edit().putLong("space_evey", today).apply()
+    }
+
     /** For tests: forget the journey held in memory. */
-    fun forget() { leg.value = null; figureAt = NEVER }
+    fun forget() { leg.value = null; figureAt = NEVER; eveyDay = 0L }
 }

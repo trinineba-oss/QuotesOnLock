@@ -1043,12 +1043,12 @@ private fun SpaceBackground(animate: Boolean) {
     val trip by SpaceTrip.leg
     val leg = trip ?: start
     val opened = remember { android.os.SystemClock.uptimeMillis() }
-    val time: State<Float> = if (animate) rememberSkyClock(SkyPace.SPACE) { SpaceTrip.leg.value?.moving(android.os.SystemClock.uptimeMillis()) == true } else remember { mutableFloatStateOf(40f) }
+    val time: State<Float> = if (animate) rememberSkyClock(SkyPace.SPACE) { art.visited || SpaceTrip.leg.value?.moving(android.os.SystemClock.uptimeMillis()) == true } else remember { mutableFloatStateOf(40f) }
     val pictures by SpaceArt.arrived
     Canvas(Modifier.fillMaxSize()) {
         val t = time.value
         pictures
-        drawIntoCanvas { art.draw(it.nativeCanvas, size.width, size.height, t, leg, animate) }
+        drawIntoCanvas { art.draw(it.nativeCanvas, size.width, size.height, t, leg, animate, shown = maxOf(opened, SkyPace.opened), lane = if (Backdrop.today.value && Backdrop.showing) SpaceArt.LANE else 0f) }
     }
 }
 

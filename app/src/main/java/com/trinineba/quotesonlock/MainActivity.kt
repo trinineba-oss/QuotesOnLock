@@ -418,6 +418,9 @@ private fun QuotesTheme(
 internal object Backdrop {
     val recede = mutableStateOf(false)
 
+    /** Today is the page on screen, so Evey may pass over the quote in Deep space (see [SpaceArt]). */
+    val today = mutableStateOf(false)
+
     /** Today's page, or Haven's, has stepped aside, after a press and hold, to leave only the picture. */
     val cleared = mutableStateOf(false)
 
@@ -508,6 +511,8 @@ private fun QuotesScreen(
     var writingPair by remember { mutableStateOf<Pair<Quote, Quote>?>(null) }
     // The quote page (a tap on a quote), with the tab it opens on.
     var quotePage by remember { mutableStateOf<Pair<Quote, String?>?>(null) }
+    // The quote being put on the phone as its wallpaper (see PutOnPhoneSheet).
+    var puttingUp by remember { mutableStateOf<Quote?>(null) }
     var cardMenu by remember { mutableStateOf(false) }
     val pausedUntil by Pause.until.collectAsState()
     // Each new quote, however it came, is a step on through Deep space.
@@ -891,6 +896,7 @@ private fun QuotesScreen(
     val onHaven = quotePage == null && !welcome && tool == null && browse.isEmpty() && page == Page.TOOLBOX
     SideEffect {
         Backdrop.recede.value = !onToday && !onHaven
+        Backdrop.today.value = onToday
         Backdrop.plain.value = onToday && Reader.backdrop(prefs) == Reader.PLAIN
         if (!onToday && !onHaven) Backdrop.cleared.value = false
         Folk.shown.value = folkNow
@@ -906,6 +912,7 @@ private fun QuotesScreen(
     }
     revealing?.let { q -> DailyRevealOverlay(q) { revealing = null } }
 
+    puttingUp?.let { PutOnPhoneSheet(it, theme, prefs, cardOn = enabled, onCardOff = { onToggle(false) }) { puttingUp = null } }
     quotePage?.let { (q, startTab) ->
         QuotePageSheet(
             quote = q,
@@ -1641,6 +1648,7 @@ private fun QuotesScreen(
                         androidx.compose.material3.DropdownMenuItem(text = { Text("Open the quote page") }, onClick = { more = false; quotePage = quote to null })
                         if (QuoteContext.has(context, quote)) androidx.compose.material3.DropdownMenuItem(text = { Text("Read it in context") }, onClick = { more = false; quotePage = quote to "Context" })
                         androidx.compose.material3.DropdownMenuItem(text = { Text("Copy text") }, onClick = { more = false; QuoteClipboard.copy(context, quote) })
+                        androidx.compose.material3.DropdownMenuItem(text = { Text("Use as wallpaper") }, onClick = { more = false; puttingUp = quote })
                     }
                 }
             }
