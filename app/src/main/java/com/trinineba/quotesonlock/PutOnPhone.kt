@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -35,6 +36,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -87,24 +89,58 @@ object PutOnPhone {
     /** Whether the lock screen has no wallpaper of its own, so it shows whatever is put on the home screen. */
     fun lockFollows(context: Context): Boolean = runCatching { WallpaperManager.getInstance(context).getWallpaperId(WallpaperManager.FLAG_LOCK) < 0 }.getOrDefault(false)
 
+    /**
+     * Readies the live wallpaper to show what is on Today and to move, on the home screen as well: some phones allow
+     * it nowhere else. Whoever chose "Lock screen only" keeps that. The phone's own preview asks the rest.
+     */
+    fun readyToMove(prefs: QuotePrefs, theme: AppTheme) {
+        if (prefs.lockTheme != null && prefs.lockTheme != theme) prefs.lockTheme = null
+        if (theme.motionLabel == null) return
+        if (!prefs.animateBackground) prefs.animateBackground = true
+        if (prefs.raw.getString("wallpaper_motion", null) != "lock") prefs.wallpaperMotion = "all"
+    }
+
     fun said(lock: Boolean, home: Boolean) = when { lock && home -> "both screens"; lock -> "your lock screen"; else -> "your home screen" }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun PutOnPhoneSheet(quote: Quote, theme: AppTheme, prefs: QuotePrefs, cardOn: Boolean, onCardOff: () -> Unit, onDismiss: () -> Unit) {
+internal fun PutOnPhoneSheet(quote: Quote, theme: AppTheme, prefs: QuotePrefs, cardOn: Boolean, onCardOff: () -> Unit, onLive: () -> Unit = {}, onDismiss: () -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var lock by rememberSaveable { mutableStateOf(true) }
     var home by rememberSaveable { mutableStateOf(false) }
     var words by rememberSaveable { mutableStateOf(true) }
     var busy by remember { mutableStateOf(false) }
+    var moving by rememberSaveable { mutableStateOf(false) }
+    var morning by remember { mutableStateOf(DailyPicture.on(prefs)) }
     val (w, h) = remember { DailyPicture.screen(context.applicationContext) }
     val low = remember { DailyPicture.low(prefs) }
     val follows = remember { PutOnPhone.lockFollows(context) }
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).navigationBarsPadding().padding(horizontal = 20.dp).padding(bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             Text("Use as wallpaper", style = MaterialTheme.typography.headlineSmall)
+            // A picture that keeps still in the app can still change with the quote.
+            val moves = theme.motionLabel != null
+            Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(MaterialTheme.colorScheme.onSurface.copy(alpha = .10f)).padding(4.dp)) {
+                listOf(false to "Still picture", true to if (moves) "Moving" else "Changing").forEach { (live, label) ->
+                    val chosen = moving == live
+                    Box(
+                        Modifier.weight(1f).clip(RoundedCornerShape(20.dp)).background(if (chosen) MaterialTheme.colorScheme.primary else Color.Transparent)
+                            .selectable(selected = chosen, role = Role.RadioButton) { moving = live }.padding(vertical = 12.dp),
+                        contentAlignment = Alignment.Center,
+                    ) { Text(label, style = LocalTextStyle.current.copy(shadow = null), color = if (chosen) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface) }
+                }
+            }
+            Text(
+                if (!moving) "This quote, painted into the picture. It stays until you change it, and uses almost no battery."
+                else if (moves) "The picture moves, and the words change with each quote. It uses more battery than a still one" + (if (SkyPace.has(theme)) ", though it rests after a while." else ".")
+                else "The words change with each quote. This picture itself keeps still.",
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            if (moving) return@Column Moving(quote, theme, prefs, w, h, low, morning = morning, onMorningOff = {
+                morning = false; scope.launch(Dispatchers.Default) { DailyPicture.turnOff(context) }
+            }) { PutOnPhone.readyToMove(prefs, theme); onLive(); onDismiss(); openWallpaperPicker(context) }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterHorizontally)) {
                 Screen("Lock screen", lock, { lock = it }, quote, theme, prefs, w, h, DailyPicture.spot(theme, low)) { LockFace(DailyPicture.darkInk(theme)) }
                 Screen("Home screen", home, { home = it }, quote.takeIf { words }, theme, prefs, w, h, PutOnPhone.HOME_SPOT) { HomeFace() }
@@ -137,18 +173,56 @@ internal fun PutOnPhoneSheet(quote: Quote, theme: AppTheme, prefs: QuotePrefs, c
                     }
                 },
             ) { Text(if (busy) "One moment…" else if (lock || home) "Set on ${PutOnPhone.said(lock, home)}" else "Choose a screen", style = LocalTextStyle.current.copy(shadow = null)) }
-            TextButton(onClick = { onDismiss(); openWallpaperPicker(context) }, modifier = Modifier.align(Alignment.CenterHorizontally)) { Text("Have it move, and change with each quote ›") }
         }
     }
 }
 
+/** The rest of the sheet for the live wallpaper: the phone itself asks where it goes, so there is nothing to tick here. */
+@Composable
+private fun Moving(quote: Quote, theme: AppTheme, prefs: QuotePrefs, w: Int, h: Int, low: Boolean, morning: Boolean, onMorningOff: () -> Unit, onNext: () -> Unit) {
+    val context = LocalContext.current
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(18.dp), verticalAlignment = Alignment.CenterVertically) {
+        Screen(null, true, null, quote, theme, prefs, w, h, DailyPicture.spot(theme, low)) { LockFace(DailyPicture.darkInk(theme)) }
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Text("Your phone does the rest", style = MaterialTheme.typography.titleMedium)
+            listOf(if (theme.motionLabel != null) "It opens a preview, already moving." else "It opens a preview.", "Tap its Set button.", "Choose \u201CHome and lock screens\u201D.").forEachIndexed { i, step ->
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text("${i + 1}", style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.primary, modifier = Modifier.width(12.dp))
+                    Text(step, style = MaterialTheme.typography.bodyLarge)
+                }
+            }
+        }
+    }
+    // Battery saver and the like hold every picture still until the person says otherwise.
+    Motion.choices.collectAsState().value
+    val hold = remember { Motion.check(context) }
+    if (theme.motionLabel != null && !Motion.allowed(context)) Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        val why = when (hold) {
+            Motion.Hold.BATTERY_SAVER -> "Battery saver is on, so the picture would keep still."
+            Motion.Hold.ANIMATIONS_OFF -> "Animations are turned off on your phone, so the picture would keep still."
+            else -> "The app keeps pictures still on this phone, because moving ones may run slowly."
+        }
+        Text(why, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+        TextButton(onClick = { Motion.choose(context, hold, "move") }) { Text("Let it move") }
+    }
+    if (morning) Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Text("Your morning picture is on. It is a still one, and would cover this.", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+        TextButton(onClick = onMorningOff) { Text("Turn it off") }
+    }
+    Text(
+        "Some phones only allow this on the home screen. If yours does, use a still picture for the lock screen.",
+        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+    Button(onClick = onNext, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) { Text("Open my phone's preview", style = LocalTextStyle.current.copy(shadow = null)) }
+}
+
 /** One of the phone's screens, small, as it would look; a tap chooses it or leaves it out. */
 @Composable
-private fun Screen(name: String, on: Boolean, onChange: (Boolean) -> Unit, quote: Quote?, theme: AppTheme, prefs: QuotePrefs, w: Int, h: Int, spot: Float, face: @Composable () -> Unit) {
+private fun Screen(name: String?, on: Boolean, onChange: ((Boolean) -> Unit)?, quote: Quote?, theme: AppTheme, prefs: QuotePrefs, w: Int, h: Int, spot: Float, face: @Composable () -> Unit) {
     val context = LocalContext.current.applicationContext
     val shape = RoundedCornerShape(16.dp)
     val picture by produceState<Bitmap?>(null, quote, theme, spot) { value = withContext(Dispatchers.Default) { PutOnPhone.paint(context, quote, theme, prefs, w / 2, h / 2, spot) } }
-    Column(Modifier.width(132.dp).toggleable(on, role = Role.Checkbox, onValueChange = onChange), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(Modifier.width(132.dp).then(if (onChange != null) Modifier.toggleable(on, role = Role.Checkbox, onValueChange = onChange) else Modifier), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Box(
             Modifier.fillMaxWidth().aspectRatio(w / h.toFloat().coerceAtLeast(1f)).clip(shape).background(MaterialTheme.colorScheme.surfaceVariant)
                 .border(if (on) 2.5.dp else 1.dp, if (on) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant, shape),
@@ -158,7 +232,7 @@ private fun Screen(name: String, on: Boolean, onChange: (Boolean) -> Unit, quote
                 face()
             }
         }
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        if (name != null) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Checkbox(checked = on, onCheckedChange = null)
             Text(name, style = MaterialTheme.typography.labelLarge)
         }

@@ -58,9 +58,10 @@ R|lockon,wallpaper,often
 
 A|putup|lock|Set today's quote as your wallpaper|On your lock screen, your home screen, or both|set quote picture wallpaper lock home screen both this theme put
 N|On Today, tap More beside the quote, then "Use as wallpaper".
-N|Choose Lock screen, Home screen or both. For the home screen you can leave the words off and keep only the picture.
+N|Choose "Still picture", then Lock screen, Home screen or both. For the home screen you can leave the words off and keep only the picture.
 N|Tap "Set on your lock screen" (or whichever you chose).
-P|It stays until you change it. If "A new picture each morning" is on, the next morning's picture follows it.
+P|For one that moves and changes with each quote, choose "Moving" instead. Your phone opens its own preview: tap its Set button, then "Home and lock screens". Some phones only allow it on the home screen.
+P|A still picture stays until you change it. If "A new picture each morning" is on, the next morning's picture follows it.
 P|It takes the place of the wallpaper you have there, and the app can't put that one back, so keep a copy if you'd miss it.
 GO|Today|page:today
 R|picture,wallpaper
