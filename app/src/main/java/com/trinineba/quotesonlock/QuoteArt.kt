@@ -1,84 +1,16 @@
 package com.trinineba.quotesonlock
 
-import android.graphics.BlurMaskFilter
 import android.graphics.Canvas
 import android.graphics.Color
-import android.graphics.LinearGradient
 import android.graphics.Paint
-import android.graphics.Path
 import android.graphics.RectF
-import android.graphics.Shader
-import android.graphics.Typeface
 import android.text.Layout
 import android.text.StaticLayout
 import android.text.TextPaint
-import kotlin.math.PI
 import kotlin.math.max
-import kotlin.math.sin
-import kotlin.random.Random
 
 /** Drawing shared by the live wallpaper and the share-as-image picture. */
 internal object QuoteArt {
-    private val stars = Random(11).let { rnd ->
-        List(160) { floatArrayOf(rnd.nextFloat(), rnd.nextFloat() * 0.7f, 0.6f + rnd.nextFloat() * 1.4f, 0.3f + rnd.nextFloat() * 0.7f) }
-    }
-
-    /**
-     * The northern lights as the app draws them: soft blurred ribbons and a shade that deepens toward
-     * the bottom. [t] is the animation phase, [twinkle] makes the stars flicker, and [blur] softens
-     * the ribbons (skip it on a software canvas, where blurring every frame would be slow).
-     */
-    fun drawAurora(canvas: Canvas, w: Float, h: Float, t: Float, twinkle: Boolean, intensity: Float, density: Float, blur: Boolean = true) {
-        val sky = Paint().apply {
-            shader = LinearGradient(0f, 0f, 0f, h, intArrayOf(0xFF02040C.toInt(), 0xFF061024.toInt(), 0xFF0A1A2C.toInt()), null, Shader.TileMode.CLAMP)
-        }
-        canvas.drawRect(0f, 0f, w, h, sky)
-        val dot = Paint(Paint.ANTI_ALIAS_FLAG)
-        stars.forEachIndexed { i, s ->
-            val flicker = if (twinkle) 0.75f + 0.25f * sin(t * 6 + i) else 1f
-            dot.color = Color.argb((255 * s[3] * flicker).toInt(), 255, 255, 255)
-            canvas.drawCircle(s[0] * w, s[1] * h, s[2] * density, dot)
-        }
-        // Curtains of light: each ribbon is a row of narrow upright rays, bright at the hem and fading upward, some
-        // taller and brighter than others, so it reads as folds of light and needs no blur.
-        val ribbons = listOf(Triple(0x965AFF, 0.33f, 3.1f), Triple(0x28D2DC, 0.44f, 1.7f), Triple(0x46FFAA, 0.39f, 0f))
-        val ray = Paint().apply { xfermode = android.graphics.PorterDuffXfermode(android.graphics.PorterDuff.Mode.SCREEN) }
-        val at = android.graphics.Matrix()
-        val n = 100
-        val cw = w / n
-        val tau = 2f * PI.toFloat()
-        ribbons.forEachIndexed { i, (color, base, phase) ->
-            val c = color and 0x00FFFFFF
-            val ramp = LinearGradient(0f, 0f, 0f, 1f, intArrayOf(c, c or (0x38 shl 24), c or (0xB0 shl 24), c or (0xE6 shl 24), c), floatArrayOf(0f, 0.45f, 0.86f, 0.94f, 1f), Shader.TileMode.CLAMP)
-            ray.shader = ramp
-            for (j in 0 until n) {
-                val u = (j + 0.5f) / n
-                val fold = u + 0.05f * sin(u * 7f + t * 0.7f + phase)
-                val y = h * (base + 0.05f * sin(fold * tau * (0.8f + 0.25f * i) + phase + t * 0.6f) + 0.018f * sin(fold * tau * 2.6f - t * 0.8f + phase))
-                val stripe = 0.5f + 0.5f * sin(fold * 46f + phase * 3f + 1.6f * sin(fold * 17f + t * 0.5f))
-                val broad = 0.5f + 0.5f * sin(fold * 6.5f + phase + t * 0.35f)
-                val tail = h * (0.17f + 0.12f * broad + 0.05f * stripe) * (0.6f + 0.4f * intensity)
-                at.setScale(1f, tail); at.postTranslate(0f, y - tail)
-                ramp.setLocalMatrix(at)
-                ray.alpha = (255 * ((0.4f + 0.75f * broad) * (0.55f + 0.45f * stripe) * intensity).coerceIn(0f, 1f)).toInt()
-                canvas.drawRect(j * cw, y - tail, (j + 1) * cw + 0.5f, y, ray)
-            }
-        }
-        // Darken the lower part, as the app does, so the lights sit in the top of the sky.
-        val night = 0xFF040915.toInt()
-        val shade = (1.25f - 0.25f * intensity).coerceIn(0.75f, 1.1f)
-        fun nightAlpha(a: Float) = ((a * shade).coerceIn(0f, 1f) * 255).toInt() shl 24 or (night and 0x00FFFFFF)
-        val shadePaint = Paint().apply {
-            shader = LinearGradient(
-                0f, 0f, 0f, h,
-                intArrayOf(Color.TRANSPARENT, nightAlpha(0.55f), nightAlpha(0.92f), night),
-                floatArrayOf(0f, 0.4f, 0.62f, 1f),
-                Shader.TileMode.CLAMP,
-            )
-        }
-        canvas.drawRect(0f, 0f, w, h, shadePaint)
-    }
-
     private class Block(val quote: StaticLayout, val author: StaticLayout?, val height: Float)
 
     /**

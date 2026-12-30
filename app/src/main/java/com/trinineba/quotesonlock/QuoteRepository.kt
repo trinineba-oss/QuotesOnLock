@@ -278,7 +278,9 @@ class QuoteRepository(
         val all = pool()
         // The mix: great ideas and myths can come up more often than their share of the pool.
         val pool = Wish.lean(QuoteData.mixedPick(all, prefs.ideasMix, prefs.mythsMix, kotlin.random.Random.nextFloat()), Wish.of(prefs))
-        val pick = QuoteData.next(all, pool, prefs.seen, prefs.currentText, prefs.currentAuthor, prefs.allowRepeats) ?: return null
+        // Now and then Deep space asks for a line about stillness, for the figure who comes with it.
+        val asked = SpaceTrip.wish(appContext, prefs, all)
+        val pick = QuoteData.next(all, asked.ifEmpty { pool }, prefs.seen, prefs.currentText, prefs.currentAuthor, prefs.allowRepeats) ?: return null
         val next = pick.quote
         current()?.let { saveHistory(history() + it) }
         prefs.seen = pick.seen
@@ -306,7 +308,8 @@ class QuoteRepository(
         }
         val all = pool()
         val pool = QuoteData.mixedPick(all, prefs.ideasMix, prefs.mythsMix, kotlin.random.Random.nextFloat())
-        val pick = QuoteData.next(all, pool, prefs.seen, after?.text, after?.author, prefs.allowRepeats) ?: return null
+        val asked = SpaceTrip.wish(appContext, prefs, all) // see [advance]
+        val pick = QuoteData.next(all, asked.ifEmpty { pool }, prefs.seen, after?.text, after?.author, prefs.allowRepeats) ?: return null
         // A pass that started over is kept, so the next peek doesn't start it over again.
         if (pick.seen.size < prefs.seen.size) prefs.seen = pick.seen - QuoteData.key(pick.quote)
         return pick.quote

@@ -93,9 +93,9 @@ object QuoteShare {
         val density = w / 360f
         when (theme) {
             AppTheme.BLACK -> canvas.drawColor(android.graphics.Color.BLACK)
-            AppTheme.STARRY -> cover(canvas, w, h, BitmapFactory.decodeResource(context.resources, R.drawable.starry_night))
+            AppTheme.STARRY -> cover(canvas, w, h, BitmapFactory.decodeResource(context.resources, if (StarryArt.tall(w, h)) R.drawable.starry_tall else R.drawable.starry_night))
             AppTheme.VITRUVIAN -> cover(canvas, w, h, BitmapFactory.decodeResource(context.resources, R.drawable.vitruvian))
-            AppTheme.AURORA -> QuoteArt.drawAurora(canvas, w, h, 1.2f, false, prefs.auroraIntensity, density)
+            AppTheme.AURORA -> BitmapFactory.decodeResource(context.resources, R.drawable.aurora_still).let { AuroraArt.drawStill(canvas, w, h, prefs.auroraIntensity, it); it.recycle() }
             AppTheme.PINKFLIES -> ButterflyArt.draw(canvas, w, h, 3f, density)
             AppTheme.BUTTERFLY, AppTheme.ONE_LINE, AppTheme.CYANOTYPE, AppTheme.PUPPETS, AppTheme.NEON, AppTheme.WOODCUT, AppTheme.ENGRAVING, AppTheme.DECO, AppTheme.MANUSCRIPT, AppTheme.RISO, AppTheme.SUNSET, AppTheme.INK_WASH, AppTheme.FIREFLY_SHAPES, AppTheme.WIND, AppTheme.GLASS, AppTheme.WOODBLOCK, AppTheme.LIGHTBOX,
             AppTheme.BOOKSHOP, AppTheme.ATTIC, AppTheme.MOORS, AppTheme.RABBIT_HOLE, AppTheme.STUDY, AppTheme.SECRET_GARDEN, AppTheme.WIZARD, AppTheme.EVEY, AppTheme.MELTING, AppTheme.NIGHT_DRIVE, AppTheme.TERMINAL, AppTheme.CHAKRA, AppTheme.LOTUS, AppTheme.OM, AppTheme.ASHRAM, AppTheme.YANTRA, AppTheme.L_BAR,
@@ -114,11 +114,8 @@ object QuoteShare {
                 CalmArt.attach(context)
                 CalmArt.draw(theme, canvas, w, h, CalmArt.stillTime(theme), density)
             }
-            AppTheme.SPACE -> {
-                val nebula = BitmapFactory.decodeResource(context.resources, R.drawable.nebula)
-                SpaceArt.draw(canvas, w, h, 20f, density, nebula)
-                nebula.recycle()
-            }
+            // The open sky, without the photographs, which come with credits of their own.
+            AppTheme.SPACE -> SpaceArt(context).draw(canvas, w, h, 40f, SpaceTrip.Leg(0f, -9, 0L), moving = false)
             AppTheme.CLASSIC -> canvas.drawRect(
                 0f, 0f, w, h,
                 Paint().apply { shader = LinearGradient(0f, 0f, 0f, h, 0xFF1B2440.toInt(), 0xFF0B0F1E.toInt(), Shader.TileMode.CLAMP) },

@@ -568,6 +568,22 @@ Seven of the living themes are painted the same way (Mystic Mountain is the phot
 
 The earlier drawn versions of Falling blossoms, Floating lanterns, Butterflies, Space and Candlelight are kept alongside these.
 
+## The nebulas in Deep space
+
+The nebulas that come into view in Deep space are photographs by the Hubble and Webb space telescopes, published by ESA/Hubble and ESA/Webb under the Creative Commons Attribution 4.0 International licence (CC BY 4.0, creativecommons.org/licenses/by/4.0). They have been cropped, made smaller, and their edges faded into the dark. The seated figure, painted for the app, has parts of the Lagoon and Tarantula photographs in its body of light. Neither ESA, NASA nor anyone credited here has endorsed the app. In the words of each credit:
+
+- Helix Nebula: NASA, NOAO, ESA, the Hubble Helix Nebula Team, M. Meixner (STScI), and T.A. Rector (NRAO) (esahubble.org/images/heic0307a)
+- Butterfly Nebula: NASA, ESA and the Hubble SM4 ERO Team (esahubble.org/images/heic0910h)
+- Pillars of Creation: NASA, ESA/Hubble and the Hubble Heritage Team (esahubble.org/images/heic1501a)
+- Veil Nebula: NASA, ESA, Hubble Heritage Team (esahubble.org/images/heic1520a)
+- Orion Nebula: NASA, ESA, M. Robberto (Space Telescope Science Institute/ESA) and the Hubble Space Telescope Orion Treasury Project Team (esahubble.org/images/heic0601a)
+- Bubble Nebula: NASA, ESA, Hubble Heritage Team (esahubble.org/images/heic1608a)
+- Lagoon Nebula: NASA, ESA, STScI (esahubble.org/images/heic1808a)
+- Cosmic Cliffs: NASA, ESA, CSA, and STScI (esawebb.org/images/weic2205a)
+- Tarantula Nebula: NASA, ESA, CSA, and STScI (esawebb.org/images/weic2212a)
+
+The gas, the stars, the black hole, the worlds and suns and the star cluster are painted for the app. The Starry Night on a phone is a tall part of the same scan as the whole painting; the northern lights, the mountains and the lake are drawn for the app.
+
 ## Themes drawn in code
 
 Sixteen themes, and the Butterfly garden (beside the earlier drawn Monarchs & glasswings), are drawn entirely in code for the app, from sketches made for it: One line, Cyanotype, Shadow puppets, Neon in the rain, Woodcut, Copper engraving, Art deco, Illuminated manuscript, Risograph, Sunset silhouettes, Ink wash, Gathering fireflies, Wind lines, Stained glass, Woodblock print and Paper-cut lightbox. They use no outside pictures, so there is nothing to license; each has a small still picture for the widget and the lock-screen card, cut from its own drawing.
