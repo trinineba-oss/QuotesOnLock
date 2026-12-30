@@ -114,6 +114,7 @@ A|features|today|What else can it do?|What you might not have found yet, page by
 P|Simple mode keeps each page quiet, but nothing is taken away. All of this works in Simple too. Tap one to open it.
 H|Today
 F|Open the day · A midday pause · Close the day|A few quiet minutes, morning, midday and evening|tool:ritual:morning|Today, and Haven › Practices › Rituals|Haven › All tools › Rituals
+F|Focus|One quote on a plain page, no picture or sound. Swipe up for the next|focus|Today › Focus, under the quote|Today › Focus, under the quote
 F|Hear it read aloud|Any quote, in the voice you choose|help:listen|Today › ⋯ More › Read aloud
 F|Share as a picture|Square, or story-sized for Instagram|help:share|Today › ⋯ More
 H|Discover

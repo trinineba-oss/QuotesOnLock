@@ -120,7 +120,7 @@ object Help {
     const val FEATURES = "features"
 
     /** The route kinds an article's button or a setting may use (checked by the tests). */
-    val routeKinds = setOf("page", "appearance", "tool", "browse", "phone", "url", "help")
+    val routeKinds = setOf("page", "appearance", "tool", "focus", "browse", "phone", "url", "help")
 
     fun parse(lines: List<String>): HelpBook {
         val articles = mutableListOf<HelpArticle>()

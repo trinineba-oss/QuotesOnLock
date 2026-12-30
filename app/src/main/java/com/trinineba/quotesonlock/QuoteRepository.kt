@@ -299,6 +299,21 @@ class QuoteRepository(
         return next
     }
 
+    /**
+     * The next quote to read in Focus after [from], from the same collection and settings as Today's, without changing
+     * what is on Today, the widgets or the lock screen. Ideas and tales are left out, and so are lines that never
+     * arrive without their comment, unless the person has chosen to see only what they saved.
+     */
+    fun wander(from: Quote): Quote? {
+        val all = pool().let { p -> if (prefs.favoritesOnly) p.filter { !it.explained && !it.isIdea }.ifEmpty { p } else p.filter { !it.explained && !it.isIdea && Readings.comment(appContext, it) == null }.ifEmpty { p } }
+        if (all.none { it.text != from.text }) return null
+        if (prefs.favoritesOnly && prefs.playlistInOrder) return all[(all.indexOfFirst { it.text == from.text } + 1).mod(all.size)]
+        return QuoteData.next(all, Wish.lean(all, Wish.of(prefs)), prefs.seen, from.text, from.author, prefs.allowRepeats)?.quote
+    }
+
+    /** [quote] has been read in Focus, so it doesn't come round again until the rest have. */
+    fun wandered(quote: Quote) { prefs.seen = prefs.seen + QuoteData.key(quote) }
+
     /** Makes [quote] the current quote (e.g. picked from the quote browser), keeping it in history. */
     fun show(quote: Quote): Quote {
         if (prefs.currentText == quote.text) return quote
