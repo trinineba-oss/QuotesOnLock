@@ -231,7 +231,7 @@ internal fun FocusOverlay(theme: AppTheme, start: Quote, repo: QuoteRepository, 
     var hushed by rememberSaveable { mutableStateOf(false) }
     val resumed = remember { begun && FocusWalk.here != null }
     val opening = remember { if (resumed) FocusOpening.PLAIN else Focus.openingNow(context, prefs) }
-    if (!resumed) remember { FocusWalk.begin(start) }
+    if (!resumed) remember { FocusWalk.begin(start); true }
     var quote by remember { mutableStateOf(FocusWalk.here ?: start) }
     // The clock of the opening. Leaving runs the lift's clock backwards, whichever way it opened.
     val clock = remember { Animatable(if (resumed) opening.seconds else 0f) }
