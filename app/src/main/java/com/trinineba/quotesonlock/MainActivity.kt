@@ -129,11 +129,18 @@ class MainActivity : ComponentActivity() {
     // "Remove animations" has no broadcast, so look again each time the app comes back to the front.
     override fun onResume() {
         super.onResume()
+        SkyPace.open()
         Motion.refresh(this)
         Moves.still.value = Moves.animationsOff(this)
         Pause.refresh(this)
         LockTryOn.refresh(this)
         StoreUpdates.check(this)
+    }
+
+    // A touch anywhere wakes a night sky that has come to rest.
+    override fun onUserInteraction() {
+        super.onUserInteraction()
+        SkyPace.touch()
     }
 
     // A downloaded update the person put off finishes while the app is out of sight.
@@ -416,6 +423,12 @@ internal object Backdrop {
     /** Today's page, or Haven's, has stepped aside, after a press and hold, to leave only the picture. */
     val cleared = mutableStateOf(false)
 
+    /** Today is the page on screen, so the picture may say what it shows (see [SpaceArt]). */
+    val today = mutableStateOf(false)
+
+    /** Everything mode: cards fill Today down to the tabs. */
+    val filled = mutableStateOf(false)
+
     /** Whether the picture can be seen, and so touched: not under a page to read, nor behind a folktale's own colours. */
     val showing get() = !recede.value && Folk.shown.value == null
 
@@ -505,6 +518,8 @@ private fun QuotesScreen(
     var cardMenu by remember { mutableStateOf(false) }
     var sendingTo by remember { mutableStateOf<Quote?>(null) }
     val pausedUntil by Pause.until.collectAsState()
+    // Each new quote, however it came, is a step on through Deep space.
+    LaunchedEffect(current?.text, theme) { current?.let { SpaceTrip.arrive(context, prefs, it.text) }; SkyPace.touch() }
     // The tab Settings was opened from, so Back returns there.
     var lastTab by rememberSaveable { mutableStateOf(Page.HOME) }
     // Appearance opened straight from a tab's palette button goes back to that tab, not to Settings.
@@ -840,6 +855,7 @@ private fun QuotesScreen(
 
     fun previousQuote() {
         val quote = repo.previous() ?: return
+        SpaceTrip.arrive(context, prefs, quote.text, back = true)
         current = quote
         canGoBack = repo.hasPrevious()
         if (enabled) QuoteNotifier.show(context, quote)
@@ -908,6 +924,8 @@ private fun QuotesScreen(
     SideEffect {
         val clear = onToday || onHaven || onDiscover
         Backdrop.recede.value = !clear
+        Backdrop.today.value = onToday
+        Backdrop.filled.value = !simple
         if (!clear) Backdrop.cleared.value = false
         Folk.shown.value = folkNow
     }
@@ -2610,12 +2628,12 @@ private fun QuotesScreen(
                         Column(Modifier.weight(1f)) {
                             Text(label)
                             Text(
-                                if (theme in listOf(AppTheme.STARRY, AppTheme.WATER, AppTheme.DROP, AppTheme.JELLY, AppTheme.RAIN, AppTheme.RAIN_NIGHT) &&
+                                if (theme in listOf(AppTheme.STARRY, AppTheme.AURORA, AppTheme.WATER, AppTheme.DROP, AppTheme.JELLY, AppTheme.RAIN, AppTheme.RAIN_NIGHT) &&
                                     Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU
                                 ) {
                                     "Needs Android 13 or newer; this phone shows a still picture."
                                 } else {
-                                    "Only moves while it's on screen."
+                                    if (SkyPace.has(theme)) "Only moves while it's on screen, and rests after a while to save battery. A touch or a new quote wakes it." else "Only moves while it's on screen."
                                 },
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -2670,6 +2688,22 @@ private fun QuotesScreen(
                 if (theme == AppTheme.AURORA || lockTheme == AppTheme.AURORA) {
                     LabeledSlider("Lights", "${(auroraIntensity * 100).toInt()}%", auroraIntensity, 0.5f..2f, onAuroraIntensity) {
                         prefs.auroraIntensity = auroraIntensity
+                    }
+                }
+            }
+        }
+        // The nebulas are other people's photographs, credited in their own words.
+        if (theme == AppTheme.SPACE || lockTheme == AppTheme.SPACE) item(key = "ap-nebulas") {
+            FoldedSetting("The nebulas", "Photographs by Hubble and Webb") {
+                val uri = androidx.compose.ui.platform.LocalUriHandler.current
+                Text(
+                    "Published by ESA/Hubble and ESA/Webb under CC BY 4.0. Cropped, with their edges faded into the dark. Tap one to see the original.",
+                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Sight.CREDITS.forEach { (sight, credit) ->
+                    Column(Modifier.fillMaxWidth().clickable { runCatching { uri.openUri("https://${credit.second}/") } }.padding(vertical = 6.dp)) {
+                        Text(sight.called.orEmpty(), style = MaterialTheme.typography.bodyMedium)
+                        Text(credit.first, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
             }

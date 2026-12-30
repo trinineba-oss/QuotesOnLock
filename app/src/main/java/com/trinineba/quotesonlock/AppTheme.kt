@@ -76,11 +76,11 @@ enum class AppTheme(
         0xFFE2DFD9.toInt(), 0xFFC9A66B.toInt(),
     ),
     STARRY(
-        "starry", "Starry Night", "Moving swirls", R.drawable.notif_frame_starry, 0xFF0B1A3D.toInt(),
+        "starry", "Starry Night", "Paint that runs along its brushstrokes", R.drawable.notif_frame_starry, 0xFF0B1A3D.toInt(),
         0xFFFFFFFF.toInt(), 0xFFF4C94A.toInt(),
     ),
     AURORA(
-        "aurora", "Northern lights", "Moving lights", R.drawable.notif_frame_aurora, 0xFF040915.toInt(),
+        "aurora", "Northern lights", "Curtains of light over a still lake", R.drawable.notif_frame_aurora, 0xFF040915.toInt(),
         0xFFFFFFFF.toInt(), 0xFF6CF5C8.toInt(),
     ),
     BOOK(
@@ -96,7 +96,7 @@ enum class AppTheme(
         0xFF4A1C33.toInt(), 0xFFC2185B.toInt(),
     ),
     SPACE(
-        "space", "Deep space", "Drifting stars", R.drawable.notif_frame_space, 0xFF0A0B22.toInt(),
+        "space", "Deep space", "A journey, one quote at a time", R.drawable.notif_frame_space, 0xFF0A0B22.toInt(),
         0xFFFFFFFF.toInt(), 0xFFC8B8FF.toInt(),
     ),
     WATER(
@@ -1040,14 +1040,28 @@ private fun RipplingWater(shader: RuntimeShader) {
     }
 }
 
+/** Deep space (see [SpaceArt] and [SpaceTrip]); each new quote travels on. */
 @Composable
 private fun SpaceBackground(animate: Boolean) {
-    val nebula = ImageBitmap.imageResource(R.drawable.nebula).asAndroidBitmap()
-    // A loop of 2π·1000 ms makes the value plain seconds.
-    val time: State<Float> = if (animate) rememberLoopAngle(2000f * PI.toFloat()) else remember { mutableFloatStateOf(20f) }
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val art = remember { SpaceArt(context) }
+    val start = remember { SpaceTrip.load(QuotePrefs(context)) }
+    val trip by SpaceTrip.leg
+    val leg = trip ?: start
+    val opened = remember { android.os.SystemClock.uptimeMillis() }
+    val time: State<Float> = if (animate) rememberSkyClock(SkyPace.SPACE) { SpaceTrip.leg.value?.moving(android.os.SystemClock.uptimeMillis()) == true } else remember { mutableFloatStateOf(40f) }
+    // The name of a sight is for Today, where nothing lies over it.
+    val foot = when {
+        !Backdrop.today.value || !Backdrop.showing -> 0f
+        // With everything on the page there are cards down to the tabs, so the name goes above the quote instead.
+        Backdrop.filled.value && !Backdrop.cleared.value -> SpaceArt.BROW
+        else -> SpaceArt.FOOT
+    }
+    val pictures by SpaceArt.arrived
     Canvas(Modifier.fillMaxSize()) {
         val t = time.value
-        drawIntoCanvas { SpaceArt.draw(it.nativeCanvas, size.width, size.height, t, density, nebula) }
+        pictures
+        drawIntoCanvas { art.draw(it.nativeCanvas, size.width, size.height, t, leg, animate, foot, maxOf(opened, SkyPace.opened)) }
     }
 }
 
@@ -1135,7 +1149,29 @@ private fun VitruvianBackground(animate: Boolean) {
 
 @Composable
 private fun StarryBackground(animate: Boolean) {
-    Box(Modifier.fillMaxSize().background(Night)) {
+    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize().background(Night)) {
+        if (StarryArt.tall(maxWidth.value, maxHeight.value)) TallStarry(animate) else WideStarry(animate)
+    }
+}
+
+/** On a phone: the tall part of the painting (see [StarryArt]), a little darker behind the status bar and the tabs. */
+@Composable
+private fun TallStarry(animate: Boolean) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val art = remember { StarryArt(context) }
+    val time: State<Float> = if (animate) rememberSkyClock(SkyPace.PAINTED) else remember { mutableFloatStateOf(0f) }
+    val wake by QuoteWake.appStart
+    Canvas(Modifier.fillMaxSize()) {
+        val t = time.value
+        drawIntoCanvas { art.draw(it.nativeCanvas, size.width, size.height, t, if (animate) StarryStars.progress(wake) else -1f, animate) }
+        drawRect(Brush.verticalGradient(0f to Night.copy(alpha = .52f), .13f to Night.copy(alpha = .10f), .55f to Night.copy(alpha = .12f), 1f to Night.copy(alpha = .36f)))
+    }
+}
+
+/** On a tablet or a phone on its side: the whole painting, turning gently. */
+@Composable
+private fun WideStarry(animate: Boolean) {
+    Box(Modifier.fillMaxSize()) {
         // A phone whose graphics driver refuses the shader shows the still painting instead.
         val shader = if (animate && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             remember { runCatching { RuntimeShader(SWIRL_SHADER) }.getOrNull() }
@@ -1232,7 +1268,7 @@ private fun SwirlingStarryNight(shader: RuntimeShader) {
     val maskShader = remember(mask) {
         BitmapShader(mask.asAndroidBitmap(), Shader.TileMode.CLAMP, Shader.TileMode.CLAMP)
     }
-    val time by rememberLoopAngle(6000f)
+    val clock = rememberSkyClock(SkyPace.PAINTED)
     val wake by QuoteWake.appStart
     val brush = remember(shader) { ShaderBrush(shader) }
     Canvas(Modifier.fillMaxSize()) {
@@ -1248,7 +1284,7 @@ private fun SwirlingStarryNight(shader: RuntimeShader) {
         shader.setInputShader("sky", maskShader)
         val iw = bw * s
         val ih = bh * s
-        shader.setFloatUniform("time", time)
+        shader.setFloatUniform("time", clock.value * 2f * PI.toFloat() / 6f)
         shader.setFloatUniform("k", 900f / ih)
         shader.setFloatUniform("c0", tx + 0.47f * iw, 0.36f * ih, 0.167f * ih, 0.38f)
         shader.setFloatUniform("c1", tx + 0.30f * iw, 0.20f * ih, 0.067f * ih, 0.5f)
@@ -1294,77 +1330,15 @@ private const val FRAME_MS = 32f
 /** The "Motion speed" setting (0.25–2), read by every moving background. */
 val LocalMotionSpeed = compositionLocalOf { 1f }
 
-private class Star(val x: Float, val y: Float, val r: Float, val a: Float, val phase: Float)
-
+/** The northern lights over the lake (see [AuroraArt]); each third quote they swell. */
 @Composable
 private fun AuroraBackground(animate: Boolean, intensity: Float) {
-    val time: State<Float> = if (animate) rememberLoopAngle(10000f) else remember { mutableFloatStateOf(1.2f) }
-    val stars = remember {
-        val rnd = Random(11)
-        List(140) { Star(rnd.nextFloat(), rnd.nextFloat() * 0.75f, 0.6f + rnd.nextFloat() * 1.4f, 0.3f + rnd.nextFloat() * 0.7f, rnd.nextFloat() * 6.28f) }
-    }
-    Box(Modifier.fillMaxSize()) {
-        Canvas(Modifier.fillMaxSize()) {
-            drawRect(Brush.verticalGradient(listOf(Color(0xFF02040C), Color(0xFF061024), Color(0xFF0A1A2C))))
-            val t = time.value
-            stars.forEach { st ->
-                val twinkle = if (animate) 0.75f + 0.25f * sin(t * 6 + st.phase) else 1f
-                drawCircle(Color.White.copy(alpha = st.a * twinkle), st.r * density, Offset(st.x * size.width, st.y * size.height))
-            }
-        }
-        // The curtains of light: bright lower edges fading upwards, softened by blur.
-        Canvas(Modifier.fillMaxSize().blur(18.dp)) {
-            val t = time.value
-            val w = size.width
-            val h = size.height
-            val ribbons = listOf(
-                Triple(Color(0xFF46FFAA), 0.30f, 0f),
-                Triple(Color(0xFF28D2DC), 0.38f, 1.7f),
-                Triple(Color(0xFF965AFF), 0.22f, 3.1f),
-            )
-            ribbons.forEachIndexed { i, (color, base, phase) ->
-                // Stronger lights are taller, wave more and glow brighter.
-                val amp = h * (0.05f - 0.01f * i) * (0.8f + 0.2f * intensity)
-                val tail = h * (0.22f - 0.04f * i) * (0.6f + 0.4f * intensity)
-                val steps = 48
-                val path = Path()
-                for (j in 0..steps) {
-                    val x = w * j / steps
-                    val u = x / w * 2f * PI.toFloat()
-                    val y = h * base + amp * sin(u * (1.1f + 0.5f * i) + phase + t * (1f + 0.3f * i)) +
-                        amp * 0.4f * sin(u * 4.3f - t * 0.8f + phase)
-                    if (j == 0) path.moveTo(x, y - tail) else path.lineTo(x, y - tail)
-                }
-                for (j in steps downTo 0) {
-                    val x = w * j / steps
-                    val u = x / w * 2f * PI.toFloat()
-                    val y = h * base + amp * sin(u * (1.1f + 0.5f * i) + phase + t * (1f + 0.3f * i)) +
-                        amp * 0.4f * sin(u * 4.3f - t * 0.8f + phase)
-                    path.lineTo(x, y)
-                }
-                drawPath(
-                    path,
-                    Brush.verticalGradient(
-                        0f to Color.Transparent,
-                        0.75f to color.copy(alpha = (0.35f * intensity).coerceAtMost(0.8f)),
-                        1f to color.copy(alpha = (0.75f * intensity).coerceAtMost(1f)),
-                        startY = h * base - amp - tail,
-                        endY = h * base + amp,
-                    ),
-                )
-            }
-        }
-        // Darken the lower part so the settings below stay readable (less so for stronger lights).
-        val shade = (1.25f - 0.25f * intensity).coerceIn(0.75f, 1.1f)
-        Box(
-            Modifier.fillMaxSize().background(
-                Brush.verticalGradient(
-                    0f to Color.Transparent,
-                    0.4f to AuroraNight.copy(alpha = (0.55f * shade).coerceAtMost(1f)),
-                    0.62f to AuroraNight.copy(alpha = (0.92f * shade).coerceAtMost(1f)),
-                    1f to AuroraNight,
-                )
-            )
-        )
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val art = remember { AuroraArt(context) }
+    val time: State<Float> = if (animate) rememberSkyClock(SkyPace.PAINTED) else remember { mutableFloatStateOf(0f) }
+    val wake by QuoteWake.appStart
+    Canvas(Modifier.fillMaxSize()) {
+        val t = time.value
+        drawIntoCanvas { art.draw(it.nativeCanvas, size.width, size.height, t, intensity, if (animate) QuoteWake.progress(wake) else -1f, animate) }
     }
 }

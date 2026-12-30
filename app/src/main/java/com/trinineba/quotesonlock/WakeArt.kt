@@ -32,10 +32,8 @@ internal object WakeArt {
 
     private fun moment(theme: AppTheme): ((Sk, Float, Float) -> Unit)? = when (theme) {
         AppTheme.BLACK -> { k, u, _ -> wakeStreak(k, u, 0.1f, 2.0f, -60f, 300f, SW + 60f, 300f, 0xc9a66b, 2.5f, 0.45f) }
-        AppTheme.AURORA -> ::aurora
         AppTheme.BOOK -> ::pageTurn
         AppTheme.PINKFLIES -> ::butterfliesLift
-        AppTheme.SPACE -> { k, u, _ -> wakeStreak(k, u, 0.15f, 1.3f, 980f, 140f, 120f, 760f, 0xf4f0ff, 4f, 0.5f) }
         AppTheme.WATER -> { k, u, _ -> pebble(k, u, 540f, 1860f, 0xffffff) }
         AppTheme.RAIN -> { k, u, _ -> racingDrops(k, u, day = true) }
         AppTheme.RAIN_NIGHT -> ::lightning
@@ -74,21 +72,6 @@ internal object WakeArt {
     }
 
     // ---- the moments ----
-
-    private fun aurora(k: Sk, u: Float, t: Float) {
-        if (u >= 2.6f) return
-        val p = u / 2.6f
-        k.saved {
-            k.op = Op.LIGHTER
-            for (i in 0 until 14) {
-                val x = lerp(-300f, SW + 300f, ease(p)) - i * 48f
-                val a = 0.16f * sinf(p * PIF) * (1f - i / 14f)
-                val top = 140f + sinf(i * 0.9f + u * 2f) * 60f
-                k.fs(k.lin(0f, top, 0f, top + 760f, 0f to hexa(0x9affc8, 0f), 0.3f to hexa(0x7affb4, a), 0.85f to hexa(0x6ad8a0, a * 0.5f), 1f to hexa(0x6ad8a0, 0f)))
-                k.fillRect(x - 22f, top, 44f, 760f)
-            }
-        }
-    }
 
     private fun pageTurn(k: Sk, u: Float, t: Float) {
         if (u <= 0.05f || u >= 2.4f) return

@@ -83,6 +83,18 @@ internal object StarryStars {
     private val ring = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeCap = Paint.Cap.ROUND }
     private val oval = RectF()
 
+    private val flare = SkyKit.Glow(android.graphics.PorterDuff.Mode.ADD)
+
+    /** The stars' cores lighting up, [u] seconds into a wake, for a painting whose shader doesn't do it itself. */
+    fun drawFlares(canvas: Canvas, u: Float, left: Float, top: Float, iw: Float, ih: Float, width: Float) {
+        if (u < 0f) return
+        forVisible(left, top, iw, ih, width) { index, _, x, y, r ->
+            val e = envelope(u - index * STEP)
+            flare.draw(canvas, x, y, r * 2.4f, 0x6E6430, e * .8f)
+            flare.draw(canvas, x, y, r * 1.2f, 0xC8B45A, e * .55f)
+        }
+    }
+
     /** The rippling rings of brush dashes, [u] seconds into a wake, over the painting placed as in [uniform]. */
     fun drawRings(canvas: Canvas, u: Float, left: Float, top: Float, iw: Float, ih: Float, width: Float) {
         if (u < 0f) return

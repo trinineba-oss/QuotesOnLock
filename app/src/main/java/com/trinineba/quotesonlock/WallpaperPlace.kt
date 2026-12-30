@@ -26,11 +26,13 @@ object WallpaperPlace {
         AppTheme.CLOUDS, AppTheme.SEA -> 0.51f
         // a clear band across the middle
         AppTheme.EVEY, AppTheme.WOODBLOCK -> 0.53f
-        AppTheme.STARRY, AppTheme.STUDY, AppTheme.MORNING -> 0.58f
+        AppTheme.STUDY, AppTheme.MORNING -> 0.58f
+        AppTheme.SPACE -> 0.68f
         AppTheme.AURORA, AppTheme.RISO, AppTheme.FIREFLY_SHAPES, AppTheme.LIGHTBOX, AppTheme.RABBIT_HOLE, AppTheme.SNOW,
         AppTheme.P_SNOW -> 0.6f
         AppTheme.WATER, AppTheme.MOORS, AppTheme.WIZARD, AppTheme.NIGHT_DRIVE, AppTheme.TERMINAL, AppTheme.LAVENDER, AppTheme.L_SPACE,
         AppTheme.L_KISS, AppTheme.LIBRARY -> 0.62f
+        AppTheme.STARRY -> 0.60f
         AppTheme.MELTING -> 0.84f
         // the subject is in the upper half
         AppTheme.NEON, AppTheme.ASHRAM, AppTheme.MOUNTAINS -> 0.67f

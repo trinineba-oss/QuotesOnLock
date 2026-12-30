@@ -89,6 +89,12 @@ internal object VincentVisits {
         canvas.translate((w - SW * s) / 2f, 0f)
         canvas.scale(s, s)
         canvas.translate(0f, -up)
+        if (theme == AppTheme.STARRY && StarryArt.tall(w, h)) {
+            // The tall picture shows another part of the painting: move him with it.
+            val p = StarryArt.whole(w, h)
+            canvas.translate(((p[0] + p[2] / 2f) - w / 2f) / s, p[1] / s)
+            canvas.translate(SW / 2f, 0f); canvas.scale(p[3] / h, p[3] / h); canvas.translate(-SW / 2f, 0f)
+        }
         runCatching {
             when (theme) {
                 AppTheme.CLOUDS -> wheat(sk, t)
