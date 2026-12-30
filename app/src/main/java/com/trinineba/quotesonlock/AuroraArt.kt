@@ -126,15 +126,23 @@ internal class AuroraArt(private val context: Context) {
             for (r in 0 until 3) {
                 val (off, s, pace) = SHEETS[r]
                 val t = time * pace
+                // Calmer and livelier spells, each curtain in its own time.
+                val dance = .55f + .45f * step(.25f, .7f, noise(t * .11f + r * 3.7f, r + 41))
                 val a1 = .55f * sin(t * .045f + s); val a2 = .8f * sin(t * .07f)
-                fun hang(z: Float) = off + (.13f + .10f * min(z, 4f)) * sin(z * .8f + s + a1) + .17f * sin(z * 1.75f - s * 2f + a2) + .06f * sin(z * 4.6f + s * 3f + t * .10f) + .018f * sin(z * 13f + t * .23f)
+                val sway = off + .10f * sin(t * .21f + s * 2f)
+                val back = .075f * (.6f + .4f * sin(t * .27f + s))
+                // Broad folds run away along it, smaller ones come back, and its hem flutters.
+                fun hang(z: Float) = sway + (.13f + .10f * min(z, 4f)) * sin(z * .8f + s + a1) + .17f * sin(z * 1.75f - s * 2f + a2) +
+                    dance * (.15f * sin(z * 2.3f - t * .62f + s) + back * sin(z * 4.6f + t * .88f + s * 3f) + .026f * sin(z * 11f - t * 1.7f + s * 5f))
                 for (i in 0 until COLUMNS) {
                     val e = (i + .5f) / COLUMNS; val z = e * e * 9f
                     val l = ln(z + .12f) + 4f
-                    val a = noise(l * 19f + t * .14f, r + 1); val b = noise(l * 33f - t * .22f, r + 11); val d = noise(l * 6.5f + t * .06f, r + 21)
-                    val ray = .42f + (.08f + 1.5f * a * a * (.45f + .75f * b) * (.45f + .95f * d) - .42f) * step(.6f, 2.4f, z) * .92f
-                    val swell = .25f + 1.1f * step(.08f, .85f, noise(z * .75f + t * .09f, r + 31))
-                    val pulse = 1f + .55f * exp(-((z * .9f - t * .55f + s * 3f).mod(9f) - 1.2f).pow(2) * 2.2f)
+                    val a = noise(l * 19f + t * .364f, r + 1); val b = noise(l * 33f - t * .528f, r + 11); val d = noise(l * 6.5f + t * .18f, r + 21)
+                    val ray = (.42f + (.08f + 1.5f * a * a * (.45f + .75f * b) * (.45f + .95f * d) - .42f) * step(.6f, 2.4f, z) * .92f) *
+                        (1f + .28f * dance * sin(l * 26f + t * 3.1f) * step(.7f, 2.2f, z))
+                    val swell = .25f + 1.1f * step(.08f, .85f, noise(z * .75f + t * .17f, r + 31))
+                    // Bright waves race along it, one way and the other.
+                    val pulse = 1f + dance * (.95f * exp(-((z * .9f - t * 1.25f + s * 3f).mod(9f) - 1.2f).pow(2) * 2.4f) + .55f * exp(-((z * 1.1f + t * .8f + s * 5f).mod(11f) - 1.2f).pow(2) * 3.2f))
                     val j = (r * COLUMNS + i) * 4
                     out[j] = hang(z); out[j + 1] = ray * swell * pulse; out[j + 2] = (hang(z + .01f) - hang(z - .01f)) / .02f; out[j + 3] = 1f
                 }
@@ -160,8 +168,10 @@ half4 main(float2 at) {
     float2 q = float2(at.x / res.x - 0.5, (1.0 - at.y / res.y) * aspect);
     float3 rd = normalize(float3(q.x * 1.05, q.y * 0.95 + 0.05, 1.15));
     float3 c = float3(0.0);
+    // Each spot starts its walk through the light a little further on than the next, so the steps don't show as rungs.
+    float off = fract(52.98 * fract(dot(at, float2(0.0671, 0.00584))));
     for (int i = 0; i < 30; i++) {
-        float n = (float(i) + 0.5) / 30.0;
+        float n = (float(i) + off) / 30.0;
         float a = n * (0.55 + 0.45 * n);
         float da = 0.55 + 0.9 * n;
         float high = 1.0 + a * a * 1.30;

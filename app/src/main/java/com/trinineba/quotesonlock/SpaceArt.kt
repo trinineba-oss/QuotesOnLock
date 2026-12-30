@@ -63,8 +63,10 @@ internal class SpaceArt(private val context: Context) {
     fun draw(canvas: Canvas, w: Float, h: Float, t: Float, leg: SpaceTrip.Leg, moving: Boolean = true, foot: Float = 0f, shown: Long = 0L, now: Long = SystemClock.uptimeMillis()) {
         if (w < 2f || h < 2f) return
         val at = if (moving) leg.at(now) else leg.to.toFloat()
-        val speed = if (moving && leg.moving(now)) abs(leg.at(now + 50) - leg.at(now - 50)) * STEP * 10f else 0f
-        val deep = START + .0175f * t + STEP * at
+        val leap = if (moving && leg.moving(now)) (leg.at(now + 50) - leg.at(now - 50)) * STAR_STEP * 10f else 0f
+        val deep = START + .024f * t + STEP * at
+        // The nearer stars go by faster than the gas, all the time, so there is always the feeling of travelling.
+        val flown = START + FLIGHT * t + STAR_STEP * at
         val turn = .045f * sin(t * .11f)
         cr = cos(turn); sr = sin(turn)
         // As wide as a phone at most, so a tablet sees more of the sky rather than a bigger picture.
@@ -77,7 +79,7 @@ internal class SpaceArt(private val context: Context) {
 
         val hole = holeNow(at, t)
         if (!sky(canvas, w, h, t, deep, hole)) SkyKit.cover(canvas, still ?: SkyKit.picture(context, R.drawable.space_still).also { still = it }, w, h)
-        stars(canvas, w, h, deep, speed)
+        stars(canvas, w, h, flown, if (moving) FLIGHT + leap else 0f, NEARER, 9f)
         // What is further on is behind.
         for (n in ceil(at + 1f).toInt() downTo floor(at).toInt() - 1) {
             val s = SpaceTrip.sight(n) ?: continue
@@ -85,6 +87,8 @@ internal class SpaceArt(private val context: Context) {
             if (x <= -1f || x >= 1f) { if (abs(x) < 3f) fetch(s); continue }
             if (s == Sight.FIGURE) figure(canvas, x, t, n, moving) else sight(canvas, s, x, t - (reached[n] ?: t) - 2f)
         }
+        // The nearest pass in front of whatever is in view.
+        stars(canvas, w, h, flown, if (moving) FLIGHT + leap else 0f, 0f, NEARER)
         if (foot > 0f) caption(canvas, w, h, h * foot, leg, now, max(leg.start, shown), moving)
     }
 
@@ -142,7 +146,8 @@ internal class SpaceArt(private val context: Context) {
 
     // ---- the stars that go by ------------------------------------------------------------------------
 
-    private fun stars(canvas: Canvas, w: Float, h: Float, deep: Float, speed: Float) {
+    /** The stars between [from] and [to] in front of us, [deep] into the flight, each with a short trail at [speed]. */
+    private fun stars(canvas: Canvas, w: Float, h: Float, deep: Float, speed: Float, from: Float, to: Float) {
         val e = u / 400f
         val edge = 60f * e
         var i = 0
@@ -151,15 +156,21 @@ internal class SpaceArt(private val context: Context) {
             val z = (STARS[i + 2] - deep).mod(LAP) + .03f
             val m = STARS[i + 3]; val rgb = TINTS[STARS[i + 4].toInt()]
             i += 5
+            if (z < from || z >= to) continue
             val x = cx + (a * cr - b * sr) / z * u; val y = cy + (a * sr + b * cr) / z * u
             if (x < -edge || x > w + edge || y < -edge || y > h + edge) continue
             val alpha = min(1f, (LAP + .03f - z) / .35f) * min(1f, z / .07f) * (.35f + .65f * min(1f, .5f / z))
-            val r = min(2.1f, (.30f + .22f / z) * m) * e * .8f
-            if (speed > .05f) {
-                val z2 = z + (speed - .03f) * .085f
-                fly.color = ((alpha * 105).toInt() shl 24) or rgb
-                fly.strokeWidth = r * 1.3f
-                canvas.drawLine(cx + (a * cr - b * sr) / z2 * u, cy + (a * sr + b * cr) / z2 * u, x, y, fly)
+            val r = min(1.55f, (.26f + .22f / z) * m) * e * .8f
+            // An eighth of a second of flight, in two parts that fade, so nothing jumps from one picture to the next.
+            val z2 = max(.02f, z + speed * .13f); val z1 = max(.02f, z + speed * .065f)
+            val x2 = cx + (a * cr - b * sr) / z2 * u; val y2 = cy + (a * sr + b * cr) / z2 * u
+            if (abs(x - x2) + abs(y - y2) > r * 1.5f) {
+                val x1 = cx + (a * cr - b * sr) / z1 * u; val y1 = cy + (a * sr + b * cr) / z1 * u
+                fly.strokeWidth = r * 1.1f
+                fly.color = ((alpha * 26).toInt() shl 24) or rgb
+                canvas.drawLine(x2, y2, x1, y1, fly)
+                fly.color = ((alpha * 64).toInt() shl 24) or rgb
+                canvas.drawLine(x1, y1, x, y, fly)
             }
             if (r > e) glow.draw(canvas, x, y, r * 4.5f, rgb, alpha * .35f)
             fly.color = ((alpha * 255).toInt() shl 24) or rgb
@@ -305,6 +316,11 @@ internal class SpaceArt(private val context: Context) {
         private const val STEP = .44f
         private const val START = 1.02f
 
+        /** How fast the stars go by all the time, how much further a new quote takes them, and how near those in front of a sight are. */
+        private const val FLIGHT = .095f
+        private const val STAR_STEP = .66f
+        private const val NEARER = .42f
+
         /** The flying stars come round again after this distance; the banks of gas are this far apart. */
         private const val LAP = 1.5f
         private const val GAP = .62f
@@ -325,7 +341,7 @@ internal class SpaceArt(private val context: Context) {
         private val TINTS = intArrayOf(0xFFFFFF, 0xBED4FF, 0xA5C6FF, 0xFFD6AA)
 
         /** x, y, distance, brightness and colour of each star that goes by. */
-        private val STARS = Random(17).let { r -> FloatArray(460 * 5) { when (it % 5) { 0 -> (r.nextFloat() * 2f - 1f) * 1.25f; 1 -> (r.nextFloat() * 2f - 1f) * 2.3f; 2 -> r.nextFloat() * LAP; 3 -> .35f + r.nextFloat().pow(3) * 1.5f; else -> r.nextInt(4).toFloat() } } }
+        private val STARS = Random(17).let { r -> FloatArray(1700 * 5) { when (it % 5) { 0 -> (r.nextFloat() * 2f - 1f) * 1.25f; 1 -> (r.nextFloat() * 2f - 1f) * 2.3f; 2 -> r.nextFloat() * LAP; 3 -> .35f + r.nextFloat().pow(3) * 1.5f; else -> r.nextInt(4).toFloat() } } }
         private val SPARKS = Random(5).let { r -> FloatArray(34 * 4) { r.nextFloat() } }
 
         /** The three banks of gas nearest [deep]: how far off, where in the picture of gas, how turned and how bright. */
