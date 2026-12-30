@@ -19,6 +19,9 @@ Use `Moves.quick()` / `Moves.enter()` for every new interface animation (in `UiM
 | Where | What happens | Timing |
 | --- | --- | --- |
 | Today's quote | A new quote (Next, the morning's quote, Show on Today) fades in and rises 8 dp. A swipe keeps its own slide. | enter |
+| Focus, opening | The first of the day: the picture gathers into a soft circle, takes one breath in and out, and the words come up as it goes (6.4 s). After that: the words lift off the card and settle while the picture closes in behind them (2.4 s). A tap skips either. | its own pace |
+| Focus, reading | The quote rises 130 dp and fades, the next one follows from below. Swiping down is the reverse. | its own pace |
+| Focus, leaving | The lifting words played backwards, at one and a half times the speed. | its own pace |
 | Save | The heart button dips to 90% and comes back; its colour fades to the saved red. | quick |
 | Card under the quote | Update, What's new, One new thing or the day line fades out when dismissed; what's below slides up. | quick out, enter in |
 | Screens | Opening a tool, a book or a page under Settings fades in and rises 12 dp; going back settles down from above. Tabs don't move the page. | enter / quick |

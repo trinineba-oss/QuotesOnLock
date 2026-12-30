@@ -99,6 +99,8 @@ import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.rotate
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.runtime.setValue
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.ui.Alignment
@@ -376,7 +378,8 @@ private fun QuotesTheme(
                     targetState = shownTheme to shownAnimate,
                     animationSpec = androidx.compose.animation.core.tween(900),
                     label = "background",
-                    modifier = if (amount > 0f) Modifier.blur((8 * amount).dp, androidx.compose.ui.draw.BlurredEdgeTreatment.Rectangle) else Modifier,
+                    modifier = (if (amount > 0f) Modifier.blur((8 * amount).dp, androidx.compose.ui.draw.BlurredEdgeTreatment.Rectangle) else Modifier)
+                        .graphicsLayer { translationY = Focus.drift.floatValue },
                 ) { (t, a) -> ThemedBackground(t, a, auroraIntensity) }
                 val veil by androidx.compose.animation.core.animateFloatAsState(
                     if (night && pictured) 1f else 0f, androidx.compose.animation.core.tween(2500), label = "night",
@@ -911,6 +914,9 @@ private fun QuotesScreen(
         if (!clear) Backdrop.cleared.value = false
         Folk.shown.value = folkNow
     }
+    // Focus lies over Today; anything that takes Today away closes it.
+    var focusing by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(onToday) { if (!onToday) focusing = false }
     // The day's first look at Today: a short reveal of the quote, skipped with a tap.
     var revealing by remember { mutableStateOf<Quote?>(null) }
     LaunchedEffect(onToday, current) {
@@ -1073,6 +1079,7 @@ private fun QuotesScreen(
             "phone" -> if (v == "app") PhoneSettings.app(context) else PhoneSettings.notifications(context)
             "url" -> writeToUs(context)
             "help" -> tool = r
+            "focus" -> { toPage(Page.HOME); focusing = current != null }
         }
     }
 
@@ -1745,7 +1752,8 @@ private fun QuotesScreen(
                             fontSize = (quoteSize.sizeSp + lift).sp,
                             lineHeight = ((quoteSize.sizeSp + lift) * 1.32f).sp,
                             color = textColor,
-                            modifier = Modifier.opensQuote { if (reveal.running) reveal.skip() else { quotePage = quote to null } },
+                            onTextLayout = { Focus.cardLaidOut(quote.text, it) },
+                            modifier = Modifier.onGloballyPositioned { Focus.cardPlaced(it) }.graphicsLayer { alpha = if (Focus.lifting.value) 0f else 1f }.opensQuote { if (reveal.running) reveal.skip() else { quotePage = quote to null } },
                         )
                         // The byline, with the read-aloud button at its end.
                         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -1811,9 +1819,12 @@ private fun QuotesScreen(
                         // Simple keeps three actions: Save, Next and More.
                         if (!simple) MoreLikeThisAction(quote) { refreshFavorites() }
                         else if (swipeCard) QuoteAction(R.drawable.ic_arrow_forward, "Next") { nextQuote() }
+                        // With Previous and Next in the row there is no room for a sixth, so Focus moves into More.
+                        if (swipeCard) QuoteAction(R.drawable.ic_format_quote, "Focus", enabled = quote != null) { focusing = true }
                         Box {
                             QuoteAction(R.drawable.ic_more_horiz, "More", enabled = quote != null) { cardMenu = true }
                             if (quote != null) androidx.compose.material3.DropdownMenu(expanded = cardMenu, onDismissRequest = { cardMenu = false }) {
+                                if (!swipeCard) androidx.compose.material3.DropdownMenuItem(text = { Text("Focus") }, onClick = { cardMenu = false; focusing = true })
                                 androidx.compose.material3.DropdownMenuItem(text = { Text("Open the quote page") }, onClick = { cardMenu = false; quotePage = quote to null })
                                 if (QuoteContext.has(context, quote)) androidx.compose.material3.DropdownMenuItem(text = { Text("Read it in context") }, onClick = { cardMenu = false; quotePage = quote to "Context" })
                                 androidx.compose.material3.DropdownMenuItem(text = { val reading by QuoteVoice.speaking.collectAsState(); Text(if (reading == quote.text) "Stop reading" else "Read aloud") }, onClick = { cardMenu = false; QuoteVoice.toggle(context, quote) })
@@ -3712,7 +3723,8 @@ private fun QuotesScreen(
             }
         }
     }
-    Box(Modifier.fillMaxSize().then(havenTouch)) {
+    // While Focus lies over it, a screen reader shouldn't find Today underneath.
+    Box(Modifier.fillMaxSize().graphicsLayer { alpha = Focus.page.floatValue }.then(havenTouch).then(if (focusing && onToday) Modifier.clearAndSetSemantics {} else Modifier)) {
     Scaffold(
         bottomBar = {
             if (page in TABS) Box(Modifier.graphicsLayer { alpha = 1f - 0.55f * rest }) {
@@ -3771,6 +3783,17 @@ private fun QuotesScreen(
             }
         }
     }
+    }
+    if (focusing && onToday) current?.let { q ->
+        // An idea or a tale is too long for this page: begin with a quote instead.
+        val first = remember { if (q.explained || q.isIdea) repo.wander(q) ?: q else q }
+        FocusOverlay(
+            theme, first, repo, prefs, fontFamilyOf(quoteFont),
+            saved = { f -> favorites.any { it.text == f.text } },
+            // (without the rating question, which has no place in here)
+            onSave = { repo.toggleFavorite(it); refreshFavorites() },
+            onGone = { focusing = false },
+        )
     }
     // The All tools shortcut: glide down until Tools is in view, then settle on it.
     LaunchedEffect(havenToTools) {
