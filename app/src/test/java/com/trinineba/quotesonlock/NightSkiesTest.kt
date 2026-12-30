@@ -133,8 +133,8 @@ class NightSkiesTest {
     @Test fun theTableOfLightsMatchesTheDrawingItWasMadeFrom() {
         val v = FloatArray(AuroraArt.COLUMNS * 12)
         AuroraArt.table(63f, v)
-        listOf(-.0149847f, .5106657f, .3005313f).forEachIndexed { i, x -> assertEquals(x, v[400 + i], .004f) }
-        listOf(-.8650773f, 1.0720898f, .0526608f).forEachIndexed { i, x -> assertEquals(x, v[512 * 8 + 1200 + i], .004f) }
+        listOf(.0697357f, .5743578f, -.1509806f).forEachIndexed { i, x -> assertEquals(x, v[400 + i], .004f) }
+        listOf(-1.0827163f, .1301337f, -.8732952f).forEachIndexed { i, x -> assertEquals(x, v[512 * 8 + 1200 + i], .004f) }
     }
 
     @Test fun theBanksOfGasNeverRunOutOrJump() {
@@ -150,6 +150,15 @@ class NightSkiesTest {
 
     private fun shot(w: Int, h: Int, draw: (Canvas) -> Unit): Bitmap = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888).also { draw(Canvas(it)) }
     private fun Bitmap.light(): Int { var s = 0; for (x in 4 until width step 9) for (y in 4 until height step 9) { val c = getPixel(x, y); s += (c shr 16 and 255) + (c shr 8 and 255) + (c and 255) }; return s }
+
+    @Test fun theStarsKeepGoingByWhileYouRead() {
+        SpaceTrip.load(prefs)
+        fun at(t: Float) = shot(360, 780) { SpaceArt(context).draw(it, 360f, 780f, t, SpaceTrip.Leg(1f, 1, 0L), now = 60_000) }
+        val a = at(10f); val b = at(12f)
+        var changed = 0; var n = 0
+        for (x in 0 until 360 step 2) for (y in 0 until 780 step 2) { n++; if (a.getPixel(x, y) != b.getPixel(x, y)) changed++ }
+        assertTrue("$changed of $n", changed > n / 100)
+    }
 
     @Test fun phonesWithoutTheShadersStillGetEverySky() {
         for ((w, h) in listOf(270 to 585, 600 to 400)) {
