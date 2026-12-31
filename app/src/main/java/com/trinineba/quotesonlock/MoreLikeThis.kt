@@ -45,9 +45,16 @@ object MoreLikeThis {
     @Volatile private var matches: Map<Int, IntArray>? = null
     @Volatile private var byKey: Map<Int, Quote>? = null
 
+    // Two locks: the matches are a small file of their own, and must never wait for the whole collection to be read.
+    private val matchesLock = Any()
+    private val byKeyLock = Any()
+
+    /** For tests: as when the app has just opened. */
+    internal fun forget() { matches = null; byKey = null }
+
     fun key(text: String): Int = QuoteData.wordsKey(text).hashCode()
 
-    private fun matches(context: Context): Map<Int, IntArray> = matches ?: synchronized(this) {
+    private fun matches(context: Context): Map<Int, IntArray> = matches ?: synchronized(matchesLock) {
         matches ?: context.applicationContext.resources.openRawResource(R.raw.similar).bufferedReader().useLines { lines ->
             val map = HashMap<Int, IntArray>(16_000)
             lines.forEach { line ->
@@ -60,7 +67,7 @@ object MoreLikeThis {
         }.also { matches = it }
     }
 
-    private fun byKey(context: Context): Map<Int, Quote> = byKey ?: synchronized(this) {
+    private fun byKey(context: Context): Map<Int, Quote> = byKey ?: synchronized(byKeyLock) {
         byKey ?: HashMap<Int, Quote>(16_000).apply {
             QuoteRepository(context).bundled().forEach { putIfAbsent(key(it.text), it) }
         }.also { byKey = it }
