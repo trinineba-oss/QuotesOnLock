@@ -349,7 +349,10 @@ private fun QuotesTheme(
             // the header and hints sit on the shaded colours, so they are light whatever the theme
             onBackground = Color(0xFFF4F1EA),
         )
-    } ?: colors
+    } ?: if (shownTheme == AppTheme.HAVEN && Backdrop.today.value) {
+        // Evey rests under Today's cards: on a small phone, or as they pass over her, she must not show through the words.
+        colors.copy(surfaceContainerHighest = colors.surfaceContainerHighest.copy(alpha = maxOf(colors.surfaceContainerHighest.alpha, 0.94f)))
+    } else colors
     // Dim at night: after nine the picture darkens and warms and moving themes slow down (checked each minute).
     val nightLight by NightLight.on
     var nightNow by remember { mutableStateOf(false) }
@@ -414,6 +417,11 @@ private fun QuotesTheme(
                     val d = Backdrop.dusk.floatValue * .62f * pageAlpha
                     if (d > 0f) drawRect(Color(0xFF0A0712).copy(alpha = d))
                 })
+                val top = ThemeGroups.topShade(shownTheme)
+                if (folk == null && top > 0f) {
+                    val ground = shownColors.surfaceContainerHighest.copy(alpha = 1f)
+                    Box(Modifier.fillMaxWidth().height(176.dp).graphicsLayer { alpha = top * pageAlpha * (1f - amount) }.background(ThemeGroups.topShade(ground)))
+                }
                 Box(Modifier.fillMaxSize().graphicsLayer { alpha = pageAlpha }) { content() }
                 if (aside) PageAside(shownTheme)
             }
@@ -2030,14 +2038,14 @@ private fun QuotesScreen(
         tabHeader("Discover", greeting = if (discoverSky) "What are you curious about today?" else null)
         item(key = "ds-search") {
             SoftCard(Modifier.fillMaxWidth(), onClick = { browse = listOf("find") }) {
-                Row(Modifier.padding(start = 18.dp, end = 10.dp).heightIn(min = 52.dp), verticalAlignment = Alignment.CenterVertically) {
+                Row(Modifier.heightIn(min = 52.dp).padding(start = 18.dp, end = 10.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                     Icon(painterResource(R.drawable.ic_search), contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                     Text("Search quotes, authors, feelings", style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(start = 12.dp).weight(1f))
                 }
             }
         }
         if (discoverSky) item(key = "ds-sky") { Spacer(Modifier.height(DISCOVER_SKY_DP.dp)) }
-        item(key = "ds-begin") { Text("Where would you like to begin?", fontFamily = BookSerif, fontSize = 22.sp, color = MaterialTheme.colorScheme.onBackground, modifier = Modifier.semantics { heading() }) }
+        item(key = "ds-begin") { Text("Where would you like to begin?", fontFamily = BookSerif, fontSize = 22.sp, color = MaterialTheme.colorScheme.onBackground, modifier = (if (discoverSky) Modifier.fillMaxWidth().softBand(Color(0xFF0A0712)) else Modifier).semantics { heading() }) }
         item(key = "ds-m1") { MoodCard("I have two minutes", "One small idea to keep, and a question", R.drawable.ic_schedule, Color(0xFF7A5524)) { browse = listOf("learn") } }
         item(key = "ds-m2") { MoodCard("I want something to read", "Short essays: many voices, one question", R.drawable.ic_menu_book, Color(0xFF3F4A8C)) { browse = listOf("essays") } }
         item(key = "ds-m3") { MoodCard("I'm going through something", "Gentle words, a breathing space", R.drawable.ic_spa, Color(0xFF7A3F63)) { page = Page.TOOLBOX } }
@@ -2071,7 +2079,7 @@ private fun QuotesScreen(
         else tabHeader("Discover", greeting = if (discoverSky) "What are you curious about today?" else null)
         if (!simple) item(key = "d-search") {
             SoftCard(Modifier.fillMaxWidth(), onClick = { browse = listOf("find") }) {
-                Row(Modifier.padding(start = 18.dp, end = 10.dp).heightIn(min = 52.dp), verticalAlignment = Alignment.CenterVertically) {
+                Row(Modifier.heightIn(min = 52.dp).padding(start = 18.dp, end = 10.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                     Icon(painterResource(R.drawable.ic_search), contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                     Text(
                         "Search quotes, authors, feelings",

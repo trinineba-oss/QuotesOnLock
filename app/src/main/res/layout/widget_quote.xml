@@ -62,7 +62,7 @@
                 android:layout_height="36dp"
                 android:layout_marginStart="8dp"
                 android:background="@drawable/widget_button"
-                android:contentDescription="Save to favourites"
+                android:contentDescription="Save this quote"
                 android:padding="8dp"
                 android:src="@drawable/ic_favorite_border" />
 

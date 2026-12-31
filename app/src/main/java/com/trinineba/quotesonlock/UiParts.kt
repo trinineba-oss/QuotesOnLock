@@ -804,3 +804,12 @@ internal fun Modifier.says(what: String): Modifier = this.clearAndSetSemantics {
 
 /** Whether this phone's own emoji include [sign]: an older Android would show an empty box instead. */
 internal fun canShow(sign: String): Boolean = android.graphics.Paint().hasGlyph(sign)
+
+/** A soft band of [ground] behind a heading that sits straight on a picture, reaching past it on every side so it has no edge. */
+internal fun Modifier.softBand(ground: Color): Modifier = drawBehind {
+    val more = 18.dp.toPx(); val side = 24.dp.toPx()
+    drawRect(
+        Brush.verticalGradient(0f to ground.copy(alpha = 0f), .3f to ground.copy(alpha = .6f), .7f to ground.copy(alpha = .6f), 1f to ground.copy(alpha = 0f), startY = -more, endY = size.height + more),
+        topLeft = androidx.compose.ui.geometry.Offset(-side, -more), size = androidx.compose.ui.geometry.Size(size.width + side * 2, size.height + more * 2),
+    )
+}

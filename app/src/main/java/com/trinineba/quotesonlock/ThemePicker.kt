@@ -71,6 +71,26 @@ object ThemeGroups {
     /** Light themes show dark text. */
     fun light(t: AppTheme): Boolean = t.isLight || t == AppTheme.CLASSIC
 
+    /** Pictures bright, busy or framed behind a page's title, where it needs a soft shade of the theme's own card colour to be read. */
+    private val BUSY_TOP = setOf(
+        AppTheme.WATER, AppTheme.RAIN, AppTheme.CYANOTYPE, AppTheme.PUPPETS, AppTheme.ENGRAVING, AppTheme.MANUSCRIPT, AppTheme.RISO, AppTheme.WOODBLOCK,
+        AppTheme.LIGHTBOX, AppTheme.RABBIT_HOLE, AppTheme.CLOUDS, AppTheme.BAMBOO, AppTheme.LEAVES, AppTheme.SEA, AppTheme.P_SUNFLOWERS,
+        AppTheme.L_BLOSSOM, AppTheme.L_MEADOW, AppTheme.L_KISS, AppTheme.VITRUVIAN, AppTheme.LIBRARY,
+    )
+
+    /** Pale, quiet pictures, where half of it is enough. */
+    private val PALE_TOP = setOf(
+        AppTheme.WIND, AppTheme.EVEY, AppTheme.P_BIGSUR, AppTheme.P_LAKEDUSK, AppTheme.P_AUTUMN, AppTheme.P_PLAINS, AppTheme.CRANES, AppTheme.AFFIRM, AppTheme.YOU_ARE,
+    )
+
+    /** How much of the shade a picture needs behind the title (0 to 1). */
+    fun topShade(t: AppTheme): Float = when (t) { in BUSY_TOP -> 1f; in PALE_TOP -> .5f; else -> 0f }
+
+    /** The shade: strongest at the very top, gone before the picture's own middle, eased so no edge shows. */
+    fun topShade(ground: Color): Brush = Brush.verticalGradient(
+        0f to ground.copy(alpha = .62f), .3f to ground.copy(alpha = .52f), .55f to ground.copy(alpha = .3f), .8f to ground.copy(alpha = .09f), 1f to ground.copy(alpha = 0f),
+    )
+
     fun moving(t: AppTheme): Boolean = t.motionLabel != null
 
     /** The last few app themes chosen, newest first, kept in prefs. */
