@@ -24,8 +24,17 @@ jobs:
           path: ~/.m2/repository/org/robolectric
           key: robolectric-${{ hashFiles('app/build.gradle.kts') }}
           restore-keys: robolectric-
+      # Normally about eight minutes. If it is still going after fourteen, note what every thread is doing, so a stall can be explained.
       - name: Run tests
-        run: ./gradlew testGithubFullDebugUnitTest
+        timeout-minutes: 18
+        run: |
+          (sleep 840; for p in $(pgrep -f "Gradle Test Executor"); do jstack -l "$p"; sleep 10; jstack -l "$p"; done) > stall.txt 2>&1 &
+          watch=$!
+          ./gradlew testGithubFullDebugUnitTest
+          kill "$watch" || true
+      - name: What the tests were doing
+        if: failure() || cancelled()
+        run: cat stall.txt || true
       - name: Build release APK (GitHub build, with its updater)
         run: ./gradlew assembleGithubFullRelease
       - uses: actions/upload-artifact@v4
