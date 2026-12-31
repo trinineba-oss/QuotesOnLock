@@ -31,17 +31,25 @@ class OpeningTest {
     private val context: Context = ApplicationProvider.getApplicationContext()
     private val gate = CountDownLatch(1)
     private val waits = mutableListOf<String>()
+    @Volatile private var gaveUp = false
 
     @Before fun slowCollection() {
+        settle()
         runCatching { WorkManager.initialize(context, Configuration.Builder().setExecutor(java.util.concurrent.Executors.newSingleThreadExecutor()).build()) }
         QuoteRepository.bundledCache = null; QuoteRepository.wordsIndex = null; QuoteRepository.countCache = null
         QuoteRepository.beforeReading = {
             if (Looper.myLooper() == Looper.getMainLooper()) {
                 if (gate.count > 0) waits += Throwable().stackTrace.filter { "quotesonlock" in it.className }.drop(1).take(5).joinToString(" < ") { it.fileName + ":" + it.lineNumber }
-            } else gate.await()
+            } else if (!gate.await(60, java.util.concurrent.TimeUnit.SECONDS)) gaveUp = true // (so a screen that waits fails here, and does not stall for ever)
         }
     }
-    @After fun after() { gate.countDown(); QuoteRepository.beforeReading = null }
+    @After fun after() { gate.countDown(); QuoteRepository.beforeReading = null; settle() }
+
+    /** Waits for whatever is still reading in the background, so it can't fill the collection in the middle of the next test. */
+    private fun settle() {
+        fun busy() = Thread.getAllStackTraces().any { (t, s) -> t !== Thread.currentThread() && (t.name == "quotes-preload" || s.any { it.className.startsWith("com.trinineba.quotesonlock.QuoteRepository") }) }
+        repeat(600) { if (busy()) Thread.sleep(50) }
+    }
 
     private fun open(fresh: Boolean, updated: Boolean = false) {
         val prefs = QuotePrefs(context)
@@ -61,6 +69,18 @@ class OpeningTest {
         open(fresh = false)
         assertEquals("the screen waited for the collection at", emptyList<String>(), waits)
         assertTrue(rule.onAllNodesWithText("Our strength grows out of our weakness", substring = true).fetchSemanticsNodes().isNotEmpty())
+    }
+
+    @Test fun theEchoOfASavedLineDoesNotWaitWhileTheCollectionIsStillBeingRead() {
+        MoreLikeThis.forget()
+        val reader = Thread { MoreLikeThis.warmUp(context) }.apply { start() }
+        repeat(400) { if (reader.state != Thread.State.TIMED_WAITING) Thread.sleep(25) }
+        assertEquals("the collection is being held back", Thread.State.TIMED_WAITING, reader.state)
+        MoreLikeThis.forget() // the screen asks for the matches while the collection is still being read
+        open(fresh = false)
+        assertEquals("the screen waited for the collection at", emptyList<String>(), waits)
+        assertTrue("the screen waited until the collection was read", !gaveUp && reader.isAlive)
+        gate.countDown(); reader.join(30_000)
     }
 
     @Test fun theWelcomeDoesNotWaitEither() { open(fresh = true); assertEquals("the welcome waited at", emptyList<String>(), waits) }
