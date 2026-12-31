@@ -75,7 +75,7 @@ internal fun MorningPictureSetting(prefs: QuotePrefs, cardOn: Boolean, onCardOff
                     style = MaterialTheme.typography.bodySmall,
                 )
             }
-            Switch(checked = on, enabled = !busy, onCheckedChange = { if (it) asking = true else work { DailyPicture.turnOff(context) } })
+            Switch(modifier = Modifier.switchFor("A new picture each morning", gap = false), checked = on, enabled = !busy, onCheckedChange = { if (it) asking = true else work { DailyPicture.turnOff(context) } })
         }
         if (on) Row(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
             val shape = RoundedCornerShape(10.dp)

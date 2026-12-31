@@ -370,7 +370,7 @@ private fun LockPreview(line: Quote, picture: AppTheme, prefs: QuotePrefs, daily
                     Text(remember { java.text.DateFormat.getTimeInstance(java.text.DateFormat.SHORT).format(now).substringBefore(' ').substringBefore('\u202F') }, color = c, fontFamily = UiSans, fontWeight = FontWeight.Medium, fontSize = 34.sp, lineHeight = 36.sp)
                     Text(remember { java.text.SimpleDateFormat("EEEE", java.util.Locale.getDefault()).format(now) }, color = c, fontFamily = UiSans, fontSize = 9.sp, lineHeight = 11.sp)
                     if (!daily) Column(Modifier.padding(horizontal = 9.dp).padding(top = 22.dp).fillMaxWidth().clip(RoundedCornerShape(11.dp)).background(Color(0xF2F4F1F8)).padding(horizontal = 10.dp, vertical = 8.dp)) {
-                        Text("“" + line.text.replace("\\n", "\n") + "”", color = DAY.text, fontFamily = BookSerif, fontWeight = FontWeight.Medium, fontSize = 11.sp, lineHeight = 13.sp)
+                        Text(inCurly(line.text.replace("\\n", "\n")), color = DAY.text, fontFamily = BookSerif, fontWeight = FontWeight.Medium, fontSize = 11.sp, lineHeight = 13.sp)
                         line.author?.let { Text(it.substringBefore(','), color = DAY.soft, fontFamily = UiSans, fontSize = 7.sp, lineHeight = 10.sp) }
                     }
                 }

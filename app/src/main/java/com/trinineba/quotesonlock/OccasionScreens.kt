@@ -63,7 +63,7 @@ internal fun SendToSomeoneDialog(quote: Quote, onDismiss: () -> Unit) {
 }
 
 private fun sendWords(context: android.content.Context, quote: Quote, name: String) {
-    val words = (if (quote.isIdea) quote.fullText() else "“${quote.text}”" + (quote.byline?.let { " — $it" } ?: ""))
+    val words = (if (quote.isIdea) quote.fullText() else inCurly(quote.text) + (quote.byline?.let { " — $it" } ?: ""))
     val text = Occasions.forLine(name)?.let { "$it\n\n$words" } ?: words
     val send = android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain").putExtra(android.content.Intent.EXTRA_TEXT, text)
     context.startActivity(android.content.Intent.createChooser(send, "Send to someone").addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))

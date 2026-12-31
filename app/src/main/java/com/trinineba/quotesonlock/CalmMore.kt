@@ -324,7 +324,7 @@ fun LookScreen(scene: LookScene, onBack: () -> Unit, onFinished: () -> Unit) {
             Text("Step ${step + 1} of ${scene.steps.size} · ${label}", color = Color(0xFFF2C94C), style = MaterialTheme.typography.labelSmall)
             Text(text, color = Color.White, fontFamily = BookSerif, fontSize = 18.sp, lineHeight = 27.sp)
             if (last) {
-                Text("“${scene.quote}”", color = Color(0xFFF6E2A0), fontFamily = BookSerif, fontStyle = FontStyle.Italic, fontSize = 15.sp, lineHeight = 22.sp)
+                Text(inCurly(scene.quote), color = Color(0xFFF6E2A0), fontFamily = BookSerif, fontStyle = FontStyle.Italic, fontSize = 15.sp, lineHeight = 22.sp)
                 Text("— ${scene.quoteBy}", color = Mist, style = MaterialTheme.typography.bodySmall)
                 Text("${scene.place} · ${scene.credit}", color = Mist.copy(alpha = 0.7f), style = MaterialTheme.typography.labelSmall)
             }
@@ -521,7 +521,7 @@ fun WorryScreen(prefs: QuotePrefs, onBack: () -> Unit, onStart: () -> Unit, askN
                         "Once a day, if anything is waiting. Fifteen minutes is enough; then let them rest until tomorrow.",
                         style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f),
                     )
-                    Switch(checked = hour >= 0, onCheckedChange = { on ->
+                    Switch(modifier = Modifier.switchFor("A gentle reminder"), checked = hour >= 0, onCheckedChange = { on ->
                         if (on) { hour = 18; minute = 0; askNotifications() } else hour = -1
                         prefs.worryHour = hour; prefs.worryMinute = minute
                         Worries.schedule(context)

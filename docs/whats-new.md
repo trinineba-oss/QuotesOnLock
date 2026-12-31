@@ -2,16 +2,17 @@
 
 Paste into Play Console › the release › Release notes (500 characters at most per language).
 
-## This update (since build 360)
+## This update (since build 399)
 
 <en-US>
-• Haven (once Solace): 20 guided sessions read aloud, new sounds and a Sleep page
-• Simple or Everything: start with the essentials, switch any time
-• Help you can search, and "What else can it do?"
-• Carry on where you left off, and new things to try each day
-• New reading: 125 writers with a comment on every line, essays, courses, trails and folktales
-• Read aloud: choose the voice, its pace and warmth, and listen to essays
-• A new lock-screen picture each morning
+• A new lock-screen picture each morning, with the day's line painted in
+• Use any quote as your wallpaper, still or moving
+• Deep space is now a journey, and Starry Night and the northern lights are redrawn
+• Evey: pet her, rub her belly, visit her in Yours
+• Haven has a lake that follows the time of day
+• Ideas, folktales and how things work in hand-drawn motion
+• A comment on thousands of lines, and where to start with every author
+• Clearer with large text and screen readers
 </en-US>
 
 ## In the app

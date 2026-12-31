@@ -535,7 +535,7 @@ private fun LazyListScope.findResults(
     if ((all || kind == FindKind.THINGS) && r.things.isNotEmpty()) {
         section(FindKind.THINGS, "How things work", r.things.size, 3)
         items(cap(r.things, 3), key = { "t-" + it.thing.ref }) { h ->
-            FindCard(h.thing.emoji + "  " + h.thing.label, h.section, null, q, false) { onThing(h.thing.ref) }
+            FindCard((if (canShow(h.thing.emoji)) h.thing.emoji + "  " else "") + h.thing.label, h.section, null, q, false) { onThing(h.thing.ref) }
         }
     }
     if ((all || kind == FindKind.PATHS) && r.paths.isNotEmpty()) {

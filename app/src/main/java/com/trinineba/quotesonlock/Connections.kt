@@ -250,7 +250,7 @@ fun ThemesScreen(onBack: () -> Unit, onOpenAuthor: (String) -> Unit) {
 private fun VoiceCard(text: String, byline: String, onOpenAuthor: (String) -> Unit) {
     SoftCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text("“$text”", fontFamily = BookSerif, fontSize = 16.sp, lineHeight = 23.sp)
+            Text(inCurly(text), fontFamily = BookSerif, fontSize = 16.sp, lineHeight = 23.sp)
             val name = authorName(byline)
             Text(
                 "— $byline",

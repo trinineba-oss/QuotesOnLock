@@ -256,9 +256,9 @@ fun SoundsScreen(prefs: QuotePrefs, onSleep: () -> Unit = {}, onBack: () -> Unit
                             )
                         }
                         androidx.compose.material3.Switch(
+                            modifier = Modifier.switchFor("Music from another room"),
                             checked = muffle,
                             onCheckedChange = { muffle = it; prefs.soundMuffleMusic = it; SoundPlayer.settingsChanged(context) },
-                            modifier = Modifier.padding(start = 12.dp),
                         )
                     }
                 }

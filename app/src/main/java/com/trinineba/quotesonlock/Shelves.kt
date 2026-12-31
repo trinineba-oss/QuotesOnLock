@@ -38,6 +38,8 @@ import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
@@ -183,7 +185,7 @@ fun ShelvesScreen(myths: Boolean, onBack: () -> Unit, onOpenAuthor: (String) -> 
             }
         }
         if (myths) item(key = "by") {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 listOf("place" to "By place", "theme" to "By theme", "kind" to "By kind").forEach { (k, label) -> FilterChip(selected = by == k, onClick = { by = k }, label = { Text(label) }) }
             }
         }

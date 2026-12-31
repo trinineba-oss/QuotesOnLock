@@ -288,7 +288,7 @@ fun AffirmScreen(prefs: QuotePrefs, onBack: () -> Unit, onFinished: () -> Unit, 
                                 .heightIn(min = 300.dp).padding(horizontal = 22.dp, vertical = 30.dp),
                             verticalArrangement = Arrangement.Center,
                         ) {
-                            Text("“${Affirm.shown(a.text)}”", color = Color.White, fontFamily = BookSerif, fontSize = if (a.text.length > 160) 20.sp else 25.sp, lineHeight = if (a.text.length > 160) 29.sp else 34.sp)
+                            Text(inCurly(Affirm.shown(a.text)), color = Color.White, fontFamily = BookSerif, fontSize = if (a.text.length > 160) 20.sp else 25.sp, lineHeight = if (a.text.length > 160) 29.sp else 34.sp)
                             Text(a.by, color = Color.White.copy(alpha = 0.75f), style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 12.dp))
                         }
                     }
@@ -327,7 +327,7 @@ fun AffirmScreen(prefs: QuotePrefs, onBack: () -> Unit, onFinished: () -> Unit, 
             ToolScreen("Make it mine", onBack = { stage = if (setKey == null) AffirmStage.SETS else AffirmStage.LINES }) {
                 if (sayText.isNotBlank()) item {
                     Text("From ${sayBy.substringBefore(',')}:", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    Text("“${Affirm.shown(sayText)}”", fontFamily = BookSerif, fontSize = 16.sp, modifier = Modifier.padding(top = 4.dp))
+                    Text(inCurly(Affirm.shown(sayText)), fontFamily = BookSerif, fontSize = 16.sp, modifier = Modifier.padding(top = 4.dp))
                 }
                 item {
                     Text("In your own words, as true for you today:", style = MaterialTheme.typography.bodyMedium)
@@ -396,7 +396,7 @@ private fun SwitchRow(title: String, sub: String, on: Boolean, onChange: (Boolea
             Text(title, style = MaterialTheme.typography.titleSmall)
             Text(sub, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        Switch(checked = on, onCheckedChange = onChange)
+        Switch(modifier = Modifier.switchFor(title), checked = on, onCheckedChange = onChange)
     }
 }
 

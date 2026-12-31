@@ -4,6 +4,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import android.Manifest
 import android.app.WallpaperManager
@@ -127,6 +128,18 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 
 internal class Tile(@DrawableRes val icon: Int, val title: String, val subtitle: String, val onClick: () -> Unit)
 
+/** The actions in a row. On a narrow phone with large type they take two lines, so no name is ever cut. */
+@Composable
+internal fun QuoteActions(modifier: Modifier, content: @Composable () -> Unit) {
+    val room = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp - 64
+    val tight = room / androidx.compose.ui.platform.LocalDensity.current.fontScale < 262
+    @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+    androidx.compose.foundation.layout.FlowRow(
+        modifier, horizontalArrangement = Arrangement.SpaceAround, verticalArrangement = Arrangement.spacedBy(8.dp),
+        maxItemsInEachRow = if (tight) 3 else Int.MAX_VALUE,
+    ) { content() }
+}
+
 /** A round icon button with a small label underneath, for the actions under the home quote. */
 @Composable
 internal fun QuoteAction(
@@ -170,7 +183,7 @@ internal fun QuoteAction(
             color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = if (enabled) 1f else 0.5f),
             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
             maxLines = 2,
-            modifier = Modifier.padding(top = 4.dp).widthIn(max = wide.dp),
+            modifier = Modifier.padding(top = 4.dp).widthIn(max = (wide * grown()).dp),
         )
     }
 }
@@ -562,7 +575,7 @@ internal fun ColorSwatch(label: String, color: Color?, selected: Boolean, onClic
             .clip(CircleShape)
             .background(color ?: MaterialTheme.colorScheme.surfaceVariant)
             .border(if (selected) 3.dp else 1.dp, ring, CircleShape)
-            .clickable(onClickLabel = label, onClick = onClick),
+            .clickable(onClickLabel = label, onClick = onClick).semantics { contentDescription = label; this.selected = selected },
         contentAlignment = Alignment.Center,
     ) {
         if (color == null) Text("A", style = MaterialTheme.typography.labelLarge)
@@ -783,5 +796,11 @@ internal fun Button(
     androidx.compose.material3.ProvideTextStyle(androidx.compose.ui.text.TextStyle(shadow = androidx.compose.ui.graphics.Shadow.None)) { row.content() }
 }
 
+/** A switch beside its words: its name for a screen reader, and a little air between the two ([gap], unless the words leave it). */
+internal fun Modifier.switchFor(title: String, gap: Boolean = true): Modifier = (if (gap) padding(start = 12.dp) else this).semantics { contentDescription = title }
+
 /** What a screen reader says for a sign such as ✕, which would otherwise be read as "multiplication sign". */
 internal fun Modifier.says(what: String): Modifier = this.clearAndSetSemantics { contentDescription = what }
+
+/** Whether this phone's own emoji include [sign]: an older Android would show an empty box instead. */
+internal fun canShow(sign: String): Boolean = android.graphics.Paint().hasGlyph(sign)

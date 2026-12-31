@@ -78,7 +78,7 @@ private fun HavenShortcut(@DrawableRes icon: Int, label: String, onClick: () -> 
 internal fun HavenSosCard(onClick: () -> Unit) {
     SoftCard(onClick = onClick, modifier = Modifier.fillMaxWidth()) {
         Row(Modifier.padding(start = 18.dp, end = 14.dp, top = 16.dp, bottom = 16.dp), verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f)) {
+            Column(Modifier.weight(1f).padding(end = 10.dp)) {
                 Text("It's too much right now", fontFamily = BookSerif, fontSize = 23.sp, color = MaterialTheme.colorScheme.onSurface)
                 Text("One tap. Breathe with me.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }

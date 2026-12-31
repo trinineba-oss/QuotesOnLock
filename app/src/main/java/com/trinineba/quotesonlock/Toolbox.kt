@@ -299,7 +299,7 @@ fun BreatheScreen(repo: QuoteRepository, onBack: () -> Unit) {
                 }
                 Spacer(Modifier.weight(1f))
                 Text("Vibrate", style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(end = 6.dp))
-                Switch(checked = vibrate, onCheckedChange = { vibrate = it })
+                Switch(modifier = Modifier.switchFor("Vibrate", gap = false), checked = vibrate, onCheckedChange = { vibrate = it })
             }
         }
         item {
@@ -311,7 +311,7 @@ fun BreatheScreen(repo: QuoteRepository, onBack: () -> Unit) {
                             Text("Sound", style = MaterialTheme.typography.titleSmall)
                             Text(breatheSound?.label ?: "Off", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
-                        Switch(checked = breatheSound != null, enabled = !running, onCheckedChange = { on ->
+                        Switch(modifier = Modifier.switchFor("Sound"), checked = breatheSound != null, enabled = !running, onCheckedChange = { on ->
                             breatheSound = if (on) Soundscape.WAVES else null
                             prefs.breatheSound = breatheSound?.key ?: ""
                         })

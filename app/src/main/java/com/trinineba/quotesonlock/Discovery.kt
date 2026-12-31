@@ -206,7 +206,7 @@ fun DayLine(prefs: QuotePrefs, onAffirm: () -> Unit, onOnThisDay: () -> Unit) {
     val found: Triple<String, String, String>? = remember(slot, day) {
         when (slot) {
             "affirm" -> runCatching { Affirm.today(context) }.getOrNull()?.let {
-                Triple("Words to stand on", "“" + Affirm.shown(it.text) + "”", it.by)
+                Triple("Words to stand on", inCurly(Affirm.shown(it.text)), it.by)
             }
             else -> runCatching { OnThisDay.on(context, cal) }.getOrDefault(emptyList()).let { e ->
                 e.firstOrNull()?.let { f ->

@@ -280,7 +280,7 @@ private fun LineCard(text: String, by: String) {
         Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.8f)).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        Text("“$text”", fontFamily = BookSerif, fontSize = 18.sp, lineHeight = 27.sp)
+        Text(inCurly(text), fontFamily = BookSerif, fontSize = 18.sp, lineHeight = 27.sp)
         Text(by, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }

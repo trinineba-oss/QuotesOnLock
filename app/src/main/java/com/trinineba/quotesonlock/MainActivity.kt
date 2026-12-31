@@ -450,6 +450,10 @@ internal object Backdrop {
     val covered = mutableStateOf(false)
 }
 
+/** How often, as the end of "every …": hour, 15 min, day. */
+private fun everyWord(minutes: Long): String =
+    INTERVALS.firstOrNull { it.first == minutes }?.second?.lowercase()?.let { if (it == "1 hour") "hour" else if (it == "daily") "day" else it } ?: "$minutes min"
+
 private val INTERVALS = listOf(
     15L to "15 min",
     30L to "30 min",
@@ -727,7 +731,7 @@ private fun QuotesScreen(
                 val result = Backup.restoreQuotes(context, text)
                 favorites = repo.favorites(); favInfo = repo.favoriteInfo(); collections = repo.collections()
                 custom = repo.custom()
-                backupStatus = "Restored ${result.favoritesAdded} favourite" + (if (result.favoritesAdded == 1) "" else "s") +
+                backupStatus = "Restored ${result.favoritesAdded} saved quote" + (if (result.favoritesAdded == 1) "" else "s") +
                     " and ${result.customAdded} of your own quote" + (if (result.customAdded == 1) "" else "s") +
                     " (ones you already had were kept as they are)." +
                     if (result.writingAdded) " Your lifeline, contacts, worries, kept lines and reading places were added to what is here." else ""
@@ -1622,7 +1626,7 @@ private fun QuotesScreen(
                 val blocked = enabled && remember(tool, page) { !androidx.core.app.NotificationManagerCompat.from(context).areNotificationsEnabled() }
                 LockStatusLine(
                     on = enabled, blocked = blocked,
-                    every = INTERVALS.firstOrNull { it.first == interval }?.second?.lowercase()?.let { if (it == "1 hour") "hour" else if (it == "daily") "day" else it } ?: "$interval min",
+                    every = everyWord(interval),
                     onOpen = { lastTab = Page.HOME; appearanceFromTab = false; page = if (enabled) Page.SCHEDULE else Page.SETTINGS },
                     picture = pictureState == DailyPicture.State.ON,
                     onTurnOn = { onToggle(true) },
@@ -1820,7 +1824,7 @@ private fun QuotesScreen(
                     }
                     if (!simple) current?.let { q -> EchoNote(q, favorites) { a, b -> writingPair = a to b } }
                     val favorite = quote != null && favorites.any { it.text == quote.text }
-                    Row(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.SpaceAround) {
+                    QuoteActions(Modifier.fillMaxWidth().padding(top = 4.dp)) {
                         // Without swiping, the card keeps its own Previous and Next.
                         if (!swipeCard) {
                             QuoteAction(R.drawable.ic_arrow_back, "Previous", enabled = canGoBack) { previousQuote() }
@@ -2201,7 +2205,7 @@ private fun QuotesScreen(
                 SoftCard(Modifier.fillMaxWidth(), onClick = { quotePage = latest to null }) {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         Text("Latest saved", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
-                        Text("“${latest.text}”", fontFamily = fontFamilyOf(quoteFont), fontSize = 17.sp, lineHeight = 23.sp, maxLines = 4, overflow = TextOverflow.Ellipsis)
+                        Text(inCurly(latest.text), fontFamily = fontFamilyOf(quoteFont), fontSize = 17.sp, lineHeight = 23.sp, maxLines = 4, overflow = TextOverflow.Ellipsis)
                         latest.byline?.let { Text("— $it", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary, maxLines = 1, overflow = TextOverflow.Ellipsis) }
                     }
                 }
@@ -2280,7 +2284,7 @@ private fun QuotesScreen(
                                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }
-                        Switch(checked = adapt, onCheckedChange = { adapt = it; Adapt.setOn(prefs, it) })
+                        Switch(modifier = Modifier.switchFor("Let Simple adapt to what I use", gap = false), checked = adapt, onCheckedChange = { adapt = it; Adapt.setOn(prefs, it) })
                     }
                 }
             }
@@ -2321,7 +2325,7 @@ private fun QuotesScreen(
                         Text("A quote card", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
                         Text(if (enabled) "On · over your own wallpaper" else "Off · a small card over your own wallpaper", style = MaterialTheme.typography.bodySmall)
                     }
-                    Switch(checked = enabled, onCheckedChange = { switchCard(it) })
+                    Switch(modifier = Modifier.switchFor("A quote card", gap = false), checked = enabled, onCheckedChange = { switchCard(it) })
                 }
                 if (enabled) Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     INTERVALS.filter { it.first in setOf(30L, 60L, 180L, 1440L) }.forEach { (minutes, label) ->
@@ -2371,11 +2375,11 @@ private fun QuotesScreen(
                         Column(Modifier.weight(1f).padding(horizontal = 14.dp)) {
                             Text("Lock screen", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
                             Text(
-                                (if (enabled) "On · every " + (INTERVALS.firstOrNull { it.first == interval }?.second?.lowercase() ?: "$interval min") else "Off") + " · today's quote, schedule",
+                                (if (enabled) "On · every " + everyWord(interval) else "Off") + " · today's quote, schedule",
                                 style = MaterialTheme.typography.bodySmall,
                             )
                         }
-                        Switch(checked = enabled, onCheckedChange = { switchCard(it) })
+                        Switch(modifier = Modifier.switchFor("Lock screen", gap = false), checked = enabled, onCheckedChange = { switchCard(it) })
                     }
                     // Pause only makes sense once there's something running to pause.
                     val pausedUntil by Pause.until.collectAsState()
@@ -2450,7 +2454,7 @@ private fun QuotesScreen(
                             Box(
                                 Modifier.size(32.dp).clip(CircleShape).clickable(onClickLabel = if (why) "Hide the explanation" else "What this means") { why = !why },
                                 contentAlignment = Alignment.Center,
-                            ) { Icon(painterResource(R.drawable.ic_info), contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(20.dp)) }
+                            ) { Icon(painterResource(R.drawable.ic_info), contentDescription = "What this means", tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(20.dp)) }
                         }
                         if (why) Text(
                             "How often great ideas, and myths and folktales, come up on the lock screen and in the app. " +
@@ -2495,6 +2499,7 @@ private fun QuotesScreen(
                         Text("Short excerpts from writers still in copyright", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     Switch(
+                        modifier = Modifier.switchFor("Modern authors"),
                         checked = Category.MODERN.all { it in categories },
                         onCheckedChange = { setCategories(Category.MODERN, it) },
                     )
@@ -2512,7 +2517,7 @@ private fun QuotesScreen(
                             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
-                    Switch(checked = tracedOnly, onCheckedChange = { tracedOnly = it; prefs.tracedOnly = it })
+                    Switch(modifier = Modifier.switchFor("Only lines traced to a source"), checked = tracedOnly, onCheckedChange = { tracedOnly = it; prefs.tracedOnly = it })
                 }
             }
         }
@@ -2573,6 +2578,7 @@ private fun QuotesScreen(
                                         )
                                     }
                                     Switch(
+                                        modifier = Modifier.switchFor(category.label),
                                         checked = category in categories,
                                         onCheckedChange = { toggleCategory(category, it) },
                                     )
@@ -2636,7 +2642,7 @@ private fun QuotesScreen(
                         val family = fontFamilyOf(quoteFont)
                         val textColor = quoteColor?.let { Color(it) } ?: Color.Unspecified
                         Text(
-                            "“${current?.text ?: "The unexamined life is not worth living."}”",
+                            inCurly(current?.text ?: "The unexamined life is not worth living."),
                             fontFamily = family,
                             fontSize = (quoteSize.sizeSp * 0.85f).sp,
                             lineHeight = (quoteSize.sizeSp * 0.85f * 1.25f).sp,
@@ -2710,6 +2716,7 @@ private fun QuotesScreen(
                             )
                         }
                         Switch(
+                            modifier = Modifier.switchFor(label),
                             checked = animate,
                             onCheckedChange = {
                                 prefs.animateBackground = it
@@ -2751,7 +2758,7 @@ private fun QuotesScreen(
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
                             }
-                            Switch(checked = visits, onCheckedChange = { visits = it; prefs.vincentVisits = it })
+                            Switch(modifier = Modifier.switchFor("Van Gogh drops in"), checked = visits, onCheckedChange = { visits = it; prefs.vincentVisits = it })
                         }
                     }
                 }
@@ -2790,7 +2797,7 @@ private fun QuotesScreen(
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
-                    Switch(checked = byTime, onCheckedChange = { TimeOfDay.set(prefs, it) }, modifier = Modifier.padding(start = 12.dp))
+                    Switch(checked = byTime, onCheckedChange = { TimeOfDay.set(prefs, it) }, modifier = Modifier.switchFor("Follow the time of day"))
                 }
                 val nightLight by NightLight.on
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -2802,7 +2809,7 @@ private fun QuotesScreen(
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
-                    Switch(checked = nightLight, onCheckedChange = { NightLight.set(prefs, it) }, modifier = Modifier.padding(start = 12.dp))
+                    Switch(checked = nightLight, onCheckedChange = { NightLight.set(prefs, it) }, modifier = Modifier.switchFor("Dim at night"))
                 }
                 var randomTheme by remember { mutableStateOf(prefs.randomTheme) }
                 Text("Random theme")
@@ -2842,7 +2849,7 @@ private fun QuotesScreen(
                         Text("Swipe the card to change quotes")
                         Text("Left for the next quote, right for the one before.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
-                    Switch(checked = swipeCard, onCheckedChange = {
+                    Switch(modifier = Modifier.switchFor("Swipe the card to change quotes"), checked = swipeCard, onCheckedChange = {
                         swipeCard = it
                         prefs.swipeCard = it
                     })
@@ -2988,6 +2995,7 @@ private fun QuotesScreen(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text("Show the quote on the wallpaper", modifier = Modifier.weight(1f))
                     Switch(
+                        modifier = Modifier.switchFor("Show the quote on the wallpaper"),
                         checked = wallpaperQuote,
                         onCheckedChange = {
                             wallpaperQuote = it
@@ -3001,7 +3009,7 @@ private fun QuotesScreen(
                             Text("On pictures with their own words too")
                             Text("This one already says something, so the quote is left off", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
-                        Switch(checked = wallpaperOnWords, onCheckedChange = { wallpaperOnWords = it; prefs.wallpaperQuoteOnWords = it })
+                        Switch(modifier = Modifier.switchFor("On pictures with their own words too"), checked = wallpaperOnWords, onCheckedChange = { wallpaperOnWords = it; prefs.wallpaperQuoteOnWords = it })
                     }
                 }
                 if (wallpaperQuote) {
@@ -3029,7 +3037,7 @@ private fun QuotesScreen(
                             Text("Double-tap for the next quote")
                             Text("On an empty spot of the home screen", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
-                        Switch(checked = wallpaperTap, onCheckedChange = { wallpaperTap = it; prefs.wallpaperDoubleTap = it })
+                        Switch(modifier = Modifier.switchFor("Double-tap for the next quote"), checked = wallpaperTap, onCheckedChange = { wallpaperTap = it; prefs.wallpaperDoubleTap = it })
                     }
                 }
                 if (theme.motionLabel != null || prefs.lockTheme?.motionLabel != null) {
@@ -3166,7 +3174,7 @@ private fun QuotesScreen(
                             style = MaterialTheme.typography.bodySmall,
                         )
                     }
-                    Switch(checked = allowRepeats, onCheckedChange = {
+                    Switch(modifier = Modifier.switchFor("Allow repeats"), checked = allowRepeats, onCheckedChange = {
                         allowRepeats = it
                         prefs.allowRepeats = it
                     })
@@ -3201,7 +3209,7 @@ private fun QuotesScreen(
                                     style = MaterialTheme.typography.bodySmall,
                                 )
                             }
-                            Switch(checked = always, onCheckedChange = { always = it; prefs.revealAlways = it })
+                            Switch(modifier = Modifier.switchFor("Also in battery saver and with animations off"), checked = always, onCheckedChange = { always = it; prefs.revealAlways = it })
                         }
                     }
                 }
@@ -3213,7 +3221,7 @@ private fun QuotesScreen(
                             style = MaterialTheme.typography.bodySmall,
                         )
                     }
-                    Switch(checked = daily, onCheckedChange = { on ->
+                    Switch(modifier = Modifier.switchFor("A quote each day"), checked = daily, onCheckedChange = { on ->
                         daily = on
                         prefs.dailyEnabled = on
                         DailyQuote.schedule(context)
@@ -3317,7 +3325,7 @@ private fun QuotesScreen(
                         Text("Play my saved quotes", style = MaterialTheme.typography.bodyLarge)
                         Text("The lock screen cycles through the quotes you choose, again and again.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
-                    Switch(checked = favoritesOnly, onCheckedChange = { setFavoritesOnly(it) })
+                    Switch(modifier = Modifier.switchFor("Play my saved quotes"), checked = favoritesOnly, onCheckedChange = { setFavoritesOnly(it) })
                 }
                 if (favoritesOnly) {
                     var source by remember { mutableStateOf(prefs.playlistSource) }
@@ -3353,7 +3361,7 @@ private fun QuotesScreen(
                         SoftCard(Modifier.fillMaxWidth().padding(top = 8.dp)) {
                             Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                 Text("Start with today's", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
-                                Text("“${q.text}”", fontFamily = BookSerif, fontSize = 20.sp, lineHeight = 27.sp, maxLines = 6, overflow = TextOverflow.Ellipsis)
+                                Text(inCurly(q.text), fontFamily = BookSerif, fontSize = 20.sp, lineHeight = 27.sp, maxLines = 6, overflow = TextOverflow.Ellipsis)
                                 q.byline?.let { Text("— $it", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
                                 TextButton(onClick = { repo.toggleFavorite(q); favorites = repo.favorites(); favInfo = repo.favoriteInfo() }, contentPadding = PaddingValues(0.dp)) {
                                     Icon(painterResource(R.drawable.ic_favorite_border), contentDescription = null, modifier = Modifier.size(20.dp)); Spacer(Modifier.width(8.dp)); Text("Save this one")
@@ -3602,7 +3610,7 @@ private fun QuotesScreen(
                             style = MaterialTheme.typography.bodySmall,
                         )
                     }
-                    Switch(checked = updateCheck, onCheckedChange = {
+                    Switch(modifier = Modifier.switchFor("Check when the app opens"), checked = updateCheck, onCheckedChange = {
                         updateCheck = it
                         prefs.updateCheck = it
                         Updater.schedule(context, it)
@@ -3613,11 +3621,12 @@ private fun QuotesScreen(
         item(key = "a-backup") {
             SettingsCard("Backup & restore") {
                 Text(
-                    "${favorites.size} favourite" + (if (favorites.size == 1) "" else "s") + ", ${custom.size} of your own quote" +
+                    "${favorites.size} saved quote" + (if (favorites.size == 1) "" else "s") + ", ${custom.size} of your own quote" +
                         (if (custom.size == 1) "" else "s") + ", what you wrote in Haven, your reading places and your settings.",
                     style = MaterialTheme.typography.bodyMedium,
                 )
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+                androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Button(onClick = {
                         val day = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(java.util.Date())
                         saveBackup.launch("quotes-on-lock-backup-$day.json")

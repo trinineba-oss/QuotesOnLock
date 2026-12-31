@@ -123,6 +123,8 @@ fun LibraryScreen(onBack: () -> Unit, onOpen: (String) -> Unit) {
     LaunchedEffect(Unit) { refresh++ }
     val recent = remember(refresh) { Reading.recent(prefs) }
     val bookmarks = remember(refresh) { prefs.readerBookmarks }
+    // Two books to a row where the phone is narrow for its type size, so no title breaks mid-word.
+    val across = if (androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp / androidx.compose.ui.platform.LocalDensity.current.fontScale < 330) 2 else 3
     val shelves = remember {
         val built = listOf(
             Shelf("Plato's dialogues", "${runCatching { Plato.dialogues(context).sumOf { it.scenes.size } }.getOrDefault(0)} scenes", 0xFF4A6A8C, "plato"),
@@ -159,11 +161,11 @@ fun LibraryScreen(onBack: () -> Unit, onOpen: (String) -> Unit) {
             }
         }
         item { LibLabel("The shelves") }
-        items(shelves.chunked(3), key = { row -> "s-" + row.first().route }) { row ->
+        items(shelves.chunked(across), key = { row -> "s-" + row.first().route }) { row ->
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 row.forEach { s ->
                     Column(
-                        Modifier.weight(1f).height(110.dp).clip(RoundedCornerShape(12.dp)).background(androidx.compose.ui.graphics.lerp(Color(s.tint), Color(0xFF15181C), 0.38f))
+                        Modifier.weight(1f).height((110 * grown()).dp).clip(RoundedCornerShape(12.dp)).background(androidx.compose.ui.graphics.lerp(Color(s.tint), Color(0xFF15181C), 0.38f))
                             .clickable(onClickLabel = "Open ${s.title}") { onOpen(s.route) }.padding(10.dp),
                         verticalArrangement = Arrangement.Bottom,
                     ) {
@@ -172,7 +174,7 @@ fun LibraryScreen(onBack: () -> Unit, onOpen: (String) -> Unit) {
                         Text(where?.let { "${it.index + 1} of ${it.total}" } ?: s.label, fontSize = 11.sp, color = Color.White.copy(alpha = 0.85f))
                     }
                 }
-                repeat(3 - row.size) { Box(Modifier.weight(1f)) }
+                repeat(across - row.size) { Box(Modifier.weight(1f)) }
             }
         }
         if (bookmarks.isNotEmpty()) {
@@ -474,7 +476,7 @@ private fun BookLinesScreen(book: Book, onBack: () -> Unit, onOpenChapter: (Stri
             }
             items(list, key = { "q-" + it.first.text.hashCode() }) { (q, _) ->
                 Text(
-                    "“${q.text}”", fontFamily = BookSerif, fontSize = 16.sp, lineHeight = 24.sp,
+                    inCurly(q.text), fontFamily = BookSerif, fontSize = 16.sp, lineHeight = 24.sp,
                     modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.8f))
                         .clickable(onClickLabel = "Open this line") { opened = q }.padding(12.dp),
                 )

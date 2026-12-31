@@ -138,41 +138,42 @@ internal fun PutOnPhoneSheet(quote: Quote, theme: AppTheme, prefs: QuotePrefs, c
                 else "The words change with each quote. This picture itself keeps still.",
                 style = MaterialTheme.typography.bodyMedium,
             )
-            if (moving) return@Column Moving(quote, theme, prefs, w, h, low, morning = morning, onMorningOff = {
+            if (moving) Moving(quote, theme, prefs, w, h, low, morning = morning, onMorningOff = {
                 morning = false; scope.launch(Dispatchers.Default) { DailyPicture.turnOff(context) }
-            }) { PutOnPhone.readyToMove(prefs, theme); onLive(); onDismiss(); openWallpaperPicker(context) }
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterHorizontally)) {
-                Screen("Lock screen", lock, { lock = it }, quote, theme, prefs, w, h, DailyPicture.spot(theme, low)) { LockFace(DailyPicture.darkInk(theme)) }
-                Screen("Home screen", home, { home = it }, quote.takeIf { words }, theme, prefs, w, h, PutOnPhone.HOME_SPOT) { HomeFace() }
-            }
-            if (home) Row(Modifier.fillMaxWidth().toggleable(words, role = Role.Switch) { words = it }, verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f).padding(end = 12.dp)) {
-                    Text("The quote on the home screen too", style = MaterialTheme.typography.bodyLarge)
-                    Text("Off leaves only the picture behind your apps", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }) { PutOnPhone.readyToMove(prefs, theme); onLive(); onDismiss(); openWallpaperPicker(context) } else {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterHorizontally)) {
+                    Screen("Lock screen", lock, { lock = it }, quote, theme, prefs, w, h, DailyPicture.spot(theme, low)) { LockFace(DailyPicture.darkInk(theme)) }
+                    Screen("Home screen", home, { home = it }, quote.takeIf { words }, theme, prefs, w, h, PutOnPhone.HOME_SPOT) { HomeFace() }
                 }
-                Switch(checked = words, onCheckedChange = null)
-            }
-            if (lock && cardOn) Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text("The quote card is on too, so your lock screen would show two lines.", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
-                TextButton(onClick = onCardOff) { Text("Turn the card off") }
-            }
-            Text(
-                "It takes the place of the wallpaper you have there. The app can't put that one back, so keep a copy if you'd miss it." +
-                    if (lock && DailyPicture.on(prefs)) " Tomorrow's morning picture will follow it." else if (home && !lock && follows) " Your lock screen has no wallpaper of its own, so it will change too." else "",
-                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Button(
-                enabled = (lock || home) && !busy, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
-                onClick = {
-                    busy = true
-                    scope.launch {
-                        val done = withContext(Dispatchers.Default) { PutOnPhone.put(context, quote, theme, lock, home, words) }
-                        withContext(Dispatchers.Main) { Toast.makeText(context, if (done) "Set on ${PutOnPhone.said(lock, home)}" else "This phone didn't let the app change the wallpaper.", Toast.LENGTH_LONG).show() }
-                        busy = false
-                        if (done) onDismiss()
+                if (home) Row(Modifier.fillMaxWidth().toggleable(words, role = Role.Switch) { words = it }, verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f).padding(end = 12.dp)) {
+                        Text("The quote on the home screen too", style = MaterialTheme.typography.bodyLarge)
+                        Text("Off leaves only the picture behind your apps", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
-                },
-            ) { Text(if (busy) "One moment…" else if (lock || home) "Set on ${PutOnPhone.said(lock, home)}" else "Choose a screen", style = LocalTextStyle.current.copy(shadow = null)) }
+                    Switch(checked = words, onCheckedChange = null)
+                }
+                if (lock && cardOn) Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Text("The quote card is on too, so your lock screen would show two lines.", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+                    TextButton(onClick = onCardOff) { Text("Turn the card off") }
+                }
+                Text(
+                    "It takes the place of the wallpaper you have there. The app can't put that one back, so keep a copy if you'd miss it." +
+                        if (lock && DailyPicture.on(prefs)) " Tomorrow's morning picture will follow it." else if (home && !lock && follows) " Your lock screen has no wallpaper of its own, so it will change too." else "",
+                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Button(
+                    enabled = (lock || home) && !busy, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
+                    onClick = {
+                        busy = true
+                        scope.launch {
+                            val done = withContext(Dispatchers.Default) { PutOnPhone.put(context, quote, theme, lock, home, words) }
+                            withContext(Dispatchers.Main) { Toast.makeText(context, if (done) "Set on ${PutOnPhone.said(lock, home)}" else "This phone didn't let the app change the wallpaper.", Toast.LENGTH_LONG).show() }
+                            busy = false
+                            if (done) onDismiss()
+                        }
+                    },
+                ) { Text(if (busy) "One moment…" else if (lock || home) "Set on ${PutOnPhone.said(lock, home)}" else "Choose a screen", style = LocalTextStyle.current.copy(shadow = null)) }
+            }
         }
     }
 }

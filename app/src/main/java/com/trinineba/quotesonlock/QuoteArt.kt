@@ -60,7 +60,7 @@ internal object QuoteArt {
                 color = authorColor
                 textSize = quotePaint.textSize * 0.82f
             }
-            val q = layout(body ?: "“$text”", quotePaint, textWidth)
+            val q = layout(body ?: inCurly(text), quotePaint, textWidth)
             val a = author?.let { layout("— $it", authorPaint, textWidth) }
             return Block(q, a, q.height + (a?.let { it.height + gap } ?: 0f))
         }

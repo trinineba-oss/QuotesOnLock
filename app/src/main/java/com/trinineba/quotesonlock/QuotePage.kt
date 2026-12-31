@@ -83,7 +83,7 @@ fun QuotePageSheet(
 
     // Every action: along the bottom, or in Simple three of them right under the quote, where they are in sight at once.
     val actions: @Composable () -> Unit = {
-        Row(Modifier.fillMaxWidth().padding(top = 6.dp), horizontalArrangement = Arrangement.SpaceAround) {
+        QuoteActions(Modifier.fillMaxWidth().padding(top = 6.dp)) {
             QuoteAction(
                 if (saved) R.drawable.ic_favorite else R.drawable.ic_favorite_border,
                 if (saved) "Saved" else "Save",
@@ -153,7 +153,7 @@ fun QuotePageSheet(
                             modifier = Modifier.fillMaxWidth(),
                         ) {
                             Column(Modifier.padding(horizontal = 14.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                Text(m.title?.let { "$it. ${m.text}" } ?: "“${m.text}”", fontFamily = BookSerif, fontSize = 15.sp, lineHeight = 21.sp, maxLines = 4, overflow = TextOverflow.Ellipsis)
+                                Text(m.title?.let { "$it. ${m.text}" } ?: inCurly(m.text), fontFamily = BookSerif, fontSize = 15.sp, lineHeight = 21.sp, maxLines = 4, overflow = TextOverflow.Ellipsis)
                                 m.byline?.let { Text("— $it", fontSize = 13.sp, fontFamily = BookSerif, color = MaterialTheme.colorScheme.primary, maxLines = 1, overflow = TextOverflow.Ellipsis) }
                             }
                         }

@@ -196,7 +196,7 @@ private fun PathScreen(path: ReadingPath, prefs: QuotePrefs, onBack: () -> Unit,
                             when {
                                 quote == null -> step.ref
                                 quote.isIdea -> quote.text
-                                else -> "“${quote.text}”"
+                                else -> inCurly(quote.text)
                             },
                             fontFamily = BookSerif,
                             fontSize = if (quote?.isIdea == true) 16.sp else 18.sp,

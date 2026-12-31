@@ -1040,7 +1040,7 @@ fun RitualEditScreen(kind: RitualKind, onBack: () -> Unit, askNotifications: () 
                     } else {
                         Spacer(Modifier.width(96.dp))
                     }
-                    Switch(checked = on, onCheckedChange = { steps[i] = step to it; save() })
+                    Switch(modifier = Modifier.switchFor(step.title, gap = false), checked = on, onCheckedChange = { steps[i] = step to it; save() })
                 }
             }
         }
@@ -1054,7 +1054,7 @@ fun RitualEditScreen(kind: RitualKind, onBack: () -> Unit, askNotifications: () 
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-                Switch(checked = bowl, onCheckedChange = { bowl = it; Rituals.setBowl(prefs, it); if (it) Rituals.ring(context) })
+                Switch(modifier = Modifier.switchFor("A singing bowl"), checked = bowl, onCheckedChange = { bowl = it; Rituals.setBowl(prefs, it); if (it) Rituals.ring(context) })
             }
         }
         item {
@@ -1067,7 +1067,7 @@ fun RitualEditScreen(kind: RitualKind, onBack: () -> Unit, askNotifications: () 
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-                Switch(checked = onToday, onCheckedChange = { onToday = it; Rituals.setOnToday(prefs, it) })
+                Switch(modifier = Modifier.switchFor("Offer it on Today"), checked = onToday, onCheckedChange = { onToday = it; Rituals.setOnToday(prefs, it) })
             }
         }
         item {

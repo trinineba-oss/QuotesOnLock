@@ -158,7 +158,7 @@ object Notes {
             val q = resolve(bundled, ref) ?: return@forEach
             append("\n")
             q.title?.let { append(it).append(": ") }
-            append(if (q.title != null) q.text else "“${q.text}”")
+            append(if (q.title != null) q.text else inCurly(q.text))
             q.byline?.let { append("\n— ").append(it) }
             append("\n")
         }
@@ -244,7 +244,7 @@ fun NotesScreen(onBack: () -> Unit, onOpenAuthor: (String) -> Unit) {
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }
-                        Switch(checked = reflectOn, onCheckedChange = { reflectOn = it; prefs.reflectPrompt = it })
+                        Switch(modifier = Modifier.switchFor("A question under the home-screen quote"), checked = reflectOn, onCheckedChange = { reflectOn = it; prefs.reflectPrompt = it })
                     }
                 }
             }
@@ -493,7 +493,7 @@ private fun NoteEditor(id: Long, prefs: QuotePrefs, bundled: List<Quote>, onBack
                                 } else {
                                     q.title?.let { Text(it, fontFamily = BookSerif, fontWeight = FontWeight.SemiBold) }
                                     Text(
-                                        if (q.title != null) q.text else "“${q.text}”",
+                                        if (q.title != null) q.text else inCurly(q.text),
                                         fontFamily = BookSerif,
                                         style = MaterialTheme.typography.bodyMedium,
                                         maxLines = 6,
@@ -583,7 +583,7 @@ private fun NoteReader(
             }
             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 FilterChip(selected = source == "mix", onClick = { source = "mix" }, label = { Text("Mix") })
-                FilterChip(selected = source == "fav", onClick = { source = "fav" }, label = { Text("Favourites") })
+                FilterChip(selected = source == "fav", onClick = { source = "fav" }, label = { Text("Saved") })
                 if (refs.isNotEmpty()) FilterChip(selected = source == "note", onClick = { source = "note" }, label = { Text("In this note") })
                 Box {
                     val subject = Subject.entries.firstOrNull { "subject:${it.key}" == source }
