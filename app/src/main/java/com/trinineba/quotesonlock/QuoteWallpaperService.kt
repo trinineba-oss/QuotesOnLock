@@ -41,6 +41,9 @@ class QuoteWallpaperService : WallpaperService() {
         /** Where the name of a sight in Deep space is written on the lock screen, down the screen. */
         const val NAME_AT = 0.90f
 
+        /** Before trying again when a frame could not be drawn, in milliseconds. */
+        const val MISSED_MS = 300L
+
         /** Pictures that are themselves wide, which fill a wide screen edge to edge. */
         val FULL_WIDTH = setOf(AppTheme.STARRY, AppTheme.CLOUDS, AppTheme.BLACK, AppTheme.JELLY)
     }
@@ -63,6 +66,7 @@ class QuoteWallpaperService : WallpaperService() {
         private var swirlFailed = false
         private val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
         private val frame = Runnable { draw() }
+        private val canvases = SurfaceCanvases()
 
         // The night skies keep their own places and pace, and come to rest some time after anything happens (see SkyPace).
         private val space by lazy { SpaceArt(this@QuoteWallpaperService) }
@@ -218,9 +222,15 @@ class QuoteWallpaperService : WallpaperService() {
             draw()
         }
 
+        override fun onSurfaceCreated(holder: SurfaceHolder) {
+            super.onSurfaceCreated(holder)
+            canvases.renewed()
+        }
+
         override fun onSurfaceDestroyed(holder: SurfaceHolder) {
             visible = false
             handler.removeCallbacks(frame)
+            canvases.gone()
             super.onSurfaceDestroyed(holder)
         }
 
@@ -263,11 +273,19 @@ class QuoteWallpaperService : WallpaperService() {
         private fun draw() {
             if (width == 0 || height == 0) return
             val holder = surfaceHolder
-            // Hardware canvas for the GPU swirl; fall back to a software canvas if the surface refuses it.
-            val canvas = (if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) runCatching { holder.lockHardwareCanvas() }.getOrNull() else null)
-                ?: runCatching { holder.lockCanvas() }.getOrNull()
-                ?: return
+            val canvas = canvases.lock(
+                usable = { holder.surface?.isValid == true },
+                hardware = { holder.lockHardwareCanvas() },
+                software = { holder.lockCanvas() },
+            )
+            if (canvas == null) {
+                // The surface wasn't ready for this frame: try again shortly, so the picture never stays frozen.
+                handler.removeCallbacks(frame)
+                if (visible && canvases.live) handler.postDelayed(frame, MISSED_MS)
+                return
+            }
             var fading = false
+            val whole = canvas.saveCount
             try {
                 val now = SystemClock.elapsedRealtime()
                 val night = nightNow(now)
@@ -286,8 +304,12 @@ class QuoteWallpaperService : WallpaperService() {
                 val quoted = prefs.showsQuoteOn(theme) && !(onHome() && prefs.wallpaperHome == "none")
                 fading = quoted && drawQuote(canvas)
                 if (mayVisit) { mayVisit = false; inviteVincent(quoted) }
+            } catch (e: Exception) {
+                // One frame that goes wrong must never close the app, which shares this process.
+                android.util.Log.w("QuoteWallpaper", "frame", e)
+                canvas.restoreToCount(whole)
             } finally {
-                holder.unlockCanvasAndPost(canvas)
+                runCatching { holder.unlockCanvasAndPost(canvas) }
             }
             checkColors()
             checkTouch()
