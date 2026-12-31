@@ -240,7 +240,7 @@ fun HelpScreen(
                             value = query,
                             onValueChange = { query = it },
                             singleLine = true,
-                            placeholder = { Text("Search help and settings", maxLines = 1) },
+                            placeholder = { Text("Search help and settings", maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) },
                             leadingIcon = { Icon(painterResource(R.drawable.ic_search), contentDescription = null) },
                             trailingIcon = { if (query.isNotEmpty()) TextButton(onClick = { query = "" }) { Text("Clear") } },
                             shape = RoundedCornerShape(28.dp),
@@ -384,7 +384,7 @@ fun LazyListScope.helpResults(
                     Text(s.title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
                     Text(if (lockOn) "On · " + s.where else "Off · " + s.where, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
-                Switch(checked = lockOn, onCheckedChange = onLock)
+                Switch(modifier = Modifier.switchFor(s.title), checked = lockOn, onCheckedChange = onLock)
             }
         } else {
             HelpRow(s.title, s.where, kind = "Setting") { onRoute(s.route) }
@@ -403,7 +403,7 @@ private fun LockSwitchRow(on: Boolean, onLock: (Boolean) -> Unit) {
             Text("Lock screen quote", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
             Text(if (on) "On" else "Off · turn on to start", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        Switch(checked = on, onCheckedChange = onLock)
+        Switch(modifier = Modifier.switchFor("Lock screen quote"), checked = on, onCheckedChange = onLock)
     }
 }
 

@@ -581,7 +581,7 @@ fun WindDownScreen(repo: QuoteRepository, onBack: () -> Unit) {
                 item {
                     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().clickable { reading = !reading }) {
                         Text("Read passages aloud", style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
-                        androidx.compose.material3.Switch(checked = reading, onCheckedChange = { reading = it })
+                        androidx.compose.material3.Switch(modifier = Modifier.switchFor("Read passages aloud"), checked = reading, onCheckedChange = { reading = it })
                     }
                 }
                 item { Button(onClick = { begin() }, modifier = Modifier.fillMaxWidth().height(52.dp)) { Text("Begin") } }
@@ -591,7 +591,7 @@ fun WindDownScreen(repo: QuoteRepository, onBack: () -> Unit) {
                 if (q != null && speaking == key) {
                     item {
                         Text(
-                            "“" + q.text.replace("\\n", "\n") + "”",
+                            inCurly(q.text.replace("\\n", "\n")),
                             fontFamily = BookSerif,
                             fontSize = 19.sp,
                             lineHeight = 29.sp,

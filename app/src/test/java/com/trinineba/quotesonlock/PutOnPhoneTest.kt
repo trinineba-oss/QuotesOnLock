@@ -141,6 +141,14 @@ class PutOnPhoneTest {
         PutOnPhone.readyToMove(prefs, still); assertFalse(prefs.animateBackground)
     }
 
+    @Test fun goingBackAndForthBetweenStillAndMovingHolds() {
+        rule.setContent { PutOnPhoneSheet(quote, AppTheme.entries.first { it.motionLabel == null }, prefs, cardOn = true, onCardOff = {}) {} }
+        repeat(6) {
+            rule.onNodeWithText("Changing").performClick(); rule.onNodeWithText("Your phone does the rest").assertExists()
+            rule.onNodeWithText("Still picture").performClick(); rule.onNodeWithText("Home screen").assertExists()
+        }
+    }
+
     @Test fun theMorningPictureCanGiveWay() {
         DailyPicture.turnOn(context, AppTheme.EVEY, quote)
         rule.setContent { PutOnPhoneSheet(quote, AppTheme.STARRY, prefs, cardOn = false, onCardOff = {}) {} }

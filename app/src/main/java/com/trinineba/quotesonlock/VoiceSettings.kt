@@ -228,7 +228,7 @@ private fun SwitchRow(title: String, body: String, checked: Boolean, onChange: (
             Text(title, style = MaterialTheme.typography.bodyLarge)
             Text(body, style = MaterialTheme.typography.bodySmall)
         }
-        Switch(checked = checked, onCheckedChange = onChange)
+        Switch(modifier = Modifier.switchFor(title, gap = false), checked = checked, onCheckedChange = onChange)
     }
 }
 

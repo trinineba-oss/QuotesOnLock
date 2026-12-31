@@ -113,7 +113,7 @@ fun CalmWallpaperSettings() {
                     style = androidx.compose.material3.MaterialTheme.typography.bodyMedium,
                     modifier = androidx.compose.ui.Modifier.weight(1f),
                 )
-                androidx.compose.material3.Switch(checked = s.still, onCheckedChange = { CalmScene.save(context, s.copy(still = it)) })
+                androidx.compose.material3.Switch(modifier = androidx.compose.ui.Modifier.switchFor("Keep it still"), checked = s.still, onCheckedChange = { CalmScene.save(context, s.copy(still = it)) })
             }
             // She only belongs to the lake
             if (s.theme == AppTheme.HAVEN) androidx.compose.foundation.layout.Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
@@ -125,7 +125,7 @@ fun CalmWallpaperSettings() {
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-                androidx.compose.material3.Switch(checked = s.evey, onCheckedChange = { CalmScene.save(context, s.copy(evey = it)) })
+                androidx.compose.material3.Switch(modifier = androidx.compose.ui.Modifier.switchFor("Evey by the lake", gap = false), checked = s.evey, onCheckedChange = { CalmScene.save(context, s.copy(evey = it)) })
             }
         }
     }
@@ -183,7 +183,7 @@ fun SolaceSceneSheet(everywhere: Boolean, onEverywhere: (Boolean) -> Unit, onDis
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-                androidx.compose.material3.Switch(checked = everywhere, onCheckedChange = onEverywhere)
+                androidx.compose.material3.Switch(modifier = androidx.compose.ui.Modifier.switchFor("The lake for the whole app", gap = false), checked = everywhere, onCheckedChange = onEverywhere)
             }
             CalmWallpaperSettings()
         }

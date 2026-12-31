@@ -179,7 +179,7 @@ fun QuotePageSheet(
                         modifier = Modifier.fillMaxWidth(),
                     ) {
                         Column(Modifier.padding(horizontal = 14.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                            Text(m.title?.let { "$it. ${m.text}" } ?: "“${m.text}”", fontFamily = BookSerif, fontSize = 15.sp, lineHeight = 21.sp, maxLines = 4, overflow = TextOverflow.Ellipsis)
+                            Text(m.title?.let { "$it. ${m.text}" } ?: inCurly(m.text), fontFamily = BookSerif, fontSize = 15.sp, lineHeight = 21.sp, maxLines = 4, overflow = TextOverflow.Ellipsis)
                             m.byline?.let { Text("— $it", fontSize = 13.sp, fontFamily = BookSerif, color = MaterialTheme.colorScheme.primary, maxLines = 1, overflow = TextOverflow.Ellipsis) }
                         }
                     }

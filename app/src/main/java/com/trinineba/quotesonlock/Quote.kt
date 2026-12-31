@@ -506,7 +506,7 @@ data class Quote(
     val isIdea: Boolean get() = title != null
 
     /** The text as shown: in quotation marks, except an explanation, which is not a quote. */
-    val shownText: String get() = if (explained) text else "\u201C$text\u201D"
+    val shownText: String get() = if (explained) text else inCurly(text)
 
     /** The line under the text: the source, and for an explanation who put the idea forward and when. */
     val byline: String?
@@ -523,4 +523,17 @@ data class Quote(
         if (withByline) byline?.let { append("\n\u2014 ").append(it) }
         brief?.let { append("\n\nIn brief: ").append(it) }
     }
+}
+
+/**
+ * [text] in quotation marks. Marks already inside it become single ones, as in a printed book: “He said, ‘Go.’”
+ * The length is the plain text's plus two, so the words still light up in step as they are read aloud.
+ */
+fun inCurly(text: String): String = buildString(text.length + 2) {
+    append('\u201C')
+    text.forEachIndexed { i, c ->
+        val opens = i == 0 || text[i - 1].isWhitespace() || text[i - 1] in "([\u2014-\u201C\u2018'"
+        append(when (c) { '"' -> if (opens && i < text.lastIndex) '\u2018' else '\u2019'; '\u201C' -> '\u2018'; '\u201D' -> '\u2019'; else -> c })
+    }
+    append('\u201D')
 }

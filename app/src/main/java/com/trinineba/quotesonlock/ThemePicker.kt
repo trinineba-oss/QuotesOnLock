@@ -144,9 +144,9 @@ private fun ThemeTile(option: AppTheme?, selected: Boolean, sameAs: AppTheme?, m
         )
         Text(
             option?.shortLabel ?: (sameAs?.shortLabel ?: "Same"),
-            style = MaterialTheme.typography.labelSmall.copy(shadow = null),
+            style = MaterialTheme.typography.labelSmall.copy(shadow = null, letterSpacing = 0.sp),
             color = if (option != null && light) Color(0xFF2E2012) else Color.White,
-            fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center, maxLines = 1,
+            fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
             modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth()
                 .background(if (option != null && light) Color(0x88FFFFFF) else Color(0x99000000)).padding(vertical = 4.dp),
         )
@@ -356,13 +356,14 @@ fun ThemePicker(
         }
         if (guided && filter == "all") GroupLabel("All ${AppTheme.entries.size} themes", 0, false)
         if (guided && filter == "all") {
-            // Two groups side by side; the one you open shows its themes right under it.
-            ThemeGroups.groups.chunked(2).forEach { pair ->
+            // Two groups side by side (one, where the phone is narrow for its type size); the one you open shows its themes right under it.
+            val across = if (androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp / androidx.compose.ui.platform.LocalDensity.current.fontScale < 380) 1 else 2
+            ThemeGroups.groups.chunked(across).forEach { pair ->
                 Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     pair.forEach { (name, themes) ->
                         Box(Modifier.weight(1f)) { GroupRow(name, themes, name == openGroups) { openGroups = if (openGroups == name) "" else name } }
                     }
-                    if (pair.size == 1) Spacer(Modifier.weight(1f))
+                    if (pair.size < across) Spacer(Modifier.weight(1f))
                 }
                 pair.firstOrNull { it.first == openGroups }?.let { TileRows(it.second, selected, appTheme, ::tap) }
             }

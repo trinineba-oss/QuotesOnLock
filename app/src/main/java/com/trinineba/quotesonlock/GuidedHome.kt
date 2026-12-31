@@ -317,7 +317,7 @@ fun GuidedLibraryScreen(onBack: () -> Unit, onOpen: (String) -> Unit) {
                     Text("A sleep session on Today", style = MaterialTheme.typography.titleSmall)
                     Text("After 9 in the evening, a small card offers one. ✕ hides it for the night.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
-                Switch(checked = tonight, onCheckedChange = { tonight = it; GuidePlays.setTonightOn(context, it) })
+                Switch(modifier = Modifier.switchFor("A sleep session on Today"), checked = tonight, onCheckedChange = { tonight = it; GuidePlays.setTonightOn(context, it) })
             }
         }
     }

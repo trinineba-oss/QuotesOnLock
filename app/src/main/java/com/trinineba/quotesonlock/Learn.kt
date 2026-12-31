@@ -244,7 +244,7 @@ fun LearnScreen(onBack: () -> Unit, onOpenAuthor: (String) -> Unit, onOpenPaths:
         item {
             if (todays != null) {
                 Button(onClick = { view = LearnView.Lesson(todays.ref) }, modifier = Modifier.fillMaxWidth()) {
-                    Text((if (done) "Today's lesson again · " else "Today's lesson · ") + todays.ref + " ›", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text((if (done) "Today's lesson again · " else "Today's lesson · ") + todays.ref + " ›", maxLines = 2, overflow = TextOverflow.Ellipsis, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
                 }
             } else {
                 Text("You have met every lesson so far. More are on the way; reviews carry on.", style = MaterialTheme.typography.bodyMedium)

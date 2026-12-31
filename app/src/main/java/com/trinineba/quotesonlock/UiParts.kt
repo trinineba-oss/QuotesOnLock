@@ -2,6 +2,8 @@ package com.trinineba.quotesonlock
 
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import android.Manifest
 import android.app.WallpaperManager
@@ -547,7 +549,7 @@ internal fun ColorSwatch(label: String, color: Color?, selected: Boolean, onClic
             .clip(CircleShape)
             .background(color ?: MaterialTheme.colorScheme.surfaceVariant)
             .border(if (selected) 3.dp else 1.dp, ring, CircleShape)
-            .clickable(onClickLabel = label, onClick = onClick),
+            .clickable(onClickLabel = label, onClick = onClick).semantics { contentDescription = label; this.selected = selected },
         contentAlignment = Alignment.Center,
     ) {
         if (color == null) Text("A", style = MaterialTheme.typography.labelLarge)
@@ -746,3 +748,9 @@ internal fun Button(
     val row = this
     androidx.compose.material3.ProvideTextStyle(androidx.compose.ui.text.TextStyle(shadow = androidx.compose.ui.graphics.Shadow.None)) { row.content() }
 }
+
+/** A switch beside its words: its name for a screen reader, and a little air between the two ([gap], unless the words leave it). */
+internal fun Modifier.switchFor(title: String, gap: Boolean = true): Modifier = (if (gap) padding(start = 12.dp) else this).semantics { contentDescription = title }
+
+/** Whether this phone's own emoji include [sign]: an older Android would show an empty box instead. */
+internal fun canShow(sign: String): Boolean = android.graphics.Paint().hasGlyph(sign)

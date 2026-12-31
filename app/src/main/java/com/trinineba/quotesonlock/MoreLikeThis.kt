@@ -93,7 +93,7 @@ object MoreLikeThis {
 /** The opening of a match, short enough for a card. */
 private fun cardText(quote: Quote): String {
     val text = quote.title?.let { "$it. ${quote.text}" } ?: quote.text
-    return if (quote.title != null) text else "“$text”"
+    return if (quote.title != null) text else inCurly(text)
 }
 
 @Composable

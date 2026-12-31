@@ -163,7 +163,7 @@ fun ContextListAction(quote: Quote) {
 // ---- Copy and share in one button ---------------------------------------------------------------
 
 internal fun shareText(context: Context, quote: Quote) {
-    val text = if (quote.isIdea) quote.fullText() else "“${quote.text}”" + (quote.byline?.let { " — $it" } ?: "")
+    val text = if (quote.isIdea) quote.fullText() else inCurly(quote.text) + (quote.byline?.let { " — $it" } ?: "")
     val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)
     context.startActivity(Intent.createChooser(send, "Share quote").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
 }
@@ -296,7 +296,7 @@ private fun Voice(author: String, year: String, text: String, onOpenAuthor: (Str
                 color = MaterialTheme.colorScheme.primary,
                 modifier = if (name != null) Modifier.clickable(onClickLabel = "All quotes by $name") { onOpenAuthor(name) } else Modifier,
             )
-            Text("“$text”", fontFamily = BookSerif, fontSize = 18.sp, lineHeight = 26.sp)
+            Text(inCurly(text), fontFamily = BookSerif, fontSize = 18.sp, lineHeight = 26.sp)
             if (author != name) Text(author, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
