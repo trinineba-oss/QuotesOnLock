@@ -75,7 +75,7 @@ class FocusScreenTest {
 
     private fun begin() { compose.mainClock.autoAdvance = false; button("Focus").performClick(); compose.mainClock.advanceTimeByFrame(); compose.mainClock.advanceTimeByFrame() }
 
-    @Test fun focusReadsOnAndLeavesTodayAsItWas() = app(AppTheme.entries.first { it.cardColor != null }, breathed = true) { a ->
+    @Test fun focusReadsOnAndTodayKeepsTheOneYouEndOn() = app(AppTheme.entries.first { it.cardColor != null }, breathed = true) { a ->
         val today = prefs.currentText
         val seen = prefs.seen.size
         begin()
@@ -100,7 +100,7 @@ class FocusScreenTest {
         pass(4500)
         assertFalse("the buttons go away by themselves", has("Leave"))
         compose.mainClock.autoAdvance = true
-        assertEquals("the lock screen's quote is not touched", today, prefs.currentText)
+        assertEquals("nothing changes while it is open", today, prefs.currentText)
         assertTrue(prefs.seen.size > seen)
         a.onActivity { it.onBackPressedDispatcher.onBackPressed() }
         pass(4000)
@@ -108,7 +108,10 @@ class FocusScreenTest {
         assertEquals(1f, Focus.page.floatValue, 0f)
         assertFalse(Backdrop.covered.value)
         assertFalse(Focus.lifting.value)
-        assertEquals(today, prefs.currentText)
+        assertEquals("Today has the quote it ended on", kept.text, prefs.currentText)
+        assertTrue(compose.onAllNodesWithText(kept.text.take(30), substring = true).fetchSemanticsNodes().isNotEmpty())
+        // and going back a quote is back to the one before Focus
+        assertEquals(today, QuoteRepository(context, prefs).previous()?.text)
     }
 
     private fun film(theme: AppTheme, breathed: Boolean, at: List<Int>) = app(theme, breathed) { a ->

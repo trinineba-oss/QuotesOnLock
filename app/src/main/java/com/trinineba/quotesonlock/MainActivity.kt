@@ -954,7 +954,16 @@ private fun QuotesScreen(
     }
     // Focus lies over Today; anything that takes Today away closes it.
     var focusing by rememberSaveable { mutableStateOf(false) }
-    LaunchedEffect(onToday) { if (!onToday) focusing = false }
+    /** The quote Focus ended on is the one on Today and the lock screen from then on. */
+    fun takeFromFocus(q: Quote) {
+        current = repo.show(q)
+        canGoBack = repo.hasPrevious()
+        refreshNotification()
+    }
+    LaunchedEffect(onToday) {
+        // (taken somewhere else in the middle of it, by a reminder or a shortcut)
+        if (!onToday && focusing) { focusing = false; if (FocusWalk.hasBack) FocusWalk.here?.let { takeFromFocus(it) } }
+    }
     // The day's first look at Today: a short reveal of the quote, skipped with a tap.
     var revealing by remember { mutableStateOf<Quote?>(null) }
     LaunchedEffect(onToday, current) {
@@ -1784,7 +1793,7 @@ private fun QuotesScreen(
                             else -> 0
                         }
                         // "Reveal every quote": each new quote comes up word by word; a tap shows it all at once.
-                        val everyReveal = remember(revealMode, quote.text) { revealMode == "every" && DailyReveal.everyQuote(context, prefs) }
+                        val everyReveal = remember(revealMode, quote.text) { revealMode == "every" && quote.text != Focus.brought && DailyReveal.everyQuote(context, prefs) }
                         val reveal = rememberWordReveal(quote.text, quote.shownText.split(' ').size, everyReveal)
                         val revealBase = if (textColor != Color.Unspecified) textColor else androidx.compose.material3.LocalContentColor.current
                         Text(
@@ -1934,12 +1943,14 @@ private fun QuotesScreen(
         if (theme == AppTheme.HAVEN && !TimeOfDay.on.value && CalmScene.settings.value.evey && Folk.shown.value == null) item(key = "home-bank") { Spacer(Modifier.fillMaxWidth().height(FOOT_DP.dp)) }
         item(key = "home-new") {
             var answered by remember { mutableIntStateOf(0) }
-            val thing = remember(answered, favorites.size, favoritesOnly, simple) {
+            val thing = remember(answered, favorites.size, favoritesOnly, simple, collectionRead) {
                 Discovery.noteVisit(prefs)
+                // On an author's birthday the card waits for the collection to be read; the screen never does.
+                var early = false
                 val u = Discovery.usage(context, prefs, favorites.size, favoritesOnly, simple) { name ->
-                    repo.bundled().any { !it.isIdea && authorName(it.author) == name }
+                    if (!collectionRead) { early = true; false } else repo.bundled().any { !it.isIdea && authorName(it.author) == name }
                 }
-                Discovery.choose(u, Discovery.done(prefs), Discovery.todays(prefs))?.also { Discovery.markShown(prefs, it.key, u.day) }
+                if (early) null else Discovery.choose(u, Discovery.done(prefs), Discovery.todays(prefs))?.also { Discovery.markShown(prefs, it.key, u.day) }
             }
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 val update by StoreUpdate.state
@@ -3903,6 +3914,7 @@ private fun QuotesScreen(
             saved = { f -> favorites.any { it.text == f.text } },
             // (without the rating question, which has no place in here)
             onSave = { repo.toggleFavorite(it); refreshFavorites() },
+            onTake = { takeFromFocus(it) },
             onGone = { focusing = false },
         )
     }

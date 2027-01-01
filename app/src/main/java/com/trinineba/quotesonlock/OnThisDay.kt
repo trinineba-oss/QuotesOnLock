@@ -57,7 +57,10 @@ object OnThisDay {
 
     fun key(cal: Calendar): String = String.format(Locale.US, "%02d-%02d", cal.get(Calendar.MONTH) + 1, cal.get(Calendar.DAY_OF_MONTH))
 
-    fun on(context: Context, cal: Calendar = Calendar.getInstance()): List<DayEntry> = index(context)[key(cal)].orEmpty()
+    /** For tests: another day than today. */
+    @Volatile internal var pretend: Calendar? = null
+
+    fun on(context: Context, cal: Calendar = pretend ?: Calendar.getInstance()): List<DayEntry> = index(context)[key(cal)].orEmpty()
 
     fun label(cal: Calendar): String = "${cal.get(Calendar.DAY_OF_MONTH)} " + cal.getDisplayName(Calendar.MONTH, Calendar.LONG, Locale.UK)
 }

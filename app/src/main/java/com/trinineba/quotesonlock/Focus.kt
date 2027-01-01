@@ -94,7 +94,8 @@ import kotlin.math.abs
 
 /*
  * Focus: one quote on a plain page in the theme's own colour, and a swipe to the next. No picture, no sound, no tab
- * bar, nothing counted. It lies over Today and leaves the lock screen's quote as it is.
+ * bar, nothing counted. It lies over Today, and while it is open Today and the lock screen stay as they are; on leaving
+ * they take the quote it ended on.
  *
  * It opens in one of two ways, both silent. The first time each day the picture gathers into a soft circle, takes one
  * breath, and the words come out of it; after that the words simply lift off the card and settle. Leaving plays the
@@ -120,6 +121,9 @@ internal object Focus {
 
     /** The card's own words are hidden, because Focus is drawing them on their way. */
     val lifting = mutableStateOf(false)
+
+    /** The quote Today was last given by Focus: already read, so it is not revealed word by word again. */
+    @Volatile var brought: String? = null
 
     /** How far the picture has moved down, in pixels, to bring its best part to the middle. */
     val drift = mutableFloatStateOf(0f)
@@ -219,10 +223,11 @@ private class FlyingWord(val whole: TextLayoutResult, val toX: Float, val toBase
 private val SIZES = listOf(35, 30, 25, 21, 19, 17)
 
 /**
- * Focus over Today, starting from [start]. [onSave] keeps or lets go of a quote; [onGone] is called once it has closed.
+ * Focus over Today, starting from [start]. [onSave] keeps or lets go of a quote; [onTake] is given the quote it ends on, if that is another than
+ * [start], as it begins to close; [onGone] is called once it has closed.
  */
 @Composable
-internal fun FocusOverlay(theme: AppTheme, start: Quote, repo: QuoteRepository, prefs: QuotePrefs, family: FontFamily, saved: (Quote) -> Boolean, onSave: (Quote) -> Unit, onGone: () -> Unit) {
+internal fun FocusOverlay(theme: AppTheme, start: Quote, repo: QuoteRepository, prefs: QuotePrefs, family: FontFamily, saved: (Quote) -> Boolean, onSave: (Quote) -> Unit, onTake: (Quote) -> Unit, onGone: () -> Unit) {
     val context = LocalContext.current
     val view = LocalView.current
     val scope = rememberCoroutineScope()
@@ -238,7 +243,7 @@ internal fun FocusOverlay(theme: AppTheme, start: Quote, repo: QuoteRepository, 
     var way by remember { mutableStateOf(opening) }
     var open by remember { mutableStateOf(resumed) }
     var leaving by remember { mutableStateOf(false) }
-    val home = remember { if (resumed) null else Focus.card(start.text) }
+    var home by remember { mutableStateOf(if (resumed) null else Focus.card(start.text)) }
 
     val own = remember(theme) { Focus.colours(theme) }
     val scheme = MaterialTheme.colorScheme
@@ -313,8 +318,11 @@ internal fun FocusOverlay(theme: AppTheme, start: Quote, repo: QuoteRepository, 
             Backdrop.covered.value = false
             bars?.show(WindowInsetsCompat.Type.systemBars())
             shift.snapTo(0f); shown.snapTo(1f)
+            // Today has the quote it ended on waiting, and its words go back to their places on the card.
+            if (quote.text != start.text) { Focus.brought = quote.text; onTake(quote); home = null }
             // the quote may have been turned since it was last placed
             withFrameNanos { }
+            if (home == null) for (n in 1..12) { home = Focus.card(quote.text); if (home != null) break; withFrameNanos { } }
             spot?.takeIf { it.isAttached }?.let { laidAt = it.positionInRoot() }
             val moves = Focus.moves(context, prefs)
             val time = when {
@@ -322,7 +330,7 @@ internal fun FocusOverlay(theme: AppTheme, start: Quote, repo: QuoteRepository, 
                 moves && !open && way == FocusOpening.BREATH -> 900
                 moves -> {
                     if (way != FocusOpening.LIFT) { clock.snapTo(FocusOpening.LIFT.seconds); way = FocusOpening.LIFT }
-                    Focus.lifting.value = home != null && home.quote == quote.text
+                    Focus.lifting.value = home?.quote == quote.text
                     (clock.value / 1.5f * 1000).toInt().coerceAtLeast(1)
                 }
                 else -> { clock.snapTo(FocusOpening.PLAIN.seconds); way = FocusOpening.PLAIN; 300 }

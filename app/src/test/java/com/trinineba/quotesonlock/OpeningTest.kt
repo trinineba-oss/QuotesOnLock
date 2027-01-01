@@ -43,7 +43,7 @@ class OpeningTest {
             } else if (!gate.await(60, java.util.concurrent.TimeUnit.SECONDS)) gaveUp = true // (so a screen that waits fails here, and does not stall for ever)
         }
     }
-    @After fun after() { gate.countDown(); QuoteRepository.beforeReading = null; settle() }
+    @After fun after() { gate.countDown(); QuoteRepository.beforeReading = null; OnThisDay.pretend = null; settle() }
 
     /** Waits for whatever is still reading in the background, so it can't fill the collection in the middle of the next test. */
     private fun settle() {
@@ -81,6 +81,18 @@ class OpeningTest {
         assertEquals("the screen waited for the collection at", emptyList<String>(), waits)
         assertTrue("the screen waited until the collection was read", !gaveUp && reader.isAlive)
         gate.countDown(); reader.join(30_000)
+    }
+
+    @Test fun noAuthorsBirthdayHoldsTheScreenUpAndTheCardStillComes() {
+        OnThisDay.pretend = java.util.GregorianCalendar(2027, java.util.Calendar.JANUARY, 1)
+        assertTrue(OnThisDay.on(context).any { it.kind == "b" && it.author.isNotEmpty() })
+        QuotePrefs(context).homeHintSince = System.currentTimeMillis() - 5 * 86_400_000L // not the first day, when no card is offered
+        open(fresh = false)
+        assertEquals("the screen waited for the collection at", emptyList<String>(), waits)
+        assertEquals("nothing is offered in its place meanwhile", null, Discovery.todays(QuotePrefs(context)))
+        gate.countDown()
+        rule.waitUntil(30_000) { shadowOf(Looper.getMainLooper()).idle(); Discovery.todays(QuotePrefs(context)) != null }
+        assertEquals("authorpage", Discovery.todays(QuotePrefs(context))?.second)
     }
 
     @Test fun theWelcomeDoesNotWaitEither() { open(fresh = true); assertEquals("the welcome waited at", emptyList<String>(), waits) }
