@@ -381,8 +381,8 @@ internal object WakeArt {
         k.saved {
             k.op = Op.LIGHTER; k.cap = Paint.Cap.ROUND
             k.ss(hexa(0xffc870, 0.75f * fade)); k.lw = 5f
-            k.beginPath(); k.arc(540f, 952f, 712f, -PIF / 2f, -PIF / 2f + 2f * PIF * draw); k.stroke()
-            val side = 1150f; var x = 540f - side / 2f; var y = 510f
+            k.beginPath(); k.arc(540f, 838f, 627f, -PIF / 2f, -PIF / 2f + 2f * PIF * draw); k.stroke()
+            val side = 1012f; var x = 540f - side / 2f; var y = 449f
             var left = side * 4f * draw
             k.beginPath(); k.moveTo(x, y)
             for ((dx, dy) in listOf(1f to 0f, 0f to 1f, -1f to 0f, 0f to -1f)) {

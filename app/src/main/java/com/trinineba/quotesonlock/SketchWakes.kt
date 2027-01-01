@@ -410,15 +410,15 @@ internal fun rabbitHoleWake(k: Sk, u: Float) {
 /** Baker Street study: a log shifts, the fire flares and sends up a burst of embers. */
 internal fun studyWake(k: Sk, u: Float) {
     val f = wakeFlash(u, 0.05f, 2.4f, 0.2f)
-    wakeLight(k, 290f, 1900f, 520f, 0xff9a40, 0.45f * f)
-    wakeLight(k, 290f, 1930f, 180f, 0xffe0a0, 0.5f * f)
+    wakeLight(k, 290f, 1810f, 520f, 0xff9a40, 0.45f * f)
+    wakeLight(k, 290f, 1840f, 180f, 0xffe0a0, 0.5f * f)
     k.saved {
         k.op = Op.LIGHTER
         for (i in 0 until 26) {
             val q = (u - 0.1f - hashI(i * 3) * 0.6f) / 1.6f
             if (q <= 0f || q >= 1f) continue
             val x = 290f + (hashI(i * 7) - 0.5f) * 200f + sinf(q * 6f + i) * 30f
-            val y = 1930f - q * (380f + hashI(i * 11) * 300f)
+            val y = 1840f - q * (380f + hashI(i * 11) * 300f)
             k.fs(rgba(255, 200, 110, 0.9f * (1f - q))); k.dot(x, y, 3f + hashI(i) * 3f)
         }
     }
@@ -454,7 +454,7 @@ internal fun nightDriveWake(k: Sk, u: Float) {
             for (dx in floatArrayOf(-1f, 1f)) { k.fs(rgba(255, 255, 250, 0.95f)); k.dot(x + dx * s * 1.6f, y, 0.6f + s * 0.5f) }
         }
         val sweep = wakeFlash(u, 1.5f, 2.6f, 0.25f)
-        if (sweep > 0f) wakeSweep(k, u, 1.5f, 2.6f, 0f, 300f, 0f, 480f, 0xfff0d8, 0.35f, 70f, -0.2f)
+        if (sweep > 0f) wakeSweep(k, u, 1.5f, 2.6f, 0f, 300f, 0f, 428f, 0xfff0d8, 0.35f, 70f, -0.2f)
     }
 }
 

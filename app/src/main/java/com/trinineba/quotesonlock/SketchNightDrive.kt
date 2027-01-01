@@ -66,7 +66,9 @@ internal class NightDriveScene : SketchScene() {
         136.7f, 148.7f, 0.00f, 0.7f, 1.47f, 1.21f, 169.8f, 166.8f, 0.74f, 0.7f, 4.54f, 1.67f,
     )
 
-    private val dials = floatArrayOf(190f, 606f, 23f, 258f, 606f, 23f)
+    /** The dashboard and wheel sit this much higher than in the sketch, so the dials show above the app's tab bar. */
+    private val dash = 52f
+    private val dials = floatArrayOf(190f, 586f, 22f, 258f, 586f, 22f)
     private val radio = "FM 98.1 · LATE NIGHT ON THE OPEN ROAD · "
     private val radioPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { textSize = 7.5f; typeface = Typeface.MONOSPACE }
     private val radioW = radioPaint.measureText(radio)
@@ -139,7 +141,7 @@ internal class NightDriveScene : SketchScene() {
         k.saved {
             // The station scrolls on a head-up display in the windscreen, just above the dashboard, so the app's
             // floating tab bar (over the dashboard) never hides it.
-            k.beginPath(); k.rect(30f, 516f, 74f, 13f); k.clip()
+            k.translate(0f, -dash); k.beginPath(); k.rect(30f, 516f, 74f, 13f); k.clip()
             val ro = fmod(t * 12f, radioW)
             k.fs(rgba(120, 220, 230, .18f)); k.text(radio + radio, 32f - ro, 525.4f, 7.5f, Paint.Align.LEFT, Typeface.MONOSPACE)
             k.fs(rgba(130, 230, 240, .6f)); k.text(radio + radio, 32f - ro, 525f, 7.5f, Paint.Align.LEFT, Typeface.MONOSPACE)
@@ -147,6 +149,7 @@ internal class NightDriveScene : SketchScene() {
         // needles: speed holds steady, revs flicker a little
         val nd0 = PIF * .75f + PIF * 1.5f * (.52f + .01f * sinf(t * .3f))
         val nd1 = PIF * .75f + PIF * 1.5f * (.36f + .015f * sinf(t * 1.3f) + .01f * sinf(t * 2.9f))
+        k.save(); k.translate(0f, -dash)
         k.cap = Paint.Cap.ROUND
         for (d in 0 until 2) {
             val dx = dials[d * 3]
@@ -158,12 +161,13 @@ internal class NightDriveScene : SketchScene() {
         }
         // the steering wheel turns gently into each bend
         k.saved {
-            k.translate(224f, 742f); k.rotate((vx - 150f) / 46f * .07f)
+            k.translate(224f, 722f); k.rotate((vx - 150f) / 46f * .07f)
             k.lw = 17f; k.ss(hex(0x121219)); k.beginPath(); k.ellipse(0f, 0f, 122f, 162f, 0f, 0f, TAU); k.stroke()
             k.lw = 2f; k.ss(rgba(170, 175, 220, .30f)); k.beginPath(); k.ellipse(0f, -2f, 128f, 168f, 0f, PIF * 1.2f, PIF * 1.8f); k.stroke()
             k.lw = 1f; k.ss(rgba(255, 170, 100, .18f)); k.beginPath(); k.ellipse(0f, 3f, 114f, 154f, 0f, PIF * 1.3f, PIF * 1.7f); k.stroke()
             k.dash = floatArrayOf(2f, 3f); k.ss(rgba(160, 160, 190, .10f)); k.beginPath(); k.ellipse(0f, 0f, 122f, 162f, 0f, PIF * 1.38f, PIF * 1.62f); k.stroke(); k.dash = null
         }
+        k.restore()
         k.cap = Paint.Cap.BUTT
     }
 
@@ -424,6 +428,7 @@ internal class NightDriveScene : SketchScene() {
         c.beginPath(); c.moveTo(0f, 20f); c.lineTo(12f, 26f); c.lineTo(6f, 560f); c.lineTo(0f, 560f); c.fill()
         c.beginPath(); c.moveTo(MW, 18f); c.lineTo(272f, 24f); c.lineTo(288f, 560f); c.lineTo(MW, 560f); c.fill()
         c.ss(rgba(170, 170, 210, .10f)); c.beginPath(); c.moveTo(12f, 26f); c.lineTo(6f, 560f); c.moveTo(272f, 24f); c.lineTo(288f, 560f); c.stroke()
+        c.save(); c.translate(0f, -dash)
         c.fs(c.lin(0f, 532f, 0f, 562f, 0f to hex(0x15172a), 1f to hex(0x07070d)))
         c.beginPath(); c.moveTo(0f, 548f); c.quadTo(150f, 528f, MW, 546f); c.lineTo(MW, 580f); c.lineTo(0f, 580f); c.fill()
         c.saved {
@@ -431,7 +436,7 @@ internal class NightDriveScene : SketchScene() {
             c.fs(c.rad(205f, 538f, 0f, 70f, 0f to rgba(190, 200, 255, .12f), 1f to rgba(190, 200, 255, 0f))); c.fillRect(120f, 500f, 170f, 80f)
         }
         c.fs(c.lin(0f, 548f, 0f, MH, 0f to hex(0x0e0e15), .3f to hex(0x060609), 1f to hex(0x020203)))
-        c.beginPath(); c.moveTo(0f, 566f); c.lineTo(132f, 562f); c.bezTo(150f, 562f, 152f, 546f, 178f, 545f); c.lineTo(270f, 545f); c.bezTo(292f, 546f, 296f, 556f, MW, 558f); c.lineTo(MW, MH); c.lineTo(0f, MH); c.fill()
+        c.beginPath(); c.moveTo(0f, 566f); c.lineTo(132f, 562f); c.bezTo(150f, 562f, 152f, 546f, 178f, 545f); c.lineTo(270f, 545f); c.bezTo(292f, 546f, 296f, 556f, MW, 558f); c.lineTo(MW, MH + dash); c.lineTo(0f, MH + dash); c.fill()
         c.ss(rgba(160, 165, 210, .16f)); c.lw = 1f
         c.beginPath(); c.moveTo(0f, 566f); c.lineTo(132f, 562f); c.bezTo(150f, 562f, 152f, 546f, 178f, 545f); c.lineTo(270f, 545f); c.bezTo(292f, 546f, 296f, 556f, MW, 558f); c.stroke()
         for (d in 0 until 2) {
@@ -449,8 +454,8 @@ internal class NightDriveScene : SketchScene() {
                 c.line(dx + cosf(a) * (dr - 3f), dy + sinf(a) * (dr - 3f), dx + cosf(a) * r1, dy + sinf(a) * r1)
             }
         }
-        c.fs(rgba(80, 190, 200, .16f)); c.fillRect(38f, 604f, 62f, 13f)
-        c.fs(rgba(255, 255, 255, .035f)); for (i in 0 until 4) c.fillRect(36f, 584f + i * 4f, 66f, 1f)
+        c.fs(rgba(80, 190, 200, .16f)); c.fillRect(38f, 594f, 62f, 11f)
+        c.fs(rgba(255, 255, 255, .035f)); for (i in 0 until 4) c.fillRect(36f, 575f + i * 4f, 66f, 1f)
         c.fs(c.lin(0f, 470f, 0f, 545f, 0f to rgba(255, 190, 130, 0f), 1f to rgba(255, 190, 130, .035f)))
         c.beginPath(); c.moveTo(150f, 545f); c.lineTo(290f, 545f); c.lineTo(270f, 470f); c.lineTo(180f, 470f); c.fill()
         c.cap = Paint.Cap.ROUND
@@ -459,6 +464,7 @@ internal class NightDriveScene : SketchScene() {
             c.lw = .7f; c.ss(rgba(160, 160, 200, .18f)); c.line(wp[0], wp[1] - 1.4f, wp[2], wp[3] - 1.4f)
         }
         c.cap = Paint.Cap.BUTT
+        c.restore()
         c.saved {
             c.translate(230f, 140f); c.rotate(-.5f)
             c.fs(c.lin(-30f, 0f, 30f, 0f, 0f to rgba(200, 205, 255, 0f), .5f to rgba(200, 205, 255, .035f), 1f to rgba(200, 205, 255, 0f))); c.fillRect(-30f, -200f, 60f, 420f)

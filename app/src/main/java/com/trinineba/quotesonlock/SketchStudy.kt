@@ -18,6 +18,10 @@ internal class StudyScene : SketchScene() {
     private val wy0 = 250f
     private val wy1 = 1060f
 
+    // the hearth, the floor and the chair stand high enough to clear the app's tab bar; the chair sits a little further back
+    private val hearth = -70f
+    private val chair = -50f
+
     private var r = Rnd(29)
 
     private fun outside(o: Sk) {
@@ -75,7 +79,7 @@ internal class StudyScene : SketchScene() {
         intArrayOf(rgba(90, 140, 200, .8f), rgba(220, 180, 60, .8f), rgba(170, 60, 60, .8f), rgba(190, 220, 210, .5f)).forEachIndexed { i, col -> k.fs(rgba(200, 220, 220, .4f)); k.fillRect(966f + i * 18f, 1140f, 10f, 62f); k.fs(col); k.fillRect(966f + i * 18f, 1176f, 10f, 26f) }
         // fireplace and mantel, set low so the fire shows below the quote card
         k.saved {
-            k.translate(0f, 20f)
+            k.translate(0f, hearth)
             k.fs(hex(0x2a2420)); k.fillRect(40f, 1520f, 500f, 560f); k.fs(k.lin(0f, 1500f, 0f, 2080f, 0f to hex(0x9a8e7e), 1f to hex(0x6a5e52))); k.fillRect(40f, 1520f, 70f, 560f); k.fillRect(470f, 1520f, 70f, 560f); k.fillRect(40f, 1520f, 500f, 70f)
             k.fs(hex(0xa89c8a)); k.fillRect(10f, 1490f, 560f, 34f); k.fs(rgba(0, 0, 0, .3f)); k.fillRect(10f, 1524f, 560f, 10f)
             k.fs(hex(0x0c0806)); k.beginPath(); k.moveTo(130f, 2080f); k.lineTo(130f, 1700f); k.quadTo(290f, 1600f, 450f, 1700f); k.lineTo(450f, 2080f); k.fill()
@@ -86,10 +90,11 @@ internal class StudyScene : SketchScene() {
             k.ss(hex(0x3a2416)); k.lw = 12f; k.cap = Paint.Cap.ROUND; k.beginPath(); k.moveTo(110f, 1470f); k.quadTo(160f, 1480f, 190f, 1450f); k.stroke(); k.fs(hex(0x3a2416)); k.fillRect(176f, 1430f, 28f, 34f)
             k.fs(hex(0x3a2416)); rrect(k, 380f, 1360f, 60f, 130f, 20f); k.fs(hex(0xe8dcc0)); k.dot(410f, 1400f, 20f)
             // floor and a Persian rug
-            k.fs(k.lin(0f, 2080f, 0f, SH, 0f to hex(0x2a1a10), 1f to hex(0x120a06))); k.fillRect(0f, 2080f, SW, SH - 2080f)
-            k.fs(hex(0x5a1a1e)); k.beginPath(); k.moveTo(140f, 2140f); k.lineTo(1080f, 2140f); k.lineTo(1080f, SH); k.lineTo(40f, SH); k.fill(); k.ss(hex(0xc9a050)); k.lw = 4f; k.line(170f, 2165f, 1080f, 2165f)
+            k.fs(k.lin(0f, 2080f, 0f, SH, 0f to hex(0x2a1a10), 1f to hex(0x120a06))); k.fillRect(0f, 2080f, SW, SH - 2080f - hearth)
+            k.fs(hex(0x5a1a1e)); k.beginPath(); k.moveTo(140f, 2140f); k.lineTo(1080f, 2140f); k.lineTo(1080f, SH - hearth); k.lineTo(40f, SH - hearth); k.fill(); k.ss(hex(0xc9a050)); k.lw = 4f; k.line(170f, 2165f, 1080f, 2165f)
             for (i in 0 until 12) { k.fs(if (i % 2 == 1) hex(0x1e2a4a) else hex(0xc9a050)); k.beginPath(); k.moveTo(220f + i * 80f, 2230f); k.lineTo(250f + i * 80f, 2260f); k.lineTo(220f + i * 80f, 2290f); k.lineTo(190f + i * 80f, 2260f); k.fill() }
             // the armchair, and the violin left on it
+            k.save(); k.translate(0f, chair)
             k.fs(k.lin(600f, 0f, 1060f, 0f, 0f to hex(0x4a1416), 0.5f to hex(0x7a2226), 1f to hex(0x3a0e10)))
             rrect4(k, 640f, 1560f, 400f, 420f, 80f, 80f, 10f, 10f); k.fill(); rrect(k, 590f, 1840f, 110f, 300f, 40f); rrect(k, 990f, 1840f, 90f, 300f, 40f)
             k.fs(hex(0x5a181a)); k.fillRect(680f, 1950f, 340f, 160f); k.fs(hex(0x2a0a0a)); k.fillRect(640f, 2110f, 440f, 30f)
@@ -103,6 +108,7 @@ internal class StudyScene : SketchScene() {
                 k.ss(rgba(230, 220, 200, .6f)); k.lw = 1.2f; var i = -6f; while (i <= 6f) { k.line(i, -240f, i * 1.4f, 120f); i += 4f }
             }
             k.ss(hex(0x3a2010)); k.lw = 6f; k.line(700f, 1900f, 1020f, 2060f)
+            k.restore()
             // a magnifying glass on the mantel
             k.ss(hex(0xb08a3a)); k.lw = 8f; k.beginPath(); k.arc(130f, 1452f, 26f, 0f, 7f); k.stroke(); k.fs(rgba(200, 220, 230, .25f)); k.fill(); k.ss(hex(0x2a1a10)); k.lw = 12f; k.line(150f, 1472f, 196f, 1486f)
         }
@@ -126,7 +132,7 @@ internal class StudyScene : SketchScene() {
         k.draw(rm, 0f, 0f)
         // the fire: layered tongues of flame and rising embers
         k.saved {
-            k.translate(0f, 20f); k.beginPath(); k.moveTo(130f, 2080f); k.lineTo(130f, 1700f); k.quadTo(290f, 1600f, 450f, 1700f); k.lineTo(450f, 2080f); k.clip()
+            k.translate(0f, hearth); k.beginPath(); k.moveTo(130f, 2080f); k.lineTo(130f, 1700f); k.quadTo(290f, 1600f, 450f, 1700f); k.lineTo(450f, 2080f); k.clip()
             k.op = Op.LIGHTER
             for (i in 0 until 16) {
                 val x = 190f + i * 14f
@@ -139,11 +145,11 @@ internal class StudyScene : SketchScene() {
         }
         // the fire lights the room, and pipe smoke curls up from the mantel
         val fl = 0.85f + 0.15f * sinf(t * 6.3f) * sinf(t * 2.9f)
-        k.saved { k.op = Op.LIGHTER; glow(k, 290f, 1920f, 900f * fl, rgb(255, 150, 70), 0.24f); glow(k, 290f, 2120f, 400f * fl, rgb(255, 160, 80), 0.16f) }
+        k.saved { k.op = Op.LIGHTER; glow(k, 290f, 1830f, 900f * fl, rgb(255, 150, 70), 0.24f); glow(k, 290f, 2030f, 400f * fl, rgb(255, 160, 80), 0.16f) }
         for (i in 0 until 10) {
             val p = fmod(t * 0.12f + i / 10f, 1f)
             val x = 200f + sinf(p * 6f + t * 0.5f) * 40f * p
-            val y = 1470f - p * 260f
+            val y = 1380f - p * 260f
             k.fs(rgba(200, 200, 190, 0.05f * sinf(PIF * p))); ell(k, x, y, 14f + p * 50f, 10f + p * 24f, p * 2f)
         }
         // the oil lamp's glow, and bubbles rising in the green flask

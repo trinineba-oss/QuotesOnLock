@@ -156,13 +156,13 @@ internal class ManuscriptScene : SketchScene() {
         k.ss(ink); k.lw = 7f; k.stroke(arch); gold(k, 220f, 1500f, 640f, 28f, t, false); k.ss(ink); k.lw = 7f; k.strokeRect(220f, 1500f, 640f, 28f)
         k.restore()
         // the text block: a decorated initial and lines of script with a red rubric
-        k.save(); k.translate(0f, 232f)
+        k.save(); k.translate(0f, 150f)
         gold(k, 220f, 1580f, 128f, 128f, t, true); k.fs(hex(0x2d4f9a)); k.fillRect(234f, 1594f, 100f, 100f); k.ss(ink); k.lw = 3f; k.strokeRect(220f, 1580f, 128f, 128f)
         k.ss(hex(0xfffaf0)); k.lw = 3f; k.beginPath(); k.arc(284f, 1644f, 30f, 0f, 7f); k.moveTo(254f, 1644f); k.bezTo(270f, 1610f, 300f, 1680f, 314f, 1644f); k.stroke()
         val r2 = Rnd(5)
         var y = 1600f
         var row = 0
-        while (y < 1960f) { // the script stops above the tab bar
+        while (y < 1850f) { // the script stops above the tab bar
             var x = if (y < 1720f) 370f else 230f
             k.fs(if (row == 4) rgba(170, 40, 30, .8f) else rgba(40, 30, 25, .6f))
             while (x < 850f) { val w = 26f + r2.f() * 80f; k.fillRect(x, y, min(w, 860f - x), 8f); x += w + 14f }
@@ -198,8 +198,9 @@ internal class RisoScene : SketchScene() {
             lineTo(SW + 40f, 1600f); close()
         }
     }
-    private val leaf = SPath().apply { moveTo(80f, 2300f); bezTo(80f, 1900f, 300f, 1640f, 560f, 1600f); bezTo(480f, 1800f, 380f, 2100f, 80f, 2300f) }
-    private val leaf2 = SPath().apply { moveTo(1000f, 2300f); bezTo(1000f, 2000f, 860f, 1800f, 640f, 1760f); bezTo(740f, 1960f, 820f, 2140f, 1000f, 2300f) }
+    // both leaves end above the app's tab bar
+    private val leaf = SPath().apply { moveTo(80f, 2000f); bezTo(80f, 1714f, 300f, 1529f, 560f, 1500f); bezTo(480f, 1643f, 380f, 1857f, 80f, 2000f) }
+    private val leaf2 = SPath().apply { moveTo(1000f, 2000f); bezTo(1000f, 1786f, 860f, 1643f, 640f, 1614f); bezTo(740f, 1757f, 820f, 1886f, 1000f, 2000f) }
     override val still = 9f
 
     /** Halftone: dots sized by [dens], on a grid turned by [ang]. */
@@ -264,8 +265,8 @@ internal class RisoScene : SketchScene() {
         }
         // veins knocked out of the leaves
         k.ss(hex(0xf4eddc)); k.lw = 6f; k.cap = Paint.Cap.BUTT
-        k.beginPath(); k.moveTo(80f + mx, 2300f + my); k.quadTo(300f + mx, 1900f + my, 560f + mx, 1600f + my); k.stroke()
-        k.beginPath(); k.moveTo(1000f, 2300f); k.quadTo(820f, 2000f, 640f, 1760f); k.stroke()
+        k.beginPath(); k.moveTo(80f + mx, 2000f + my); k.quadTo(300f + mx, 1714f + my, 560f + mx, 1500f + my); k.stroke()
+        k.beginPath(); k.moveTo(1000f, 2000f); k.quadTo(820f, 1786f, 640f, 1614f); k.stroke()
         k.fs(grain); k.fillRect(0f, 0f, SW, SH); k.fs(paper); k.fillRect(0f, 0f, SW, SH)
     }
 }

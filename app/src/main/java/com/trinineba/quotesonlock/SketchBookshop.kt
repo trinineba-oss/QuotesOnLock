@@ -21,6 +21,9 @@ internal class BookshopScene : SketchScene() {
     private val wy1 = 1520f
     private val pal = intArrayOf(hex(0x7a2a24), hex(0x2a5a40), hex(0x2a3a6a), hex(0x8a6a2a), hex(0x6a3a1a), hex(0x4a2a5a), hex(0xa0522d), hex(0x2f4f4f), hex(0xb08a3a))
 
+    /** Where the shop meets the street: high enough that the sign, the bay tree and passers-by clear the app's tab bar. */
+    private val street = 1900f
+
     private var r = Rnd(4)
 
     private fun back(k: Sk) {
@@ -65,10 +68,10 @@ internal class BookshopScene : SketchScene() {
             f.fs(hex(0x2e2c34)); f.fillRect(x - 12f, 108f, 224f, 14f); f.fillRect(x - 20f, 418f, 240f, 18f); f.fillRect(x - 12f, 108f, 12f, 320f); f.fillRect(x + 200f, 108f, 12f, 320f); f.fillRect(x + 96f, 120f, 8f, 300f); f.fillRect(x, 262f, 200f, 8f)
         }
         // painted shop front
-        f.fs(f.lin(0f, 0f, SW, 0f, 0f to hex(0x17402f), 0.5f to hex(0x22573f), 1f to hex(0x17402f))); f.fillRect(70f, 540f, SW - 140f, 1510f)
-        f.fs(hex(0x0a1c16)); f.fillRect(54f, 526f, SW - 108f, 22f); f.fillRect(70f, 560f, SW - 140f, 30f); f.fillRect(70f, 1980f, SW - 140f, 70f)
-        f.fs(hex(0x123426)); f.fillRect(90f, 1520f, SW - 180f, 470f)
-        f.ss(rgba(201, 165, 90, .35f)); f.lw = 3f; for (i in 0 until 3) f.strokeRect(130f + i * 280f, 1580f, 240f, 340f)
+        f.fs(f.lin(0f, 0f, SW, 0f, 0f to hex(0x17402f), 0.5f to hex(0x22573f), 1f to hex(0x17402f))); f.fillRect(70f, 540f, SW - 140f, street - 540f)
+        f.fs(hex(0x0a1c16)); f.fillRect(54f, 526f, SW - 108f, 22f); f.fillRect(70f, 560f, SW - 140f, 30f); f.fillRect(70f, street - 70f, SW - 140f, 70f)
+        f.fs(hex(0x123426)); f.fillRect(90f, 1520f, SW - 180f, street - 60f - 1520f)
+        f.ss(rgba(201, 165, 90, .35f)); f.lw = 3f; for (i in 0 until 3) f.strokeRect(130f + i * 280f, 1572f, 240f, 224f)
         f.clearRect(wx0, wy0, wx1 - wx0, wy1 - wy0)
         f.fs(hex(0x0d241c)); f.fillRect(wx0 - 24f, wy0 - 24f, wx1 - wx0 + 48f, 24f); f.fillRect(wx0 - 24f, wy1, wx1 - wx0 + 48f, 24f); f.fillRect(wx0 - 24f, wy0, 24f, wy1 - wy0); f.fillRect(wx1, wy0, 24f, wy1 - wy0)
         f.fillRect(wx0 + (wx1 - wx0) / 3f - 6f, wy0, 12f, wy1 - wy0); f.fillRect(wx0 + (wx1 - wx0) * 2f / 3f - 6f, wy0, 12f, wy1 - wy0); f.fillRect(wx0, wy0 + 300f, wx1 - wx0, 12f)
@@ -88,9 +91,10 @@ internal class BookshopScene : SketchScene() {
         f.fs(hex(0x111111)); f.beginPath(); f.moveTo(0f, 870f); f.lineTo(60f, 870f); f.lineTo(52f, 840f); f.lineTo(8f, 840f); f.fill(); f.fillRect(4f, 870f, 52f, 8f); f.fillRect(4f, 960f, 52f, 10f)
         f.fs(rgba(255, 200, 120, .9f)); f.fillRect(10f, 878f, 40f, 82f); f.fs(hex(0x111111)); f.fillRect(27f, 878f, 6f, 82f)
         // wet cobbles
-        f.fs(f.lin(0f, 2050f, 0f, SH, 0f to hex(0x1a1a22), 1f to hex(0x0a0a10))); f.fillRect(0f, 2050f, SW, SH - 2050f)
-        run { var y = 2060f; var rw = 0; while (y < SH) { var x = -(rw % 2) * 40f; while (x < SW) { f.fs(rgba(120, 110, 120, 0.08f + r.f() * 0.08f)); ell(f, x, y, 36f + rw * 2f, 13f + rw); x += 80f + rw * 4f }; y += 34f + rw * 3f; rw++ } }
+        f.fs(f.lin(0f, street, 0f, SH, 0f to hex(0x1a1a22), 1f to hex(0x0a0a10))); f.fillRect(0f, street, SW, SH - street)
+        run { var y = street + 10f; var rw = 0; while (y < SH) { var x = -(rw % 2) * 40f; while (x < SW) { f.fs(rgba(120, 110, 120, 0.08f + r.f() * 0.08f)); ell(f, x, y, 36f + rw * 2f, 13f + rw); x += 80f + rw * 4f }; y += 34f + rw * 3f; rw++ } }
         // a chalkboard sign on the pavement and a potted bay tree by the door
+        f.save(); f.translate(0f, -170f)
         f.fs(hex(0x5a3a20)); f.beginPath(); f.moveTo(170f, 2160f); f.lineTo(250f, 1830f); f.lineTo(330f, 2160f); f.lineTo(312f, 2160f); f.lineTo(250f, 1880f); f.lineTo(188f, 2160f); f.fill()
         f.fs(hex(0x1e2420)); f.beginPath(); f.moveTo(196f, 2120f); f.lineTo(250f, 1880f); f.lineTo(304f, 2120f); f.fill(); f.fs(hex(0x5a3a20)); f.fillRect(176f, 2110f, 148f, 14f); f.fillRect(196f, 1860f, 108f, 20f)
         f.fs(hex(0x5a3a20)); f.fillRect(180f, 1850f, 140f, 280f); f.fs(hex(0x20261f)); f.fillRect(194f, 1864f, 112f, 252f)
@@ -102,6 +106,7 @@ internal class BookshopScene : SketchScene() {
             val rr = kotlin.math.sqrt(r.f()) * 90f
             f.fs(rgbf(30f + r.f() * 30f, 70f + r.f() * 40f, 40f + r.f() * 20f)); ell(f, 930f + cosf(a) * rr, 1850f + sinf(a) * rr * 0.9f, 16f, 9f, a)
         }
+        f.restore()
     }
 
     override fun draw(k: Sk, t: Float) {
@@ -123,7 +128,7 @@ internal class BookshopScene : SketchScene() {
         // warm light spilling on the wet street, broken by ripples
         k.saved {
             k.op = Op.LIGHTER
-            for (i in 0 until 26) { val y = 2070f + i * 10f; val wob = sinf(t * 2f + i * 1.7f) * 10f; k.fs(rgba(255, 180, 100, 0.16f * (1f - i / 26f))); k.fillRect(wx0 + 30f + wob, y, wx1 - wx0 - 60f - wob, 5f) }
+            for (i in 0 until 26) { val y = street + 20f + i * 10f; val wob = sinf(t * 2f + i * 1.7f) * 10f; k.fs(rgba(255, 180, 100, 0.16f * (1f - i / 26f))); k.fillRect(wx0 + 30f + wob, y, wx1 - wx0 - 60f - wob, 5f) }
         }
         k.saved { k.op = Op.LIGHTER; glow(k, 30f, 920f, 320f, rgb(255, 190, 110), 0.35f + 0.05f * sinf(t * 6f) * sinf(t * 2.7f)) }
         // drips running off the awning's edge
@@ -142,7 +147,7 @@ internal class BookshopScene : SketchScene() {
         val rr = Rnd(12)
         for (i in 0 until 24) {
             val x = rr.f() * SW
-            val y = 2080f + rr.f() * 250f
+            val y = street + 30f + rr.f() * 400f
             val p = fmod(t * 1.6f + rr.f(), 1f)
             k.alpha = 1f - p; k.beginPath(); k.ellipse(x, y, 4f + p * 26f, 1.5f + p * 7f, 0f, 0f, 7f); k.stroke()
         }
@@ -157,7 +162,7 @@ internal class BookshopScene : SketchScene() {
         val x = lerp(-160f, SW + 160f, q / 10f)
         val st = sinf(q * 7f)
         val bob = abs(cosf(q * 7f)) * 6f
-        val y = 2290f
+        val y = street + 96f
         k.saved {
             k.translate(x, y - bob); k.fs(hex(0x0c0c12)); k.ss(hex(0x0c0c12)); k.cap = Paint.Cap.ROUND
             k.lw = 22f; k.beginPath(); k.moveTo(0f, -150f); k.lineTo(st * 34f, 0f); k.moveTo(0f, -150f); k.lineTo(-st * 34f, 0f); k.stroke()
