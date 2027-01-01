@@ -144,6 +144,11 @@ F|Notes & journal|Notes on quotes, and a journal|browse:notes|Yours › Notes & 
 H|Haven
 F|Guided sessions|Calm, sleep and hard moments, read aloud|tool:guided|Haven › Practices|Haven, For right now
 F|Sleep|Sessions, wind-down and sounds, on one page|tool:sleephub|Haven's shortcuts, and Today in the evening
+F|Sleep better|Three weeks, one small change at a time|tool:sleepbetter|Haven › Sleep
+F|One small step|Something small to do, when you're ready|tool:smallstep|Haven, under the check-in
+F|Work through a problem|Name it, list anything, try one|tool:problem|Haven › Put the worry down
+F|Say what you need|Ask for something, or say no|tool:sayit|Haven, under the check-in
+F|Change a bad dream|Picture a new version, in the daytime|tool:dream|Haven › Sleep
 F|Put the worry down|Write it down, look at it later|tool:worry|Haven › Tools › Quick tools|Haven › All tools › Quick tools
 F|Unstuck|When you can't start|tool:unstuck|Haven › Tools|Haven › All tools
 F|Words to stand on|Affirmations from real lines|tool:affirm|Haven › Tools|Haven › All tools
@@ -263,6 +268,24 @@ N|Sleep screen shows a dim quote that slowly fades to black while it plays.
 P|The bedtime guided sessions end by letting their sound fade away over ten minutes.
 GO|Sounds|tool:sounds
 R|guided,rituals
+
+A|sleepbetter|solace|Sleep better, in three weeks|One small change at a time|sleep better course insomnia awake nights cbt get up time morning note nightmare bad dream sit up
+P|Haven › Sleep › Sleep better is a course of six small changes, a few nights for each. It starts with one time to get up.
+P|In the morning, three taps say how the night was. After two weeks you can see your nights together. Miss some, and you carry on from where you are.
+P|It asks first whether you have a condition that needs a doctor's advice before changing your sleep. Your answer isn't saved.
+P|It's based on methods tested in clinical trials, without the part that cuts time in bed. If sleep is still hard after three weeks, ask a doctor about CBT for insomnia.
+P|Change a bad dream, at the foot of the Sleep page, is for a dream that keeps coming back. It isn't for one that replays something that happened.
+GO|Sleep better|tool:sleepbetter
+R|sleep,smallstep
+
+A|smallstep|solace|Small steps, worries and hard words|For low days, problems and things to say|small step low sad walk problem worry solve plan say no ask need assertive boundary lock screen
+P|One small step is under "How are you right now?" when you pick Sad, Lonely, Numb, Overwhelmed or Grieving. Choose something small and what you'll do it after. It can show on your lock screen for the day, if you turn that on.
+P|In the evening, Close the day asks how it was. If you didn't get to it, you can keep it for tomorrow, make it smaller or let it go. Nothing is counted.
+P|Put a worry down and Haven asks whether there's something you can do about it. If there is, you list anything you could try and take one.
+P|Say what you need puts three short lines together into words you can send or keep. It's under the check-in for Angry, Lonely and Stressed about work.
+GO|One small step|tool:smallstep
+GO|Say what you need|tool:sayit
+R|sleepbetter,toomuch
 
 A|guided|solace|Guided sessions read aloud|Short or long, with a sound under them|guided meditation session read aloud listen relax sleep body scan voice
 P|Haven › Practices has sessions read aloud in a calm voice: for sleep, worry, kindness, the body and the morning. Each comes short or long, with a gentle sound under it.

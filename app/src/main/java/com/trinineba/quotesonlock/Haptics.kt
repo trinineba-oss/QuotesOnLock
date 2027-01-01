@@ -32,4 +32,15 @@ object Haptics {
             }
         }
     }
+
+    /** One soft buzz asked for some minutes ago. It counts as an alarm, so it comes even with the screen off. */
+    fun nudge(context: Context) {
+        val v = vibrator(context) ?: return
+        if (!v.hasVibrator()) return
+        val effect = VibrationEffect.createWaveform(longArrayOf(0, 350, 250, 350), -1)
+        runCatching {
+            if (Build.VERSION.SDK_INT >= 33) v.vibrate(effect, android.os.VibrationAttributes.createForUsage(android.os.VibrationAttributes.USAGE_ALARM))
+            else @Suppress("DEPRECATION") v.vibrate(effect, AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM).build())
+        }
+    }
 }

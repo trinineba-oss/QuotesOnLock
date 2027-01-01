@@ -1,6 +1,6 @@
 # Quotes on Lock: privacy policy
 
-*Last updated: 27 December 2026*
+*Last updated: 1 January 2027*
 
 Quotes on Lock is a reading and quiet-moments app: quotes on your lock screen, books and essays to read, and calm tools such as breathing, sounds and guided sessions. It is built to keep everything on your phone.
 
@@ -21,7 +21,7 @@ To work, the app keeps these on your phone only, in its private storage:
 - your settings (theme, schedule, which authors and themes are on, and what you said you'd like more of);
 - the quotes you save as favourites, your collections and your own quotes;
 - notes, journal entries and reflections you write;
-- what you write in Haven's tools (worries put down for later, your lifeline letter, thought records);
+- what you write or note in Haven's tools (worries put down for later and your plans for them, your lifeline letter, kept thoughts, today's small step, the new version of a dream, and how your nights were if you take the Sleep better course);
 - a short private record of which calm tools you used and whether they helped, shown back to you as "What helps you" (over the last 30 days);
 - your reading places and bookmarks;
 - a short private record of which parts of the app you have opened, which days in the last two weeks you came back to something you're partway through, and how often you visit in the morning or evening, so the app can offer to carry on where you left off and suggest things you haven't tried yet;
@@ -38,12 +38,12 @@ Uninstalling the app deletes everything it kept.
 
 ## Permissions
 
-- **Notifications:** to show the quote on your lock screen, the optional daily quote and morning affirmation, and the controls while sounds play.
+- **Notifications:** to show the quote on your lock screen, the optional daily quote, morning affirmation, reminders and sleep note, your small step for the day if you ask for it there, and the controls while sounds play.
 - **Run at startup:** to put the lock-screen quote back after the phone restarts or the app is updated.
 - **Set wallpaper:** to put the morning picture on your lock screen, only if you turn it on. The app can't see or save the wallpaper it replaces.
 - **Foreground service (media playback):** so calm sounds keep playing with the screen off.
 - **Audio settings:** to soften the music in a sound mix while you listen. It gives no access to the microphone, and the app has none.
-- **Vibration:** for the gentle pulse in the breathing exercises.
+- **Vibration:** for the gentle pulse in the breathing exercises, and one soft buzz during a walk or a quiet few minutes.
 
 ## Reading aloud
 

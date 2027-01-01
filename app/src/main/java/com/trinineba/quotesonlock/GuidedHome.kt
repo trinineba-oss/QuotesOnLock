@@ -515,6 +515,9 @@ fun SleepHubScreen(prefs: QuotePrefs, onBack: () -> Unit, onTool: (String) -> Un
                 )
             }
         }
+        item(key = "sl-better") {
+            ToolRow(R.drawable.ic_bedtime, "Sleep better", remember { sleepBetterLine(prefs) }) { onTool("sleepbetter") }
+        }
         item(key = "sl-close") {
             ToolRow(R.drawable.ic_bedtime, if (closed) "Close the day ✓" else "Close the day", if (closed) "Done for today" else "A sound, a look back, an affirmation") { onTool("ritual:evening") }
         }
@@ -531,6 +534,9 @@ fun SleepHubScreen(prefs: QuotePrefs, onBack: () -> Unit, onTool: (String) -> Un
         }
         item(key = "sl-sounds") {
             ToolRow(R.drawable.ic_graphic_eq, "Sounds until I sleep", "Rain, sea, fire · they fade out on their own") { onTool("sounds") }
+        }
+        item(key = "sl-dream") {
+            ToolRow(R.drawable.ic_edit, "Change a bad dream", "For one that keeps coming back · in the daytime") { onTool("dream") }
         }
     }
 }

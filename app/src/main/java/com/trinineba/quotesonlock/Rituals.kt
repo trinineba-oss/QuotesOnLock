@@ -596,8 +596,8 @@ fun RitualScreen(
                     step == RitualStep.SIGHS -> BreathStep(sigh = true) { next() }
                     step == RitualStep.INTENTION -> IntentionStep(prefs) { next() }
                     step == RitualStep.CHECKIN -> CheckInStep(prefs) { next() }
-                    step == RitualStep.LOOKBACK && Rituals.isSunday(Rituals.today(kind)) -> WeekStep(prefs) { next() }
-                    step == RitualStep.LOOKBACK -> LookBackStep(prefs) { next() }
+                    step == RitualStep.LOOKBACK && Rituals.isSunday(Rituals.today(kind)) -> StepLookBack(prefs, { f, c -> StepFrame(f, c) }) { WeekStep(prefs) { next() } }
+                    step == RitualStep.LOOKBACK -> StepLookBack(prefs, { f, c -> StepFrame(f, c) }) { LookBackStep(prefs) { next() } }
                     step == RitualStep.SOUND -> SoundStep(prefs) { next() }
                     else -> LaunchedEffect(step) { next() }
                 }

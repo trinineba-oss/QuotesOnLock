@@ -165,6 +165,12 @@ object CalmLog {
             "winddown" -> "Wind down"
             "sleephub" -> "All sleep options"
             "lifeline" -> "My lifeline"
+            "smallstep", "walk" -> "One small step"
+            "sleepbetter", "sleepmorning" -> "Sleep better"
+            "situp" -> "Sit up for a while"
+            "problem" -> "Work through a problem"
+            "sayit" -> "Say what you need"
+            "dream" -> "Change a bad dream"
             else -> tool
         }
     }
@@ -187,12 +193,12 @@ object CalmLog {
             Feeling.ANXIOUS -> listOf("guide:breathing", "breathe", "guide:wave", "guide:safeplace", "ground", "guide:tension")
             Feeling.SAD -> listOf("guide:compassion", "guide:kindness", "guide:gratitude", "words", "guide:breathing", "sounds")
             Feeling.GRIEVING -> listOf("words", "guide:compassion", "guide:kindness", "sounds", "guide:breathing")
-            Feeling.LONELY -> listOf("guide:kindness", "guide:compassion", "words", "lifeline", "sounds")
+            Feeling.LONELY -> listOf("guide:kindness", "guide:compassion", "words", "lifeline", "sayit", "sounds")
             Feeling.OVERWHELMED -> listOf("guide:breathing", "guide:worry", "guide:wave", "guide:mountain", "ground", "guide:leaves", "guide:tension", "breathe")
-            Feeling.ANGRY -> listOf("breathe", "guide:wave", "guide:tension", "guide:walking", "reframe")
+            Feeling.ANGRY -> listOf("breathe", "guide:wave", "guide:tension", "guide:walking", "reframe", "sayit")
             Feeling.NUMB -> listOf("ground", "guide:walking", "guide:bodyscan", "sounds", "words")
             Feeling.SLEEP -> listOf("winddown", "sleephub", "guide:sleep", "guide:countdown", "guide:backtosleep", "guide:bodyscan", "sounds")
-            Feeling.WORK -> listOf("guide:worry", "guide:breathing", "breathe", "guide:bignerves", "guide:tension", "sounds")
+            Feeling.WORK -> listOf("guide:worry", "guide:breathing", "breathe", "guide:bignerves", "guide:tension", "problem", "sayit", "sounds")
             null -> listOf("sounds", "guide:morning", "guide:gratitude", "guide:bodyscan", "guide:leaves", "guide:breathing", "winddown")
         }
         val log = entries(context).filter { feeling == null || it.feeling == feeling.key }
@@ -270,6 +276,7 @@ fun CheckInCard(short: Boolean = false, onOpen: (String) -> Unit, onWords: (Feel
                     TextButton(onClick = { if (t == "words") feeling?.let(onWords) else onOpen(t) }) { Text(suggestionName(context, t, feeling)) }
                 }
             }
+            if (feeling in STEP_FEELINGS) SmallStepRow(onOpen)
             feeling?.let { f -> FeelingWords(f, linesFor) { onWords(f) } }
         }
     }
@@ -297,6 +304,9 @@ private fun FeelingWords(feeling: Feeling, linesFor: (Feeling) -> List<Quote>, o
         }
     }
 }
+
+/** Feelings that often take the will to do things with them: one small step is offered under the suggestions. */
+private val STEP_FEELINGS = setOf(Feeling.SAD, Feeling.LONELY, Feeling.NUMB, Feeling.OVERWHELMED, Feeling.GRIEVING)
 
 private val FEW_FEELINGS = listOf(Feeling.ANXIOUS, Feeling.SAD, Feeling.OVERWHELMED, Feeling.SLEEP)
 
@@ -326,6 +336,8 @@ private fun suggestionWhy(tool: String): String = when (tool) {
     "sleephub" -> "Sessions, wind-down and sounds, on one page"
     "words" -> "Lines chosen for this feeling"
     "lifeline" -> "Your letter, kept thoughts, what helps"
+    "sayit" -> "Ask for something, or say no"
+    "problem" -> "Name it, list anything, try one"
     else -> ""
 }
 
@@ -689,10 +701,22 @@ fun FeelNowDialog(tool: String, onDone: () -> Unit) {
 fun WhatHelpsCard() {
     val context = LocalContext.current
     val rows = remember { CalmLog.helped(context) }
-    if (rows.sumOf { it.third } < 3) return
+    val prefs = remember { QuotePrefs(context) }
+    var steps by remember { mutableStateOf(SmallStep.kept(prefs).takeLast(3).reversed()) }
+    val rated = rows.sumOf { it.third } >= 3
+    if (!rated && steps.isEmpty()) return
     SettingsCard("What helps you") {
-        Text("Over the last 30 days. Kept only on this phone, and in your backups.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        rows.take(5).forEach { (tool, better, all) ->
+        steps.forEach { s ->
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(s, style = MaterialTheme.typography.bodyMedium)
+                    Text("Went better than you expected", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                TextButton(onClick = { SmallStep.unkeep(prefs, s); steps = SmallStep.kept(prefs).takeLast(3).reversed() }) { Text("✕", modifier = Modifier.says("Take $s off this list")) }
+            }
+        }
+        if (rated) Text("Over the last 30 days. Kept only on this phone, and in your backups.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        if (rated) rows.take(5).forEach { (tool, better, all) ->
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(CalmLog.name(context, tool), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
                 Box(Modifier.width(90.dp).height(6.dp).clip(CircleShape).background(MaterialTheme.colorScheme.surfaceVariant)) {

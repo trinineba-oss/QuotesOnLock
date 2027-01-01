@@ -23,6 +23,8 @@ object QuoteNotifier {
         val appContext = context.applicationContext
         // While paused the lock-screen quote steps aside; Resume (or the pause running out) brings it back.
         if (Pause.active(appContext)) { cancel(appContext); return }
+        // A small step someone asked to see today takes the quote's place until it is done or sent back.
+        if (SmallStep.onLock(QuotePrefs(appContext)) != null) { showStep(appContext); return }
         ensureChannel(appContext)
         val manager = NotificationManagerCompat.from(appContext)
         if (!manager.areNotificationsEnabled()) return
@@ -107,6 +109,49 @@ object QuoteNotifier {
         manager.notify(NOTIFICATION_ID, builder.build())
     }
 
+    /** Today's small step in the quote's place, with "I did it" and "Show my quote". */
+    @SuppressLint("MissingPermission") // guarded by areNotificationsEnabled()
+    fun showStep(context: Context) {
+        val app = context.applicationContext
+        val prefs = QuotePrefs(app)
+        val step = SmallStep.onLock(prefs) ?: return
+        ensureChannel(app)
+        val manager = NotificationManagerCompat.from(app)
+        if (!manager.areNotificationsEnabled()) return
+        val open = PendingIntent.getActivity(
+            app, 32,
+            Intent(app, MainActivity::class.java).putExtra(MainActivity.EXTRA_OPEN_TOOL, "smallstep").addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+        )
+        fun tap(code: Int, action: String) = PendingIntent.getBroadcast(
+            app, code, Intent(app, SmallStepReceiver::class.java).setAction(action), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+        )
+        // Shown as it was written, without quotation marks.
+        val words = Quote(step.sentence, "My small step today", explained = true)
+        val style = prefs.style
+        val theme = prefs.lockTheme ?: prefs.theme
+        val feather = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) CardFit.feather(prefs.cardSoftness) else 0
+        val card = CardFit.fit(app, words.text, words.byline, style, theme.notificationFrame != null, feather)
+        val views = listOf(false, true).map { quoteView(app, words, style, theme, card, 0, open, expanded = it, sign = "") }
+        manager.notify(
+            NOTIFICATION_ID,
+            NotificationCompat.Builder(app, CHANNEL_ID)
+                .setSmallIcon(R.drawable.ic_quote)
+                .setContentTitle("My small step today")
+                .setContentText(step.sentence)
+                .setStyle(NotificationCompat.DecoratedCustomViewStyle())
+                .setCustomContentView(views[0])
+                .setCustomBigContentView(views[1])
+                .setContentIntent(open)
+                .setOngoing(true).setOnlyAlertOnce(true).setShowWhen(false)
+                .setPriority(NotificationCompat.PRIORITY_LOW)
+                .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
+                .addAction(0, "I did it", tap(33, SmallStepReceiver.DID))
+                .addAction(0, "Show my quote", tap(34, SmallStepReceiver.QUOTE))
+                .build(),
+        )
+    }
+
     /** Custom layout so the user's font, size and color apply; the system still draws the background. */
     private fun quoteView(
         context: Context,
@@ -117,10 +162,11 @@ object QuoteNotifier {
         part: Int,
         nextPart: PendingIntent,
         expanded: Boolean,
+        sign: String = "\u2014 ",
     ): RemoteViews {
         val views = RemoteViews(context.packageName, style.font.layout)
         val text = quote.fullText(withByline = false)
-        val author = quote.byline?.let { "\u2014 $it" }
+        val author = quote.byline?.let { sign + it }
 
         if (expanded) {
             val parts = card.parts
@@ -146,7 +192,7 @@ object QuoteNotifier {
         } else {
             // The collapsed area is short, so the author shares the text and the size is capped.
             val short = quote.title?.let { "$it: ${quote.shownText}" } ?: quote.shownText
-            views.setTextViewText(R.id.quote_text, if (author != null) "$short $author" else short)
+            views.setTextViewText(R.id.quote_text, if (author != null && sign.isNotEmpty()) "$short $author" else short)
             views.setInt(R.id.quote_text, "setMaxLines", 2)
             views.setViewVisibility(R.id.quote_author, View.GONE)
         }

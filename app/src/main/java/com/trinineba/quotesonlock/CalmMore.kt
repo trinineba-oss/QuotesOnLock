@@ -405,7 +405,8 @@ private fun Modifier.androidxShadow(): Modifier = this.shadow(16.dp, RoundedCorn
 // Put the worry down: write worries down, and come back to them at a worry time.
 // ---------------------------------------------------------------------------------------------
 
-class Worry(val id: Long, val text: String)
+/** [plan] is what someone decided to do about it, if they worked it through. */
+class Worry(val id: Long, val text: String, val plan: String = "")
 
 /** The worries kept for later, and the optional daily reminder at the worry time. Nothing leaves the phone. */
 object Worries {
@@ -415,16 +416,18 @@ object Worries {
 
     fun all(prefs: QuotePrefs): List<Worry> = runCatching {
         val a = JSONArray(prefs.worries ?: "[]")
-        (0 until a.length()).map { i -> a.getJSONObject(i).let { Worry(it.getLong("id"), it.getString("text")) } }
+        (0 until a.length()).map { i -> a.getJSONObject(i).let { Worry(it.getLong("id"), it.getString("text"), it.optString("plan")) } }
     }.getOrDefault(emptyList())
 
     private fun save(prefs: QuotePrefs, list: List<Worry>) {
         val a = JSONArray()
-        list.forEach { a.put(JSONObject().put("id", it.id).put("text", it.text)) }
+        list.forEach { a.put(JSONObject().put("id", it.id).put("text", it.text).apply { if (it.plan.isNotEmpty()) put("plan", it.plan) }) }
         prefs.worries = a.toString()
     }
 
-    fun add(prefs: QuotePrefs, text: String) { if (text.isNotBlank()) save(prefs, all(prefs) + Worry(System.currentTimeMillis(), text.trim())) }
+    fun add(prefs: QuotePrefs, text: String, plan: String = "") { if (text.isNotBlank()) save(prefs, all(prefs) + Worry(System.currentTimeMillis(), text.trim(), plan)) }
+
+    fun plan(prefs: QuotePrefs, id: Long, plan: String) = save(prefs, all(prefs).map { if (it.id == id) Worry(it.id, it.text, plan) else it })
 
     fun remove(prefs: QuotePrefs, id: Long) = save(prefs, all(prefs).filter { it.id != id })
 
@@ -478,13 +481,38 @@ class WorryWorker(context: Context, params: WorkerParameters) : Worker(context, 
 
 /** Write a worry down; see what is kept; choose the worry time; or start it now. */
 @Composable
-fun WorryScreen(prefs: QuotePrefs, onBack: () -> Unit, onStart: () -> Unit, askNotifications: () -> Unit) {
+fun WorryScreen(prefs: QuotePrefs, onBack: () -> Unit, onStart: () -> Unit, onTool: (String) -> Unit, askNotifications: () -> Unit) {
     val context = LocalContext.current
+    // After one is put down: kept, sort, aside, work. Empty is the page itself.
+    var after by rememberSaveable { mutableStateOf("") }
+    var downId by rememberSaveable { mutableStateOf<Long?>(null) }
     var list by remember { mutableStateOf(Worries.all(prefs)) }
     val kept = rememberDraft(prefs, "worry")
     var draft by kept::text
     var hour by remember { mutableIntStateOf(prefs.worryHour) }
     var minute by remember { mutableIntStateOf(prefs.worryMinute) }
+    var where by remember { mutableIntStateOf(WorryPlan.where(prefs)) }
+    val down = list.firstOrNull { it.id == downId }
+    val home: () -> Unit = { after = ""; list = Worries.all(prefs) }
+    if (down != null) when (after) {
+        "kept" -> {
+            ToolScreen("Put the worry down", home, foot = { FootButtons("Back to what I was doing", onBack, other = "Is there something I can do about it?", onOther = { after = "sort" }) }) {
+                item { androidx.compose.foundation.layout.Spacer(Modifier.height(32.dp)) }
+                item {
+                    SoftCard(Modifier.fillMaxWidth()) {
+                        Column(Modifier.padding(22.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                            Text("Kept. ${WorryPlan.notNow(prefs).replaceFirstChar { it.uppercase() }}.", fontFamily = BookSerif, fontSize = 27.sp, lineHeight = 36.sp, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+                            Text("If it comes back before then, that's normal. Say the same words again.", style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+                        }
+                    }
+                }
+            }
+            return
+        }
+        "sort" -> { WorrySort(down.text, home, onYes = { after = "work" }, onNo = { after = "aside" }); return }
+        "aside" -> { WorryAside(prefs, { after = "sort" }, onKeep = home, onTool = onTool, onActually = { after = "work" }); return }
+        "work" -> { WorkItThroughScreen(prefs, down, onBack = { after = "sort" }, onDone = home); return }
+    }
     ToolScreen("Put the worry down", onBack) {
         item {
             Text(
@@ -495,7 +523,7 @@ fun WorryScreen(prefs: QuotePrefs, onBack: () -> Unit, onStart: () -> Unit, askN
         item {
             OutlinedTextField(value = draft, onValueChange = { draft = it }, modifier = Modifier.fillMaxWidth(), placeholder = { Text("What's worrying you?") }, minLines = 2)
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                TextButton(enabled = draft.isNotBlank(), onClick = { Worries.add(prefs, draft); kept.clear(); list = Worries.all(prefs) }) { Text("+ Put it down") }
+                TextButton(enabled = draft.isNotBlank(), onClick = { Worries.add(prefs, draft); kept.clear(); list = Worries.all(prefs); downId = list.last().id; after = "kept" }) { Text("+ Put it down") }
             }
         }
         if (list.isNotEmpty()) {
@@ -506,7 +534,10 @@ fun WorryScreen(prefs: QuotePrefs, onBack: () -> Unit, onStart: () -> Unit, askN
                         Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.8f)).padding(start = 14.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Text(w.text, fontFamily = BookSerif, fontSize = 15.sp, modifier = Modifier.weight(1f).padding(vertical = 10.dp))
+                        Column(Modifier.weight(1f).clickable(onClickLabel = "Is there something I can do about it?") { downId = w.id; after = "sort" }.padding(vertical = 10.dp)) {
+                            Text(w.text, fontFamily = BookSerif, fontSize = 15.sp)
+                            if (w.plan.isNotEmpty()) Text(w.plan, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+                        }
                         TextButton(onClick = { Worries.remove(prefs, w.id); list = Worries.all(prefs) }) { Text("✕", modifier = Modifier.says("Take this worry off the list")) }
                     }
                 }
@@ -542,8 +573,14 @@ fun WorryScreen(prefs: QuotePrefs, onBack: () -> Unit, onStart: () -> Unit, askN
             }
         }
         item {
+            PlanCard("My plan", remember(where, hour, minute) { WorryPlan.sentence(prefs, where) }) {
+                SoftLine("When does it usually start?")
+                ChipChoice(WorryPlan.places, where) { where = it; WorryPlan.setWhere(prefs, it) }
+            }
+        }
+        item {
             Text(
-                "Setting worries aside until a set time is a technique from cognitive behavioural therapy. Nothing you write here leaves the phone.",
+                "Setting worries aside until a set time is a technique from cognitive behavioural therapy. A short plan for when one comes early helps it work. Nothing you write here leaves the phone.",
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
@@ -555,6 +592,7 @@ fun WorryScreen(prefs: QuotePrefs, onBack: () -> Unit, onStart: () -> Unit, askN
 fun WorryTimeScreen(prefs: QuotePrefs, onBack: () -> Unit) {
     val worries = remember { Worries.all(prefs) }
     var index by rememberSaveable { mutableIntStateOf(0) }
+    var working by rememberSaveable { mutableStateOf(false) }
     var feeling by rememberSaveable(index) { mutableStateOf<String?>(null) }
     var action by rememberSaveable(index) { mutableStateOf("") }
     var toNotes by rememberSaveable(index) { mutableStateOf(false) }
@@ -567,6 +605,10 @@ fun WorryTimeScreen(prefs: QuotePrefs, onBack: () -> Unit) {
         }
         if (letGo) Worries.remove(prefs, w.id)
         index++
+    }
+    if (working && index < worries.size) {
+        WorkItThroughScreen(prefs, worries[index], onBack = { working = false }, onDone = { working = false; index++ })
+        return
     }
     ToolScreen("Worry time", onBack) {
         if (worries.isEmpty() || index >= worries.size) {
@@ -603,7 +645,9 @@ fun WorryTimeScreen(prefs: QuotePrefs, onBack: () -> Unit) {
         item {
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text("Is there one small thing you can do about it?", style = MaterialTheme.typography.titleSmall)
+                if (w.plan.isNotEmpty()) Text("Your plan: ${w.plan}", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
                 OutlinedTextField(value = action, onValueChange = { action = it }, modifier = Modifier.fillMaxWidth(), placeholder = { Text("One small step, or leave empty") })
+                if (action.isBlank()) TextButton(onClick = { working = true }) { Text("Work through it, step by step") }
                 if (action.isNotBlank()) Row(verticalAlignment = Alignment.CenterVertically) {
                     androidx.compose.material3.Checkbox(checked = toNotes, onCheckedChange = { toNotes = it })
                     Text("Add to Notes as a to-do", style = MaterialTheme.typography.bodyMedium)

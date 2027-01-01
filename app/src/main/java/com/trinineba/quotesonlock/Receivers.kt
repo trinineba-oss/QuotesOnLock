@@ -59,8 +59,10 @@ class BootReceiver : BroadcastReceiver() {
         Worries.schedule(context)
         Affirm.schedule(context)
         Rituals.schedule(context)
+        SleepBetter.schedule(context)
         DailyPicture.schedule(context)
         val prefs = QuotePrefs(context)
+        if (SmallStep.onLock(prefs) != null) { SmallStep.refresh(context); return }
         if (!prefs.enabled) return
         if (Pause.active(context)) return
         val repo = QuoteRepository(context, prefs)

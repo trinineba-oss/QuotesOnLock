@@ -27,6 +27,7 @@ class CrashCheckTest {
     private val tools = listOf(
         "help", "privacy", "sos", "worry", "affirm", "affirm:today", "unstuck", "breathe", "ground", "reframe", "sounds", "lifeline", "winddown",
         "sleephub", "guided", "ritual:morning", "ritual:evening", "help:around", "today",
+        "smallstep", "walk", "sleepbetter", "sleepmorning", "situp", "problem", "sayit", "dream", "reframe:sleep",
     )
 
     @Test fun everyPlaceOpensWithoutCrashing() {

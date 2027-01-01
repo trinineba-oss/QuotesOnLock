@@ -22,6 +22,7 @@ object Backup {
         "lifeline_notes" to ::joinLists, "affirm_kept" to ::joinLists, "fav_collections" to ::joinLists,
         "worries" to ::joinWorries, "calm_log" to ::joinLog, "saved_mixes" to ::joinMixes, "loved_themes" to ::joinKeys,
         "reader_recent" to ::joinPlaces, "trail_progress" to ::joinProgress, "letters_last" to ::keepMine, "help_country" to ::keepMine,
+        "sleep_course" to ::keepMine, "small_kept" to ::joinLists,
     )
     private val READ = listOf("letters_read", "paths_done", "reader_bookmarks", "reader_done", "guide_played")
 
@@ -39,7 +40,7 @@ object Backup {
     private val LATER = listOf(
         "affirm_hour", "affirm_minute", "affirm_today", "ritual_on_today", "ritual_bowl", "ritual_sound", "theme_by_time", "night_light",
         "vincent_visits", "discover_scene", "sound_muffle_music", "traced_only", "reveal_mode", "wallpaper_double_tap",
-        "worry_hour", "worry_minute", // an older backup must not switch off the worry reminder
+        "worry_where", "worry_hour", "worry_minute", // an older backup must not switch off the worry reminder
     ) + RitualKind.entries.flatMap { listOf("ritual_steps_${it.key}", "ritual_nudge_${it.key}") }
     private val PLACES = listOf("path_step:", "essay_place_")
 
@@ -257,6 +258,7 @@ object Backup {
         Worries.schedule(context)
         Affirm.schedule(context)
         Rituals.schedule(context)
+        SleepBetter.schedule(context)
         QuoteWidgets.refresh(context)
     }
 }

@@ -561,6 +561,8 @@ private fun QuotesScreen(
     // A ritual that opened one of the tools as a step, to go back to when that tool closes.
     var ritualResume by rememberSaveable { mutableStateOf<String?>(null) }
     var lastTool by remember { mutableStateOf<String?>(null) }
+    /** Where a tool opened from another one goes back to. */
+    var toolAfter by remember { mutableStateOf<String?>(null) }
     var toolSince by remember { mutableStateOf(0L) }
     LaunchedEffect(tool) {
         tool?.let { Explore.noteOpened(prefs, "tool:$it") }
@@ -570,6 +572,7 @@ private fun QuotesScreen(
             lastTool = t
             toolSince = now
         } else {
+            toolAfter = null
             val back = ritualResume
             if (back != null) {
                 // Back into the ritual: no "how do you feel now?" in the middle of it.
@@ -1141,13 +1144,25 @@ private fun QuotesScreen(
 
     // The toolbox's tools open full screen, over the page.
     val askWorryNotify = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
+    fun askNotify() {
+        if (Build.VERSION.SDK_INT >= 33 && ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED)
+            askWorryNotify.launch(Manifest.permission.POST_NOTIFICATIONS)
+    }
     tool?.let { t ->
         when (t) {
+            "smallstep" -> SmallStepScreen(prefs, onBack = { tool = null }, onWalk = { tool = "walk" }, askNotifications = { askNotify() })
+            "walk" -> WalkScreen(prefs) { tool = null }
+            "sleepbetter" -> SleepBetterScreen(prefs, onBack = { tool = "sleephub" }, onTool = { toolAfter = "sleepbetter"; tool = it }, askNotifications = { askNotify() })
+            "sleepmorning" -> SleepMorningScreen(prefs) { tool = "sleepbetter" }
+            "situp" -> SitUpScreen(repo) { tool = "sleepbetter" }
+            "problem" -> WorkItThroughScreen(prefs, null, onBack = { tool = null }, onDone = { tool = "worry" })
+            "sayit" -> SayItScreen(prefs) { tool = null }
+            "dream" -> DreamScreen(prefs) { tool = "sleephub" }
             "guide", "help" -> HelpScreen("", enabled, onLock = { switchCard(it) }, onRoute = { goRoute(it) }, onBack = { tool = null })
             "privacy" -> PrivacyScreen(onBack = { tool = null })
             "sos" -> SosScreen(onBack = { tool = null }, onTool = { tool = it })
             "worry" -> WorryScreen(
-                prefs, onBack = { tool = null }, onStart = { tool = "worrytime" },
+                prefs, onBack = { tool = toolAfter; toolAfter = null }, onStart = { tool = "worrytime" }, onTool = { guideBack = null; tool = it },
                 askNotifications = {
                     if (Build.VERSION.SDK_INT >= 33 &&
                         ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
@@ -1172,6 +1187,7 @@ private fun QuotesScreen(
             "breathe" -> BreatheScreen(repo) { tool = null }
             "ground" -> GroundScreen(onBack = { tool = null }, onBreathe = { tool = "breathe" })
             "reframe" -> ReframeScreen(prefs) { tool = null }
+            "reframe:sleep" -> ReframeScreen(prefs, start = "If I don't sleep, tomorrow is ruined") { tool = "sleepbetter" }
             "sounds" -> SoundsScreen(prefs, onSleep = { tool = "sleep" }) { tool = null }
             "sleep" -> SleepScreen(repo) { tool = "sounds" }
             "evey" -> EveyRoom { tool = null }

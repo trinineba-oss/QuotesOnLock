@@ -8,6 +8,10 @@ import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -21,6 +25,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -120,9 +126,25 @@ fun ToolRow(@DrawableRes icon: Int, title: String, subtitle: String, onClick: ()
 
 /** The shared frame of the tool screens: back arrow, title, then the content in a scrolling column. */
 @Composable
-internal fun ToolScreen(title: String, onBack: () -> Unit, content: androidx.compose.foundation.lazy.LazyListScope.() -> Unit) {
+internal fun ToolScreen(
+    title: String,
+    onBack: () -> Unit,
+    /** Buttons that stay at the foot of the page while the rest scrolls. */
+    foot: (@Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit)? = null,
+    content: androidx.compose.foundation.lazy.LazyListScope.() -> Unit,
+) {
     BackHandler(onBack = onBack)
-    Scaffold(containerColor = roomVeil(), contentColor = MaterialTheme.colorScheme.onBackground) { padding ->
+    Scaffold(
+        containerColor = roomVeil(), contentColor = MaterialTheme.colorScheme.onBackground,
+        bottomBar = {
+            foot?.let {
+                Column(
+                    Modifier.fillMaxWidth().navigationBarsPadding().imePadding().padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 12.dp),
+                    verticalArrangement = Arrangement.spacedBy(2.dp), content = it,
+                )
+            }
+        },
+    ) { padding ->
         LazyColumn(
             modifier = Modifier.fillMaxSize().padding(padding),
             contentPadding = PaddingValues(16.dp),
@@ -413,7 +435,8 @@ fun GroundScreen(onBack: () -> Unit, onBreathe: () -> Unit) {
 
 /** Look at a thought again: a gentle version of the cognitive-therapy thought record. */
 @Composable
-fun ReframeScreen(prefs: QuotePrefs, onBack: () -> Unit) {
+fun ReframeScreen(prefs: QuotePrefs, start: String = "", onBack: () -> Unit) {
+    val context = LocalContext.current
     val prompts = listOf(
         "What's the thought?" to "e.g. \"I always get things wrong\"",
         "What makes it feel true?" to "",
@@ -421,8 +444,13 @@ fun ReframeScreen(prefs: QuotePrefs, onBack: () -> Unit) {
         "If a friend had this thought, what would you say to them?" to "",
         "A kinder, truer way to put it" to "",
     )
-    val answers = remember { mutableStateOf(List(prompts.size) { "" }) }
+    val answers = remember { mutableStateOf(List(prompts.size) { if (it == 0) start else "" }) }
     var kept by remember { mutableStateOf(false) }
+    // How true it feels, before and after, from 0 (not at all) to 4 (completely). Never saved.
+    var before by remember { mutableStateOf<Int?>(null) }
+    var after by remember { mutableStateOf<Int?>(null) }
+    var next by remember { mutableStateOf("") }
+    var stepSet by remember { mutableStateOf(false) }
     ToolScreen("Look at a thought again", onBack) {
         item {
             SoftCard(Modifier.fillMaxWidth()) {
@@ -443,6 +471,22 @@ fun ReframeScreen(prefs: QuotePrefs, onBack: () -> Unit) {
                     modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp),
                 )
             }
+            if (i == 0) item(key = "rf-before") { HowTrue("How true does it feel right now?", before) { before = it } }
+        }
+        if (answers.value.last().isNotBlank()) {
+            item(key = "rf-after") {
+                val thought = answers.value[0].trim().trim('"', '“', '”')
+                HowTrue(if (thought.isEmpty() || thought.length > 80) "How true does the first thought feel now?" else "“$thought${if (thought.last() in ".!?") "" else "."}” How true now?", after) { after = it }
+                trueLine(before, after)?.let { Text(it, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 8.dp)) }
+            }
+            item(key = "rf-next") {
+                SettingsCard("One thing to do next?") {
+                    OutlinedTextField(value = next, onValueChange = { next = it; stepSet = false }, modifier = Modifier.fillMaxWidth(), placeholder = { Text("Something small, or leave it empty") })
+                    if (next.isNotBlank()) OutlinedButton(onClick = { SmallStep.choose(context, next, "", false); stepSet = true }, enabled = !stepSet) {
+                        Text(if (stepSet) "It's your small step today" else "Make it my small step")
+                    }
+                }
+            }
         }
         item {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -453,8 +497,42 @@ fun ReframeScreen(prefs: QuotePrefs, onBack: () -> Unit) {
                     },
                     enabled = answers.value.last().isNotBlank() && !kept,
                 ) { Text(if (kept) "Kept in My lifeline" else "Keep the kinder thought") }
-                TextButton(onClick = { answers.value = List(prompts.size) { "" }; kept = false }) { Text("Clear") }
+                TextButton(onClick = { answers.value = List(prompts.size) { "" }; kept = false; before = null; after = null; next = ""; stepSet = false }) { Text("Clear") }
             }
+        }
+    }
+}
+
+/** What a change in how true a thought feels is worth saying, or null until both are given. */
+internal fun trueLine(before: Int?, after: Int?): String? = when {
+    before == null || after == null -> null
+    after <= before - 2 -> "Quite a bit less than before. If it hadn't moved, that would be all right too."
+    after < before -> "A little less than before. If it hadn't moved, that would be all right too."
+    after == before -> "About the same. That's all right. Looking at it was the point."
+    else -> "A little more than before. That happens when you look closely. You don't have to settle it today."
+}
+
+/** Five places from "Not at all" to "Completely". */
+@Composable
+private fun HowTrue(title: String, chosen: Int?, onPick: (Int) -> Unit) {
+    val words = listOf("Not at all", "A little", "Somewhat", "Mostly", "Completely")
+    val line = MaterialTheme.colorScheme.primary
+    SettingsCard(title) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            words.forEachIndexed { i, w ->
+                Box(
+                    Modifier.size(48.dp).clip(CircleShape).clickable(onClickLabel = w) { onPick(i) }
+                        .semantics { contentDescription = w; selected = chosen == i },
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Box(Modifier.size(30.dp).clip(CircleShape).background(if (chosen == i) line else androidx.compose.ui.graphics.Color.Transparent).border(1.5.dp, line, CircleShape))
+                }
+            }
+        }
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            Text(words.first(), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            chosen?.takeIf { it in 1..3 }?.let { Text(words[it], style = MaterialTheme.typography.bodySmall) }
+            Text(words.last(), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }

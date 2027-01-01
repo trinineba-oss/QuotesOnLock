@@ -260,6 +260,9 @@ object Explore {
         TryThing("Unstuck", "When you can't start", "tool:unstuck"),
         TryThing("Worry time", "Put a worry down until later", "tool:worrytime"),
         TryThing("My lifeline", "A letter to yourself, kept thoughts, what helps", "tool:lifeline"),
+        TryThing("Sleep better", "Three weeks, one small change at a time", "tool:sleepbetter"),
+        TryThing("One small step", "Something small to do today", "tool:smallstep"),
+        TryThing("Say what you need", "Ask for something, or say no", "tool:sayit"),
         TryThing("Guided sessions", "Calm, sleep and hard moments, read aloud", "tool:guided"),
     )
 
