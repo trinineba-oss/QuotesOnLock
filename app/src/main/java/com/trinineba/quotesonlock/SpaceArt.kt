@@ -8,6 +8,7 @@ import android.graphics.Paint
 import android.graphics.PorterDuff
 import android.graphics.PorterDuffXfermode
 import android.graphics.RectF
+import android.graphics.RenderNode
 import android.graphics.RuntimeShader
 import android.graphics.Shader
 import android.os.Build
@@ -48,6 +49,9 @@ internal class SpaceArt(private val context: Context) {
     private val reached = HashMap<Int, Float>()
     private var last: SpaceTrip.Leg? = null
 
+    /** When the gas was last worked out (uptime ms). */
+    private var gasAt = Long.MIN_VALUE / 2
+
     // where the middle of the view is just now, and how it is turned
     private var cx = 0f
     private var cy = 0f
@@ -79,14 +83,17 @@ internal class SpaceArt(private val context: Context) {
         note(leg, t, moving)
 
         val hole = holeNow(at, t)
-        if (!sky(canvas, w, h, t, deep, hole)) SkyKit.cover(canvas, still ?: SkyKit.picture(context, R.drawable.space_still).also { still = it }, w, h)
+        // The gas is worked out now and then and kept between; the stars that go by are drawn every time.
+        val fresh = !moving || abs(now - gasAt) >= (if (leg.moving(now)) SkyPace.QUICK_MS else SkyPace.GAS_MS) - 6 || (hole[2] > 0f && leg.moving(now))
+        if (fresh) gasAt = now
+        if (!sky(canvas, w, h, t, deep, hole, fresh)) SkyKit.cover(canvas, still ?: SkyKit.picture(context, R.drawable.space_still).also { still = it }, w, h)
         stars(canvas, w, h, flown, if (moving) FLIGHT + leap else 0f, NEARER, 9f)
         // What is further on is behind.
         for (n in ceil(at + 1f).toInt() downTo floor(at).toInt() - 1) {
             val s = SpaceTrip.sight(n) ?: continue
             val x = at - n
             if (x <= -1f || x >= 1f) { if (abs(x) < 3f) fetch(s); continue }
-            if (s == Sight.FIGURE) figure(canvas, x, t, n, moving) else sight(canvas, s, x, t - (reached[n] ?: t) - 2f)
+            if (s == Sight.FIGURE) figure(canvas, x, t, n, moving) else sight(canvas, s, SpaceTrip.place(s, n), x, t - (reached[n] ?: t) - 2f)
         }
         if (moving) visit(canvas, w, h, at, leg, now, max(leg.start, shown), lane)
         // The nearest pass in front of whatever is in view.
@@ -101,15 +108,12 @@ internal class SpaceArt(private val context: Context) {
     /** When she set out (uptime ms); 0 while she isn't here. By the real clock, so she is never left hanging when the sky comes to rest. */
     private var cameAt = 0L
 
-    /** Evey is passing, which wants a few more frames. */
-    val visited get() = cameAt != 0L
-
     private fun visit(canvas: Canvas, w: Float, h: Float, at: Float, leg: SpaceTrip.Leg, now: Long, since: Long, lane: Float) {
         // Away from the page she passes on, a visit that had hardly begun is still to come.
         if (lane <= 0f) { cameAt = 0L; return }
         if (cameAt == 0L) {
             // She comes a few seconds after a quote, on a quiet stretch, with time to pass before the sky comes to rest.
-            if (now - since !in 2_500L..18_000L || leg.moving(now) || SpaceTrip.sight(leg.to) != null || !SpaceTrip.eveyDue()) return
+            if (now - since !in 2_500L..8_000L || leg.moving(now) || SpaceTrip.sight(leg.to) != null || !SpaceTrip.eveyDue()) return
             cameAt = now
         }
         val q = (now - cameAt) / 1000f
@@ -141,12 +145,12 @@ internal class SpaceArt(private val context: Context) {
 
     // ---- the gas and the far stars -------------------------------------------------------------------
 
-    private fun sky(canvas: Canvas, w: Float, h: Float, t: Float, deep: Float, hole: FloatArray): Boolean {
+    private fun sky(canvas: Canvas, w: Float, h: Float, t: Float, deep: Float, hole: FloatArray, fresh: Boolean): Boolean {
         if (gpuFailed || Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU || !SkyKit.shades(canvas)) return false
         // A graphics driver that refuses the shaders leaves the painted sky, never a crash.
         val g = gpu as? Gpu ?: runCatching { Gpu(context) }.getOrNull()?.also { gpu = it }
         if (g == null) { gpuFailed = true; return false }
-        return SkyKit.tried(canvas) { g.draw(canvas, w, h, t, deep, hole, cx, cy, u, cr, sr) }.also { gpuFailed = !it }
+        return SkyKit.tried(canvas) { g.draw(canvas, w, h, t, deep, hole, cx, cy, u, cr, sr, fresh) }.also { gpuFailed = !it }
     }
 
     @RequiresApi(Build.VERSION_CODES.TIRAMISU)
@@ -156,7 +160,21 @@ internal class SpaceArt(private val context: Context) {
         private val small = SkyKit.Small("gas")
         private val screen = Paint().apply { xfermode = PorterDuffXfermode(PorterDuff.Mode.SCREEN) }
 
-        fun draw(canvas: Canvas, w: Float, h: Float, t: Float, deep: Float, hole: FloatArray, cx: Float, cy: Float, u: Float, cr: Float, sr: Float) {
+        /** The gas and the far stars as last worked out, kept by the graphics chip. */
+        private val kept = RenderNode("sky").apply { setUseCompositingLayer(true, null) }
+
+        /** Draws the sky, worked out again if [fresh] and otherwise as it was. */
+        fun draw(canvas: Canvas, w: Float, h: Float, t: Float, deep: Float, hole: FloatArray, cx: Float, cy: Float, u: Float, cr: Float, sr: Float, fresh: Boolean) {
+            val kw = ceil(w).toInt(); val kh = ceil(h).toInt()
+            if (fresh || kept.width != kw || kept.height != kh || !kept.hasDisplayList()) {
+                kept.setPosition(0, 0, kw, kh)
+                val c = kept.beginRecording(kw, kh)
+                try { paint(c, w, h, t, deep, hole, cx, cy, u, cr, sr) } finally { kept.endRecording() }
+            }
+            canvas.drawRenderNode(kept)
+        }
+
+        private fun paint(canvas: Canvas, w: Float, h: Float, t: Float, deep: Float, hole: FloatArray, cx: Float, cy: Float, u: Float, cr: Float, sr: Float) {
             val sw = ceil(w / 2f).toInt(); val sh = ceil(h / 2f).toInt()
             val k = sw / w
             for (s in arrayOf(gas, far)) {
@@ -220,21 +238,25 @@ internal class SpaceArt(private val context: Context) {
 
     private fun clear(x: Float) = min(1f, min(1f, 1f + x) / .22f) * min(1f, (1f - max(0f, x)) / .35f)
 
-    private fun sight(canvas: Canvas, s: Sight, x: Float, stay: Float) {
+    /** How far to the side something still is, [x] steps from it: it comes from one side or another and settles in its place. */
+    private fun aside(x: Float) = max(0f, -x).let { it * it }
+
+    private fun sight(canvas: Canvas, s: Sight, o: SpaceTrip.Place, x: Float, stay: Float) {
         val b = fetch(s) ?: run { waiting = true; return }
         val k = scale(x, stay)
+        val px = o.x * k + o.fromX * aside(x); val py = o.y * k + o.fromY * aside(x)
         // The near gas thins out in front of a nebula, so its own colours are seen.
-        if (s.light) shade.draw(canvas, cx + (s.x * cr - s.y * sr) * k * u, cy + (s.x * sr + s.y * cr) * k * u, s.size * k * u * 1.05f, 0, clear(x) * .85f)
+        if (s.light) shade.draw(canvas, cx + (px * cr - py * sr) * u, cy + (px * sr + py * cr) * u, o.size * k * u * 1.05f, 0, clear(x) * .85f)
         val p = if (s.light) lit else plain
         p.alpha = (clear(x) * 255).toInt()
-        put(canvas, b, s.x * k, s.y * k, s.size * k * u, p)
+        put(canvas, b, px, py, o.size * k * u, o.tilt, p)
     }
 
-    /** [b] centred at [x], [y] (widths from the middle of the view), [half] pixels from its middle to its edge, turned with the view. */
-    private fun put(canvas: Canvas, b: Bitmap, x: Float, y: Float, half: Float, paint: Paint) {
+    /** [b] centred at [x], [y] (widths from the middle of the view), [half] pixels from its middle to its edge, turned with the view and [tilt] degrees more. */
+    private fun put(canvas: Canvas, b: Bitmap, x: Float, y: Float, half: Float, tilt: Float, paint: Paint) {
         canvas.save()
         canvas.translate(cx + (x * cr - y * sr) * u, cy + (x * sr + y * cr) * u)
-        canvas.rotate((kotlin.math.atan2(sr, cr) * 180f / PI.toFloat()))
+        canvas.rotate(kotlin.math.atan2(sr, cr) * 180f / PI.toFloat() + tilt)
         box.set(-half, -half, half, half)
         canvas.drawBitmap(b, null, box, paint)
         canvas.restore()
@@ -244,7 +266,8 @@ internal class SpaceArt(private val context: Context) {
     private fun holeNow(at: Float, t: Float): FloatArray {
         for (n in floor(at).toInt()..ceil(at).toInt()) if (abs(at - n) < 1f && SpaceTrip.sight(n) == Sight.HOLE) {
             val k = scale(at - n, t - (reached[n] ?: t) - 2f)
-            return floatArrayOf(Sight.HOLE.x * k, Sight.HOLE.y * k, .197f * k * clear(at - n))
+            val o = SpaceTrip.place(Sight.HOLE, n); val a = aside(at - n)
+            return floatArrayOf(o.x * k + o.fromX * a, o.y * k + o.fromY * a, .197f * o.size / Sight.HOLE.size * k * clear(at - n))
         }
         return NO_HOLE
     }

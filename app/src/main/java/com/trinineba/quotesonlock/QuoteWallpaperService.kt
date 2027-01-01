@@ -55,7 +55,8 @@ class QuoteWallpaperService : WallpaperService() {
         private val handler = Handler(Looper.getMainLooper())
         // Animation clock: adds up time at the chosen motion speed, so a speed change never jumps.
         private var clock = 0f
-        private var lastFrame = SystemClock.elapsedRealtime()
+        /** When the last picture was drawn, by the clock the screen keeps (ns). */
+        private var lastFrame = System.nanoTime()
         /** Where in her evening Evey starts, different each time. */
         private val eveyFrom by lazy { EveyPlan.shared.somewhere() }
         private var visible = false
@@ -66,6 +67,24 @@ class QuoteWallpaperService : WallpaperService() {
         private var swirlFailed = false
         private val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
         private val frame = Runnable { draw() }
+
+        /** Deep space goes with the screen, so its stars glide (see [SkyPace.least]). */
+        private val beat = object : android.view.Choreographer.FrameCallback {
+            override fun doFrame(nanos: Long) {
+                if (nanos - lastFrame in 0 until (pace?.least ?: SkyPace.FINE_NS)) { android.view.Choreographer.getInstance().postFrameCallback(this); return }
+                SkyPace.beat(nanos)
+                draw(nanos)
+            }
+        }
+
+        private fun unplan() { handler.removeCallbacks(frame); android.view.Choreographer.getInstance().removeFrameCallback(beat) }
+
+        private fun plan() {
+            if (gliding()) android.view.Choreographer.getInstance().postFrameCallbackDelayed(beat, if (pace?.cruising == true) SkyPace.CRUISE_SLEEP else 0L)
+            else handler.postDelayed(frame, gap())
+        }
+
+        private fun gliding() = theme == AppTheme.SPACE && moving() && pace?.resting != true
         private val canvases = SurfaceCanvases()
 
         // The night skies keep their own places and pace, and come to rest some time after anything happens (see SkyPace).
@@ -80,20 +99,20 @@ class QuoteWallpaperService : WallpaperService() {
         /** Something happened that wakes a resting sky; the next frame follows straight away. */
         private fun rouse() {
             awakeAt = SystemClock.uptimeMillis()
-            if (visible && pace?.resting == true) { lastFrame = SystemClock.elapsedRealtime(); handler.removeCallbacks(frame); handler.post(frame) }
+            if (visible && pace?.resting == true) { lastFrame = System.nanoTime(); unplan(); handler.post(frame) }
         }
 
         /** How fast the scene's clock runs just now: a night sky slows to a stop, the others keep going. */
         private fun rate(dt: Float): Float {
             if (!SkyPace.has(theme)) { pace = null; paceTheme = null; return 1f }
-            if (paceTheme != theme) { pace = SkyPace(SkyPace.restAfter(theme)); paceTheme = theme; awakeAt = SystemClock.uptimeMillis() }
+            if (paceTheme != theme) { pace = SkyPace.of(theme); paceTheme = theme; awakeAt = SystemClock.uptimeMillis() }
             return pace!!.step(dt, (SystemClock.uptimeMillis() - awakeAt) / 1000f)
         }
 
         /** Milliseconds to the next frame. */
         private fun gap(): Long = when {
             !SkyPace.has(theme) || !moving() -> 33L
-            waking() || theme == AppTheme.SPACE && (space.visited || SpaceTrip.load(prefs).moving(SystemClock.uptimeMillis())) -> SkyPace.QUICK_MS
+            waking() -> SkyPace.QUICK_MS
             else -> SkyPace.CALM_MS
         }
 
@@ -108,7 +127,7 @@ class QuoteWallpaperService : WallpaperService() {
         // Unlocking (and locking) changes which layout fits, so redraw then.
         private val lockChange = object : android.content.BroadcastReceiver() {
             override fun onReceive(context: android.content.Context, intent: android.content.Intent) {
-                if (visible) { handler.removeCallbacks(frame); handler.post(frame) }
+                if (visible) { unplan(); handler.post(frame) }
             }
         }
 
@@ -132,7 +151,7 @@ class QuoteWallpaperService : WallpaperService() {
         }
 
         override fun onDestroy() {
-            handler.removeCallbacks(frame)
+            unplan()
             prefs.unregisterListener(this)
             runCatching { unregisterReceiver(lockChange) }
             super.onDestroy()
@@ -142,7 +161,7 @@ class QuoteWallpaperService : WallpaperService() {
             if (xStep <= 0f || xStep >= 1f) return
             pageOffset = xOffset
             rouse()
-            if (visible) { handler.removeCallbacks(frame); handler.post(frame) }
+            if (visible) { unplan(); handler.post(frame) }
         }
 
         override fun onCommand(action: String?, x: Int, y: Int, z: Int, extras: android.os.Bundle?, resultRequested: Boolean): android.os.Bundle? {
@@ -212,7 +231,7 @@ class QuoteWallpaperService : WallpaperService() {
         override fun onVisibilityChanged(visible: Boolean) {
             this.visible = visible
             if (!visible && rubbing) { SketchArt.untouch(theme); rubbing = false }
-            if (visible) { shownAt = SystemClock.uptimeMillis(); rouse(); draw() } else handler.removeCallbacks(frame)
+            if (visible) { shownAt = SystemClock.uptimeMillis(); rouse(); draw() } else unplan()
         }
 
         override fun onSurfaceChanged(holder: SurfaceHolder, format: Int, width: Int, height: Int) {
@@ -229,7 +248,7 @@ class QuoteWallpaperService : WallpaperService() {
 
         override fun onSurfaceDestroyed(holder: SurfaceHolder) {
             visible = false
-            handler.removeCallbacks(frame)
+            unplan()
             canvases.gone()
             super.onSurfaceDestroyed(holder)
         }
@@ -238,7 +257,7 @@ class QuoteWallpaperService : WallpaperService() {
         override fun onSharedPreferenceChanged(sharedPreferences: SharedPreferences?, key: String?) {
             if (key == "night_light") nightCheckedAt = Long.MIN_VALUE / 2
             if (visible) {
-                handler.removeCallbacks(frame)
+                unplan()
                 handler.post(frame)
             }
         }
@@ -270,7 +289,7 @@ class QuoteWallpaperService : WallpaperService() {
         private fun moving() = !stillOnly && prefs.animateBackground && theme.motionLabel != null && motionAllowed() &&
             when (prefs.wallpaperMotion) { "still" -> false; "lock" -> !onHome(); else -> true }
 
-        private fun draw() {
+        private fun draw(nanos: Long = System.nanoTime()) {
             if (width == 0 || height == 0) return
             val holder = surfaceHolder
             val canvas = canvases.lock(
@@ -280,7 +299,7 @@ class QuoteWallpaperService : WallpaperService() {
             )
             if (canvas == null) {
                 // The surface wasn't ready for this frame: try again shortly, so the picture never stays frozen.
-                handler.removeCallbacks(frame)
+                unplan()
                 if (visible && canvases.live) handler.postDelayed(frame, MISSED_MS)
                 return
             }
@@ -289,9 +308,9 @@ class QuoteWallpaperService : WallpaperService() {
             try {
                 val now = SystemClock.elapsedRealtime()
                 val night = nightNow(now)
-                val dt = ((now - lastFrame) / 1000f).coerceAtMost(0.1f)
+                val dt = ((nanos - lastFrame) / 1e9f).coerceIn(0f, 0.1f)
                 clock += dt * prefs.motionSpeed * (if (night) NightLight.SLOW else 1f) * rate(dt)
-                lastFrame = now
+                lastFrame = nanos
                 val t = clock
                 // A gentle drift with the home pages: up to 3% of the width either way.
                 val drift = if (onHome() && !panelled()) (0.5f - pageOffset) * width * 0.06f else 0f
@@ -313,10 +332,10 @@ class QuoteWallpaperService : WallpaperService() {
             }
             checkColors()
             checkTouch()
-            handler.removeCallbacks(frame)
+            unplan()
             // Still themes draw only when something changes, plus the few frames of a quote's fade.
             val resting = pace?.resting == true && SystemClock.uptimeMillis() - awakeAt > 5_000
-            if (visible && ((moving() && !resting) || fading || waking() || (theme == AppTheme.SPACE && space.waiting))) handler.postDelayed(frame, gap())
+            if (visible && ((moving() && !resting) || fading || waking() || (theme == AppTheme.SPACE && space.waiting))) plan()
         }
 
         /** The soft shade that keeps the lock screen's clock readable on busy or pale skies. */
@@ -361,7 +380,7 @@ class QuoteWallpaperService : WallpaperService() {
                 }
                 AppTheme.SPACE ->
                     if (stillOnly) SpaceArt(this@QuoteWallpaperService).draw(canvas, width.toFloat(), height.toFloat(), 40f, SpaceTrip.Leg(0f, -9, 0L), moving = false)
-                    else space.draw(canvas, width.toFloat(), height.toFloat(), t, SpaceTrip.load(prefs), moving(), if (onHome()) 0f else NAME_AT, shownAt, lane = SpaceArt.LANE_LOCK)
+                    else space.draw(canvas, width.toFloat(), height.toFloat(), t, SpaceTrip.load(prefs), moving(), if (onHome()) 0f else NAME_AT, shownAt, SkyPace.steady(), lane = SpaceArt.LANE_LOCK)
                 else -> if (StarryArt.tall(width.toFloat(), height.toFloat())) {
                     (if (stillOnly) StarryArt(this@QuoteWallpaperService) else starry).draw(canvas, width.toFloat(), height.toFloat(), t, if (moving()) StarryStars.progress(wakeStart) else -1f, moving())
                 } else drawStarry(canvas, t * 2f * PI.toFloat() / 6f)

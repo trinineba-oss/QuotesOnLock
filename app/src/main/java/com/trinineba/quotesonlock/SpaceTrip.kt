@@ -48,7 +48,7 @@ internal enum class Sight(val picture: Int, val x: Float, val y: Float, val size
 
 /**
  * The journey through Deep space. Every new quote is one step further on, and going back a quote goes back the way you
- * came. Most of the way is quiet; every third or fourth quote brings a sight, each nebula once before any comes again,
+ * came. Most of the way is quiet; every few quotes, never quite when expected, a sight comes, each nebula once before any comes again,
  * and now and then, never on the first day, the seated figure. The app and the live wallpaper make the same journey.
  */
 internal object SpaceTrip {
@@ -81,17 +81,55 @@ internal object SpaceTrip {
 
     fun smoother(v: Float): Float { val x = v.coerceIn(0f, 1f); return x * x * x * (x * (x * 6f - 15f) + 10f) }
 
-    /** What waits at step [n], leaving the figure aside. Two sights in every seven steps, three or four apart. */
+    /** Quotes from one sight to the next, drawn from these: now and then two come together, now and then there is a long dark stretch. */
+    private val GAPS = intArrayOf(1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 6, 6, 7, 9)
+
+    /** The sights along one journey, worked out as far as anyone has gone. */
+    private class Way(val seed: Int) {
+        private val r = Random(seed * 131 + 7)
+        private val stops = HashMap<Int, Sight>()
+        private var end = 2 + r.nextInt(3)
+        private var nebulas = 0
+        private var rares = 0
+        private var common = 1
+
+        @Synchronized fun at(n: Int): Sight? {
+            while (end <= n) {
+                // About one in five is one of the rarer ones, never two running and never too long without.
+                val rare = common > 0 && (common >= 8 || r.nextInt(100) < 24)
+                stops[end] = if (rare) inTurn(Sight.RARE, seed + 77, rares++) else inTurn(Sight.NEBULAS, seed, nebulas++)
+                common = if (rare) 0 else common + 1
+                end += GAPS[r.nextInt(GAPS.size)]
+            }
+            return stops[n]
+        }
+    }
+
+    @Volatile private var way: Way? = null
+
+    /** What waits at step [n], leaving the figure aside: a sight about every third or fourth quote, but never by the clock. */
     fun plan(seed: Int, n: Int): Sight? {
         if (n < 0) return null
-        val week = n / 7
-        val slot = when (n % 7) {
-            2 -> week * 2
-            5 + Random(seed * 131 + week).nextInt(2) -> week * 2 + 1
-            else -> return null
-        }
-        // Every fifth sight is one of the rarer ones.
-        return if (slot % 5 == 4) inTurn(Sight.RARE, seed + 77, slot / 5) else inTurn(Sight.NEBULAS, seed, slot - slot / 5)
+        val w = way?.takeIf { it.seed == seed } ?: Way(seed).also { way = it }
+        return w.at(n)
+    }
+
+    /** How the sight at a step sits in the view: its middle and half-size in widths of the screen, how it is turned (degrees), and from which side it comes. */
+    class Place(val x: Float, val y: Float, val size: Float, val tilt: Float, val fromX: Float, val fromY: Float)
+
+    /** The place of [s] at step [n]: always the same one for the same step, but no two steps alike. The figure is always met face to face. */
+    fun place(s: Sight, n: Int): Place {
+        if (s == Sight.FIGURE) return Place(s.x, s.y, s.size, 0f, 0f, 0f)
+        val r = Random(seed * 977 + n)
+        fun either() = r.nextFloat() * 2f - 1f
+        val far = r.nextInt(6) == 0 // now and then one is only passed at a distance
+        val side = if (far) (if (r.nextBoolean()) .20f else -.20f) else 0f
+        return Place(
+            x = s.x + side + either() * (if (far) .06f else .17f), y = s.y + either() * .07f,
+            size = s.size * (if (far) .50f + .12f * r.nextFloat() else .82f + .34f * r.nextFloat()),
+            tilt = either() * (if (s.light) 40f else 16f),
+            fromX = either() * .30f, fromY = either() * .22f,
+        )
     }
 
     /** The [k]th of [all] in an order that shows every one before any comes again, new each time round. */

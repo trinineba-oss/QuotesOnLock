@@ -83,7 +83,8 @@ class PutOnPhoneTest {
     }
 
     @Test fun deepSpaceKeepsTheNebulaInView() {
-        prefs.theme = AppTheme.SPACE; SpaceTrip.load(prefs)
+        prefs.theme = AppTheme.SPACE
+        prefs.raw.edit().putInt("space_seed", (1..99).first { SpaceTrip.plan(it, 2) != null }).commit(); SpaceTrip.forget(); SpaceTrip.load(prefs)
         fun paint(step: Int): Bitmap { SpaceTrip.leg.value = SpaceTrip.Leg(step.toFloat(), step, 0L); return PutOnPhone.paint(context, null, AppTheme.SPACE, prefs, 180, 390, .6f) }
         assertNotNull(SpaceTrip.sight(2)); assertTrue(differs(paint(1), paint(2)))
         assertFalse("left as it was", SpaceArt.waits)

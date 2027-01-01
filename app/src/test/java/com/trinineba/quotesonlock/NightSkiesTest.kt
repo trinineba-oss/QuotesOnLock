@@ -33,12 +33,42 @@ class NightSkiesTest {
     @Before fun start() { SpaceTrip.forget(); prefs.theme = AppTheme.SPACE; SpaceArt.waits = true }
     @After fun end() { SpaceTrip.forget(); SpaceArt.waits = false }
 
-    @Test fun aSightEveryThirdOrFourthQuote() {
-        for (seed in 1..60) {
+    /** A journey whose first sight waits at step 2, for the tests that need one there. */
+    private fun setOut() { prefs.raw.edit().putInt("space_seed", (1..99).first { SpaceTrip.plan(it, 2) != null }).putInt("space_step", 1).putLong("space_day", Discovery.today()).commit(); SpaceTrip.forget(); SpaceTrip.load(prefs) }
+
+    @Test fun sightsComeEveryFewQuotesButNeverByTheClock() {
+        val gaps = (1..60).flatMap { seed ->
             val at = (0..700).filter { SpaceTrip.plan(seed, it) != null }
-            assertEquals(2, at.first())
-            at.zipWithNext { a, b -> assertTrue("$seed: $a to $b", b - a in 3..4) }
+            assertTrue(at.first() in 2..4)
+            at.zipWithNext { a, b -> b - a }.also { g ->
+                assertTrue("$seed", g.max() <= 9 && g.average() in 3.0..4.1)
+                // No rhythm: how long the last one took says nothing about the next.
+                for (lag in 1..7) assertTrue("$seed every $lag", g.zip(g.drop(lag)).count { (a, b) -> a == b } < g.size * .35f)
+            }
         }
+        assertEquals((1..7) + 9, gaps.toSet().sorted())
+    }
+
+    @Test fun theWayIsTheSameHoweverItIsWalked() {
+        val on = (0..300).map { SpaceTrip.plan(5, it) }
+        SpaceTrip.plan(6, 40)
+        assertEquals(on.reversed(), (300 downTo 0).map { SpaceTrip.plan(5, it) })
+    }
+
+    @Test fun noTwoStopsSitAlikeAndAllStayInView() {
+        setOut()
+        val all = (1..200).map { SpaceTrip.place(Sight.ORION, it) }
+        assertEquals(200, all.map { it.x to it.tilt }.toSet().size)
+        all.forEach { assertTrue(abs(it.x) <= .30f && it.y in -.34f..-.14f && it.size in .40f..1.05f) }
+        assertEquals(SpaceTrip.place(Sight.ORION, 9).x, SpaceTrip.place(Sight.ORION, 9).x, 0f)
+        SpaceTrip.place(Sight.FIGURE, 9).let { assertEquals(Sight.FIGURE.x, it.x, 0f); assertEquals(0f, it.tilt, 0f) }
+    }
+
+    @Test fun theDrawingKeepsTheBeatOfTheScreen() {
+        SkyPace.beat(5_000_000_000L)
+        assertEquals(5_000L, SkyPace.steady(5_003L)) // a little late, but drawn for its own moment
+        assertEquals(5_900L, SkyPace.steady(5_900L)) // nothing has been going: the time it is
+        assertEquals(4_000L, SkyPace.steady(4_000L))
     }
 
     @Test fun everyNebulaIsSeenBeforeAnyComesAgain() {
@@ -50,10 +80,11 @@ class NightSkiesTest {
             }
             val rare = all.filter { it in Sight.RARE }
             assertEquals(Sight.RARE.toSet(), rare.toSet())
-            assertTrue(abs(rare.size - all.size / 5) <= 1)
+            assertTrue("$seed ${rare.size} of ${all.size}", rare.size in all.size / 8..all.size / 3)
+            all.zipWithNext { a, b -> assertFalse(a in Sight.RARE && b in Sight.RARE) }
             assertFalse(Sight.FIGURE in all)
         }
-        assertTrue("orders differ", (1..9).map { SpaceTrip.plan(it, 2) }.toSet().size > 3)
+        assertTrue("orders differ", (1..30).mapNotNull { SpaceTrip.plan(it, 2) }.toSet().size > 3)
     }
 
     @Test fun eachNewQuoteIsAStepOnAndGoingBackGoesBack() {
@@ -130,6 +161,21 @@ class NightSkiesTest {
         assertTrue(p.rate > .95f)
     }
 
+    @Test fun deepSpaceSlowsToACruiseWhileYouReadThenRests() {
+        val p = SkyPace.of(AppTheme.SPACE); var t = 0f; var jump = 0f
+        fun on(until: Float) { while (t < until) { val dt = if (p.cruising) 1 / 30f else 1 / 60f; p.step(dt, t); jump = maxOf(jump, p.rate * dt); t += dt } }
+        on(11.9f); assertTrue(p.rate > .99f); assertEquals(SkyPace.FINE_NS, p.least)
+        on(20f); assertEquals(SkyPace.CRUISE, p.rate, .02f); assertEquals(SkyPace.CRUISE_NS, p.least)
+        on(40f); assertTrue(p.resting)
+        // However it goes, no star ever moves further between two pictures than it does at full speed, give or take.
+        assertTrue("$jump", jump <= 1.25f / 60f)
+        p.step(1 / 60f, 0f); assertFalse("a touch or a quote brings it straight back", p.cruising)
+        // Whatever comes with a quote is over before the sky is still.
+        assertTrue(8f + EveyInSpace.ENDS < SkyPace.SPACE + 2f); assertTrue(SpaceArt.NAMED + 2.5f < SkyPace.SPACE)
+        // The painted skies keep their own pace.
+        SkyPace.of(AppTheme.STARRY).let { q -> q.step(.05f, 19f); assertEquals(1f, q.rate, .01f) }
+    }
+
     @Test fun theTableOfLightsMatchesTheDrawingItWasMadeFrom() {
         val v = FloatArray(AuroraArt.COLUMNS * 12)
         AuroraArt.table(63f, v)
@@ -169,7 +215,7 @@ class NightSkiesTest {
     }
 
     @Test fun aSightIsDrawnAndNamed() {
-        SpaceTrip.load(prefs)
+        prefs.raw.edit().putInt("space_seed", (1..99).first { SpaceTrip.plan(it, 2) in Sight.NEBULAS }).commit(); SpaceTrip.forget(); SpaceTrip.load(prefs)
         fun at(leg: SpaceTrip.Leg, foot: Float, now: Long) = shot(360, 780) { SpaceArt(context).draw(it, 360f, 780f, 10f, leg, foot = foot, now = now) }
         val quiet = at(SpaceTrip.Leg(0f, 0, 0L), 0f, 9_000).light(); val seen = at(SpaceTrip.Leg(1f, 2, 0L), 0f, 9_000).light()
         assertNotNull(SpaceTrip.sight(2)); assertNull(SpaceTrip.sight(0))
@@ -209,7 +255,7 @@ class NightSkiesTest {
     }
 
     @Test fun eveyWaitsForAQuietStretch() {
-        SpaceTrip.load(prefs)
+        setOut()
         fun passes(leg: SpaceTrip.Leg, lane: Float = SpaceArt.LANE): Boolean { val art = SpaceArt(context); var t = 1f; while (t < 24f) { space(art, t, leg, lane, 90, 195); t += .5f }; return !SpaceTrip.eveyDue() }
         assertFalse("beside a nebula", passes(SpaceTrip.Leg(1f, 2, 0L)))
         assertFalse("other pages", passes(SpaceTrip.Leg(1f, 1, 0L), lane = 0f))
