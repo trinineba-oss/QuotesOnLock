@@ -161,7 +161,7 @@ fun ReadAloudSettings(prefs: QuotePrefs, onLockScreenChanged: () -> Unit) {
                 prefs.notifRead = it
                 onLockScreenChanged()
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            ButtonRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedButton(onClick = { QuoteVoice.toggle(context, SAMPLE) }) {
                     Text(if (speaking == SAMPLE.text) "Stop" else "▶  Try it")
                 }

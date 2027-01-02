@@ -192,7 +192,7 @@ fun UnstuckScreen(prefs: QuotePrefs, onBack: () -> Unit, onTool: (String) -> Uni
                 item {
                     val t = b.tries.getOrNull(tryIndex % b.tries.size.coerceAtLeast(1))
                     if (t != null) TryCard(t.first, t.second, onStart = { start(t.first, it) })
-                    Row(verticalAlignment = Alignment.CenterVertically) {
+                    ButtonRow {
                         if (b.tries.size > 1) TextButton(onClick = { tryIndex++ }) { Text("↻ Another idea") }
                         if (b.key == "blank") TextButton(onClick = { card = Unstuck.prompt(data, medium, null); stage = Stage.DECK }) { Text("Draw a prompt card ›") }
                     }
@@ -219,7 +219,7 @@ fun UnstuckScreen(prefs: QuotePrefs, onBack: () -> Unit, onTool: (String) -> Uni
                 }
                 item { MediumChips(medium, label = null) { setMedium(it); card = Unstuck.prompt(data, it, card) } }
                 item {
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    ButtonRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Button(onClick = { card?.let { start(it, 10) } }) { Text("Use this · 10 min") }
                         OutlinedButton(onClick = { card = Unstuck.prompt(data, medium, card) }) { Text("↻ Another") }
                     }
@@ -295,7 +295,7 @@ private fun TryCard(text: String, why: String, onStart: (Int) -> Unit) {
         Text("Try this now", color = Color(0xFFBFE3CF), style = MaterialTheme.typography.labelMedium)
         Text(text, color = Color.White, fontFamily = BookSerif, fontSize = 19.sp, lineHeight = 26.sp)
         Text(why, color = Color.White.copy(alpha = 0.8f), style = MaterialTheme.typography.bodySmall)
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+        ButtonRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Button(onClick = { onStart(10) }) { Text("Start · 10 min") }
             OutlinedButton(onClick = { onStart(5) }) { Text("5", color = Color.White) }
             OutlinedButton(onClick = { onStart(15) }) { Text("15", color = Color.White) }
@@ -341,7 +341,7 @@ private fun TimerStage(label: String, task: String, minutes: Int, onStop: () -> 
             Text("Keep the pen moving.\nNo going back.", fontFamily = BookSerif, fontSize = 20.sp, textAlign = TextAlign.Center, lineHeight = 28.sp)
             if (task.isNotBlank()) Text(task, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 14.dp))
             Spacer(Modifier.height(28.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            ButtonRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 OutlinedButton(onClick = { running = !running }) { Text(if (running) "Pause" else "Carry on") }
                 OutlinedButton(onClick = onStop) { Text("I'm done") }
             }
@@ -398,7 +398,7 @@ private fun DoneStage(
             finish?.let { (t, by) -> LineCard(t, by) }
             Spacer(Modifier.height(18.dp))
             Button(onClick = onMore) { Text("Keep going · 10 more min") }
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 8.dp)) {
+            ButtonRow(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 8.dp)) {
                 OutlinedButton(onClick = { noting = true }, enabled = !saved) { Text(if (saved) "Saved" else "Note how it went") }
                 OutlinedButton(onClick = onDone) { Text("Done") }
             }

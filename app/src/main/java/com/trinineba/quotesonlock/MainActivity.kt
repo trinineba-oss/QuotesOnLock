@@ -2587,7 +2587,7 @@ private fun QuotesScreen(
                             if (group != QuoteGroup.MINE) Text(if (open) "▾" else "▸", style = MaterialTheme.typography.titleLarge)
                         }
                         if (open) {
-                            if (group != QuoteGroup.MINE) Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                            if (group != QuoteGroup.MINE) ButtonRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                                 TextButton(onClick = { setCategories(shown, true) }) { Text("All on") }
                                 TextButton(onClick = { setCategories(shown, false) }) { Text("All off") }
                             }
@@ -2905,7 +2905,7 @@ private fun QuotesScreen(
                         )
                     }
                 }
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                ButtonRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     QuoteSize.entries.forEach { size ->
                         FilterChip(
                             selected = quoteSize == size,
@@ -3062,7 +3062,7 @@ private fun QuotesScreen(
                     }
                     Text("\"Best\" keeps clear of the main part of each picture. Move it if it overlaps your notifications.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Text("On the home screen", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 6.dp))
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    ButtonRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         listOf("top" to "Quote at the top", "none" to "Picture only").forEach { (v, label) ->
                             FilterChip(selected = wallpaperHome == v, onClick = { wallpaperHome = v; prefs.wallpaperHome = v }, label = { Text(label) })
                         }
@@ -3093,7 +3093,7 @@ private fun QuotesScreen(
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                ButtonRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     listOf(false to "Add large", true to "Add small").forEach { (small, label) ->
                         OutlinedButton(onClick = {
                             if (!QuoteWidgets.requestPin(context, small)) {
@@ -3138,21 +3138,22 @@ private fun QuotesScreen(
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 if (apPreview) AppearancePreview(onHide = { apPreview = false; prefs.raw.edit().putBoolean("ap_preview", false).apply() })
-                // Three tabs that always fit, so none hides off the edge.
+                // Three tabs that always fit, so none hides off the edge; with large text they share the width equally.
+                val even = textRoom() < 250
                 Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
                     listOf("Picture", "Text and card", "Lock screen").forEachIndexed { i, label ->
                         val on = apTab == i
                         val pill = RoundedCornerShape(18.dp)
                         Box(
-                            Modifier.weight(if (i == 1 || i == 2) 1.3f else 1f).fillMaxHeight().clip(pill)
+                            Modifier.weight(if (!even && (i == 1 || i == 2)) 1.3f else 1f).fillMaxHeight().clip(pill)
                                 .background(if (on) MaterialTheme.colorScheme.primary else Color.Transparent)
                                 .border(1.dp, if (on) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.25f), pill)
                                 .selectable(selected = on, role = androidx.compose.ui.semantics.Role.Tab) { apTab = i; prefs.raw.edit().putInt("ap_tab", i).apply() }
-                                .padding(horizontal = 6.dp, vertical = 9.dp),
+                                .padding(horizontal = if (even) 2.dp else 6.dp, vertical = 9.dp),
                             contentAlignment = Alignment.Center,
                         ) {
                             Text(
-                                label, maxLines = 2, textAlign = TextAlign.Center, style = MaterialTheme.typography.labelLarge.let { if (on) it.copy(shadow = null) else it },
+                                label, maxLines = if (even) 3 else 2, textAlign = TextAlign.Center, style = MaterialTheme.typography.labelLarge.let { if (on) it.copy(shadow = null) else it },
                                 color = if (on) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,
                             )
                         }
@@ -3377,7 +3378,7 @@ private fun QuotesScreen(
                         }
                     }
                     Text("Order", style = MaterialTheme.typography.labelLarge)
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    ButtonRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         FilterChip(selected = inOrder, onClick = { inOrder = true; prefs.playlistInOrder = true }, label = { Text("In order, repeating") })
                         FilterChip(selected = !inOrder, onClick = { inOrder = false; prefs.playlistInOrder = false }, label = { Text("Shuffled") })
                     }
@@ -3623,7 +3624,7 @@ private fun QuotesScreen(
                     val shown by androidx.compose.animation.core.animateFloatAsState(target, Moves.enter(), label = "download")
                     LinearProgressIndicator(progress = { shown }, modifier = Modifier.fillMaxWidth())
                 }
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                ButtonRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     if (release != null && release.build > currentBuild) {
                         Button(onClick = { installUpdate(release) }, enabled = !updateBusy) {
                             Text(if (downloaded != null) "Install" else "Download & install")
@@ -3694,7 +3695,7 @@ private fun QuotesScreen(
         item(key = "a-feedback") {
             SettingsCard("Feedback") {
                 Text("Found a typo in a quote, or have an idea?", style = MaterialTheme.typography.bodyMedium)
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                ButtonRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedButton(onClick = {
                         writeToUs(context)
                     }) { Text("Send feedback") }

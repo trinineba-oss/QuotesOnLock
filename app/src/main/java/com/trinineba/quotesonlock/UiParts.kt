@@ -183,7 +183,7 @@ internal fun QuoteAction(
             color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = if (enabled) 1f else 0.5f),
             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
             maxLines = 2,
-            modifier = Modifier.padding(top = 4.dp).widthIn(max = (wide * grown()).dp),
+            modifier = Modifier.padding(top = 4.dp).widthIn(max = (wide * maxOf(1f, androidx.compose.ui.platform.LocalDensity.current.fontScale)).dp),
         )
     }
 }
@@ -245,8 +245,9 @@ internal fun FoldingCard(
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(label, style = MaterialTheme.typography.labelSmall, color = accent, maxLines = 1)
-            if (folded && teaser != null) {
+            val room = textRoom() > 260
+            Text(label, style = MaterialTheme.typography.labelSmall, color = accent, maxLines = if (room) 1 else 2, modifier = if (room) Modifier else Modifier.weight(1f))
+            if (!room) Unit else if (folded && teaser != null) {
                 Text(
                     "  ·  $teaser",
                     style = MaterialTheme.typography.bodySmall,
@@ -688,7 +689,9 @@ internal fun FloatingTabBar(items: List<TabItem>, selected: Int, onSelect: (Int)
                                 pills[i] = androidx.compose.ui.geometry.Rect(at, androidx.compose.ui.geometry.Size(c.size.width.toFloat(), c.size.height.toFloat()))
                             }.padding(horizontal = 16.dp, vertical = 4.dp),
                         ) { Icon(painterResource(item.icon), contentDescription = null, tint = color, modifier = Modifier.size(22.dp)) }
-                        Text(item.label, style = MaterialTheme.typography.labelSmall, color = color, modifier = Modifier.padding(top = 3.dp), maxLines = 1)
+                        // (four names share one line, so they grow with the text only as far as they all still fit)
+                        val most = minOf(1f, 1.45f / androidx.compose.ui.platform.LocalDensity.current.fontScale)
+                        Text(item.label, style = MaterialTheme.typography.labelSmall.let { it.copy(fontSize = it.fontSize * most, lineHeight = it.lineHeight * most) }, color = color, modifier = Modifier.padding(top = 3.dp), maxLines = 1)
                     }
                 }
             }
@@ -813,3 +816,16 @@ internal fun Modifier.softBand(ground: Color): Modifier = drawBehind {
         topLeft = androidx.compose.ui.geometry.Offset(-side, -more), size = androidx.compose.ui.geometry.Size(size.width + side * 2, size.height + more * 2),
     )
 }
+
+/** How many widths of ordinary text the screen has room for: its width in dp, less as the text is set larger. */
+@Composable
+internal fun textRoom(): Float = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp / androidx.compose.ui.platform.LocalDensity.current.fontScale
+
+/** Buttons or chips side by side that go on to another line when there isn't room, rather than squeezing the last one. */
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+@Composable
+internal fun ButtonRow(
+    modifier: Modifier = Modifier,
+    horizontalArrangement: androidx.compose.foundation.layout.Arrangement.Horizontal = androidx.compose.foundation.layout.Arrangement.Start,
+    content: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit,
+) = androidx.compose.foundation.layout.FlowRow(modifier, horizontalArrangement, androidx.compose.foundation.layout.Arrangement.spacedBy(4.dp)) { content() }

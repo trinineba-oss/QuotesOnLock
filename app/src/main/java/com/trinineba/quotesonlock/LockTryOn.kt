@@ -134,7 +134,7 @@ fun LockTryOnBanner(onChanged: () -> Unit) {
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSecondaryContainer,
         )
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        ButtonRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Button(onClick = { LockTryOn.keep(context); onChanged() }) { Text("Keep it") }
             OutlinedButton(onClick = { LockTryOn.goBack(context); onChanged() }) { Text("Go back") }
         }

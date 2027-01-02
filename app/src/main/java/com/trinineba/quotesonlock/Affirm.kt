@@ -297,7 +297,7 @@ fun AffirmScreen(prefs: QuotePrefs, onBack: () -> Unit, onFinished: () -> Unit, 
                     val a = lines.getOrNull(pager.currentPage)
                     if (a != null) {
                         val isKept = remember(refresh, a.text) { a.text in Affirm.kept(prefs) }
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                        ButtonRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             Button(onClick = { sayText = a.text; sayBy = a.by; stage = AffirmStage.SAY }) { Text("▶ Say it with me") }
                             if (a.by != "Written by you") OutlinedButton(onClick = { Affirm.toggleKeep(prefs, a.text); refresh++ }) { Text(if (isKept) "♥ Kept" else "♡ Keep") }
                         }
@@ -374,7 +374,7 @@ private fun AffirmSettings(prefs: QuotePrefs, askNotifications: () -> Unit) {
             if (on) askNotifications()
             Affirm.setMorning(context, hour, minute)
         }
-        if (hour >= 0) Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        if (hour >= 0) ButtonRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             listOf(6 to 30, 7 to 30, 8 to 30, 9 to 30).forEach { (h, m) ->
                 OutlinedButton(onClick = { hour = h; minute = m; Affirm.setMorning(context, h, m) }) {
                     Text(String.format(Locale.US, "%d:%02d", h, m), color = if (h == hour) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface)
@@ -456,7 +456,7 @@ private fun SayWithMe(text: String, by: String, onDone: () -> Unit) {
             Text(Affirm.shown(text), fontFamily = BookSerif, fontSize = 21.sp, lineHeight = 30.sp, textAlign = TextAlign.Center)
             if (by.isNotBlank()) Text(by, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 8.dp))
             Spacer(Modifier.height(24.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            ButtonRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 if (!finished) OutlinedButton(onClick = { paused = !paused; if (paused) QuoteVoice.stop() }) { Text(if (paused) "Carry on" else "Pause") }
                 Button(onClick = onDone) { Text("Done") }
             }

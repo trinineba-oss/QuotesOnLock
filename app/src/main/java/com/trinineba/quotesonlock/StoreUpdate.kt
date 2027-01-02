@@ -92,7 +92,7 @@ fun StoreUpdateCard(state: StoreUpdate.State, onUpdate: () -> Unit, onLater: () 
                 StoreUpdate.State.Ready -> {
                     Text("Ready to finish", style = MaterialTheme.typography.titleSmall)
                     Text("Takes a few seconds. You will come back to Today.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 4.dp)) {
+                    ButtonRow(modifier = Modifier.padding(top = 4.dp)) {
                         Button(onClick = onRestart) { Text("Restart now") }
                         TextButton(onClick = onRestartLater) { Text("Next time I open it", color = MaterialTheme.colorScheme.onSurfaceVariant) }
                     }
@@ -100,7 +100,7 @@ fun StoreUpdateCard(state: StoreUpdate.State, onUpdate: () -> Unit, onLater: () 
                 else -> {
                     Text("An update is ready", style = MaterialTheme.typography.titleSmall)
                     Text("Fixes and small improvements", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 4.dp)) {
+                    ButtonRow(modifier = Modifier.padding(top = 4.dp)) {
                         Button(onClick = onUpdate) { Text("Update") }
                         TextButton(onClick = onLater) { Text("Later", color = MaterialTheme.colorScheme.onSurfaceVariant) }
                     }

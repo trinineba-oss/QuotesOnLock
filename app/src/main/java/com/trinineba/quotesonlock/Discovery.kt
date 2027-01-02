@@ -184,7 +184,7 @@ fun NewThingCard(thing: NewThing, onShow: () -> Unit, onNotNow: () -> Unit) {
         Text("One new thing", style = MaterialTheme.typography.labelSmall, color = accent)
         Text(thing.title, fontFamily = BookSerif, fontSize = 19.sp)
         Text(thing.body, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 4.dp)) {
+        ButtonRow(modifier = Modifier.padding(top = 4.dp)) {
             Button(onClick = onShow) { Text(thing.button) }
             TextButton(onClick = onNotNow) { Text("Not now", color = MaterialTheme.colorScheme.onSurfaceVariant) }
         }

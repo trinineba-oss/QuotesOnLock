@@ -495,9 +495,10 @@ fun RitualTodayCard(prefs: QuotePrefs, refresh: Any?, onBegin: (RitualKind) -> U
                     Text(kind.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                     Text(Rituals.summary(kind, steps), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
-                Button(onClick = { onBegin(kind) }) { Text("Begin") }
+                if (textRoom() >= 250) Button(onClick = { onBegin(kind) }) { Text("Begin") }
             }
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+            if (textRoom() < 250) Button(onClick = { onBegin(kind) }, modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) { Text("Begin") }
+            ButtonRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                 TextButton(onClick = { onEdit(kind) }) { Text("Steps") }
                 TextButton(onClick = { Rituals.skipToday(prefs, kind); tick++ }) { Text("Not today") }
             }
@@ -621,12 +622,7 @@ private fun StepFrame(footer: @Composable RowScope.() -> Unit, content: @Composa
                 content = content,
             )
         }
-        Row(
-            Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 20.dp),
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            content = footer,
-        )
+        ButtonRow(Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 20.dp), horizontalArrangement = Arrangement.spacedBy(10.dp), content = footer)
     }
     }
 }

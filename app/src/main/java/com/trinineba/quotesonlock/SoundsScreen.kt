@@ -156,7 +156,7 @@ fun SoundsScreen(prefs: QuotePrefs, onSleep: () -> Unit = {}, onBack: () -> Unit
                             ) { Text("✕", modifier = Modifier.says("Take ${layer.sound.label} out of the mix"), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant) }
                         }
                     }
-                    Row(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.End) {
+                    ButtonRow(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.End) {
                         TextButton(onClick = onSleep) { Text("Sleep screen") }
                         TextButton(onClick = { naming = true }) { Text("Save this mix") }
                     }

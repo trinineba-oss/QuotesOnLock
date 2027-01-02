@@ -227,7 +227,7 @@ fun NotesScreen(onBack: () -> Unit, onOpenAuthor: (String) -> Unit) {
                 )
             }
             if (notes.isNotEmpty()) item {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                ButtonRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     FilterChip(selected = filter == "all", onClick = { filter = "all" }, label = { Text("All") })
                     FilterChip(selected = filter == "notes", onClick = { filter = "notes" }, label = { Text("Notes") })
                     FilterChip(selected = filter == "reflections", onClick = { filter = "reflections" }, label = { Text("Reflections") })
@@ -400,7 +400,7 @@ private fun NoteEditor(id: Long, prefs: QuotePrefs, bundled: List<Quote>, onBack
         modifier = Modifier.imePadding(),
         bottomBar = {
             Surface(color = MaterialTheme.colorScheme.surfaceContainerHigh) {
-                Row(Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 4.dp), horizontalArrangement = Arrangement.SpaceAround) {
+                ButtonRow(Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 4.dp), horizontalArrangement = Arrangement.SpaceAround) {
                     TextButton(
                         onClick = { reading = !reading },
                         colors = if (reading) ButtonDefaults.textButtonColors(

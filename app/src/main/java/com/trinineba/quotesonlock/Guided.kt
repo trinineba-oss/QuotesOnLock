@@ -441,7 +441,7 @@ fun GuideScreen(guide: Guide, onBack: () -> Unit, onFinished: () -> Unit, autoSt
         if (!started) {
             item {
                 SettingsCard("Length") {
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    ButtonRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         FilterChip(selected = !long, onClick = { long = false; from = 0 }, label = { Text("About ${guide.shortMinutes} min") })
                         FilterChip(selected = long, onClick = { long = true; from = 0 }, label = { Text("About ${guide.longMinutes} min") })
                     }
@@ -675,19 +675,21 @@ fun WindDownScreen(repo: QuoteRepository, onBack: () -> Unit) {
     }
 }
 
-/** "How do you feel now?" after a Calm tool: one optional tap. */
+/** "How do you feel now?" after one of Haven's tools: one optional tap. */
 @Composable
 fun FeelNowDialog(tool: String, onDone: () -> Unit) {
     val context = LocalContext.current
+    val roomy = androidx.compose.ui.platform.LocalDensity.current.fontScale <= 1.2f
     AlertDialog(
         onDismissRequest = onDone,
         title = { Text("How do you feel now?") },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("After ${CalmLog.name(context, tool)}. Optional; it helps Calm suggest what works for you.", style = MaterialTheme.typography.bodyMedium)
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    listOf(1 to "Better", 0 to "The same", -1 to "Worse").forEach { (r, label) ->
-                        OutlinedButton(onClick = { CalmLog.record(context, tool, r); if (r == 1) Rating.goodMoment(context); onDone() }) { Text(label) }
+                Text("After ${CalmLog.name(context, tool)}. Optional; it helps Haven suggest what works for you.", style = MaterialTheme.typography.bodyMedium)
+                ButtonRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    listOf(1 to "Better", 0 to "The\u00A0same", -1 to "Worse").forEach { (r, label) ->
+                        // three alike: side by side, or with large text one under another
+                        OutlinedButton(contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 8.dp), modifier = if (roomy) Modifier.weight(1f) else Modifier.fillMaxWidth(), onClick = { CalmLog.record(context, tool, r); if (r == 1) Rating.goodMoment(context); onDone() }) { Text(label) }
                     }
                 }
             }

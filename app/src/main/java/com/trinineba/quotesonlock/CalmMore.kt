@@ -328,7 +328,7 @@ fun LookScreen(scene: LookScene, onBack: () -> Unit, onFinished: () -> Unit) {
                 Text("— ${scene.quoteBy}", color = Mist, style = MaterialTheme.typography.bodySmall)
                 Text("${scene.place} · ${scene.credit}", color = Mist.copy(alpha = 0.7f), style = MaterialTheme.typography.labelSmall)
             }
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+            ButtonRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 TextButton(onClick = { if (step > 0) step-- else onBack() }) { Text(if (step > 0) "‹ Back" else "‹ Leave", color = Mist) }
                 TextButton(onClick = { voice = !voice }) { Text(if (voice) "■ Quiet" else "▶ Read aloud", color = Mist) }
                 TextButton(onClick = { if (last) onFinished() else step++ }) { Text(if (last) "Finish" else "Next ›", color = Color(0xFFF6E2A0)) }
@@ -634,7 +634,7 @@ fun WorryTimeScreen(prefs: QuotePrefs, onBack: () -> Unit) {
         item {
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text("Does it still worry you?", style = MaterialTheme.typography.titleSmall)
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                ButtonRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     listOf("Not really", "A bit", "A lot").forEach { f ->
                         androidx.compose.material3.FilterChip(selected = feeling == f, onClick = { feeling = f }, label = { Text(f) })
                     }
@@ -659,7 +659,7 @@ fun WorryTimeScreen(prefs: QuotePrefs, onBack: () -> Unit) {
             }
         }
         item {
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.padding(top = 6.dp)) {
+            ButtonRow(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.padding(top = 6.dp)) {
                 Button(onClick = { next(letGo = true) }) { Text("Let it go ✓") }
                 OutlinedButton(onClick = { next(letGo = false) }) { Text("Keep it for next time") }
             }

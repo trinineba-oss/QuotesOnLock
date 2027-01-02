@@ -315,13 +315,16 @@ fun BreatheScreen(repo: QuoteRepository, onBack: () -> Unit) {
             )
         }
         item {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                listOf(1, 3, 5).forEach { m ->
-                    FilterChip(selected = m == minutes, onClick = { if (!running) minutes = m }, label = { Text("$m min") })
+            ButtonRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                ButtonRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    listOf(1, 3, 5).forEach { m ->
+                        FilterChip(selected = m == minutes, onClick = { if (!running) minutes = m }, label = { Text("$m min") })
+                    }
                 }
-                Spacer(Modifier.weight(1f))
-                Text("Vibrate", style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(end = 6.dp))
-                Switch(modifier = Modifier.switchFor("Vibrate", gap = false), checked = vibrate, onCheckedChange = { vibrate = it })
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text("Vibrate", style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(end = 6.dp))
+                    Switch(modifier = Modifier.switchFor("Vibrate", gap = false), checked = vibrate, onCheckedChange = { vibrate = it })
+                }
             }
         }
         item {
@@ -422,7 +425,7 @@ fun GroundScreen(onBack: () -> Unit, onBreathe: () -> Unit) {
                     Column(Modifier.padding(22.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         Text("You're here, in this moment.", style = MaterialTheme.typography.titleMedium)
                         Text("Take one slow breath, and notice your feet on the ground.", style = MaterialTheme.typography.bodyMedium)
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        ButtonRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             OutlinedButton(onClick = { step = 0; named = 0 }) { Text("Again") }
                             Button(onClick = onBreathe) { Text("Breathe") }
                         }
@@ -489,7 +492,7 @@ fun ReframeScreen(prefs: QuotePrefs, start: String = "", onBack: () -> Unit) {
             }
         }
         item {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            ButtonRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Button(
                     onClick = {
                         prefs.addLifelineNote(answers.value.last().trim())

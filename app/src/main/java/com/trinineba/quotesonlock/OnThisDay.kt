@@ -119,7 +119,7 @@ fun OnThisDayScreen(onBack: () -> Unit, onOpenAuthor: (String) -> Unit) {
                     )
                     Text(e.title, fontFamily = BookSerif, fontSize = 17.sp)
                     Text(e.text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    ButtonRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                         if (e.author.isNotEmpty()) TextButton(onClick = { onOpenAuthor(e.author) }) { Text("${e.author} ›") }
                         if (e.idea.isNotEmpty()) Learn.idea(bundled, e.idea)?.let { idea -> TextButton(onClick = { opened = idea }) { Text("${e.idea} ›") } }
                     }

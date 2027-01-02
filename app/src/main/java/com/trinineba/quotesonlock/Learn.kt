@@ -227,6 +227,7 @@ fun LearnScreen(onBack: () -> Unit, onOpenAuthor: (String) -> Unit, onOpenPaths:
     val topics = allTopics.filter { !it.course }
     val courses = allTopics.filter { it.course }
     val learned = progress.count { it.value.box >= Learn.LEARNED }
+    val across = if (textRoom() < 250) 1 else 2
     ToolScreen("Learn", onBack) {
         item {
             Text(
@@ -259,7 +260,7 @@ fun LearnScreen(onBack: () -> Unit, onOpenAuthor: (String) -> Unit, onOpenPaths:
             OutlinedButton(onClick = { view = LearnView.Feed }, modifier = Modifier.fillMaxWidth()) { Text("Browse ideas · swipe through ›") }
         }
         item { LearnLabel("Start with what you need") }
-        topics.chunked(2).forEach { pair ->
+        topics.chunked(across).forEach { pair ->
             item(key = "topics-" + pair.first().title) {
                 Row(Modifier.height(androidx.compose.foundation.layout.IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     pair.forEach { t ->
@@ -275,7 +276,7 @@ fun LearnScreen(onBack: () -> Unit, onOpenAuthor: (String) -> Unit, onOpenPaths:
                             )
                         }
                     }
-                    if (pair.size == 1) Box(Modifier.weight(1f))
+                    if (pair.size < across) Box(Modifier.weight(1f))
                 }
             }
         }
@@ -562,7 +563,7 @@ private fun FeedScreen(prefs: QuotePrefs, bundled: List<Quote>, onBack: () -> Un
                     )
                     q.byline?.let { Text("— $it", fontFamily = BookSerif, fontSize = 14.sp, color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.85f)) }
                     Spacer(Modifier.weight(1f))
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    ButtonRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         TextButton(onClick = { repo.toggleFavorite(q); savedTick++ }) { Text(if (saved) "♥ Saved" else "♡ Save") }
                         TextButton(onClick = { listsFor = q }) { Text("+ Collection") }
                         if (q.title in lessonRefs) TextButton(onClick = { onLearn(q.title!!) }) { Text("Learn this ›") }

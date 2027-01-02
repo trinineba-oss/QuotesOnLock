@@ -243,7 +243,7 @@ fun EssaysScreen(onBack: () -> Unit, onOpenAuthor: (String) -> Unit, onOpenPath:
             )
         }
         item(key = "es-kind") {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            ButtonRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 androidx.compose.material3.FilterChip(selected = !oneWriter, onClick = { oneWriter = false }, label = { Text("Many voices") })
                 androidx.compose.material3.FilterChip(selected = oneWriter, onClick = { oneWriter = true }, label = { Text("One writer") })
             }

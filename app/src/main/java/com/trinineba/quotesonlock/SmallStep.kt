@@ -272,7 +272,7 @@ fun SmallStepScreen(prefs: QuotePrefs, onBack: () -> Unit, onWalk: () -> Unit, a
                 SettingsCard("My own") { LineField(picked, { picked = it }, "Something small", "Small enough to do in ten minutes, even today.") }
             }
             item {
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                ButtonRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                     TextButton(onClick = { if (!writing) turn++; writing = false; picked = "" }) { Text(if (writing) "Show me some" else "Show me others", color = MaterialTheme.colorScheme.onBackground) }
                     if (!writing) TextButton(onClick = { writing = true; picked = "" }) { Text("Write my own", color = MaterialTheme.colorScheme.onBackground) }
                 }

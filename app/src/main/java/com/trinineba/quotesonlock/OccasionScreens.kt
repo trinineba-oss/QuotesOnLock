@@ -114,7 +114,7 @@ internal fun OccasionShelfScreen(occasion: Occasion, repo: QuoteRepository, onBa
                     Column(Modifier.padding(start = 16.dp, end = 8.dp, top = 14.dp, bottom = 4.dp)) {
                         Text(q.shownText, fontFamily = BookSerif, fontSize = 17.sp, lineHeight = 25.sp, maxLines = 8, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(end = 8.dp))
                         Text(q.byline.orEmpty(), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 8.dp, end = 8.dp))
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                        ButtonRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                             TextButton(onClick = { onShow(q) }) { Text("Show on Today") }
                             TextButton(onClick = { sending = q }) { Text("Send") }
                         }

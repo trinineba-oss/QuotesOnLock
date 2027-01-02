@@ -137,22 +137,27 @@ internal fun HavenGroupTitle(text: String) {
 @Composable
 internal fun RitualTrio(part: HavenLake.Part, onOpen: (String) -> Unit) {
     val now = when (part) { HavenLake.Part.MORNING -> 0; HavenLake.Part.AFTERNOON -> 1; else -> 2 }
-    Row(Modifier.height(androidx.compose.foundation.layout.IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        listOf(
-            Triple(R.drawable.ic_sunny, "Open the day", "ritual:morning") to "Morning",
-            Triple(R.drawable.ic_spa, "Midday pause", "ritual:midday") to "Midday",
-            Triple(R.drawable.ic_bedtime, "Close the day", "ritual:evening") to "Evening",
-        ).forEachIndexed { i, (r, line) ->
-            val (icon, title, key) = r
-            val ring = if (i == now) Modifier.border(1.5.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(12.dp)) else Modifier
-            SoftCard(onClick = { onOpen(key) }, modifier = Modifier.weight(1f).fillMaxHeight().heightIn(min = 96.dp).then(ring)) {
-                Column(Modifier.padding(12.dp)) {
-                    Icon(painterResource(icon), contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(22.dp))
-                    Spacer(Modifier.height(8.dp))
-                    Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, maxLines = 2)
-                    Text(line, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
+    val three = listOf(
+        Triple(R.drawable.ic_sunny, "Open the day", "ritual:morning") to "Morning",
+        Triple(R.drawable.ic_spa, "Midday pause", "ritual:midday") to "Midday",
+        Triple(R.drawable.ic_bedtime, "Close the day", "ritual:evening") to "Evening",
+    )
+    @Composable fun card(i: Int, modifier: Modifier) {
+        val (r, line) = three[i]
+        val (icon, title, key) = r
+        val ring = if (i == now) Modifier.border(1.5.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(12.dp)) else Modifier
+        SoftCard(onClick = { onOpen(key) }, modifier = modifier.then(ring)) {
+            Column(Modifier.padding(12.dp)) {
+                Icon(painterResource(icon), contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(22.dp))
+                Spacer(Modifier.height(8.dp))
+                Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, maxLines = 2)
+                Text(line, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
+    }
+    // Side by side, or with large text one under another.
+    if (textRoom() < 250) Column(verticalArrangement = Arrangement.spacedBy(10.dp)) { three.indices.forEach { card(it, Modifier.fillMaxWidth()) } }
+    else Row(Modifier.height(androidx.compose.foundation.layout.IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        three.indices.forEach { card(it, Modifier.weight(1f).fillMaxHeight().heightIn(min = 96.dp)) }
     }
 }

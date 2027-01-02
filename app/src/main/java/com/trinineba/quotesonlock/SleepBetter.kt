@@ -276,7 +276,7 @@ fun SleepBetterScreen(prefs: QuotePrefs, onBack: () -> Unit, onTool: (String) ->
                     SoftCard(Modifier.fillMaxWidth()) {
                         Column(Modifier.fillMaxWidth().padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
                             Text(clockText(context, wake), fontFamily = BookSerif, fontSize = 48.sp)
-                            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                            ButtonRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                                 OutlinedButton(onClick = { wake = Math.floorMod(wake - 15, 1440) }) { Text("Earlier") }
                                 OutlinedButton(onClick = { wake = Math.floorMod(wake + 15, 1440) }) { Text("Later") }
                             }

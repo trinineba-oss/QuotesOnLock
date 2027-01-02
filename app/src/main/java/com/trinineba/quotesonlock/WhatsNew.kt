@@ -75,7 +75,7 @@ fun WhatsNewCard(notes: WhatsNew.Notes, onShow: () -> Unit, onDismiss: () -> Uni
             Text("New", style = MaterialTheme.typography.labelSmall, color = accent)
             Text(notes.lines.firstOrNull().orEmpty(), style = MaterialTheme.typography.titleSmall)
             notes.lines.drop(1).forEach { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
-            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 4.dp)) {
+            ButtonRow(modifier = Modifier.padding(top = 4.dp)) {
                 Button(onClick = onShow) { Text("Show me") }
                 TextButton(onClick = onDismiss) { Text("Not now", color = MaterialTheme.colorScheme.onSurfaceVariant) }
             }

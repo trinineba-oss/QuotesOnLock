@@ -266,7 +266,7 @@ fun HelpScreen(
                         item(key = "h-topics") { HelpLabel("Topics") }
                         item(key = "h-topic-grid") {
                             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Help.topics.chunked(3).forEach { row ->
+                                Help.topics.chunked(textRoom().let { if (it < 210) 1 else if (it < 300) 2 else 3 }).forEach { row ->
                                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                         row.forEach { t ->
                                             Column(
