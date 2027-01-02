@@ -10,7 +10,7 @@ Quotes on Lock
 
 A new picture and a line worth carrying on your lock screen, and a calm place.
 
-## Full description (4,000 characters at most; this is 3933)
+## Full description (4,000 characters at most; this is 3954)
 
 Wake up to a new picture on your lock screen, with a line worth carrying painted into it. And when the day is loud, Quotes on Lock gives you a quiet place to go.
 
@@ -24,7 +24,7 @@ A NEW LINE, WHEREVER YOU LOOK
 • Swipe through quotes, save the ones that stay with you, and make collections of your own
 
 THEMES THAT MOVE
-92 themes to set the mood. Van Gogh's Starry Night, its brush strokes slowly turning. Northern lights dancing over the hills. A journey through deep space, past nebulas and strange worlds, while you read. Wind through a lavender field, rain on the window, a jellyfish in the deep. Or keep it still, with nine oil-painted landscapes. Themes can follow the time of day.
+91 themes to set the mood. Van Gogh's Starry Night, its brush strokes slowly turning. Northern lights dancing over the hills. A journey through deep space, past nebulas and strange worlds, while you read. Wind through a lavender field, rain on a street that lights up at dusk, a jellyfish in the deep. Or keep it still, with nine oil-painted landscapes. Themes can follow the time of day.
 
 AND A DOG CALLED EVEY
 She naps by the lake, digs at her bed and turns twice before she lies down. Stroke her head. She likes a belly rub.
@@ -76,4 +76,4 @@ Take a breath. Find a line. Carry it with you.
 | `feature_graphic_1024x500.png` | Feature graphic | 1024 × 500, no transparency |
 | `screenshot_1.png` … `screenshot_8.png` | Phone screenshots, in this order | 1080 × 1920 (9:16) |
 
-Screenshot captions: 1 A new picture for your lock screen each morning · 2 And a dog called Evey · 3 A still lake for the hard days · 4 The story behind the line · 5 20 guided sessions for calm and sleep · 6 Folktales in their country's colours · 7 How everyday things work, sketched out · 8 92 pictures to live with. Rendered from the app itself on 31 December 2026; no quotes from authors still in copyright, and no photographs that need a credit, appear in them.
+Screenshot captions: 1 A new picture for your lock screen each morning · 2 And a dog called Evey · 3 A still lake for the hard days · 4 The story behind the line · 5 20 guided sessions for calm and sleep · 6 Folktales in their country's colours · 7 How everyday things work, sketched out · 8 91 pictures to live with. Rendered from the app itself on 31 December 2026; no quotes from authors still in copyright, and no photographs that need a credit, appear in them.

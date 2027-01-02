@@ -50,7 +50,7 @@ object ThemeGroups {
     val groups: List<Pair<String, List<AppTheme>>> by lazy {
         val listed = listOf(
             "Night skies" to listOf(AppTheme.STARRY, AppTheme.AURORA, AppTheme.SPACE, AppTheme.LANTERNS, AppTheme.NIGHT_DRIVE, AppTheme.NIGHT_TRAIN, AppTheme.ORRERY),
-            "Water" to listOf(AppTheme.WATER, AppTheme.RAIN, AppTheme.RAIN_NIGHT, AppTheme.NOOK, AppTheme.DROP, AppTheme.JELLY, AppTheme.SEA, AppTheme.LIGHTHOUSE, AppTheme.WHALE),
+            "Water" to listOf(AppTheme.WATER, AppTheme.RAIN, AppTheme.NOOK, AppTheme.DROP, AppTheme.JELLY, AppTheme.SEA, AppTheme.LIGHTHOUSE, AppTheme.WHALE),
             "Nature" to listOf(AppTheme.BUTTERFLY, AppTheme.PINKFLIES, AppTheme.FIREFLIES, AppTheme.BAMBOO, AppTheme.BLOSSOM, AppTheme.MOUNTAINS, AppTheme.LEAVES),
             "Art & quiet" to listOf(AppTheme.CLOUDS, AppTheme.MELTING, AppTheme.L_KISS, AppTheme.ZEN, AppTheme.CANDLE, AppTheme.BOOK, AppTheme.VITRUVIAN, AppTheme.MORNING, AppTheme.CRANES),
             "Prints & drawings" to listOf(AppTheme.ONE_LINE, AppTheme.INK_WASH, AppTheme.WOODBLOCK, AppTheme.WOODCUT, AppTheme.ENGRAVING, AppTheme.CYANOTYPE, AppTheme.RISO, AppTheme.WIND, AppTheme.MANUSCRIPT),
@@ -95,7 +95,7 @@ object ThemeGroups {
 
     /** The last few app themes chosen, newest first, kept in prefs. */
     fun recent(prefs: QuotePrefs): List<AppTheme> =
-        (prefs.raw.getString("recent_themes", "") ?: "").split(',').mapNotNull { k -> AppTheme.entries.firstOrNull { it.key == k } }
+        (prefs.raw.getString("recent_themes", "") ?: "").split(',').mapNotNull { AppTheme.find(it) }.distinct()
 
     /** A name for the picks row and three themes that suit the hour, leaving out [skip] (the current and recent ones). */
     fun forNow(hour: Int, skip: Collection<AppTheme>): Pair<String, List<AppTheme>> {
@@ -103,7 +103,7 @@ object ThemeGroups {
             in 5..10 -> "This morning" to listOf(AppTheme.BLOSSOM, AppTheme.MOUNTAINS, AppTheme.SECRET_GARDEN, AppTheme.INK_WASH, AppTheme.P_SUNFLOWERS, AppTheme.MORNING, AppTheme.IRON_HOUR)
             in 11..16 -> "This afternoon" to listOf(AppTheme.WATER, AppTheme.BUTTERFLY, AppTheme.CYANOTYPE, AppTheme.ONE_LINE, AppTheme.P_BIGSUR)
             in 17..20 -> "This evening" to listOf(AppTheme.BOOKSHOP, AppTheme.CANDLE, AppTheme.LANTERNS, AppTheme.ATTIC, AppTheme.SUNSET)
-            else -> "Tonight" to listOf(AppTheme.EVEY, AppTheme.NIGHT_DRIVE, AppTheme.ZEN, AppTheme.NOOK, AppTheme.RAIN_NIGHT, AppTheme.STARRY)
+            else -> "Tonight" to listOf(AppTheme.EVEY, AppTheme.NIGHT_DRIVE, AppTheme.ZEN, AppTheme.NOOK, AppTheme.RAIN, AppTheme.STARRY)
         }
         return name to list.filter { it !in skip }.take(3)
     }

@@ -362,8 +362,7 @@ class QuoteWallpaperService : WallpaperService() {
                 AppTheme.WATER -> drawWater(canvas, t)
                 AppTheme.DROP -> drawDrop(canvas, t)
                 AppTheme.JELLY -> drawJelly(canvas, t)
-                AppTheme.RAIN -> drawRain(canvas, t, night = false)
-                AppTheme.RAIN_NIGHT -> drawRain(canvas, t, night = true)
+                AppTheme.RAIN -> drawRain(canvas, t)
                 AppTheme.NOOK -> NookArt.draw(canvas, width.toFloat(), height.toFloat(), if (moving()) t else 4f, resources.displayMetrics.density)
                 AppTheme.SNOW, AppTheme.CANDLE, AppTheme.FIREFLIES, AppTheme.LAVENDER, AppTheme.CLOUDS, AppTheme.WAVES, AppTheme.BAMBOO, AppTheme.ZEN, AppTheme.BOOK, AppTheme.BLOSSOM, AppTheme.MOUNTAINS, AppTheme.LANTERNS, AppTheme.LEAVES, AppTheme.SEA, AppTheme.P_TETONS, AppTheme.P_MAROON, AppTheme.P_BIGSUR, AppTheme.P_MONUMENT, AppTheme.P_LAKEDUSK, AppTheme.P_AUTUMN, AppTheme.P_SNOW, AppTheme.P_SUNFLOWERS, AppTheme.P_PLAINS, AppTheme.L_BLOSSOM, AppTheme.L_LANTERNS, AppTheme.L_MEADOW, AppTheme.L_CANDLE, AppTheme.L_SPACE, AppTheme.L_KISS -> {
                     CalmArt.attach(this@QuoteWallpaperService)
@@ -439,7 +438,7 @@ class QuoteWallpaperService : WallpaperService() {
 
         /** The scene as a still, painted small in software and shrunk further, which blurs it when drawn large. */
         private fun sideImage(pw: Int, ph: Int): Bitmap? {
-            val key = "${theme.key}:$pw:$ph:${prefs.auroraIntensity}"
+            val key = "${theme.key}:$pw:$ph:${prefs.auroraIntensity}:${if (theme == AppTheme.RAIN) RainStreet.light() else null}"
             if (key == sideKey) side?.let { return it }
             val sw = 160
             val sh = (sw * ph / pw.toFloat()).toInt().coerceAtLeast(1)
@@ -556,41 +555,31 @@ class QuoteWallpaperService : WallpaperService() {
             }
         }
 
-        private var rainShader: RuntimeShader? = null
-        private var rainShaderFailed = false
-        private var rainScene: BitmapShader? = null
-        private var rainFog: BitmapShader? = null
-        private var rainNight: Boolean? = null
+        private var rainGlass: Any? = null // a RainGlass, which older versions of Android don't know
+        private var rainFailed = false
+        private val rainPaint = Paint()
+        private var rainStill: Bitmap? = null
+        private var rainStillFor = ""
 
         /** Rain on the glass on the GPU (Android 13+, hardware canvas); otherwise the still picture. */
-        private fun drawRain(canvas: Canvas, t: Float, night: Boolean) {
-            val shader = if (moving() && !rainShaderFailed && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && canvas.isHardwareAccelerated) {
-                rainShader ?: runCatching { RuntimeShader(RainArt.SHADER) }.getOrNull().also {
-                    rainShader = it
-                    rainShaderFailed = it == null
+        private fun drawRain(canvas: Canvas, t: Float) {
+            if (moving() && !rainFailed && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && canvas.isHardwareAccelerated) {
+                val glass = rainGlass as? RainGlass ?: runCatching { RainGlass(resources) }.getOrNull().also { rainGlass = it; rainFailed = it == null }
+                if (glass != null) {
+                    rainPaint.shader = glass.shader(width.toFloat(), height.toFloat(), t)
+                    canvas.drawRect(0f, 0f, width.toFloat(), height.toFloat(), rainPaint)
+                    return
                 }
-            } else {
-                null
             }
-            if (shader != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                if (rainNight != night) {
-                    rainScene = null
-                    rainFog = null
-                    rainNight = night
-                }
-                val scene = bitmap(if (night) R.drawable.rain_night_scene else R.drawable.rain_scene)
-                val sceneShader = rainScene ?: BitmapShader(scene, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP).also { rainScene = it }
-                val fogShader = rainFog ?: BitmapShader(
-                    bitmap(if (night) R.drawable.rain_night_fog else R.drawable.rain_fog), Shader.TileMode.CLAMP, Shader.TileMode.CLAMP,
-                ).also { rainFog = it }
-                RainArt.bind(
-                    shader, sceneShader, fogShader, scene.width, scene.height, width.toFloat(), height.toFloat(), t,
-                    streaks = if (night) 0f else 1f, lensLift = if (night) 0.6f else 0f,
-                )
-                canvas.drawRect(0f, 0f, width.toFloat(), height.toFloat(), Paint().apply { this.shader = shader })
-            } else {
-                drawCover(canvas, bitmap(if (night) R.drawable.rain_night_still else R.drawable.rain_still))
+            val light = RainStreet.light()
+            if (stillOnly) return RainStreet.drawStill(canvas, width, height, resources, light)
+            // Kept until the light changes, as the page may be drawn many times while a quote fades in.
+            val key = "$light:$width:$height"
+            if (key != rainStillFor || rainStill == null) {
+                rainStill = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888).also { RainStreet.drawStill(Canvas(it), width, height, resources, light) }
+                rainStillFor = key
             }
+            canvas.drawBitmap(rainStill!!, 0f, 0f, null)
         }
 
         private var dropShader: RuntimeShader? = null

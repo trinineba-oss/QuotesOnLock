@@ -133,8 +133,8 @@ internal fun PutOnPhoneSheet(quote: Quote, theme: AppTheme, prefs: QuotePrefs, c
                 }
             }
             Text(
-                if (!moving) "This quote, painted into the picture. It stays until you change it, and uses almost no battery."
-                else if (moves) "The picture moves, and the words change with each quote. It uses more battery than a still one" + (if (SkyPace.has(theme)) ", though it rests after a while." else ".")
+                if (!moving) "This quote, painted into the picture. It stays until you change it, and uses almost no battery." + (if (theme == AppTheme.RAIN) " For the street to follow the time of day, choose Moving." else "")
+                else if (moves) "The picture moves, and the words change with each quote. It uses more battery than a still one" + (if (SkyPace.has(theme)) ", though it rests after a while." else ".") + (if (theme == AppTheme.RAIN) " The street's light follows the time of day." else "")
                 else "The words change with each quote. This picture itself keeps still.",
                 style = MaterialTheme.typography.bodyMedium,
             )

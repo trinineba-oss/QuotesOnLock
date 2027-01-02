@@ -65,7 +65,8 @@ object DailyPicture {
     fun render(context: Context, quote: Quote?, theme: AppTheme, prefs: QuotePrefs, w: Int, h: Int, spot: Float = spot(theme, false), inView: Boolean = false): Bitmap {
         val b = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
         val c = Canvas(b)
-        HavenLake.posed(HavenLake.Pose(DAWN, if (prefs.calmEvey) 1f else 0f, 74f)) {
+        // the rainy street as it is lit now
+        HavenLake.posed(HavenLake.Pose(if (theme == AppTheme.RAIN) HavenLake.hourNow() else DAWN, if (prefs.calmEvey) 1f else 0f, 74f)) {
             // Deep space with what is in view there now, or its open sky
             if (inView && theme == AppTheme.SPACE) SpaceArt.now(context, c, prefs) else QuoteShare.scene(context, c, theme, prefs, apart = true)
             if (theme == AppTheme.EVEY) lowerMoon(b, c)

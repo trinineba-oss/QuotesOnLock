@@ -324,6 +324,7 @@ R|timeofday,locktheme
 A|timeofday|settings|Paintings that follow the time of day|Dawn, day, dusk and night, and dimming at night|time of day dawn dusk night dim darker random surprise change automatically
 N|Open Appearance › Picture.
 N|Under "Changing on its own": Follow the time of day, Dim at night, or a Random theme each day.
+P|Two pictures follow the clock by themselves: Haven's lake, and Rain, a street behind a wet window that goes from dawn to lamplight.
 GO|Appearance › Picture|appearance:0
 R|look
 

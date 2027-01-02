@@ -55,10 +55,10 @@ enum class Soundscape(
     /** How loud the recording is (integrated loudness in LUFS, measured with ffmpeg's ebur128), so all can play equally loud. */
     val loudness: Float = SoundLevels.TARGET_LUFS,
 ) {
-    RAIN("rain", "Rain on the window", "sounds/rain.webm", R.drawable.rain_night_frame, AppTheme.RAIN_NIGHT, note = "Drops on the glass on a rainy night", loudness = -23.8f),
-    TENT("tent", "Rain on a tent", "sounds/tent.webm", R.drawable.rain_frame, AppTheme.RAIN, note = "A campground in California", loudness = -25.9f),
+    RAIN("rain", "Rain on the window", "sounds/rain.webm", R.drawable.rain_night_frame, AppTheme.RAIN, note = "Drops on the glass on a rainy night", loudness = -23.8f),
+    TENT("tent", "Rain on a tent", "sounds/tent.webm", R.drawable.rain_day_frame, AppTheme.RAIN, note = "A campground in California", loudness = -25.9f),
     LEAVES("leaves", "Rain on leaves", "sounds/leaves.webm", R.drawable.paint_autumnriver_frame, AppTheme.P_AUTUMN, note = "A valley of fallen leaves, Lithuania", loudness = -26.0f),
-    STORM("storm", "Distant storm", "sounds/storm.webm", R.drawable.space_frame, AppTheme.RAIN_NIGHT, note = "Summer thunder on the Rhine", loudness = -26.0f),
+    STORM("storm", "Distant storm", "sounds/storm.webm", R.drawable.space_frame, AppTheme.RAIN, note = "Summer thunder on the Rhine", loudness = -26.0f),
     WAVES("waves", "Waves on the shore", "sounds/waves.webm", R.drawable.paint_bigsur_frame, AppTheme.P_BIGSUR, note = "The Baltic at Rewal", loudness = -26.0f),
     STREAM("stream", "Mountain stream", "sounds/stream.webm", R.drawable.water_frame, AppTheme.WATER, note = "Near Talasnal, Portugal", loudness = -26.0f),
     FALLS("falls", "Waterfall", "sounds/falls.webm", R.drawable.paint_maroon_frame, AppTheme.P_MAROON, note = "Bull Creek, Texas", loudness = -26.0f),
@@ -72,7 +72,7 @@ enum class Soundscape(
     UMBRELLA("umbrella", "Rain on an umbrella", "sounds/umbrella.webm", R.drawable.clouds_frame, AppTheme.CLOUDS, SoundKind.PLACES, "A street in Innsbruck", loudness = -26.0f),
     CHIMES("chimes", "Glass wind chimes", "sounds/chimes.webm", R.drawable.blossom_frame, AppTheme.BLOSSOM, SoundKind.PLACES, "Byōdō-ji temple, Japan", loudness = -26.0f),
     RIVER("river", "River at night", "sounds/river.webm", R.drawable.moors_frame, AppTheme.MOORS, SoundKind.PLACES, "The River Holme, Yorkshire", loudness = -25.9f),
-    NIGHTSTORM("nightstorm", "Night storm", "sounds/nightstorm.webm", R.drawable.rain_night_frame, AppTheme.RAIN_NIGHT, SoundKind.PLACES, "Rain and thunder, Minas Gerais, Brazil", loudness = -26.0f),
+    NIGHTSTORM("nightstorm", "Night storm", "sounds/nightstorm.webm", R.drawable.rain_night_frame, AppTheme.RAIN, SoundKind.PLACES, "Rain and thunder, Minas Gerais, Brazil", loudness = -26.0f),
     LOFI_WINDOW("lofi_window", "Rainy window", "sounds/lofi_window.ogg", R.drawable.nook_frame, AppTheme.NOOK, SoundKind.LOFI, "Slow, warm keys, 72 bpm", loudness = -26.0f),
     LOFI_NIGHT("lofi_night", "Late night", "sounds/lofi_night.ogg", R.drawable.attic_frame, AppTheme.ATTIC, SoundKind.LOFI, "Soft and dusky, 78 bpm", loudness = -26.0f),
     LOFI_SUNDAY("lofi_sunday", "Sunday morning", "sounds/lofi_sunday.ogg", R.drawable.living_kiss_frame, AppTheme.L_KISS, SoundKind.LOFI, "Light, a little brighter, 84 bpm", loudness = -26.0f),

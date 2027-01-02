@@ -63,9 +63,11 @@ object WallpaperPlace {
         AppTheme.P_LAKEDUSK, AppTheme.L_MEADOW -> 0.24f
         AppTheme.LAVENDER, AppTheme.L_SPACE, AppTheme.AFFIRM, AppTheme.P_MONUMENT, AppTheme.MOUNTAINS, AppTheme.LIGHTBOX,
         AppTheme.L_BLOSSOM -> 0.28f
-        AppTheme.WATER, AppTheme.RAIN, AppTheme.YOU_ARE, AppTheme.LEAVES, AppTheme.RABBIT_HOLE, AppTheme.ENGRAVING,
+        AppTheme.WATER, AppTheme.YOU_ARE, AppTheme.LEAVES, AppTheme.RABBIT_HOLE, AppTheme.ENGRAVING,
         AppTheme.BOOKSHOP -> 0.36f
         AppTheme.MANUSCRIPT, AppTheme.P_TETONS, AppTheme.P_BIGSUR, AppTheme.P_AUTUMN -> 0.4f
+        // the street's sky is pale only by daylight
+        AppTheme.RAIN -> when (RainStreet.part()) { RainStreet.Part.DAWN -> 0.24f; RainStreet.Part.DAY -> 0.28f; else -> 0f }
         else -> 0f
     }
 
@@ -77,7 +79,7 @@ object WallpaperPlace {
     fun drawShade(canvas: Canvas, w: Int, h: Int, theme: AppTheme) {
         val a = clockShade(theme)
         if (a <= 0f || w > h) return
-        val key = "${theme.key}:$h"
+        val key = "${theme.key}:$h:$a:${theme.cardColor}"
         if (key != paintKey) {
             // the picture's own card colour, so the shade belongs to it
             val base = (theme.cardColor ?: 0x0A080C) and 0xFFFFFF

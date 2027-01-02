@@ -320,7 +320,12 @@ private fun QuotesTheme(
     if (shownTheme == AppTheme.HAVEN) LaunchedEffect(Unit) {
         while (true) { lakeLight = HavenLake.part() to HavenLake.dark(); kotlinx.coroutines.delay(60_000) }
     }
-    val colors = (androidx.compose.runtime.key(lakeLight) { shownTheme.colorScheme(cardOpacity) } ?: when {
+    // So does the rainy street's.
+    var rainLight by remember { mutableStateOf(RainStreet.part()) }
+    if (shownTheme == AppTheme.RAIN) LaunchedEffect(Unit) {
+        while (true) { rainLight = RainStreet.part(); kotlinx.coroutines.delay(30_000) }
+    }
+    val colors = (androidx.compose.runtime.key(lakeLight, rainLight) { shownTheme.colorScheme(cardOpacity) } ?: when {
         Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ->
             if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
         dark -> darkColorScheme()
@@ -2739,7 +2744,7 @@ private fun QuotesScreen(
                         Column(Modifier.weight(1f)) {
                             Text(label)
                             Text(
-                                if (theme in listOf(AppTheme.STARRY, AppTheme.AURORA, AppTheme.WATER, AppTheme.DROP, AppTheme.JELLY, AppTheme.RAIN, AppTheme.RAIN_NIGHT) &&
+                                if (theme in listOf(AppTheme.STARRY, AppTheme.AURORA, AppTheme.WATER, AppTheme.DROP, AppTheme.JELLY, AppTheme.RAIN) &&
                                     Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU
                                 ) {
                                     "Needs Android 13 or newer; this phone shows a still picture."

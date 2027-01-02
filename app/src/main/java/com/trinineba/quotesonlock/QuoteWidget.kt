@@ -200,8 +200,7 @@ object QuoteWidgets {
         AppTheme.PINKFLIES -> R.drawable.pinkflies_frame
         AppTheme.SPACE -> R.drawable.space_frame
         AppTheme.WATER -> R.drawable.water_frame
-        AppTheme.RAIN -> R.drawable.rain_frame
-        AppTheme.RAIN_NIGHT -> R.drawable.rain_night_frame
+        AppTheme.RAIN -> RainStreet.part().frame
         AppTheme.NOOK -> R.drawable.nook_frame
         AppTheme.ONE_LINE -> R.drawable.oneline_frame
         AppTheme.CYANOTYPE -> R.drawable.cyanotype_frame

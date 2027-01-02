@@ -68,7 +68,7 @@ object GuideShelf {
     fun art(key: String): Int = when (key) {
         "breathing" -> R.drawable.paint_tetons_frame
         "bodyscan" -> R.drawable.paint_bigsur_frame
-        "tension" -> R.drawable.rain_frame
+        "tension" -> R.drawable.rain_day_frame
         "kindness" -> R.drawable.living_blossom_frame
         "sleep" -> R.drawable.starry_frame
         "morning" -> R.drawable.blossom_frame

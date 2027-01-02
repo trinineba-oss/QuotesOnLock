@@ -35,8 +35,7 @@ internal object WakeArt {
         AppTheme.BOOK -> ::pageTurn
         AppTheme.PINKFLIES -> ::butterfliesLift
         AppTheme.WATER -> { k, u, _ -> pebble(k, u, 540f, 1860f, 0xffffff) }
-        AppTheme.RAIN -> { k, u, _ -> racingDrops(k, u, day = true) }
-        AppTheme.RAIN_NIGHT -> ::lightning
+        AppTheme.RAIN -> if (RainStreet.part().let { it == RainStreet.Part.DAWN || it == RainStreet.Part.DAY }) { k, u, _ -> racingDrops(k, u) } else ::lightning
         AppTheme.NOOK -> ::nook
         AppTheme.SNOW -> ::snowGust
         AppTheme.CANDLE -> { k, u, _ -> flames(k, u, floatArrayOf(354f, 1700f, 594f, 1610f, 795f, 1780f)) }
@@ -106,7 +105,7 @@ internal object WakeArt {
         wakeLight(k, x, y, 120f, rgb, 0.3f * wakeFlash(u, 0.38f, 1.2f))
     }
 
-    private fun racingDrops(k: Sk, u: Float, day: Boolean) {
+    private fun racingDrops(k: Sk, u: Float) {
         k.saved {
             for (i in 0 until 9) {
                 val q = (u - hashI(i * 5) * 0.8f) / 1.5f

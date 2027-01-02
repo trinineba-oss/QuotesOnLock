@@ -2,4 +2,4 @@
 <!-- Lock-screen card frame: the theme's artwork, stretched to the card. -->
 <bitmap xmlns:android="http://schemas.android.com/apk/res/android"
     android:gravity="fill"
-    android:src="@drawable/rain_frame" />
+    android:src="@drawable/rain_day_frame" />

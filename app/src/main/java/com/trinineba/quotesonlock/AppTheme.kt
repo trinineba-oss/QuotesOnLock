@@ -26,6 +26,7 @@ import androidx.compose.runtime.State
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -62,12 +63,12 @@ enum class AppTheme(
     /** Label of the "make it move" switch, or null if the theme doesn't move. */
     val motionLabel: String?,
     /** Artwork framing the expanded lock-screen card, or null for the system's plain background. */
-    @DrawableRes val notificationFrame: Int?,
+    @DrawableRes private val ownFrame: Int?,
     /** Colour of the card behind the quote (inside the frame); its opacity is the user's choice. */
-    val cardColor: Int?,
+    private val ownCard: Int?,
     /** Default notification text and author colours when the user hasn't picked a colour. */
     val notificationText: Int?,
-    val notificationAuthor: Int?,
+    private val ownAuthor: Int?,
 ) {
     CLASSIC("classic", "Classic", null, null, null, null, null),
     /** True black and nothing moving: on OLED screens black pixels are off, so this uses the least battery. */
@@ -103,13 +104,10 @@ enum class AppTheme(
         "water", "Calm water", "Gentle ripples", R.drawable.notif_frame_water, 0xFF0B1A30.toInt(),
         0xFFFFFFFF.toInt(), 0xFFFFD39A.toInt(),
     ),
+    /** A street through a wet window, lit by the hour: its pictures and colours come from [RainStreet]; these are the day's. */
     RAIN(
-        "rain", "Rainy day", "Rain on the glass", R.drawable.notif_frame_rain, 0xFF263038.toInt(),
+        "rain", "Rain", "Rain on the glass, and a street lit by the hour", R.drawable.notif_frame_rain_day, 0xFF263038.toInt(),
         0xFFFFFFFF.toInt(), 0xFFC9DCEB.toInt(),
-    ),
-    RAIN_NIGHT(
-        "rainnight", "Rainy night", "Rain on the glass", R.drawable.notif_frame_rain_night, 0xFF141A2A.toInt(),
-        0xFFFFFFFF.toInt(), 0xFFFFC27A.toInt(),
     ),
     /** A window streaming with rain, a cat watching it, a steaming mug and one warm lamp ([NookScene]). */
     NOOK(
@@ -467,6 +465,11 @@ enum class AppTheme(
         0xFFF8F0E4.toInt(), 0xFFF6CD8E.toInt(),
     );
 
+    // The rainy street's frame and colours go with its light; every other theme keeps its own.
+    @get:DrawableRes val notificationFrame: Int? get() = if (this == RAIN) RainStreet.part().card else ownFrame
+    val cardColor: Int? get() = if (this == RAIN) RainStreet.part().cardColor else ownCard
+    val notificationAuthor: Int? get() = if (this == RAIN) RainStreet.part().accent else ownAuthor
+
     /** A name short enough for a small tile; the full [label] shows where there is room. */
     val shortLabel: String get() = when (this) {
         L_BLOSSOM -> "Blossom"
@@ -489,7 +492,10 @@ enum class AppTheme(
         this == SECRET_GARDEN || this == MORNING || this == CRANES || (this == HAVEN && !HavenLake.dark())
 
     companion object {
-        fun fromKey(key: String?): AppTheme = entries.firstOrNull { it.key == key } ?: CLASSIC
+        fun fromKey(key: String?): AppTheme = find(key) ?: CLASSIC
+
+        /** The theme saved as [key], or null. Rainy night is now the Rain wallpaper after dark. */
+        fun find(key: String?): AppTheme? = if (key == "rainnight") RAIN else entries.firstOrNull { it.key == key }
     }
 }
 
@@ -642,44 +648,48 @@ fun AppTheme.colorScheme(cardOpacity: Float): ColorScheme? = when (this) {
         outline = Color(0xFFFFD39A),
         outlineVariant = Color(0x667A4E2A),
     )
-    AppTheme.RAIN -> darkColorScheme(
-        primary = Color(0xFFC9DCEB),
-        onPrimary = Color(0xFF14202A),
-        primaryContainer = Color(0xFF3E5566),
-        onPrimaryContainer = Color.White,
-        secondary = Color(0xFFB7C4CC),
-        onSecondary = Color(0xFF1A2228),
-        secondaryContainer = Color(0xFF3A4650),
-        onSecondaryContainer = Color.White,
-        background = Color.Transparent,
-        onBackground = Color(0xFFF1F4F6),
-        surface = Color(0xFF263038),
-        onSurface = Color(0xFFF1F4F6),
-        onSurfaceVariant = Color(0xFFD4DCE1),
-        surfaceContainerHighest = Color(0xFF263038).copy(alpha = cardOpacity),
-        surfaceVariant = Color(0xFF34404A),
-        outline = Color(0xFFC9DCEB),
-        outlineVariant = Color(0x663E5566),
-    )
-    AppTheme.RAIN_NIGHT -> darkColorScheme(
-        primary = Color(0xFFFFC27A),
-        onPrimary = Color(0xFF2B1A05),
-        primaryContainer = Color(0xFF5A4030),
-        onPrimaryContainer = Color.White,
-        secondary = Color(0xFF9CC8EC),
-        onSecondary = Color(0xFF0C1D2C),
-        secondaryContainer = Color(0xFF2A3A55),
-        onSecondaryContainer = Color.White,
-        background = Color.Transparent,
-        onBackground = Color(0xFFF2EEF0),
-        surface = Color(0xFF141A2A),
-        onSurface = Color(0xFFF2EEF0),
-        onSurfaceVariant = Color(0xFFD2CCD6),
-        surfaceContainerHighest = Color(0xFF141A2A).copy(alpha = cardOpacity),
-        surfaceVariant = Color(0xFF242C40),
-        outline = Color(0xFFFFC27A),
-        outlineVariant = Color(0x665A4030),
-    )
+    AppTheme.RAIN -> when (RainStreet.part()) {
+        RainStreet.Part.DAWN -> calmScheme(true, 0xFFFFD9B8, 0xFF35303F, 0xFFF8F2F2, 0xFFE0D5DA, cardOpacity)
+        RainStreet.Part.DAY -> darkColorScheme(
+            primary = Color(0xFFC9DCEB),
+            onPrimary = Color(0xFF14202A),
+            primaryContainer = Color(0xFF3E5566),
+            onPrimaryContainer = Color.White,
+            secondary = Color(0xFFB7C4CC),
+            onSecondary = Color(0xFF1A2228),
+            secondaryContainer = Color(0xFF3A4650),
+            onSecondaryContainer = Color.White,
+            background = Color.Transparent,
+            onBackground = Color(0xFFF1F4F6),
+            surface = Color(0xFF263038),
+            onSurface = Color(0xFFF1F4F6),
+            onSurfaceVariant = Color(0xFFD4DCE1),
+            surfaceContainerHighest = Color(0xFF263038).copy(alpha = cardOpacity),
+            surfaceVariant = Color(0xFF34404A),
+            outline = Color(0xFFC9DCEB),
+            outlineVariant = Color(0x663E5566),
+        )
+        RainStreet.Part.EVENING -> calmScheme(true, 0xFFFFC99A, 0xFF1E2444, 0xFFF4F0F8, 0xFFD6D0E2, cardOpacity)
+        RainStreet.Part.NIGHT -> darkColorScheme(
+            primary = Color(0xFFFFC27A),
+            onPrimary = Color(0xFF2B1A05),
+            primaryContainer = Color(0xFF5A4030),
+            onPrimaryContainer = Color.White,
+            secondary = Color(0xFF9CC8EC),
+            onSecondary = Color(0xFF0C1D2C),
+            secondaryContainer = Color(0xFF2A3A55),
+            onSecondaryContainer = Color.White,
+            background = Color.Transparent,
+            onBackground = Color(0xFFF2EEF0),
+            surface = Color(0xFF141A2A),
+            onSurface = Color(0xFFF2EEF0),
+            onSurfaceVariant = Color(0xFFD2CCD6),
+            surfaceContainerHighest = Color(0xFF141A2A).copy(alpha = cardOpacity),
+            surfaceVariant = Color(0xFF242C40),
+            outline = Color(0xFFFFC27A),
+            outlineVariant = Color(0x665A4030),
+        )
+    }
     AppTheme.NOOK -> calmScheme(true, 0xFFF3A957, 0xFF1A120D, 0xFFFFF4E6, 0xFFE3CDB4, cardOpacity)
     AppTheme.ONE_LINE -> calmScheme(false, 0xFF8A5A3A, 0xFFF5F0E6, 0xFF1E1B18, 0xFF4A4440, cardOpacity)
     AppTheme.CYANOTYPE -> calmScheme(true, 0xFFBFD6F2, 0xFF0E2C5A, 0xFFF2F5FB, 0xFFC9D6EA, cardOpacity)
@@ -809,7 +819,7 @@ fun AppTheme.typography(base: Typography): Typography = when (this) {
         headings = { it.copy(fontFamily = BookSerif) },
         all = { if (HavenLake.dark()) it.copy(shadow = Shadow(Color(0x99000000), Offset(0f, 1f), 6f)) else it },
     )
-    AppTheme.STARRY, AppTheme.AURORA, AppTheme.SPACE, AppTheme.WATER, AppTheme.RAIN, AppTheme.RAIN_NIGHT, AppTheme.NOOK,
+    AppTheme.STARRY, AppTheme.AURORA, AppTheme.SPACE, AppTheme.WATER, AppTheme.RAIN, AppTheme.NOOK,
     AppTheme.CYANOTYPE, AppTheme.PUPPETS, AppTheme.NEON, AppTheme.WOODCUT, AppTheme.DECO, AppTheme.SUNSET, AppTheme.FIREFLY_SHAPES, AppTheme.GLASS, AppTheme.LIGHTBOX,
     AppTheme.BOOKSHOP, AppTheme.ATTIC, AppTheme.MOORS, AppTheme.RABBIT_HOLE, AppTheme.STUDY, AppTheme.WIZARD, AppTheme.EVEY, AppTheme.MELTING, AppTheme.NIGHT_DRIVE, AppTheme.TERMINAL, AppTheme.CHAKRA, AppTheme.LOTUS, AppTheme.OM, AppTheme.ASHRAM, AppTheme.YANTRA, AppTheme.NIGHT_TRAIN, AppTheme.LIGHTHOUSE, AppTheme.ORRERY, AppTheme.WHALE, AppTheme.WORDS, AppTheme.AFFIRM, AppTheme.YOU_ARE, AppTheme.IRON_HOUR, AppTheme.PAPA_BOIS, AppTheme.LA_DIABLESSE, AppTheme.SOUCOUYANT, AppTheme.DIVALI, AppTheme.LIBRARY,
     AppTheme.SNOW, AppTheme.CANDLE, AppTheme.FIREFLIES, AppTheme.LAVENDER, AppTheme.WAVES, AppTheme.DROP, AppTheme.JELLY, AppTheme.MOUNTAINS, AppTheme.LANTERNS, AppTheme.LEAVES, AppTheme.SEA, AppTheme.P_TETONS, AppTheme.P_MAROON, AppTheme.P_BIGSUR, AppTheme.P_MONUMENT, AppTheme.P_LAKEDUSK, AppTheme.P_AUTUMN, AppTheme.P_SNOW, AppTheme.P_SUNFLOWERS, AppTheme.P_PLAINS, AppTheme.L_BLOSSOM, AppTheme.L_LANTERNS, AppTheme.L_MEADOW, AppTheme.L_CANDLE, AppTheme.L_SPACE, AppTheme.L_BAR, AppTheme.L_KISS -> base.map(
@@ -904,49 +914,29 @@ private fun ThemeArtwork(theme: AppTheme, animate: Boolean, auroraIntensity: Flo
         AppTheme.WATER -> WaterBackground(animate)
         AppTheme.DROP -> DropBackground(animate)
         AppTheme.JELLY -> JellyBackground(animate)
-        AppTheme.RAIN -> RainBackground(animate, night = false)
-        AppTheme.RAIN_NIGHT -> RainBackground(animate, night = true)
+        AppTheme.RAIN -> RainBackground(animate)
         AppTheme.NOOK -> NookBackground(animate)
         AppTheme.SNOW, AppTheme.CANDLE, AppTheme.FIREFLIES, AppTheme.LAVENDER, AppTheme.CLOUDS, AppTheme.WAVES, AppTheme.BAMBOO, AppTheme.ZEN, AppTheme.BLOSSOM, AppTheme.MOUNTAINS, AppTheme.LANTERNS, AppTheme.LEAVES, AppTheme.SEA, AppTheme.P_TETONS, AppTheme.P_MAROON, AppTheme.P_BIGSUR, AppTheme.P_MONUMENT, AppTheme.P_LAKEDUSK, AppTheme.P_AUTUMN, AppTheme.P_SNOW, AppTheme.P_SUNFLOWERS, AppTheme.P_PLAINS, AppTheme.L_BLOSSOM, AppTheme.L_LANTERNS, AppTheme.L_MEADOW, AppTheme.L_CANDLE, AppTheme.L_SPACE, AppTheme.L_KISS -> CalmBackground(theme, animate)
     }
 }
 
 @Composable
-private fun RainBackground(animate: Boolean, night: Boolean) {
+private fun RainBackground(animate: Boolean) {
+    val resources = androidx.compose.ui.platform.LocalContext.current.resources
+    // The street's light follows the clock while the app stays open.
+    var light by remember { androidx.compose.runtime.mutableStateOf(RainStreet.light()) }
+    LaunchedEffect(Unit) { while (true) { light = RainStreet.light(); kotlinx.coroutines.delay(30_000) } }
     // If the GPU can't build the shader, show the still rain rather than fail.
-    val shader = if (animate && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-        remember { runCatching { RuntimeShader(RainArt.SHADER) }.getOrNull() }
+    val glass = if (animate && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) remember { runCatching { RainGlass(resources) }.getOrNull() } else null
+    if (glass != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+        // A loop of 2π·1000 ms makes the value plain seconds.
+        val time by rememberLoopAngle(2000f * PI.toFloat())
+        Canvas(Modifier.fillMaxSize()) { drawRect(ShaderBrush(glass.shader(size.width, size.height, time, light))) }
     } else {
-        null
-    }
-    if (shader != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-        RainOnGlass(shader, night)
-    } else {
-        Image(
-            painter = painterResource(if (night) R.drawable.rain_night_still else R.drawable.rain_still),
-            contentDescription = null,
-            modifier = Modifier.fillMaxSize(),
-            contentScale = ContentScale.Crop,
-        )
-    }
-}
-
-@RequiresApi(Build.VERSION_CODES.TIRAMISU)
-@Composable
-private fun RainOnGlass(shader: RuntimeShader, night: Boolean) {
-    val scene = ImageBitmap.imageResource(if (night) R.drawable.rain_night_scene else R.drawable.rain_scene)
-    val fog = ImageBitmap.imageResource(if (night) R.drawable.rain_night_fog else R.drawable.rain_fog)
-    val sceneShader = remember(scene) { BitmapShader(scene.asAndroidBitmap(), Shader.TileMode.CLAMP, Shader.TileMode.CLAMP) }
-    val fogShader = remember(fog) { BitmapShader(fog.asAndroidBitmap(), Shader.TileMode.CLAMP, Shader.TileMode.CLAMP) }
-    val brush = remember(shader) { ShaderBrush(shader) }
-    // A loop of 2π·1000 ms makes the value plain seconds.
-    val time by rememberLoopAngle(2000f * PI.toFloat())
-    Canvas(Modifier.fillMaxSize()) {
-        RainArt.bind(
-            shader, sceneShader, fogShader, scene.width, scene.height, size.width, size.height, time,
-            streaks = if (night) 0f else 1f, lensLift = if (night) 0.6f else 0f,
-        )
-        drawRect(brush)
+        Box(Modifier.fillMaxSize()) {
+            Image(painterResource(light.from.still), contentDescription = null, modifier = Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+            if (light.step > 0) Image(painterResource(light.to.still), contentDescription = null, modifier = Modifier.fillMaxSize(), contentScale = ContentScale.Crop, alpha = light.amount)
+        }
     }
 }
 

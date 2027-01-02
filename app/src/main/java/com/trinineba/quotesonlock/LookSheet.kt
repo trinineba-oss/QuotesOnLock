@@ -80,7 +80,7 @@ object Looks {
     const val FAVOURITES = "Favourites"
 
     fun loved(prefs: QuotePrefs): List<AppTheme> =
-        (prefs.raw.getString(LOVED, "") ?: "").split(',').mapNotNull { k -> AppTheme.entries.firstOrNull { it.key == k } }
+        (prefs.raw.getString(LOVED, "") ?: "").split(',').mapNotNull { AppTheme.find(it) }.distinct()
 
     fun love(prefs: QuotePrefs, t: AppTheme, on: Boolean) {
         val list = loved(prefs).filter { it != t }
